@@ -1,0 +1,3 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true; mkdir -p \"$HOME/.venvs\" \"$HOME/.local/bin\"; [ -x \"$HOME/.venvs/veritope/bin/python\" ] || python3 -m venv \"$HOME/.venvs/veritope\"; \"$HOME/.venvs/veritope/bin/python\" -c 'import yaml' 2>/dev/null || \"$HOME/.venvs/veritope/bin/pip\" install --quiet PyYAML; grep -qxF 'export PATH=\"$HOME/.venvs/veritope/bin:$HOME/.local/bin:$PATH\"' \"$HOME/.bashrc\" || echo 'export PATH=\"$HOME/.venvs/veritope/bin:$HOME/.local/bin:$PATH\"' >> \"$HOME/.bashrc\""
+}
