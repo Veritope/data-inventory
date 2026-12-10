@@ -5,7 +5,7 @@ each program, how the licensing lands for a for-profit company, and where the re
 gaps are. The numbers come from [`stats.json`](stats.json); the per-dataset detail
 is in [`index.json`](index.json). For programmatic use, start with [`AGENTS.md`](AGENTS.md).
 
-The catalog holds **576 datasets** across 12 categories. 509 are open and
+The catalog holds **577 datasets** across 12 categories. 510 are open and
 automatable. It was assembled by reading the primary literature — the major
 reviews, benchmark papers, and resource papers — and extracting the datasets and
 accessions they released, then merging and deduplicating.
