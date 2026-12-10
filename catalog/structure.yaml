@@ -201,10 +201,75 @@
     '
   caveats: 'Models are predictions, not experiments; low-pLDDT and disordered regions are unreliable.
     CC BY requires attribution; EMBL-EBI Terms of Use also apply. Heavy redundancy — cluster before training
-    (see AFDB Foldseek clusters).
+    (see AFDB Foldseek clusters). IMPORTANT LICENSE CARVEOUT (Dec 2026): AlphaFold Kinome kinase-substrate
+    predictions hosted under /annotations/AlphaFold_Kinome/ and /api/kinase-* are licensed separately under
+    CC BY-NC 4.0 (non-commercial only; catalogued separately as alphafold-kinome) and do NOT inherit AFDB''s
+    CC BY 4.0 commercial terms.
 
     '
   size_bytes: 23000000000000
+- id: alphafold-kinome
+  name: AlphaFold Kinome (AFK) — Ser/Thr kinase–substrate signaling predictions in AFDB
+  category: structure
+  species:
+  - human
+  - mouse
+  - other
+  description: 'Google DeepMind and EMBL-EBI release (Dec 10, 2026) of 154.7M predicted Ser/Thr
+    kinase–phosphosite interaction probabilities across 548,045 UniProtKB (2025_03) and EPSD phosphorylation
+    sites and 1,303 catalytic kinases in six species (211,888 human sites x 372 human Ser/Thr kinases).
+    Computed by adapting a frozen AlphaFold 3 trunk with LoRA adapters to model full-length kinase,
+    substrate, Mg2+, and ADP cofactors together. Supplies pairwise probabilities P(k,s) and site-level
+    Expected True Discovery (ETD@10) 5-tier trust scores (very low abstain to very high).
+
+    '
+  scale: 154.7M kinase-site pairs across 6 species (211,888 human Ser/Thr sites x 372 human kinases; ~1.5 GB human CSV)
+  size_bytes: 1600000000
+  modalities:
+  - kinase-substrate-prediction
+  - ptm
+  - phosphoproteomics
+  - signaling-network
+  - confidence-score
+  formats:
+  - csv
+  - json
+  - api
+  landing_url: https://alphafold.ebi.ac.uk/
+  download_url: https://ftp.ebi.ac.uk/pub/databases/alphafold/annotations/AlphaFold_Kinome/
+  api: https://alphafold.ebi.ac.uk/api-docs
+  license: CC BY-NC 4.0
+  license_url: https://ftp.ebi.ac.uk/pub/databases/alphafold/annotations/AlphaFold_Kinome/LICENSE.md
+  access: open
+  provenance:
+    maintainer: Google DeepMind + EMBL-EBI
+    key_refs:
+    - https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+  last_updated: '2026-12-10'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    - design
+    why: 'Supports phosphorylated MHC antigen triage (pSer/pThr PSI-MOD MOD:00046/MOD:00047), filtering
+      noisy mass-spectrometry phosphosite detections via the ETD@10 < 1.25 abstain tier, mapping upstream
+      oncogenic Ser/Thr kinases for G3 normal-organ substrate+kinase co-expression safety checks, and
+      checking canonical human/mouse APM Ser/Thr regulatory sites (e.g., STAT1 S727).
+
+      '
+  agent_access: 'Unauthenticated bulk CSV per organism on EBI FTP (human/afk_phosphosite_kinase_prediction_score.csv,
+    1.5 GB; afk_predicted_kinase_metadata.csv, 24 KB) and live unauthenticated REST endpoints (GET
+    https://alphafold.ebi.ac.uk/api/kinase-annotations/{substrate_accession}?residue={pos},
+    /kinase-substrates/{kinase_accession}, POST /phosphorylation-sites).
+
+    '
+  caveats: 'LICENSE — CC BY-NC 4.0 non-commercial only (TIER_2_NON_COMMERCIAL_ONLY in OPEN_RESEARCH; excluded
+    from AFDB CC BY 4.0). Covers Serine (S) and Threonine (T) sites ONLY — zero Tyrosine (Y) kinases
+    (JAK1/2, LCK, ZAP70, EGFR excluded). Covers precomputed canonical UniProt 2025_03/EPSD sites across
+    6 model species ONLY (Canis lupus familiaris / dog absent; de novo somatic cancer variants unscored).
+    Model code, LoRA weights, and 3D complex coordinates are not yet released.
+
+    '
 - id: atlas-md
   name: ATLAS (protein molecular-dynamics database)
   category: structure
