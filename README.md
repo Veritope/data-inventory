@@ -91,3 +91,5 @@ These gaps are the point: they are where Veritope's own data generation adds the
 most.
 
 See the [comparative oncology references](collections/comparative-oncology/README.md) for literature, teams, software citations, dataset links and possible cohort reuse.
+
+[Ten-year literature search](collections/literature-decade/README.md) provides publication-time teams, reported tools and dataset references with evidence locations, access checks and bibliographic export.
