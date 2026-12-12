@@ -53,3 +53,5 @@ python3 scripts/build_index.py
 It validates the catalog (non-zero exit on error) and regenerates all indexes.
 
 See the [comparative oncology references](collections/comparative-oncology/README.md) for literature, teams, software citations, dataset links and possible cohort reuse.
+
+For broader literature discovery, see [the ten-year bibliography](collections/literature-decade/README.md). Keep search results separate from the reviewed collection and dataset import.

@@ -29,3 +29,14 @@ class References(unittest.TestCase):
         result = ref.watch(self.doc["records"], self.day)
         self.assertIn("publications", result["errors"])
         self.assertGreater(len(result["errors"]), 1)
+
+
+class DecadeRelease(unittest.TestCase):
+    def test_snapshot_and_interfaces(self):
+        import subprocess
+        import sys
+        path = ref.ROOT / "collections/literature-decade"
+        subprocess.run([sys.executable, "-B", "audit.py"], cwd=path, check=True)
+        for folder in (".", "access", "export"):
+            subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", folder],
+                           cwd=path, check=True)
