@@ -1,0 +1,15 @@
+# Export the bibliography
+
+From this directory, run with Python 3.10+ and no external packages.
+
+```sh
+python3 export_refs.py --input ../papers.jsonl.gz --term comparative --output review.ris
+python3 export_refs.py --input ../papers.jsonl.gz --term comparative --term 2025 --output review.csv
+python3 -B -m unittest discover -v
+```
+
+Omit `--term` for the full snapshot. Each term must appear in at least one exported field, ignoring case. Searches use ID, title, ISO date, author names, journal, DOI, URL, topics and status. Author and topic arrays appear as separate RIS tags or pipe-separated CSV text. The input is gzipped UTF-8 JSON Lines. A completed export replaces an existing output, including when there are no matches.
+
+In Zotero choose **File → Import → A file** and select the RIS file. Check author parsing and publication types after import. RIS uses journal article when a journal is present and generic otherwise. The record ID and screening status are also saved in a note. An indexed article or preprint still requires review.
+
+CSV output quotes all cells and prefixes possible spreadsheet formulas with an apostrophe. Both formats flatten line breaks and control characters. Use the original snapshot for exact source text.
