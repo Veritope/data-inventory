@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Veritope · Research directory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183137;background:#f5f6f2;font:16px/1.55 system-ui,sans-serif}
+main{margin:auto;max-width:1120px;padding:32px clamp(16px,4vw,54px)}header{background:#103438;color:#f4f4ed}
+.brand{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#a1e2ce}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(32px,5vw,58px);margin:22px 0 14px}h2{font-size:25px;margin:10px 0}
+p{margin:6px 0}header p{max-width:800px;color:#d8e7e5}input,select,button{font:inherit;background:white;border:1px solid #9bafaf;border-radius:5px;padding:9px 12px;color:inherit;width:100%;min-width:0}
+button{cursor:pointer;width:auto;font-size:14px}button:disabled{opacity:.4}button[aria-pressed=true]{background:#146650;color:white;border-color:#146650}
+nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.bar{justify-content:space-between;padding:14px 0}label{font-size:13px;font-weight:600;min-width:0}label>*{display:block;font-size:16px;font-weight:400;margin-top:5px}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:20px 0 10px}
+article{border-top:1px solid #b6c5bf;padding:22px 0;overflow-wrap:anywhere}a{color:#0e5f57;text-decoration-thickness:1px;text-underline-offset:4px}
+small,.muted,summary{color:#506769;font-size:14px}.k{color:#13634f;font-size:13px;font-weight:bold;letter-spacing:.04em}summary{cursor:pointer}details{margin:10px 0}aside{background:#e1eee6;padding:14px 18px;margin:12px 0;border-left:4px solid #17846b}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.grid label:first-child,.grid label:last-child{grid-column:span 2}h2{font-size:21px}main{padding-top:20px}}
+</style>
+<header><main><div class="brand"><b>Veritope / Research directory</b><span>13 Dec 2016 – 12 Dec 2026</span></div><h1>Comparative oncology</h1>
+<p id="intro"></p></main></header>
+<main><nav><button id="all" aria-pressed="true">All publications</button><button id="leads" aria-pressed="false">Collaboration notes</button><button id="prior" aria-pressed="false">Previously reviewed</button><button id="reset">Reset filters</button></nav>
+<div class="grid"><label>Search<input type="search" id="q" placeholder="Team, institution, DOI or tool"></label><label>Publication year<select id="year"><option value="">All years</option></select></label>
+<label>Search topic<select id="topic"><option value="">All topics</option></select></label>
+<label>Evidence location<select id="section"><option value="">Except citations</option><option value="methods">Methods</option><option value="availability">Availability</option><option value="title">Title</option><option value="abstract">Abstract</option><option value="reference_titles">Cited titles only</option></select></label></div>
+<small>With an evidence location selected, search matches extracted terms in that section only. A mention does not confirm use.</small>
+<details><summary>Coverage and interpretation</summary><p id="limitations"></p><p>Affiliations are publication-time fragments across the paper. Verify the current corresponding author, original methods, corrections and reuse rights before sharing results. The directory sends no messages. Links open external sources.</p></details>
+<div class="bar"><b id="count" aria-live="polite"></b><nav><button id="prev">Previous</button><button id="next">Next</button></nav></div>
+<div id="list"></div>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const [papers,notes,stats]=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id), lead=new Map(notes.map(([k,...v])=>[k,v]));
+$('intro').textContent=papers.length.toLocaleString('en-US')+' indexed publications · '+notes.length+' collaboration notes · '+Object.keys(stats.queries).length+' search topics';
+$('limitations').textContent='Europe PMC metadata includes '+stats.abstract+' abstracts. Selected open XML articles were screened for section terms ('+stats.xml_sha256+' articles, newer records first). Missing terms are unknown. Preprints, reviews, notices and articles can refer to overlapping cohorts. Counts describe records only.';
+for(const y of Object.keys(stats.years).sort().reverse()) $('year').add(new Option(y,y));
+for(const t of Object.keys(stats.queries).sort()) $('topic').add(new Option(t,t));
+let mode='all', start=0;
+const loc={title:'Title',abstract:'Abstract',methods:'Methods',availability:'Availability',reference_titles:'Reference titles'};
+function add(parent,tag,value,cls=''){const node=document.createElement(tag);node.className=cls;node.textContent=value;parent.append(node);return node}
+function words(obj){return Object.values(obj||{}).flat().join(' · ')}
+const index=papers.map(r=>[r.id,r.journal,r.title,r.reviewed_team,r.pmcid,...r.records,...r.authors,...r.affiliations,...r.topics,...(lead.get(r.id)||[]),...Object.entries(r.terms).filter(([k])=>k!=='reference_titles').map(([,v])=>words(v))].join(' ').toLowerCase());
+function draw(){
+ const sec=$('section').value,q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+ const rows=papers.filter((r,i)=>{
+ if(mode==='leads'&&!lead.has(r.id)||mode==='prior'&&!r.reviewed_team)return false;
+ if(!r.date.startsWith($('year').value)||$('topic').value&&!r.topics.includes($('topic').value))return false;
+ const text=sec?words(r.terms[sec]).toLowerCase():index[i];return text&&q.every(w=>text.includes(w))});
+ $('prev').disabled=start===0;$('next').disabled=start+20>=rows.length;
+ $('count').textContent=rows.length?(start+1)+'–'+Math.min(rows.length,start+20)+' of '+rows.length:'No local matches';
+ $('list').replaceChildren();
+ for(const r of rows.slice(start,start+20)){
+ const a=add($('list'),'article','');add(a,'div',[r.date,r.status,r.journal].filter(Boolean).join('   /   '),'k');
+ const link=add(add(a,'h2',''),'a',r.title);if(/^https:\/\/(doi\.org|europepmc\.org)\//.test(r.url)){link.href=r.url;link.target='_blank';link.rel='noreferrer'}
+ add(a,'p',r.reviewed_team||[...r.authors.slice(0,3),...(r.authors.length>3?['…',r.authors.at(-1)]:[])].join(', ')||'Authors unavailable');
+ if(lead.has(r.id)){const [team,focus,note,question]=lead.get(r.id),b=add(a,'aside','');add(b,'b',team+' · '+focus);add(b,'p',note);add(b,'p',question)}
+ for(const [k,v] of Object.entries(r.terms))if(words(v)&&(sec?k===sec:k!=='reference_titles'))add(a,'p',loc[k]+' · '+words(v),'muted');
+ const d=add(a,'details','');add(d,'summary','All authors, affiliations and identifiers');add(d,'p',r.authors.join(', '));add(d,'p',r.affiliations.join(' · '));add(d,'p',[r.id,...r.records,...r.topics].join(' · '));
+ }}
+for(const id of ['q','section','topic','year'])$(id).oninput=()=>{start=0;draw()};
+for(const id of ['leads','prior','all'])$(id).onclick=()=>{mode=id;for(const b of ['leads','prior','all'])$(b).setAttribute('aria-pressed',b===mode);start=0;draw()};
+$('reset').onclick=()=>{for(const id of ['q','section','topic','year'])$(id).value='';$('all').click()};
+$('next').onclick=()=>{start+=20;draw()};$('prev').onclick=()=>{start=Math.max(0,start-20);draw()};draw()
+</script></html>
