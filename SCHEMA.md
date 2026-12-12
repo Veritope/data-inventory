@@ -23,7 +23,7 @@ and the grouped views. **Edit the YAML; never edit the generated files.**
 | `api` | no | programmatic endpoint base |
 | `license` | yes | SPDX id or exact name; `unknown` if genuinely not findable |
 | `license_url` | no | link to the license/terms |
-| `access` | yes | `open` \| `registration` \| `controlled-access` \| `request` |
+| `access` | yes | `open` \| `registration` \| `controlled-access` \| `request` \| `unreleased` |
 | `provenance` | no | `maintainer`, `key_refs` (DOIs) |
 | `last_updated` | no | release/version date |
 | `relevance` | yes | `programs` (list) + `why` (string) |

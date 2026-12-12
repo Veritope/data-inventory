@@ -218,7 +218,8 @@ def _write_snapshot(entries, stats, sized, total_bytes):
         f"- **{stats['total']} datasets** across {len(stats['by_category'])} categories.",
         f"- **{stats['agent_automatable']} open and agent-automatable** (open access **and** a programmatic endpoint).",
         f"- **Access:** {acc.get('open',0)} open · {acc.get('controlled-access',0)} controlled-access · "
-        f"{acc.get('registration',0)} registration · {acc.get('request',0)} by request.",
+        f"{acc.get('registration',0)} registration · {acc.get('request',0)} by request · "
+        f"{acc.get('unreleased',0)} unreleased.",
         f"- **Commercial use:** {stats['commercial_use_ok']} clearly OK · {stats['commercial_use_restricted']} restricted · "
         f"{stats['commercial_use_unknown']} unverified (check before commercial use).",
         f"- **Species:** {sp.get('human',0)} human · {sp.get('mouse',0)} mouse · **{sp.get('dog',0)} dog** · "
