@@ -89,3 +89,5 @@ Only 58 datasets publish a download size; the rest do not, so these are lower bo
 
 These gaps are the point: they are where Veritope's own data generation adds the
 most.
+
+See the [comparative oncology references](collections/comparative-oncology/README.md) for literature, teams, software citations, dataset links and possible cohort reuse.
