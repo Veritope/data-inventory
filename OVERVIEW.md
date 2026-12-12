@@ -5,7 +5,7 @@ each program, how the licensing lands for a for-profit company, and where the re
 gaps are. The numbers come from [`stats.json`](stats.json); the per-dataset detail
 is in [`index.json`](index.json). For programmatic use, start with [`AGENTS.md`](AGENTS.md).
 
-The catalog holds **577 datasets** across 12 categories. 510 are open and
+The catalog holds **577 datasets** across 12 categories. 509 are open and
 automatable. It was assembled by reading the primary literature — the major
 reviews, benchmark papers, and resource papers — and extracting the datasets and
 accessions they released, then merging and deduplicating.
@@ -23,7 +23,7 @@ mass spec), not predicted binding.
 - **`hla-ligand-atlas`** — benign/normal-tissue immunopeptidome, the self-filter (CC0).
 - **`systemhc-atlas`**, **`sarkizova-2020-monoallelic`**, **`abelin-2017-monoallelic`** — mono-allelic ligandomes that anchor allele-specific motifs.
 - **`mhcflurry2-training-data`**, **`bigmhc-training-data`**, **`netmhcpan41-training-set`** — ready-made model training/eval sets (mind licenses; see below).
-- Canine: **`canine-dla88-immunopeptidome-atlas`**, **`pxd074485`**, **`canine-dla-immunopeptidomics`** — the entire public dog presentation layer, DLA-88 only.
+- **`pxd074485`** includes four primary canine tumors. The ten-allele cell-line atlas **`canine-dla88-immunopeptidome-atlas`** (JPST004683 / PXD079374) awaits public release and license review.
 
 ### Recognition — which displayed peptides a T cell engages
 - **`vdjdb`**, **`mcpas-tcr`**, **`iedb-tcr`** — curated TCR–epitope pairs (note `vdjdb` is CC BY-ND).
@@ -42,13 +42,12 @@ mass spec), not predicted binding.
 
 ### Comparative (canine) — the starting setting
 - **`icdc`** (and its studies), **`dog10k`**, **`canfam31`**/**`uu-cfam-gsd`**, **`ipd-mhc`** — reference and cohort backbone.
-- **`canine-dla88-immunopeptidome-atlas`**, **`pxd074485`** — the key finding: dog tumor peptides, with evidence that a sizeable fraction match human HLA peptides.
+- **`pxd074485`** documents canine tumor peptides that also appear in human HLA records.
 - **`geo-gse238110-canine-osa-rnaseq`**, **`canine-sctcr-2024-prjna742469`**, **`catch-histology`** — tumor expression, TCR, and pathology.
 
 ## Licensing, for a for-profit company
-183 datasets are clearly commercial-use-OK; 21 are restricted; the rest are
-unverified (treat as "check before commercial use"). Query the `commercial_use`
-field before ingesting.
+The catalog flags 182 datasets as commercially usable, 41 as restricted and 354
+as unverified. Check `commercial_use` and the source terms before ingestion.
 
 - **Clean anchors (CC0 / CC BY / MIT / Apache):** PDB, AlphaFold DB, IEDB, CEDAR, MHCflurry, HLA Ligand Atlas, the 10x dextramer data, OAS, UniRef.
 - **Restricted — do not train/redistribute commercially without checking:** `vdjdb` (CC BY-ND), `tchard` (NC), `mhc-motif-atlas` (NC), `peptideatlas` (NC), `netmhcpan`/`mixmhcpred` (academic / separate commercial license), KEGG (paid), CIBERSORT/LM22 (NC), several spatial-pathology sets (PANDA, PanNuke, TIGER, BACH).
