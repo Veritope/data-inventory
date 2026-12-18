@@ -2,12 +2,14 @@
 
 An open, versioned catalog of the public datasets relevant to Veritope's work:
 tumor-antigen **presentation**, T-cell **recognition**, protein **design**, and
-the **comparative-oncology** (dog → human) setting we start in.
-
+**comparative oncology** serving both active Eradication Programs
+(**`EP-001-HUMAN-SCLC`** human SCLC and **`EP-002-DOG-MCT`** canine MCT) and
+shared Research Objectives (`G1`–`G21+`).
 
 ## Start with the synthesis
 [`OVERVIEW.md`](OVERVIEW.md) reads the catalog: what we have, what to use first for
-each program, the licensing picture, and the confirmed gaps.
+each program, the licensing picture, and the confirmed gaps. For automated agents
+(including adding newly verified cohorts directly to `main`), start with [`AGENTS.md`](AGENTS.md).
 
 [Tumor-to-HLA evidence watch](collections/tumor-to-hla/README.md) tracks the source collection, weekly candidate search and review history for the living article.
 
@@ -17,7 +19,7 @@ data-inventory/
   catalog/          hand-curated YAML, one list item per dataset  ← source of truth
   OVERVIEW.md       synthesis: coverage, start-here picks, gaps
   SCHEMA.md         the entry schema and controlled vocabularies
-  AGENTS.md         how an agent/pipeline should consume this
+  AGENTS.md         how an agent/pipeline consumes and updates this repo
   scripts/
     build_index.py  validates the catalog and regenerates the files below
   index.json        flat, normalized index of every dataset (load this)
@@ -27,13 +29,13 @@ data-inventory/
   by-program.md     grouped by Veritope program
 ```
 `index.json`, `index.csv`, `stats.json`, and the `by-*.md` files are **generated**.
-Edit the YAML in `catalog/`, then run the build.
+Edit the YAML in `catalog/`, run `python3 scripts/build_index.py`, and commit verified cohort additions directly to `main`.
 
 ## How datasets are organized
 Each dataset is tagged by:
 - **category** — what kind of data it is (presentation, tcr-recognition,
   cancer-genomics, healthy-baseline, structure, comparative-oncology, …)
-- **program** — which Veritope program it serves (presentation / recognition /
+- **program** — which Veritope research track it serves (presentation / recognition /
   design / comparative)
 - **access** — `open`, `registration`, `controlled-access`, `request`, or `unreleased`
 - **species**, **license**, and ingestion metadata (endpoint, automatability)

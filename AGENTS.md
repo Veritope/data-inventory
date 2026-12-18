@@ -1,16 +1,15 @@
 # Using this inventory from an agent or pipeline
 
-This directory is built to be consumed by machines, not just read. If you are an
-automated agent planning data ingestion, start here.
+This repository is Veritope's live, machine-consumable catalog of public oncology, immunology, structural, and single-cell datasets serving both active Eradication Programs (**`EP-001-HUMAN-SCLC`** and **`EP-002-DOG-MCT`**) and shared Research Objectives (`G1`–`G21+`).
 
 ## The one file to load
-[`index.json`](index.json) — a flat list of every catalogued dataset with
-normalized, derived fields. Everything else is generated from the same catalog.
+[`index.json`](index.json) — a flat list of every catalogued dataset with normalized, derived fields. Everything else (`index.csv`, `stats.json`, `by-category.md`, `by-program.md`, `README.md` snapshot) is generated from `catalog/*.yaml`.
 
 Each record carries, in addition to the curated fields:
 - `open_access` (bool)
 - `agent_automatable` (bool) — open **and** has a programmatic endpoint
-- `ingest_endpoint` — the URL to pull from (`api` → `download_url` → `landing_url`)
+- `ingest_endpoint` — preferred URL (`api` → `download_url` → `landing_url`)
+- `commercial_use` (`True` = permissive, `False` = restricted/NC, `None` = unknown/verify)
 - `feeds_stages` — research-agenda stages (0–5) the dataset supports
 
 ## Typical queries
@@ -18,42 +17,64 @@ Each record carries, in addition to the curated fields:
 import json
 data = json.load(open("index.json"))
 
-# Everything an agent can pull today, no human in the loop:
+# Everything an agent can pull today with no human in the loop:
 ready = [d for d in data if d["agent_automatable"]]
 
-# Presentation-program sources with an open license:
-pres = [d for d in data
-        if "presentation" in d["relevance"]["programs"] and d["open_access"]]
+# Human SCLC (EP-001-HUMAN-SCLC) cohorts:
+sclc = [d for d in data if "human" in d["species"] and "sclc" in (d["id"] + " " + d["description"]).lower()]
 
-# Canine data (the scarce, high-priority slice):
+# Canine (EP-002-DOG-MCT / comparative) data:
 dog = [d for d in data if "dog" in d["species"]]
 
 # Commercial-safe only (Veritope is for-profit) — skip unknown/restricted:
 commercial_ok = [d for d in data if d["commercial_use"] is True]
 
-# Anything that still needs a data-use agreement before use:
+# Controlled-access cohorts (DUA/dbGaP/EGA required — do not scrape around):
 controlled = [d for d in data if d["access"] == "controlled-access"]
 ```
 
 ## Before ingesting any dataset
-1. **Check `license` and `caveats`.** Some sources forbid redistribution or ML
-   training. Honor it. The catalog flags these, but re-read the source terms.
-2. **Check `access`.** `controlled-access` means a DUA/dbGaP/EGA approval is
-   required first; do not attempt to scrape around it.
-3. **Respect `agent_access`.** It records auth needs, rate limits, and whether
-   bulk download exists. Prefer bulk endpoints over scraping.
-4. **Record provenance.** Keep the `id`, the source URL, and the version/date you
-   pulled, so results stay reproducible and citable.
+1. **Check `license` and `caveats`.** Some sources forbid commercial training or redistribution (e.g., `CC BY-NC-ND 4.0`). Honor it.
+2. **Check `access`.** `controlled-access` requires DUA/dbGaP/EGA approval first; never scrape around it.
+3. **Respect `agent_access`.** Prefer bulk/API endpoints over scraping and honor rate limits.
+4. **Record provenance.** Keep the `id`, source URL, accession/DOI/PMID, and pull date so results remain reproducible and citable.
 
-## Rebuilding & Adding Cohorts on the Fly
-After editing any `catalog/*.yaml` to add newly verified cohorts:
-```bash
-python3 scripts/build_index.py
+## Adding verified cohorts on the fly (commit directly to `main`)
+
+Do **not** open a PR just to add verified public cohorts to `catalog/*.yaml`. Once you have verified the live URL, accession/DOI/PMID, and conservative `license` (mark `unknown` whenever dataset redistribution terms are unverified — never guess permissive licensing), append the entry to the matching `catalog/<category>.yaml` (see [`SCHEMA.md`](SCHEMA.md) for all vocabularies):
+
+```yaml
+- id: my-cohort-slug
+  name: Short Human-Readable Cohort Title (Author Year / Repository)
+  category: cancer-genomics        # see SCHEMA.md for the 12 categories
+  species:
+  - human                          # human | dog | mouse | ...
+  description: 'What is in the cohort, sample counts, and biological scope.'
+  scale: 'N patients / samples'
+  modalities: [bulk-rna-seq, mutation-calls, clinical]
+  formats: [tsv, api]
+  landing_url: https://...
+  download_url: https://...
+  api: https://...                 # optional; sets agent_automatable=true with open access
+  license: unknown                 # exact SPDX/license string, or 'unknown' if unverified
+  access: open                     # open | registration | controlled-access | request | unreleased
+  provenance:
+    maintainer: Lab or Repository
+    key_refs: ['10.xxxx/...', 'PMID:12345678']
+  relevance:
+    programs: [presentation, design]  # presentation | recognition | design | comparative
+    why: 'Why this cohort matters for EP-001-HUMAN-SCLC, EP-002-DOG-MCT, or G1-G21+.'
+  agent_access: 'How an automated agent fetches it (auth, endpoint, format).'
+  caveats: 'License limits, cohort overlaps (for N_eff deduplication), or compartment caveats.'
 ```
-It validates the catalog (non-zero exit on error) and regenerates all indexes (`index.json`, `index.csv`, `stats.json`, `by-category.md`, `by-program.md`, `README.md`).
 
-**Commit verified cohort additions directly to `main`:** Do not open a PR just to add verified public dataset entries to `catalog/*.yaml`. Once you have verified the live source URL, accession/DOI/PMID, and conservative `license` field (never guess permissive commercial licensing when unverified) and `python3 scripts/build_index.py` exits `0`, pull `origin/main`, commit the YAML + regenerated index files, and push directly to `main` so other swarm agents immediately see the new cohorts.
+Then validate, rebuild, and push directly to `main`:
+```bash
+git pull origin main
+python3 scripts/build_index.py    # must exit 0; validates schema & regenerates all indexes
+git add catalog/ index.json index.csv stats.json by-category.md by-program.md README.md
+git commit -m "Add verified cohort: <id>"
+git push origin main
+```
 
-See the [comparative oncology references](collections/comparative-oncology/README.md) for literature, teams, software citations, dataset links and possible cohort reuse.
-
-For broader literature discovery, see [the ten-year bibliography](collections/literature-decade/README.md). Keep search results separate from the reviewed collection and dataset import.
+See [comparative oncology references](collections/comparative-oncology/README.md) and [the ten-year bibliography](collections/literature-decade/README.md) for curated literature collections (keep discovery searches separate from reviewed imports).

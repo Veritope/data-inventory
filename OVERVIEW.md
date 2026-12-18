@@ -1,70 +1,53 @@
 # Making sense of the inventory
 
-This is the reading of the catalog: what we actually have, what to use first for
-each program, how the licensing lands for a for-profit company, and where the real
-gaps are. The numbers come from [`stats.json`](stats.json); the per-dataset detail
-is in [`index.json`](index.json). For programmatic use, start with [`AGENTS.md`](AGENTS.md).
+This is the curated guide to the catalog: what to use first for each Eradication Program and research track, how commercial licensing lands for a for-profit company, and where the confirmed public data gaps are. Live counts live in [`stats.json`](stats.json) and the auto-generated snapshot in [`README.md`](README.md); per-dataset detail is in [`index.json`](index.json). For programmatic access and adding newly verified cohorts directly to `main`, start with [`AGENTS.md`](AGENTS.md).
 
-The catalog holds **577 datasets** across 12 categories. 509 are open and
-automatable. It was assembled by reading the primary literature — the major
-reviews, benchmark papers, and resource papers — and extracting the datasets and
-accessions they released, then merging and deduplicating.
+## Start-here picks by active Eradication Program
 
-## How to read a program's data
+### Human Small Cell Lung Cancer (`EP-001-HUMAN-SCLC`)
+- **`chan-2021-sclc-scrna`** — HTAN MSK human SCLC single-cell atlas (21 SCLC + 24 LUAD + 4 normal lung, ~155k cells, 11 CELLxGENE `.h5ad` objects, **CC BY 4.0** commercial-safe); resolves tumor-intrinsic DLL3/SEZ6/B7-H3/MHC-I vs stromal/myeloid compartments.
+- **`sclc-ucologne-2015`** — George et al. *Nature* 2015 (120 WGS + 81 bulk RNA-seq, cBioPortal + GEO `GSE69091`; license unverified).
+- **`sclc-uc-2024`** — George et al. *Nature* 2024 (160 longitudinal pre-/post-therapy SCLC samples across 65 patients; note institutional overlap with `sclc-ucologne-2015` when computing `N_eff`).
+- **`asclc-msk-2024`** — Rekhtman et al. *Cancer Discov* 2024/2025 (31 atypical RB1/TP53-proficient SCLC; **CC BY-NC-ND 4.0 — non-commercial/no-derivatives**).
+- **Normal-tissue safety baselines:** **`gtex`**, **`hpa`** (Human Protein Atlas IHC), and **`hla-ligand-atlas`** (CC0 benign immunopeptidome).
 
-Each dataset is tagged with the Veritope program(s) it serves. The counts below
-are generous (a structure corpus serves both presentation and design), so the
-"start here" lists are hand-picked anchors, not the full tag set.
+### Canine Mast Cell Tumor & Comparative Oncology (`EP-002-DOG-MCT` / `G2-CANINE-DLA`)
+- **`icdc`** (and its studies), **`dog10k`**, **`canfam31`**/**`uu-cfam-gsd`**, **`ipd-mhc`** — canine reference and cohort backbone.
+- **`pxd074485`** — primary canine tumor immunopeptidomes that also map to human HLA records. (The ten-allele cell-line atlas **`canine-dla88-immunopeptidome-atlas`** awaits public release and license review.)
+- **`geo-gse238110-canine-osa-rnaseq`**, **`canine-sctcr-2024-prjna742469`**, **`catch-histology`** — canine tumor expression, TCR repertoire, and histopathology.
+
+## Start-here picks by shared research track
 
 ### Presentation — which peptides a tumor displays
-The spine is experimental immunopeptidomics (peptides eluted from MHC and read by
-mass spec), not predicted binding.
+The spine is experimental immunopeptidomics (peptides eluted from MHC and read by mass spec), not predicted binding.
 - **`iedb`**, **`cedar`** — curated epitopes and cancer epitopes (CC BY; bulk + API).
 - **`hla-ligand-atlas`** — benign/normal-tissue immunopeptidome, the self-filter (CC0).
-- **`systemhc-atlas`**, **`sarkizova-2020-monoallelic`**, **`abelin-2017-monoallelic`** — mono-allelic ligandomes that anchor allele-specific motifs.
-- **`mhcflurry2-training-data`**, **`bigmhc-training-data`**, **`netmhcpan41-training-set`** — ready-made model training/eval sets (mind licenses; see below).
-- **`pxd074485`** includes four primary canine tumors. The ten-allele cell-line atlas **`canine-dla88-immunopeptidome-atlas`** (JPST004683 / PXD079374) awaits public release and license review.
+- **`systemhc-atlas`**, **`sarkizova-2020-monoallelic`**, **`abelin-2017-monoallelic`** — mono-allelic ligandomes anchoring allele-specific motifs.
+- **`mhcflurry2-training-data`**, **`bigmhc-training-data`**, **`netmhcpan41-training-set`** — model training/eval sets (verify per-dataset licenses).
 
 ### Recognition — which displayed peptides a T cell engages
-- **`vdjdb`**, **`mcpas-tcr`**, **`iedb-tcr`** — curated TCR–epitope pairs (note `vdjdb` is CC BY-ND).
+- **`vdjdb`** (CC BY-ND), **`mcpas-tcr`**, **`iedb-tcr`** — curated TCR–epitope pairs.
 - **`10x-tcr-pmhc-dextramer`** — large paired specific/negative TCRs (CC BY, clean).
-- **`dash-2017-tcrdist`**, **`glanville-2017-gliph`** — the foundational paired-specificity sets.
+- **`dash-2017-tcrdist`**, **`glanville-2017-gliph`** — foundational paired-specificity sets.
 - **`tchard`** — aggregated TCR–pMHC (non-commercial).
 - Structure: **`stcrdab`**, **`tcr3d`**, **`atlas-tcr-pmhc`** (TCR–pMHC complexes + affinity).
-- Canine: **`canine-sctcr-2024-prjna742469`** — the only purpose-built dog TCR set; no epitope labels.
+- Canine: **`canine-sctcr-2024-prjna742469`** — purpose-built dog TCR set (no epitope labels).
 
 ### Design — engineering recognition against a verified target
 - **`rcsb-pdb`** (CC0) and **`alphafold-db`** (CC BY) — experimental + predicted structure ground truth.
-- **`uniref`**, **`bfd`**, **`esm-atlas`**, **`openproteinset`** — sequence/structure corpora for pretraining a representation.
-- **`stcrdab`**, **`tcr3d`**, **`hla3db`**, **`pandora-templates`** — pMHC/TCR–pMHC structural sets to build against.
-- **`skempi2`**, **`ab-bind`**, **`ppb-affinity`** — binding-affinity-on-mutation data for scoring designs.
-- **`oas`** — >1B antibody sequences, the binder-design precedent (CC BY).
-
-### Comparative (canine) — the starting setting
-- **`icdc`** (and its studies), **`dog10k`**, **`canfam31`**/**`uu-cfam-gsd`**, **`ipd-mhc`** — reference and cohort backbone.
-- **`pxd074485`** documents canine tumor peptides that also appear in human HLA records.
-- **`geo-gse238110-canine-osa-rnaseq`**, **`canine-sctcr-2024-prjna742469`**, **`catch-histology`** — tumor expression, TCR, and pathology.
+- **`uniref`**, **`bfd`**, **`esm-atlas`**, **`openproteinset`** — sequence/structure corpora.
+- **`stcrdab`**, **`tcr3d`**, **`hla3db`**, **`pandora-templates`** — pMHC/TCR–pMHC structural sets.
+- **`skempi2`**, **`ab-bind`**, **`ppb-affinity`** — binding-affinity-on-mutation data.
+- **`oas`** — >1B antibody sequences (CC BY).
 
 ## Licensing, for a for-profit company
-The catalog flags 182 datasets as commercially usable, 41 as restricted and 354
-as unverified. Check `commercial_use` and the source terms before ingestion.
+Always check `commercial_use` in [`index.json`](index.json) (live totals in [`stats.json`](stats.json)) and verify source terms before ingestion:
+- **Clean anchors (CC0 / CC BY / MIT / Apache):** PDB, AlphaFold DB, IEDB, CEDAR, MHCflurry, HLA Ligand Atlas, 10x dextramer data, OAS, UniRef, `chan-2021-sclc-scrna` (CELLxGENE).
+- **Restricted — do not train/redistribute commercially without checking:** `asclc-msk-2024` (CC BY-NC-ND), `vdjdb` (CC BY-ND), `tchard` (NC), `mhc-motif-atlas` (NC), `peptideatlas` (NC), `netmhcpan`/`mixmhcpred` (academic / separate commercial license), KEGG (paid), CIBERSORT/LM22 (NC), several spatial-pathology sets (PANDA, PanNuke, TIGER, BACH).
 
-- **Clean anchors (CC0 / CC BY / MIT / Apache):** PDB, AlphaFold DB, IEDB, CEDAR, MHCflurry, HLA Ligand Atlas, the 10x dextramer data, OAS, UniRef.
-- **Restricted — do not train/redistribute commercially without checking:** `vdjdb` (CC BY-ND), `tchard` (NC), `mhc-motif-atlas` (NC), `peptideatlas` (NC), `netmhcpan`/`mixmhcpred` (academic / separate commercial license), KEGG (paid), CIBERSORT/LM22 (NC), several spatial-pathology sets (PANDA, PanNuke, TIGER, BACH).
-
-## Data volume
-Measured at **~11.0 PB**, but that figure is dominated by one raw cryo-EM archive
-(`empiar`). Only 57 datasets publish a size; the large controlled-access genomics
-cohorts (TCGA/GDC et al., themselves petabyte-scale) do not, so this is a lower
-bound. See the README snapshot for the breakdown.
-
-## The gaps — where our own data generation matters most
-The crawl confirmed these are not oversights in the catalog; the data does not exist publicly.
-1. **Canine presentation is DLA-88 only.** No other class I locus, no class II at scale. One tumor immunopeptidome atlas, period.
-2. **No epitope-labelled canine TCRs.** There is no dog VDJdb/McPAS; only unlabeled repertoires and one small paired single-cell set.
-3. **No DLA allele-frequency or breed-level typing resource**, and no IMGT-grade canine germline V(D)J for the recognition arm.
-4. **Reference fragmentation:** canine data is split across CanFam3.1 / CanFam4 / ROS_Cfam / Tasha assemblies; a pipeline must pin one and lift over.
-
-These four are the strongest case for Veritope generating its own canine presentation
-and recognition data — the models have a rich human substrate to learn from and a
-thin canine one to be measured against.
+## Confirmed public data gaps
+1. **Canine presentation is DLA-88 only.** No other class I locus, no class II at scale.
+2. **No epitope-labelled canine TCRs.** No dog VDJdb/McPAS; only unlabeled repertoires and one small paired single-cell set.
+3. **No DLA breed allele-frequency resource** and no IMGT-grade canine germline V(D)J.
+4. **Canine reference fragmentation:** split across CanFam3.1 / CanFam4 / ROS_Cfam / Tasha assemblies; pipelines must pin one and lift over.
+5. **Human SCLC paired longitudinal single-cell & tumor-intrinsic immunopeptidomics:** bulk SCLC cohorts confound tumor vs stromal MHC-I; expanding single-cell and primary MS-eluted SCLC cohorts in `catalog/` directly unblocks `EP-001-HUMAN-SCLC`.
