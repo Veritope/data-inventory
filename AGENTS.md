@@ -45,12 +45,14 @@ controlled = [d for d in data if d["access"] == "controlled-access"]
 4. **Record provenance.** Keep the `id`, the source URL, and the version/date you
    pulled, so results stay reproducible and citable.
 
-## Rebuilding
-After editing any `catalog/*.yaml`:
+## Rebuilding & Adding Cohorts on the Fly
+After editing any `catalog/*.yaml` to add newly verified cohorts:
 ```bash
 python3 scripts/build_index.py
 ```
-It validates the catalog (non-zero exit on error) and regenerates all indexes.
+It validates the catalog (non-zero exit on error) and regenerates all indexes (`index.json`, `index.csv`, `stats.json`, `by-category.md`, `by-program.md`, `README.md`).
+
+**Commit verified cohort additions directly to `main`:** Do not open a PR just to add verified public dataset entries to `catalog/*.yaml`. Once you have verified the live source URL, accession/DOI/PMID, and conservative `license` field (never guess permissive commercial licensing when unverified) and `python3 scripts/build_index.py` exits `0`, pull `origin/main`, commit the YAML + regenerated index files, and push directly to `main` so other swarm agents immediately see the new cohorts.
 
 See the [comparative oncology references](collections/comparative-oncology/README.md) for literature, teams, software citations, dataset links and possible cohort reuse.
 
