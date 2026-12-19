@@ -10833,6 +10833,54 @@
     "commercial_use": null
   },
   {
+    "id": "in-silico-human-surfaceome-surfy",
+    "name": "In Silico Human Surfaceome Atlas (SURFY / Wollscheid Lab, ETH Zurich)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Machine-learning and mass-spectrometry-anchored catalog of 2,886 human cell-surface proteins (SURFY) with topology, extracellular domain features, and quantitative surfaceome annotations across human cancer and healthy tissues.",
+    "scale": "2,886 predicted human surface proteins with extracellular topology",
+    "modalities": [
+      "proteomics",
+      "surfaceome",
+      "healthy-baseline"
+    ],
+    "formats": [
+      "csv",
+      "xlsx",
+      "web"
+    ],
+    "landing_url": "https://wlab.ethz.ch/surfaceome/",
+    "download_url": "https://wlab.ethz.ch/surfaceome/table_S3_surfaceome.xlsx",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Wollscheid Lab (ETH Zurich)",
+      "key_refs": [
+        "10.1073/pnas.1808790115",
+        "PMID:30373828"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Anchors cell-surface topology and receptor availability for pkpd-tmdd-synapse-ro-sim, G22-CONDITIONAL-TME-ACTIVATION, and G25-DE-RISKED-NOVEL-TARGET-DISCOVERY (human_only)."
+    },
+    "agent_access": "Direct open HTTPS download of supplementary surfaceome tables from ETH Zurich.",
+    "caveats": "Human-only surfaceome; license not explicitly stated as SPDX so marked unknown pending verification.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://wlab.ethz.ch/surfaceome/table_S3_surfaceome.xlsx",
+    "commercial_use": null
+  },
+  {
     "id": "jiang-proteome-map",
     "name": "A Quantitative Proteome Map of the Human Body (GTEx proteome)",
     "category": "healthy-baseline",
@@ -16606,6 +16654,102 @@
     "commercial_use": true
   },
   {
+    "id": "chembl-bioactivity-database",
+    "name": "ChEMBL Bioactivity and Drug-Mechanism Database (EMBL-EBI)",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse",
+      "dog"
+    ],
+    "description": "Manually curated bioactivity database of bioactive molecules with drug-like properties, including quantitative IC50/Ki/Kd binding and functional selectivity measurements across isoforms, mechanisms of action, and clinical development phases.",
+    "scale": ">2.4M compounds and >20M bioactivity measurements",
+    "modalities": [
+      "bioactivity",
+      "binding-assay",
+      "pk-pd",
+      "clinical"
+    ],
+    "formats": [
+      "json",
+      "api",
+      "sqlite"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/chembl/",
+    "api": "https://www.ebi.ac.uk/chembl/api/data/",
+    "license": "CC-BY-SA-3.0",
+    "license_url": "https://chembl.gitbook.io/chembl-interface-documentation/about#data-licensing",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI",
+      "key_refs": [
+        "10.1093/nar/gkad1004",
+        "PMID:37933841"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Supplies quantitative isoform-selectivity ratios, Kd/IC50 affinities, and drug-mechanism annotations for pkpd-tmdd-synapse-ro-sim, clinical-landscape-benchmark, and Spec 0032."
+    },
+    "agent_access": "Open REST API and bulk SQLite/PostgreSQL dumps; no authentication required.",
+    "caveats": "CC-BY-SA-3.0 share-alike license applies to redistributed derived databases; verify assay cell-type and species tags before pooling across organisms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/chembl/api/data/",
+    "commercial_use": null
+  },
+  {
+    "id": "clinicaltrials-gov-v2",
+    "name": "ClinicalTrials.gov REST API v2 (NLM/NIH)",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Official structured registry and results database of interventional and observational clinical studies worldwide, including oncology trial phases, eligibility, dosing arms, enrollment, primary/secondary outcomes (ORR, PFS, OS), adverse events, and termination reasons.",
+    "scale": ">500,000 registered clinical studies with full JSON API v2 access",
+    "modalities": [
+      "clinical",
+      "trial-outcomes",
+      "safety"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/data-api/api",
+    "api": "https://clinicaltrials.gov/api/v2/studies",
+    "license": "Public Domain",
+    "access": "open",
+    "provenance": {
+      "maintainer": "U.S. National Library of Medicine (NIH)",
+      "key_refs": [
+        "10.1056/NEJMsa1200223"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation",
+        "recognition"
+      ],
+      "why": "Provides a live TechAtlas-style competitive clinical-trial and failure-mode feed for clinical-landscape-benchmark, EP-001-HUMAN-SCLC, and Spec 0032 blinded clinical-outcome calibration."
+    },
+    "agent_access": "Open unauthenticated REST API v2 returning paginated JSON; honor NLM rate limits.",
+    "caveats": "Human clinical registry only (never conflate with canine clinical trials); not all completed or terminated studies post full quantitative results tables.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies",
+    "commercial_use": true
+  },
+  {
     "id": "colabfolddb",
     "name": "ColabFoldDB",
     "category": "reference",
@@ -18278,6 +18422,55 @@
     ],
     "ingest_endpoint": "https://imp.science.unimelb.edu.au/kir/",
     "commercial_use": true
+  },
+  {
+    "id": "merops-peptidase-database",
+    "name": "MEROPS Peptidase and Protease Substrate-Cleavage Database (EMBL-EBI)",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse",
+      "dog"
+    ],
+    "description": "Curated reference catalog of peptidases (proteases), protease inhibitors, and experimentally verified substrate cleavage sites across clans and families, including tumor-enriched proteases (ST14/matriptase, PLAU/uPA, MMP2/9/14, CTSB/L).",
+    "scale": ">5,000 peptidase identifiers and >80,000 curated substrate cleavage sites",
+    "modalities": [
+      "protease-cleavage",
+      "substrate-specificity",
+      "proteomics"
+    ],
+    "formats": [
+      "tsv",
+      "sql",
+      "web"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/merops/",
+    "download_url": "https://ftp.ebi.ac.uk/pub/databases/merops/current_release/",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI",
+      "key_refs": [
+        "10.1093/nar/gkx1134",
+        "PMID:29145643"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Powers G22-CONDITIONAL-TME-ACTIVATION and tme-protease-unmasking-sim by grounding tumor-vs-normal protease cleavage specificity and peripheral mask-leakage bounds for masked T-cell engagers and conditionally active ADCs."
+    },
+    "agent_access": "Open HTTPS/FTP bulk release downloads at EMBL-EBI without login.",
+    "caveats": "Verify exact redistribution/commercial terms on EMBL-EBI MEROPS release notes before redistribution; substrate cleavage assays span in vitro and cellular contexts.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://ftp.ebi.ac.uk/pub/databases/merops/current_release/",
+    "commercial_use": null
   },
   {
     "id": "metaclust",
