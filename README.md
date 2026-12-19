@@ -1,5 +1,7 @@
 # Veritope data inventory
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 An open, versioned catalog of the public datasets relevant to Veritope's work:
 tumor-antigen **presentation**, T-cell **recognition**, protein **design**, and
 **comparative oncology** serving both active Eradication Programs
@@ -95,3 +97,8 @@ most.
 See the [comparative oncology references](collections/comparative-oncology/README.md) for literature, teams, software citations, dataset links and possible cohort reuse.
 
 [Ten-year literature search](collections/literature-decade/README.md) provides publication-time teams, reported tools and dataset references with evidence locations, access checks and bibliographic export.
+
+## License
+
+Veritope's catalog metadata, scripts, generated indexes, documentation, and curated collection files in this repository are licensed under the [MIT + NO CLAUDE License (`MITNC-1.0`, `LicenseRef-MITNC-1.0`)](LICENSE). This license does not cover the external third-party datasets catalogued here; each dataset remains governed by its own license and access terms recorded in the catalog.
+
