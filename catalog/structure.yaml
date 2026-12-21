@@ -2775,3 +2775,51 @@
     Raybould et al. 2020. Small, curated set (clinical molecules only), not a repertoire corpus.
 
     '
+
+- id: cycpeptmpdb-4d
+  name: CycPeptMPDB-4D Multi-Solvent Cyclic Peptide Conformational Ensembles
+  category: structure
+  species:
+  - human
+  description: 'Large-scale structural dynamics dataset extending CycPeptMPDB with atomistic molecular dynamics trajectories and 3D conformational ensembles for 5,160 structurally diverse cyclic peptides simulated in both explicit water and hexane environments to capture chameleonic membrane-crossing conformations.'
+  scale: '5,160 cyclic peptides with water + hexane MD conformational ensembles and physics descriptors'
+  modalities: [structure, molecular-dynamics, membrane-permeability]
+  formats: [csv, sdf, pdb, api]
+  landing_url: https://zenodo.org/records/18754430
+  download_url: https://zenodo.org/api/records/18754430
+  api: https://zenodo.org/api/records/18754430
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: CycPeptMPDB-4D Authors (Zenodo)
+    key_refs: ['10.5281/zenodo.18754430']
+  accessions: ['10.5281/zenodo.18754430']
+  last_updated: '2026-02-24'
+  relevance:
+    programs: [design]
+    why: 'Directly powers Scale 1-2 intracellular cyclic/stapled peptide membrane-permeability and chameleonic-conformation modeling (Parabilis Helicon-style intracellular PPI modalities) where 2D small-molecule descriptors fail.'
+  agent_access: 'Open Zenodo REST API and direct file download; no authentication required.'
+  caveats: 'Covers passive lipid-bilayer crossing (water/hexane); does not directly measure endosomal escape efficiency (which still requires CAPA / split-luciferase cytosolic assays).'
+
+- id: protac-db
+  name: PROTAC-DB 3.0 / 4.0 Targeted Protein Degradation Knowledgebase
+  category: structure
+  species:
+  - human
+  description: 'Open web knowledgebase for targeted protein degradation integrating >6,111 PROTACs, 569 target warheads, 2,753 linkers, 107 E3 ligase ligands, 959 target-PROTAC-E3 ternary complex structures (crystal + predicted), quantitative DC50/cellular degradation data, cell permeability, and pharmacokinetic parameters.'
+  scale: '>6,111 PROTACs, 959 ternary complex 3D structures, 1,308 DC50 entries, 145 PK profiles'
+  modalities: [structure, ternary-complex, bioactivity, pk-pd]
+  formats: [csv, sdf, pdb]
+  landing_url: https://cadd.zju.edu.cn/protacdb/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Zhejiang University (Tingjun Hou Lab)
+    key_refs: ['10.1093/nar/gkae768', '10.1093/nar/gkag1098', 'PMID:39225044']
+  last_updated: '2026'
+  relevance:
+    programs: [design]
+    why: 'Closes our blind spot in targeted protein degradation (PROTACs / molecular glues): provides ground-truth POI-degrader-E3 ternary complex geometries, DC50, and permeability benchmarks for Boltz-2 / AlphaFold 3 ternary-complex co-folding and Scale 3 catalytic-degradation ODE modeling.'
+  agent_access: 'Open web portal with downloadable CSV/SDF/PDB tables; no auth required.'
+  caveats: 'Website does not state an explicit SPDX redistribution license (marked unknown; verify terms before commercial redistribution). Mixes crystal and predicted ternary structures; filter by experimental vs predicted.'

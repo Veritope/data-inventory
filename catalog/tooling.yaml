@@ -1943,3 +1943,28 @@
     version.
 
     '
+
+- id: fda-cipa-cardiac-ion-channels
+  name: FDA CiPA Multi-Channel Cardiac Safety Model & Validation Dataset
+  category: tooling
+  species:
+  - human
+  description: 'Official FDA Comprehensive in vitro Proarrhythmia Assay (CiPA) open-source in-silico ventricular myocyte action-potential simulator (modified O-Hara-Rudy model) and validation dataset integrating multi-channel cardiac ion channel block (hERG/IKr, Nav1.5 peak/late, Cav1.2) to predict Torsades de Pointes arrhythmia risk.'
+  scale: '28 FDA CiPA training/validation drugs with multi-channel IC50/Hill dynamics + open-source R/C simulator'
+  modalities: [cardiac-electrophysiology, ion-channel-safety, mechanistic-model]
+  formats: [csv, r, c]
+  landing_url: https://github.com/FDA/CiPA
+  download_url: https://api.github.com/repos/FDA/CiPA
+  api: https://api.github.com/repos/FDA/CiPA
+  license: GPL-3.0
+  license_url: https://github.com/FDA/CiPA/blob/master/LICENSE
+  access: open
+  provenance:
+    maintainer: US Food and Drug Administration (CDER / CiPA Initiative)
+    key_refs: ['10.1002/cpt.1184', 'PMID:29873072']
+  last_updated: '2025'
+  relevance:
+    programs: [design]
+    why: 'Upgrades cardiac safety beyond single-channel hERG screening (reducing false positives where Nav1.5/Cav1.2 block offsets hERG block) for Scale 2-3 organ-toxicity simulation.'
+  agent_access: 'Public GitHub repository and API; no auth required.'
+  caveats: 'GPL-3.0 copyleft license on simulator code (use as external tool or clean-room implement published O-Hara-Rudy equations if embedding in non-GPL commercial code).'

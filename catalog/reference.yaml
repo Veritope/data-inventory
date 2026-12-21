@@ -3849,3 +3849,102 @@
     why: 'Supplies quantitative isoform-selectivity ratios, Kd/IC50 affinities, and drug-mechanism annotations for pkpd-tmdd-synapse-ro-sim, clinical-landscape-benchmark, and Spec 0032.'
   agent_access: 'Open REST API and bulk SQLite/PostgreSQL dumps; no authentication required.'
   caveats: 'CC-BY-SA-3.0 share-alike license applies to redistributed derived databases; verify assay cell-type and species tags before pooling across organisms.'
+
+- id: pk-db-human-pk
+  name: PK-DB Open Human Pharmacokinetics Database
+  category: reference
+  species:
+  - human
+  description: 'Open, curated pharmacokinetics database containing structured human clinical PK studies, time-concentration curves, dosing regimens, and measured PK parameters (CL, Vd, half-life, AUC, Cmax, bioavailability, and patient covariates) accessible via a live REST API.'
+  scale: 'Hundreds of curated clinical PK studies with structured dosing and concentration-time curves'
+  modalities: [pk-pd, clinical, pharmacology]
+  formats: [json, api]
+  landing_url: https://pk-db.com/
+  api: https://pk-db.com/api/v1/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Systems Medicine of the Liver Group (Humboldt-Universitaet zu Berlin)
+    key_refs: ['10.1093/nar/gkaa845', 'PMID:33045750']
+  last_updated: '2026'
+  relevance:
+    programs: [design]
+    why: 'Directly addresses logged Veritope capability gap ed7d20f5 (real measured human unbound PK/clearance/half-life feed) to calibrate and validate Scale 2 ADME predictions and Scale 3 VirtualBodyODE human exposure trajectories.'
+  agent_access: 'Open REST API at https://pk-db.com/api/v1/ returning paginated JSON; no authentication required for public studies.'
+  caveats: 'Dataset-level commercial redistribution terms are not uniformly SPDX-tagged across all curated studies (marked unknown; verify before commercial redistribution). Oncology coverage is partial and must be supplemented with FDA NDA clinical pharmacology reviews.'
+
+- id: bindingdb-affinities
+  name: BindingDB Measured Protein-Ligand Binding Affinities
+  category: reference
+  species:
+  - human
+  - mouse
+  description: 'Public web-accessible database of experimentally measured binding affinities (Ki, Kd, IC50, EC50) focusing on drug-target protein interactions with small drug-like molecules, extracted from medicinal chemistry literature and US patents.'
+  scale: '>2.8M binding measurements across >1.2M compounds and >9,000 protein targets'
+  modalities: [binding-assay, bioactivity]
+  formats: [tsv, sdf, api]
+  landing_url: https://www.bindingdb.org/rwd/bind/index.jsp
+  download_url: https://www.bindingdb.org/rwd/bind/chemsearch/marvin/Download.jsp
+  license: unknown
+  access: open
+  provenance:
+    maintainer: UC San Diego Skaggs School of Pharmacy (Michael Gilson Lab)
+    key_refs: ['10.1093/nar/gkad1089', 'PMID:38015403']
+  last_updated: '2026'
+  relevance:
+    programs: [design]
+    why: 'Expands experimental Kd/Ki training and validation ground truth beyond ChEMBL for Scale 1 Boltz-2 3D affinity calibration and off-target safety-panel benchmarking.'
+  agent_access: 'Direct bulk TSV/SDF downloads and REST web services; no auth required.'
+  caveats: 'Underlying data aggregates patent and literature records with mixed terms (marked unknown conservatively; check BindingDB CC-BY/terms notice per release). Deduplicate against ChEMBL before benchmarking.'
+
+- id: pangolin-genome-wide-splicing
+  name: Pangolin Precomputed Genome-Wide SNV RNA Splicing Scores
+  category: reference
+  species:
+  - human
+  description: 'Genome-wide precomputed tissue-specific RNA splice-site gain and loss predictions from Pangolin for all possible single-nucleotide variants across human protein-coding genes, enabling rapid identification of non-coding and synonymous splicing-disruptive resistance or neoantigen-generating mutations.'
+  scale: 'Genome-wide human protein-coding SNVs (hg38)'
+  modalities: [genomics, rna-splicing, variant-effect]
+  formats: [tsv, vcf, api]
+  landing_url: https://zenodo.org/records/15649338
+  download_url: https://zenodo.org/api/records/15649338
+  api: https://zenodo.org/api/records/15649338
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Gagneur Lab / Pangolin Authors (Zenodo)
+    key_refs: ['10.5281/zenodo.15649338', '10.1186/s13059-022-02664-4']
+  accessions: ['10.5281/zenodo.15649338']
+  last_updated: '2025'
+  relevance:
+    programs: [presentation, design]
+    why: 'Closes the DNA-to-RNA splicing layer in our multi-scale simulation stack: predicts exon-skipping target loss (e.g., CD19/EGFR/MET exon-14) and tumor-specific cryptic splice neoantigens for G25 and EP-001.'
+  agent_access: 'Open Zenodo REST API and direct bulk download; no auth required.'
+  caveats: 'Precomputed SNVs only (indels require running Pangolin or AbSplice2 directly); tissue predictions cover 4 canonical organs and should be cross-checked with tumor RNA-seq.'
+
+- id: absplice2-dna-hg38
+  name: AbSplice2-DNA Genome-Wide Aberrant Splicing Predictions (hg38)
+  category: reference
+  species:
+  - human
+  description: 'Genome-wide aberrant RNA splicing probability predictions across human tissues combining Pangolin, MMSplice, and tissue-specific SpliceMaps trained on GTEx FRASER2 splicing outliers.'
+  scale: 'Genome-wide hg38 protein-coding SNVs across GTEx human tissues'
+  modalities: [genomics, rna-splicing, variant-effect]
+  formats: [tsv, parquet, api]
+  landing_url: https://zenodo.org/records/15644548
+  download_url: https://zenodo.org/api/records/15644548
+  api: https://zenodo.org/api/records/15644548
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Gagneur Lab (Technical University of Munich, Zenodo)
+    key_refs: ['10.5281/zenodo.15644548', '10.1101/2025.07.16.665183']
+  accessions: ['10.5281/zenodo.15644548']
+  last_updated: '2026-01-12'
+  relevance:
+    programs: [presentation, design]
+    why: 'Quantifies tissue-specific aberrant splicing impact of tumor mutations and normal-organ isoform safety for Scale 0 DNA/RNA target-escape and G25 cryptic-isoform discovery.'
+  agent_access: 'Open Zenodo REST API and direct file download; no auth required.'
+  caveats: 'Trained on normal GTEx organ SpliceMaps; tumor-specific splicing factor mutations (SF3B1, U2AF1, SRSF2) can create additional cryptic junctions not present in normal tissue.'

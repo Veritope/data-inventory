@@ -8898,6 +8898,52 @@
     "commercial_use": null
   },
   {
+    "id": "depmap-prism-repurposing",
+    "name": "Broad Institute PRISM Cancer Cell-Line Drug Viability Screen",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "High-throughput barcoded cancer cell-line drug viability and dose-response screen profiling thousands of oncology and non-oncology drugs across ~900 human cancer cell lines linked to DepMap multi-omics (mutation, copy number, RNA-seq, CRISPR).",
+    "scale": ">4,500 compounds screened across ~500-900 human cancer cell lines with primary + secondary dose-response curves",
+    "modalities": [
+      "drug-sensitivity",
+      "cell-viability",
+      "dose-response"
+    ],
+    "formats": [
+      "csv"
+    ],
+    "landing_url": "https://depmap.org/repurposing/",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Broad Institute of MIT and Harvard (DepMap / PRISM Lab)",
+      "key_refs": [
+        "10.1038/s43018-019-0018-6",
+        "PMID:32613204"
+      ]
+    },
+    "last_updated": "2025",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Supplies the missing empirical cellular kill-curve bridge (IC50/AUC across molecularly profiled human cancer lines) linking Scale 1 binding affinity to Scale 3-5 VirtualBodyODE cellular efficacy and resistance biomarkers."
+    },
+    "agent_access": "Open DepMap portal download (primary/secondary screen CSVs via Figshare/DepMap releases); portal web pages may require browser bot check, prefer Figshare direct API downloads.",
+    "caveats": "DepMap terms vary by release (CC-BY-4.0 on several Figshare drops, portal terms restrict some uses; marked unknown conservatively). 2D monolayer viability lacks immune, stromal, and PK/PD context.",
+    "agent_automatable": false,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://depmap.org/repurposing/",
+    "commercial_use": null
+  },
+  {
     "id": "flab",
     "name": "FLAb — Fitness Landscapes for Antibodies (developability benchmark)",
     "category": "functional-assay",
@@ -16054,6 +16100,59 @@
     "commercial_use": true
   },
   {
+    "id": "absplice2-dna-hg38",
+    "name": "AbSplice2-DNA Genome-Wide Aberrant Splicing Predictions (hg38)",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Genome-wide aberrant RNA splicing probability predictions across human tissues combining Pangolin, MMSplice, and tissue-specific SpliceMaps trained on GTEx FRASER2 splicing outliers.",
+    "scale": "Genome-wide hg38 protein-coding SNVs across GTEx human tissues",
+    "modalities": [
+      "genomics",
+      "rna-splicing",
+      "variant-effect"
+    ],
+    "formats": [
+      "tsv",
+      "parquet",
+      "api"
+    ],
+    "landing_url": "https://zenodo.org/records/15644548",
+    "download_url": "https://zenodo.org/api/records/15644548",
+    "api": "https://zenodo.org/api/records/15644548",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Gagneur Lab (Technical University of Munich, Zenodo)",
+      "key_refs": [
+        "10.5281/zenodo.15644548",
+        "10.1101/2025.07.16.665183"
+      ]
+    },
+    "accessions": [
+      "10.5281/zenodo.15644548"
+    ],
+    "last_updated": "2026-01-12",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Quantifies tissue-specific aberrant splicing impact of tumor mutations and normal-organ isoform safety for Scale 0 DNA/RNA target-escape and G25 cryptic-isoform discovery."
+    },
+    "agent_access": "Open Zenodo REST API and direct file download; no auth required.",
+    "caveats": "Trained on normal GTEx organ SpliceMaps; tumor-specific splicing factor mutations (SF3B1, U2AF1, SRSF2) can create additional cryptic junctions not present in normal tissue.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/15644548",
+    "commercial_use": true
+  },
+  {
     "id": "afnd",
     "name": "Allele Frequency Net Database (AFND)",
     "category": "reference",
@@ -16242,6 +16341,53 @@
     ],
     "ingest_endpoint": "https://bfd.mmseqs.com/bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt.tar.gz",
     "commercial_use": true
+  },
+  {
+    "id": "bindingdb-affinities",
+    "name": "BindingDB Measured Protein-Ligand Binding Affinities",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Public web-accessible database of experimentally measured binding affinities (Ki, Kd, IC50, EC50) focusing on drug-target protein interactions with small drug-like molecules, extracted from medicinal chemistry literature and US patents.",
+    "scale": ">2.8M binding measurements across >1.2M compounds and >9,000 protein targets",
+    "modalities": [
+      "binding-assay",
+      "bioactivity"
+    ],
+    "formats": [
+      "tsv",
+      "sdf",
+      "api"
+    ],
+    "landing_url": "https://www.bindingdb.org/rwd/bind/index.jsp",
+    "download_url": "https://www.bindingdb.org/rwd/bind/chemsearch/marvin/Download.jsp",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "UC San Diego Skaggs School of Pharmacy (Michael Gilson Lab)",
+      "key_refs": [
+        "10.1093/nar/gkad1089",
+        "PMID:38015403"
+      ]
+    },
+    "last_updated": "2026",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Expands experimental Kd/Ki training and validation ground truth beyond ChEMBL for Scale 1 Boltz-2 3D affinity calibration and off-target safety-panel benchmarking."
+    },
+    "agent_access": "Direct bulk TSV/SDF downloads and REST web services; no auth required.",
+    "caveats": "Underlying data aggregates patent and literature records with mixed terms (marked unknown conservatively; check BindingDB CC-BY/terms notice per release). Deduplicate against ChEMBL before benchmarking.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://www.bindingdb.org/rwd/bind/chemsearch/marvin/Download.jsp",
+    "commercial_use": null
   },
   {
     "id": "biogrid",
@@ -19124,6 +19270,59 @@
     "commercial_use": true
   },
   {
+    "id": "pangolin-genome-wide-splicing",
+    "name": "Pangolin Precomputed Genome-Wide SNV RNA Splicing Scores",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Genome-wide precomputed tissue-specific RNA splice-site gain and loss predictions from Pangolin for all possible single-nucleotide variants across human protein-coding genes, enabling rapid identification of non-coding and synonymous splicing-disruptive resistance or neoantigen-generating mutations.",
+    "scale": "Genome-wide human protein-coding SNVs (hg38)",
+    "modalities": [
+      "genomics",
+      "rna-splicing",
+      "variant-effect"
+    ],
+    "formats": [
+      "tsv",
+      "vcf",
+      "api"
+    ],
+    "landing_url": "https://zenodo.org/records/15649338",
+    "download_url": "https://zenodo.org/api/records/15649338",
+    "api": "https://zenodo.org/api/records/15649338",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Gagneur Lab / Pangolin Authors (Zenodo)",
+      "key_refs": [
+        "10.5281/zenodo.15649338",
+        "10.1186/s13059-022-02664-4"
+      ]
+    },
+    "accessions": [
+      "10.5281/zenodo.15649338"
+    ],
+    "last_updated": "2025",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Closes the DNA-to-RNA splicing layer in our multi-scale simulation stack: predicts exon-skipping target loss (e.g., CD19/EGFR/MET exon-14) and tumor-specific cryptic splice neoantigens for G25 and EP-001."
+    },
+    "agent_access": "Open Zenodo REST API and direct bulk download; no auth required.",
+    "caveats": "Precomputed SNVs only (indels require running Pangolin or AbSplice2 directly); tissue predictions cover 4 canonical organs and should be cross-checked with tumor RNA-seq.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/15649338",
+    "commercial_use": true
+  },
+  {
     "id": "panther",
     "name": "PANTHER (Protein ANalysis THrough Evolutionary Relationships)",
     "category": "reference",
@@ -19229,6 +19428,52 @@
     ],
     "ingest_endpoint": "https://ftp.ebi.ac.uk/pub/databases/Pfam/",
     "commercial_use": true
+  },
+  {
+    "id": "pk-db-human-pk",
+    "name": "PK-DB Open Human Pharmacokinetics Database",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Open, curated pharmacokinetics database containing structured human clinical PK studies, time-concentration curves, dosing regimens, and measured PK parameters (CL, Vd, half-life, AUC, Cmax, bioavailability, and patient covariates) accessible via a live REST API.",
+    "scale": "Hundreds of curated clinical PK studies with structured dosing and concentration-time curves",
+    "modalities": [
+      "pk-pd",
+      "clinical",
+      "pharmacology"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://pk-db.com/",
+    "api": "https://pk-db.com/api/v1/",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Systems Medicine of the Liver Group (Humboldt-Universitaet zu Berlin)",
+      "key_refs": [
+        "10.1093/nar/gkaa845",
+        "PMID:33045750"
+      ]
+    },
+    "last_updated": "2026",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Directly addresses logged Veritope capability gap ed7d20f5 (real measured human unbound PK/clearance/half-life feed) to calibrate and validate Scale 2 ADME predictions and Scale 3 VirtualBodyODE human exposure trajectories."
+    },
+    "agent_access": "Open REST API at https://pk-db.com/api/v1/ returning paginated JSON; no authentication required for public studies.",
+    "caveats": "Dataset-level commercial redistribution terms are not uniformly SPDX-tagged across all curated studies (marked unknown; verify before commercial redistribution). Oncology coverage is partial and must be supplemented with FDA NDA clinical pharmacology reviews.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://pk-db.com/api/v1/",
+    "commercial_use": null
   },
   {
     "id": "plabdab",
@@ -23887,6 +24132,60 @@
     "commercial_use": false
   },
   {
+    "id": "cycpeptmpdb-4d",
+    "name": "CycPeptMPDB-4D Multi-Solvent Cyclic Peptide Conformational Ensembles",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Large-scale structural dynamics dataset extending CycPeptMPDB with atomistic molecular dynamics trajectories and 3D conformational ensembles for 5,160 structurally diverse cyclic peptides simulated in both explicit water and hexane environments to capture chameleonic membrane-crossing conformations.",
+    "scale": "5,160 cyclic peptides with water + hexane MD conformational ensembles and physics descriptors",
+    "modalities": [
+      "structure",
+      "molecular-dynamics",
+      "membrane-permeability"
+    ],
+    "formats": [
+      "csv",
+      "sdf",
+      "pdb",
+      "api"
+    ],
+    "landing_url": "https://zenodo.org/records/18754430",
+    "download_url": "https://zenodo.org/api/records/18754430",
+    "api": "https://zenodo.org/api/records/18754430",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "CycPeptMPDB-4D Authors (Zenodo)",
+      "key_refs": [
+        "10.5281/zenodo.18754430"
+      ]
+    },
+    "accessions": [
+      "10.5281/zenodo.18754430"
+    ],
+    "last_updated": "2026-02-24",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Directly powers Scale 1-2 intracellular cyclic/stapled peptide membrane-permeability and chameleonic-conformation modeling (Parabilis Helicon-style intracellular PPI modalities) where 2D small-molecule descriptors fail."
+    },
+    "agent_access": "Open Zenodo REST API and direct file download; no authentication required.",
+    "caveats": "Covers passive lipid-bilayer crossing (water/hexane); does not directly measure endosomal escape efficiency (which still requires CAPA / split-luciferase cytosolic assays).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/18754430",
+    "commercial_use": true
+  },
+  {
     "id": "dbaasp",
     "name": "DBAASP (Database of Antimicrobial Activity and Structure of Peptides)",
     "category": "structure",
@@ -25306,6 +25605,56 @@
     ],
     "ingest_endpoint": "https://bioinfo.dcc.ufmg.br/propedia2/",
     "commercial_use": true
+  },
+  {
+    "id": "protac-db",
+    "name": "PROTAC-DB 3.0 / 4.0 Targeted Protein Degradation Knowledgebase",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Open web knowledgebase for targeted protein degradation integrating >6,111 PROTACs, 569 target warheads, 2,753 linkers, 107 E3 ligase ligands, 959 target-PROTAC-E3 ternary complex structures (crystal + predicted), quantitative DC50/cellular degradation data, cell permeability, and pharmacokinetic parameters.",
+    "scale": ">6,111 PROTACs, 959 ternary complex 3D structures, 1,308 DC50 entries, 145 PK profiles",
+    "modalities": [
+      "structure",
+      "ternary-complex",
+      "bioactivity",
+      "pk-pd"
+    ],
+    "formats": [
+      "csv",
+      "sdf",
+      "pdb"
+    ],
+    "landing_url": "https://cadd.zju.edu.cn/protacdb/",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Zhejiang University (Tingjun Hou Lab)",
+      "key_refs": [
+        "10.1093/nar/gkae768",
+        "10.1093/nar/gkag1098",
+        "PMID:39225044"
+      ]
+    },
+    "last_updated": "2026",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Closes our blind spot in targeted protein degradation (PROTACs / molecular glues): provides ground-truth POI-degrader-E3 ternary complex geometries, DC50, and permeability benchmarks for Boltz-2 / AlphaFold 3 ternary-complex co-folding and Scale 3 catalytic-degradation ODE modeling."
+    },
+    "agent_access": "Open web portal with downloadable CSV/SDF/PDB tables; no auth required.",
+    "caveats": "Website does not state an explicit SPDX redistribution license (marked unknown; verify terms before commercial redistribution). Mixes crystal and predicted ternary structures; filter by experimental vs predicted.",
+    "agent_automatable": false,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://cadd.zju.edu.cn/protacdb/",
+    "commercial_use": null
   },
   {
     "id": "rcsb-pdb",
@@ -29311,6 +29660,55 @@
       0
     ],
     "ingest_endpoint": "https://github.com/mtokuyama/ERVmap",
+    "commercial_use": null
+  },
+  {
+    "id": "fda-cipa-cardiac-ion-channels",
+    "name": "FDA CiPA Multi-Channel Cardiac Safety Model & Validation Dataset",
+    "category": "tooling",
+    "species": [
+      "human"
+    ],
+    "description": "Official FDA Comprehensive in vitro Proarrhythmia Assay (CiPA) open-source in-silico ventricular myocyte action-potential simulator (modified O-Hara-Rudy model) and validation dataset integrating multi-channel cardiac ion channel block (hERG/IKr, Nav1.5 peak/late, Cav1.2) to predict Torsades de Pointes arrhythmia risk.",
+    "scale": "28 FDA CiPA training/validation drugs with multi-channel IC50/Hill dynamics + open-source R/C simulator",
+    "modalities": [
+      "cardiac-electrophysiology",
+      "ion-channel-safety",
+      "mechanistic-model"
+    ],
+    "formats": [
+      "csv",
+      "r",
+      "c"
+    ],
+    "landing_url": "https://github.com/FDA/CiPA",
+    "download_url": "https://api.github.com/repos/FDA/CiPA",
+    "api": "https://api.github.com/repos/FDA/CiPA",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/FDA/CiPA/blob/master/LICENSE",
+    "access": "open",
+    "provenance": {
+      "maintainer": "US Food and Drug Administration (CDER / CiPA Initiative)",
+      "key_refs": [
+        "10.1002/cpt.1184",
+        "PMID:29873072"
+      ]
+    },
+    "last_updated": "2025",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Upgrades cardiac safety beyond single-channel hERG screening (reducing false positives where Nav1.5/Cav1.2 block offsets hERG block) for Scale 2-3 organ-toxicity simulation."
+    },
+    "agent_access": "Public GitHub repository and API; no auth required.",
+    "caveats": "GPL-3.0 copyleft license on simulator code (use as external tool or clean-room implement published O-Hara-Rudy equations if embedding in non-GPL commercial code).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://api.github.com/repos/FDA/CiPA",
     "commercial_use": null
   },
   {
