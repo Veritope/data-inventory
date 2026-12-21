@@ -2711,8 +2711,8 @@
   - txt
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122590
   download_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50433
-  license: unknown
-  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  license: 'CC BY 4.0'
+  license_url: https://creativecommons.org/licenses/by/4.0/
   access: open
   provenance:
     maintainer: (see papers — PLoS ONE 2018; PLoS ONE 2014)
@@ -2751,8 +2751,8 @@
   - txt
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE306319
   download_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE306319
-  license: unknown
-  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  license: 'CC BY-NC-ND 4.0'
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
   access: open
   provenance:
     maintainer: (see paper — Scientific Reports 2026)
@@ -3679,8 +3679,8 @@
   - fastq
   landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1294405
   download_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1294405
-  license: unknown
-  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  license: 'CC BY 4.0'
+  license_url: https://creativecommons.org/licenses/by/4.0/
   access: request
   provenance:
     maintainer: (see paper — Veterinary and Comparative Oncology 2026)
@@ -5607,8 +5607,8 @@
   landing_url: https://www.cbioportal.org/study/summary?id=sclc_uc_2024
   download_url: https://datahub.assets.cbioportal.org/sclc_uc_2024.tar.gz
   api: https://www.cbioportal.org/api/studies/sclc_uc_2024
-  license: unknown
-  license_url: https://www.nature.com/articles/s41586-024-07177-7
+  license: 'CC BY 4.0'
+  license_url: https://creativecommons.org/licenses/by/4.0/
   access: open
   provenance:
     maintainer: Julie George / Roman Thomas labs (University of Cologne); mirrored on cBioPortal
@@ -5713,8 +5713,8 @@
   - gz
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE60052
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE60nnn/GSE60052/suppl/GSE60052_79tumor.7normal.normalized.log2.data.Rda.tsv.gz
-  license: unknown
-  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  license: 'CC BY 4.0'
+  license_url: https://creativecommons.org/licenses/by/4.0/
   access: open
   provenance:
     maintainer: Jiang et al. / MedImmune & Jiangsu Cancer Hospital / Shanghai Chest Hospital; hosted on NCBI GEO
@@ -5878,8 +5878,8 @@
   - gz
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324733
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324733/suppl/GSE324733_APEXinferredGEXP_tarlatamab.txt.gz
-  license: unknown
-  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  license: 'CC BY 4.0 (preprint & processed GEO matrices; raw human reads dbGaP controlled)'
+  license_url: https://creativecommons.org/licenses/by/4.0/
   access: open
   provenance:
     maintainer: Dana-Farber / MGH / Broad APEX cfEpigenome team; hosted on NCBI GEO
@@ -5911,3 +5911,46 @@
     '
 
 
+
+- id: cptac-pdc-protease-degradomics
+  name: NCI CPTAC / Proteomic Data Commons (PDC) Tumor & NAT Protease Proteomics
+  category: cancer-genomics
+  species:
+  - human
+  description: Harmonized mass-spectrometry global proteomics across NCI CPTAC solid-tumor cohorts (LUAD,
+    LUSC, HNSCC, BRCA, COAD, PDAC, ccRCC, GBM) with paired normal adjacent tissues (NATs), enabling tumor-vs-normal
+    abundance profiling of conditional-activation proteases (ST14/matriptase, PLAU/uPA, MMP2/9/14, CTSB/CTSL)
+    and endogenous inhibitors (TIMP1/2/3, SERPINE1/PAI-1, SPINT1/HAI-1).
+  scale: '>160 harmonized PDC studies across 19 cancer types (~2,000+ tumor/NAT proteomes)'
+  modalities:
+  - mass-spec-proteomics
+  - phosphoproteomics
+  - clinical
+  formats:
+  - api
+  - tsv
+  - json
+  - mzml
+  landing_url: https://pdc.cancer.gov/pdc/
+  download_url: https://pdc.cancer.gov/pdc/browse
+  api: https://pdc.cancer.gov/graphql
+  license: CC-BY-4.0
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11413857/
+  access: open
+  provenance:
+    maintainer: National Cancer Institute (NCI) Proteomic Data Commons / CPTAC
+    key_refs:
+    - 10.1158/2767-9764.CRC-24-0243
+    - PMC11413857
+  last_updated: '2026'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Commercial-safe (CC-BY-4.0) tumor-vs-NAT protein abundance baseline for protease and endogenous
+      inhibitor stoichiometry powering G22 (tme-protease-unmasking-sim).
+  agent_access: Open GraphQL API (https://pdc.cancer.gov/graphql) and open protein quantification downloads,
+    no auth.
+  caveats: Global MS proteomics measures total protease protein abundance (zymogen + active + inhibitor-complexed),
+    not direct catalytic turnover rate; pair with SCLC-specific proteomics (liu-2024-sclc-proteogenomics)
+    and deduplicate with 'cptac' for N_eff.

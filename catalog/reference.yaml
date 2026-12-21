@@ -2162,7 +2162,7 @@
   landing_url: https://www.kegg.jp/
   download_url: https://www.kegg.jp/kegg/download/
   api: https://rest.kegg.jp/
-  license: custom (proprietary — Kanehisa Laboratories / Pathway Solutions)
+  license: 'proprietary — academic/non-commercial web use only; commercial license required (Kanehisa Laboratories / Pathway Solutions)'
   license_url: https://www.kegg.jp/kegg/legal.html
   access: registration
   provenance:
@@ -3241,7 +3241,7 @@
   landing_url: https://www.ncbi.nlm.nih.gov/refseq/
   download_url: https://ftp.ncbi.nlm.nih.gov/refseq/
   api: https://www.ncbi.nlm.nih.gov/datasets/docs/v2/
-  license: custom
+  license: 'Public Domain (US Government / NCBI; no restriction on use)'
   license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
   access: open
   provenance:
@@ -3792,7 +3792,8 @@
   formats: [tsv, sql, web]
   landing_url: https://www.ebi.ac.uk/merops/
   download_url: https://ftp.ebi.ac.uk/pub/databases/merops/current_release/
-  license: unknown
+  license: 'LGPL-2.1'
+  license_url: https://www.ebi.ac.uk/merops/about/availability.shtml
   access: open
   provenance:
     maintainer: EMBL-EBI
@@ -3838,8 +3839,8 @@
   formats: [json, api, sqlite]
   landing_url: https://www.ebi.ac.uk/chembl/
   api: https://www.ebi.ac.uk/chembl/api/data/
-  license: CC-BY-SA-3.0
-  license_url: https://chembl.gitbook.io/chembl-interface-documentation/about#data-licensing
+  license: 'CC BY-SA 3.0'
+  license_url: https://chembl.gitbook.io/chembl-interface-documentation/about
   access: open
   provenance:
     maintainer: EMBL-EBI
@@ -3861,7 +3862,8 @@
   formats: [json, api]
   landing_url: https://pk-db.com/
   api: https://pk-db.com/api/v1/
-  license: unknown
+  license: 'CC BY-SA 4.0 (data/docs); MIT (source code)'
+  license_url: https://github.com/matthiaskoenig/pkdb
   access: open
   provenance:
     maintainer: Systems Medicine of the Liver Group (Humboldt-Universitaet zu Berlin)
@@ -3948,3 +3950,83 @@
     why: 'Quantifies tissue-specific aberrant splicing impact of tumor mutations and normal-organ isoform safety for Scale 0 DNA/RNA target-escape and G25 cryptic-isoform discovery.'
   agent_access: 'Open Zenodo REST API and direct file download; no auth required.'
   caveats: 'Trained on normal GTEx organ SpliceMaps; tumor-specific splicing factor mutations (SF3B1, U2AF1, SRSF2) can create additional cryptic junctions not present in normal tissue.'
+
+- id: aact-ctti-clinical-trials
+  name: AACT — Aggregate Analysis of ClinicalTrials.gov (CTTI Relational Database)
+  category: reference
+  species:
+  - human
+  description: Relational PostgreSQL database and monthly static snapshots curated by the Clinical Trials
+    Transformation Initiative (CTTI) containing the complete normalized ClinicalTrials.gov dataset across
+    >530,000 studies for bulk SQL landscape benchmarking across target, modality, indication, termination
+    cause, and adverse-event distributions.
+  scale: '>530,000 studies; daily PostgreSQL sync + monthly flat/dump archives'
+  modalities:
+  - clinical-trials
+  - adverse-events
+  - relational-sql
+  formats:
+  - sql
+  - csv
+  - txt
+  landing_url: https://aact.ctti-clinicaltrials.org/
+  download_url: https://aact.ctti-clinicaltrials.org/snapshots
+  license: Public Domain (ClinicalTrials.gov data via CTTI AACT)
+  license_url: https://aact.ctti-clinicaltrials.org/learn_more
+  access: open
+  provenance:
+    maintainer: Clinical Trials Transformation Initiative (CTTI / Duke)
+    key_refs:
+    - 10.1371/journal.pone.0033677
+    - PMID:22438982
+  last_updated: '2026'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Bulk relational complement to ClinicalTrials.gov v2 API powering TechAtlas-style competitor matrices
+      and clinical-graveyard failure-mode audits.
+  agent_access: Open static snapshot downloads (pg_dump / pipe-delimited CSV); live cloud PostgreSQL requires
+    free registration.
+  caveats: Underlying registry records derive from ClinicalTrials.gov (public domain); cite CTTI AACT
+    per CTTI usage policy. Free-text intervention names require synonym normalization.
+- id: iuphar-guide-to-pharmacology
+  name: IUPHAR/BPS Guide to PHARMACOLOGY (GtoPdb)
+  category: reference
+  species:
+  - human
+  - mouse
+  - other
+  description: Expert-curated pharmacology database of human and mammalian drug targets (receptors, ion
+    channels, enzymes, proteases) paired with quantitative ligand affinities (Ki, Kd, IC50, EC50), selectivity
+    ratios, and endogenous ligand kinetics.
+  scale: ~3,000+ targets and ~12,000+ curated ligands with quantitative affinity data
+  modalities:
+  - binding-affinity
+  - pharmacology
+  - target-selectivity
+  formats:
+  - csv
+  - tsv
+  - sdf
+  landing_url: https://www.guidetopharmacology.org/
+  download_url: https://www.guidetopharmacology.org/download.jsp
+  license: CC BY-SA 4.0 (academic; commercial organisations pay access fees)
+  license_url: https://www.guidetopharmacology.org/download.jsp
+  access: open
+  provenance:
+    maintainer: IUPHAR / British Pharmacological Society (University of Edinburgh)
+    key_refs:
+    - 10.1093/nar/gkad944
+    - PMID:37953282
+  last_updated: '2026'
+  relevance:
+    programs:
+    - design
+    why: Reference quantitative affinity (Kd/Ki/IC50) benchmark for PK/PD receptor-occupancy parameterization
+      (G23) and isoform selectivity calibration.
+  agent_access: Open bulk CSV/TSV downloads at download.jsp (REST /services/ endpoints may require auth
+    or headers).
+  caveats: Download page states CC BY-SA 4.0 AND explicitly requires commercial organisations to pay access
+    fees — flagged commercial_use=false conservatively until commercial access is cleared. Prefer ChEMBL
+    / Open Targets for commercial-safe automated runs.

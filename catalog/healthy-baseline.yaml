@@ -1259,7 +1259,8 @@
   formats: [csv, xlsx, web]
   landing_url: https://wlab.ethz.ch/surfaceome/
   download_url: https://wlab.ethz.ch/surfaceome/table_S3_surfaceome.xlsx
-  license: unknown
+  license: 'CC BY-NC-ND 4.0'
+  license_url: https://www.pnas.org/doi/10.1073/pnas.1808790115
   access: open
   provenance:
     maintainer: Wollscheid Lab (ETH Zurich)
@@ -1269,3 +1270,41 @@
     why: 'Anchors cell-surface topology and receptor availability for pkpd-tmdd-synapse-ro-sim, G22-CONDITIONAL-TME-ACTIVATION, and G25-DE-RISKED-NOVEL-TARGET-DISCOVERY (human_only).'
   agent_access: 'Direct open HTTPS download of supplementary surfaceome tables from ETH Zurich.'
   caveats: 'Human-only surfaceome; license not explicitly stated as SPDX so marked unknown pending verification.'
+
+- id: peptideatlas-human-plasma
+  name: Human Plasma PeptideAtlas (Healthy Circulating Proteome & Plasma Protease Baseline)
+  category: healthy-baseline
+  species:
+  - human
+  description: Deeply curated mass-spectrometry atlas of proteins and estimated plasma concentrations
+    (ng/mL to mg/mL) in healthy human blood plasma across >200 MS datasets, including circulating coagulation/complement/kallikrein/MMP
+    proteases and abundant plasma protease inhibitors (alpha-2-macroglobulin, serpins, TIMPs) governing
+    peripheral mask leakage.
+  scale: ~4,600+ canonical human plasma proteins with estimated concentrations across >200 datasets
+  modalities:
+  - mass-spec-proteomics
+  - plasma-concentration-baseline
+  formats:
+  - tsv
+  - fasta
+  - json
+  landing_url: https://peptideatlas.org/builds/human/plasma/
+  download_url: https://peptideatlas.org/builds/human/plasma/
+  license: CC BY-NC 4.0
+  license_url: https://peptideatlas.org/
+  access: open
+  provenance:
+    maintainer: Institute for Systems Biology (ISB; Deutsch / Moritz labs)
+    key_refs:
+    - 10.1021/acs.jproteome.1c00608
+    - PMID:34618461
+  last_updated: '2025'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Quantitative healthy blood-plasma protease and inhibitor baseline for bounding peripheral mask
+      leakage in G22 conditional TME activation modeling.
+  agent_access: Open bulk TSV downloads from peptideatlas.org/builds/human/plasma/, no auth.
+  caveats: CC BY-NC 4.0 (NON-COMMERCIAL) — flagged commercial_use=false; do NOT include in commercial
+    training or redistribution without ISB permission. Overlaps 'peptideatlas'.
