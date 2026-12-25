@@ -2823,3 +2823,80 @@
     why: 'Closes our blind spot in targeted protein degradation (PROTACs / molecular glues): provides ground-truth POI-degrader-E3 ternary complex geometries, DC50, and permeability benchmarks for Boltz-2 / AlphaFold 3 ternary-complex co-folding and Scale 3 catalytic-degradation ODE modeling.'
   agent_access: 'Open web portal with downloadable CSV/SDF/PDB tables; no auth required.'
   caveats: 'Website does not state an explicit SPDX redistribution license (marked unknown; verify terms before commercial redistribution). Mixes crystal and predicted ternary structures; filter by experimental vs predicted.'
+
+- id: plinder
+  name: PLINDER — Protein & Ligand INteraction Dataset and Evaluation Resource
+  category: structure
+  species:
+  - human
+  description: 'Leakage-controlled protein-ligand and protein-protein structural interaction dataset and evaluation suite built over annotated RCSB PDB complexes, paired apo/predicted structures, ligand-pocket similarity scores, and cluster-based splits designed to prevent train/test memorization in co-folding and affinity benchmarks.'
+  scale: '>400,000 annotated PDB protein-ligand systems with paired apo structures, similarity graphs, and curated splits'
+  modalities: [structure, protein-ligand, binding-affinity, benchmark-splits]
+  formats: [mmcif, sdf, parquet, api]
+  landing_url: https://github.com/plinder-org/plinder
+  download_url: https://cameo3d.org/plinder/PLINDER-2026-09/
+  api: https://plinder-org.github.io/plinder/
+  license: Apache-2.0
+  license_url: https://raw.githubusercontent.com/plinder-org/plinder/main/LICENSE.txt
+  access: open
+  provenance:
+    maintainer: PLINDER Consortium (University of Basel / SIB / community)
+    key_refs: ['10.1101/2024.07.17.603955']
+  last_updated: '2026-09'
+  relevance:
+    programs: [design]
+    why: 'Clean TIER_0 replacement for non-commercial PDBbind in Spec 0034 Phase II-B Wall 1 (binding affinity / RBFE benchmarking and leakage-free protein-ligand pose & pocket evaluation).'
+  agent_access: 'Installable Python SDK (`pip install plinder`, `plinder_download`) plus open bulk release archive at cameo3d.org; no authentication required.'
+  caveats: 'PLINDER code and curated structural data are Apache-2.0; BindingDB-curated affinity annotations use CC-BY-4.0 while ChEMBL-imported annotations use CC-BY-SA-4.0 (filter out ChEMBL-imported rows when strict non-share-alike licensing is required). Excludes PDBbind NC contamination.'
+
+- id: spice-2
+  name: SPICE 2 — Small-Molecule/Protein Interaction Chemical Energies (v2.0.1)
+  category: structure
+  species:
+  - human
+  description: 'Large-scale quantum chemistry dataset (~2 million conformations across 17 elements: H, Li, B, C, N, O, F, Na, Mg, Si, P, S, Cl, K, Ca, Br, I) providing ωB97M-D3(BJ)/def2-TZVPPD DFT energies, atomic forces, partial charges, bond orders, and multipoles for drug-like small molecules, dipeptides, solvated amino acids, amino-acid/ligand pairs, and non-covalent dimers.'
+  scale: '~2,000,000 DFT conformations across >34,000 drug-like molecules, dipeptides, solvated residues, and non-covalent pairs'
+  modalities: [structure, quantum-chemistry, force-field-training]
+  formats: [hdf5, api]
+  landing_url: https://github.com/openmm/spice-dataset
+  download_url: https://zenodo.org/records/10975225
+  api: https://zenodo.org/api/records/10975225
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: OpenMM / Markland Lab / Chodera Lab
+    key_refs: ['10.5281/zenodo.10975225', '10.1021/acs.jctc.4c00794', '10.1038/s41597-022-01882-6']
+  accessions: ['10.5281/zenodo.10975225']
+  last_updated: '2024'
+  relevance:
+    programs: [design]
+    why: 'Public-domain CC0-1.0 TIER_0 quantum-chemistry reference dataset for training and calibrating machine-learning interatomic potentials (MLIPs) and small-molecule/peptide force fields powering Spec 0034 Phase II-B Walls 1 & 3 (OpenMM RBFE and cyclic-peptide membrane PMF).'
+  agent_access: 'Open Zenodo REST API and direct HDF5 download (no auth required); generation scripts under MIT on GitHub.'
+  caveats: 'Covers small molecules, dipeptides, and amino-acid/ligand pairs up to ~50 heavy atoms; does not include full protein pockets or transition-metal catalysis.'
+
+- id: omol25
+  name: Open Molecules 2025 (OMol25) DFT Molecular Chemistry Dataset
+  category: structure
+  species:
+  - human
+  description: 'Meta FAIR Chemistry large-scale DFT molecular dataset comprising >100M (140M in v2) ωB97M-V/def2-TZVPD calculations across ~83M unique molecular systems up to 350 atoms covering 83 elements, variable charges (-10 to +10) and spin multiplicities, biomolecules (proteins, DNA, RNA), metal complexes, electrolytes, explicit solvation, and reactive structures.'
+  scale: '>100M–140M DFT calculations across ~83M molecular systems (up to 350 atoms, 83 elements)'
+  modalities: [structure, quantum-chemistry, force-field-training, molecular-dynamics]
+  formats: [lmdb, parquet]
+  landing_url: https://huggingface.co/facebook/OMol25
+  download_url: https://huggingface.co/facebook/OMol25
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/legalcode
+  access: registration
+  provenance:
+    maintainer: Meta FAIR Chemistry
+    key_refs: ['10.48550/arXiv.2505.08762']
+  accessions: ['arXiv:2505.08762']
+  last_updated: '2026-03'
+  relevance:
+    programs: [design]
+    why: 'Permissively licensed (CC-BY-4.0) TIER_0 quantum-accurate biomolecular & metal-complex DFT corpus for MLIP force-field calibration and non-covalent / reactive / charged-state energetics in Spec 0034 Phase II-B Walls 1 & 3.'
+  agent_access: 'Requires one-time HuggingFace gated access approval on facebook/OMol25 (full legal name and organization form); thereafter downloadable via HuggingFace Hub / FAIRChem tooling.'
+  caveats: 'License split verified live on facebook/OMol25 and fairchem docs: the OMol25 DFT dataset itself is CC-BY-4.0, whereas pretrained UMA/eSEN model checkpoints in the same repo are governed by the FAIR Chemistry License v1 (which includes geographic and acceptable-use restrictions — do not conflate dataset CC-BY-4.0 with model weight terms).'
+
