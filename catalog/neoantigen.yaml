@@ -1506,3 +1506,56 @@
     neoantigen inputs partly controlled. Human only.
 
     '
+- id: gencode-riboseq-orfs-phase1-2
+  name: GENCODE Phase I & II Ribo-seq Translated Open Reading Frames (GRCh38)
+  category: neoantigen
+  species:
+  - human
+  description: 'Standardised GENCODE community consensus catalogs of human non-canonical Ribo-seq translated
+    open reading frames (intORFs, uORFs, uoORFs, dORFs, doORFs, lncRNA ORFs) on GRCh38, comprising Phase I
+    (n=7,264 ORFs with PeptideAtlas HLA/non-HLA peptidein classifications) and Phase II (n=10,127 primary
+    and n=28,359 comprehensive ORFs). Includes BED12 coordinates, spliced DNA (.fna), and MS-search protein
+    FASTA (.faa) releases.
+
+    '
+  scale: 7,264 Phase I ORFs (121 peptideins) + 28,359 Phase II comprehensive ORFs (10,127 primary); GRCh38
+  modalities:
+  - ribo-seq
+  - non-canonical-orf
+  - proteomics
+  formats:
+  - bed
+  - fasta
+  - bigbed
+  landing_url: https://www.gencodegenes.org/pages/riboseq_orfs/
+  download_url: http://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: GENCODE / EMBL-EBI / Sanger / PeptideAtlas Ribo-seq ORF Consortium
+    key_refs:
+    - 10.1038/s41587-022-01369-0
+    - PMID:35831657
+    - 10.1038/s41586-026-10459-x
+    - PMID:42092140
+  last_updated: '2026-06'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Canonical human GRCh38 Ribo-seq catalog for G28 DARKFOX-class driver-trapped alt-ORF and lncRNA
+      nuORF discovery in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC (directly includes FOXM1 intORF
+      c12norep5 and multi-tier HLA peptide support annotations).
+
+      '
+  agent_access: 'Direct open HTTP/FTP bulk download from http://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/
+    (phase1/, phase2/, data/) with MD5SUM manifests; no auth required. Note port 443 HTTPS on ftp.ebi.ac.uk
+    may refuse connections; use http://ftp.ebi.ac.uk/ or landing_url https://www.gencodegenes.org/pages/riboseq_orfs/.
+
+    '
+  caveats: 'No explicit SPDX redistribution license file in the FTP directory (marked unknown; verify EBI/GENCODE
+    terms before commercial redistribution). .faa files coerce non-AUG near-cognate initiation codons (CUG/GUG/UUG)
+    to N-terminal M, so downstream immunopeptidome checks must also test cognate and MetAP-cleaved N-termini.
+    Human GRCh38 only.
+
+    '
