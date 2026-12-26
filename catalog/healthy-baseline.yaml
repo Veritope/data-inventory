@@ -1308,3 +1308,47 @@
   agent_access: Open bulk TSV downloads from peptideatlas.org/builds/human/plasma/, no auth.
   caveats: CC BY-NC 4.0 (NON-COMMERCIAL) — flagged commercial_use=false; do NOT include in commercial
     training or redistribution without ISB permission. Overlaps 'peptideatlas'.
+- id: cptac-pdc000278-vu-normal-colon-epithelium-proteome
+  name: CPTAC Normal Human Colon Epithelium Label-Free Proteome — Vanderbilt (PDC000278)
+  category: healthy-baseline
+  species:
+  - human
+  description: NCI CPTAC label-free global LC-MS/MS proteomics of non-malignant human normal colon
+    epithelium acquired at Vanderbilt University (900 Thermo .raw files totaling 392.84 GB plus
+    pre-converted open .mzML.gz files across ~60 normal colon epithelium donors), serving as the
+    matched healthy-epithelium negative-control baseline for CPTAC prospective colon cancer
+    proteomics (PDC000109).
+  scale: 900 label-free .raw files (392.84 GB) + pre-converted .mzML.gz across ~60 normal colon donors
+  size_bytes: 392840000000
+  modalities:
+  - proteomics
+  formats:
+  - raw-ms
+  - mzml
+  - api
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000278
+  api: https://pdc.cancer.gov/graphql
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  accessions:
+  - 'PDC: PDC000278'
+  provenance:
+    maintainer: NCI CPTAC / Vanderbilt University / Proteomic Data Commons (PDC)
+    key_refs:
+    - 10.1016/j.cell.2019.03.030
+    - PMID:31031003
+  last_updated: '2020'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Direct normal human colonic epithelium label-free tryptic proteome baseline enabling strict
+      tumor-vs-normal-colon MS/MS subtraction (TechAtlas Kill-Gate #2/#3) for HLA-independent MSS CRC
+      surface ectodomain dark proteoforms in EP-003-HUMAN-MSS-CRC.
+  agent_access: Open programmatic access via PDC GraphQL API (https://pdc.cancer.gov/graphql,
+    filesPerStudy(pdc_study_id:"PDC000278") returning direct HTTPS signedUrls for .raw and
+    pre-converted .mzML.gz; no auth required).
+  caveats: Label-free tryptic whole-cell proteomics of normal colon epithelium (not HLA-I
+    immunopeptidomics). Pair with GTEx v8, HPA v24, Snaptron gtexv2, and srav3h thymus/retina to
+    rule out non-colonic vital-organ or hematopoietic expression. Human only.
