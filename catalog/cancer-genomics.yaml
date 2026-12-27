@@ -8034,3 +8034,51 @@
     Donor 3 overlaps GSE125472. Do not pool both dose and allele panels as extra
     donors. Technical or clone replicates and Wnt treatment can influence splice
     ratios. Engineered model with unverified MSS status. License unverified.
+- id: longbench-lung-isoform-platforms-gse303762
+  name: LongBench eight lung lines across four bulk RNA protocols and mixtures (GSE303762)
+  category: cancer-genomics
+  species:
+  - human
+  description: Eight cell lines assayed by direct RNA, barcoded cDNA, PacBio and Illumina in bulk. GEO
+    assigns three lines to LUAD, three to SCLC-A and two to SCLC-P. Another six samples are single-cell
+    or single-nucleus mixtures. Bulk expression uses a GENCODE v44 transcriptome plus spike-ins.
+  scale: 38 GEO samples, 46 linked SRX experiments and 46 nonzero runs, 10 BioSamples
+  modalities:
+  - long-read-rna-seq
+  - bulk-rna-seq
+  - scrna-seq
+  - snrna-seq
+  - isoforms
+  - benchmarking
+  formats:
+  - tsv
+  - mtx
+  - gzip
+  - tar
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE303762
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE303nnn/GSE303762/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE303762&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE303762
+  - PRJNA1171488
+  - SRP537843
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE303762
+  relevance:
+    programs:
+    - presentation
+    why: EP-001 G28 cross-platform check for transcript and splice attribution in H146, H69, SHP77, H526
+      and H211. Three lung adenocarcinoma lines provide a separate lineage comparison.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Parse the per-sample matrix
+    URLs from family SOFT. Use Series_gp_id for the project and the listed SRX identifiers for raw links.
+    Eight samples map to two experiments each. ENA also lists 14 zero-read entries outside those links.
+    Use the direct sample matrices or the GEO tar.
+  caveats: The four platforms measure the same cell lines. The six mixtures are not six extra lineages.
+    Assigned transcript counts cannot establish a new junction or demonstrate HLA presentation. Dataset
+    redistribution and commercial terms are unverified.

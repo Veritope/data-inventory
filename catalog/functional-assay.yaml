@@ -2996,3 +2996,91 @@
   caveats: All 24 sample titles say Ribo-Seq despite the broader design mentioning RNA sequencing. Two
     cell lines cannot isolate a genotype effect. This lung dataset does not constitute SCLC or primary
     colorectal validation. Dataset redistribution and commercial terms are unverified.
+- id: thp1-translation-initiation-footprints-gse39561
+  name: Human THP-1 initiation and elongation footprint profiles (GSE39561)
+  category: functional-assay
+  species:
+  - human
+  description: Ribosome footprint comparison in the THP-1 model with three cyclo and three puro labels.
+    Four public strand-specific bedGraph files separate these two groups. Raw sequencing runs resolve
+    the replicates.
+  scale: 6 libraries, 579,638,850 reads, 4 group-level coverage tracks
+  modalities:
+  - ribosome-profiling
+  - translation-initiation
+  - small-orfs
+  formats:
+  - bedgraph
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE39561
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE39nnn/GSE39561/suppl/GSE39561_THP-1_cyclo_minus-strand.bedGraph.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE39561&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE39561
+  - PRJNA171135
+  - SRP014542
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:22879431
+    - 10.1101/gr.139568.112
+  relevance:
+    programs:
+    - presentation
+    why: G28 independent check on candidate start positions and upstream coding frames. Provides a second
+      assay type for evaluating an apparent footprint peak.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use SOFT to locate both strands
+    of each coverage track. The coordinates are hg19. Map only validated intervals to other builds. ENA
+    calls all six libraries RNA-Seq. Use the underlying runs for calibrated offsets.
+  caveats: This cell line is not a healthy donor measurement. Do not equate group-level coverage with
+    independent evidence for an initiation site, a translated full product or a ligand. Dataset redistribution
+    and commercial terms are unverified.
+- id: hras-initiation-and-ribosome-profiling-gse159210
+  name: Human HRAS model translation initiation and ribosome profiles (GSE159210)
+  category: functional-assay
+  species:
+  - human
+  description: Human TtH model series combining quantitative translation initiation, ribosome occupancy,
+    RNA and m6A measurements. Titles distinguish 16 QTI, 16 Ribo, two RNA and four m6A libraries across
+    several comparison groups.
+  scale: 38 single-read libraries, 1,799,420,885 archived reads
+  modalities:
+  - ribosome-profiling
+  - translation-initiation
+  - bulk-rna-seq
+  - rna-modification
+  formats:
+  - txt
+  - gzip
+  - tar
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159210
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159210/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159210&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE159210
+  - PRJNA667952
+  - SRP286677
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33597240
+    - 10.1126/sciadv.abd6927
+  relevance:
+    programs:
+    - presentation
+    why: G28 comparison of initiation-site evidence with elongating footprints for apparent pathway-dependent
+      products. Can challenge a generic growth response in an independent model.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the assay prefixes and
+    condition labels in GEO titles, then resolve SRX identifiers. All runs have ENA strategy OTHER. Parse
+    the per-sample processed files by assay and check strand and read offsets in the raw data.
+  caveats: Condition coverage is unbalanced across assays. This engineered cell model cannot by itself
+    establish dependency, tissue specificity or replication in primary colorectal or lung tumors. Dataset
+    redistribution and commercial terms are unverified.

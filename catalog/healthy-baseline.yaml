@@ -2039,3 +2039,143 @@
   caveats: Nuclear and cytoplasmic RNA differ. Continuous coverage does not imply connected exon structure,
     translated protein or an HLA ligand. Two replicates cannot establish prevalence. Dataset redistribution
     and commercial terms are unverified.
+- id: activated-cd4-long-read-time-course-gse229971
+  name: Healthy donor CD4 T-cell activation Iso-Seq time series (GSE229971)
+  category: healthy-baseline
+  species:
+  - human
+  description: Four PacBio libraries from purified CD4 T cells across early activation, mid activation,
+    blasting and proliferation. The public archive includes reduced, collapsed transcript structures on
+    hg38.
+  scale: 1 donor, 4 time points at 4, 16, 48 and 120 hours, 5,904,975 archived reads
+  modalities:
+  - long-read-rna-seq
+  - isoforms
+  - alternative-splicing
+  - immune-activation
+  formats:
+  - gff
+  - gzip
+  - tar
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE229971
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE229nnn/GSE229971/suppl/GSE229971_RAW.tar
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE229971&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE229971
+  - PRJNA956911
+  - SRP433203
+  - GSE229972
+  - GSE229969
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:39904916
+    - 10.1007/s00251-025-01371-1
+  relevance:
+    programs:
+    - presentation
+    why: G28 nonmalignant proliferative comparator for splice paths and short coding intervals absent
+      in a resting blood panel.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the four reduced GFF files
+    in the RAW tar. SOFT describes hg38.p13 alignment and filtering for at least two reads supporting
+    each collapsed model. Use GSE229969 separately for the matching short-read data.
+  caveats: A single donor sampled across a time series. The stimulus and state labels are essential. Filtered
+    isoform structure is neither quantitative abundance nor evidence for protein expression. Dataset redistribution
+    and commercial terms are unverified.
+- id: blood-lymphocyte-isoseq-four-subsets-gse202327
+  name: Iso-Seq reference for four blood lymphocyte subsets (GSE202327)
+  category: healthy-baseline
+  species:
+  - human
+  description: CD4 T cells, CD8 T cells, NK cells and pan B cells isolated from one healthy donor. The
+    release includes gene counts and both reduced and short-read-filtered transcript models for the subsets.
+  scale: 4 libraries, 1 donor, 6,743,953 archived reads
+  modalities:
+  - long-read-rna-seq
+  - isoforms
+  - alternative-splicing
+  - immune-cells
+  formats:
+  - gtf
+  - bigbed
+  - tsv
+  - tar
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202327
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE202nnn/GSE202327/suppl/GSE202327_GeneMatrix_RawCounts.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202327&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE202327
+  - PRJNA835478
+  - SRP373831
+  - GSE202329
+  - GSE202328
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE202327
+  relevance:
+    programs:
+    - presentation
+    why: G28 blood lineage challenge for transcripts that might appear absent after cell pooling. The
+      paired model definitions illustrate the effect of short-read evidence requirements.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the gene matrix for initial
+    coverage. For junctions retrieve the GEO tar and separate the FilteredBySR_SQANTI and Reduced_SQANTI
+    hg38.p12 GTFs. GSE202328 supplies the related short-read experiment.
+  caveats: The internal junction filter does not require the first and last junctions to pass. Shared
+    donors and repeated model sets cannot be counted as distinct human controls. Dataset redistribution
+    and commercial terms are unverified.
+- id: monocyte-native-rna-activation-gse297994
+  name: Human monocyte native RNA and short-read activation comparison (GSE297994)
+  category: healthy-baseline
+  species:
+  - human
+  description: Monocyte measurements ex vivo and after 3 h of in vitro stimulation. Native long-read profiles
+    cover three volunteers, and short-read profiles cover eight. The archive supplies raw-count and Salmon
+    abundance tables for both technologies.
+  scale: 6 native RNA and 16 short-read profiles, 22 single-read runs
+  modalities:
+  - long-read-rna-seq
+  - bulk-rna-seq
+  - alternative-splicing
+  - immune-activation
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297994
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297994/suppl/GSE297994_Native_long-read_RNASeq_raw_count.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297994&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE297994
+  - PRJNA1267092
+  - SRP587260
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42215459
+    - 10.1038/s41467-026-73661-5
+    - PMID:41369414
+  relevance:
+    programs:
+    - presentation
+    why: G28 nonmalignant myeloid comparator for context-dependent RNA structure and platform-specific
+      absence calls.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Download all four processed
+    files from series SOFT. Distinguish native nanopore from short-read samples using the title. Keep
+    condition and study donor labels when comparing isoforms. Use raw reads to check local connections
+    directly.
+  caveats: Do not add the platform-specific donor counts without resolving overlap. The related publications
+    share this series. A low or absent transcript count cannot rule out expression in other activation
+    states or tissues. Dataset redistribution and commercial terms are unverified.
