@@ -8237,3 +8237,47 @@
     multiple events. Missing and negative sentinel fields are unmeasured.
     Reconstruct transcript consequences from genomic alleles since indel labels can differ across sources. The published counts do not resolve full-transcript phase, translated
     sequence, peptide presentation or individual HLA restriction.
+- id: sclc-patient-mhc-i-ffpe-gse168266
+  name: Small cell lung carcinoma patient RNA with MHC class I labels (GSE168266)
+  category: cancer-genomics
+  species:
+  - human
+  description: Mahadevan et al. patient RNA series within GSE168295. Each human FFPE specimen has a public
+    MHC class I label and one paired sequencing run. GEO also supplies a 20,114-row gene table.
+  scale: 12 tumor samples, 9 MHC I high and 3 low or negative, 966,499,758 paired spots
+  modalities:
+  - bulk-rna-seq
+  - alternative-splicing
+  - mhc-class-i
+  formats:
+  - txt
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168266
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168266/suppl/GSE168266_P_SCLC_expression.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168266&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE168266
+  - PRJNA706705
+  - SRP309330
+  - GSE168295
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33707236
+    - 10.1158/2159-8290.CD-20-0913
+    - GSE168295
+  relevance:
+    programs:
+    - presentation
+    why: EP-001-HUMAN-SCLC G28 can test whether a nominated splice is observable in tumors retaining MHC
+      class I staining and compare with the low group.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the GSE168266 sample characteristics
+    and SRX links for the MHC labels. Join PRJNA706705 by experiment. The supplemental gene matrix is
+    space separated and has study-specific column names. Use read data to test junctions on a common assembly.
+  caveats: Small, selected, unbalanced FFPE subset. Counts use hg19. Label numbers repeat between MHC
+    groups. MHC I status does not specify an HLA allele, peptide display or tumor purity. No paired normal
+    group. Dataset redistribution and commercial terms are unverified.

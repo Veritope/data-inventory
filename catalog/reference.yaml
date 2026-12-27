@@ -4551,3 +4551,52 @@
     Verify against the same-directory RELEASE.metalink. Stream the gzip file, require matching reference residues, and collapse redundant accessions and annotations as appropriate. Swiss-Prot humsavar is at https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/docs/humsavar.txt.
   caveats: >-
     A specialized subset of UniProtKB. Contains mixed germline and somatic reports. Evidence tags can apply to an rsID carrying several alternate alleles. Check exact codon and allele before estimating population frequencies. Retain copyright notice and review any upstream terms before redistributing source annotations.
+- id: neuron-isoform-proteogenome-zenodo16897791
+  name: Human neuronal isoform models, peptide evidence and count tables (Zenodo 16897791)
+  category: reference
+  species:
+  - human
+  description: Xu and colleagues released a versioned archive containing GRCh38 transcript and coding
+    GTFs, sequence references, SQANTI classification tables, expression matrices, hybrid search scores
+    and detected peptide tracks for the GSE310131 and GSE311240 study.
+  scale: One V47 archive, 432,851,001 bytes, 32 archive entries including directories
+  modalities:
+  - long-read-rna-seq
+  - proteogenomics
+  - isoforms
+  - mass-spectrometry
+  formats:
+  - zip
+  - gtf
+  - fasta
+  - tsv
+  - parquet
+  - csv
+  landing_url: https://zenodo.org/records/16897791
+  download_url: https://zenodo.org/api/records/16897791/files/V47.zip/content
+  api: https://zenodo.org/api/records/16897791
+  size_bytes: 432851001
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - 10.5281/zenodo.16897791
+  - GSE310131
+  - GSE311240
+  - PXD069736
+  provenance:
+    maintainer: Zenodo / Xu et al.
+    key_refs:
+    - 10.5281/zenodo.16897791
+    - PMID:42680762
+    - 10.1038/s41467-026-76675-1
+  relevance:
+    programs:
+    - presentation
+    why: G28 can check whether a cancer-associated splice is present as a connected neuronal transcript
+      and whether any corresponding products have conventional proteomics support.
+  agent_access: Verified 2026-12-27. Read the Zenodo file API, verify V47.zip against the posted MD5 and
+    use final_transcripts.gtf with the corresponding matrix. Compare hybrid search results against detected
+    peptide positions. The archive and listed digest matched.
+  caveats: CC BY 4.0 applies to this Zenodo deposit. Attribute the authors and record transformations.
+    The accompanying repositories have their own terms. Predicted reading frames are distinct from detected
+    peptides. No HLA restriction or tissue prevalence follows.

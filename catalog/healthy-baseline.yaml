@@ -2271,3 +2271,184 @@
   caveats: The filtered long-read GTF already uses short-read support. Reusing these RNA measurements
     is a consistency check. Normalized coverage alone cannot establish two linked junctions or presentation.
     Dataset redistribution and commercial terms are unverified.
+- id: neuron-differentiation-pacbio-gse310131
+  name: Human cortical neuron differentiation with PacBio isoform counts (GSE310131)
+  category: healthy-baseline
+  species:
+  - human
+  description: Revio data for induced pluripotent cells, day 4 intermediates and day 30 neurons. The full
+    expression matrix has 4,900,923 rows with PB model identifiers and 15 sample columns. GSE311240 profiles
+    the same biological material by short reads.
+  scale: 15 samples and 34,487,281 archived reads in the linked experiments, 3 pluripotent, 6 intermediate
+    and 6 neuronal samples
+  modalities:
+  - long-read-rna-seq
+  - isoforms
+  - alternative-splicing
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE310131
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE310nnn/GSE310131/suppl/GSE310131_full_expression.tsv.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE310131&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE310131
+  - PRJNA1365178
+  - SRP645400
+  - GSE311240
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42680762
+    - 10.1038/s41467-026-76675-1
+    - 10.5281/zenodo.16897791
+  relevance:
+    programs:
+    - presentation
+    why: G28 neural-lineage comparator for SCLC splice patterns, including linked exon paths that may
+      occur during neuronal differentiation.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Select the 15 SRX records
+    linked to GEO samples, out of 30 ENA runs in this BioProject at verification. Join PB identifiers
+    to the appropriate stage of the analysis linked at Zenodo 16897791. Check both transcript structure
+    and counts.
+  caveats: Full and filtered model sets differ. Culture replicates are not independent human organs. Long
+    and short reads from this design cannot be counted as separate cohorts. Dataset redistribution and
+    commercial terms are unverified.
+- id: neuron-differentiation-star-junctions-gse311240
+  name: Human cortical neuron differentiation splice junctions (GSE311240)
+  category: healthy-baseline
+  species:
+  - human
+  description: Short-read companion to GSE310131 from the same 15 biological samples. The archive contains
+    15 per-sample STAR SJ.out.tab files including splice motifs, unique and multimapping counts, and maximum
+    overhang.
+  scale: 15 samples, 3 pluripotent, 6 intermediate and 6 neuronal, 1,964,418,639 paired spots with 302
+    bases per spot
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  - alternative-splicing
+  formats:
+  - tar
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311240
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311240/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311240&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE311240
+  - PRJNA1368846
+  - SRP648286
+  - GSE310131
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42680762
+    - 10.1038/s41467-026-76675-1
+    - 10.5281/zenodo.16897791
+  relevance:
+    programs:
+    - presentation
+    why: G28 provides a direct check of candidate SCLC exon boundaries in differentiating neural cultures,
+      including potential recognition of ordinary neuronal splice events.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Read the GEO tar member names
+    for GSM, cell state and replicate. Use 1-based inclusive intron bounds on GRCh38, apply the strand
+    code and keep unique and multiple mapping fields separate. Check connected paths against the paired
+    long reads.
+  caveats: Two junctions in a sample do not establish their occurrence on the same molecule. Companion
+    libraries and repeated differentiation measurements are dependent. Dataset redistribution and commercial
+    terms are unverified.
+- id: cortical-neuron-proteogenomics-pxd069736
+  name: Cortical neuron proteogenomic spectra and identifications (PXD069736)
+  category: healthy-baseline
+  species:
+  - human
+  description: Conventional human neuronal differentiation proteomics linked to the GSE310131 transcript
+    study. ProteomeXchange identifies the mass spectra, converted peak lists, and search results in the
+    PRIDE July 2026 archive.
+  scale: 12 RAW, 12 mzXML and 12 mzIdentML files
+  modalities:
+  - mass-spectrometry
+  - proteogenomics
+  formats:
+  - raw
+  - mzxml
+  - mzid
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD069736
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD069736/
+  api: https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD069736&outputMode=XML
+  license: unknown
+  access: open
+  accessions:
+  - PXD069736
+  - GSE310131
+  - GSE311240
+  - 10.5281/zenodo.16897791
+  provenance:
+    maintainer: ProteomeXchange / PRIDE
+    key_refs:
+    - 10.6019/PXD069736
+    - PMID:42680762
+    - 10.1038/s41467-026-76675-1
+  relevance:
+    programs:
+    - presentation
+    why: G28 full-spectrum cross-check for translated neuronal sequences, with an independently accessible
+      transcript and search-score archive.
+  agent_access: Verified 2026-12-27 through the ProteomeXchange XML and PRIDE HTTPS directory. Use the
+    XML for file relationships and the directory for data transfers. The PRIDE JSON endpoint returned
+    errors during verification.
+  caveats: The file count cannot establish biological replication. Conventional digest proteomics cannot
+    identify HLA display. Check the search reference and score calibration. A separate Zenodo license
+    does not transfer here. Dataset redistribution and commercial terms are unverified.
+- id: retina-organoid-prom1-rna-gse262977
+  name: Human retinal organoid RNA with PROM1 splice perturbation and controls (GSE262977)
+  category: healthy-baseline
+  species:
+  - human
+  description: RNA sequencing in retinal organoids with matched treatment and control labels. The tar
+    archive contains six separate Ensembl gene-count files. The short-read archive supports local checks
+    of exon usage.
+  scale: 6 libraries in two groups of 3, 225,022,428 single reads of 76 bases
+  modalities:
+  - bulk-rna-seq
+  - alternative-splicing
+  formats:
+  - tar
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262977
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262977/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262977&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE262977
+  - PRJNA1095371
+  - SRP499186
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:39353897
+    - 10.1038/s41419-024-07105-7
+  relevance:
+    programs:
+    - presentation
+    why: G28 comparator for splice patterns shared with photoreceptor development. Supports a check of
+      retinal cell state as a source of apparently rare RNA.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the archive file manifest
+    to join GSM to the PMO1 and SC count files. Preserve groups and read length. Use the SRA records for
+    split reads and the deposited matrix for gene abundance.
+  caveats: Retinal organoids are developmental models. Only the SC group is a study control. These libraries
+    do not establish prevalence in adult retina or clinical safety. Dataset redistribution and commercial
+    terms are unverified.
