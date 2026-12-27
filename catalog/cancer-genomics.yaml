@@ -8091,3 +8091,106 @@
   caveats: The four platforms measure the same cell lines. The six mixtures are not six extra lineages.
     Assigned transcript counts cannot establish a new junction or demonstrate HLA presentation. Dataset
     redistribution and commercial terms are unverified.
+
+- id: msk-impact-50k-2026
+  name: MSK-50K pan-cancer matched tumor and normal sequencing
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    Public MSK-IMPACT data link panel-based somatic mutations to sample histology,
+    microsatellite status and patient-level HLA-I genotypes. Sample-level allele
+    loss calls cover only a subset.
+  scale: 54,331 sequenced tumors with 48,179 distinct public patient IDs including 423 SCLC tumors from 405 patients
+  modalities: [targeted-sequencing, mutation-calls, copy-number, structural-variants, clinical]
+  formats: [json, api]
+  landing_url: https://www.cbioportal.org/study/summary?id=msk_impact_50k_2026
+  api: https://www.cbioportal.org/api/studies/msk_impact_50k_2026/molecular-profiles
+  license: CC-BY-NC-ND-4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  access: open
+  accessions: [msk_impact_50k_2026]
+  provenance:
+    maintainer: Memorial Sloan Kettering Cancer Center and cBioPortal
+    key_refs: ['10.1016/j.ccell.2026.03.003', 'PMID:41895280']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Quantifies recurrent frameshift alleles in human SCLC and permits a
+      same-sample assessment of HLA genotype, recorded HLA loss and B2M calls
+      in overlapping MSS colorectal tumors.
+  agent_access: >-
+    Use msk_impact_50k_2026_sequenced and msk_impact_50k_2026_mutations
+    with Entrez gene IDs. Page through ONCOTREE_CODE, GENE_PANEL, MSI_TYPE
+    and HLA_A1_LOH through HLA_C2_LOH by sample. HLA-A1 through HLA-C2
+    genotypes are patient-level attributes.
+  caveats: >-
+    The cBioPortal study description expressly lists CC BY-NC-ND 4.0.
+    Review use restrictions before sharing derivatives or commercial use.
+    Substantial overlap with crc_msk_2026 precludes treating that release
+    as independent replication. Missing loss calls do not establish allele
+    retention. Check target coverage separately for each panel.
+- id: sclc-jhu
+  name: Small cell lung cancer exomes from Johns Hopkins
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    The Rudin study includes paired primary SCLC tumors, four unpaired primary
+    tumors and both paired and unpaired cell lines. Public mutation calls
+    can be separated by the sample type attribute.
+  scale: 80 sequenced samples including 36 paired primary tumors, four unpaired primary tumors and 40 cell lines
+  modalities: [wes, mutation-calls, clinical]
+  formats: [json, api]
+  landing_url: https://www.cbioportal.org/study/summary?id=sclc_jhu
+  api: https://www.cbioportal.org/api/studies/sclc_jhu/molecular-profiles
+  license: unknown
+  access: open
+  accessions: [sclc_jhu]
+  provenance:
+    maintainer: Johns Hopkins University and cBioPortal
+    key_refs: ['10.1038/ng.2405', 'PMID:22941189']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Tests recurrence of tumor coding variants independently of cell-line
+      identifications in the same publication.
+  agent_access: >-
+    Use sclc_jhu_sequenced and sclc_jhu_mutations with the portal
+    clinical attribute SAMPLE_TYPE equal to Paired Primary Tumor. Check
+    coordinates and transcript translation against GRCh37.
+  caveats: >-
+    The 80 rows include 40 cell lines. Several calls lack allelic
+    depth. A DNA call cannot establish RNA or HLA presentation. No
+    controlled sequencing is needed for the processed-call analysis.
+- id: sclc-clcgp
+  name: Clinical Lung Cancer Genome Project SCLC exomes
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    The Peifer small cell lung cancer cohort has public processed
+    mutation calls from 29 sequenced cases.
+  scale: 29 sequenced samples with distinct portal patient IDs
+  modalities: [wes, mutation-calls, clinical]
+  formats: [json, api]
+  landing_url: https://www.cbioportal.org/study/summary?id=sclc_clcgp
+  api: https://www.cbioportal.org/api/studies/sclc_clcgp/molecular-profiles
+  license: unknown
+  access: open
+  accessions: [sclc_clcgp]
+  provenance:
+    maintainer: Clinical Lung Cancer Genome Project and cBioPortal
+    key_refs: ['10.1038/ng.2396', 'PMID:22941188']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Permits a historical comparison of early TP53 frameshift products
+      in human SCLC at individual coding allele resolution.
+  agent_access: >-
+    Use sclc_clcgp_sequenced and sclc_clcgp_mutations with Entrez gene
+    IDs and projection DETAILED. Check ONCOTREE_CODE in clinical data.
+  caveats: >-
+    Potential overlap with the larger Cologne release precludes summing
+    patient counts. Depth is often missing. Check redistribution terms
+    separately. This release cannot establish peptide expression.
