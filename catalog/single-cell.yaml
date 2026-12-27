@@ -3089,3 +3089,60 @@
     matched scRNA-seq deconvolution (e.g. RCTD / cell2location against Pelka or Moorman MSS CRC references)
     rather than treating raw Visium spots as pure single cells. Human only.'
 
+- id: gse261348-gse261345-gse318867-es-sclc-spatial
+  name: Primary Human De Novo Extensive-Stage SCLC Spatial Transcriptomics & Chemoimmunotherapy Cohorts (Peressini 2024 GSE261348/GSE261345 & Campisi 2026 GSE318867)
+  category: single-cell
+  species:
+  - human
+  description: 'Primary de novo human small cell lung cancer spatial transcriptomics collection uniting
+    296 multi-region NanoString GeoMx DSP whole-transcriptome/CTA spatial profiles across two prospective
+    first-line platinum-etoposide + anti-PD-L1 chemoimmunotherapy clinical cohorts of extensive-stage
+    human SCLC (`GSE261348` IMfirst trial n=175 spatial ROIs; `GSE261345` CANTABRICO trial n=121 spatial
+    ROIs; Peressini, Zugazagoitia & Paz-Ares et al., Clin Cancer Res 2024) alongside primary human SCLC
+    spatial transcriptomics and vascular-NK/immune niche scRNA-seq (`GSE318867` / `GSE318663`; Campisi
+    et al., Cancer Cell 2026).'
+  scale: '296 multi-region spatial DSP profiles across 2 primary human ES-SCLC chemoimmunotherapy trials (GSE261348 n=175 + GSE261345 n=121) + primary SCLC spatial transcriptomes (GSE318867)'
+  modalities:
+  - spatial-transcriptomics
+  - geomx-dsp
+  - clinical
+  - immunotherapy-response
+  formats:
+  - tar
+  - txt
+  - png
+  - gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261348
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261348/suppl/
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE261348[Accession]+OR+GSE261345[Accession]+OR+GSE318867[Accession]&retmode=json
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  access: open
+  accessions:
+  - GSE261348
+  - GSE261345
+  - GSE318867
+  - GSE318663
+  provenance:
+    maintainer: Jon Zugazagoitia & Luis Paz-Ares Lab (Hospital 12 de Octubre, Madrid; GSE261348/GSE261345) & David A. Barbie Lab (Dana-Farber Cancer Institute; GSE318867)
+    key_refs:
+    - 10.1158/1078-0432.CCR-24-0104
+    - 10.1016/j.ccell.2026.02.008
+    - PMID:38630755
+    - PMID:41791380
+  last_updated: '2026-04'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    - design
+    why: 'Closes the de novo primary human ES-SCLC spatial architecture gap (complementing EGFR-transformed
+      tSCLC `gse259387-tsclc-spatial-dsp`) to parameterize Spec 0034 Phase IV (v12.0) Wall 10 (Spatial
+      Krogh perivascular percolation & immune-desert exclusion) and Wall 12 (multi-region ASCL1/NEUROD1/POU2F3/I
+      spatial intratumoral subtype co-existence and chemoimmunotherapy failure forensics for EP-001-HUMAN-SCLC).'
+  agent_access: 'Unauthenticated HTTPS/FTP access to series matrices, spatial ROI metadata, PKC probe
+    manifests, and `GSE318867_RAW.tar` via NCBI GEO (`GSE261348`, `GSE261345`, `GSE318867`).'
+  caveats: 'NCBI GEO assigns no dataset-level SPDX redistribution license (marked `unknown` conservatively).
+    Deduplicate multiple spatial ROIs per patient (`audit_donor_overlap`) before donor-level statistical
+    testing, and keep `GSE318663` SuperSeries murine vascular-organoid/syngeneic SubSeries strictly
+    firewalled from `Homo sapiens` primary tumor spatial profiles (`GSE318867`).'

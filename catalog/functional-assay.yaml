@@ -1696,3 +1696,155 @@
     license unknown conservatively so `commercial_use` stays flagged for review). Deduplicate overlapping
     cell lines against `depmap-ccle`, `depmap-prism-repurposing`, and `gse73160-polley-nci-sclc` via COSMIC/DepMap IDs.'
 
+- id: cysdb-human-cysteine-chemoproteomics
+  name: CysDB — Human Cysteine Quantitative Chemoproteomics & Ligandability Database (Boatner / Backus Lab 2023)
+  category: functional-assay
+  species:
+  - human
+  description: 'Curated proteome-wide human covalent chemoproteomics and cysteine ligandability database
+    integrating nine high-coverage isoTOP-ABPP and TMT-ABPP studies (including Backus, Cravatt, and
+    Vinogradova proteome-wide scout-fragment screens) across 62,888 quantified human cysteines (~24% of
+    the human cysteinome) in 11,621 proteins (Boatner et al., Cell Chem Biol 2023). Annotates hyperreactivity,
+    electrophilic scout-fragment ligandability ratios, active/binding-site proximity, AlphaFold/PDB structural
+    accessibility, ClinVar/COSMIC/Cancer Gene Census variants, and FDA/ChEMBL target druggability.'
+  scale: '62,888 human cysteines (~24% of human cysteinome) across 11,621 human proteins from 9 quantitative ABPP chemoproteomics studies'
+  modalities:
+  - chemoproteomics
+  - abpp
+  - covalent-ligandability
+  - proteomics
+  formats:
+  - csv
+  - xlsx
+  - sql
+  - api
+  landing_url: https://backuslab.shinyapps.io/cysdb/
+  download_url: https://github.com/lmboat/cysdb_app/tree/main/data
+  api: https://api.github.com/repos/lmboat/cysdb_app/contents/data
+  license: unknown
+  license_url: https://github.com/lmboat/cysdb_app/blob/main/LICENSE
+  access: open
+  provenance:
+    maintainer: Keriann M. Backus & Devin K. Schweppe Labs (UCLA / University of Washington)
+    key_refs:
+    - 10.1016/j.chembiol.2023.04.004
+    - PMID:37119813
+  last_updated: '2023-06'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: 'Closes the covalent chemoproteomics gap for Planet X G32 (structural selectivity, somatic gain-of-cysteine
+      neo-warheads, allosteric cryptic pockets, and covalent hapten-pMHC neoepitope nomination) across
+      truncal SCLC and MSS CRC drivers.'
+  agent_access: 'Direct unauthenticated HTTPS download of reference CSV/XLSX tables from `https://github.com/lmboat/cysdb_app/tree/main/data`
+    (GitHub Contents API `https://api.github.com/repos/lmboat/cysdb_app/contents/data`) plus CSV export
+    from the live Shiny portal (`https://backuslab.shinyapps.io/cysdb/`).'
+  caveats: 'The Shiny web-app repository (`lmboat/cysdb_app`) carries an AGPL-3.0 software license while
+    the nine aggregated chemoproteomics studies carry no unified SPDX dataset license (marked `unknown`
+    conservatively — do NOT bundle app code or redistribute raw tables commercially without verifying
+    constituent study licenses). Cell-lysate vs in-cellulo IAA/electrophile labeling differs for redox-sensitive
+    cysteines. Human only.'
+
+- id: tahoe-100m-perturbation-atlas
+  name: Tahoe-100M — Giga-Scale Single-Cell Drug Perturbation Transcriptomic Atlas (Tahoe Therapeutics 2025)
+  category: functional-assay
+  species:
+  - human
+  description: 'Largest public single-cell chemical perturbation transcriptomic atlas, profiling ~100 million
+    single-cell RNA-seq transcriptomes across 50 diverse human cancer cell lines (multiplexed Mosaic
+    cell-village platform, including colorectal and lung cancer models) exposed to ~1,100 small-molecule
+    oncology and pathway perturbations across multiple concentrations (Zhang et al., bioRxiv 2025; hosted
+    on Hugging Face `tahoebio/Tahoe-100M` across 4,427 Parquet shards totaling ~428.8 GB).'
+  scale: '~100 million single-cell transcriptomes across 50 human cancer cell lines x ~1,100 drug perturbations (4,427 Parquet files; 428.8 GB)'
+  size_bytes: 428806856188
+  modalities:
+  - scrna-seq
+  - chemical-perturbation
+  - dose-response
+  - pharmacogenomics
+  formats:
+  - parquet
+  - api
+  landing_url: https://huggingface.co/datasets/tahoebio/Tahoe-100M
+  download_url: https://huggingface.co/datasets/tahoebio/Tahoe-100M/tree/main
+  api: https://huggingface.co/api/datasets/tahoebio/Tahoe-100M
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: Tahoe Therapeutics (formerly Vevo Therapeutics; Johnny Yu, Hani Goodarzi, Nima Alidoust et al.)
+    key_refs:
+    - 10.1101/2025.02.20.639398
+  last_updated: '2025-05'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: 'Permissively licensed (CC0-1.0 TIER_0) giga-scale single-cell chemical perturbation substrate
+      powering Planet X G20/G31 (drug-induced surface target/HLA upregulation, adaptive pathway rewiring,
+      and orthogonal combination synergy) and Spec 0034 Phase IV (v12.0) Wall 12 transcriptional state-transition
+      vector calibration.'
+  agent_access: 'Unauthenticated streaming or shard-level Parquet access via Hugging Face `datasets` / `polars` /
+    `duckdb` (`hf://datasets/tahoebio/Tahoe-100M/metadata/*.parquet` and `data/train-*.parquet`) and Hugging
+    Face Hub REST API.'
+  caveats: 'Explicitly released under CC0-1.0 on the official Hugging Face dataset card. Profiles 2D/3D
+    multiplexed human cancer cell-line villages (no primary immune/stromal TME); enforce `engine.planet_x.hygiene`
+    `audit_cell_lines` (`MSI` vs `MSS`, `SCLC` subtype) before extrapolating to EP-001-HUMAN-SCLC or EP-003-HUMAN-MSS-CRC.
+    Human only.'
+
+- id: scperturb-replogle-genome-scale-perturb-seq
+  name: scPerturb Harmonized Single-Cell Perturbation Atlas & Replogle Genome-Scale CRISPRi Perturb-seq (Peidli 2024 / Replogle 2022)
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: 'Harmonized collection of 54 single-cell genetic (CRISPRi, CRISPRko, CRISPRa, Cas13) and
+    chemical perturbation AnnData (`.h5ad`) datasets (43.04 GB on Zenodo `13350497`; Peidli et al., Nature
+    Methods 2024) spanning >25 studies with standardized perturbation metadata and E-distance statistics,
+    anchored by Replogle et al. 2022 genome-scale CRISPRi Perturb-seq (>2.5 million human cells across
+    9,866 expressed gene knockdowns in K562 plus essential-gene Perturb-seq in K562 and non-transformed
+    RPE1 retinal pigment epithelium; Cell 2022).'
+  scale: '54 harmonized .h5ad single-cell perturbation datasets (43.04 GB), incl. >2.5M human cells x 9,866 CRISPRi gene perturbations in Replogle 2022'
+  size_bytes: 43042767207
+  modalities:
+  - perturb-seq
+  - crispri-screen
+  - scrna-seq
+  - cite-seq
+  - scatac-seq
+  formats:
+  - h5ad
+  - api
+  landing_url: https://zenodo.org/records/13350497
+  download_url: https://zenodo.org/records/13350497
+  api: https://zenodo.org/api/records/13350497
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 'Zenodo: 10.5281/zenodo.13350497'
+  - 'Zenodo concept: 10.5281/zenodo.7041848'
+  provenance:
+    maintainer: Chris Sander & Fabian Theis Labs (scPerturb) / Jonathan S. Weissman Lab (MIT Whitehead; Replogle Perturb-seq)
+    key_refs:
+    - 10.1038/s41592-023-02144-y
+    - 10.1016/j.cell.2022.05.013
+    - 10.5281/zenodo.13350497
+    - PMID:38279009
+    - PMID:35688146
+  last_updated: '2024-08'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: 'Permissively licensed (CC-BY-4.0 TIER_0) causal genetic-perturbation ground truth for Planet X
+      G20/G31 (identifying transcriptional regulators of MHC-I/B2M, SLFN11, ABCG2, and lineage plasticity,
+      plus RPE1 retinal pigment epithelium toxicity knockdowns) and Spec 0034 Phase IV (v12.0) Wall 12
+      causal Jacobian/Perturb-seq calibration.'
+  agent_access: 'Direct unauthenticated HTTPS download of all 54 `.h5ad` files (including `ReplogleWeissman2022_K562_gwps.h5ad`,
+    `ReplogleWeissman2022_K562_essential.h5ad`, and `ReplogleWeissman2022_rpe1.h5ad`) via Zenodo REST API
+    (`https://zenodo.org/api/records/13350497`), avoiding dead legacy `pluskal.wi.mit.edu` links.'
+  caveats: 'Zenodo deposit `13350497` is explicitly licensed CC-BY-4.0. Contains both human and mouse
+    perturbation datasets — enforce strict species filtering (`Homo sapiens` vs `Mus musculus`) and note
+    that K562 is BCR-ABL+ CML while RPE1 is immortalized human retinal pigment epithelium.'

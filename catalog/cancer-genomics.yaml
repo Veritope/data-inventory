@@ -6597,3 +6597,56 @@
     (`APC`/`TP53`/`BRAF-V600E`), whereas `HCT116` and `LoVo` are MSI-H (`MLH1`/`MSH2`-deficient) — never
     pool `HCT116`/`LoVo` as MSS CRC! Human only.'
 
+- id: amplicon-repository-pancancer-ecdna
+  name: AmpliconRepository — Pan-Cancer Extrachromosomal DNA (ecDNA) & Focal Amplification Catalog (AmpliconSuite / Luebeck, Bafna & Mischel 2026)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: 'Community-wide focal amplification and extrachromosomal circular DNA (`ecDNA`), breakage-fusion-bridge
+    (`BFB`), and complex rearrangement catalog generated with `AmpliconArchitect` and `AmpliconClassifier`
+    (`AmpliconSuite`) across >15,000 publicly hosted whole-genome-sequenced tumor and cancer cell-line
+    samples, encompassing TCGA, PCAWG, CCLE (including human SCLC `MYC`/`MYCL`/`MYCN` and MSS CRC `MYC`/`ERBB2`/`EGFR`
+    amplicons), and pediatric pan-cancer cohorts (Luebeck et al., Nature Methods 2026; Kim et al., Nature
+    Genetics 2020).'
+  scale: '>15,000 pan-cancer tumor & cell-line WGS samples with breakpoint graphs, cyclic paths & ecDNA/BFB classifications'
+  modalities:
+  - wgs
+  - ecdna
+  - structural-variants
+  - copy-number
+  formats:
+  - bed
+  - tsv
+  - json
+  - tar.gz
+  landing_url: https://ampliconrepository.org/
+  license: unknown
+  license_url: https://github.com/AmpliconSuite/AmpliconRepository/blob/main/LICENSE
+  access: open
+  provenance:
+    maintainer: Vineet Bafna, Jens Luebeck & Ted Liefeld Labs (UC San Diego) & Paul S. Mischel Lab (Stanford University)
+    key_refs:
+    - 10.1038/s41592-026-03264-x
+    - 10.1038/s41588-020-0678-2
+    - 10.1038/s41586-024-08107-3
+    - PMID:42888240
+    - PMID:32807987
+  last_updated: '2026-11'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: 'Closes the pan-cancer `ecDNA` amplification & non-Mendelian copy-number plasticity substrate for
+      EP-001-HUMAN-SCLC (`MYC`/`MYCL`/`MYCN`/`FGFR1` ecDNA relapse dynamics), EP-003-HUMAN-MSS-CRC, Planet X
+      G31 rapid copy-number drug resistance, and Spec 0034 Phase IV (v12.0) Wall 12/13 stochastic clonal
+      amplification modeling.'
+  agent_access: 'Public project bundles (AA breakpoint graphs, cycles files, BED intervals, and AC classification
+    tables, e.g. TCGA project `655bda68bba7c92509522479` and CCLE) are downloadable from `https://ampliconrepository.org/`
+    (note: reverse-proxy WAF blocks bare `curl` User-Agent strings with HTTP 403; pass a standard HTTP
+    `User-Agent` header when fetching public project archives; `download_url` omitted to avoid un-headered
+    probing failures).'
+  caveats: 'Web platform code (`AmpliconSuite/AmpliconRepository`) is BSD-3-Clause, whereas `AmpliconArchitect`
+    / MOSEK and community-uploaded WGS amplification calls span mixed academic/source terms with no uniform
+    SPDX dataset redistribution license (marked `unknown` conservatively). Filter strictly to `Homo sapiens`
+    projects when running human oncology analyses.'

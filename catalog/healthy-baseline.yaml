@@ -1455,3 +1455,111 @@
     Moore et al. Nature 2026 article is CC BY 4.0, while the 2023 ENCODE-rE2G bioRxiv preprint text carried
     CC-BY-ND 4.0 — verify individual annotation file terms before redistributing modified derivative tables).'
 
+- id: gse163577-yang-2022-vine-seq-human-bbb-vascular
+  name: VINE-seq Adult Human Brain Vasculature, Endothelial & Pericyte Single-Nucleus Atlas (Yang et al. 2022 / GSE163577)
+  category: healthy-baseline
+  species:
+  - human
+  description: 'High-yield vessel-enrichment single-nucleus RNA-seq atlas (`VINE-seq`: Vessel Isolation and
+    Nuclei Extraction for Sequencing) capturing 143,793 cerebrovascular and perivascular nuclei across 25
+    fresh-frozen hippocampus and superior frontal cortex specimens from 17 adult human donors (8 healthy
+    no-cognitive-impairment controls and 9 Alzheimer''s disease donors; Yang et al., Nature 2022). Resolves
+    arterial, capillary, and venous brain microvascular endothelial cells (BMECs), mural pericytes, smooth
+    muscle cells, perivascular/meningeal fibroblasts, and perivascular macrophages — revealing hundreds of
+    human-specific BBB solute transporters and surface proteins absent in mouse brain vasculature.'
+  scale: '143,793 human cerebrovascular & perivascular nuclei across 25 brain specimens from 17 adult human donors (8 healthy NCI + 9 AD)'
+  modalities:
+  - snrna-seq
+  - healthy-baseline
+  - blood-brain-barrier
+  formats:
+  - tar
+  - mtx
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE163577
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE163nnn/GSE163577/suppl/GSE163577_RAW.tar
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE163577[Accession]&retmode=json
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  access: open
+  accessions:
+  - GSE163577
+  provenance:
+    maintainer: Tony Wyss-Coray Lab (Stanford University; hosted on NCBI GEO)
+    key_refs:
+    - 10.1038/s41586-021-04369-3
+    - PMID:35165441
+  last_updated: '2022-02'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Closes the rare-barrier human cerebrovascular/pericyte blind spot (missed by bulk GTEx brain
+      homogenates where vascular cells are <1% of nuclei) for Planet X G27/G30 clinical neurotoxicity
+      autopsies (TCE/CAR-T ICANS on-target pericyte/BMEC toxicity, mouse-to-human BBB sign inversions)
+      and EP-001-HUMAN-SCLC neuroendocrine target safety vetting.'
+  agent_access: 'Direct unauthenticated HTTPS/FTP download of `GSE163577_RAW.tar` (10x Genomics single-nucleus
+    count matrices) from NCBI GEO.'
+  caveats: 'NCBI GEO assigns no dataset-level SPDX redistribution license (marked `unknown` conservatively).
+    Filter to the 8 no-cognitive-impairment (NCI) control donors for healthy baseline therapeutic-index
+    denominator calculations, or analyze all 17 donors when auditing inflamed/aged BBB upregulation. Human only.'
+
+- id: gse201654-gse168243-human-drg-nociceptor-atlas
+  name: Adult Human Dorsal Root Ganglion (DRG) Sensory Neuron & Nociceptor snRNA-seq Atlases (Jung 2023 GSE201654 & Nguyen 2021 GSE168243)
+  category: healthy-baseline
+  species:
+  - human
+  - mouse
+  - other
+  description: 'Open-access single-nucleus transcriptomic atlases of primary adult human dorsal root
+    ganglion (DRG) peripheral sensory neurons, nociceptors, proprioceptors, satellite glia, and Schwann
+    cells, combining Genentech''s cross-species & human DRG sensory neuron snRNA-seq atlas (`GSE201654`,
+    52 samples with pre-integrated Seurat object `GSE201654_mousegpcynohumanDRG.rds.gz`; Jung et al.,
+    Nat Commun 2023) and NIH/NINDS adult human lumbar L4-L5 DRG snRNA-seq (`GSE168243`, 1,837 human
+    sensory neurons across 15 subtypes from 6 libraries; Nguyen et al., eLife 2021), complementing
+    Tavares-Ferreira et al. 2022 human DRG spatial transcriptomics.'
+  scale: '52 DRG snRNA-seq samples (GSE201654 incl. human + 3 preclinical species) + 6 adult human lumbar DRG snRNA-seq libraries (GSE168243)'
+  modalities:
+  - snrna-seq
+  - healthy-baseline
+  - peripheral-nervous-system
+  formats:
+  - rds
+  - tar
+  - mtx
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201654
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201654/suppl/
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE201654[Accession]+OR+GSE168243[Accession]&retmode=json
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  access: open
+  accessions:
+  - GSE201654
+  - GSE168243
+  provenance:
+    maintainer: Genentech Neuroscience (Jung / Dourado et al., GSE201654) & Claire E. Le Pichon / Alexander Chesler Labs (NIH NICHD/NCCIH, GSE168243)
+    key_refs:
+    - 10.1038/s41467-023-36014-0
+    - 10.7554/eLife.71752
+    - 10.1126/scitranslmed.abj8186
+    - PMID:36690629
+    - PMID:34825887
+    - PMID:35171654
+  last_updated: '2023-01'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Essential peripheral sensory-ganglion safety baseline (absent or sparsely sampled in standard
+      GTEx/HPA panels and situated outside the BBB with fenestrated capillaries) for Planet X G27/G30
+      peripheral neuropathy and neuroendocrine-target cross-reactivity audits (e.g., GD2/SEZ6/GPC2/DLL3
+      family expression in human nociceptors vs rodent/cynomolgus DRG).'
+  agent_access: 'Direct unauthenticated HTTPS/FTP download of `GSE201654_mousegpcynohumanDRG.rds.gz` +
+    `GSE201654_RAW.tar` (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201654/suppl/`) and
+    `GSE168243_RAW.tar` (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168243/suppl/`).'
+  caveats: 'NCBI GEO assigns no dataset-level SPDX license (marked `unknown` conservatively). STRICT
+    SPECIES FIREWALL: `GSE201654` spans Homo sapiens, Macaca fascicularis, Cavia porcellus, and Mus
+    musculus — always filter strictly to `Homo sapiens` nuclei for human safety floors and use non-human
+    subsets solely for G30 preclinical tox sign-inversion forensics. Raw human Visium FASTQs from
+    Tavares-Ferreira et al. 2022 (`PMID:35171654`) require controlled dbGaP `phs001158` access (do not scrape).'

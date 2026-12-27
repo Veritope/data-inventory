@@ -1,6 +1,6 @@
 # Using this inventory from an agent or pipeline
 
-This repository is Veritope's live, machine-consumable catalog of public oncology, immunology, structural, and single-cell datasets serving both active Eradication Programs (**`EP-001-HUMAN-SCLC`** and **`EP-002-DOG-MCT`**) and shared Research Objectives (`G1`–`G21+`).
+This repository is Veritope's live, machine-consumable catalog of public oncology, immunology, structural, and single-cell datasets serving both active human Eradication Programs (**`EP-001-HUMAN-SCLC`** and **`EP-003-HUMAN-MSS-CRC`**; **`EP-002-DOG-MCT`** archived/comparative) and shared Research Objectives (`G1`–`G32+`).
 
 ## The one file to load
 [`index.json`](index.json) — a flat list of every catalogued dataset with normalized, derived fields. Everything else (`index.csv`, `stats.json`, `by-category.md`, `by-program.md`, `README.md` snapshot) is generated from `catalog/*.yaml`.
@@ -20,10 +20,11 @@ data = json.load(open("index.json"))
 # Everything an agent can pull today with no human in the loop:
 ready = [d for d in data if d["agent_automatable"]]
 
-# Human SCLC (EP-001-HUMAN-SCLC) cohorts:
+# Active human Eradication Programs (EP-001-HUMAN-SCLC & EP-003-HUMAN-MSS-CRC):
 sclc = [d for d in data if "human" in d["species"] and "sclc" in (d["id"] + " " + d["description"]).lower()]
+crc = [d for d in data if "human" in d["species"] and any(k in (d["id"] + " " + d["description"]).lower() for k in ("crc", "colorectal"))]
 
-# Canine (EP-002-DOG-MCT / comparative) data:
+# Canine (EP-002-DOG-MCT archived / comparative) data:
 dog = [d for d in data if "dog" in d["species"]]
 
 # Commercial-safe only (Veritope is for-profit) — skip unknown/restricted:
@@ -63,7 +64,7 @@ Do **not** open a PR just to add verified public cohorts to `catalog/*.yaml`. On
     key_refs: ['10.xxxx/...', 'PMID:12345678']
   relevance:
     programs: [presentation, design]  # presentation | recognition | design | comparative
-    why: 'Why this cohort matters for EP-001-HUMAN-SCLC, EP-002-DOG-MCT, or G1-G21+.'
+    why: 'Why this cohort matters for active human programs (EP-001-HUMAN-SCLC, EP-003-HUMAN-MSS-CRC), G1-G32+, or archived/comparative EP-002-DOG-MCT.'
   agent_access: 'How an automated agent fetches it (auth, endpoint, format).'
   caveats: 'License limits, cohort overlaps (for N_eff deduplication), or compartment caveats.'
 ```

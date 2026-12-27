@@ -164,6 +164,62 @@
     "commercial_use": null
   },
   {
+    "id": "amplicon-repository-pancancer-ecdna",
+    "name": "AmpliconRepository — Pan-Cancer Extrachromosomal DNA (ecDNA) & Focal Amplification Catalog (AmpliconSuite / Luebeck, Bafna & Mischel 2026)",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Community-wide focal amplification and extrachromosomal circular DNA (`ecDNA`), breakage-fusion-bridge (`BFB`), and complex rearrangement catalog generated with `AmpliconArchitect` and `AmpliconClassifier` (`AmpliconSuite`) across >15,000 publicly hosted whole-genome-sequenced tumor and cancer cell-line samples, encompassing TCGA, PCAWG, CCLE (including human SCLC `MYC`/`MYCL`/`MYCN` and MSS CRC `MYC`/`ERBB2`/`EGFR` amplicons), and pediatric pan-cancer cohorts (Luebeck et al., Nature Methods 2026; Kim et al., Nature Genetics 2020).",
+    "scale": ">15,000 pan-cancer tumor & cell-line WGS samples with breakpoint graphs, cyclic paths & ecDNA/BFB classifications",
+    "modalities": [
+      "wgs",
+      "ecdna",
+      "structural-variants",
+      "copy-number"
+    ],
+    "formats": [
+      "bed",
+      "tsv",
+      "json",
+      "tar.gz"
+    ],
+    "landing_url": "https://ampliconrepository.org/",
+    "license": "unknown",
+    "license_url": "https://github.com/AmpliconSuite/AmpliconRepository/blob/main/LICENSE",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Vineet Bafna, Jens Luebeck & Ted Liefeld Labs (UC San Diego) & Paul S. Mischel Lab (Stanford University)",
+      "key_refs": [
+        "10.1038/s41592-026-03264-x",
+        "10.1038/s41588-020-0678-2",
+        "10.1038/s41586-024-08107-3",
+        "PMID:42888240",
+        "PMID:32807987"
+      ]
+    },
+    "last_updated": "2026-11",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Closes the pan-cancer `ecDNA` amplification & non-Mendelian copy-number plasticity substrate for EP-001-HUMAN-SCLC (`MYC`/`MYCL`/`MYCN`/`FGFR1` ecDNA relapse dynamics), EP-003-HUMAN-MSS-CRC, Planet X G31 rapid copy-number drug resistance, and Spec 0034 Phase IV (v12.0) Wall 12/13 stochastic clonal amplification modeling."
+    },
+    "agent_access": "Public project bundles (AA breakpoint graphs, cycles files, BED intervals, and AC classification tables, e.g. TCGA project `655bda68bba7c92509522479` and CCLE) are downloadable from `https://ampliconrepository.org/` (note: reverse-proxy WAF blocks bare `curl` User-Agent strings with HTTP 403; pass a standard HTTP `User-Agent` header when fetching public project archives; `download_url` omitted to avoid un-headered probing failures).",
+    "caveats": "Web platform code (`AmpliconSuite/AmpliconRepository`) is BSD-3-Clause, whereas `AmpliconArchitect` / MOSEK and community-uploaded WGS amplification calls span mixed academic/source terms with no uniform SPDX dataset redistribution license (marked `unknown` conservatively). Filter strictly to `Homo sapiens` projects when running human oncology analyses.",
+    "agent_automatable": false,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ampliconrepository.org/",
+    "commercial_use": null
+  },
+  {
     "id": "apollo-network",
     "name": "APOLLO Network (Applied Proteogenomics OrganizationaL Learning and Outcomes)",
     "category": "cancer-genomics",
@@ -9866,6 +9922,60 @@
     "commercial_use": true
   },
   {
+    "id": "cysdb-human-cysteine-chemoproteomics",
+    "name": "CysDB — Human Cysteine Quantitative Chemoproteomics & Ligandability Database (Boatner / Backus Lab 2023)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Curated proteome-wide human covalent chemoproteomics and cysteine ligandability database integrating nine high-coverage isoTOP-ABPP and TMT-ABPP studies (including Backus, Cravatt, and Vinogradova proteome-wide scout-fragment screens) across 62,888 quantified human cysteines (~24% of the human cysteinome) in 11,621 proteins (Boatner et al., Cell Chem Biol 2023). Annotates hyperreactivity, electrophilic scout-fragment ligandability ratios, active/binding-site proximity, AlphaFold/PDB structural accessibility, ClinVar/COSMIC/Cancer Gene Census variants, and FDA/ChEMBL target druggability.",
+    "scale": "62,888 human cysteines (~24% of human cysteinome) across 11,621 human proteins from 9 quantitative ABPP chemoproteomics studies",
+    "modalities": [
+      "chemoproteomics",
+      "abpp",
+      "covalent-ligandability",
+      "proteomics"
+    ],
+    "formats": [
+      "csv",
+      "xlsx",
+      "sql",
+      "api"
+    ],
+    "landing_url": "https://backuslab.shinyapps.io/cysdb/",
+    "download_url": "https://github.com/lmboat/cysdb_app/tree/main/data",
+    "api": "https://api.github.com/repos/lmboat/cysdb_app/contents/data",
+    "license": "unknown",
+    "license_url": "https://github.com/lmboat/cysdb_app/blob/main/LICENSE",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Keriann M. Backus & Devin K. Schweppe Labs (UCLA / University of Washington)",
+      "key_refs": [
+        "10.1016/j.chembiol.2023.04.004",
+        "PMID:37119813"
+      ]
+    },
+    "last_updated": "2023-06",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Closes the covalent chemoproteomics gap for Planet X G32 (structural selectivity, somatic gain-of-cysteine neo-warheads, allosteric cryptic pockets, and covalent hapten-pMHC neoepitope nomination) across truncal SCLC and MSS CRC drivers."
+    },
+    "agent_access": "Direct unauthenticated HTTPS download of reference CSV/XLSX tables from `https://github.com/lmboat/cysdb_app/tree/main/data` (GitHub Contents API `https://api.github.com/repos/lmboat/cysdb_app/contents/data`) plus CSV export from the live Shiny portal (`https://backuslab.shinyapps.io/cysdb/`).",
+    "caveats": "The Shiny web-app repository (`lmboat/cysdb_app`) carries an AGPL-3.0 software license while the nine aggregated chemoproteomics studies carry no unified SPDX dataset license (marked `unknown` conservatively — do NOT bundle app code or redistribute raw tables commercially without verifying constituent study licenses). Cell-lysate vs in-cellulo IAA/electrophile labeling differs for redox-sensitive cysteines. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.github.com/repos/lmboat/cysdb_app/contents/data",
+    "commercial_use": null
+  },
+  {
     "id": "depmap-prism-repurposing",
     "name": "Broad Institute PRISM Cancer Cell-Line Drug Viability Screen",
     "category": "functional-assay",
@@ -10980,6 +11090,68 @@
     "commercial_use": false
   },
   {
+    "id": "scperturb-replogle-genome-scale-perturb-seq",
+    "name": "scPerturb Harmonized Single-Cell Perturbation Atlas & Replogle Genome-Scale CRISPRi Perturb-seq (Peidli 2024 / Replogle 2022)",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Harmonized collection of 54 single-cell genetic (CRISPRi, CRISPRko, CRISPRa, Cas13) and chemical perturbation AnnData (`.h5ad`) datasets (43.04 GB on Zenodo `13350497`; Peidli et al., Nature Methods 2024) spanning >25 studies with standardized perturbation metadata and E-distance statistics, anchored by Replogle et al. 2022 genome-scale CRISPRi Perturb-seq (>2.5 million human cells across 9,866 expressed gene knockdowns in K562 plus essential-gene Perturb-seq in K562 and non-transformed RPE1 retinal pigment epithelium; Cell 2022).",
+    "scale": "54 harmonized .h5ad single-cell perturbation datasets (43.04 GB), incl. >2.5M human cells x 9,866 CRISPRi gene perturbations in Replogle 2022",
+    "size_bytes": 43042767207,
+    "modalities": [
+      "perturb-seq",
+      "crispri-screen",
+      "scrna-seq",
+      "cite-seq",
+      "scatac-seq"
+    ],
+    "formats": [
+      "h5ad",
+      "api"
+    ],
+    "landing_url": "https://zenodo.org/records/13350497",
+    "download_url": "https://zenodo.org/records/13350497",
+    "api": "https://zenodo.org/api/records/13350497",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "Zenodo: 10.5281/zenodo.13350497",
+      "Zenodo concept: 10.5281/zenodo.7041848"
+    ],
+    "provenance": {
+      "maintainer": "Chris Sander & Fabian Theis Labs (scPerturb) / Jonathan S. Weissman Lab (MIT Whitehead; Replogle Perturb-seq)",
+      "key_refs": [
+        "10.1038/s41592-023-02144-y",
+        "10.1016/j.cell.2022.05.013",
+        "10.5281/zenodo.13350497",
+        "PMID:38279009",
+        "PMID:35688146"
+      ]
+    },
+    "last_updated": "2024-08",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Permissively licensed (CC-BY-4.0 TIER_0) causal genetic-perturbation ground truth for Planet X G20/G31 (identifying transcriptional regulators of MHC-I/B2M, SLFN11, ABCG2, and lineage plasticity, plus RPE1 retinal pigment epithelium toxicity knockdowns) and Spec 0034 Phase IV (v12.0) Wall 12 causal Jacobian/Perturb-seq calibration."
+    },
+    "agent_access": "Direct unauthenticated HTTPS download of all 54 `.h5ad` files (including `ReplogleWeissman2022_K562_gwps.h5ad`, `ReplogleWeissman2022_K562_essential.h5ad`, and `ReplogleWeissman2022_rpe1.h5ad`) via Zenodo REST API (`https://zenodo.org/api/records/13350497`), avoiding dead legacy `pluskal.wi.mit.edu` links.",
+    "caveats": "Zenodo deposit `13350497` is explicitly licensed CC-BY-4.0. Contains both human and mouse perturbation datasets — enforce strict species filtering (`Homo sapiens` vs `Mus musculus`) and note that K562 is BCR-ABL+ CML while RPE1 is immortalized human retinal pigment epithelium.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/13350497",
+    "commercial_use": true
+  },
+  {
     "id": "skempi2",
     "name": "SKEMPI 2.0 (cross-reference — already catalogued)",
     "category": "functional-assay",
@@ -11086,6 +11258,58 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/archive/projects/PXD016782",
+    "commercial_use": true
+  },
+  {
+    "id": "tahoe-100m-perturbation-atlas",
+    "name": "Tahoe-100M — Giga-Scale Single-Cell Drug Perturbation Transcriptomic Atlas (Tahoe Therapeutics 2025)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Largest public single-cell chemical perturbation transcriptomic atlas, profiling ~100 million single-cell RNA-seq transcriptomes across 50 diverse human cancer cell lines (multiplexed Mosaic cell-village platform, including colorectal and lung cancer models) exposed to ~1,100 small-molecule oncology and pathway perturbations across multiple concentrations (Zhang et al., bioRxiv 2025; hosted on Hugging Face `tahoebio/Tahoe-100M` across 4,427 Parquet shards totaling ~428.8 GB).",
+    "scale": "~100 million single-cell transcriptomes across 50 human cancer cell lines x ~1,100 drug perturbations (4,427 Parquet files; 428.8 GB)",
+    "size_bytes": 428806856188,
+    "modalities": [
+      "scrna-seq",
+      "chemical-perturbation",
+      "dose-response",
+      "pharmacogenomics"
+    ],
+    "formats": [
+      "parquet",
+      "api"
+    ],
+    "landing_url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M",
+    "download_url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/tree/main",
+    "api": "https://huggingface.co/api/datasets/tahoebio/Tahoe-100M",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Tahoe Therapeutics (formerly Vevo Therapeutics; Johnny Yu, Hani Goodarzi, Nima Alidoust et al.)",
+      "key_refs": [
+        "10.1101/2025.02.20.639398"
+      ]
+    },
+    "last_updated": "2025-05",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Permissively licensed (CC0-1.0 TIER_0) giga-scale single-cell chemical perturbation substrate powering Planet X G20/G31 (drug-induced surface target/HLA upregulation, adaptive pathway rewiring, and orthogonal combination synergy) and Spec 0034 Phase IV (v12.0) Wall 12 transcriptional state-transition vector calibration."
+    },
+    "agent_access": "Unauthenticated streaming or shard-level Parquet access via Hugging Face `datasets` / `polars` / `duckdb` (`hf://datasets/tahoebio/Tahoe-100M/metadata/*.parquet` and `data/train-*.parquet`) and Hugging Face Hub REST API.",
+    "caveats": "Explicitly released under CC0-1.0 on the official Hugging Face dataset card. Profiles 2D/3D multiplexed human cancer cell-line villages (no primary immune/stromal TME); enforce `engine.planet_x.hygiene` `audit_cell_lines` (`MSI` vs `MSS`, `SCLC` subtype) before extrapolating to EP-001-HUMAN-SCLC or EP-003-HUMAN-MSS-CRC. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://huggingface.co/api/datasets/tahoebio/Tahoe-100M",
     "commercial_use": true
   },
   {
@@ -11694,6 +11918,122 @@
     ],
     "ingest_endpoint": "https://registry.opendata.aws/broad-gnomad/",
     "commercial_use": true
+  },
+  {
+    "id": "gse163577-yang-2022-vine-seq-human-bbb-vascular",
+    "name": "VINE-seq Adult Human Brain Vasculature, Endothelial & Pericyte Single-Nucleus Atlas (Yang et al. 2022 / GSE163577)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "High-yield vessel-enrichment single-nucleus RNA-seq atlas (`VINE-seq`: Vessel Isolation and Nuclei Extraction for Sequencing) capturing 143,793 cerebrovascular and perivascular nuclei across 25 fresh-frozen hippocampus and superior frontal cortex specimens from 17 adult human donors (8 healthy no-cognitive-impairment controls and 9 Alzheimer's disease donors; Yang et al., Nature 2022). Resolves arterial, capillary, and venous brain microvascular endothelial cells (BMECs), mural pericytes, smooth muscle cells, perivascular/meningeal fibroblasts, and perivascular macrophages — revealing hundreds of human-specific BBB solute transporters and surface proteins absent in mouse brain vasculature.",
+    "scale": "143,793 human cerebrovascular & perivascular nuclei across 25 brain specimens from 17 adult human donors (8 healthy NCI + 9 AD)",
+    "modalities": [
+      "snrna-seq",
+      "healthy-baseline",
+      "blood-brain-barrier"
+    ],
+    "formats": [
+      "tar",
+      "mtx",
+      "tsv"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE163577",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE163nnn/GSE163577/suppl/GSE163577_RAW.tar",
+    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE163577[Accession]&retmode=json",
+    "license": "unknown",
+    "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "access": "open",
+    "accessions": [
+      "GSE163577"
+    ],
+    "provenance": {
+      "maintainer": "Tony Wyss-Coray Lab (Stanford University; hosted on NCBI GEO)",
+      "key_refs": [
+        "10.1038/s41586-021-04369-3",
+        "PMID:35165441"
+      ]
+    },
+    "last_updated": "2022-02",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Closes the rare-barrier human cerebrovascular/pericyte blind spot (missed by bulk GTEx brain homogenates where vascular cells are <1% of nuclei) for Planet X G27/G30 clinical neurotoxicity autopsies (TCE/CAR-T ICANS on-target pericyte/BMEC toxicity, mouse-to-human BBB sign inversions) and EP-001-HUMAN-SCLC neuroendocrine target safety vetting."
+    },
+    "agent_access": "Direct unauthenticated HTTPS/FTP download of `GSE163577_RAW.tar` (10x Genomics single-nucleus count matrices) from NCBI GEO.",
+    "caveats": "NCBI GEO assigns no dataset-level SPDX redistribution license (marked `unknown` conservatively). Filter to the 8 no-cognitive-impairment (NCI) control donors for healthy baseline therapeutic-index denominator calculations, or analyze all 17 donors when auditing inflamed/aged BBB upregulation. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE163577[Accession]&retmode=json",
+    "commercial_use": null
+  },
+  {
+    "id": "gse201654-gse168243-human-drg-nociceptor-atlas",
+    "name": "Adult Human Dorsal Root Ganglion (DRG) Sensory Neuron & Nociceptor snRNA-seq Atlases (Jung 2023 GSE201654 & Nguyen 2021 GSE168243)",
+    "category": "healthy-baseline",
+    "species": [
+      "human",
+      "mouse",
+      "other"
+    ],
+    "description": "Open-access single-nucleus transcriptomic atlases of primary adult human dorsal root ganglion (DRG) peripheral sensory neurons, nociceptors, proprioceptors, satellite glia, and Schwann cells, combining Genentech's cross-species & human DRG sensory neuron snRNA-seq atlas (`GSE201654`, 52 samples with pre-integrated Seurat object `GSE201654_mousegpcynohumanDRG.rds.gz`; Jung et al., Nat Commun 2023) and NIH/NINDS adult human lumbar L4-L5 DRG snRNA-seq (`GSE168243`, 1,837 human sensory neurons across 15 subtypes from 6 libraries; Nguyen et al., eLife 2021), complementing Tavares-Ferreira et al. 2022 human DRG spatial transcriptomics.",
+    "scale": "52 DRG snRNA-seq samples (GSE201654 incl. human + 3 preclinical species) + 6 adult human lumbar DRG snRNA-seq libraries (GSE168243)",
+    "modalities": [
+      "snrna-seq",
+      "healthy-baseline",
+      "peripheral-nervous-system"
+    ],
+    "formats": [
+      "rds",
+      "tar",
+      "mtx",
+      "tsv"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201654",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201654/suppl/",
+    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE201654[Accession]+OR+GSE168243[Accession]&retmode=json",
+    "license": "unknown",
+    "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "access": "open",
+    "accessions": [
+      "GSE201654",
+      "GSE168243"
+    ],
+    "provenance": {
+      "maintainer": "Genentech Neuroscience (Jung / Dourado et al., GSE201654) & Claire E. Le Pichon / Alexander Chesler Labs (NIH NICHD/NCCIH, GSE168243)",
+      "key_refs": [
+        "10.1038/s41467-023-36014-0",
+        "10.7554/eLife.71752",
+        "10.1126/scitranslmed.abj8186",
+        "PMID:36690629",
+        "PMID:34825887",
+        "PMID:35171654"
+      ]
+    },
+    "last_updated": "2023-01",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Essential peripheral sensory-ganglion safety baseline (absent or sparsely sampled in standard GTEx/HPA panels and situated outside the BBB with fenestrated capillaries) for Planet X G27/G30 peripheral neuropathy and neuroendocrine-target cross-reactivity audits (e.g., GD2/SEZ6/GPC2/DLL3 family expression in human nociceptors vs rodent/cynomolgus DRG)."
+    },
+    "agent_access": "Direct unauthenticated HTTPS/FTP download of `GSE201654_mousegpcynohumanDRG.rds.gz` + `GSE201654_RAW.tar` (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201654/suppl/`) and `GSE168243_RAW.tar` (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168243/suppl/`).",
+    "caveats": "NCBI GEO assigns no dataset-level SPDX license (marked `unknown` conservatively). STRICT SPECIES FIREWALL: `GSE201654` spans Homo sapiens, Macaca fascicularis, Cavia porcellus, and Mus musculus — always filter strictly to `Homo sapiens` nuclei for human safety floors and use non-human subsets solely for G30 preclinical tox sign-inversion forensics. Raw human Visium FASTQs from Tavares-Ferreira et al. 2022 (`PMID:35171654`) require controlled dbGaP `phs001158` access (do not scrape).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE201654[Accession]+OR+GSE168243[Accession]&retmode=json",
+    "commercial_use": null
   },
   {
     "id": "gtex",
@@ -19919,6 +20259,65 @@
     "commercial_use": null
   },
   {
+    "id": "embl-ebi-metabolights",
+    "name": "EMBL-EBI MetaboLights — Global Open Metabolomics, Lipidomics & Spatial MS-Imaging Repository",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse",
+      "other"
+    ],
+    "description": "EMBL-EBI's flagship open-access repository for raw and processed LC-MS, GC-MS, capillary electrophoresis-MS, MALDI/DESI spatial mass-spectrometry imaging, and NMR metabolomics/lipidomics studies (`MTBLS1`+), storing raw instrument files, `ISA-Tab` experimental sample/factor metadata, and ChEBI-mapped metabolite Assignment Files (`MAF`) across thousands of human oncology, microbiome-CRC, and healthy-tissue cohorts (Yurekten et al., Nucleic Acids Research 2024 & 2027).",
+    "scale": ">2,000 public `MTBLS` studies with raw MS/NMR spectra, ISA-Tab sample metadata & ChEBI-mapped metabolite tables",
+    "modalities": [
+      "metabolomics",
+      "lipidomics",
+      "spatial-metabolomics",
+      "lc-ms",
+      "nmr"
+    ],
+    "formats": [
+      "tsv",
+      "json",
+      "mzml",
+      "raw-ms",
+      "api"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/metabolights/",
+    "download_url": "http://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/",
+    "api": "https://www.ebi.ac.uk/metabolights/ws/studies",
+    "license": "unknown",
+    "license_url": "https://www.ebi.ac.uk/about/terms-of-use",
+    "access": "open",
+    "provenance": {
+      "maintainer": "European Bioinformatics Institute (EMBL-EBI MetaboLights Team)",
+      "key_refs": [
+        "10.1093/nar/gkag1199",
+        "10.1093/nar/gkad1045",
+        "PMID:43053318",
+        "PMID:37971328"
+      ]
+    },
+    "last_updated": "2026-12",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation",
+        "comparative"
+      ],
+      "why": "Complements NIH Metabolomics Workbench with European clinical oncology, gut-microbiome/bile-acid MSS CRC, spatial MALDI-MSI tumor hypoxia/lactate gradient datasets, and redox/drug-catabolism cohorts for Planet X G31/G27 and Spec 0034 v11-v12 TME metabolic barrier modeling."
+    },
+    "agent_access": "Unauthenticated REST API (`https://www.ebi.ac.uk/metabolights/ws/studies`) and direct bulk HTTP/FTP directory access at `http://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS<id>/` (use `http://ftp.ebi.ac.uk` rather than port-443 `https://ftp.ebi.ac.uk`).",
+    "caveats": "Per NAR 2027 (`10.1093/nar/gkag1199`), MetaboLights submissions initiated from April 2025 default to `CC0-1.0`, whereas pre-April 2025 studies remain under EMBL-EBI Terms of Use without per-study SPDX waivers — marked `unknown` conservatively until checked per `MTBLS` accession. Filter strictly by organism (`NCBITaxon:9606`) in `s_*.txt` ISA-Tab sample sheets.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/metabolights/ws/studies",
+    "commercial_use": null
+  },
+  {
     "id": "ensembl",
     "name": "Ensembl (genomes, gene models, comparative genomics)",
     "category": "reference",
@@ -20186,6 +20585,59 @@
     ],
     "ingest_endpoint": "https://gtdb.ecogenomic.org/downloads",
     "commercial_use": true
+  },
+  {
+    "id": "gwips-viz-ribosome-profiling",
+    "name": "GWIPS-viz — Genome-Wide Ribosome Profiling (Ribo-seq) Footprint & Translation Initiation Archive (Michel / Baranov Lab)",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse",
+      "other"
+    ],
+    "description": "Uniformly processed genome-wide ribosome profiling (`Ribo-seq`) alignment and translation footprint repository hosted at University College Cork, providing nucleotide-resolution elongating ribosome A-site profiles, initiating ribosome P-site footprints (harringtonine / lactimidomycin / tiRNA), and matched mRNA-seq coverage tracks (`bigWig` and `bedGraph`) across >100 published studies on human (`GRCh38`/`hg38`) and model organisms (Michel et al., Nucleic Acids Research 2014 & 2018).",
+    "scale": ">100 uniformly aligned human (hg38) & multi-species elongating (A-site) and initiating (P-site) Ribo-seq + matched mRNA-seq studies",
+    "modalities": [
+      "ribo-seq",
+      "translation-initiation",
+      "mrna-seq",
+      "base-coverage"
+    ],
+    "formats": [
+      "bigwig",
+      "bedgraph"
+    ],
+    "landing_url": "https://gwips.ucc.ie/",
+    "download_url": "https://gwips.ucc.ie/downloads/index.html",
+    "license": "unknown",
+    "license_url": "https://gwips.ucc.ie/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Pavel V. Baranov Lab (School of Biochemistry & Cell Biology, University College Cork)",
+      "key_refs": [
+        "10.1093/nar/gkx790",
+        "10.1093/nar/gkt1035",
+        "PMID:28977460",
+        "PMID:24185699"
+      ]
+    },
+    "last_updated": "2025",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supplies direct nucleotide-resolution ribosome footprinting (`bigWig`) ground truth for Planet X G28 (proving active 3-nt periodic translation of driver-trapped uORFs, altORFs, frameshifts, and TE-chimeric transcripts while vetoing cryptic translation present in normal human primary cells and Spec 0034 v12.0 Wall 15 normal barrier-organ translation audits)."
+    },
+    "agent_access": "Direct unauthenticated HTTPS bulk download of per-study and global aggregated human `hg38` elongating/initiating Ribo-seq `bigWig` tracks via `https://gwips.ucc.ie/downloads/index.html` (live HTTP 200; preferred over `rpfdb.org`, which is DNS-unreachable as of Dec 2026).",
+    "caveats": "GWIPS-viz posts no machine-readable SPDX dataset redistribution license on its downloads page (marked `unknown` conservatively; NAR papers are open access). Many Ribo-seq tracks derive from immortalized cell lines (HEK293, HeLa, K562, HCT116) alongside primary human tissues — stratify malignant vs non-malignant biosamples strictly and keep `hg38` vs legacy `hg19` tracks separated.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://gwips.ucc.ie/downloads/index.html",
+    "commercial_use": null
   },
   {
     "id": "hibag-prefit-panels",
@@ -21493,6 +21945,65 @@
     ],
     "ingest_endpoint": "https://api.nextprot.org/",
     "commercial_use": true
+  },
+  {
+    "id": "nih-metabolomics-workbench",
+    "name": "NIH Metabolomics Workbench / National Metabolomics Data Repository (NMDR & RefMet)",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse",
+      "dog",
+      "other"
+    ],
+    "description": "NIH Common Fund National Metabolomics Data Repository (`NMDR`) hosting >3,000 public untargeted and targeted LC-MS, GC-MS, and NMR metabolomics and lipidomics studies (`ST000001`+) across human clinical tumor biopsies, patient plasma, organoids, drug-resistance models, and >20 species, standardized to `RefMet` (>160,000 harmonized chemical species linked to InChIKey, PubChem, ChEBI, and LIPID MAPS; Sud et al., Nucleic Acids Research 2016; Fahy & Subramaniam, Nature Methods 2020).",
+    "scale": ">3,000 public MS & NMR metabolomics studies (`mwTab` + raw files) harmonized to >160,000 RefMet metabolite structures",
+    "modalities": [
+      "metabolomics",
+      "lipidomics",
+      "lc-ms",
+      "nmr"
+    ],
+    "formats": [
+      "json",
+      "tsv",
+      "mwtab",
+      "raw-ms",
+      "api"
+    ],
+    "landing_url": "https://www.metabolomicsworkbench.org/",
+    "download_url": "https://www.metabolomicsworkbench.org/data/DRCCDataDeposit.php",
+    "api": "https://www.metabolomicsworkbench.org/rest/",
+    "license": "unknown",
+    "license_url": "https://www.metabolomicsworkbench.org/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Shankar Subramaniam Lab (UC San Diego Supercomputer Center / NIH Common Fund NMDR)",
+      "key_refs": [
+        "10.1093/nar/gkv1042",
+        "10.1038/s41592-020-01009-y",
+        "PMID:26467476",
+        "PMID:33230318"
+      ]
+    },
+    "last_updated": "2026-12",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation",
+        "comparative"
+      ],
+      "why": "Closes the raw metabolomics & TME metabolic-checkpoint substrate for Planet X G31/G27 (kynurenine/IDO1-TDO2, adenosine, lactate/pH, polyamine, ferroptosis/glutathione/NRF2 chemoresistance, and serotonin-driven macrophage suppression in SCLC and MSS CRC) and Spec 0034 Phase III-IV TME metabolic/pH gating."
+    },
+    "agent_access": "Clean unauthenticated REST API at `https://www.metabolomicsworkbench.org/rest/` (e.g. `/rest/study/study_id/ST000001/summary`, `/data`, `/mwtab`, and `/rest/refmet/match/<name>`) returning JSON or `mwTab` flat files.",
+    "caveats": "Publicly accessible under NIH data-sharing policy without login, but individual deposited studies do not carry a uniform SPDX license tag (marked `unknown` conservatively). Enforce strict species filtering (`Homo sapiens` vs murine/canine studies) and harmonize analyte names through `RefMet` before cross-study meta-analysis.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://www.metabolomicsworkbench.org/rest/",
+    "commercial_use": null
   },
   {
     "id": "nmdp-dpb1-ninelocus-haplotypes",
@@ -24475,6 +24986,69 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252470",
+    "commercial_use": null
+  },
+  {
+    "id": "gse261348-gse261345-gse318867-es-sclc-spatial",
+    "name": "Primary Human De Novo Extensive-Stage SCLC Spatial Transcriptomics & Chemoimmunotherapy Cohorts (Peressini 2024 GSE261348/GSE261345 & Campisi 2026 GSE318867)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Primary de novo human small cell lung cancer spatial transcriptomics collection uniting 296 multi-region NanoString GeoMx DSP whole-transcriptome/CTA spatial profiles across two prospective first-line platinum-etoposide + anti-PD-L1 chemoimmunotherapy clinical cohorts of extensive-stage human SCLC (`GSE261348` IMfirst trial n=175 spatial ROIs; `GSE261345` CANTABRICO trial n=121 spatial ROIs; Peressini, Zugazagoitia & Paz-Ares et al., Clin Cancer Res 2024) alongside primary human SCLC spatial transcriptomics and vascular-NK/immune niche scRNA-seq (`GSE318867` / `GSE318663`; Campisi et al., Cancer Cell 2026).",
+    "scale": "296 multi-region spatial DSP profiles across 2 primary human ES-SCLC chemoimmunotherapy trials (GSE261348 n=175 + GSE261345 n=121) + primary SCLC spatial transcriptomes (GSE318867)",
+    "modalities": [
+      "spatial-transcriptomics",
+      "geomx-dsp",
+      "clinical",
+      "immunotherapy-response"
+    ],
+    "formats": [
+      "tar",
+      "txt",
+      "png",
+      "gz"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261348",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261348/suppl/",
+    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE261348[Accession]+OR+GSE261345[Accession]+OR+GSE318867[Accession]&retmode=json",
+    "license": "unknown",
+    "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "access": "open",
+    "accessions": [
+      "GSE261348",
+      "GSE261345",
+      "GSE318867",
+      "GSE318663"
+    ],
+    "provenance": {
+      "maintainer": "Jon Zugazagoitia & Luis Paz-Ares Lab (Hospital 12 de Octubre, Madrid; GSE261348/GSE261345) & David A. Barbie Lab (Dana-Farber Cancer Institute; GSE318867)",
+      "key_refs": [
+        "10.1158/1078-0432.CCR-24-0104",
+        "10.1016/j.ccell.2026.02.008",
+        "PMID:38630755",
+        "PMID:41791380"
+      ]
+    },
+    "last_updated": "2026-04",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition",
+        "design"
+      ],
+      "why": "Closes the de novo primary human ES-SCLC spatial architecture gap (complementing EGFR-transformed tSCLC `gse259387-tsclc-spatial-dsp`) to parameterize Spec 0034 Phase IV (v12.0) Wall 10 (Spatial Krogh perivascular percolation & immune-desert exclusion) and Wall 12 (multi-region ASCL1/NEUROD1/POU2F3/I spatial intratumoral subtype co-existence and chemoimmunotherapy failure forensics for EP-001-HUMAN-SCLC)."
+    },
+    "agent_access": "Unauthenticated HTTPS/FTP access to series matrices, spatial ROI metadata, PKC probe manifests, and `GSE318867_RAW.tar` via NCBI GEO (`GSE261348`, `GSE261345`, `GSE318867`).",
+    "caveats": "NCBI GEO assigns no dataset-level SPDX redistribution license (marked `unknown` conservatively). Deduplicate multiple spatial ROIs per patient (`audit_donor_overlap`) before donor-level statistical testing, and keep `GSE318663` SuperSeries murine vascular-organoid/syngeneic SubSeries strictly firewalled from `Homo sapiens` primary tumor spatial profiles (`GSE318867`).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE261348[Accession]+OR+GSE261345[Accession]+OR+GSE318867[Accession]&retmode=json",
     "commercial_use": null
   },
   {

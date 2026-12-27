@@ -4231,3 +4231,162 @@
     K-562 chronic myeloid leukemia control replicates — always exclude K-562 (`SMTSD` / cell-line filter
     enforced in `engine.planet_x.dark_genome`) before declaring normal-tissue expression!'
 
+- id: gwips-viz-ribosome-profiling
+  name: GWIPS-viz — Genome-Wide Ribosome Profiling (Ribo-seq) Footprint & Translation Initiation Archive (Michel / Baranov Lab)
+  category: reference
+  species:
+  - human
+  - mouse
+  - other
+  description: 'Uniformly processed genome-wide ribosome profiling (`Ribo-seq`) alignment and translation
+    footprint repository hosted at University College Cork, providing nucleotide-resolution elongating
+    ribosome A-site profiles, initiating ribosome P-site footprints (harringtonine / lactimidomycin /
+    tiRNA), and matched mRNA-seq coverage tracks (`bigWig` and `bedGraph`) across >100 published studies
+    on human (`GRCh38`/`hg38`) and model organisms (Michel et al., Nucleic Acids Research 2014 & 2018).'
+  scale: '>100 uniformly aligned human (hg38) & multi-species elongating (A-site) and initiating (P-site) Ribo-seq + matched mRNA-seq studies'
+  modalities:
+  - ribo-seq
+  - translation-initiation
+  - mrna-seq
+  - base-coverage
+  formats:
+  - bigwig
+  - bedgraph
+  landing_url: https://gwips.ucc.ie/
+  download_url: https://gwips.ucc.ie/downloads/index.html
+  license: unknown
+  license_url: https://gwips.ucc.ie/
+  access: open
+  provenance:
+    maintainer: Pavel V. Baranov Lab (School of Biochemistry & Cell Biology, University College Cork)
+    key_refs:
+    - 10.1093/nar/gkx790
+    - 10.1093/nar/gkt1035
+    - PMID:28977460
+    - PMID:24185699
+  last_updated: '2025'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Supplies direct nucleotide-resolution ribosome footprinting (`bigWig`) ground truth for Planet X
+      G28 (proving active 3-nt periodic translation of driver-trapped uORFs, altORFs, frameshifts, and
+      TE-chimeric transcripts while vetoing cryptic translation present in normal human primary cells and
+      Spec 0034 v12.0 Wall 15 normal barrier-organ translation audits).'
+  agent_access: 'Direct unauthenticated HTTPS bulk download of per-study and global aggregated human `hg38`
+    elongating/initiating Ribo-seq `bigWig` tracks via `https://gwips.ucc.ie/downloads/index.html`
+    (live HTTP 200; preferred over `rpfdb.org`, which is DNS-unreachable as of Dec 2026).'
+  caveats: 'GWIPS-viz posts no machine-readable SPDX dataset redistribution license on its downloads page
+    (marked `unknown` conservatively; NAR papers are open access). Many Ribo-seq tracks derive from
+    immortalized cell lines (HEK293, HeLa, K562, HCT116) alongside primary human tissues — stratify
+    malignant vs non-malignant biosamples strictly and keep `hg38` vs legacy `hg19` tracks separated.'
+
+- id: nih-metabolomics-workbench
+  name: NIH Metabolomics Workbench / National Metabolomics Data Repository (NMDR & RefMet)
+  category: reference
+  species:
+  - human
+  - mouse
+  - dog
+  - other
+  description: 'NIH Common Fund National Metabolomics Data Repository (`NMDR`) hosting >3,000 public
+    untargeted and targeted LC-MS, GC-MS, and NMR metabolomics and lipidomics studies (`ST000001`+) across
+    human clinical tumor biopsies, patient plasma, organoids, drug-resistance models, and >20 species,
+    standardized to `RefMet` (>160,000 harmonized chemical species linked to InChIKey, PubChem, ChEBI,
+    and LIPID MAPS; Sud et al., Nucleic Acids Research 2016; Fahy & Subramaniam, Nature Methods 2020).'
+  scale: '>3,000 public MS & NMR metabolomics studies (`mwTab` + raw files) harmonized to >160,000 RefMet metabolite structures'
+  modalities:
+  - metabolomics
+  - lipidomics
+  - lc-ms
+  - nmr
+  formats:
+  - json
+  - tsv
+  - mwtab
+  - raw-ms
+  - api
+  landing_url: https://www.metabolomicsworkbench.org/
+  download_url: https://www.metabolomicsworkbench.org/data/DRCCDataDeposit.php
+  api: https://www.metabolomicsworkbench.org/rest/
+  license: unknown
+  license_url: https://www.metabolomicsworkbench.org/
+  access: open
+  provenance:
+    maintainer: Shankar Subramaniam Lab (UC San Diego Supercomputer Center / NIH Common Fund NMDR)
+    key_refs:
+    - 10.1093/nar/gkv1042
+    - 10.1038/s41592-020-01009-y
+    - PMID:26467476
+    - PMID:33230318
+  last_updated: '2026-12'
+  relevance:
+    programs:
+    - design
+    - presentation
+    - comparative
+    why: 'Closes the raw metabolomics & TME metabolic-checkpoint substrate for Planet X G31/G27 (kynurenine/IDO1-TDO2,
+      adenosine, lactate/pH, polyamine, ferroptosis/glutathione/NRF2 chemoresistance, and serotonin-driven
+      macrophage suppression in SCLC and MSS CRC) and Spec 0034 Phase III-IV TME metabolic/pH gating.'
+  agent_access: 'Clean unauthenticated REST API at `https://www.metabolomicsworkbench.org/rest/` (e.g.
+    `/rest/study/study_id/ST000001/summary`, `/data`, `/mwtab`, and `/rest/refmet/match/<name>`) returning
+    JSON or `mwTab` flat files.'
+  caveats: 'Publicly accessible under NIH data-sharing policy without login, but individual deposited
+    studies do not carry a uniform SPDX license tag (marked `unknown` conservatively). Enforce strict
+    species filtering (`Homo sapiens` vs murine/canine studies) and harmonize analyte names through `RefMet`
+    before cross-study meta-analysis.'
+
+- id: embl-ebi-metabolights
+  name: EMBL-EBI MetaboLights — Global Open Metabolomics, Lipidomics & Spatial MS-Imaging Repository
+  category: reference
+  species:
+  - human
+  - mouse
+  - other
+  description: 'EMBL-EBI''s flagship open-access repository for raw and processed LC-MS, GC-MS, capillary
+    electrophoresis-MS, MALDI/DESI spatial mass-spectrometry imaging, and NMR metabolomics/lipidomics
+    studies (`MTBLS1`+), storing raw instrument files, `ISA-Tab` experimental sample/factor metadata,
+    and ChEBI-mapped metabolite Assignment Files (`MAF`) across thousands of human oncology, microbiome-CRC,
+    and healthy-tissue cohorts (Yurekten et al., Nucleic Acids Research 2024 & 2027).'
+  scale: '>2,000 public `MTBLS` studies with raw MS/NMR spectra, ISA-Tab sample metadata & ChEBI-mapped metabolite tables'
+  modalities:
+  - metabolomics
+  - lipidomics
+  - spatial-metabolomics
+  - lc-ms
+  - nmr
+  formats:
+  - tsv
+  - json
+  - mzml
+  - raw-ms
+  - api
+  landing_url: https://www.ebi.ac.uk/metabolights/
+  download_url: http://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/
+  api: https://www.ebi.ac.uk/metabolights/ws/studies
+  license: unknown
+  license_url: https://www.ebi.ac.uk/about/terms-of-use
+  access: open
+  provenance:
+    maintainer: European Bioinformatics Institute (EMBL-EBI MetaboLights Team)
+    key_refs:
+    - 10.1093/nar/gkag1199
+    - 10.1093/nar/gkad1045
+    - PMID:43053318
+    - PMID:37971328
+  last_updated: '2026-12'
+  relevance:
+    programs:
+    - design
+    - presentation
+    - comparative
+    why: 'Complements NIH Metabolomics Workbench with European clinical oncology, gut-microbiome/bile-acid
+      MSS CRC, spatial MALDI-MSI tumor hypoxia/lactate gradient datasets, and redox/drug-catabolism cohorts
+      for Planet X G31/G27 and Spec 0034 v11-v12 TME metabolic barrier modeling.'
+  agent_access: 'Unauthenticated REST API (`https://www.ebi.ac.uk/metabolights/ws/studies`) and direct
+    bulk HTTP/FTP directory access at `http://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS<id>/`
+    (use `http://ftp.ebi.ac.uk` rather than port-443 `https://ftp.ebi.ac.uk`).'
+  caveats: 'Per NAR 2027 (`10.1093/nar/gkag1199`), MetaboLights submissions initiated from April 2025
+    default to `CC0-1.0`, whereas pre-April 2025 studies remain under EMBL-EBI Terms of Use without
+    per-study SPDX waivers — marked `unknown` conservatively until checked per `MTBLS` accession. Filter
+    strictly by organism (`NCBITaxon:9606`) in `s_*.txt` ISA-Tab sample sheets.'
