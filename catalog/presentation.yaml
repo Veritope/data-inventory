@@ -2968,3 +2968,44 @@
     in the manuscript were not verified, and no raw-data license is inferred.
     Tables are selective, not a complete ligand catalogue. Predicted allele
     assignments and binding scores are not direct measurements.
+- id: immunoverse-human-normal-references
+  name: ImmunoVerse human normal HLA and translated ORF reference tables (Li et al., NYU)
+  category: presentation
+  species: [human]
+  description: >-
+    Five public normal reference files. Two HLA ligand intensity tables
+    link peptide to tissue and raw acquisition. A separate Tesorai export
+    provides scan ID, precursor m/z, charge, modification, sequence, q-value,
+    possible source IDs and a partial match-between-runs field. Two additional
+    tables describe tissue-associated epitope and ORF sequences.
+  scale: 3,061,033 Tesorai rows, 615,036 and 2,057,292 intensity rows and 199,398 epitope rows
+  size_bytes: 1385470186
+  modalities: [immunopeptidomics, peptide-spectrum-matches, ribosome-profiling]
+  formats: [tsv, txt]
+  landing_url: https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/normal/
+  download_url: https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/raw_MS_result/HLA_ligand_atlas/tesorai/tesorai_peptide_fdr_normal.tsv
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ImmunoVerse authors, Yarmarkovich lab at NYU
+    key_refs: ['10.1101/2025.01.22.634237', 'PMID:40672284']
+  relevance:
+    programs: [presentation]
+    why: >-
+      Supports G28 in EP-003-HUMAN-MSS-CRC and EP-001-HUMAN-SCLC. Check
+      alternative reading frame candidates against normal search spaces
+      and recover specific healthy-tissue scans for independent examination.
+  agent_access: >-
+    Stream the tab-separated download and join file_name to raw_file after
+    removing the .raw suffix. In normal/ use hla_ligand_atlas_now_0.01.txt,
+    hla_ligand_atlas_now_0.05_tesorai.txt, Epitopes_In_Normal_Tissues.txt
+    and condensed_dict.txt. Preserve donor identifiers and leading zeros.
+    Save ETags and respect the per-host limits in notes/normal.md at
+    frankligy/pan_cancer_intracellular_antigen_atlas.
+  caveats: >-
+    Overlaps PXD019643 and immunoverse-ms-results. Do not sum patients or
+    scans across tables. Blank is_mbr values are unknown. The reported
+    q-values do not establish subgroup error control. An ORF or epitope
+    table match alone does not prove HLA presentation. Confirm a tissue
+    label from metadata before interpreting an individual spectrum.
+    External data redistribution terms were not verified.
