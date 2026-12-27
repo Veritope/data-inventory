@@ -4030,3 +4030,204 @@
   caveats: Download page states CC BY-SA 4.0 AND explicitly requires commercial organisations to pay access
     fees — flagged commercial_use=false conservatively until commercial access is cleared. Prefer ChEMBL
     / Open Targets for commercial-safe automated runs.
+
+- id: logan-planetary-sra-assemblies
+  name: Logan — Planetary-Scale SRA/ENA Genome & Transcriptome Unitig/Contig Assemblies (Institut Pasteur / AWS Open Data)
+  category: reference
+  species:
+  - human
+  - mouse
+  - dog
+  - other
+  description: 'Planetary-scale k-mer assembly of >27 million public NCBI Sequence Read Archive (SRA) DNA
+    and RNA sequencing datasets (>50 petabases of raw reads compressed 20-100x into per-accession unitig
+    and contig FASTA archives on AWS Open Data). Preserves sample-level sequence variation in unitigs and
+    contiguous coding/regulatory loci in contigs across human tumors, normal tissues, microbiomes, viruses,
+    and all sequenced organisms.'
+  scale: '>27 million assembled SRA accessions (>50 Pbp input reads compressed into per-accession unitig/contig FASTAs)'
+  modalities:
+  - genome-assembly
+  - transcriptome-assembly
+  - metagenomics
+  - sequence-archive
+  formats:
+  - fasta
+  - zst
+  - s3
+  landing_url: https://registry.opendata.aws/pasteur-logan/
+  download_url: https://github.com/IndexThePlanet/Logan
+  api: https://logan-pub.s3.amazonaws.com/
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  access: open
+  provenance:
+    maintainer: Rayan Chikhi Lab (Institut Pasteur) / IndexThePlanet Consortium (AWS Open Data)
+    key_refs:
+    - 10.1101/2024.07.30.605881
+  last_updated: '2025'
+  relevance:
+    programs:
+    - presentation
+    - design
+    - comparative
+    why: 'Closes planetary raw-sequence parity with massive agentic genome-gazing campaigns while enabling
+      annotation-independent k-mer/unitig lookup of unannotated tumor dark transcripts, viral/microbial
+      integrations, and normal-tissue background contigs across millions of human SRA BioSamples.'
+  agent_access: 'Unauthenticated anonymous AWS S3 access at s3://logan-pub (us-east-1, zero AWS account
+    or egress fee via `aws s3 cp --no-sign-request`) indexed by SRA run accession.'
+  caveats: 'Inherits NCBI SRA / NIH Genomic Data Sharing Policy per upstream accession with no single
+    blanket SPDX license (marked unknown conservatively). Always filter strictly by BioSample species
+    taxon (NCBITaxon:9606 for human oncology) and verify sample provenance to prevent cell-line or
+    metagenomic cross-contamination.'
+
+- id: flshclust-repeat-associated-clusters
+  name: FLSHclust — Deep Terascale Repeat-Associated Protein Clusters & Genomic Loci (Altae-Tran et al. 2023)
+  category: reference
+  species:
+  - other
+  description: 'Deep locality-sensitive hashing (FLSHclust) protein clustering and repeat-array association
+    resource compiled from 8.8 terabase pairs of prokaryotic genomic and metagenomic contigs (8 billion
+    proteins and 10.2 million CRISPR/repeat arrays), releasing ~130,000 repeat-associated protein clusters,
+    genomic neighborhoods, and CRONUS repeat-finder code on Zenodo.'
+  scale: '127,994 repeat-associated protein clusters mined from 8B proteins / 8.8 Tbp (~1.14 GB Zenodo release)'
+  size_bytes: 1143373000
+  modalities:
+  - sequence-clusters
+  - protein-sequence
+  - repeat-arrays
+  formats:
+  - tsv
+  - fasta
+  - zip
+  - api
+  landing_url: https://zenodo.org/records/8371343
+  download_url: https://zenodo.org/api/records/8371343
+  api: https://zenodo.org/api/records/8371343
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.5281/zenodo.8371343
+  provenance:
+    maintainer: Feng Zhang Lab (Broad Institute / MIT; Altae-Tran et al.)
+    key_refs:
+    - 10.1126/science.adi1910
+    - 10.5281/zenodo.8371343
+    - PMID:37995244
+  last_updated: '2023-11-24'
+  relevance:
+    programs:
+    - design
+    why: 'Covers the deep repeat-associated terascale protein-cluster corpus used in agentic programmable
+      nuclease/recombinase discovery campaigns; useful as a permissively licensed (CC-BY-4.0) benchmark
+      for remote structural homology and programmable payload/editor tooling.'
+  agent_access: 'Open unauthenticated Zenodo REST API and direct ZIP downloads (Data_S2_Redundant_Loci.zip,
+    Data_S4_ProteinProteinAssociations.tsv.zip, CODE.zip).'
+  caveats: 'Prokaryotic/phage/metagenomic protein clusters (non-human; species=[other]) — never conflate
+    with human endogenous proteins; bacterial/phage effectors carry high human anti-drug antibody (ADA)
+    immunogenicity risk (Spec 0034 Wall 7) if used in vivo without de-immunization.'
+
+- id: openprot-human-polycistronic-proteome
+  name: OpenProt 3.0 — Polycistronic Non-Canonical Human Dark-ORF, Ribo-seq (RiboCrypt) & Mass-Spec Atlas
+  category: reference
+  species:
+  - human
+  - mouse
+  - other
+  description: 'Polycistronic proteogenomic database annotating all ATG-initiated open reading frames >=30
+    codons across Ensembl and NCBI RefSeq human transcripts (canonical RefProts, novel isoforms II_*, and
+    non-canonical alternative proteins / uORFs / dORFs / lncRNA altProts IP_*). OpenProt 3.0 integrates
+    RiboCrypt frame-resolved ribosome profiling translation evidence, group-specific entrapment-calibrated
+    FDR mass-spectrometry re-analyses across >110 PRIDE studies, MSFragger delta-mass PTM discovery, ORBL
+    evolutionary constraint, and AlphaFold 3 / OmegaFold structure predictions.'
+  scale: '>600,000 predicted human altORFs & novel isoforms across GRCh38 Ensembl + RefSeq; >130 Ribo-seq & >110 MS studies'
+  modalities:
+  - non-canonical-orf
+  - ribo-seq
+  - proteomics-ms
+  - evolutionary-conservation
+  - structure-prediction
+  formats:
+  - fasta
+  - tsv
+  - bed
+  landing_url: https://www.openprot.org/
+  license: unknown
+  license_url: https://www.openprot.org/
+  access: open
+  provenance:
+    maintainer: Xavier Roucou & Marie Brunet Labs (Universite de Sherbrooke)
+    key_refs:
+    - 10.1093/nar/gkag1212
+    - 10.1093/nar/gkad1050
+    - PMID:37953331
+  last_updated: '2026-12'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Expands human non-canonical dark-ORF and stress-uORF reference coverage beyond static nuORFdb
+      for Planet X G28 dark-genome subtraction and Spec 0034 Phase IV (v12.0) Wall 15 normal barrier-organ
+      uORF/altORF mimicry auditing.'
+  agent_access: 'Web portal at openprot.org provides per-species FASTA, TSV, and BED libraries; during
+    the Dec 2026 OpenProt 3.0 portal rollout, interactive search/download endpoints intermittently display
+    a maintenance banner — fall back to versioned OpenProt FASTA mirrors or direct 3-frame GRCh38
+    enumeration in `engine.planet_x.dark_genome` when automated bulk pulls are needed.'
+  caveats: 'No machine-readable SPDX license string verified on openprot.org (marked unknown conservatively).
+    Under Planet X Spec 0035/0038 anti-self-fooling rules, never present static OpenProt lookup hits as
+    novel target discoveries — use strictly as a prior-art and normal-translation subtraction catalog
+    alongside raw tumor/normal MS/MS and Ribo-seq evidence.'
+
+- id: snaptron-recount3-exon-junctions
+  name: Snaptron & recount3 — Uniformly Processed Human Exon-Junction & RNA-seq Coverage Archives (COMBINE-lab / JHU)
+  category: reference
+  species:
+  - human
+  - mouse
+  description: 'Uniformly aligned (Monorail / STAR) human GRCh38 and mouse GRCm38 RNA-seq summarization
+    and millisecond exon-exon splice-junction query infrastructure spanning >750,000 public sequencing runs
+    across GTEx v8 (`gtexv2`, ~19,000 normal samples across 54 tissues), TCGA (`tcgav2`, ~11,000 tumors),
+    SRA human (`srav3h`, >316,000 runs), and ENCODE. Provides exact annotated and unannotated splice-junction
+    read counts, sample metadata, gene/exon quantifications, and bigWig base-level coverage.'
+  scale: '>750,000 uniformly processed human & mouse RNA-seq runs (~19k GTEx v8, ~11k TCGA, >316k human SRA runs) with tens of millions of exon-exon junctions'
+  modalities:
+  - rna-splicing
+  - exon-junction-counts
+  - bulk-rna-seq
+  - base-coverage
+  formats:
+  - tsv
+  - bigwig
+  - parquet
+  - api
+  landing_url: https://rna.recount.bio/
+  download_url: https://snaptron.cs.jhu.edu/data/
+  api: https://snaptron.cs.jhu.edu/
+  license: unknown
+  license_url: https://rna.recount.bio/
+  access: open
+  provenance:
+    maintainer: Ben Langmead & Kasper Hansen Labs (COMBINE-lab, Johns Hopkins University)
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - 10.1093/bioinformatics/btx547
+    - 10.1186/s12864-026-13499-9
+    - PMID:34844637
+    - PMID:28968736
+  last_updated: '2026-11'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Directly powers live `engine.planet_x.dark_genome` normal-organ cryptic splice-junction and
+      TE-chimeric junction subtraction (`gtexv2` + `srav3h` thymus/retina/marrow) and Spec 0034 Phase IV
+      (v12.0) Wall 15 annotation-independent normal barrier-organ splice mimicry vetoing.'
+  agent_access: 'Unauthenticated low-latency HTTP REST API at `https://snaptron.cs.jhu.edu/<compilation>/snaptron?regions=...`
+    (`gtexv2`, `tcgav2`, `srav3h`, `encode`), bulk SQLite/bgzipped TSV dumps at `snaptron.cs.jhu.edu/data/`,
+    and native Python (`recount3`) / Bioconductor packages.'
+  caveats: 'Software is open source and papers are CC BY 4.0, but `snaptron-experiments` notes CC BY-NC 4.0
+    on analysis notebooks while derived junction tables aggregate upstream SRA/GTEx/TCGA public runs with
+    mixed source policies (marked license unknown conservatively). CRITICAL HYGIENE: `gtexv2` includes
+    K-562 chronic myeloid leukemia control replicates — always exclude K-562 (`SMTSD` / cell-line filter
+    enforced in `engine.planet_x.dark_genome`) before declaring normal-tissue expression!'
+

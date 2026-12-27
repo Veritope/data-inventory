@@ -2876,3 +2876,216 @@
   caveats: No explicit dataset-level SPDX license on NCBI GEO (marked unknown). Transformed SCLC biology
     (typically post-EGFR-TKI) differs partially from de novo smoking-associated SCLC — keep stratified
     from de novo SCLC cohorts.
+
+- id: pelka-2021-crc-scrna-gse178341
+  name: Pelka et al. 2021 — Human MMRp/MSS vs MMRd/MSI Primary Colorectal Cancer Single-Cell Atlas (GSE178341 / CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: 'Landmark 10x Genomics 3-prime scRNA-seq atlas of 371,223 cells from 62 treatment-naive
+    primary human colorectal cancer patients (28 verified mismatch-repair-proficient MMRp / MSS tumors
+    and 34 MMRd / MSI tumors) plus 36 adjacent normal colon mucosal specimens (Pelka et al., Cell 2021).
+    Resolves epithelial malignant programs, HLA-I/B2M/APM expression, CXCL13+ T-cell hubs, and myeloid/CAF
+    niches sharply separating human MSS from MSI colorectal cancer.'
+  scale: '371,223 single cells across 62 primary human CRC patients (28 MMRp/MSS + 34 MMRd/MSI) and 36 normal colon samples (181 GEO samples; 9 curated CELLxGENE .h5ad objects)'
+  modalities:
+  - scrna-seq
+  - tumor
+  - healthy-adjacent
+  - cell-type-annotation
+  formats:
+  - h5
+  - h5ad
+  - csv
+  - api
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178341
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE178nnn/GSE178341/suppl/GSE178341_crc10x_full_c295v4_submit.h5
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/4d82bd8e-8827-410b-8fc7-685b7dd92585
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  access: open
+  accessions:
+  - GSE178341
+  - 'CZ CELLxGENE: 4d82bd8e-8827-410b-8fc7-685b7dd92585'
+  - 'Broad SCP: SCP1162'
+  provenance:
+    maintainer: Nir Hacohen, Aviv Regev & Karin Pelka Labs (Broad Institute / MGH)
+    key_refs:
+    - 10.1016/j.cell.2021.08.003
+    - PMID:34450029
+  last_updated: '2021-08'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    - design
+    why: 'Primary single-cell tumor-intrinsic and TME reference for EP-003-HUMAN-MSS-CRC: enables strict
+      filtering to the 28 verified MMRp/MSS human primary tumors + 36 matched normal colon controls to
+      deconvolve malignant-epithelial surface target density, protease co-expression, and HLA-I loss from
+      stromal/myeloid background.'
+  agent_access: 'Unauthenticated bulk HDF5/CSV download on NCBI GEO (`GSE178341_crc10x_full_c295v4_submit.h5`)
+    and 9 curated AnnData `.h5ad` objects (`3d1f3641-5755-47e2-b797-10317d33fe32.h5ad` all cells,
+    `b70f801b-8e7a-4bc4-a2c9-ce293688ed37.h5ad` 168,295 epithelial cells) via CZ CELLxGENE Discover API.'
+  caveats: 'Neither GEO nor the CELLxGENE dataset metadata specifies an explicit SPDX redistribution
+    license (`license=None` on CELLxGENE API; marked unknown conservatively). Raw patient sequencing
+    reads are controlled-access on dbGaP. CRITICAL HYGIENE: always filter strictly to `MMRStatus == "MMRp"`
+    when running EP-003-HUMAN-MSS-CRC discovery or holdout analyses. Human only.'
+
+- id: joanito-2022-crc-icms-scrna
+  name: Joanito et al. 2022 — Human Colorectal Cancer Intrinsic Epithelial Subtype (iCMS2 / iCMS3) Single-Cell Consensus Atlas (GSE132465 / GSE144735 / syn26844071)
+  category: single-cell
+  species:
+  - human
+  description: 'Multi-cohort single-cell RNA-seq atlas (>373,000 high-quality cells across 63 primary
+    human colorectal cancer patients spanning Singapore SG1/SG2, Korean SMC GSE132465 n=23, and Belgian
+    KUL3/KUL5 GSE144735/GSE132257 cohorts, integrated with 3,614 bulk CRC transcriptomes) establishing
+    the dichotomous intrinsic epithelial classification (`iCMS2` copy-number-driven MYC/WNT vs `iCMS3`
+    metaplastic/MAPK across both MSS and MSI-H CRC) and showing that fibrotic `iCMS3_MSS` + `CMS4` drives
+    worst relapse.'
+  scale: '373,058–426,863 single cells from 63 human CRC patients across 5 scRNA cohorts (141 tumor/normal samples)'
+  modalities:
+  - scrna-seq
+  - tumor
+  - healthy-adjacent
+  - cell-state-programs
+  - cnv
+  formats:
+  - txt
+  - mtx
+  - h5ad
+  - synapse
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132465
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132465/suppl/
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  access: open
+  accessions:
+  - GSE132465
+  - GSE144735
+  - GSE132257
+  - 'Synapse: syn26844071'
+  - EGAD00001008555
+  provenance:
+    maintainer: Shyam Prabhakar & Iain Beehuat Tan Labs (Genome Institute of Singapore) & Sabine Tejpar / Woong-Yang Park Labs
+    key_refs:
+    - 10.1038/s41588-022-01100-4
+    - PMID:35773407
+    - 10.1038/s41588-020-0636-z
+    - PMID:32451460
+  last_updated: '2022-07'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    - design
+    why: 'Disjoint multi-center primary human MSS CRC single-cell holdout cohort (zero donor overlap with
+      Pelka GSE178341) resolving `iCMS2_MSS` vs `iCMS3_MSS` target heterogeneity, MYC/WNT vs MAPK surface
+      expression, and desmoplastic myofibroblast coupling for EP-003-HUMAN-MSS-CRC.'
+  agent_access: 'Processed count matrices and cell-type annotations for SMC (`GSE132465`, 33 samples) and
+    KUL3 (`GSE144735`, 18 samples) are openly downloadable without auth via NCBI GEO FTP; full integrated
+    5-cohort objects live on Synapse (`syn26844071`, free registration); raw SG reads are controlled on EGA.'
+  caveats: 'Paper (`10.1038/s41588-022-01100-4`) is CC BY 4.0, whereas GEO and Synapse dataset records carry
+    no uniform SPDX redistribution tag (marked unknown conservatively). Stratify strictly by microsatellite
+    status (`MSS` vs `MSI`) and `iCMS2`/`iCMS3` state, and keep donor deduplication strict across `GSE132465`,
+    `GSE144735`, `GSE132257`, and `syn26844071`. Human only.'
+
+- id: moorman-2024-mss-crc-metastasis-plasticity
+  name: Moorman et al. 2024 — Paired Primary & Liver-Metastatic Human Microsatellite-Stable (MSS) Colorectal Cancer Lineage-Plasticity Single-Cell Atlas (MSKCC / CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: 'Single-cell RNA-seq atlas of 83 synchronously resected primary colorectal tumors, matched
+    liver metastases, normal colon mucosa, and normal liver specimens from 31 verified human microsatellite-stable
+    (MSS) colorectal cancer patients at Memorial Sloan Kettering Cancer Center (Moorman et al., Nature 2024).
+    Maps progressive non-genetic lineage plasticity from LGR5+ intestinal stem-like states through fetal
+    progenitor (`EMP1+`/onco-fetal) to squamous and neuroendocrine-like metastatic persister states under
+    chemotherapy pressure.'
+  scale: '83 synchronous primary CRC, liver metastasis, normal colon & normal liver samples from 31 human MSS CRC patients (curated CELLxGENE .h5ad objects incl. 47,107 primary tumor epithelial cells)'
+  modalities:
+  - scrna-seq
+  - tumor
+  - metastasis
+  - healthy-adjacent
+  - lineage-plasticity
+  formats:
+  - h5ad
+  - api
+  landing_url: https://cellxgene.cziscience.com/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8
+  download_url: https://cellxgene.cziscience.com/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8
+  license: unknown
+  license_url: https://cellxgene.cziscience.com/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8
+  access: open
+  accessions:
+  - 'CZ CELLxGENE: 1cbfb478-2c7f-4d15-b522-9f74e9fe52a8'
+  provenance:
+    maintainer: Dana Pe'er & Karuna Ganesh Labs (Memorial Sloan Kettering Cancer Center; hosted on CZ CELLxGENE Discover)
+    key_refs:
+    - 10.1038/s41586-024-08150-0
+    - PMID:39478225
+  last_updated: '2024-10'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Gold-standard patient-matched primary-vs-liver-metastasis 100% human MSS CRC cohort directly
+      powering EP-003-HUMAN-MSS-CRC (metastatic refractory & Stage II-III liver-met-free interception),
+      Planet X G31 chemo-persister target survival audits, and Spec 0034 Phase IV (v12.0) Wall 12
+      non-genetic Waddington lineage-plasticity switching.'
+  agent_access: 'Unauthenticated programmatic download of curated AnnData `.h5ad` objects and metadata via
+    the CZ CELLxGENE Discover Curation REST API (`1cbfb478-2c7f-4d15-b522-9f74e9fe52a8`).'
+  caveats: 'CELLxGENE API dataset records report `license=None` (marked unknown conservatively; verify
+    redistribution terms before commercial bundling). Separate pre-treated vs chemo-naive patient samples
+    using donor clinical treatment metadata so FOLFIRI/FOLFOX-induced fetal/squamous plasticity is not
+    conflated with treatment-naive baseline states. Human only.'
+
+- id: gse225857-wang-2023-crlm-spatial-scrna
+  name: Wang et al. 2023 — Paired Human Primary Colorectal Cancer & Liver Metastasis 10x Visium Spatial Transcriptomics + scRNA-seq (GSE225857)
+  category: single-cell
+  species:
+  - human
+  description: 'Integrated 10x Genomics Visium spatial transcriptomics and matched single-cell RNA-seq
+    profiling paired human primary colorectal cancer tumors, colorectal cancer liver metastases (CRLM),
+    normal colon, and non-malignant liver parenchyma (GSE225857; Wang et al., J Transl Med 2023). Captures
+    2D histological spot coordinates, H&E overlays, desmoplastic CAF/collagen borders, hepatocyte-tumor
+    invasion fronts, and immunosuppressive SPP1+/lipid-associated macrophage spatial exclusion zones.'
+  scale: '8 GEO spatial/single-cell specimens across paired primary human CRC, liver metastases & normal tissues (GSE225857_RAW.tar)'
+  modalities:
+  - spatial-transcriptomics
+  - visium
+  - scrna-seq
+  - metastasis
+  formats:
+  - tar
+  - h5
+  - mtx
+  - tiff
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE225857
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE225nnn/GSE225857/suppl/GSE225857_RAW.tar
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  access: open
+  accessions:
+  - GSE225857
+  provenance:
+    maintainer: Wang et al. (Journal of Translational Medicine 2023); hosted on NCBI GEO
+    key_refs:
+    - 10.1186/s12967-023-04260-9
+    - PMID:37327339
+  last_updated: '2023-06'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    - design
+    why: 'Supplies primary human 10x Visium spatial geometry across paired primary CRC and liver metastases
+      to parameterize Spec 0034 Phase IV (v12.0) Wall 10 (Spatial Krogh IFP Percolation & perivascular
+      binding-site barrier Da >> 1 across CAF/collagen borders) and EP-003-HUMAN-MSS-CRC hepatic-niche
+      bystander payload diffusion.'
+  agent_access: 'Direct unauthenticated HTTPS/FTP download of `GSE225857_RAW.tar` (Space Ranger / Cell
+    Ranger matrices and spatial coordinate/image bundles) from NCBI GEO.'
+  caveats: 'Article (`10.1186/s12967-023-04260-9`) is CC BY 4.0, while NCBI GEO assigns no dataset-level
+    SPDX tag (marked unknown conservatively). 10x Visium 55-um spots contain ~1-10 cells/spot — use
+    matched scRNA-seq deconvolution (e.g. RCTD / cell2location against Pelka or Moorman MSS CRC references)
+    rather than treating raw Visium spots as pure single cells. Human only.'
+

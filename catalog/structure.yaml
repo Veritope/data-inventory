@@ -2900,3 +2900,51 @@
   agent_access: 'Requires one-time HuggingFace gated access approval on facebook/OMol25 (full legal name and organization form); thereafter downloadable via HuggingFace Hub / FAIRChem tooling.'
   caveats: 'License split verified live on facebook/OMol25 and fairchem docs: the OMol25 DFT dataset itself is CC-BY-4.0, whereas pretrained UMA/eSEN model checkpoints in the same repo are governed by the FAIR Chemistry License v1 (which includes geographic and acceptable-use restrictions — do not conflate dataset CC-BY-4.0 with model weight terms).'
 
+- id: replixdb-peptide-ensembles
+  name: ReplixDB — Massively Parallel All-Atom Replica-Exchange MD Peptide Monomer & Dimer Ensembles
+  category: structure
+  species:
+  - human
+  - other
+  description: 'Large-scale all-atom implicit-solvent replica-exchange molecular dynamics (REMD) dataset
+    comprising 277,886 simulations across 233,179 diverse 1-to-20-residue peptide systems (105,839 monomers,
+    24,828 homodimers, and 102,512 heterodimers, including 28,344 point mutants and 44,707 dual-force-field
+    systems simulated under both GB99dms and ff14SBonlysc+GBNeck2 across temperature ladders up to 1000 K).'
+  scale: '277,886 all-atom REMD simulations of 233,179 peptide monomer & dimer systems (1-20 aa; ~6.75 TB)'
+  size_bytes: 7421703487488
+  modalities:
+  - structure
+  - molecular-dynamics
+  - conformational-ensemble
+  - peptide-interaction
+  formats:
+  - parquet
+  - api
+  landing_url: https://huggingface.co/datasets/transferable-samplers/replixdb
+  download_url: https://huggingface.co/datasets/transferable-samplers/replixdb
+  api: https://huggingface.co/api/datasets/transferable-samplers/replixdb
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - arXiv:2612.17267
+  provenance:
+    maintainer: University of Oxford, University of Cambridge & AITHYRA (Replix / transferable-samplers)
+    key_refs:
+    - 10.48550/arXiv.2612.17267
+  last_updated: '2026-12-13'
+  relevance:
+    programs:
+    - design
+    - presentation
+    - recognition
+    why: 'Permissively licensed (CC-BY-4.0 TIER_0) conformational-ensemble corpus directly calibrating
+      Spec 0034 Phase III (v11.0) Wall 8 rotatable-torsion conformational-entropy penalties, proline
+      cis/trans isomerization barriers, and unbound-to-bound peptide/macrocycle & pMHC reorganization
+      free energies.'
+  agent_access: 'Unauthenticated, ungated Hugging Face Hub dataset (`transferable-samplers/replixdb`)
+    streamable shard-by-shard in Parquet via `datasets` / `polars` / HTTPS Range reads without downloading
+    the full 6.75 TB archive.'
+  caveats: 'Implicit-solvent (GB99dms / GBNeck2) REMD breadth-first sampling (not every 20-mer dimer reaches
+    full equilibrium convergence; check round-trip and dual-force-field overlap subsets when benchmarking
+    Boltzmann generators or explicit-solvent OpenMM RBFE/PMF).'

@@ -6535,3 +6535,65 @@
     as of 2026-12; verify per-case MSS/MSI-H metadata and clinical covariates in associated
     manuscript/supplementary tables before pooling. DIA acquisition (requires DIA-capable search
     workflow such as DIA-NN or spectral-library matching). Human only.
+
+- id: gse72970-gse62080-gse42387-crc-folfiri-sn38-resistance
+  name: Human Metastatic Colorectal Cancer Clinical First-Line FOLFIRI Response (GSE72970 / GSE62080) & Acquired SN-38/Oxaliplatin Resistance (GSE42387) Transcriptome Cohorts
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Curated NCBI GEO human colorectal cancer chemotherapy-resistance benchmark combining
+    primary metastatic CRC clinical pre-treatment tumor transcriptomes annotated with first-line FOLFIRI
+    (5-fluorouracil + leucovorin + irinotecan) and FOLFOX RECIST response, progression-free survival, and
+    overall survival (`GSE72970` n=124 mCRC patients; `GSE62080` n=21 FOLFIRI-treated mCRC patients, Del
+    Rio et al.) alongside paired parental vs 9-month chronic acquired SN-38 (active irinotecan Top1i
+    metabolite) and oxaliplatin-resistant human CRC cell-line sublines in biological triplicate (`GSE42387`
+    n=27 arrays across MSS HT-29, LoVo, and HCT116; Jensen et al. 2015).'
+  scale: '145 clinical mCRC patient tumors with FOLFIRI/FOLFOX RECIST response & survival (GSE72970 n=124 + GSE62080 n=21) + 27 parental/SN-38-R/OxPt-R human CRC arrays (GSE42387)'
+  modalities:
+  - microarray
+  - clinical
+  - drug-resistance
+  - survival
+  formats:
+  - tar
+  - cel
+  - txt
+  - gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72970
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE72nnn/GSE72970/suppl/GSE72970_RAW.tar
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE72970[Accession]+OR+GSE62080[Accession]+OR+GSE42387[Accession]&retmode=json
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  access: open
+  accessions:
+  - GSE72970
+  - GSE62080
+  - GSE42387
+  provenance:
+    maintainer: Del Rio / Martineau Group (Institut de Recherche en Cancerologie de Montpellier, INSERM) & Niels F. Jensen / Jan Stenvang Group (University of Copenhagen); hosted on NCBI GEO
+    key_refs:
+    - 10.1200/JCO.2006.07.4187
+    - 10.18632/oncotarget.13845
+    - 10.1371/journal.pone.0116786
+    - PMID:17327601
+    - PMID:28284171
+    - PMID:25759163
+  last_updated: '2019-03'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: 'Directly anchors EP-003-HUMAN-MSS-CRC Planet X G31 and Spec 0038 Anti-Self-Fooling Gate #4
+      (prior FOLFIRI/irinotecan Top1i payload cross-resistance audit): quantifies ABCG2/BCRP efflux,
+      UGT1A glucuronidation, TOP1/SLFN11 down-modulation, and target retention in FOLFIRI-refractory
+      clinical mCRC and chronic SN-38-resistant HT-29 (MSS) cells before proposing Top1i vs non-Top1i
+      ADCs or combinations.'
+  agent_access: 'Unauthenticated HTTPS/FTP download of series matrices and raw CEL/Agilent tarballs
+    (`GSE72970`, `GSE62080`, `GSE42387`) from NCBI GEO (`load_strict_table` in `engine.planet_x.hygiene`).'
+  caveats: 'NCBI GEO assigns no dataset-level SPDX license (marked unknown conservatively). CRITICAL
+    HYGIENE: (1) `GSE72970` includes both FOLFIRI and FOLFOX/FOLFIRI+bevacizumab arms and overlaps legacy
+    Montpellier mCRC samples — deduplicate donor IDs across `GSE72970` and `GSE62080` (`audit_donor_overlap`)
+    and filter strictly by regimen (`FOLFIRI` vs `FOLFOX`); (2) in `GSE42387`, only `HT-29` is MSS
+    (`APC`/`TP53`/`BRAF-V600E`), whereas `HCT116` and `LoVo` are MSI-H (`MLH1`/`MSH2`-deficient) — never
+    pool `HCT116`/`LoVo` as MSS CRC! Human only.'
+

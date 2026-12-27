@@ -1352,3 +1352,106 @@
   caveats: Label-free tryptic whole-cell proteomics of normal colon epithelium (not HLA-I
     immunopeptidomics). Pair with GTEx v8, HPA v24, Snaptron gtexv2, and srav3h thymus/retina to
     rule out non-colonic vital-organ or hematopoietic expression. Human only.
+
+- id: gnomad-human-variation
+  name: gnomAD v4.1 — Genome Aggregation Database (Human Population Variation & Gene Constraint)
+  category: healthy-baseline
+  species:
+  - human
+  description: 'Largest open human germline allele-frequency, structural-variant, CNV, and evolutionary
+    loss-of-function / missense constraint resource, harmonizing 730,947 exomes and 76,215 whole genomes
+    (807,162 unrelated individuals across diverse genetic ancestries aligned to GRCh38). Provides ancestry-stratified
+    allele frequencies, homozygous carrier counts, transcript-level expression-weighted constraint (LOEUF,
+    missense Z, pext), and imported ClinVar variant annotations.'
+  scale: '807,162 human individuals (730,947 exomes + 76,215 whole genomes on GRCh38; >750M SNVs/indels + SVs/CNVs)'
+  modalities:
+  - germline-variation
+  - allele-frequency
+  - structural-variants
+  - gene-constraint
+  formats:
+  - vcf
+  - tsv
+  - bed
+  - hail-table
+  - api
+  landing_url: https://gnomad.broadinstitute.org/
+  download_url: https://gnomad.broadinstitute.org/downloads
+  api: https://registry.opendata.aws/broad-gnomad/
+  license: CC0-1.0
+  license_url: https://gnomad.broadinstitute.org/policies
+  access: open
+  provenance:
+    maintainer: Broad Institute of MIT and Harvard (gnomAD Production Team / Karczewski, Rehm, MacArthur, Daly)
+    key_refs:
+    - 10.1038/s41586-020-2308-7
+    - 10.1038/s41586-023-06045-0
+    - PMID:32461654
+  last_updated: '2026 (v4.1.2 constraint update)'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    - design
+    why: 'Permissively licensed (CC0-1.0 TIER_0) human population baseline closing parity with Claude
+      Conjectures human genetics queries while preventing common germline coding polymorphisms/frameshifts
+      from masquerading as tumor-specific neoantigens (G25/G28), quantifying human knockout tolerance
+      (LOEUF/homozygous LoF) for target safety, and flagging polymorphic extracellular epitopes that cause
+      population-stratified binder escape (G32).'
+  agent_access: 'Bulk VCF/Hail/TSV downloads via AWS Open Data (`s3://gnomad-public-us-east-1`, Google
+    Cloud, and Azure open buckets with no auth or egress fees) plus GraphQL API at `https://gnomad.broadinstitute.org/api`.'
+  caveats: 'Summary allele frequencies and constraint tables are CC0-1.0 (cite gnomAD flagship papers per
+    community norm; respect GraphQL API rate limits and prefer S3/GCS flat files for genome-wide scans).
+    Includes UK Biobank and disease-cohort exomes alongside controls — check `non_ukb` / `controls_and_biobanks`
+    subsets where relevant. Human only.'
+
+- id: encode4-screen-ccre-re2g
+  name: ENCODE4 SCREEN Registry of Human Candidate cis-Regulatory Elements (cCREs v4) & ENCODE-rE2G Enhancer-Gene Maps
+  category: healthy-baseline
+  species:
+  - human
+  - mouse
+  description: 'ENCODE Phase IV integrative registry of 2,373,014 human (GRCh38) and 926,843 mouse (mm10)
+    candidate cis-regulatory elements (promoters, proximal/distal enhancers, silencers, CTCF insulators,
+    and TF-anchored elements across >1,600 biosamples) paired with CRISPRi-calibrated `ENCODE-rE2G`
+    enhancer-to-gene regulatory interaction maps across >350 human cell types and single-cell multiome
+    (RNA + ATAC) chromatin accessibility contexts.'
+  scale: '2,373,014 human GRCh38 cCREs (+ 926,843 mouse cCREs) & >350-biosample ENCODE-rE2G enhancer-gene interaction maps'
+  modalities:
+  - cis-regulatory-elements
+  - atac-seq
+  - dnase-seq
+  - chip-seq
+  - enhancer-gene-links
+  - crispri-benchmark
+  formats:
+  - bed
+  - bigbed
+  - tsv
+  - api
+  landing_url: https://screen.encodeproject.org/
+  download_url: https://hgdownload.soe.ucsc.edu/gbdb/hg38/encode4/ccre/
+  api: https://www.encodeproject.org/search/?searchTerm=ENCODE-rE2G&type=Annotation&status=released
+  license: custom
+  license_url: https://www.encodeproject.org/about/data-access/
+  access: open
+  provenance:
+    maintainer: ENCODE Data Analysis Center (UMass Chan; Weng Lab) & Broad/Stanford ENCODE-rE2G Consortium (Engreitz / Kundaje Labs)
+    key_refs:
+    - 10.1038/s41586-025-09909-9
+    - 10.1101/2023.11.09.563812
+  last_updated: '2026'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Provides the cis-regulatory enhancer-to-target-gene substrate for Spec 0034 Phase IV (v12.0)
+      Wall 12 (epigenetic lineage-plasticity persisters: SCLC ASCL1/NEUROD1 -> YAP1/POU2F3 and MSS CRC
+      LGR5/fetal/EMT enhancer switching) and Planet X G28 LTR/retroelement cryptic promoter derepression
+      audits across normal human tissues.'
+  agent_access: 'Unauthenticated bulk download of `encodeCcreRegistry.bb` / BED tables from UCSC (`hgdownload.soe.ucsc.edu/gbdb/hg38/encode4/ccre/`),
+    SCREEN portal downloads, and ENCODE REST JSON API (`?format=json`).'
+  caveats: 'Follows NIH ENCODE unrestricted data-release policy (marked `custom` consistently with `encode`;
+    Moore et al. Nature 2026 article is CC BY 4.0, while the 2023 ENCODE-rE2G bioRxiv preprint text carried
+    CC-BY-ND 4.0 — verify individual annotation file terms before redistributing modified derivative tables).'
+

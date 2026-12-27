@@ -1592,3 +1592,107 @@
     why: 'Supplies the missing empirical cellular kill-curve bridge (IC50/AUC across molecularly profiled human cancer lines) linking Scale 1 binding affinity to Scale 3-5 VirtualBodyODE cellular efficacy and resistance biomarkers.'
   agent_access: 'Open DepMap portal download (primary/secondary screen CSVs via Figshare/DepMap releases); portal web pages may require browser bot check, prefer Figshare direct API downloads.'
   caveats: 'DepMap terms vary by release (CC-BY-4.0 on several Figshare drops, portal terms restrict some uses; marked unknown conservatively). 2D monolayer viability lacks immune, stromal, and PK/PD context.'
+
+- id: best-2026-sclc-pdx-chemoresistance-crispr-proteome
+  name: Best et al. 2026 — In Vivo Human SCLC PDX Cisplatin-Etoposide Chemoresistance CRISPR/cDNA Screen & TMT16 Proteome/Phosphoproteome (PXD048813)
+  category: functional-assay
+  species:
+  - human
+  description: 'In vivo CRISPR knockout and cDNA overexpression chemoresistance discovery platform in
+    chemosensitive human small cell lung cancer patient-derived xenograft (PDX) models treated with
+    cisplatin + etoposide, paired with deep bRP-fractionated TMT-16plex global proteomics and IMAC
+    phosphoproteomics (`FHSC14` human SCLC PDX; 24 files totaling 19.97 GB on PRIDE PXD048813; Best,
+    Paulovich & MacPherson et al., Nat Commun 2026). Demonstrates that KEAP1/NRF2 activation and SAGA
+    complex USP22 loss switch chemosensitive human SCLC PDXs into platinum-etoposide chemoresistance,
+    corroborated against IMpower133 clinical survival.'
+  scale: '24 TMT-16plex global + IMAC phosphoproteomics files (19.97 GB) + in vivo SCLC PDX CRISPR/cDNA cisplatin-etoposide screen tables'
+  size_bytes: 19970000000
+  modalities:
+  - crispr-screen
+  - proteomics
+  - phosphoproteomics
+  - drug-sensitivity
+  - pdx
+  formats:
+  - raw-ms
+  - pepxml
+  - xlsx
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD048813
+  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  access: open
+  accessions:
+  - 'PRIDE: PXD048813'
+  provenance:
+    maintainer: David MacPherson & Amanda Paulovich Labs (Fred Hutchinson Cancer Center) (PRIDE)
+    key_refs:
+    - 10.1038/s41467-026-75117-2
+    - PMID:42414273
+  last_updated: '2026-04'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: 'Directly powers EP-001-HUMAN-SCLC Planet X G31 (acquired platinum-etoposide chemoresistance
+      forensics & non-cross-resistant payload/target selection) in primary human SCLC PDXs in vivo rather
+      than 2D plastic cell lines alone.'
+  agent_access: 'Unauthenticated HTTP/FTP download of all 24 MS files at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/`
+    plus open supplementary CRISPR/cDNA screen tables in `10.1038/s41467-026-75117-2`.'
+  caveats: 'PRIDE assigns no SPDX license (marked unknown conservatively; Nat Commun 2026 paper is CC BY 4.0).
+    Human SCLC tumors grown as PDXs in immunodeficient mice contain infiltrating murine host stroma
+    (PRIDE record tags both Homo sapiens and Mus musculus) — enforce human-specific peptide assignment
+    (exclude shared mouse/human tryptic peptides when quantifying stromal/surface proteins) and configure
+    TMTpro-16plex (+304.207146 Da) modifications.'
+
+- id: gdsc1-gdsc2-sanger-pharmacogenomics
+  name: GDSC1 & GDSC2 — Genomics of Drug Sensitivity in Cancer Bulk Dose-Response Screens (Wellcome Sanger / MGH)
+  category: functional-assay
+  species:
+  - human
+  description: 'Large-scale cancer pharmacogenomic viability and fitted dose-response (`LN_IC50`, `AUC`,
+    `RMSE`, `Z_SCORE`, and raw replicate viability) resource from the Wellcome Sanger Institute and
+    Massachusetts General Hospital screening ~1,000 genetically characterized human cancer cell lines
+    (including >60 SCLC and >50 MSS/MSI colorectal cancer lines) across >450 anti-cancer compounds
+    (GDSC1: 987 lines x 320 compounds; GDSC2: 809 lines x 175 compounds), explicitly covering SN-38,
+    irinotecan, topotecan, 5-fluorouracil, oxaliplatin, cisplatin, etoposide, navitoclax, and DDR/WEE1/ATR/PARP
+    inhibitors.'
+  scale: '~1,000 human cancer cell lines x >450 compounds (~2.9 GB raw + fitted CSV/XLSX bulk release)'
+  size_bytes: 2998927360
+  modalities:
+  - drug-sensitivity
+  - dose-response
+  - pharmacogenomics
+  formats:
+  - csv
+  - xlsx
+  landing_url: https://www.sanger.ac.uk/tool/gdsc-genomics-drug-sensitivity-cancer/
+  download_url: https://ftp.sanger.ac.uk/pub/project/cancerrxgene/releases/current_release/
+  api: https://cellmodelpassports.sanger.ac.uk/downloads
+  license: unknown
+  license_url: https://www.sanger.ac.uk/tool/gdsc-genomics-drug-sensitivity-cancer/
+  access: open
+  provenance:
+    maintainer: Wellcome Sanger Institute (Matthew Garnett Lab / Cell Model Passports) & MGH Center for Molecular Therapeutics
+    key_refs:
+    - 10.1093/nar/gks1111
+    - 10.1016/j.cell.2016.06.017
+    - PMID:23180760
+    - PMID:27397505
+  last_updated: '2025 (migrated to Sanger FTP & Cell Model Passports v2.15+)'
+  relevance:
+    programs:
+    - design
+    why: 'Provides replicate-level and fitted IC50/AUC cross-resistance matrices for SN-38/irinotecan/5-FU/oxaliplatin
+      (FOLFIRI/FOLFOX) in MSS CRC and cisplatin/etoposide/topotecan in SCLC, directly powering Planet X
+      G31 orthogonal non-cross-resistant payload selection and Spec 0034 Phase III (v11.0) Wall 9
+      ABCB1/ABCG2 efflux & payload cross-resistance calibration.'
+  agent_access: 'Direct unauthenticated HTTPS bulk download of `GDSC1_fitted_dose_response_24Jul22.csv`
+    (52 MB), `GDSC2_fitted_dose_response_24Jul22.csv` (38 MB), raw replicate CSVs, and `screened_compounds_rel_8.4.csv`
+    from `https://ftp.sanger.ac.uk/pub/project/cancerrxgene/releases/current_release/` and Cell Model Passports
+    (note legacy `cancerrxgene.org` now returns HTTP 410).'
+  caveats: 'GDSC usage terms grant free internal research, target, biomarker, and drug-discovery use but
+    exclude commercial resale/redistribution of the raw dataset without Wellcome Sanger permission (marked
+    license unknown conservatively so `commercial_use` stays flagged for review). Deduplicate overlapping
+    cell lines against `depmap-ccle`, `depmap-prism-repurposing`, and `gse73160-polley-nci-sclc` via COSMIC/DepMap IDs.'
+

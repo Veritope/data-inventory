@@ -2690,6 +2690,69 @@
     "commercial_use": true
   },
   {
+    "id": "gse72970-gse62080-gse42387-crc-folfiri-sn38-resistance",
+    "name": "Human Metastatic Colorectal Cancer Clinical First-Line FOLFIRI Response (GSE72970 / GSE62080) & Acquired SN-38/Oxaliplatin Resistance (GSE42387) Transcriptome Cohorts",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Curated NCBI GEO human colorectal cancer chemotherapy-resistance benchmark combining primary metastatic CRC clinical pre-treatment tumor transcriptomes annotated with first-line FOLFIRI (5-fluorouracil + leucovorin + irinotecan) and FOLFOX RECIST response, progression-free survival, and overall survival (`GSE72970` n=124 mCRC patients; `GSE62080` n=21 FOLFIRI-treated mCRC patients, Del Rio et al.) alongside paired parental vs 9-month chronic acquired SN-38 (active irinotecan Top1i metabolite) and oxaliplatin-resistant human CRC cell-line sublines in biological triplicate (`GSE42387` n=27 arrays across MSS HT-29, LoVo, and HCT116; Jensen et al. 2015).",
+    "scale": "145 clinical mCRC patient tumors with FOLFIRI/FOLFOX RECIST response & survival (GSE72970 n=124 + GSE62080 n=21) + 27 parental/SN-38-R/OxPt-R human CRC arrays (GSE42387)",
+    "modalities": [
+      "microarray",
+      "clinical",
+      "drug-resistance",
+      "survival"
+    ],
+    "formats": [
+      "tar",
+      "cel",
+      "txt",
+      "gz"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72970",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE72nnn/GSE72970/suppl/GSE72970_RAW.tar",
+    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE72970[Accession]+OR+GSE62080[Accession]+OR+GSE42387[Accession]&retmode=json",
+    "license": "unknown",
+    "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "access": "open",
+    "accessions": [
+      "GSE72970",
+      "GSE62080",
+      "GSE42387"
+    ],
+    "provenance": {
+      "maintainer": "Del Rio / Martineau Group (Institut de Recherche en Cancerologie de Montpellier, INSERM) & Niels F. Jensen / Jan Stenvang Group (University of Copenhagen); hosted on NCBI GEO",
+      "key_refs": [
+        "10.1200/JCO.2006.07.4187",
+        "10.18632/oncotarget.13845",
+        "10.1371/journal.pone.0116786",
+        "PMID:17327601",
+        "PMID:28284171",
+        "PMID:25759163"
+      ]
+    },
+    "last_updated": "2019-03",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Directly anchors EP-003-HUMAN-MSS-CRC Planet X G31 and Spec 0038 Anti-Self-Fooling Gate #4 (prior FOLFIRI/irinotecan Top1i payload cross-resistance audit): quantifies ABCG2/BCRP efflux, UGT1A glucuronidation, TOP1/SLFN11 down-modulation, and target retention in FOLFIRI-refractory clinical mCRC and chronic SN-38-resistant HT-29 (MSS) cells before proposing Top1i vs non-Top1i ADCs or combinations."
+    },
+    "agent_access": "Unauthenticated HTTPS/FTP download of series matrices and raw CEL/Agilent tarballs (`GSE72970`, `GSE62080`, `GSE42387`) from NCBI GEO (`load_strict_table` in `engine.planet_x.hygiene`).",
+    "caveats": "NCBI GEO assigns no dataset-level SPDX license (marked unknown conservatively). CRITICAL HYGIENE: (1) `GSE72970` includes both FOLFIRI and FOLFOX/FOLFIRI+bevacizumab arms and overlaps legacy Montpellier mCRC samples — deduplicate donor IDs across `GSE72970` and `GSE62080` (`audit_donor_overlap`) and filter strictly by regimen (`FOLFIRI` vs `FOLFOX`); (2) in `GSE42387`, only `HT-29` is MSS (`APC`/`TP53`/`BRAF-V600E`), whereas `HCT116` and `LoVo` are MSI-H (`MLH1`/`MSH2`-deficient) — never pool `HCT116`/`LoVo` as MSS CRC! Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE72970[Accession]+OR+GSE62080[Accession]+OR+GSE42387[Accession]&retmode=json",
+    "commercial_use": null
+  },
+  {
     "id": "gse95048-meningioma-ffpe",
     "name": "GSE95048 — Canine Meningioma FFPE RNA-seq (PLoS ONE 2017)",
     "category": "cancer-genomics",
@@ -9641,6 +9704,63 @@
     "commercial_use": null
   },
   {
+    "id": "best-2026-sclc-pdx-chemoresistance-crispr-proteome",
+    "name": "Best et al. 2026 — In Vivo Human SCLC PDX Cisplatin-Etoposide Chemoresistance CRISPR/cDNA Screen & TMT16 Proteome/Phosphoproteome (PXD048813)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "In vivo CRISPR knockout and cDNA overexpression chemoresistance discovery platform in chemosensitive human small cell lung cancer patient-derived xenograft (PDX) models treated with cisplatin + etoposide, paired with deep bRP-fractionated TMT-16plex global proteomics and IMAC phosphoproteomics (`FHSC14` human SCLC PDX; 24 files totaling 19.97 GB on PRIDE PXD048813; Best, Paulovich & MacPherson et al., Nat Commun 2026). Demonstrates that KEAP1/NRF2 activation and SAGA complex USP22 loss switch chemosensitive human SCLC PDXs into platinum-etoposide chemoresistance, corroborated against IMpower133 clinical survival.",
+    "scale": "24 TMT-16plex global + IMAC phosphoproteomics files (19.97 GB) + in vivo SCLC PDX CRISPR/cDNA cisplatin-etoposide screen tables",
+    "size_bytes": 19970000000,
+    "modalities": [
+      "crispr-screen",
+      "proteomics",
+      "phosphoproteomics",
+      "drug-sensitivity",
+      "pdx"
+    ],
+    "formats": [
+      "raw-ms",
+      "pepxml",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD048813",
+    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/",
+    "license": "unknown",
+    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "access": "open",
+    "accessions": [
+      "PRIDE: PXD048813"
+    ],
+    "provenance": {
+      "maintainer": "David MacPherson & Amanda Paulovich Labs (Fred Hutchinson Cancer Center) (PRIDE)",
+      "key_refs": [
+        "10.1038/s41467-026-75117-2",
+        "PMID:42414273"
+      ]
+    },
+    "last_updated": "2026-04",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Directly powers EP-001-HUMAN-SCLC Planet X G31 (acquired platinum-etoposide chemoresistance forensics & non-cross-resistant payload/target selection) in primary human SCLC PDXs in vivo rather than 2D plastic cell lines alone."
+    },
+    "agent_access": "Unauthenticated HTTP/FTP download of all 24 MS files at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/` plus open supplementary CRISPR/cDNA screen tables in `10.1038/s41467-026-75117-2`.",
+    "caveats": "PRIDE assigns no SPDX license (marked unknown conservatively; Nat Commun 2026 paper is CC BY 4.0). Human SCLC tumors grown as PDXs in immunodeficient mice contain infiltrating murine host stroma (PRIDE record tags both Homo sapiens and Mus musculus) — enforce human-specific peptide assignment (exclude shared mouse/human tryptic peptides when quantifying stromal/surface proteins) and configure TMTpro-16plex (+304.207146 Da) modifications.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/",
+    "commercial_use": null
+  },
+  {
     "id": "ccle-proteomics",
     "name": "CCLE Quantitative Proteomics (Nusinow/Gygi)",
     "category": "functional-assay",
@@ -9846,6 +9966,59 @@
     ],
     "ingest_endpoint": "https://github.com/Graylab/FLAb",
     "commercial_use": true
+  },
+  {
+    "id": "gdsc1-gdsc2-sanger-pharmacogenomics",
+    "name": "GDSC1 & GDSC2 — Genomics of Drug Sensitivity in Cancer Bulk Dose-Response Screens (Wellcome Sanger / MGH)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Large-scale cancer pharmacogenomic viability and fitted dose-response (`LN_IC50`, `AUC`, `RMSE`, `Z_SCORE`, and raw replicate viability) resource from the Wellcome Sanger Institute and Massachusetts General Hospital screening ~1,000 genetically characterized human cancer cell lines (including >60 SCLC and >50 MSS/MSI colorectal cancer lines) across >450 anti-cancer compounds (GDSC1: 987 lines x 320 compounds; GDSC2: 809 lines x 175 compounds), explicitly covering SN-38, irinotecan, topotecan, 5-fluorouracil, oxaliplatin, cisplatin, etoposide, navitoclax, and DDR/WEE1/ATR/PARP inhibitors.",
+    "scale": "~1,000 human cancer cell lines x >450 compounds (~2.9 GB raw + fitted CSV/XLSX bulk release)",
+    "size_bytes": 2998927360,
+    "modalities": [
+      "drug-sensitivity",
+      "dose-response",
+      "pharmacogenomics"
+    ],
+    "formats": [
+      "csv",
+      "xlsx"
+    ],
+    "landing_url": "https://www.sanger.ac.uk/tool/gdsc-genomics-drug-sensitivity-cancer/",
+    "download_url": "https://ftp.sanger.ac.uk/pub/project/cancerrxgene/releases/current_release/",
+    "api": "https://cellmodelpassports.sanger.ac.uk/downloads",
+    "license": "unknown",
+    "license_url": "https://www.sanger.ac.uk/tool/gdsc-genomics-drug-sensitivity-cancer/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Wellcome Sanger Institute (Matthew Garnett Lab / Cell Model Passports) & MGH Center for Molecular Therapeutics",
+      "key_refs": [
+        "10.1093/nar/gks1111",
+        "10.1016/j.cell.2016.06.017",
+        "PMID:23180760",
+        "PMID:27397505"
+      ]
+    },
+    "last_updated": "2025 (migrated to Sanger FTP & Cell Model Passports v2.15+)",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Provides replicate-level and fitted IC50/AUC cross-resistance matrices for SN-38/irinotecan/5-FU/oxaliplatin (FOLFIRI/FOLFOX) in MSS CRC and cisplatin/etoposide/topotecan in SCLC, directly powering Planet X G31 orthogonal non-cross-resistant payload selection and Spec 0034 Phase III (v11.0) Wall 9 ABCB1/ABCG2 efflux & payload cross-resistance calibration."
+    },
+    "agent_access": "Direct unauthenticated HTTPS bulk download of `GDSC1_fitted_dose_response_24Jul22.csv` (52 MB), `GDSC2_fitted_dose_response_24Jul22.csv` (38 MB), raw replicate CSVs, and `screened_compounds_rel_8.4.csv` from `https://ftp.sanger.ac.uk/pub/project/cancerrxgene/releases/current_release/` and Cell Model Passports (note legacy `cancerrxgene.org` now returns HTTP 410).",
+    "caveats": "GDSC usage terms grant free internal research, target, biomarker, and drug-discovery use but exclude commercial resale/redistribution of the raw dataset without Wellcome Sanger permission (marked license unknown conservatively so `commercial_use` stays flagged for review). Deduplicate overlapping cell lines against `depmap-ccle`, `depmap-prism-repurposing`, and `gse73160-polley-nci-sclc` via COSMIC/DepMap IDs.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://cellmodelpassports.sanger.ac.uk/downloads",
+    "commercial_use": null
   },
   {
     "id": "gse120272-mct-c2-rnaseq",
@@ -11355,6 +11528,62 @@
     "commercial_use": null
   },
   {
+    "id": "encode4-screen-ccre-re2g",
+    "name": "ENCODE4 SCREEN Registry of Human Candidate cis-Regulatory Elements (cCREs v4) & ENCODE-rE2G Enhancer-Gene Maps",
+    "category": "healthy-baseline",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "ENCODE Phase IV integrative registry of 2,373,014 human (GRCh38) and 926,843 mouse (mm10) candidate cis-regulatory elements (promoters, proximal/distal enhancers, silencers, CTCF insulators, and TF-anchored elements across >1,600 biosamples) paired with CRISPRi-calibrated `ENCODE-rE2G` enhancer-to-gene regulatory interaction maps across >350 human cell types and single-cell multiome (RNA + ATAC) chromatin accessibility contexts.",
+    "scale": "2,373,014 human GRCh38 cCREs (+ 926,843 mouse cCREs) & >350-biosample ENCODE-rE2G enhancer-gene interaction maps",
+    "modalities": [
+      "cis-regulatory-elements",
+      "atac-seq",
+      "dnase-seq",
+      "chip-seq",
+      "enhancer-gene-links",
+      "crispri-benchmark"
+    ],
+    "formats": [
+      "bed",
+      "bigbed",
+      "tsv",
+      "api"
+    ],
+    "landing_url": "https://screen.encodeproject.org/",
+    "download_url": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/encode4/ccre/",
+    "api": "https://www.encodeproject.org/search/?searchTerm=ENCODE-rE2G&type=Annotation&status=released",
+    "license": "custom",
+    "license_url": "https://www.encodeproject.org/about/data-access/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ENCODE Data Analysis Center (UMass Chan; Weng Lab) & Broad/Stanford ENCODE-rE2G Consortium (Engreitz / Kundaje Labs)",
+      "key_refs": [
+        "10.1038/s41586-025-09909-9",
+        "10.1101/2023.11.09.563812"
+      ]
+    },
+    "last_updated": "2026",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Provides the cis-regulatory enhancer-to-target-gene substrate for Spec 0034 Phase IV (v12.0) Wall 12 (epigenetic lineage-plasticity persisters: SCLC ASCL1/NEUROD1 -> YAP1/POU2F3 and MSS CRC LGR5/fetal/EMT enhancer switching) and Planet X G28 LTR/retroelement cryptic promoter derepression audits across normal human tissues."
+    },
+    "agent_access": "Unauthenticated bulk download of `encodeCcreRegistry.bb` / BED tables from UCSC (`hgdownload.soe.ucsc.edu/gbdb/hg38/encode4/ccre/`), SCREEN portal downloads, and ENCODE REST JSON API (`?format=json`).",
+    "caveats": "Follows NIH ENCODE unrestricted data-release policy (marked `custom` consistently with `encode`; Moore et al. Nature 2026 article is CC BY 4.0, while the 2023 ENCODE-rE2G bioRxiv preprint text carried CC-BY-ND 4.0 — verify individual annotation file terms before redistributing modified derivative tables).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://www.encodeproject.org/search/?searchTerm=ENCODE-rE2G&type=Annotation&status=released",
+    "commercial_use": null
+  },
+  {
     "id": "fantom5",
     "name": "FANTOM5 Promoter/Enhancer Expression Atlas (CAGE)",
     "category": "healthy-baseline",
@@ -11408,6 +11637,62 @@
       2
     ],
     "ingest_endpoint": "https://fantom.gsc.riken.jp/5/data/",
+    "commercial_use": true
+  },
+  {
+    "id": "gnomad-human-variation",
+    "name": "gnomAD v4.1 — Genome Aggregation Database (Human Population Variation & Gene Constraint)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Largest open human germline allele-frequency, structural-variant, CNV, and evolutionary loss-of-function / missense constraint resource, harmonizing 730,947 exomes and 76,215 whole genomes (807,162 unrelated individuals across diverse genetic ancestries aligned to GRCh38). Provides ancestry-stratified allele frequencies, homozygous carrier counts, transcript-level expression-weighted constraint (LOEUF, missense Z, pext), and imported ClinVar variant annotations.",
+    "scale": "807,162 human individuals (730,947 exomes + 76,215 whole genomes on GRCh38; >750M SNVs/indels + SVs/CNVs)",
+    "modalities": [
+      "germline-variation",
+      "allele-frequency",
+      "structural-variants",
+      "gene-constraint"
+    ],
+    "formats": [
+      "vcf",
+      "tsv",
+      "bed",
+      "hail-table",
+      "api"
+    ],
+    "landing_url": "https://gnomad.broadinstitute.org/",
+    "download_url": "https://gnomad.broadinstitute.org/downloads",
+    "api": "https://registry.opendata.aws/broad-gnomad/",
+    "license": "CC0-1.0",
+    "license_url": "https://gnomad.broadinstitute.org/policies",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Broad Institute of MIT and Harvard (gnomAD Production Team / Karczewski, Rehm, MacArthur, Daly)",
+      "key_refs": [
+        "10.1038/s41586-020-2308-7",
+        "10.1038/s41586-023-06045-0",
+        "PMID:32461654"
+      ]
+    },
+    "last_updated": "2026 (v4.1.2 constraint update)",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition",
+        "design"
+      ],
+      "why": "Permissively licensed (CC0-1.0 TIER_0) human population baseline closing parity with Claude Conjectures human genetics queries while preventing common germline coding polymorphisms/frameshifts from masquerading as tumor-specific neoantigens (G25/G28), quantifying human knockout tolerance (LOEUF/homozygous LoF) for target safety, and flagging polymorphic extracellular epitopes that cause population-stratified binder escape (G32)."
+    },
+    "agent_access": "Bulk VCF/Hail/TSV downloads via AWS Open Data (`s3://gnomad-public-us-east-1`, Google Cloud, and Azure open buckets with no auth or egress fees) plus GraphQL API at `https://gnomad.broadinstitute.org/api`.",
+    "caveats": "Summary allele frequencies and constraint tables are CC0-1.0 (cite gnomAD flagship papers per community norm; respect GraphQL API rate limits and prefer S3/GCS flat files for genome-wide scans). Includes UK Biobank and disease-cohort exomes alongside controls — check `non_ukb` / `controls_and_biobanks` subsets where relevant. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://registry.opendata.aws/broad-gnomad/",
     "commercial_use": true
   },
   {
@@ -15759,6 +16044,62 @@
     "commercial_use": null
   },
   {
+    "id": "bathini-2026-mhc1-tip-crc-pdo-astral-hla",
+    "name": "MHC1-TIP Orbitrap Astral DIA Human Colorectal Cancer Organoid (+/- IFN-gamma) & Ex-Vivo Tumor-Fragment HLA-I Immunopeptidome + Proteome (PXD065279)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Next-generation Orbitrap Astral DIA and DDA multimodal immunopeptidomics and matched whole-cell proteomics (`MHC1-TIP`, Bathini et al., Commun Biol 2026) profiling human colorectal cancer patient-derived organoids (`MB_49`, 3 CRC PDO lines +/- IFN-gamma), 15 ex-vivo cultured human patient-derived tumor fragments (`MB_46`, capturing intratumoral antigen-presentation heterogeneity), and A375 WT vs B2M-knockout / TGF-beta / IFN-gamma dose-response specificity controls (`MB_30`–`MB_45`).",
+    "scale": "100+ Orbitrap Astral DIA/DDA raw & DIA-NN .parquet files (>396.8 GB) across 3 human CRC PDOs (+/- IFN-gamma), 15 patient tumor fragments, and WT/B2M-KO controls",
+    "size_bytes": 396840000000,
+    "modalities": [
+      "mhc-ligand-elution",
+      "immunopeptidomics",
+      "proteomics"
+    ],
+    "formats": [
+      "raw-ms",
+      "parquet",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD065279",
+    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/",
+    "license": "unknown",
+    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "access": "open",
+    "accessions": [
+      "PRIDE: PXD065279"
+    ],
+    "provenance": {
+      "maintainer": "Netherlands Cancer Institute (NKI; Lindeboom, Thommen, Dijkstra & Agami Labs) & University of Michigan (Nesvizhskii Lab) (PRIDE)",
+      "key_refs": [
+        "10.1038/s42003-026-09570-6",
+        "PMID:41571884"
+      ]
+    },
+    "last_updated": "2026-02",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "High-sensitivity Orbitrap Astral DIA paired HLA-I ligandome + proteome across human CRC patient-derived organoids (+/- IFN-gamma) and 15 ex-vivo patient tumor fragments with built-in B2M-knockout negative controls, enabling intratumoral clonality and IFN-inducible presentation audits for EP-003-HUMAN-MSS-CRC (G28/G32)."
+    },
+    "agent_access": "Direct unauthenticated HTTP/FTP access at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/` (prefer `http://` over `https://` on PRIDE FTP; includes compact DIA-NN `*_report.parquet` tables alongside raw MS files).",
+    "caveats": "PRIDE assigns no per-dataset SPDX license (marked unknown conservatively; article is CC BY 4.0). MHC1-TIP uses optimized mild acid elution rather than W6/32 pan-HLA immunoprecipitation — always use the bundled `MB_30` B2M-KO and `MB_45` post-MAE IP controls plus NetMHCpan/HLAthena motif deconvolution to filter non-HLA acid-eluted background contaminants, and verify MSS vs MSI status per CRC PDO/tumor fragment in PMID:41571884 supplementary metadata. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/",
+    "commercial_use": null
+  },
+  {
     "id": "bontekoe-2026-nsclc-foxm1-hla",
     "name": "Human NSCLC Cell-Line Panel W6/32 HLA-I DDA Immunopeptidome (PXD073612)",
     "category": "presentation",
@@ -19638,6 +19979,61 @@
     "commercial_use": true
   },
   {
+    "id": "flshclust-repeat-associated-clusters",
+    "name": "FLSHclust — Deep Terascale Repeat-Associated Protein Clusters & Genomic Loci (Altae-Tran et al. 2023)",
+    "category": "reference",
+    "species": [
+      "other"
+    ],
+    "description": "Deep locality-sensitive hashing (FLSHclust) protein clustering and repeat-array association resource compiled from 8.8 terabase pairs of prokaryotic genomic and metagenomic contigs (8 billion proteins and 10.2 million CRISPR/repeat arrays), releasing ~130,000 repeat-associated protein clusters, genomic neighborhoods, and CRONUS repeat-finder code on Zenodo.",
+    "scale": "127,994 repeat-associated protein clusters mined from 8B proteins / 8.8 Tbp (~1.14 GB Zenodo release)",
+    "size_bytes": 1143373000,
+    "modalities": [
+      "sequence-clusters",
+      "protein-sequence",
+      "repeat-arrays"
+    ],
+    "formats": [
+      "tsv",
+      "fasta",
+      "zip",
+      "api"
+    ],
+    "landing_url": "https://zenodo.org/records/8371343",
+    "download_url": "https://zenodo.org/api/records/8371343",
+    "api": "https://zenodo.org/api/records/8371343",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.5281/zenodo.8371343"
+    ],
+    "provenance": {
+      "maintainer": "Feng Zhang Lab (Broad Institute / MIT; Altae-Tran et al.)",
+      "key_refs": [
+        "10.1126/science.adi1910",
+        "10.5281/zenodo.8371343",
+        "PMID:37995244"
+      ]
+    },
+    "last_updated": "2023-11-24",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Covers the deep repeat-associated terascale protein-cluster corpus used in agentic programmable nuclease/recombinase discovery campaigns; useful as a permissively licensed (CC-BY-4.0) benchmark for remote structural homology and programmable payload/editor tooling."
+    },
+    "agent_access": "Open unauthenticated Zenodo REST API and direct ZIP downloads (Data_S2_Redundant_Loci.zip, Data_S4_ProteinProteinAssociations.tsv.zip, CODE.zip).",
+    "caveats": "Prokaryotic/phage/metagenomic protein clusters (non-human; species=[other]) — never conflate with human endogenous proteins; bacterial/phage effectors carry high human anti-drug antibody (ADA) immunogenicity risk (Spec 0034 Wall 7) if used in vivo without de-immunization.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/8371343",
+    "commercial_use": true
+  },
+  {
     "id": "gencode",
     "name": "GENCODE (reference gene annotation)",
     "category": "reference",
@@ -20697,6 +21093,60 @@
     "commercial_use": true
   },
   {
+    "id": "logan-planetary-sra-assemblies",
+    "name": "Logan — Planetary-Scale SRA/ENA Genome & Transcriptome Unitig/Contig Assemblies (Institut Pasteur / AWS Open Data)",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse",
+      "dog",
+      "other"
+    ],
+    "description": "Planetary-scale k-mer assembly of >27 million public NCBI Sequence Read Archive (SRA) DNA and RNA sequencing datasets (>50 petabases of raw reads compressed 20-100x into per-accession unitig and contig FASTA archives on AWS Open Data). Preserves sample-level sequence variation in unitigs and contiguous coding/regulatory loci in contigs across human tumors, normal tissues, microbiomes, viruses, and all sequenced organisms.",
+    "scale": ">27 million assembled SRA accessions (>50 Pbp input reads compressed into per-accession unitig/contig FASTAs)",
+    "modalities": [
+      "genome-assembly",
+      "transcriptome-assembly",
+      "metagenomics",
+      "sequence-archive"
+    ],
+    "formats": [
+      "fasta",
+      "zst",
+      "s3"
+    ],
+    "landing_url": "https://registry.opendata.aws/pasteur-logan/",
+    "download_url": "https://github.com/IndexThePlanet/Logan",
+    "api": "https://logan-pub.s3.amazonaws.com/",
+    "license": "unknown",
+    "license_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Rayan Chikhi Lab (Institut Pasteur) / IndexThePlanet Consortium (AWS Open Data)",
+      "key_refs": [
+        "10.1101/2024.07.30.605881"
+      ]
+    },
+    "last_updated": "2025",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design",
+        "comparative"
+      ],
+      "why": "Closes planetary raw-sequence parity with massive agentic genome-gazing campaigns while enabling annotation-independent k-mer/unitig lookup of unannotated tumor dark transcripts, viral/microbial integrations, and normal-tissue background contigs across millions of human SRA BioSamples."
+    },
+    "agent_access": "Unauthenticated anonymous AWS S3 access at s3://logan-pub (us-east-1, zero AWS account or egress fee via `aws s3 cp --no-sign-request`) indexed by SRA run accession.",
+    "caveats": "Inherits NCBI SRA / NIH Genomic Data Sharing Policy per upstream accession with no single blanket SPDX license (marked unknown conservatively). Always filter strictly by BioSample species taxon (NCBITaxon:9606 for human oncology) and verify sample provenance to prevent cell-line or metagenomic cross-contamination.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://logan-pub.s3.amazonaws.com/",
+    "commercial_use": null
+  },
+  {
     "id": "merops-peptidase-database",
     "name": "MEROPS Peptidase and Protease Substrate-Cleavage Database (EMBL-EBI)",
     "category": "reference",
@@ -21346,6 +21796,59 @@
     "commercial_use": null
   },
   {
+    "id": "openprot-human-polycistronic-proteome",
+    "name": "OpenProt 3.0 — Polycistronic Non-Canonical Human Dark-ORF, Ribo-seq (RiboCrypt) & Mass-Spec Atlas",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse",
+      "other"
+    ],
+    "description": "Polycistronic proteogenomic database annotating all ATG-initiated open reading frames >=30 codons across Ensembl and NCBI RefSeq human transcripts (canonical RefProts, novel isoforms II_*, and non-canonical alternative proteins / uORFs / dORFs / lncRNA altProts IP_*). OpenProt 3.0 integrates RiboCrypt frame-resolved ribosome profiling translation evidence, group-specific entrapment-calibrated FDR mass-spectrometry re-analyses across >110 PRIDE studies, MSFragger delta-mass PTM discovery, ORBL evolutionary constraint, and AlphaFold 3 / OmegaFold structure predictions.",
+    "scale": ">600,000 predicted human altORFs & novel isoforms across GRCh38 Ensembl + RefSeq; >130 Ribo-seq & >110 MS studies",
+    "modalities": [
+      "non-canonical-orf",
+      "ribo-seq",
+      "proteomics-ms",
+      "evolutionary-conservation",
+      "structure-prediction"
+    ],
+    "formats": [
+      "fasta",
+      "tsv",
+      "bed"
+    ],
+    "landing_url": "https://www.openprot.org/",
+    "license": "unknown",
+    "license_url": "https://www.openprot.org/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Xavier Roucou & Marie Brunet Labs (Universite de Sherbrooke)",
+      "key_refs": [
+        "10.1093/nar/gkag1212",
+        "10.1093/nar/gkad1050",
+        "PMID:37953331"
+      ]
+    },
+    "last_updated": "2026-12",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Expands human non-canonical dark-ORF and stress-uORF reference coverage beyond static nuORFdb for Planet X G28 dark-genome subtraction and Spec 0034 Phase IV (v12.0) Wall 15 normal barrier-organ uORF/altORF mimicry auditing."
+    },
+    "agent_access": "Web portal at openprot.org provides per-species FASTA, TSV, and BED libraries; during the Dec 2026 OpenProt 3.0 portal rollout, interactive search/download endpoints intermittently display a maintenance banner — fall back to versioned OpenProt FASTA mirrors or direct 3-frame GRCh38 enumeration in `engine.planet_x.dark_genome` when automated bulk pulls are needed.",
+    "caveats": "No machine-readable SPDX license string verified on openprot.org (marked unknown conservatively). Under Planet X Spec 0035/0038 anti-self-fooling rules, never present static OpenProt lookup hits as novel target discoveries — use strictly as a prior-art and normal-translation subtraction catalog alongside raw tumor/normal MS/MS and Ribo-seq evidence.",
+    "agent_automatable": false,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://www.openprot.org/",
+    "commercial_use": null
+  },
+  {
     "id": "orthodb",
     "name": "OrthoDB (hierarchical catalog of orthologs)",
     "category": "reference",
@@ -21971,6 +22474,62 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/ols4/",
     "commercial_use": true
+  },
+  {
+    "id": "snaptron-recount3-exon-junctions",
+    "name": "Snaptron & recount3 — Uniformly Processed Human Exon-Junction & RNA-seq Coverage Archives (COMBINE-lab / JHU)",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Uniformly aligned (Monorail / STAR) human GRCh38 and mouse GRCm38 RNA-seq summarization and millisecond exon-exon splice-junction query infrastructure spanning >750,000 public sequencing runs across GTEx v8 (`gtexv2`, ~19,000 normal samples across 54 tissues), TCGA (`tcgav2`, ~11,000 tumors), SRA human (`srav3h`, >316,000 runs), and ENCODE. Provides exact annotated and unannotated splice-junction read counts, sample metadata, gene/exon quantifications, and bigWig base-level coverage.",
+    "scale": ">750,000 uniformly processed human & mouse RNA-seq runs (~19k GTEx v8, ~11k TCGA, >316k human SRA runs) with tens of millions of exon-exon junctions",
+    "modalities": [
+      "rna-splicing",
+      "exon-junction-counts",
+      "bulk-rna-seq",
+      "base-coverage"
+    ],
+    "formats": [
+      "tsv",
+      "bigwig",
+      "parquet",
+      "api"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "download_url": "https://snaptron.cs.jhu.edu/data/",
+    "api": "https://snaptron.cs.jhu.edu/",
+    "license": "unknown",
+    "license_url": "https://rna.recount.bio/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Ben Langmead & Kasper Hansen Labs (COMBINE-lab, Johns Hopkins University)",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "10.1093/bioinformatics/btx547",
+        "10.1186/s12864-026-13499-9",
+        "PMID:34844637",
+        "PMID:28968736"
+      ]
+    },
+    "last_updated": "2026-11",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Directly powers live `engine.planet_x.dark_genome` normal-organ cryptic splice-junction and TE-chimeric junction subtraction (`gtexv2` + `srav3h` thymus/retina/marrow) and Spec 0034 Phase IV (v12.0) Wall 15 annotation-independent normal barrier-organ splice mimicry vetoing."
+    },
+    "agent_access": "Unauthenticated low-latency HTTP REST API at `https://snaptron.cs.jhu.edu/<compilation>/snaptron?regions=...` (`gtexv2`, `tcgav2`, `srav3h`, `encode`), bulk SQLite/bgzipped TSV dumps at `snaptron.cs.jhu.edu/data/`, and native Python (`recount3`) / Bioconductor packages.",
+    "caveats": "Software is open source and papers are CC BY 4.0, but `snaptron-experiments` notes CC BY-NC 4.0 on analysis notebooks while derived junction tables aggregate upstream SRA/GTEx/TCGA public runs with mixed source policies (marked license unknown conservatively). CRITICAL HYGIENE: `gtexv2` includes K-562 chronic myeloid leukemia control replicates — always exclude K-562 (`SMTSD` / cell-line filter enforced in `engine.planet_x.dark_genome`) before declaring normal-tissue expression!",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://snaptron.cs.jhu.edu/",
+    "commercial_use": null
   },
   {
     "id": "snp2hla-t1dgc-panel",
@@ -23766,6 +24325,63 @@
     "commercial_use": null
   },
   {
+    "id": "gse225857-wang-2023-crlm-spatial-scrna",
+    "name": "Wang et al. 2023 — Paired Human Primary Colorectal Cancer & Liver Metastasis 10x Visium Spatial Transcriptomics + scRNA-seq (GSE225857)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Integrated 10x Genomics Visium spatial transcriptomics and matched single-cell RNA-seq profiling paired human primary colorectal cancer tumors, colorectal cancer liver metastases (CRLM), normal colon, and non-malignant liver parenchyma (GSE225857; Wang et al., J Transl Med 2023). Captures 2D histological spot coordinates, H&E overlays, desmoplastic CAF/collagen borders, hepatocyte-tumor invasion fronts, and immunosuppressive SPP1+/lipid-associated macrophage spatial exclusion zones.",
+    "scale": "8 GEO spatial/single-cell specimens across paired primary human CRC, liver metastases & normal tissues (GSE225857_RAW.tar)",
+    "modalities": [
+      "spatial-transcriptomics",
+      "visium",
+      "scrna-seq",
+      "metastasis"
+    ],
+    "formats": [
+      "tar",
+      "h5",
+      "mtx",
+      "tiff"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE225857",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE225nnn/GSE225857/suppl/GSE225857_RAW.tar",
+    "license": "unknown",
+    "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "access": "open",
+    "accessions": [
+      "GSE225857"
+    ],
+    "provenance": {
+      "maintainer": "Wang et al. (Journal of Translational Medicine 2023); hosted on NCBI GEO",
+      "key_refs": [
+        "10.1186/s12967-023-04260-9",
+        "PMID:37327339"
+      ]
+    },
+    "last_updated": "2023-06",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition",
+        "design"
+      ],
+      "why": "Supplies primary human 10x Visium spatial geometry across paired primary CRC and liver metastases to parameterize Spec 0034 Phase IV (v12.0) Wall 10 (Spatial Krogh IFP Percolation & perivascular binding-site barrier Da >> 1 across CAF/collagen borders) and EP-003-HUMAN-MSS-CRC hepatic-niche bystander payload diffusion."
+    },
+    "agent_access": "Direct unauthenticated HTTPS/FTP download of `GSE225857_RAW.tar` (Space Ranger / Cell Ranger matrices and spatial coordinate/image bundles) from NCBI GEO.",
+    "caveats": "Article (`10.1186/s12967-023-04260-9`) is CC BY 4.0, while NCBI GEO assigns no dataset-level SPDX tag (marked unknown conservatively). 10x Visium 55-um spots contain ~1-10 cells/spot — use matched scRNA-seq deconvolution (e.g. RCTD / cell2location against Pelka or Moorman MSS CRC references) rather than treating raw Visium spots as pure single cells. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE225nnn/GSE225857/suppl/GSE225857_RAW.tar",
+    "commercial_use": null
+  },
+  {
     "id": "gse233236-ma-pancancer-bcell",
     "name": "Ma et al. 2024 — pan-cancer B-cell atlas (GSE233236)",
     "category": "single-cell",
@@ -24385,6 +25001,70 @@
     "commercial_use": null
   },
   {
+    "id": "joanito-2022-crc-icms-scrna",
+    "name": "Joanito et al. 2022 — Human Colorectal Cancer Intrinsic Epithelial Subtype (iCMS2 / iCMS3) Single-Cell Consensus Atlas (GSE132465 / GSE144735 / syn26844071)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Multi-cohort single-cell RNA-seq atlas (>373,000 high-quality cells across 63 primary human colorectal cancer patients spanning Singapore SG1/SG2, Korean SMC GSE132465 n=23, and Belgian KUL3/KUL5 GSE144735/GSE132257 cohorts, integrated with 3,614 bulk CRC transcriptomes) establishing the dichotomous intrinsic epithelial classification (`iCMS2` copy-number-driven MYC/WNT vs `iCMS3` metaplastic/MAPK across both MSS and MSI-H CRC) and showing that fibrotic `iCMS3_MSS` + `CMS4` drives worst relapse.",
+    "scale": "373,058–426,863 single cells from 63 human CRC patients across 5 scRNA cohorts (141 tumor/normal samples)",
+    "modalities": [
+      "scrna-seq",
+      "tumor",
+      "healthy-adjacent",
+      "cell-state-programs",
+      "cnv"
+    ],
+    "formats": [
+      "txt",
+      "mtx",
+      "h5ad",
+      "synapse"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132465",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132465/suppl/",
+    "license": "unknown",
+    "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "access": "open",
+    "accessions": [
+      "GSE132465",
+      "GSE144735",
+      "GSE132257",
+      "Synapse: syn26844071",
+      "EGAD00001008555"
+    ],
+    "provenance": {
+      "maintainer": "Shyam Prabhakar & Iain Beehuat Tan Labs (Genome Institute of Singapore) & Sabine Tejpar / Woong-Yang Park Labs",
+      "key_refs": [
+        "10.1038/s41588-022-01100-4",
+        "PMID:35773407",
+        "10.1038/s41588-020-0636-z",
+        "PMID:32451460"
+      ]
+    },
+    "last_updated": "2022-07",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition",
+        "design"
+      ],
+      "why": "Disjoint multi-center primary human MSS CRC single-cell holdout cohort (zero donor overlap with Pelka GSE178341) resolving `iCMS2_MSS` vs `iCMS3_MSS` target heterogeneity, MYC/WNT vs MAPK surface expression, and desmoplastic myofibroblast coupling for EP-003-HUMAN-MSS-CRC."
+    },
+    "agent_access": "Processed count matrices and cell-type annotations for SMC (`GSE132465`, 33 samples) and KUL3 (`GSE144735`, 18 samples) are openly downloadable without auth via NCBI GEO FTP; full integrated 5-cohort objects live on Synapse (`syn26844071`, free registration); raw SG reads are controlled on EGA.",
+    "caveats": "Paper (`10.1038/s41588-022-01100-4`) is CC BY 4.0, whereas GEO and Synapse dataset records carry no uniform SPDX redistribution tag (marked unknown conservatively). Stratify strictly by microsatellite status (`MSS` vs `MSI`) and `iCMS2`/`iCMS3` state, and keep donor deduplication strict across `GSE132465`, `GSE144735`, `GSE132257`, and `syn26844071`. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132465/suppl/",
+    "commercial_use": null
+  },
+  {
     "id": "keren-2018-mibi-tnbc",
     "name": "Keren et al. 2018 — Triple-negative breast cancer MIBI-TOF atlas",
     "category": "single-cell",
@@ -24687,6 +25367,62 @@
     "commercial_use": true
   },
   {
+    "id": "moorman-2024-mss-crc-metastasis-plasticity",
+    "name": "Moorman et al. 2024 — Paired Primary & Liver-Metastatic Human Microsatellite-Stable (MSS) Colorectal Cancer Lineage-Plasticity Single-Cell Atlas (MSKCC / CELLxGENE)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Single-cell RNA-seq atlas of 83 synchronously resected primary colorectal tumors, matched liver metastases, normal colon mucosa, and normal liver specimens from 31 verified human microsatellite-stable (MSS) colorectal cancer patients at Memorial Sloan Kettering Cancer Center (Moorman et al., Nature 2024). Maps progressive non-genetic lineage plasticity from LGR5+ intestinal stem-like states through fetal progenitor (`EMP1+`/onco-fetal) to squamous and neuroendocrine-like metastatic persister states under chemotherapy pressure.",
+    "scale": "83 synchronous primary CRC, liver metastasis, normal colon & normal liver samples from 31 human MSS CRC patients (curated CELLxGENE .h5ad objects incl. 47,107 primary tumor epithelial cells)",
+    "modalities": [
+      "scrna-seq",
+      "tumor",
+      "metastasis",
+      "healthy-adjacent",
+      "lineage-plasticity"
+    ],
+    "formats": [
+      "h5ad",
+      "api"
+    ],
+    "landing_url": "https://cellxgene.cziscience.com/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8",
+    "download_url": "https://cellxgene.cziscience.com/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8",
+    "api": "https://api.cellxgene.cziscience.com/curation/v1/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8",
+    "license": "unknown",
+    "license_url": "https://cellxgene.cziscience.com/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8",
+    "access": "open",
+    "accessions": [
+      "CZ CELLxGENE: 1cbfb478-2c7f-4d15-b522-9f74e9fe52a8"
+    ],
+    "provenance": {
+      "maintainer": "Dana Pe'er & Karuna Ganesh Labs (Memorial Sloan Kettering Cancer Center; hosted on CZ CELLxGENE Discover)",
+      "key_refs": [
+        "10.1038/s41586-024-08150-0",
+        "PMID:39478225"
+      ]
+    },
+    "last_updated": "2024-10",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Gold-standard patient-matched primary-vs-liver-metastasis 100% human MSS CRC cohort directly powering EP-003-HUMAN-MSS-CRC (metastatic refractory & Stage II-III liver-met-free interception), Planet X G31 chemo-persister target survival audits, and Spec 0034 Phase IV (v12.0) Wall 12 non-genetic Waddington lineage-plasticity switching."
+    },
+    "agent_access": "Unauthenticated programmatic download of curated AnnData `.h5ad` objects and metadata via the CZ CELLxGENE Discover Curation REST API (`1cbfb478-2c7f-4d15-b522-9f74e9fe52a8`).",
+    "caveats": "CELLxGENE API dataset records report `license=None` (marked unknown conservatively; verify redistribution terms before commercial bundling). Separate pre-treated vs chemo-naive patient samples using donor clinical treatment metadata so FOLFIRI/FOLFOX-induced fetal/squamous plasticity is not conflated with treatment-naive baseline states. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/collections/1cbfb478-2c7f-4d15-b522-9f74e9fe52a8",
+    "commercial_use": null
+  },
+  {
     "id": "nirmal-2022-melanoma-cycif",
     "name": "Nirmal et al. 2022 — Spatial landscape of primary melanoma (CyCIF, HTAN)",
     "category": "single-cell",
@@ -24783,6 +25519,66 @@
       3
     ],
     "ingest_endpoint": "https://www.nature.com/articles/s41586-021-03704-y#Sec38",
+    "commercial_use": null
+  },
+  {
+    "id": "pelka-2021-crc-scrna-gse178341",
+    "name": "Pelka et al. 2021 — Human MMRp/MSS vs MMRd/MSI Primary Colorectal Cancer Single-Cell Atlas (GSE178341 / CELLxGENE)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Landmark 10x Genomics 3-prime scRNA-seq atlas of 371,223 cells from 62 treatment-naive primary human colorectal cancer patients (28 verified mismatch-repair-proficient MMRp / MSS tumors and 34 MMRd / MSI tumors) plus 36 adjacent normal colon mucosal specimens (Pelka et al., Cell 2021). Resolves epithelial malignant programs, HLA-I/B2M/APM expression, CXCL13+ T-cell hubs, and myeloid/CAF niches sharply separating human MSS from MSI colorectal cancer.",
+    "scale": "371,223 single cells across 62 primary human CRC patients (28 MMRp/MSS + 34 MMRd/MSI) and 36 normal colon samples (181 GEO samples; 9 curated CELLxGENE .h5ad objects)",
+    "modalities": [
+      "scrna-seq",
+      "tumor",
+      "healthy-adjacent",
+      "cell-type-annotation"
+    ],
+    "formats": [
+      "h5",
+      "h5ad",
+      "csv",
+      "api"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178341",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE178nnn/GSE178341/suppl/GSE178341_crc10x_full_c295v4_submit.h5",
+    "api": "https://api.cellxgene.cziscience.com/curation/v1/collections/4d82bd8e-8827-410b-8fc7-685b7dd92585",
+    "license": "unknown",
+    "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "access": "open",
+    "accessions": [
+      "GSE178341",
+      "CZ CELLxGENE: 4d82bd8e-8827-410b-8fc7-685b7dd92585",
+      "Broad SCP: SCP1162"
+    ],
+    "provenance": {
+      "maintainer": "Nir Hacohen, Aviv Regev & Karin Pelka Labs (Broad Institute / MGH)",
+      "key_refs": [
+        "10.1016/j.cell.2021.08.003",
+        "PMID:34450029"
+      ]
+    },
+    "last_updated": "2021-08",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition",
+        "design"
+      ],
+      "why": "Primary single-cell tumor-intrinsic and TME reference for EP-003-HUMAN-MSS-CRC: enables strict filtering to the 28 verified MMRp/MSS human primary tumors + 36 matched normal colon controls to deconvolve malignant-epithelial surface target density, protease co-expression, and HLA-I loss from stromal/myeloid background."
+    },
+    "agent_access": "Unauthenticated bulk HDF5/CSV download on NCBI GEO (`GSE178341_crc10x_full_c295v4_submit.h5`) and 9 curated AnnData `.h5ad` objects (`3d1f3641-5755-47e2-b797-10317d33fe32.h5ad` all cells, `b70f801b-8e7a-4bc4-a2c9-ce293688ed37.h5ad` 168,295 epithelial cells) via CZ CELLxGENE Discover API.",
+    "caveats": "Neither GEO nor the CELLxGENE dataset metadata specifies an explicit SPDX redistribution license (`license=None` on CELLxGENE API; marked unknown conservatively). Raw patient sequencing reads are controlled-access on dbGaP. CRITICAL HYGIENE: always filter strictly to `MMRStatus == \"MMRp\"` when running EP-003-HUMAN-MSS-CRC discovery or holdout analyses. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/collections/4d82bd8e-8827-410b-8fc7-685b7dd92585",
     "commercial_use": null
   },
   {
@@ -28009,6 +28805,63 @@
       5
     ],
     "ingest_endpoint": "https://data.rcsb.org/",
+    "commercial_use": true
+  },
+  {
+    "id": "replixdb-peptide-ensembles",
+    "name": "ReplixDB — Massively Parallel All-Atom Replica-Exchange MD Peptide Monomer & Dimer Ensembles",
+    "category": "structure",
+    "species": [
+      "human",
+      "other"
+    ],
+    "description": "Large-scale all-atom implicit-solvent replica-exchange molecular dynamics (REMD) dataset comprising 277,886 simulations across 233,179 diverse 1-to-20-residue peptide systems (105,839 monomers, 24,828 homodimers, and 102,512 heterodimers, including 28,344 point mutants and 44,707 dual-force-field systems simulated under both GB99dms and ff14SBonlysc+GBNeck2 across temperature ladders up to 1000 K).",
+    "scale": "277,886 all-atom REMD simulations of 233,179 peptide monomer & dimer systems (1-20 aa; ~6.75 TB)",
+    "size_bytes": 7421703487488,
+    "modalities": [
+      "structure",
+      "molecular-dynamics",
+      "conformational-ensemble",
+      "peptide-interaction"
+    ],
+    "formats": [
+      "parquet",
+      "api"
+    ],
+    "landing_url": "https://huggingface.co/datasets/transferable-samplers/replixdb",
+    "download_url": "https://huggingface.co/datasets/transferable-samplers/replixdb",
+    "api": "https://huggingface.co/api/datasets/transferable-samplers/replixdb",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "arXiv:2612.17267"
+    ],
+    "provenance": {
+      "maintainer": "University of Oxford, University of Cambridge & AITHYRA (Replix / transferable-samplers)",
+      "key_refs": [
+        "10.48550/arXiv.2612.17267"
+      ]
+    },
+    "last_updated": "2026-12-13",
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation",
+        "recognition"
+      ],
+      "why": "Permissively licensed (CC-BY-4.0 TIER_0) conformational-ensemble corpus directly calibrating Spec 0034 Phase III (v11.0) Wall 8 rotatable-torsion conformational-entropy penalties, proline cis/trans isomerization barriers, and unbound-to-bound peptide/macrocycle & pMHC reorganization free energies."
+    },
+    "agent_access": "Unauthenticated, ungated Hugging Face Hub dataset (`transferable-samplers/replixdb`) streamable shard-by-shard in Parquet via `datasets` / `polars` / HTTPS Range reads without downloading the full 6.75 TB archive.",
+    "caveats": "Implicit-solvent (GB99dms / GBNeck2) REMD breadth-first sampling (not every 20-mer dimer reaches full equilibrium convergence; check round-trip and dual-force-field overlap subsets when benchmarking Boltzmann generators or explicit-solvent OpenMM RBFE/PMF).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://huggingface.co/api/datasets/transferable-samplers/replixdb",
     "commercial_use": true
   },
   {
