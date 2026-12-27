@@ -8508,20 +8508,23 @@
     "species": [
       "human"
     ],
-    "description": "Orbitrap Exploris 480 TMTpro18-multiplexed FFPE primary tumor proteomics (38 .raw/.MGF files, 18.48 GB) characterizing human small cell lung cancer neuroendocrine subtypes (including the novel ISL1 subtype) and durable response to lurbinectedin.",
-    "scale": "38 Orbitrap Exploris 480 .raw/.MGF files (18.48 GB) from primary human SCLC FFPE tumors",
-    "size_bytes": 18480000000,
+    "description": "Multiplexed Orbitrap Exploris 480 proteomics of pretreatment FFPE tumor samples from a human relapsed SCLC study of neuroendocrine subtypes, ISL1 and response to lurbinectedin. PRIDE provides mass spectra and identification exports for fractions F01 through F24.",
+    "scale": "24 raw acquisitions, 24 MGF peak lists, 24 mzIdentML exports and 48 DAT or DTA files",
+    "size_bytes": 32007298272,
     "modalities": [
       "proteomics"
     ],
     "formats": [
       "raw-ms",
-      "mgf"
+      "mgf",
+      "mzidentml",
+      "dat",
+      "dta"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD064167",
-    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064167",
     "access": "open",
     "accessions": [
       "PRIDE: PXD064167"
@@ -8539,10 +8542,10 @@
         "presentation",
         "design"
       ],
-      "why": "Primary human SCLC tumor deep-proteome dataset enabling direct protein-level detection of translated G28 dark-genome ORFs/isoforms across neuroendocrine subtypes and lurbinectedin-treated EP-001-HUMAN-SCLC patients."
+      "why": "Search human tumor proteins for splice-specific or alternative peptide sequences in EP-001. Use raw spectra to challenge assignments from the identification tables."
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/ with no auth (includes both Thermo .raw and .MGF peak lists).",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown). TMTpro18-labeled FFPE tryptic whole-cell proteomics (must configure fixed TMTpro +304.207146 Da on N-term/Lys K if searching raw MS/MS; not HLA-I immunopeptidomics). Human only.",
+    "agent_access": "Use the HTTPS directory for all 120 files. The PRIDE archive v3 files endpoint returns two pages (100 and 20 files) with pageSize=100 and page=0,1. Join fractions using the F01 to F24 token, which precedes .raw in the mzIdentML filenames.",
+    "caveats": "PRIDE marks the deposit CC0. Fractions and result files are not separate patients. This is a tryptic whole-proteome assay without HLA enrichment. The study describes TMT, while inspected mzIdentML exports annotate a +304.20535 iTRAQ8plex label. Verify label mass and chemistry before searching or assigning reporter channels.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -8550,8 +8553,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/",
-    "commercial_use": null
+    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/",
+    "commercial_use": true
   },
   {
     "id": "snyder-2014-ctla4-melanoma",
@@ -19353,7 +19356,7 @@
       "bigbed"
     ],
     "landing_url": "https://www.gencodegenes.org/pages/riboseq_orfs/",
-    "download_url": "http://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/",
+    "download_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/",
     "license": "unknown",
     "access": "open",
     "provenance": {
@@ -19362,7 +19365,9 @@
         "10.1038/s41587-022-01369-0",
         "PMID:35831657",
         "10.1038/s41586-026-10459-x",
-        "PMID:42092140"
+        "PMID:42092140",
+        "10.1093/nar/gkag234",
+        "PMID:41873765"
       ]
     },
     "last_updated": "2026-06",
@@ -19373,8 +19378,8 @@
       ],
       "why": "Canonical human GRCh38 Ribo-seq catalog for G28 DARKFOX-class driver-trapped alt-ORF and lncRNA nuORF discovery in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC (directly includes FOXM1 intORF c12norep5 and multi-tier HLA peptide support annotations).\n"
     },
-    "agent_access": "Direct open HTTP/FTP bulk download from http://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/ (phase1/, phase2/, data/) with MD5SUM manifests; no auth required. Note port 443 HTTPS on ftp.ebi.ac.uk may refuse connections; use http://ftp.ebi.ac.uk/ or landing_url https://www.gencodegenes.org/pages/riboseq_orfs/.\n",
-    "caveats": "No explicit SPDX redistribution license file in the FTP directory (marked unknown; verify EBI/GENCODE terms before commercial redistribution). .faa files coerce non-AUG near-cognate initiation codons (CUG/GUG/UUG) to N-terminal M, so downstream immunopeptidome checks must also test cognate and MetAP-cleaved N-termini. Human GRCh38 only.\n",
+    "agent_access": "Download phase1/ and phase2/ under the HTTPS directory. The GENCODE page links translated proteins, spliced nucleotide sequences and BED blocks. Phase 1 uses GENCODE v35. Phase 2 uses v45 and separates primary and comprehensive ORFs. Preserve the ORF identifiers and release when joining sequence and coordinate data.",
+    "caveats": "No explicit SPDX license was verified for all files. The 2026 NAR paper (PMID 41873765) describes Phase 2, while the 2026 Nature study (PMID 42092140) assesses Phase 1 peptide evidence. Check the actual start codon as well as the translated FASTA initiator and possible initiator methionine removal. Human GRCh38 only.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -19382,7 +19387,7 @@
       2,
       4
     ],
-    "ingest_endpoint": "http://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/",
+    "ingest_endpoint": "https://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/",
     "commercial_use": null
   },
   {
@@ -24094,18 +24099,22 @@
     ],
     "description": "W6/32 HLA class I Orbitrap Exploris 480 immunopeptidomics of human small cell lung cancer (SCLC) cell line NCI-H1048 (CVCL_1453; HLA-A*23:01, HLA-A*68:02, HLA-B*53:01, HLA-C*04:01) treated with DMSO vehicle control vs nonsense-mediated decay inhibitor SMG1i across 24 Thermo RAW acquisitions (16 single-CV FAIMS-DIA runs at CV -50 V and CV -65 V plus 8 optiPRM validation runs; 0 DDA runs).\n",
     "scale": "1 human SCLC cell line (NCI-H1048, DMSO vs SMG1i; 24 Thermo .raw: 16 FAIMS-DIA + 8 optiPRM)",
+    "size_bytes": 32930087570,
     "modalities": [
       "mhc-ligand-elution",
       "immunopeptidomics"
     ],
     "formats": [
       "raw-ms",
-      "tsv"
+      "tsv",
+      "csv",
+      "fasta",
+      "blib"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD066995",
-    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD066995/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD066995/",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD066995",
     "access": "open",
     "accessions": [
       "PRIDE: PXD066995"
@@ -24125,8 +24134,8 @@
       ],
       "why": "Primary open raw human SCLC HLA-I Orbitrap MS/MS cohort for EP-001-HUMAN-SCLC library-free DIA custom-FASTA dark-genome (alt-ORF, nuORF, cryptic-splice, LTR/ERV) and NMD-inhibition antigen discovery.\n"
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD066995/ with no auth; includes SDRF and ConditionSetup TSVs mapping OE2-20250226_*_DIA.raw files to CV -50/-65 and DMSO/SMG1i replicates. Convert .raw to centroided .mzML via ThermoRawFileParser before DIA search.\n",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown). Contains 16 single-CV FAIMS-DIA and 8 optiPRM acquisitions (0 DDA); requires DIA-capable open-search engine (e.g. Sage wide-window/chimera, DIA-Umpire+Sage, or DIA-NN 1.8.1). Author-supplied H1048_NeoAg_FASTA_v2.fasta covers somatic mutations only (0 dark ORFs). Single SCLC cell line (NCI-H1048); validate hits on primary SCLC biopsies. Human only.\n",
+    "agent_access": "The 36-file PRIDE deposit includes a sample map and two ConditionSetup TSVs. The Pivot.xls files contain tab-separated DIA peptide identifications at CV −50 and −65, with per-run q values, quantities and retention times. Use results_optiPRM_lPRM.csv for light-only measurements and results_optiPRM_hlPRM-spike-in.csv for spike-in controls. Supplementary Table S5 (PMC13551691) links exome calls and HLA measurements.",
+    "caveats": "PRIDE marks the deposit CC0. Check article supplement terms separately. Analyze DIA and targeted data separately and identify the replicates actually retained in each report. Multiple acquisitions represent one cell line. The supplied mutation FASTA uses finite sequence contexts. A peptide match in that file alone does not rule out translation in the same frame on unaltered RNA.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -24135,8 +24144,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD066995/",
-    "commercial_use": null
+    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD066995/",
+    "commercial_use": true
   },
   {
     "id": "vendramin-2026-nmd-smg1i-hla",
@@ -26020,6 +26029,54 @@
     ],
     "ingest_endpoint": "https://rest.ensembl.org/",
     "commercial_use": true
+  },
+  {
+    "id": "ensembl-vep-human-variation-rest",
+    "name": "Ensembl human variant consequence and aggregate population annotations (VEP REST)",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Human transcript and protein consequences by variant ID through Ensembl VEP. The companion variation endpoint supplies public population-level frequencies. The verified example is rs7935564 at TRIM22 residue 155.",
+    "scale": "One human dbSNP ID per GET request with multiple transcript consequences",
+    "modalities": [
+      "variant-annotation",
+      "allele-frequency"
+    ],
+    "formats": [
+      "api",
+      "json"
+    ],
+    "landing_url": "https://rest.ensembl.org/documentation/info/vep_id_get",
+    "api": "https://rest.ensembl.org/vep/human/id/rs7935564?content-type=application/json",
+    "download_url": "https://rest.ensembl.org/variation/human/rs7935564?pops=1;content-type=application/json",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "rs7935564"
+    ],
+    "provenance": {
+      "maintainer": "Ensembl at EMBL-EBI",
+      "key_refs": [
+        "10.1186/s13059-016-0974-4",
+        "PMID:27268795"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Challenges nominal cancer peptide calls by testing whether a common variant of an unrelated human protein could produce the same precursor mass and alternative fragment series."
+    },
+    "agent_access": "Use REST GET with an rsID and JSON response, preserve assembly, transcript and allele. Cache each response. Use only public aggregate frequencies.",
+    "caveats": "This is a specific Ensembl service. Frequency sources may overlap gnomAD. Count no additional cohorts from this resource. Verify upstream annotations and redistribution terms by provider. Population frequencies do not reveal the genotype of a particular specimen.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://rest.ensembl.org/vep/human/id/rs7935564?content-type=application/json",
+    "commercial_use": null
   },
   {
     "id": "flshclust-repeat-associated-clusters",

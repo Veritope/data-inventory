@@ -4461,3 +4461,29 @@
     a transcript accession. Separate human references from other species in the repository.
     Identifier membership does not establish HLA display, normal tissue safety or independently
     replicated translation. No dataset redistribution license verified.
+- id: ensembl-vep-human-variation-rest
+  name: Ensembl human variant consequence and aggregate population annotations (VEP REST)
+  category: reference
+  species: [human]
+  description: >-
+    Human transcript and protein consequences by variant ID through Ensembl VEP. The companion variation endpoint supplies public population-level frequencies. The verified example is rs7935564 at TRIM22 residue 155.
+  scale: One human dbSNP ID per GET request with multiple transcript consequences
+  modalities: [variant-annotation, allele-frequency]
+  formats: [api, json]
+  landing_url: https://rest.ensembl.org/documentation/info/vep_id_get
+  api: https://rest.ensembl.org/vep/human/id/rs7935564?content-type=application/json
+  download_url: https://rest.ensembl.org/variation/human/rs7935564?pops=1;content-type=application/json
+  license: unknown
+  access: open
+  accessions: [rs7935564]
+  provenance:
+    maintainer: Ensembl at EMBL-EBI
+    key_refs: ['10.1186/s13059-016-0974-4', 'PMID:27268795']
+  relevance:
+    programs: [presentation]
+    why: >-
+      Challenges nominal cancer peptide calls by testing whether a common variant of an unrelated human protein could produce the same precursor mass and alternative fragment series.
+  agent_access: >-
+    Use REST GET with an rsID and JSON response, preserve assembly, transcript and allele. Cache each response. Use only public aggregate frequencies.
+  caveats: >-
+    This is a specific Ensembl service. Frequency sources may overlap gnomAD. Count no additional cohorts from this resource. Verify upstream annotations and redistribution terms by provider. Population frequencies do not reveal the genotype of a particular specimen.

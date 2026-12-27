@@ -6284,20 +6284,24 @@
   category: cancer-genomics
   species:
   - human
-  description: Orbitrap Exploris 480 TMTpro18-multiplexed FFPE primary tumor proteomics (38 .raw/.MGF
-    files, 18.48 GB) characterizing human small cell lung cancer neuroendocrine subtypes (including
-    the novel ISL1 subtype) and durable response to lurbinectedin.
-  scale: 38 Orbitrap Exploris 480 .raw/.MGF files (18.48 GB) from primary human SCLC FFPE tumors
-  size_bytes: 18480000000
+  description: >-
+    Multiplexed Orbitrap Exploris 480 proteomics of pretreatment FFPE tumor samples from
+    a human relapsed SCLC study of neuroendocrine subtypes, ISL1 and response to lurbinectedin.
+    PRIDE provides mass spectra and identification exports for fractions F01 through F24.
+  scale: 24 raw acquisitions, 24 MGF peak lists, 24 mzIdentML exports and 48 DAT or DTA files
+  size_bytes: 32007298272
   modalities:
   - proteomics
   formats:
   - raw-ms
   - mgf
+  - mzidentml
+  - dat
+  - dta
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD064167
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064167
   access: open
   accessions:
   - 'PRIDE: PXD064167'
@@ -6311,14 +6315,18 @@
     programs:
     - presentation
     - design
-    why: Primary human SCLC tumor deep-proteome dataset enabling direct protein-level detection of
-      translated G28 dark-genome ORFs/isoforms across neuroendocrine subtypes and lurbinectedin-treated
-      EP-001-HUMAN-SCLC patients.
-  agent_access: Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/
-    with no auth (includes both Thermo .raw and .MGF peak lists).
-  caveats: PRIDE assigns no SPDX license (marked unknown). TMTpro18-labeled FFPE tryptic whole-cell
-    proteomics (must configure fixed TMTpro +304.207146 Da on N-term/Lys K if searching raw MS/MS; not
-    HLA-I immunopeptidomics). Human only.
+    why: >-
+      Search human tumor proteins for splice-specific or alternative peptide sequences in EP-001.
+      Use raw spectra to challenge assignments from the identification tables.
+  agent_access: >-
+    Use the HTTPS directory for all 120 files. The PRIDE archive v3 files endpoint returns
+    two pages (100 and 20 files) with pageSize=100 and page=0,1. Join fractions using
+    the F01 to F24 token, which precedes .raw in the mzIdentML filenames.
+  caveats: >-
+    PRIDE marks the deposit CC0. Fractions and result files are not separate patients.
+    This is a tryptic whole-proteome assay without HLA enrichment. The study describes TMT,
+    while inspected mzIdentML exports annotate a +304.20535 iTRAQ8plex label. Verify label
+    mass and chemistry before searching or assigning reporter channels.
 - id: desai-2024-sclc-lcm-tme-proteome
   name: NCI Primary Human SCLC Laser-Capture Microdissected Tumor & TME TMTpro18 Proteome (PXD052033)
   category: cancer-genomics

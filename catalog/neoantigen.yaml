@@ -1530,7 +1530,7 @@
   - fasta
   - bigbed
   landing_url: https://www.gencodegenes.org/pages/riboseq_orfs/
-  download_url: http://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/
+  download_url: https://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/
   license: unknown
   access: open
   provenance:
@@ -1540,6 +1540,8 @@
     - PMID:35831657
     - 10.1038/s41586-026-10459-x
     - PMID:42092140
+    - 10.1093/nar/gkag234
+    - PMID:41873765
   last_updated: '2026-06'
   relevance:
     programs:
@@ -1550,14 +1552,13 @@
       c12norep5 and multi-tier HLA peptide support annotations).
 
       '
-  agent_access: 'Direct open HTTP/FTP bulk download from http://ftp.ebi.ac.uk/pub/databases/gencode/riboseq_orfs/
-    (phase1/, phase2/, data/) with MD5SUM manifests; no auth required. Note port 443 HTTPS on ftp.ebi.ac.uk
-    may refuse connections; use http://ftp.ebi.ac.uk/ or landing_url https://www.gencodegenes.org/pages/riboseq_orfs/.
-
-    '
-  caveats: 'No explicit SPDX redistribution license file in the FTP directory (marked unknown; verify EBI/GENCODE
-    terms before commercial redistribution). .faa files coerce non-AUG near-cognate initiation codons (CUG/GUG/UUG)
-    to N-terminal M, so downstream immunopeptidome checks must also test cognate and MetAP-cleaved N-termini.
-    Human GRCh38 only.
-
-    '
+  agent_access: >-
+    Download phase1/ and phase2/ under the HTTPS directory. The GENCODE page links
+    translated proteins, spliced nucleotide sequences and BED blocks. Phase 1 uses
+    GENCODE v35. Phase 2 uses v45 and separates primary and comprehensive ORFs.
+    Preserve the ORF identifiers and release when joining sequence and coordinate data.
+  caveats: >-
+    No explicit SPDX license was verified for all files. The 2026 NAR paper (PMID 41873765)
+    describes Phase 2, while the 2026 Nature study (PMID 42092140) assesses Phase 1
+    peptide evidence. Check the actual start codon as well as the translated FASTA
+    initiator and possible initiator methionine removal. Human GRCh38 only.
