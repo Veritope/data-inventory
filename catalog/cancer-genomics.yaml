@@ -7903,3 +7903,37 @@
     genotype tables. The AWS registry links DepMap terms. Rights for
     alignment redistribution or training were not independently verified.
     Assemblies and aliquots vary. RNA alone does not demonstrate translation.
+- id: tclp-scholtalbers-cell-line-hla
+  name: TCLP human cancer cell line HLA calls and ambiguity flags (Scholtalbers et al. 2015)
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    Archived class I and class II HLA calls inferred with seq2HLA from human
+    cancer cell line RNA sequencing. The original CSV retains per-allele
+    ambiguity marks and gene-level expression. The online catalogue now
+    redirects to a public archive.
+  scale: 5,759 locus records in the 2024-02-26 export, including 3,319 HLA-A, HLA-B or HLA-C records
+  modalities: [hla-typing, bulk-rna-seq]
+  formats: [csv]
+  landing_url: https://github.com/TRON-Bioinformatics/TCLP
+  download_url: https://raw.githubusercontent.com/TRON-Bioinformatics/TCLP/8856883a7a99dac030bce857dbfc0aeb3a0c8126/20240226_TCLP_HLA_data.csv
+  license: unknown
+  access: open
+  provenance:
+    maintainer: TRON Bioinformatics
+    key_refs: ['10.1186/s13073-015-0240-5', 'PMID:26589293']
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      For G28 in EP-003-HUMAN-MSS-CRC and EP-001-HUMAN-SCLC, match human
+      cancer models to class I allele hypotheses while screening for ambiguous
+      assignments before testing measured HLA ligands.
+  agent_access: >-
+    Download pinned CSV. Preserve leading zeros, trailing apostrophes and
+    info fields. Match name to Cellosaurus and DepMap line aliases. Rows
+    describe individual loci and do not represent independent samples.
+  caveats: >-
+    Overlaps depmap-ccle and Cellosaurus annotations sourced to the same paper.
+    Multiple records can share a model name. A repeated allele may reflect
+    expression imbalance or copy loss. No binding, presentation or genomic
+    zygosity follows from RNA typing alone. No repository license verified.

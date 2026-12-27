@@ -2147,8 +2147,8 @@
     lines SW-480 and HT-29 in GSE236625.
 
     '
-  scale: 6 HT-29 HLA-I ImmunoIP .raw files (~2.49 GB) + 32 proteome/phospho .raw files (156.79 GB total) + 8 RNA-seq samples (GSE236625)
-  size_bytes: 156790000000
+  scale: 6 HT-29 HLA-I ImmunoIP .raw files (~2.49 GB) + 32 proteome/phospho .raw files (156.79 GB raw, 160.28 GB all 52 PRIDE files) + 8 RNA-seq samples (GSE236625)
+  size_bytes: 160276623568
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2160,9 +2160,9 @@
   - txt
   - fastq
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD043658
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD043658/
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD043658/
   license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD043658
   access: open
   accessions:
   - 'PRIDE: PXD043658'
@@ -2182,12 +2182,13 @@
       for EP-003-HUMAN-MSS-CRC G28 dark-target discovery.
 
       '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD043658/
+  agent_access: 'Direct open HTTPS download from https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD043658/
     (6 HT-29 HLA-I files named *ImmunoIP_HT29_{Ctrl,LB10024hrs}_0{1,2,3}.raw + HT29_LB100_peptides.txt);
     matched RNA-seq at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236625.
 
     '
-  caveats: 'PRIDE and GEO assign no SPDX license (marked unknown). Note HT29_Ctrl_03.raw is smaller
+  caveats: 'PRIDE v3 marks PXD043658 CC0. GEO reuse terms were not verified, so the joint entry
+    remains unknown. Size covers PRIDE only. HT29_Ctrl_03.raw is smaller
     (53.3 MB vs 455-549 MB for replicates 01/02) — audit TIC/PSM depth per replicate before pooling.
     HT-29 carries APC/TP53/BRAF-V600E (MSS); validate candidate splicing neopeptides across primary MSS
     CRC and normal colon/vital organs (GTEx v8 / HPA v24 / Snaptron gtexv2 / PXD019643). Human only.
@@ -2931,3 +2932,39 @@
     Distinguish peptides eluted in samples carrying an allele from predicted binders.
     Mixed disease and tissue sources and repeated samples preclude inference of healthy-tissue
     specificity from a pooled sequence list. Verify dataset-specific licensing and overlap.
+- id: zhang-2024-ht29-birinapant-hla-tables
+  name: HT-29 HLA-I elution and WES-typed class I alleles in Zhang et al. 2024
+  category: presentation
+  species: [human]
+  description: >-
+    Human HT-29 colorectal cancer cell line HLA-I elution summary tables for
+    vehicle and birinapant exposure. The paper reports WES-based HLA typing,
+    ten cancer-testis antigen peptides and five variant peptide calls for
+    this cell line, with an indel example in MYO1E. Only the in vitro human
+    HT-29 subset is indexed here.
+  scale: One human colorectal cancer model, 15 selected peptide sequences
+  modalities: [mhc-ligand-elution, immunopeptidomics, hla-typing]
+  formats: [xml, html]
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11011986/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11011986.1/PMC11011986.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions: [PMC11011986]
+  provenance:
+    maintainer: Zhang et al. via NCBI PubMed Central
+    key_refs: ['10.3390/ijms25073660', 'PMID:38612472']
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      EP-003-HUMAN-MSS-CRC G28 can cross-check HT-29 allele identities and
+      observed class I ligands against PXD043658. This is the same model as
+      in the Dias study and provides no extra patient denominator.
+  agent_access: >-
+    Read public article XML section 4.3 for HLA typing. Extract table-wrap
+    Table 1 and HT29 rows only in Table 3. Exclude the MCF7 and xenograft arms.
+  caveats: >-
+    CC BY 4.0 applies to the published article tables. Raw spectra accessions
+    in the manuscript were not verified, and no raw-data license is inferred.
+    Tables are selective, not a complete ligand catalogue. Predicted allele
+    assignments and binding scores are not direct measurements.
