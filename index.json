@@ -20009,17 +20009,19 @@
     ],
     "description": "Deep multi-allelic HLA class I immunopeptidome across seven cell lines plus primary cells, showing presentation tracks protein abundance and turnover. An early large-scale, widely-reused HLA-I ligand set.\n",
     "scale": "22,244 unique HLA-I peptides at 1% FDR; 7 cell lines + primary cells",
+    "size_bytes": 105217940696,
     "modalities": [
       "mhc-ligand-elution"
     ],
     "formats": [
       "raw-ms",
-      "mzML"
+      "zip",
+      "tsv"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD000394",
-    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/02/PXD000394/",
-    "license": "CC0 1.0 (PRIDE default; verify per-file)",
-    "license_url": "https://www.ebi.ac.uk/pride/",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/01/PXD000394/",
+    "license": "unknown",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD000394",
     "access": "open",
     "provenance": {
       "maintainer": "Max Planck Institute of Biochemistry (Mann lab); PRIDE (MSV000079539 mirror)",
@@ -20035,7 +20037,7 @@
       "why": "Classic multi-allelic positive set; the abundance/turnover findings inform processing features used in presentation models.\n"
     },
     "agent_access": "PRIDE PXD000394 (REST API + FTP) and MassIVE mirror MSV000079539; bulk-downloadable.\n",
-    "caveats": "Multi-allelic (needs deconvolution to assign alleles). Older acquisition. Human only.\n",
+    "caveats": "Multi-allelic (needs deconvolution to assign alleles). Older acquisition. PRIDE v3 specifies EBI terms of use. Verify reuse rights before redistribution. The four HCT116 class I acquisitions recur in ImmunoVerse. Human only.\n",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -20044,8 +20046,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/02/PXD000394/",
-    "commercial_use": true
+    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/01/PXD000394/",
+    "commercial_use": null
   },
   {
     "id": "bassani-sternberg-2016-melanoma",
@@ -20154,6 +20156,62 @@
     ],
     "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/",
     "commercial_use": null
+  },
+  {
+    "id": "becker-2021-hct116-nmd-hla",
+    "name": "HCT116 HLA-I immunopeptidome and synthetic references (Becker et al., PXD021755)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Mass spectrometry of HLA-I peptides in the MSI colorectal cancer model HCT116 with 5-azacytidine and matched solvent controls. Includes HCD and EThcD acquisitions, variant search outputs and synthetic peptide references.",
+    "scale": "One cell line, 24 P0814 sample and nine P0918 synthetic RAW files, 62 files total",
+    "size_bytes": 27290912231,
+    "modalities": [
+      "mhc-ligand-elution",
+      "immunopeptidomics",
+      "peptide-spectrum-matches"
+    ],
+    "formats": [
+      "raw-ms",
+      "fasta",
+      "csv",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD021755",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD021755/",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021755/files?pageSize=100",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021755",
+    "access": "open",
+    "accessions": [
+      "PXD021755"
+    ],
+    "provenance": {
+      "maintainer": "Becker et al. via PRIDE",
+      "key_refs": [
+        "10.1016/j.isci.2021.102389",
+        "PMID:33981976"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 and EP-003 can use this MSI-positive comparator for checking proposed frameshift peptides. Exclude this line from MSS tumor counts."
+    },
+    "agent_access": "Read PXD021755_community_annotated.sdrf.tsv for conditions, acquisition type and synthetic status. Verify RAW files against their deposit hashes.",
+    "caveats": "ImmunoVerse COAD includes reprocessed runs from this accession. HCT116 recurs in PXD000394, PXD027680 and PXD028309. Neither repeated acquisitions nor synthetic standards establish independent human tumor recurrence.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021755/files?pageSize=100",
+    "commercial_use": true
   },
   {
     "id": "bontekoe-2026-nsclc-foxm1-hla",
@@ -20517,26 +20575,28 @@
   },
   {
     "id": "cleyle-2022-crc-paired-nat-hla",
-    "name": "Paired Primary Human Colorectal Cancer vs Autologous Normal Colon TMT6plex HLA-I Immunopeptidome (PXD028309)",
+    "name": "Paired Primary Human Colorectal Cancer vs Autologous Normal Colon TMT10plex HLA-I Immunopeptidome (PXD028309)",
     "category": "presentation",
     "species": [
       "human"
     ],
-    "description": "W6/32 pan-HLA class I Orbitrap Exploris 480 FTMS/HCD immunopeptidomics of six paired primary human colon adenocarcinoma tumors and autologous normal-adjacent colon mucosa (NAT; S1-S6) plus four CRC cell lines (MSS: COLO205, SW620; MSI-H: HCT116, RKO), acquired as 10 TMT6plex-multiplexed Thermo .raw files (TMT126 = autologous NAT, TMT127N = matched primary tumor within each tissue injection) with 4-digit HLA typing in SDRF.\n",
-    "scale": "6 paired primary CRC tumors + autologous NAT + 4 CRC cell lines (10 TMT6plex Thermo .raw files)",
+    "description": "W6/32 pan-HLA class I Orbitrap Exploris 480 FTMS/HCD immunopeptidomics of six paired primary human colon adenocarcinoma tumors and autologous normal-adjacent colon mucosa (NAT; S1-S6) plus four CRC cell lines (MSS: COLO205, SW620; MSI-H: HCT116, RKO), acquired as 6 tissue TMT10plex and 4 cell line TMT6plex Thermo .raw files (TMT126 = autologous NAT, TMT127N = matched primary tumor within each tissue injection) with 4-digit HLA typing in SDRF.\n",
+    "scale": "6 paired primary CRC tumors + autologous NAT + 4 CRC cell lines (10 Thermo RAW and 10 MGF files)",
+    "size_bytes": 10404984755,
     "modalities": [
       "mhc-ligand-elution",
       "immunopeptidomics"
     ],
     "formats": [
       "raw-ms",
+      "mgf",
       "fasta",
       "tsv"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD028309",
-    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2022/04/PXD028309/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/04/PXD028309/",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD028309",
     "access": "open",
     "accessions": [
       "PRIDE: PXD028309"
@@ -20556,8 +20616,8 @@
       ],
       "why": "High-resolution Orbitrap Exploris 480 FTMS/HCD paired primary human CRC tumor vs autologous normal colon mucosa (NAT) HLA-I raw MS/MS resource for EP-003-HUMAN-MSS-CRC direct tumor-vs-normal-colon expression subtraction via TMT127N/TMT126 reporter-ion ratios.\n"
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2022/04/PXD028309/ with no auth; includes PXD028309_community_annotated.sdrf.tsv mapping S1_N..S6_N (TMT126) and S1_T..S6_T (TMT127N) across the 6 tissue .raw files plus 4 cell-line .raw files.\n",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown). CRITICAL SEARCH PARAMETER: all 10 .raw files are TMT6plex-labeled (MUST configure fixed TMT6plex +229.162932 Da on peptide N-term and Lys K in Sage, and quantify MS2 TMT127N tumor vs TMT126 autologous NAT reporter ions to separate tumor-restricted vs constitutive normal-colon ligands). Mixes MSS (COLO205, SW620) and MSI-H (HCT116, RKO) cell lines — verify per-patient MSS/MSI status before pooling. Same Montreal group (Perreault/Thibault) as PXD071022 — check donor overlap for N_eff deduplication. Human only.\n",
+    "agent_access": "Direct open HTTPS download from https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/04/PXD028309/ with no auth; includes PXD028309_community_annotated.sdrf.tsv mapping S1_N..S6_N (TMT126) and S1_T..S6_T (TMT127N) across the 6 tissue .raw files plus 4 cell-line .raw files.\n",
+    "caveats": "The paper describes TMT10plex tissue labels and TMT6plex cell line labels. The community SDRF uses UNIMOD 737 for the fixed mass shift of +229.162932 Da on peptide N-termini and lysine. Map tissue channels using the article and sample labels. Evaluate reporter contamination before interpreting any 127N to 126 ratio. Mixes MSS (COLO205, SW620) and MSI-H (HCT116, RKO) cell lines — verify per-patient MSS/MSI status before pooling. Same Montreal group (Perreault/Thibault) as PXD071022 — check donor overlap for N_eff deduplication. Human only.\n",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -20566,8 +20626,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2022/04/PXD028309/",
-    "commercial_use": null
+    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/04/PXD028309/",
+    "commercial_use": true
   },
   {
     "id": "compare-allergen-db",
@@ -20937,6 +20997,58 @@
     ],
     "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/08/PXD035750/",
     "commercial_use": null
+  },
+  {
+    "id": "hct116-massive-msv000087927",
+    "name": "The immunopeptidome of the HCT116 cell line (MassIVE MSV000087927)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Public HLA-I peptide mass spectrometry from ATCC HCT116 colorectal carcinoma cells. ProteomeXchange identifies MassIVE as the host.",
+    "scale": "One human colorectal cell line",
+    "modalities": [
+      "immunopeptidomics",
+      "mhc-ligand-elution"
+    ],
+    "formats": [
+      "raw-ms",
+      "xml"
+    ],
+    "landing_url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000087927",
+    "api": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD027680&outputMode=XML",
+    "license": "CC0-1.0",
+    "license_url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000087927",
+    "access": "open",
+    "accessions": [
+      "MSV000087927",
+      "PXD027680"
+    ],
+    "provenance": {
+      "maintainer": "UC San Diego MassIVE",
+      "key_refs": [
+        "ProteomeXchange:PXD027680",
+        "MassIVE:MSV000087927"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Human MSI cell line comparator for EP-003 and G28. Preserves sample provenance when auditing pooled colorectal immunopeptidomics results."
+    },
+    "agent_access": "Resolve both identifiers with the XML endpoint. Use the public MassIVE file browser on the accession page for acquisition data. The XML is a metadata record. Do not count its mirror as an extra study.",
+    "caveats": "HCT116 is the same biological model as in PXD021755, PXD000394 and PXD028309. ImmunoVerse includes secondary COAD assignments for this accession. These cannot add patient samples to an MSS cohort.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD027680&outputMode=XML",
+    "commercial_use": true
   },
   {
     "id": "hla-ligand-atlas-dda",
@@ -21737,6 +21849,62 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210998&targ=self&form=text&view=full",
+    "commercial_use": null
+  },
+  {
+    "id": "minegishi-2022-crc-faims",
+    "name": "Matched colorectal tissue immunopeptidomes with FAIMS (Minegishi et al., 2022)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "The study reports 44,815 unique peptides from 17 paired colorectal tumors and adjacent normal tissues. Supplementary Data 2b provides the KRAS status and HLA typing used for the tissue-level identification of a KRAS G12V peptide. The publication also describes validation by targeted mass spectrometry.",
+    "scale": "17 patients with paired tissues",
+    "modalities": [
+      "immunopeptidomics",
+      "mhc-ligand-elution",
+      "mutation-calls",
+      "hla-typing"
+    ],
+    "formats": [
+      "xlsx",
+      "xml"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9388627/fullTextXML",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9388627.1/42003_2022_3807_MOESM5_ESM.xlsx",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC9388627",
+      "JPST001069",
+      "JPST001070",
+      "PXD023805"
+    ],
+    "provenance": {
+      "maintainer": "Minegishi et al., jPOST and PubMed Central",
+      "key_refs": [
+        "10.1038/s42003-022-03807-w",
+        "PMID:35982173"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "A clinical driver-positive comparator for testing the linkage of human colorectal HLA peptides and DNA variants in EP-003 and G28. Verify MSI status separately."
+    },
+    "agent_access": "Query open full text by PMID or PMC ID. Use the recorded spreadsheet and its worksheet named Supplemntary Data 2b to verify the KRAS and HLA annotations.",
+    "caveats": "The public mutation summary is distinct from protected exome reads. Published cell line results and other papers reusing the spectra cannot add independent tumor donors. HLA binding and allele assignment are predicted. Verify redistribution and commercial use terms separately before reuse.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9388627.1/42003_2022_3807_MOESM5_ESM.xlsx",
     "commercial_use": null
   },
   {
