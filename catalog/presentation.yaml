@@ -2792,3 +2792,45 @@
   caveats: Library entries, repeated injections and reanalyses can share source material. Deduplicate by biological
     sample before evaluating recurrence. The PRIDE API lists CC0 for the deposit. Check reuse terms for third-party
     library inputs separately.
+- id: melanoma-translation-hla-gse210998
+  name: Melanoma ribosome occupancy and protein features for HLA ligand research (GSE210998)
+  category: presentation
+  species:
+  - human
+  description: Ribosome profiling of SK-MEL-95, M026.X1 and NKIRTIL006, with processed occupancy and protein-level
+    tables. A resource for checking the relationship between translation and HLA ligand detection.
+  scale: 3 cell lines, 2 sequencing replicates each, 6 processed files
+  modalities:
+  - ribosome-profiling
+  - protein-abundance
+  formats:
+  - tsv
+  - txt
+  - tar
+  - gzip
+  - sra
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210998
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210998/suppl/GSE210998_RAW.tar
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210998&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE210998
+  - PRJNA868576
+  - SRP391020
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE210998
+  relevance:
+    programs:
+    - presentation
+    why: G28 out-of-lineage technical comparator for expression and ligand search-space bias. Useful for
+      calibration separate from EP-003 and EP-001 discovery.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Pair each RP_occupancy file
+    with its protein_data file in the GEO tar. Processed files combine replicates and are linked to the
+    first GSM per line. Use PRJNA868576 for individual sequencing runs.
+  caveats: Melanoma models are neither independent MSS colorectal cases nor healthy comparators. GSE211000
+    is the parent series. These occupancy tables do not independently establish ligand presentation. Dataset
+    redistribution and commercial terms are unverified.
