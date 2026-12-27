@@ -6527,7 +6527,7 @@
       "wgs",
       "wxs",
       "mutation-calls",
-      "copy-number",
+      "bulk-rna-seq",
       "clinical"
     ],
     "formats": [
@@ -6556,8 +6556,8 @@
       ],
       "why": "Essential longitudinal human SCLC therapy-evolution cohort for EP-001-HUMAN-SCLC: quantifies post-platinum clonal branching, HLA/B2M/APM loss, and recurrence dynamics.\n"
     },
-    "agent_access": "Processed clinical, mutation, and copy-number tables are openly fetchable without auth via the cBioPortal REST API (study sclc_uc_2024) and direct cBioPortal datahub tarball. Raw sequencing reads are under controlled EGA access.\n",
-    "caveats": "Article is open access CC BY 4.0, while raw EGA reads require controlled access; verify processed table redistribution terms before external release. Shares institutional lineage with sclc-ucologne-2015 — verify patient overlap when counting independent cohorts (N_eff). CRITICAL RNA-SEQ HYGIENE: 24/62 (38.7%) of cBioPortal RNA-seq samples (22 CTC-PDX + 2 metastasis-PDX; 20/52 patients PDX-only) are mouse-passaged xenografts where loss of human stroma/leukocytes artificially depresses human B2M (1093.6 -> 174.1 FPKM) and HLA-A (45.8 -> 12.2 FPKM) while inflating EZH2/DLL3/ SEZ6/SLFN11 — always filter out PDX ACQUISITION_SITE entries (leaving 32 direct human patients) before tumor-microenvironment, MHC-I, or target-coverage analyses.\n",
+    "agent_access": "Processed clinical, somatic mutation (`sclc_uc_2024_mutations`), and RNA-seq FPKM (`sclc_uc_2024_mrna_seq_fpkm`) tables are openly fetchable without auth via the cBioPortal REST API (study sclc_uc_2024) and direct cBioPortal datahub tarball. Raw sequencing reads are under controlled EGA access.\n",
+    "caveats": "Article is open access CC BY 4.0, while raw EGA reads require controlled access; verify processed table redistribution terms before external release. Like `sclc_ucologne_2015`, cBioPortal `sclc_uc_2024` exposes **NO** gene-level, segmented, or arm-level (`chr17p`) CNA molecular profile in the live API (`mutations` and `mrna_seq_fpkm` only). Shares institutional lineage with sclc-ucologne-2015 — verify patient overlap when counting independent cohorts (N_eff). CRITICAL RNA-SEQ HYGIENE: 24/62 (38.7%) of cBioPortal RNA-seq samples (22 CTC-PDX + 2 metastasis-PDX; 20/52 patients PDX-only) are mouse-passaged xenografts where loss of human stroma/leukocytes artificially depresses human B2M (1093.6 -> 174.1 FPKM) and HLA-A (45.8 -> 12.2 FPKM) while inflating EZH2/DLL3/ SEZ6/SLFN11 — always filter out PDX ACQUISITION_SITE entries (leaving 32 direct human patients) before tumor-microenvironment, MHC-I, or target-coverage analyses.\n",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -6581,7 +6581,7 @@
       "wgs",
       "bulk-rna-seq",
       "mutation-calls",
-      "copy-number",
+      "structural-variants",
       "clinical"
     ],
     "formats": [
@@ -6611,8 +6611,8 @@
       ],
       "why": "Primary open-access human SCLC WGS + RNA-seq reference cohort for EP-001-HUMAN-SCLC: enables patient-matched DLL3/SEZ6/B7-H3 expression, MHC-I suppression analysis, and clonal mutation profiling.\n"
     },
-    "agent_access": "Processed somatic mutations, copy-number, clinical metadata, and bulk RNA-seq expression matrices are openly downloadable without auth via the cBioPortal REST API (study sclc_ucologne_2015) and GEO GSE69091. Raw WGS BAMs/FASTQs require controlled EGA access.\n",
-    "caveats": "No explicit dataset license listed on cBioPortal/GEO (marked unknown; check before commercial redistribution). Bulk RNA-seq mixes tumor and stromal compartments — verify tumor-intrinsic expression against single-cell SCLC cohorts (e.g., chan-2021-sclc-scrna). Partial patient consortium overlap with sclc-uc-2024; deduplicate patient IDs when pooling.\n",
+    "agent_access": "Processed somatic mutations (`sclc_ucologne_2015_mutations`), structural variants (`sclc_ucologne_2015_structural_variants`), clinical metadata, and bulk RNA-seq expression matrices (`sclc_ucologne_2015_rna_seq_mrna` / GEO GSE69091) are openly downloadable without auth via the cBioPortal REST API. Raw WGS BAMs/FASTQs require controlled EGA access (`EGAS00001000925`).\n",
+    "caveats": "No explicit dataset license listed on cBioPortal/GEO (marked unknown; check before commercial redistribution). **CRITICAL CNA / `chr17p` CAVEAT:** cBioPortal `sclc_ucologne_2015` does **NOT** expose gene-level, segmented, or arm-level (`chr17p`) copy-number alteration (`CNA`) profiles (only `MUTATION_EXTENDED`, `MRNA_EXPRESSION`, and `STRUCTURAL_VARIANT` molecular profiles exist in the live API; obtaining somatic `chr17p` loss / LOH calls in primary U Cologne SCLC requires controlled EGA WGS `EGAS00001000925` or supplementary copy-number calls rather than cBioPortal). Bulk RNA-seq mixes tumor and stromal compartments — verify tumor-intrinsic expression against single-cell SCLC cohorts (e.g., chan-2021-sclc-scrna). Partial patient consortium overlap with sclc-uc-2024; deduplicate patient IDs when pooling.\n",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -9761,12 +9761,12 @@
   },
   {
     "id": "best-2026-sclc-pdx-chemoresistance-crispr-proteome",
-    "name": "Best et al. 2026 — In Vivo Human SCLC PDX Cisplatin-Etoposide Chemoresistance CRISPR/cDNA Screen & TMT16 Proteome/Phosphoproteome (PXD048813)",
+    "name": "Best et al. 2026 — Loss of USP22 & In Vivo Human SCLC PDX Cisplatin-Etoposide Chemoresistance CRISPR/cDNA Screen + TMT16 Proteome/Phosphoproteome (PXD048813)",
     "category": "functional-assay",
     "species": [
       "human"
     ],
-    "description": "In vivo CRISPR knockout and cDNA overexpression chemoresistance discovery platform in chemosensitive human small cell lung cancer patient-derived xenograft (PDX) models treated with cisplatin + etoposide, paired with deep bRP-fractionated TMT-16plex global proteomics and IMAC phosphoproteomics (`FHSC14` human SCLC PDX; 24 files totaling 19.97 GB on PRIDE PXD048813; Best, Paulovich & MacPherson et al., Nat Commun 2026). Demonstrates that KEAP1/NRF2 activation and SAGA complex USP22 loss switch chemosensitive human SCLC PDXs into platinum-etoposide chemoresistance, corroborated against IMpower133 clinical survival.",
+    "description": "In vivo CRISPR knockout and cDNA overexpression chemoresistance discovery platform in chemosensitive human small cell lung cancer patient-derived xenograft (PDX) models treated with cisplatin + etoposide, paired with deep bRP-fractionated TMT-16plex global proteomics and IMAC phosphoproteomics (`FHSC14` human SCLC PDX; 24 files totaling 19.97 GB on PRIDE `PXD048813`; Best, Paulovich & MacPherson et al., *\"Loss of the USP22 deubiquitylase confers resistance to chemotherapy in small cell lung cancer\"*, Nat Commun 17(1), 2026, PMC13473660). Demonstrates that SAGA complex `USP22` loss (and `KEAP1`/`NRF2` activation) switches chemosensitive human SCLC PDXs into platinum-etoposide chemoresistance, corroborated against IMpower133 clinical survival.",
     "scale": "24 TMT-16plex global + IMAC phosphoproteomics files (19.97 GB) + in vivo SCLC PDX CRISPR/cDNA cisplatin-etoposide screen tables",
     "size_bytes": 19970000000,
     "modalities": [
@@ -9787,13 +9787,15 @@
     "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
     "access": "open",
     "accessions": [
-      "PRIDE: PXD048813"
+      "PRIDE: PXD048813",
+      "PMCID: PMC13473660"
     ],
     "provenance": {
       "maintainer": "David MacPherson & Amanda Paulovich Labs (Fred Hutchinson Cancer Center) (PRIDE)",
       "key_refs": [
         "10.1038/s41467-026-75117-2",
-        "PMID:42414273"
+        "PMID:42414273",
+        "PMC13473660"
       ]
     },
     "last_updated": "2026-04",
@@ -9804,8 +9806,8 @@
       ],
       "why": "Directly powers EP-001-HUMAN-SCLC Planet X G31 (acquired platinum-etoposide chemoresistance forensics & non-cross-resistant payload/target selection) in primary human SCLC PDXs in vivo rather than 2D plastic cell lines alone."
     },
-    "agent_access": "Unauthenticated HTTP/FTP download of all 24 MS files at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/` plus open supplementary CRISPR/cDNA screen tables in `10.1038/s41467-026-75117-2`.",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown conservatively; Nat Commun 2026 paper is CC BY 4.0). Human SCLC tumors grown as PDXs in immunodeficient mice contain infiltrating murine host stroma (PRIDE record tags both Homo sapiens and Mus musculus) — enforce human-specific peptide assignment (exclude shared mouse/human tryptic peptides when quantifying stromal/surface proteins) and configure TMTpro-16plex (+304.207146 Da) modifications.",
+    "agent_access": "Unauthenticated HTTP/FTP download of all 24 MS files at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/` (verified HTTP 200; prefer `http://` on PRIDE FTP; note nonexistent `PXD065352` is invalid and must never be referenced) plus open supplementary CRISPR/cDNA screen tables in `10.1038/s41467-026-75117-2`.",
+    "caveats": "PRIDE assigns no SPDX license (marked unknown conservatively; Nat Commun 2026 paper PMC13473660 is CC BY 4.0). Contains TMTpro-16plex proteomics, IMAC phosphoproteomics, and pooled CRISPR/cDNA screen counts on `FHSC14` PDX — **does NOT contain genome-wide WGS/WES or arm-level `chr17p` CNA profiles** (`USP22` sits on `chr17p11.2`, but arm-level `chr17p` deletion calls must be obtained from segmented CNA cohorts such as CCLE/DepMap rather than `PXD048813` or cBioPortal `sclc_ucologne_2015`). Human SCLC tumors grown as PDXs in immunodeficient mice contain infiltrating murine host stroma — exclude shared mouse/human tryptic peptides and configure TMTpro-16plex (+304.207146 Da) modifications.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -9923,13 +9925,13 @@
   },
   {
     "id": "cysdb-human-cysteine-chemoproteomics",
-    "name": "CysDB — Human Cysteine Quantitative Chemoproteomics & Ligandability Database (Boatner / Backus Lab 2023)",
+    "name": "CysDB — Human Cysteine Quantitative Chemoproteomics & Ligandability Database (Boatner / Backus Lab 2023 + Kuljanin 2021 SLC-ABPP)",
     "category": "functional-assay",
     "species": [
       "human"
     ],
-    "description": "Curated proteome-wide human covalent chemoproteomics and cysteine ligandability database integrating nine high-coverage isoTOP-ABPP and TMT-ABPP studies (including Backus, Cravatt, and Vinogradova proteome-wide scout-fragment screens) across 62,888 quantified human cysteines (~24% of the human cysteinome) in 11,621 proteins (Boatner et al., Cell Chem Biol 2023). Annotates hyperreactivity, electrophilic scout-fragment ligandability ratios, active/binding-site proximity, AlphaFold/PDB structural accessibility, ClinVar/COSMIC/Cancer Gene Census variants, and FDA/ChEMBL target druggability.",
-    "scale": "62,888 human cysteines (~24% of human cysteinome) across 11,621 human proteins from 9 quantitative ABPP chemoproteomics studies",
+    "description": "Curated proteome-wide human covalent chemoproteomics and cysteine ligandability database integrating nine high-coverage isoTOP-ABPP, TMT-ABPP, and SLC-ABPP studies (including Backus, Cravatt, Vinogradova, and Gygi/Kuljanin 2021 live-cell HCT116 285-electrophile x 23,362-cysteine screens) across 62,888 quantified human cysteines (~24% of the human cysteinome) in 11,621 proteins (Boatner et al., Cell Chem Biol 2023). Annotates hyperreactivity, electrophilic scout-fragment competition ratios, active/binding-site proximity, AlphaFold/PDB structural accessibility, ClinVar/COSMIC/Cancer Gene Census variants, and FDA/ChEMBL target druggability.",
+    "scale": "62,888 human cysteines (~24% of human cysteinome) across 11,621 human proteins (incl. Kuljanin 2021 23,362 cysteines x 285 electrophiles ~85 MB matrix)",
     "modalities": [
       "chemoproteomics",
       "abpp",
@@ -9943,16 +9945,18 @@
       "api"
     ],
     "landing_url": "https://backuslab.shinyapps.io/cysdb/",
-    "download_url": "https://github.com/lmboat/cysdb_app/tree/main/data",
+    "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-020-00778-3/MediaObjects/41587_2020_778_MOESM8_ESM.xlsx",
     "api": "https://api.github.com/repos/lmboat/cysdb_app/contents/data",
     "license": "unknown",
     "license_url": "https://github.com/lmboat/cysdb_app/blob/main/LICENSE",
     "access": "open",
     "provenance": {
-      "maintainer": "Keriann M. Backus & Devin K. Schweppe Labs (UCLA / University of Washington)",
+      "maintainer": "Keriann M. Backus & Devin K. Schweppe Labs (UCLA / UW; CysDB) & Steven P. Gygi / Nathanael S. Gray Labs (Harvard; Kuljanin SLC-ABPP)",
       "key_refs": [
         "10.1016/j.chembiol.2023.04.004",
-        "PMID:37119813"
+        "PMID:37119813",
+        "10.1038/s41587-020-00778-3",
+        "PMID:33398154"
       ]
     },
     "last_updated": "2023-06",
@@ -9963,8 +9967,8 @@
       ],
       "why": "Closes the covalent chemoproteomics gap for Planet X G32 (structural selectivity, somatic gain-of-cysteine neo-warheads, allosteric cryptic pockets, and covalent hapten-pMHC neoepitope nomination) across truncal SCLC and MSS CRC drivers."
     },
-    "agent_access": "Direct unauthenticated HTTPS download of reference CSV/XLSX tables from `https://github.com/lmboat/cysdb_app/tree/main/data` (GitHub Contents API `https://api.github.com/repos/lmboat/cysdb_app/contents/data`) plus CSV export from the live Shiny portal (`https://backuslab.shinyapps.io/cysdb/`).",
-    "caveats": "The Shiny web-app repository (`lmboat/cysdb_app`) carries an AGPL-3.0 software license while the nine aggregated chemoproteomics studies carry no unified SPDX dataset license (marked `unknown` conservatively — do NOT bundle app code or redistribute raw tables commercially without verifying constituent study licenses). Cell-lysate vs in-cellulo IAA/electrophile labeling differs for redox-sensitive cysteines. Human only.",
+    "agent_access": "Direct unauthenticated HTTP 200 download of the primary Kuljanin et al. 2021 *Nat Biotechnol* quantitative live-cell `HCT116` ligandability matrix (`https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-020-00778-3/MediaObjects/41587_2020_778_MOESM8_ESM.xlsx`, ~85 MB, 23,362 human cysteines x 285 electrophiles) plus CysDB identifier/CGC reference CSVs via `https://github.com/lmboat/cysdb_app/tree/main/data` (`https://api.github.com/repos/lmboat/cysdb_app/contents/data`) and interactive CSV export at `https://backuslab.shinyapps.io/cysdb/`. Note: Boatner 2023 ChemRxiv supplement `table_s2.xlsx` is Cloudflare-gated — prefer the direct Springer Nature `MOESM8` URL and `lmboat/cysdb_app` GitHub API.",
+    "caveats": "The Shiny web-app repository (`lmboat/cysdb_app`) carries an AGPL-3.0 software license while the nine aggregated chemoproteomics studies carry no unified SPDX dataset license (marked `unknown` conservatively — do NOT bundle app code or redistribute raw tables commercially without verifying constituent study licenses). CRITICAL COORDINATE & CELL-LINE HYGIENE: (1) Kuljanin 2021 `MOESM8` uses a non-canonical isoform numbering for several proteins — e.g. **`MDM2` carries a `+6` aa residue-index offset relative to canonical UniProt `Q00987`** (always verify exact tryptic peptide sequence against canonical UniProt `Q00987`/PDB coordinates before nominating structural warheads!); (2) `HCT116` in Kuljanin 2021 is MSI-H (`MLH1`-deficient) CRC; (3) cell-lysate vs in-cellulo electrophile reactivity differs for redox-sensitive cysteines. Human only.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -12268,7 +12272,7 @@
     ],
     "landing_url": "https://www.proteinatlas.org/",
     "download_url": "https://www.proteinatlas.org/about/download",
-    "api": "https://www.proteinatlas.org/help/api",
+    "api": "https://www.proteinatlas.org/api/search_download.php",
     "license": "CC BY 4.0",
     "license_url": "https://www.proteinatlas.org/about/licence",
     "access": "open",
@@ -12279,7 +12283,7 @@
         "10.1126/science.aan2507"
       ]
     },
-    "last_updated": "2025-10 (v24.1)",
+    "last_updated": "2026 (v26.0)",
     "relevance": {
       "programs": [
         "presentation",
@@ -12288,15 +12292,15 @@
       ],
       "why": "Protein- and cell-type-level normal expression and subcellular localization — directly informs whether a target is tumor-restricted and whether it is surface/presented. Pathology section links normal vs tumor expression for the same gene.\n"
     },
-    "agent_access": "Per-gene JSON/XML/TSV via query API (proteinatlas.org/ENSG...xml), plus bulk downloadable TSV files (normal tissue, pathology, subcellular, RNA consensus). No auth. Older versions at v##.proteinatlas.org for reproducible pinning.\n",
-    "caveats": "Current license is CC BY 4.0 (older versions were CC BY-SA 3.0 / CC BY-NC-ND 4.0 — pin the version you cite). A few embedded third-party datasets carry their own terms (e.g. CC BY-SA). Antibody-based IHC has specificity caveats; use reliability scores. Images are large.\n",
+    "agent_access": "Programmatic JSON/TSV queries via `https://www.proteinatlas.org/api/search_download.php?search=<GENE_OR_ENSG>&format=json&columns=g,eg,rnatsm,rnablm&compress=no` (verified HTTP 200 on HPA v26.0), per-gene `proteinatlas.org/ENSG...json`, and current bulk TSV archives listed on `https://www.proteinatlas.org/about/download` (no auth). NOTE: legacy versioned subdomain bulk paths (`v24.proteinatlas.org/download/*.tsv.zip`) now return HTTP 403/404 — always query `proteinatlas.org/api/search_download.php` or current v26.0 download URLs.\n",
+    "caveats": "Current license is CC BY 4.0 (older versions were CC BY-SA 3.0 / CC BY-NC-ND 4.0 — pin the version you cite). A few embedded third-party datasets carry their own terms (e.g. CC BY-SA). Antibody-based IHC has specificity caveats; use reliability scores. CRITICAL RNA MAPPING ARTIFACT HYGIENE: HPA exhibits severe `<1.0 nTPM` transcript-mapping dropouts on certain multi-isoform essential housekeeping genes — most notably **`POLR2A` (`chr17p13.1`, RNA polymerase II largest subunit) reports `<1.0 nTPM` in HPA despite ubiquitous high expression across all vital organs in GTEx v8** — ALWAYS cross-check HPA nTPM against GTEx v8 TPM (`engine.planet_x.dark_genome` / Whole-Body Atlas) before claiming vital-organ absence or `chr17p` collateral-lethality therapeutic index!\n",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
       0,
       2
     ],
-    "ingest_endpoint": "https://www.proteinatlas.org/help/api",
+    "ingest_endpoint": "https://www.proteinatlas.org/api/search_download.php",
     "commercial_use": true
   },
   {
@@ -16385,13 +16389,13 @@
   },
   {
     "id": "bathini-2026-mhc1-tip-crc-pdo-astral-hla",
-    "name": "MHC1-TIP Orbitrap Astral DIA Human Colorectal Cancer Organoid (+/- IFN-gamma) & Ex-Vivo Tumor-Fragment HLA-I Immunopeptidome + Proteome (PXD065279)",
+    "name": "MHC1-TIP Orbitrap Astral DIA Human MSI Colorectal Cancer Organoid (+/- IFN-gamma) & Ex-Vivo RCC Tumor-Fragment HLA-I Immunopeptidome + Proteome (PXD065279)",
     "category": "presentation",
     "species": [
       "human"
     ],
-    "description": "Next-generation Orbitrap Astral DIA and DDA multimodal immunopeptidomics and matched whole-cell proteomics (`MHC1-TIP`, Bathini et al., Commun Biol 2026) profiling human colorectal cancer patient-derived organoids (`MB_49`, 3 CRC PDO lines +/- IFN-gamma), 15 ex-vivo cultured human patient-derived tumor fragments (`MB_46`, capturing intratumoral antigen-presentation heterogeneity), and A375 WT vs B2M-knockout / TGF-beta / IFN-gamma dose-response specificity controls (`MB_30`–`MB_45`).",
-    "scale": "100+ Orbitrap Astral DIA/DDA raw & DIA-NN .parquet files (>396.8 GB) across 3 human CRC PDOs (+/- IFN-gamma), 15 patient tumor fragments, and WT/B2M-KO controls",
+    "description": "Next-generation Orbitrap Astral DIA and DDA multimodal mild-acid-elution immunopeptidomics and matched whole-cell proteomics (`MHC1-TIP`, Bathini et al., Commun Biol 2026, PMC12923572; PRIDE `PXD065279` announced 2025-12-19: 159 files comprising 142 Thermo `.raw` runs, 15 `.tsv` tables, and 2 DIA-NN `*_report.parquet` tables totaling 396.84 GB). Profiles 3 human microsatellite-instable (MSI) colorectal cancer patient-derived organoid lines (`MB_49`, clinical study `NL48824.031.14`, +/- IFN-gamma), 15 ex-vivo cultured human renal cell carcinoma (RCC) patient-derived tumor fragments (`MB_46`, capturing intratumoral antigen-presentation heterogeneity), and A375 WT vs B2M-knockout / TGF-beta / IFN-gamma dose-response specificity controls (`MB_30`–`MB_45`).",
+    "scale": "159 PRIDE files (142 Orbitrap Astral .raw + 15 .tsv + 2 DIA-NN .parquet; 396.84 GB) across 3 human MSI CRC PDOs (+/- IFN-gamma), 15 human RCC patient tumor fragments, and A375 WT/B2M-KO controls",
     "size_bytes": 396840000000,
     "modalities": [
       "mhc-ligand-elution",
@@ -16409,25 +16413,27 @@
     "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
     "access": "open",
     "accessions": [
-      "PRIDE: PXD065279"
+      "PRIDE: PXD065279",
+      "PMCID: PMC12923572"
     ],
     "provenance": {
       "maintainer": "Netherlands Cancer Institute (NKI; Lindeboom, Thommen, Dijkstra & Agami Labs) & University of Michigan (Nesvizhskii Lab) (PRIDE)",
       "key_refs": [
         "10.1038/s42003-026-09570-6",
-        "PMID:41571884"
+        "PMID:41571884",
+        "PMC12923572"
       ]
     },
-    "last_updated": "2026-02",
+    "last_updated": "2025-12-19",
     "relevance": {
       "programs": [
         "presentation",
         "design"
       ],
-      "why": "High-sensitivity Orbitrap Astral DIA paired HLA-I ligandome + proteome across human CRC patient-derived organoids (+/- IFN-gamma) and 15 ex-vivo patient tumor fragments with built-in B2M-knockout negative controls, enabling intratumoral clonality and IFN-inducible presentation audits for EP-003-HUMAN-MSS-CRC (G28/G32)."
+      "why": "High-sensitivity Orbitrap Astral DIA paired HLA-I ligandome + proteome benchmark with built-in A375 B2M-knockout negative controls (`MB_30`), IFN-gamma induction dynamics across 3 MSI CRC PDOs (`MB_49`), and 15 ex-vivo human RCC tumor fragments (`MB_46`) for mechanistic antigen-processing and mild-acid-elution background calibration (G28/G32; use `courcelles-2026-crc-mss-msi-hla` / `PXD071022` for primary MSS-stratified human CRC tumor HLA-I discovery)."
     },
-    "agent_access": "Direct unauthenticated HTTP/FTP access at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/` (prefer `http://` over `https://` on PRIDE FTP; includes compact DIA-NN `*_report.parquet` tables alongside raw MS files).",
-    "caveats": "PRIDE assigns no per-dataset SPDX license (marked unknown conservatively; article is CC BY 4.0). MHC1-TIP uses optimized mild acid elution rather than W6/32 pan-HLA immunoprecipitation — always use the bundled `MB_30` B2M-KO and `MB_45` post-MAE IP controls plus NetMHCpan/HLAthena motif deconvolution to filter non-HLA acid-eluted background contaminants, and verify MSS vs MSI status per CRC PDO/tumor fragment in PMID:41571884 supplementary metadata. Human only.",
+    "agent_access": "Direct unauthenticated HTTP/FTP access at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/` (verified HTTP 200; prefer `http://` over `https://` on PRIDE FTP; 142 `.raw` + 15 `.tsv` + 2 compact DIA-NN `*_report.parquet` files). NOTE: never confuse with `PXD068173` (unrelated iProX mouse RA acupuncture study) or broken `MSV000099104`.",
+    "caveats": "PRIDE assigns no per-dataset SPDX license (marked unknown conservatively; article PMC12923572 is CC BY 4.0). CRITICAL SUBTYPE & TISSUE HYGIENE: (1) the 3 CRC patient-derived organoids in `MB_49` (`NL48824.031.14`) are **MSI CRC**, NOT MSS CRC — NEVER use `MB_49` as primary MSS CRC discovery or holdout for EP-003-HUMAN-MSS-CRC (use `courcelles-2026-crc-mss-msi-hla` / `PXD071022` for MSS-stratified primary human CRC W6/32 HLA-I MS); (2) the 15 ex-vivo patient-derived tumor fragments in `MB_46` are **renal cell carcinoma (RCC)**, NOT colorectal cancer; (3) `MHC1-TIP` uses mild acid elution rather than W6/32 pan-HLA IP — always subtract `MB_30` B2M-KO and `MB_45` post-MAE IP controls and enforce NetMHCpan/HLAthena motif deconvolution. Human only.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [

@@ -5543,7 +5543,7 @@
   - wgs
   - bulk-rna-seq
   - mutation-calls
-  - copy-number
+  - structural-variants
   - clinical
   formats:
   - tsv
@@ -5570,15 +5570,20 @@
       patient-matched DLL3/SEZ6/B7-H3 expression, MHC-I suppression analysis, and clonal mutation profiling.
 
       '
-  agent_access: 'Processed somatic mutations, copy-number, clinical metadata, and bulk RNA-seq expression
-    matrices are openly downloadable without auth via the cBioPortal REST API (study sclc_ucologne_2015)
-    and GEO GSE69091. Raw WGS BAMs/FASTQs require controlled EGA access.
+  agent_access: 'Processed somatic mutations (`sclc_ucologne_2015_mutations`), structural variants
+    (`sclc_ucologne_2015_structural_variants`), clinical metadata, and bulk RNA-seq expression matrices
+    (`sclc_ucologne_2015_rna_seq_mrna` / GEO GSE69091) are openly downloadable without auth via the
+    cBioPortal REST API. Raw WGS BAMs/FASTQs require controlled EGA access (`EGAS00001000925`).
 
     '
   caveats: 'No explicit dataset license listed on cBioPortal/GEO (marked unknown; check before commercial
-    redistribution). Bulk RNA-seq mixes tumor and stromal compartments — verify tumor-intrinsic expression
-    against single-cell SCLC cohorts (e.g., chan-2021-sclc-scrna). Partial patient consortium overlap
-    with sclc-uc-2024; deduplicate patient IDs when pooling.
+    redistribution). **CRITICAL CNA / `chr17p` CAVEAT:** cBioPortal `sclc_ucologne_2015` does **NOT** expose
+    gene-level, segmented, or arm-level (`chr17p`) copy-number alteration (`CNA`) profiles (only `MUTATION_EXTENDED`,
+    `MRNA_EXPRESSION`, and `STRUCTURAL_VARIANT` molecular profiles exist in the live API; obtaining somatic
+    `chr17p` loss / LOH calls in primary U Cologne SCLC requires controlled EGA WGS `EGAS00001000925` or
+    supplementary copy-number calls rather than cBioPortal). Bulk RNA-seq mixes tumor and stromal compartments
+    — verify tumor-intrinsic expression against single-cell SCLC cohorts (e.g., chan-2021-sclc-scrna).
+    Partial patient consortium overlap with sclc-uc-2024; deduplicate patient IDs when pooling.
 
     '
 - id: sclc-uc-2024
@@ -5598,7 +5603,7 @@
   - wgs
   - wxs
   - mutation-calls
-  - copy-number
+  - bulk-rna-seq
   - clinical
   formats:
   - tsv
@@ -5624,13 +5629,16 @@
       post-platinum clonal branching, HLA/B2M/APM loss, and recurrence dynamics.
 
       '
-  agent_access: 'Processed clinical, mutation, and copy-number tables are openly fetchable without auth
-    via the cBioPortal REST API (study sclc_uc_2024) and direct cBioPortal datahub tarball. Raw sequencing
-    reads are under controlled EGA access.
+  agent_access: 'Processed clinical, somatic mutation (`sclc_uc_2024_mutations`), and RNA-seq FPKM
+    (`sclc_uc_2024_mrna_seq_fpkm`) tables are openly fetchable without auth via the cBioPortal REST API
+    (study sclc_uc_2024) and direct cBioPortal datahub tarball. Raw sequencing reads are under controlled
+    EGA access.
 
     '
   caveats: 'Article is open access CC BY 4.0, while raw EGA reads require controlled access; verify
-    processed table redistribution terms before external release. Shares institutional lineage with
+    processed table redistribution terms before external release. Like `sclc_ucologne_2015`, cBioPortal
+    `sclc_uc_2024` exposes **NO** gene-level, segmented, or arm-level (`chr17p`) CNA molecular profile
+    in the live API (`mutations` and `mrna_seq_fpkm` only). Shares institutional lineage with
     sclc-ucologne-2015 — verify patient overlap when counting independent cohorts (N_eff). CRITICAL
     RNA-SEQ HYGIENE: 24/62 (38.7%) of cBioPortal RNA-seq samples (22 CTC-PDX + 2 metastasis-PDX; 20/52
     patients PDX-only) are mouse-passaged xenografts where loss of human stroma/leukocytes artificially

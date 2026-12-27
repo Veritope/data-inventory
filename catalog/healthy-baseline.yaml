@@ -549,7 +549,7 @@
   - api
   landing_url: https://www.proteinatlas.org/
   download_url: https://www.proteinatlas.org/about/download
-  api: https://www.proteinatlas.org/help/api
+  api: https://www.proteinatlas.org/api/search_download.php
   license: CC BY 4.0
   license_url: https://www.proteinatlas.org/about/licence
   access: open
@@ -559,7 +559,7 @@
     key_refs:
     - 10.1126/science.1260419
     - 10.1126/science.aan2507
-  last_updated: 2025-10 (v24.1)
+  last_updated: 2026 (v26.0)
   relevance:
     programs:
     - presentation
@@ -570,14 +570,21 @@
       normal vs tumor expression for the same gene.
 
       '
-  agent_access: 'Per-gene JSON/XML/TSV via query API (proteinatlas.org/ENSG...xml), plus bulk downloadable
-    TSV files (normal tissue, pathology, subcellular, RNA consensus). No auth. Older versions at v##.proteinatlas.org
-    for reproducible pinning.
+  agent_access: 'Programmatic JSON/TSV queries via `https://www.proteinatlas.org/api/search_download.php?search=<GENE_OR_ENSG>&format=json&columns=g,eg,rnatsm,rnablm&compress=no`
+    (verified HTTP 200 on HPA v26.0), per-gene `proteinatlas.org/ENSG...json`, and current bulk TSV archives
+    listed on `https://www.proteinatlas.org/about/download` (no auth). NOTE: legacy versioned subdomain
+    bulk paths (`v24.proteinatlas.org/download/*.tsv.zip`) now return HTTP 403/404 — always query
+    `proteinatlas.org/api/search_download.php` or current v26.0 download URLs.
 
     '
   caveats: 'Current license is CC BY 4.0 (older versions were CC BY-SA 3.0 / CC BY-NC-ND 4.0 — pin the
     version you cite). A few embedded third-party datasets carry their own terms (e.g. CC BY-SA). Antibody-based
-    IHC has specificity caveats; use reliability scores. Images are large.
+    IHC has specificity caveats; use reliability scores. CRITICAL RNA MAPPING ARTIFACT HYGIENE: HPA exhibits
+    severe `<1.0 nTPM` transcript-mapping dropouts on certain multi-isoform essential housekeeping genes —
+    most notably **`POLR2A` (`chr17p13.1`, RNA polymerase II largest subunit) reports `<1.0 nTPM` in HPA
+    despite ubiquitous high expression across all vital organs in GTEx v8** — ALWAYS cross-check HPA nTPM
+    against GTEx v8 TPM (`engine.planet_x.dark_genome` / Whole-Body Atlas) before claiming vital-organ
+    absence or `chr17p` collateral-lethality therapeutic index!
 
     '
 - id: hubmap

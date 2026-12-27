@@ -1594,17 +1594,18 @@
   caveats: 'DepMap terms vary by release (CC-BY-4.0 on several Figshare drops, portal terms restrict some uses; marked unknown conservatively). 2D monolayer viability lacks immune, stromal, and PK/PD context.'
 
 - id: best-2026-sclc-pdx-chemoresistance-crispr-proteome
-  name: Best et al. 2026 — In Vivo Human SCLC PDX Cisplatin-Etoposide Chemoresistance CRISPR/cDNA Screen & TMT16 Proteome/Phosphoproteome (PXD048813)
+  name: Best et al. 2026 — Loss of USP22 & In Vivo Human SCLC PDX Cisplatin-Etoposide Chemoresistance CRISPR/cDNA Screen + TMT16 Proteome/Phosphoproteome (PXD048813)
   category: functional-assay
   species:
   - human
   description: 'In vivo CRISPR knockout and cDNA overexpression chemoresistance discovery platform in
     chemosensitive human small cell lung cancer patient-derived xenograft (PDX) models treated with
     cisplatin + etoposide, paired with deep bRP-fractionated TMT-16plex global proteomics and IMAC
-    phosphoproteomics (`FHSC14` human SCLC PDX; 24 files totaling 19.97 GB on PRIDE PXD048813; Best,
-    Paulovich & MacPherson et al., Nat Commun 2026). Demonstrates that KEAP1/NRF2 activation and SAGA
-    complex USP22 loss switch chemosensitive human SCLC PDXs into platinum-etoposide chemoresistance,
-    corroborated against IMpower133 clinical survival.'
+    phosphoproteomics (`FHSC14` human SCLC PDX; 24 files totaling 19.97 GB on PRIDE `PXD048813`; Best,
+    Paulovich & MacPherson et al., *"Loss of the USP22 deubiquitylase confers resistance to chemotherapy
+    in small cell lung cancer"*, Nat Commun 17(1), 2026, PMC13473660). Demonstrates that SAGA complex
+    `USP22` loss (and `KEAP1`/`NRF2` activation) switches chemosensitive human SCLC PDXs into
+    platinum-etoposide chemoresistance, corroborated against IMpower133 clinical survival.'
   scale: '24 TMT-16plex global + IMAC phosphoproteomics files (19.97 GB) + in vivo SCLC PDX CRISPR/cDNA cisplatin-etoposide screen tables'
   size_bytes: 19970000000
   modalities:
@@ -1624,11 +1625,13 @@
   access: open
   accessions:
   - 'PRIDE: PXD048813'
+  - 'PMCID: PMC13473660'
   provenance:
     maintainer: David MacPherson & Amanda Paulovich Labs (Fred Hutchinson Cancer Center) (PRIDE)
     key_refs:
     - 10.1038/s41467-026-75117-2
     - PMID:42414273
+    - PMC13473660
   last_updated: '2026-04'
   relevance:
     programs:
@@ -1638,12 +1641,15 @@
       forensics & non-cross-resistant payload/target selection) in primary human SCLC PDXs in vivo rather
       than 2D plastic cell lines alone.'
   agent_access: 'Unauthenticated HTTP/FTP download of all 24 MS files at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/`
-    plus open supplementary CRISPR/cDNA screen tables in `10.1038/s41467-026-75117-2`.'
-  caveats: 'PRIDE assigns no SPDX license (marked unknown conservatively; Nat Commun 2026 paper is CC BY 4.0).
-    Human SCLC tumors grown as PDXs in immunodeficient mice contain infiltrating murine host stroma
-    (PRIDE record tags both Homo sapiens and Mus musculus) — enforce human-specific peptide assignment
-    (exclude shared mouse/human tryptic peptides when quantifying stromal/surface proteins) and configure
-    TMTpro-16plex (+304.207146 Da) modifications.'
+    (verified HTTP 200; prefer `http://` on PRIDE FTP; note nonexistent `PXD065352` is invalid and must
+    never be referenced) plus open supplementary CRISPR/cDNA screen tables in `10.1038/s41467-026-75117-2`.'
+  caveats: 'PRIDE assigns no SPDX license (marked unknown conservatively; Nat Commun 2026 paper PMC13473660
+    is CC BY 4.0). Contains TMTpro-16plex proteomics, IMAC phosphoproteomics, and pooled CRISPR/cDNA screen
+    counts on `FHSC14` PDX — **does NOT contain genome-wide WGS/WES or arm-level `chr17p` CNA profiles**
+    (`USP22` sits on `chr17p11.2`, but arm-level `chr17p` deletion calls must be obtained from segmented
+    CNA cohorts such as CCLE/DepMap rather than `PXD048813` or cBioPortal `sclc_ucologne_2015`). Human SCLC
+    tumors grown as PDXs in immunodeficient mice contain infiltrating murine host stroma — exclude shared
+    mouse/human tryptic peptides and configure TMTpro-16plex (+304.207146 Da) modifications.'
 
 - id: gdsc1-gdsc2-sanger-pharmacogenomics
   name: GDSC1 & GDSC2 — Genomics of Drug Sensitivity in Cancer Bulk Dose-Response Screens (Wellcome Sanger / MGH)
@@ -1697,17 +1703,18 @@
     cell lines against `depmap-ccle`, `depmap-prism-repurposing`, and `gse73160-polley-nci-sclc` via COSMIC/DepMap IDs.'
 
 - id: cysdb-human-cysteine-chemoproteomics
-  name: CysDB — Human Cysteine Quantitative Chemoproteomics & Ligandability Database (Boatner / Backus Lab 2023)
+  name: CysDB — Human Cysteine Quantitative Chemoproteomics & Ligandability Database (Boatner / Backus Lab 2023 + Kuljanin 2021 SLC-ABPP)
   category: functional-assay
   species:
   - human
   description: 'Curated proteome-wide human covalent chemoproteomics and cysteine ligandability database
-    integrating nine high-coverage isoTOP-ABPP and TMT-ABPP studies (including Backus, Cravatt, and
-    Vinogradova proteome-wide scout-fragment screens) across 62,888 quantified human cysteines (~24% of
-    the human cysteinome) in 11,621 proteins (Boatner et al., Cell Chem Biol 2023). Annotates hyperreactivity,
-    electrophilic scout-fragment ligandability ratios, active/binding-site proximity, AlphaFold/PDB structural
-    accessibility, ClinVar/COSMIC/Cancer Gene Census variants, and FDA/ChEMBL target druggability.'
-  scale: '62,888 human cysteines (~24% of human cysteinome) across 11,621 human proteins from 9 quantitative ABPP chemoproteomics studies'
+    integrating nine high-coverage isoTOP-ABPP, TMT-ABPP, and SLC-ABPP studies (including Backus, Cravatt,
+    Vinogradova, and Gygi/Kuljanin 2021 live-cell HCT116 285-electrophile x 23,362-cysteine screens) across
+    62,888 quantified human cysteines (~24% of the human cysteinome) in 11,621 proteins (Boatner et al.,
+    Cell Chem Biol 2023). Annotates hyperreactivity, electrophilic scout-fragment competition ratios,
+    active/binding-site proximity, AlphaFold/PDB structural accessibility, ClinVar/COSMIC/Cancer Gene
+    Census variants, and FDA/ChEMBL target druggability.'
+  scale: '62,888 human cysteines (~24% of human cysteinome) across 11,621 human proteins (incl. Kuljanin 2021 23,362 cysteines x 285 electrophiles ~85 MB matrix)'
   modalities:
   - chemoproteomics
   - abpp
@@ -1719,16 +1726,18 @@
   - sql
   - api
   landing_url: https://backuslab.shinyapps.io/cysdb/
-  download_url: https://github.com/lmboat/cysdb_app/tree/main/data
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-020-00778-3/MediaObjects/41587_2020_778_MOESM8_ESM.xlsx
   api: https://api.github.com/repos/lmboat/cysdb_app/contents/data
   license: unknown
   license_url: https://github.com/lmboat/cysdb_app/blob/main/LICENSE
   access: open
   provenance:
-    maintainer: Keriann M. Backus & Devin K. Schweppe Labs (UCLA / University of Washington)
+    maintainer: Keriann M. Backus & Devin K. Schweppe Labs (UCLA / UW; CysDB) & Steven P. Gygi / Nathanael S. Gray Labs (Harvard; Kuljanin SLC-ABPP)
     key_refs:
     - 10.1016/j.chembiol.2023.04.004
     - PMID:37119813
+    - 10.1038/s41587-020-00778-3
+    - PMID:33398154
   last_updated: '2023-06'
   relevance:
     programs:
@@ -1737,14 +1746,22 @@
     why: 'Closes the covalent chemoproteomics gap for Planet X G32 (structural selectivity, somatic gain-of-cysteine
       neo-warheads, allosteric cryptic pockets, and covalent hapten-pMHC neoepitope nomination) across
       truncal SCLC and MSS CRC drivers.'
-  agent_access: 'Direct unauthenticated HTTPS download of reference CSV/XLSX tables from `https://github.com/lmboat/cysdb_app/tree/main/data`
-    (GitHub Contents API `https://api.github.com/repos/lmboat/cysdb_app/contents/data`) plus CSV export
-    from the live Shiny portal (`https://backuslab.shinyapps.io/cysdb/`).'
+  agent_access: 'Direct unauthenticated HTTP 200 download of the primary Kuljanin et al. 2021 *Nat Biotechnol*
+    quantitative live-cell `HCT116` ligandability matrix (`https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-020-00778-3/MediaObjects/41587_2020_778_MOESM8_ESM.xlsx`,
+    ~85 MB, 23,362 human cysteines x 285 electrophiles) plus CysDB identifier/CGC reference CSVs via
+    `https://github.com/lmboat/cysdb_app/tree/main/data` (`https://api.github.com/repos/lmboat/cysdb_app/contents/data`)
+    and interactive CSV export at `https://backuslab.shinyapps.io/cysdb/`. Note: Boatner 2023 ChemRxiv
+    supplement `table_s2.xlsx` is Cloudflare-gated — prefer the direct Springer Nature `MOESM8` URL and
+    `lmboat/cysdb_app` GitHub API.'
   caveats: 'The Shiny web-app repository (`lmboat/cysdb_app`) carries an AGPL-3.0 software license while
     the nine aggregated chemoproteomics studies carry no unified SPDX dataset license (marked `unknown`
     conservatively — do NOT bundle app code or redistribute raw tables commercially without verifying
-    constituent study licenses). Cell-lysate vs in-cellulo IAA/electrophile labeling differs for redox-sensitive
-    cysteines. Human only.'
+    constituent study licenses). CRITICAL COORDINATE & CELL-LINE HYGIENE: (1) Kuljanin 2021 `MOESM8` uses
+    a non-canonical isoform numbering for several proteins — e.g. **`MDM2` carries a `+6` aa residue-index
+    offset relative to canonical UniProt `Q00987`** (always verify exact tryptic peptide sequence against
+    canonical UniProt `Q00987`/PDB coordinates before nominating structural warheads!); (2) `HCT116` in
+    Kuljanin 2021 is MSI-H (`MLH1`-deficient) CRC; (3) cell-lysate vs in-cellulo electrophile reactivity
+    differs for redox-sensitive cysteines. Human only.'
 
 - id: tahoe-100m-perturbation-atlas
   name: Tahoe-100M — Giga-Scale Single-Cell Drug Perturbation Transcriptomic Atlas (Tahoe Therapeutics 2025)
