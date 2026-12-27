@@ -2269,3 +2269,309 @@
   caveats: Xenografts and their tumoroids share a model lineage. This is the response companion to GEO
     GSE204805. Check overlap with Perron and Avolio before pooling. Raw sequencing requires approval.
     Article terms restrict commercial use and sharing adaptations. Check file-specific terms.
+- id: vsmc-translatome-prjna862317
+  name: Vascular smooth muscle translation and RNA profiles (Li et al. 2023, PRJNA862317)
+  category: functional-assay
+  species:
+  - human
+  description: Human vascular smooth muscle cell study with six single-read ribosome libraries, six paired-layout
+    stranded RNA libraries under the corresponding condition labels and 40 additional single-read RNA
+    libraries. The ribosome subset includes two replicates each of the control, PDGF and TGFbeta groups.
+  scale: 52 runs including 202,227,705 ribosome reads in 6 runs
+  modalities:
+  - ribosome-profiling
+  - bulk-rna-seq
+  - translation
+  formats:
+  - sra
+  - fastq
+  - tsv
+  - xml
+  - api
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA862317
+  download_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA862317&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,library_layout,read_count,base_count,library_strategy,library_selection,sample_title,experiment_title,fastq_bytes,sra_bytes,sra_md5&format=tsv
+  api: https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA862317
+  license: unknown
+  access: open
+  accessions:
+  - PRJNA862317
+  - SRP388118
+  provenance:
+    maintainer: NCBI BioProject and SRA, mirrored at ENA
+    key_refs:
+    - 10.1093/cvr/cvad044
+    - PMID:36943764
+  relevance:
+    programs:
+    - presentation
+    why: G28 independent check of upstream coding frames detected in aorta RNA and benign HLA scans. Can
+      test whether a translation signal in colorectal candidates recurs outside epithelial cells.
+  agent_access: Use the ENA study XML and read-run TSV. Select _Ribo_seq_ in sample_title. These six runs
+    are filed under OTHER and average 29 to 30 bases per read. Check insert endpoints before applying
+    an adapter filter. The parallel _ssRNA_seq_ labels identify the paired-layout RNA subset.
+  caveats: Different assay labels within the project must not be pooled. Replicate labels do not identify
+    independent people. Cultures do not establish adult tissue expression or HLA presentation. Dataset
+    reuse and redistribution terms unverified.
+- id: fibroblast-state-translation-gse42509
+  name: Fibroblast RNA and ribosome profiles across proliferative states (GSE42509)
+  category: functional-assay
+  species:
+  - human
+  description: Profiles of immortalized fibroblasts in proliferation, quiescence, senescence and transformation.
+    The sample labels distinguish nine RNA and eight ribosome libraries. Gene-level abundance and position-level
+    coverage are available.
+  scale: 17 libraries in 1 model series
+  modalities:
+  - ribosome-profiling
+  - bulk-rna-seq
+  - translation
+  formats:
+  - wig
+  - tsv
+  - gzip
+  - tar
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42509
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42509/suppl/GSE42509_PQST_rna_rp_fpkms.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42509&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE42509
+  - GSE45833
+  - PRJNA182756
+  - SRP017378
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:23594524
+    - 10.1186/gb-2013-14-4-r32
+  relevance:
+    programs:
+    - presentation
+    why: G28 proliferative background check for EP-003. Compare an apparent short reading frame against
+      nonmalignant cycling and growth-arrested cells to separate cancer signals from cell-state effects.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use .rp and .rna sample-title
+    suffixes and cross-check with the ENA manifest. All samples have RNA-Seq in GEO, while ENA labels
+    the eight footprint runs OTHER. The tar contains WIG tracks. For phase checks use the raw runs.
+  caveats: A subseries of GSE45833 with GSE45785 from the same study. These are cell states and technical
+    datasets, not an independent normal-tissue cohort. Genome build, read lengths and strandedness need
+    independent checks. Dataset redistribution and commercial terms are unverified.
+- id: bj-fibroblast-p53-translation-gse45785
+  name: BJ fibroblast RNA and ribosome time series with p53 induction (GSE45785)
+  category: functional-assay
+  species:
+  - human
+  description: Human immortalized BJ cells with five matched time labels at 0, 2, 4, 6 and 19 hours. Public
+    gene tables, coverage files and sequencing libraries span RNA abundance and translation.
+  scale: 5 RNA libraries and 5 ribosome libraries
+  modalities:
+  - ribosome-profiling
+  - bulk-rna-seq
+  - translation
+  formats:
+  - wig
+  - tsv
+  - gzip
+  - tar
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45785
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GSE45785/suppl/GSE45785_BJ_Nutlin_rna_rp_fpkms.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45785&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE45785
+  - GSE45833
+  - PRJNA196335
+  - SRP020544
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:23594524
+    - 10.1186/gb-2013-14-4-r32
+  relevance:
+    programs:
+    - presentation
+    why: G28 stress and proliferation background for short products observed in cancer lines. Helps assess
+      whether translation tracks transcription or varies independently of gene-level RNA.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Resolve GSM to library type
+    by the .rna or .rp suffix. ENA lists five paired RNA runs and five single-read OTHER runs. The FPKM
+    matrix is a screening aid. Raw inserts are needed for frame analysis.
+  caveats: Same publication and parent series as GSE42509. Time points are not replicate patients and
+    the zero-hour library cannot supply an independent population baseline. Dataset redistribution and
+    commercial terms are unverified.
+- id: cell-transformation-ribosome-initiation-gse65885
+  name: Fibroblast and mammary cell translation and initiation profiles (GSE65885)
+  category: functional-assay
+  species:
+  - human
+  description: RNA and ribosome profiling in serially related fibroblast models EH, EL and ELR and a time
+    series in the MCF10A-ER-Src system. The 36 labels distinguish 10 RNA profiles, 16 chx profiles and
+    10 harr profiles.
+  scale: 15 fibroblast-model libraries and 21 mammary-model libraries
+  modalities:
+  - ribosome-profiling
+  - translation-initiation
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - sra
+  - txt
+  - tar
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE65885
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE65nnn/GSE65885/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE65885&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE65885
+  - PRJNA275305
+  - SRP054971
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:26687005
+    - 10.7554/eLife.08890
+    - PMID:26900662
+  relevance:
+    programs:
+    - presentation
+    why: G28 control for the start position of upstream frames and for translation across transformed
+      states. Separating initiation and elongation profiles can expose false attribution of overlapping
+      products.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Split titles by _rna, _chx
+    and _harr. ENA lists 26 single-read OTHER and 10 RNA-Seq runs. Use GSE65885_RAW.tar for expression
+    files and the SRA runs for position-level tests.
+  caveats: Immortalized lines and related transformation states are not independent tissues. Time points
+    and assay types are unbalanced. Two GEO references do not represent two new donor cohorts. Dataset
+    redistribution and commercial terms are unverified.
+- id: cavernous-fibroblast-stiffness-translation-gse329307
+  name: Primary fibroblast ribosome profiles across matrix stiffness (GSE329307)
+  category: functional-assay
+  species:
+  - human
+  description: Six primary human cavernous fibroblast ribosome profiles in three substrate groups, HD,
+    MD and SO. The transcript abundance companion is GSE329316. GEO and ENA use different library strategy
+    labels.
+  scale: 6 runs with 669,991,556 single 75-base reads, one shared BioSample accession
+  modalities:
+  - ribosome-profiling
+  - translation
+  formats:
+  - fastq
+  - sra
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE329307
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE329nnn/GSE329307/suppl/GSE329307_ribo_fpkm.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE329307&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE329307
+  - PRJNA1132552
+  - SRP518327
+  - SAMN42349498
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42157003
+    - 10.1038/s42003-026-10331-8
+  relevance:
+    programs:
+    - presentation
+    why: G28 nonmalignant mesenchymal reference for apparent tumor translation, including matrix-associated
+      transcripts with upstream coding regions.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. The GEO series lacks a BioProject
+    link. Resolve each GSM using its SRX cross-reference, SRX25228860 through SRX25228865, then match
+    the six experiments in PRJNA1132552. The sample entries identify ribosome profiling even though ENA
+    calls all six RNA-Seq.
+  caveats: All six experiments map to SAMN42349498. Do not infer six donors or pair individual replicates
+    one-to-one with GSE329316. Processed FPKM does not resolve initiation or frame. Dataset redistribution
+    and commercial terms are unverified.
+- id: cavernous-fibroblast-stiffness-rna-gse329316
+  name: Primary fibroblast RNA abundance across matrix stiffness (GSE329316)
+  category: functional-assay
+  species:
+  - human
+  description: Paired-end RNA sequencing of cultured human cavernous fibroblasts. Three libraries in each
+    of the high, medium and soft substrate groups accompany GSE329307 in the same study.
+  scale: 9 RNA libraries with 152,230,719 paired spots
+  modalities:
+  - bulk-rna-seq
+  - alternative-splicing
+  formats:
+  - fastq
+  - sra
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE329316
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE329nnn/GSE329316/suppl/GSE329316_gene_fpkm.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE329316&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE329316
+  - PRJNA1458654
+  - SRP695558
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42157003
+    - 10.1038/s42003-026-10331-8
+  relevance:
+    programs:
+    - presentation
+    why: G28 transcript-level context for a matched-condition translation screen. The raw data enable
+      splice checks that are unavailable in gene-level expression tables.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the HD, MD and SO group
+    tokens and the family SOFT sample metadata. The nine paired runs map to nine BioSample accessions.
+    Cluster with GSE329307 by study and cell source.
+  caveats: These are cultures. Nine separate sample identifiers do not prove nine independent donors.
+    The companion has only two libraries per group and a different BioProject. Avoid automatic one-to-one
+    replicate pairing. Dataset redistribution and commercial terms are unverified.
+- id: ac16-heart-cell-translation-gse305516
+  name: AC16 cell RNA and ribosome profiling under two study conditions (GSE305516)
+  category: functional-assay
+  species:
+  - human
+  description: Human AC16 cell model with shNC and shAldh2 group labels. Each group has two RNA and two
+    ribosome profiles. GEO supplies gene-level results for both modalities.
+  scale: 8 paired-layout sequencing runs, 4 per assay
+  modalities:
+  - ribosome-profiling
+  - translation
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - sra
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305516
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305516/suppl/GSE305516_RNA_seq_fpkm.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305516&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE305516
+  - PRJNA1306161
+  - SRP608993
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41111418
+    - 10.1161/CIRCULATIONAHA.125.075220
+  relevance:
+    programs:
+    - presentation
+    why: G28 comparison of cardiac cell models with patient-derived fibroblasts and bulk ventricle. This
+      tests the possibility that a signal is confined to a particular cultured lineage.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Read both RNA_seq_fpkm and
+    Ribo_seq_fpkm matrices from SOFT. ENA marks four runs OTHER and four RNA-Seq. All eight are paired
+    150-base reads. Check insert structure before applying single-read counting code.
+  caveats: AC16 is a cell line. These runs do not constitute healthy myocardium or clinical replication.
+    FPKM tables cannot separate reading frames. Dataset redistribution and commercial terms are unverified.
