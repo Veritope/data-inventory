@@ -7087,6 +7087,113 @@
     "commercial_use": null
   },
   {
+    "id": "srp186687-ccle-splice-junctions",
+    "name": "SRP186687 — Human CCLE junction counts and GENCODE v26 coverage (Ghandi et al. 2019)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Public RNA-seq subset of the Cancer Cell Line Encyclopedia with GRCh38 intron-level counts served by Snaptron and per-gene coverage from recount3. The two views share SRA run identifiers and allow local exon-inclusion versus exon-skipping contrasts.",
+    "scale": "1,009 Snaptron CCLE RNA-seq libraries",
+    "modalities": [
+      "bulk-rna-seq",
+      "splicing"
+    ],
+    "formats": [
+      "tsv",
+      "gz",
+      "api"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/sra/?term=SRP186687",
+    "download_url": "https://duffel.rail.bio/recount3/human/data_sources/sra/gene_sums/87/SRP186687/sra.gene_sums.SRP186687.G026.gz",
+    "api": "https://snaptron.cs.jhu.edu/ccle/snaptron?regions=chr17:28960974-28963776&exact=1",
+    "accessions": [
+      "SRP186687"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Broad Institute via SRA, Snaptron and recount3",
+      "key_refs": [
+        "10.1038/s41586-019-1186-3",
+        "PMID:31068700"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supports EP-001-HUMAN-SCLC G28 direct splice-junction comparison with non-small-cell lung models and control for competing canonical isoforms."
+    },
+    "agent_access": "Query exact intron coordinates through the linked public Snaptron API. Join rail_id to run_acc and sample_name through https://snaptron.cs.jhu.edu/data/ccle/samples.tsv, then to the run-indexed G026 table. Discard the two initial metadata comments.",
+    "caveats": "These splice counts come from models in depmap-ccle. The two sources share cell lines. Reconcile old SRA labels with current DepMap lineage, deduplicate donor IDs, and flag disputed lines such as SBC-5. Dataset redistribution terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://snaptron.cs.jhu.edu/ccle/snaptron?regions=chr17:28960974-28963776&exact=1",
+    "commercial_use": null
+  },
+  {
+    "id": "srp211963-srrm4-human-splicing",
+    "name": "SRP211963 — Human SRRM4 wild-type and deletion-mutant RNA-seq (Head et al. 2021)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Paired perturbation of the neural splicing regulator SRRM4 in human cancer cell cultures. The public 19-run project includes a separable 24-hour in vitro contrast across five unambiguously labeled lines (SH-SY5Y, MCF7, DU145, MDA-MB-231, HCT116). The linked recount3 matrix measures exon junctions directly.",
+    "scale": "19 runs in source project, 10 in the five-pair human 24-hour subset",
+    "modalities": [
+      "bulk-rna-seq",
+      "perturbation",
+      "splicing"
+    ],
+    "formats": [
+      "matrix-market",
+      "tsv",
+      "gz"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA551123",
+    "download_url": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/63/SRP211963/sra.junctions.SRP211963.ALL.MM.gz",
+    "accessions": [
+      "SRP211963",
+      "PRJNA551123"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Head et al. via NCBI SRA and recount3",
+      "key_refs": [
+        "10.1371/journal.pbio.3001138",
+        "PMID:33621242"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "For EP-001-HUMAN-SCLC G28, nominate SRRM4-responsive splice switches independently of lung histology before testing their junctions in primary SCLC and healthy neural tissue."
+    },
+    "agent_access": "Open gzip Matrix Market counts with companion .ALL.ID.gz (rail IDs) and .ALL.RR.gz (GRCh38 introns) at the same path. Join by rail_id to https://duffel.rail.bio/recount3/human/data_sources/sra/metadata/63/SRP211963/sra.sra.SRP211963.MD.gz and check sample_name and wt_dm before contrasting arms.",
+    "caveats": "Exclude mouse xenografts, 7-day runs and the discordant HeLa experiment title from the five-pair analysis. No primary SCLC specimens. One run per line and arm at 24 hours, with possible wild-type versus mutant expression differences. No dataset license verified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/63/SRP211963/sra.junctions.SRP211963.ALL.MM.gz",
+    "commercial_use": null
+  },
+  {
     "id": "stjude-cloud",
     "name": "St. Jude Cloud (Genomics Platform + PeCan knowledgebase)",
     "category": "cancer-genomics",
@@ -13436,7 +13543,7 @@
       "why": "Raw benign-tissue reference for building a self-peptide subtraction baseline from spectra rather than trusting the portal's processed lists.\n"
     },
     "agent_access": "PRIDE PXD019643 (+ MassIVE MSV000096271); companion glioblastoma set PXD020186. Bulk-downloadable, no auth.\n",
-    "caveats": "Same PRIDE deposit as hla-ligand-atlas-dda. CC0 was verified in its project API on 2026-12-27. The companion glioblastoma study is separate (PXD020186). The benign W6-32 colon set has 24 mzML injections from eight donor codes and the aorta set has 30 from ten. Count shared donors across tissues only once. These human data cannot establish a canine baseline. Recheck terms for other repositories and published supplements.",
+    "caveats": "Same PRIDE deposit as hla-ligand-atlas-dda. CC0 was verified in its project API on 2026-12-27. The companion glioblastoma study is separate (PXD020186). The benign W6-32 colon set has 24 mzML injections from eight donor codes and the aorta set has 30 from ten. Count shared donors across tissues only once. These human data cannot establish a canine baseline. Recheck terms for other repositories and published supplements. The HLA-I acquisition used a 400–650 m/z window. Check charge-specific precursor coverage and donor HLA before interpreting non-detection.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -17539,6 +17646,63 @@
     "commercial_use": false
   },
   {
+    "id": "chong-2018-high-throughput-hla-pxd006939",
+    "name": "Human HLA-I and HLA-II ligand profiling and interferon response (Chong et al., PXD006939)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Human immunopeptidomics study of HLA class I and II ligands from cell lines and expanded tumor-infiltrating lymphocytes. The deposit also includes an ovarian cancer cell line experiment comparing interferon-gamma exposure with control conditions.",
+    "scale": "121 raw instrument files and 3 ZIP archives in the PRIDE directory",
+    "modalities": [
+      "mhc-ligand-elution",
+      "immunopeptidomics",
+      "perturbation"
+    ],
+    "formats": [
+      "raw-ms",
+      "zip",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD006939",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/12/PXD006939/",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006939",
+    "accessions": [
+      "PXD006939"
+    ],
+    "license": "EBI terms of use",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006939",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Chong et al. via PRIDE",
+      "key_refs": [
+        "10.1074/mcp.tir117.000383",
+        "PMID:29242379"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    "last_updated": "2017-12",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Use source runs to assess whether G28 ligand observations came from immune cells, tumor cells or perturbed cells before combining catalog hits with primary tumor evidence."
+    },
+    "agent_access": "Read public PRIDE project metadata and the SDRF. Enumerate files from the archive directory, grouping technical replicates by cell source, treatment and HLA class.",
+    "caveats": "Expanded lymphocytes and transformed lines do not measure baseline expression in healthy tissues. Separate HLA-I and HLA-II runs and check overlap with spectral libraries and reprocessed atlases. The PRIDE project lists EBI terms of use. Verify downstream redistribution rights.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006939",
+    "commercial_use": null
+  },
+  {
     "id": "chong-2020-noncanonical",
     "name": "Chong 2020 non-canonical tumor immunopeptidome (NewAnce)",
     "category": "presentation",
@@ -17698,8 +17862,8 @@
     "species": [
       "human"
     ],
-    "description": "Label-free W6/32 pan-HLA class I DDA immunopeptidomics on an Orbitrap Tribrid Ascend (120,000 resolution MS1, FTMS/HCD MS2) paired with matched RNA-seq proteogenomics across 26 primary human colon adenocarcinoma tumors spanning both microsatellite-stable (MSS) and MSI-H subtypes (115,292 unique MAPs across 61 HLA alleles; 52 Thermo .raw injections, 26 patient proteogenomic FASTAs, 52 MGF, 26 mzid, and 4-digit HLA-typed SDRF).\n",
-    "scale": "26 primary human CRC tumors (MSS & MSI-H; 52 label-free Thermo .raw + 26 patient FASTAs)",
+    "description": "HLA class I peptide profiling of 26 human tumor specimens with W6/32 enrichment and Orbitrap Tribrid Ascend mass spectrometry. The study reports 115,292 unique peptides and includes specimen-specific proteogenomic sequence databases and HLA typing.",
+    "scale": "26 samples, 52 raw injections, 52 MGF peak lists, 26 FASTA and 26 mzIdentML files",
     "modalities": [
       "mhc-ligand-elution",
       "immunopeptidomics"
@@ -17707,12 +17871,14 @@
     "formats": [
       "raw-ms",
       "fasta",
-      "tsv"
+      "tsv",
+      "mgf",
+      "mzIdentML"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD071022",
-    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD071022/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD071022/",
+    "license": "CC0 1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD071022",
     "access": "open",
     "accessions": [
       "PRIDE: PXD071022"
@@ -17730,10 +17896,11 @@
         "presentation",
         "design"
       ],
-      "why": "Flagship Wave-3 high-resolution Orbitrap Ascend label-free primary human MSS CRC W6/32 HLA-I raw MS/MS cohort for EP-003-HUMAN-MSS-CRC custom-FASTA noncanonical/cryptic-splice/ERV dark-genome open search, directly replacing low-resolution ITMS spectra with modern FTMS/HCD primary tumor runs.\n"
+      "why": "The high-resolution spectra allow direct EP-003-HUMAN-MSS-CRC searches for noncanonical and splice-derived HLA-I peptides."
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD071022/ with no auth; use PXD071022_community_annotated.sdrf.tsv for 4-digit HLA typing and Supplemental Table S1 (PMC13254395) to stratify MSS vs MSI-H primary tumors before Sage open search.\n",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown; accompanying MCP 2026 article is CC BY 4.0). Mixes MSS and MSI-H primary CRC tumors — strictly stratify MSS vs MSI-H before EP-003-HUMAN-MSS-CRC pooling. Same Montreal group (Perreault/Thibault) as PXD028309 — audit donor IDs for N_eff deduplication before pooling. Tumor-only biopsies without paired normal-adjacent colon (subtract benign PXD019643 and paired normal colon cohorts such as PXD028309 NAT). Human only.\n",
+    "agent_access": "Join the public PRIDE SDRF to Supplementary Table S1 (PMC13254395) by specimen ID to determine HLA alleles, diagnosis and microsatellite status. Group technical replicates before counting samples.",
+    "caveats": "The PRIDE project API listed CC0 on 2026-12-27. Review article and supplement terms separately. Distinguish MSS, MSI-H and non-colorectal diagnoses. Table S1 labels 1120113F as muscle despite the colorectal study description. Resolve or exclude that sample before site-specific interpretation. Check donor overlap with PXD028309 and use separate benign controls. Repeated precursor assignments can share an original scan.",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD071022",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -17742,8 +17909,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD071022/",
-    "commercial_use": null
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD071022",
+    "commercial_use": true
   },
   {
     "id": "dias-2024-crc-lb100-splicing-hla",
@@ -18710,13 +18877,71 @@
     "commercial_use": null
   },
   {
+    "id": "pak-2021-dia-hla-pxd022950",
+    "name": "Human multi-HLA spectral libraries and DIA immunopeptidomics (Pak et al., PXD022950)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "The study compares HLA peptide identification by data-independent acquisition using sample-specific and broader spectral libraries. Public files include raw spectra, a FASTA and library archives for human cell sources.",
+    "scale": "35 raw instrument files, 9 ZIP archives and 1 FASTA in the PRIDE directory",
+    "modalities": [
+      "mhc-ligand-elution",
+      "immunopeptidomics",
+      "spectral-library"
+    ],
+    "formats": [
+      "raw-ms",
+      "fasta",
+      "zip",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD022950",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD022950/",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022950",
+    "accessions": [
+      "PXD022950"
+    ],
+    "license": "CC0 1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022950",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Pak et al. via PRIDE",
+      "key_refs": [
+        "10.1016/j.mcpro.2021.100080",
+        "PMID:33845167"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    "last_updated": "2021-04",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Helps G28 audit cell source and library dependence when a putative cryptic tumor ligand is also reported in immune-cell spectra."
+    },
+    "agent_access": "Enumerate the public PRIDE directory and join acquisition and sample annotations using the SDRF. Distinguish library construction files from the spectra used for identification.",
+    "caveats": "Library entries, repeated injections and reanalyses can share source material. Deduplicate by biological sample before evaluating recurrence. The PRIDE API lists CC0 for the deposit. Check reuse terms for third-party library inputs separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022950",
+    "commercial_use": true
+  },
+  {
     "id": "pearson-2016-maps",
     "name": "Pearson 2016 MHC-I-associated peptides (MAPs) from B-LCLs",
     "category": "presentation",
     "species": [
       "human"
     ],
-    "description": "HLA-I MAPs from B lymphocytes of 18 individuals with paired RNA-seq, used to model which genomic regions generate presented peptides. Pairs immunopeptidome with transcriptome.\n",
+    "description": "HLA-I peptides from transformed B-lymphoblastoid cell lines derived from 18 donors, with paired RNA sequencing. The study relates expressed genomic regions to HLA presentation.",
     "scale": "25,270 MAPs; 18 individuals; 27 HLA-A/B allotypes",
     "modalities": [
       "mhc-ligand-elution",
@@ -18727,14 +18952,15 @@
       "rna-seq (fastq)"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD004023",
-    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/11/PXD004023/",
-    "license": "CC0 1.0 (PRIDE default); RNA-seq via SRA BioProject terms",
-    "license_url": "https://www.ebi.ac.uk/pride/",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/12/PXD004023/",
+    "license": "EBI terms of use",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004023",
     "access": "open",
     "provenance": {
       "maintainer": "IRIC / Université de Montréal (Perreault lab); PRIDE + SRA + IEDB",
       "key_refs": [
-        "10.1172/JCI88590"
+        "10.1172/JCI88590",
+        "PMID:27841757"
       ]
     },
     "last_updated": "2016",
@@ -18742,10 +18968,15 @@
       "programs": [
         "presentation"
       ],
-      "why": "Paired peptidome + transcriptome supports expression-aware presentation features; MAP list also submitted to IEDB (ref 1000704).\n"
+      "why": "The paired peptidome and transcriptome support studies of HLA presentation. The source data also allow immune-cell provenance checks for G28."
     },
-    "agent_access": "MS: PRIDE PXD004023 (API/FTP). RNA-seq: SRA BioProject PRJNA286122. Peptide list also in IEDB (reference 1000704). Bulk-downloadable.\n",
-    "caveats": "RNA-seq is controlled only by SRA/BioProject norms (open). Human only.\n",
+    "agent_access": "Use the public PRIDE project endpoint and December 2016 archive for spectra. See PRJNA286122 for the RNA study and IEDB reference 1000704 for the peptide list.",
+    "caveats": "Count transformed B-cell lines by donor. A PBMC source label can refer to the cells used to derive the line. The article reports 25,270 nonredundant peptides while the PRIDE description lists 25,172. The PRIDE API lists EBI terms of use. Check terms for RNA and peptide exports separately.",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004023",
+    "accessions": [
+      "PXD004023",
+      "PRJNA286122"
+    ],
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -18754,8 +18985,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/11/PXD004023/",
-    "commercial_use": true
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004023",
+    "commercial_use": null
   },
   {
     "id": "peptideatlas-human-hla-2025-08",
@@ -24105,6 +24336,53 @@
     ],
     "ingest_endpoint": "https://string-db.org/help/api/",
     "commercial_use": true
+  },
+  {
+    "id": "umap-hg38-mappability",
+    "name": "Umap — Human GRCh38 short-read mappability (Karimzadeh et al.)",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Genome-wide estimate of the fraction of overlapping reads that map uniquely to a human reference interval. The UCSC hg38 quantitative track exposes 24-mer scores per base.",
+    "scale": "GRCh38 reference genome, 24-base multi-read mappability track",
+    "modalities": [
+      "mappability",
+      "genome-reference"
+    ],
+    "formats": [
+      "bigwig",
+      "json",
+      "api"
+    ],
+    "landing_url": "https://bismap.hoffmanlab.org/",
+    "api": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=umap24Quantitative;chrom=chr7;start=148818070;end=148818130",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Hoffman Lab via UCSC Genome Browser",
+      "key_refs": [
+        "10.1093/nar/gky677",
+        "PMID:30169659"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Screens G28 human SCLC and MSS CRC exon flanks for ambiguous mapping and duplicated loci that can create apparently tumor-specific splice junctions."
+    },
+    "agent_access": "Query the public UCSC hg38 API with 0-based half-open intervals. Read the value field from umap24Quantitative and record uncovered bases separately. Use Umap for standard RNA-seq reference checks and reserve Bismap for bisulfite-converted sequence.",
+    "caveats": "Genomic mappability cannot prove uniqueness of a split alignment or rule out paralogous transcripts and sequencing artifacts. Dataset reuse license unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=umap24Quantitative;chrom=chr7;start=148818070;end=148818130",
+    "commercial_use": null
   },
   {
     "id": "uniparc",

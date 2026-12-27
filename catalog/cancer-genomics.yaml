@@ -6814,3 +6814,87 @@
   caveats: Adjacent kidney is a disease-context comparator, not a healthy population. Counts over an overlapping
     parent CDS do not resolve which frame is translated. A null result cannot clear a tissue-safety gate.
     Dataset redistribution and commercial terms are unverified.
+
+- id: srp211963-srrm4-human-splicing
+  name: SRP211963 — Human SRRM4 wild-type and deletion-mutant RNA-seq (Head et al. 2021)
+  category: cancer-genomics
+  species:
+  - human
+  description: Paired perturbation of the neural splicing regulator SRRM4 in human cancer cell cultures. The
+    public 19-run project includes a separable 24-hour in vitro contrast across five unambiguously labeled
+    lines (SH-SY5Y, MCF7, DU145, MDA-MB-231, HCT116). The linked recount3 matrix measures exon junctions directly.
+  scale: 19 runs in source project, 10 in the five-pair human 24-hour subset
+  modalities:
+  - bulk-rna-seq
+  - perturbation
+  - splicing
+  formats:
+  - matrix-market
+  - tsv
+  - gz
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA551123
+  download_url: https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/63/SRP211963/sra.junctions.SRP211963.ALL.MM.gz
+  accessions:
+  - SRP211963
+  - PRJNA551123
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Head et al. via NCBI SRA and recount3
+    key_refs:
+    - 10.1371/journal.pbio.3001138
+    - PMID:33621242
+    verified_on: '2026-12-27'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: For EP-001-HUMAN-SCLC G28, nominate SRRM4-responsive splice switches independently of lung histology
+      before testing their junctions in primary SCLC and healthy neural tissue.
+  agent_access: Open gzip Matrix Market counts with companion .ALL.ID.gz (rail IDs) and .ALL.RR.gz (GRCh38
+    introns) at the same path. Join by rail_id to https://duffel.rail.bio/recount3/human/data_sources/sra/metadata/63/SRP211963/sra.sra.SRP211963.MD.gz
+    and check sample_name and wt_dm before contrasting arms.
+  caveats: Exclude mouse xenografts, 7-day runs and the discordant HeLa experiment title from the five-pair
+    analysis. No primary SCLC specimens. One run per line and arm at 24 hours, with possible wild-type versus
+    mutant expression differences. No dataset license verified.
+- id: srp186687-ccle-splice-junctions
+  name: SRP186687 — Human CCLE junction counts and GENCODE v26 coverage (Ghandi et al. 2019)
+  category: cancer-genomics
+  species:
+  - human
+  description: Public RNA-seq subset of the Cancer Cell Line Encyclopedia with GRCh38 intron-level counts
+    served by Snaptron and per-gene coverage from recount3. The two views share SRA run identifiers and allow
+    local exon-inclusion versus exon-skipping contrasts.
+  scale: 1,009 Snaptron CCLE RNA-seq libraries
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - gz
+  - api
+  landing_url: https://www.ncbi.nlm.nih.gov/sra/?term=SRP186687
+  download_url: https://duffel.rail.bio/recount3/human/data_sources/sra/gene_sums/87/SRP186687/sra.gene_sums.SRP186687.G026.gz
+  api: https://snaptron.cs.jhu.edu/ccle/snaptron?regions=chr17:28960974-28963776&exact=1
+  accessions:
+  - SRP186687
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Broad Institute via SRA, Snaptron and recount3
+    key_refs:
+    - 10.1038/s41586-019-1186-3
+    - PMID:31068700
+    verified_on: '2026-12-27'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports EP-001-HUMAN-SCLC G28 direct splice-junction comparison with non-small-cell lung models
+      and control for competing canonical isoforms.
+  agent_access: Query exact intron coordinates through the linked public Snaptron API. Join rail_id to run_acc
+    and sample_name through https://snaptron.cs.jhu.edu/data/ccle/samples.tsv, then to the run-indexed G026
+    table. Discard the two initial metadata comments.
+  caveats: These splice counts come from models in depmap-ccle. The two sources share cell lines. Reconcile
+    old SRA labels with current DepMap lineage, deduplicate donor IDs, and flag disputed lines such as SBC-5.
+    Dataset redistribution terms unverified.

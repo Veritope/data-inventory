@@ -4390,3 +4390,40 @@
     default to `CC0-1.0`, whereas pre-April 2025 studies remain under EMBL-EBI Terms of Use without
     per-study SPDX waivers — marked `unknown` conservatively until checked per `MTBLS` accession. Filter
     strictly by organism (`NCBITaxon:9606`) in `s_*.txt` ISA-Tab sample sheets.'
+
+- id: umap-hg38-mappability
+  name: Umap — Human GRCh38 short-read mappability (Karimzadeh et al.)
+  category: reference
+  species:
+  - human
+  description: Genome-wide estimate of the fraction of overlapping reads that map uniquely to a human reference
+    interval. The UCSC hg38 quantitative track exposes 24-mer scores per base.
+  scale: GRCh38 reference genome, 24-base multi-read mappability track
+  modalities:
+  - mappability
+  - genome-reference
+  formats:
+  - bigwig
+  - json
+  - api
+  landing_url: https://bismap.hoffmanlab.org/
+  api: https://api.genome.ucsc.edu/getData/track?genome=hg38;track=umap24Quantitative;chrom=chr7;start=148818070;end=148818130
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Hoffman Lab via UCSC Genome Browser
+    key_refs:
+    - 10.1093/nar/gky677
+    - PMID:30169659
+    verified_on: '2026-12-27'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Screens G28 human SCLC and MSS CRC exon flanks for ambiguous mapping and duplicated loci that can
+      create apparently tumor-specific splice junctions.
+  agent_access: Query the public UCSC hg38 API with 0-based half-open intervals. Read the value field from
+    umap24Quantitative and record uncovered bases separately. Use Umap for standard RNA-seq reference checks
+    and reserve Bismap for bisulfite-converted sequence.
+  caveats: Genomic mappability cannot prove uniqueness of a split alignment or rule out paralogous transcripts
+    and sequencing artifacts. Dataset reuse license unverified.

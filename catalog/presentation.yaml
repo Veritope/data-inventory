@@ -1005,10 +1005,8 @@
   category: presentation
   species:
   - human
-  description: 'HLA-I MAPs from B lymphocytes of 18 individuals with paired RNA-seq, used to model which
-    genomic regions generate presented peptides. Pairs immunopeptidome with transcriptome.
-
-    '
+  description: HLA-I peptides from transformed B-lymphoblastoid cell lines derived from 18 donors, with paired
+    RNA sequencing. The study relates expressed genomic regions to HLA presentation.
   scale: 25,270 MAPs; 18 individuals; 27 HLA-A/B allotypes
   modalities:
   - mhc-ligand-elution
@@ -1017,29 +1015,30 @@
   - raw-ms
   - rna-seq (fastq)
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD004023
-  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/11/PXD004023/
-  license: CC0 1.0 (PRIDE default); RNA-seq via SRA BioProject terms
-  license_url: https://www.ebi.ac.uk/pride/
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/12/PXD004023/
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004023
   access: open
   provenance:
     maintainer: IRIC / Université de Montréal (Perreault lab); PRIDE + SRA + IEDB
     key_refs:
     - 10.1172/JCI88590
+    - PMID:27841757
   last_updated: '2016'
   relevance:
     programs:
     - presentation
-    why: 'Paired peptidome + transcriptome supports expression-aware presentation features; MAP list also
-      submitted to IEDB (ref 1000704).
-
-      '
-  agent_access: 'MS: PRIDE PXD004023 (API/FTP). RNA-seq: SRA BioProject PRJNA286122. Peptide list also
-    in IEDB (reference 1000704). Bulk-downloadable.
-
-    '
-  caveats: 'RNA-seq is controlled only by SRA/BioProject norms (open). Human only.
-
-    '
+    why: The paired peptidome and transcriptome support studies of HLA presentation. The source data also
+      allow immune-cell provenance checks for G28.
+  agent_access: Use the public PRIDE project endpoint and December 2016 archive for spectra. See PRJNA286122
+    for the RNA study and IEDB reference 1000704 for the peptide list.
+  caveats: Count transformed B-cell lines by donor. A PBMC source label can refer to the cells used to derive
+    the line. The article reports 25,270 nonredundant peptides while the PRIDE description lists 25,172. The
+    PRIDE API lists EBI terms of use. Check terms for RNA and peptide exports separately.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004023
+  accessions:
+  - PXD004023
+  - PRJNA286122
 - id: proteomexchange-pride-massive
   name: ProteomeXchange (PRIDE / MassIVE / jPOST / iProX)
   category: presentation
@@ -1988,14 +1987,10 @@
   category: presentation
   species:
   - human
-  description: 'Label-free W6/32 pan-HLA class I DDA immunopeptidomics on an Orbitrap Tribrid Ascend
-    (120,000 resolution MS1, FTMS/HCD MS2) paired with matched RNA-seq proteogenomics across 26 primary
-    human colon adenocarcinoma tumors spanning both microsatellite-stable (MSS) and MSI-H subtypes (115,292
-    unique MAPs across 61 HLA alleles; 52 Thermo .raw injections, 26 patient proteogenomic FASTAs, 52 MGF,
-    26 mzid, and 4-digit HLA-typed SDRF).
-
-    '
-  scale: 26 primary human CRC tumors (MSS & MSI-H; 52 label-free Thermo .raw + 26 patient FASTAs)
+  description: HLA class I peptide profiling of 26 human tumor specimens with W6/32 enrichment and Orbitrap
+    Tribrid Ascend mass spectrometry. The study reports 115,292 unique peptides and includes specimen-specific
+    proteogenomic sequence databases and HLA typing.
+  scale: 26 samples, 52 raw injections, 52 MGF peak lists, 26 FASTA and 26 mzIdentML files
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2003,10 +1998,12 @@
   - raw-ms
   - fasta
   - tsv
+  - mgf
+  - mzIdentML
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD071022
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD071022/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD071022/
+  license: CC0 1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD071022
   access: open
   accessions:
   - 'PRIDE: PXD071022'
@@ -2015,28 +2012,21 @@
     key_refs:
     - 10.1016/j.mcpro.2026.101581
     - PMID:42106149
-  last_updated: '2026-05'
+  last_updated: 2026-05
   relevance:
     programs:
     - presentation
     - design
-    why: 'Flagship Wave-3 high-resolution Orbitrap Ascend label-free primary human MSS CRC W6/32 HLA-I raw
-      MS/MS cohort for EP-003-HUMAN-MSS-CRC custom-FASTA noncanonical/cryptic-splice/ERV dark-genome open
-      search, directly replacing low-resolution ITMS spectra with modern FTMS/HCD primary tumor runs.
-
-      '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD071022/
-    with no auth; use PXD071022_community_annotated.sdrf.tsv for 4-digit HLA typing and Supplemental Table S1
-    (PMC13254395) to stratify MSS vs MSI-H primary tumors before Sage open search.
-
-    '
-  caveats: 'PRIDE assigns no SPDX license (marked unknown; accompanying MCP 2026 article is CC BY 4.0).
-    Mixes MSS and MSI-H primary CRC tumors — strictly stratify MSS vs MSI-H before EP-003-HUMAN-MSS-CRC
-    pooling. Same Montreal group (Perreault/Thibault) as PXD028309 — audit donor IDs for N_eff deduplication
-    before pooling. Tumor-only biopsies without paired normal-adjacent colon (subtract benign PXD019643 and
-    paired normal colon cohorts such as PXD028309 NAT). Human only.
-
-    '
+    why: The high-resolution spectra allow direct EP-003-HUMAN-MSS-CRC searches for noncanonical and splice-derived
+      HLA-I peptides.
+  agent_access: Join the public PRIDE SDRF to Supplementary Table S1 (PMC13254395) by specimen ID to determine
+    HLA alleles, diagnosis and microsatellite status. Group technical replicates before counting samples.
+  caveats: The PRIDE project API listed CC0 on 2026-12-27. Review article and supplement terms separately.
+    Distinguish MSS, MSI-H and non-colorectal diagnoses. Table S1 labels 1120113F as muscle despite the colorectal
+    study description. Resolve or exclude that sample before site-specific interpretation. Check donor overlap
+    with PXD028309 and use separate benign controls. Repeated precursor assignments can share an original
+    scan.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD071022
 - id: cleyle-2022-crc-paired-nat-hla
   name: Paired Primary Human Colorectal Cancer vs Autologous Normal Colon TMT6plex HLA-I Immunopeptidome (PXD028309)
   category: presentation
@@ -2714,3 +2704,91 @@
   caveats: Public article wording and archive access status differ. The deposit is classified as controlled
     here. Multiple engines can report the same spectrum. Predicted HLA alleles and splice labels do not
     establish allele restriction or a unique transcript of origin. Verify reuse rights separately.
+
+- id: chong-2018-high-throughput-hla-pxd006939
+  name: Human HLA-I and HLA-II ligand profiling and interferon response (Chong et al., PXD006939)
+  category: presentation
+  species:
+  - human
+  description: Human immunopeptidomics study of HLA class I and II ligands from cell lines and expanded tumor-infiltrating
+    lymphocytes. The deposit also includes an ovarian cancer cell line experiment comparing interferon-gamma
+    exposure with control conditions.
+  scale: 121 raw instrument files and 3 ZIP archives in the PRIDE directory
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  - perturbation
+  formats:
+  - raw-ms
+  - zip
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD006939
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/12/PXD006939/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006939
+  accessions:
+  - PXD006939
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006939
+  access: open
+  provenance:
+    maintainer: Chong et al. via PRIDE
+    key_refs:
+    - 10.1074/mcp.tir117.000383
+    - PMID:29242379
+    verified_on: '2026-12-27'
+  last_updated: 2017-12
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use source runs to assess whether G28 ligand observations came from immune cells, tumor cells or
+      perturbed cells before combining catalog hits with primary tumor evidence.
+  agent_access: Read public PRIDE project metadata and the SDRF. Enumerate files from the archive directory,
+    grouping technical replicates by cell source, treatment and HLA class.
+  caveats: Expanded lymphocytes and transformed lines do not measure baseline expression in healthy tissues.
+    Separate HLA-I and HLA-II runs and check overlap with spectral libraries and reprocessed atlases. The
+    PRIDE project lists EBI terms of use. Verify downstream redistribution rights.
+- id: pak-2021-dia-hla-pxd022950
+  name: Human multi-HLA spectral libraries and DIA immunopeptidomics (Pak et al., PXD022950)
+  category: presentation
+  species:
+  - human
+  description: The study compares HLA peptide identification by data-independent acquisition using sample-specific
+    and broader spectral libraries. Public files include raw spectra, a FASTA and library archives for human
+    cell sources.
+  scale: 35 raw instrument files, 9 ZIP archives and 1 FASTA in the PRIDE directory
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  - spectral-library
+  formats:
+  - raw-ms
+  - fasta
+  - zip
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD022950
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD022950/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022950
+  accessions:
+  - PXD022950
+  license: CC0 1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022950
+  access: open
+  provenance:
+    maintainer: Pak et al. via PRIDE
+    key_refs:
+    - 10.1016/j.mcpro.2021.100080
+    - PMID:33845167
+    verified_on: '2026-12-27'
+  last_updated: 2021-04
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Helps G28 audit cell source and library dependence when a putative cryptic tumor ligand is also reported
+      in immune-cell spectra.
+  agent_access: Enumerate the public PRIDE directory and join acquisition and sample annotations using the
+    SDRF. Distinguish library construction files from the spectra used for identification.
+  caveats: Library entries, repeated injections and reanalyses can share source material. Deduplicate by biological
+    sample before evaluating recurrence. The PRIDE API lists CC0 for the deposit. Check reuse terms for third-party
+    library inputs separately.
