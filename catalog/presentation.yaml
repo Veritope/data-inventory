@@ -2990,7 +2990,7 @@
   access: open
   provenance:
     maintainer: ImmunoVerse authors, Yarmarkovich lab at NYU
-    key_refs: ['10.1101/2025.01.22.634237', 'PMID:40672284']
+    key_refs: ['10.1101/2025.01.22.634237', 'PMID:40672284', '10.1093/nar/gkac776', 'PMID:36099422']
   relevance:
     programs: [presentation]
     why: >-
@@ -3010,6 +3010,11 @@
     q-values do not establish subgroup error control. An ORF or epitope
     table match alone does not prove HLA presentation. Confirm a tissue
     label from metadata before interpreting an individual spectrum.
+    The 94,375 distinct sequences and tissue counts in Epitopes_In_Normal_Tissues.txt
+    agree with Cai et al. (IEAtlas, PMC9825419). Attribution is provisional.
+    That study used 5 percent PSM FDR. The hosted summary lacks scan,
+    donor, HLA class and q-value fields. It likely overlaps PXD013649
+    and PXD019643, so count each acquisition only once.
     External data redistribution terms were not verified.
 - id: hla-ligand-atlas-dilution-pxd024809
   name: HLA Ligand Atlas JY dilution benchmark for DDA and DIA (PXD024809)
@@ -3144,3 +3149,29 @@
     Query open full text by PMID or PMC ID. Use the recorded spreadsheet and its worksheet named Supplemntary Data 2b to verify the KRAS and HLA annotations.
   caveats: >-
     The public mutation summary is distinct from protected exome reads. Published cell line results and other papers reusing the spectra cannot add independent tumor donors. HLA binding and allele assignment are predicted. Verify redistribution and commercial use terms separately before reuse.
+- id: chong-2020-public-hla-psms
+  name: Public human melanoma and matched lung HLA peptide identifications from NewAnce (Chong et al., 2020)
+  category: presentation
+  species: [human]
+  description: >-
+    Supplementary Data 1 includes sample HLA-I typing and file names. Supplementary Data 3 records noncanonical PSMs with scan, charge and search scores. The public PRIDE archive supplies additional NewAnce target and decoy PSM tables, including paired normal and tumor lung searches.
+  scale: Seven melanoma cell lines and two lung cancer pairs in the study
+  modalities: [immunopeptidomics, peptide-spectrum-matches, hla-typing]
+  formats: [xlsx, tsv, zip]
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD013649
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7064602.1/41467_2020_14968_MOESM5_ESM.xlsx
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013649/files?pageSize=100&page=0
+  license: unknown
+  access: open
+  accessions: [PXD013649, PMC7064602]
+  provenance:
+    maintainer: Chong et al., PRIDE and PubMed Central
+    key_refs: ['10.1038/s41467-020-14968-9', 'PMID:32157095']
+  relevance:
+    programs: [presentation]
+    why: >-
+      Provides prior uORF identifications and a matched lung comparator for G28 human cancer searches.
+  agent_access: >-
+    Use the linked public spreadsheet and replace MOESM5 with MOESM3 for Supplementary Data 1. In PXD013649 use the SDRF for lung and the NewAncePSMs text members of the search ZIP archives. The PRIDE files API returns project file metadata. Use the spreadsheet for scan-level searches.
+  caveats: >-
+    Same cohort as chong-2020-noncanonical. Restrict this record to public immunopeptidomic metadata and search results. Matched sequencing data remain controlled at EGA. PRIDE identifies the deposit as CC0 and the article states CC BY 4.0, with third-party exceptions. Verify applicable terms for combined redistribution. Cross-reference filenames to the SDRF before assigning lung compartment. Repeated injections and alternate analyses do not add donors.
