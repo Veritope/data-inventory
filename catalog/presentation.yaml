@@ -651,8 +651,8 @@
     hla-ligand-atlas.org.
 
     '
-  scale: ~227 ligandomes (198 HLA-I + 220 HLA-II) across 29 benign tissue types from 21 subjects; raw+processed
-    MS
+  scale: 227 benign tissue samples in the paper. 3,426 PRIDE files, including 1,470 raw, 1,471 peak
+    and 483 result files
   size_bytes: 1393178404881
   modalities:
   - mhc-ligand-elution
@@ -661,8 +661,8 @@
   - mzid
   - raw
   - fasta
-  landing_url: https://hla-ligand-atlas.org/
-  download_url: https://www.ebi.ac.uk/pride/archive/projects/PXD019643
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD019643
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD019643/
   api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
   license: CC0 1.0
   license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
@@ -671,6 +671,7 @@
     maintainer: Rammensee/Walz groups, University of Tübingen (deposited to PRIDE/ProteomeXchange)
     key_refs:
     - 10.1136/jitc-2020-002071
+    - PMID:33858848
   accessions:
   - PXD019643
   last_updated: 2021 (DDA); portal ongoing
@@ -683,28 +684,23 @@
       presentation models.
 
       '
-  agent_access: 'Fully automatable via PRIDE/ProteomeXchange: HTTP/FTP/Aspera bulk download, no auth.
-    Very large (~1.4 TB) — plan storage/bandwidth. Portal also serves a queryable peptide table.
-
-    '
-  caveats: The PRIDE project API explicitly reports Creative Commons Public Domain (CC0), checked 2026-12-27.
-    This applies to the PRIDE deposit. Check separate terms for the portal and article supplements.
-    The same samples occur in marcu-2021-hla-ligand-atlas-raw. For G28, the 244 class-I W6-32 DDA mzIdentML
-    reports use a conventional search space. Also inspect Marcu et al. Supplementary Table S3 for the
-    separate cryptic search. A missing database entry cannot support a negative presentation call. Technical
-    injections are repeated measurements.
+  agent_access: Page through /files?pageSize=100&page=0 and subsequent pages on the project API. Use
+    the direct HTTPS archive and compare checksums. The class I W6-32 and class II Tue39L243 files are
+    distinct. Match repeated acquisitions and merged search reports by sample code and tissue.
+  caveats: Same DDA deposit as marcu-2021-hla-ligand-atlas-raw and the MassIVE import MSV000096271.
+    The 2025 DIA extension reuses biological material. PXD020186 is a separate glioblastoma example.
+    The conventional search database may omit noncanonical sequences. A negative filtered search is
+    not evidence that a peptide is absent. CC0 verified for this PRIDE deposit on 2026-12-27.
 - id: hla-ligand-atlas-dia
   name: HLA Ligand Atlas — DIA-SWATH benign immunopeptidome extension
   category: presentation
   species:
   - human
-  description: 'Data-independent acquisition (DIA-SWATH) extension of the HLA Ligand Atlas: matched DIA
-    LC-MS/MS runs over the same benign tissues/subjects as the original DDA atlas, increasing sensitivity
-    and depth of the normal-tissue HLA-I/II presentation reference. (Cross-references presentation agent.)
-
-    '
-  scale: Extends to ~30 benign tissues, 51 HLA-I and 86 HLA-II alleles; 1,274 DDA runs referenced, DIA
-    runs here
+  description: Paired data-independent acquisition of nonmalignant human HLA-I and HLA-II immunopeptidomes.
+    This extends the HLA Ligand Atlas measurements. DDA reference libraries and DIA raw acquisitions
+    are distinct file types in this project.
+  scale: 946 DIA runs from 242 nonmalignant samples, 18 subjects and 29 tissues as reported in 2025.
+    2,384 deposited files
   size_bytes: 871327190051
   modalities:
   - mhc-ligand-elution
@@ -714,8 +710,8 @@
   - mzML
   - raw
   - tsv
-  landing_url: https://hla-ligand-atlas.org/
-  download_url: https://www.ebi.ac.uk/pride/archive/projects/PXD024837
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD024837
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD024837/
   api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024837
   license: CC0 1.0
   license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024837
@@ -723,11 +719,10 @@
   provenance:
     maintainer: University of Tübingen (PRIDE/ProteomeXchange)
     key_refs:
-    - 10.1136/jitc-2020-002071
     - 10.1136/jitc-2025-012083
-    - 10.1093/nar/gkaf365
-    - 10.1136/jitc-2020-001566
-    - 10.1093/nar/...
+    - PMID:40887106
+    - 10.1136/jitc-2020-002071
+    - PMID:33858848
   last_updated: 2021-2025 (DIA)
   relevance:
     programs:
@@ -738,18 +733,15 @@
       self-presentation filter (removing candidate epitopes presented on benign tissue).
 
       '
-  agent_access: 'Bulk DIA raw + results via PRIDE (PXD024837) FTP/Globus; query/download via hla-ligand-atlas.org.
-    No auth.
-
-    '
-  caveats: The PRIDE API explicitly identifies PXD024837 as DIA-SWATH and lists DOI 10.1136/jitc-2025-012083
-    and a CC0 license, verified 2026-12-27. This is the PRIDE deposit license. Portal, supplements and
-    related deposits may differ. PXD019643 is the benign DDA accession. PXD020186 is a separate companion
-    cancer deposit. Reconcile donor and specimen overlap across acquisition modes before counting independent
-    observations. A library-limited search cannot exclude unrepresented peptides.
+  agent_access: Use the PRIDE project API and paginated files route. Select RAW and DIA by filename
+    and class. For example, 20 W6-32 aorta acquisitions cover 10 donor codes in duplicate. Other files
+    include libraries derived from DDA. The HTTPS archive and metadata were checked on 2026-12-27.
+  caveats: DIA and PXD019643 DDA runs overlap in tissue and donor. Count technical acquisitions separately
+    from biological replication. PXD024809 is a JY cell dilution benchmark. PXD020186 is a glioblastoma
+    example. The PRIDE license is CC0. Check separate software and portal terms. Some project files
+    lack a published checksum.
   accessions:
-  - 'PRIDE/ProteomeXchange: PXD024837 (DIA-SWATH)'
-  - 'related DDA: PXD020186, PXD019643; dynamic-range: PXD024809'
+  - PXD024837
   cross_listed: true
 - id: hla-ligand-atlas-usecase
   name: HLA Ligand Atlas — glioblastoma use-case subset (PXD020186)
@@ -769,14 +761,15 @@
   - mzML
   - mzid
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD020186
-  download_url: https://www.ebi.ac.uk/pride/archive/projects/PXD020186
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/license
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD020186/
+  license: CC0 1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020186
   access: open
   provenance:
     maintainer: University of Tübingen (PRIDE/ProteomeXchange)
     key_refs:
     - 10.1136/jitc-2020-002071
+    - PMID:33858848
   last_updated: '2021-04-16'
   relevance:
     programs:
@@ -786,12 +779,15 @@
       target nomination workflows.
 
       '
-  agent_access: 'PRIDE bulk download, no auth, modest size (~18 GB). Fully automatable.
-
-    '
-  caveats: 'license: unknown (PRIDE open policy). Small illustrative subset, not a cohort.
-
-    '
+  agent_access: Check the project description and the PRIDE files endpoint. The study has 18 RAW, 18
+    PEAK and 6 RESULT files plus one experimental design. Individual files are available from the direct
+    HTTPS archive.
+  caveats: Three glioblastoma samples. The shared project title mentions benign tissues but the description
+    and GBM filenames identify the tumor example. Do not include these measurements in normal controls.
+    The benign DDA accession is PXD019643. CC0 verified in the PRIDE API on 2026-12-27.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020186
+  accessions:
+  - PXD020186
 - id: hpvdb
   name: HPVdb — Human Papillomavirus T-cell Antigen Database
   category: presentation
@@ -3009,3 +3005,45 @@
     table match alone does not prove HLA presentation. Confirm a tissue
     label from metadata before interpreting an individual spectrum.
     External data redistribution terms were not verified.
+- id: hla-ligand-atlas-dilution-pxd024809
+  name: HLA Ligand Atlas JY dilution benchmark for DDA and DIA (PXD024809)
+  category: presentation
+  species:
+  - human
+  description: HLA class I immunopeptidomics dilution benchmark using a human JY lymphoblastoid cell line.
+    Companion to the HLA Ligand Atlas DIA study. Raw data and search outputs permit comparisons of technical
+    sensitivity.
+  scale: 1 cell line, 15 DDA and 10 DIA raw files, 68 deposited files in total
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  - dia-ms
+  formats:
+  - raw
+  - tsv
+  - txt
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD024809
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD024809/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024809
+  size_bytes: 14879555168
+  license: CC0 1.0
+  access: open
+  accessions:
+  - PXD024809
+  provenance:
+    maintainer: University of Tübingen, PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1136/jitc-2025-012083
+    - PMID:40887106
+  relevance:
+    programs:
+    - presentation
+    why: G28 technical comparator to separate acquisition sensitivity and library incompleteness from
+      claims of biological absence in tumor and benign HLA analyses.
+  agent_access: Use the PRIDE project API and /files endpoint. Split the 25 RAW filenames by DDA or DIA,
+    dilution and technical run. Keep processed search and library files separate. CC0 and file sizes checked
+    on 2026-12-27.
+  caveats: An EBV-immortalized cell line and a technical dilution series. Do not add these replicates
+    to benign tissue, independent donor or cancer prevalence denominators. The paired normal tissue data
+    are PXD024837 and PXD019643.

@@ -432,28 +432,28 @@
   category: healthy-baseline
   species:
   - human
-  description: 'A reference immunopeptidome of HLA class I and class II ligands eluted from benign (non-malignant)
-    human tissues collected at autopsy/surgery, spanning many organs and subjects. Designed as a "normal
-    tissue" baseline to subtract self-peptides when nominating tumor-specific targets.
-
-    '
-  scale: ~90,000 HLA-I and ~140,000 HLA-II ligands; 225+ samples; ~29 tissues; 21+ subjects; 51 HLA-I
-    / 86 HLA-II allotypes
+  description: Published human HLA Ligand Atlas and web portal for benign class I and II ligand presentation.
+    The original article and its supplementary tables describe the reference. The 2025 DIA publication
+    uses overlapping material.
+  scale: Original paper reports 227 benign tissue samples, 90,428 class I and 142,625 class II ligands
   modalities:
   - mhc-ligand-elution
   formats:
   - csv
   - tsv
   - sqlite/db dump
-  landing_url: https://hla-ligand-atlas.org/
-  download_url: https://hla-ligand-atlas.org/data
-  license: CC BY 4.0 (to verify on download page)
-  license_url: https://hla-ligand-atlas.org/
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8054196/
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD019643/
+  license: unknown
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8054196/
   access: open
   provenance:
     maintainer: University of Tübingen (Rammensee/Walz groups), Germany
     key_refs:
     - 10.1136/jitc-2020-002071
+    - PMID:33858848
+    - 10.1136/jitc-2025-012083
+    - PMID:40887106
   last_updated: 2021 (ongoing)
   relevance:
     programs:
@@ -463,27 +463,26 @@
       is a safety flag. Directly informs target triage for presentation and design programs.
 
       '
-  agent_access: 'Flat-file downloads (peptide tables + metadata) directly fetchable, no auth. Site occasionally
-    returns 503 under load; retry. Bulk-downloadable.
-
-    '
-  caveats: 'Data license not explicitly surfaced on landing page at fetch time (preprint/paper are CC
-    BY 4.0) - verify on the data page before redistribution. Human only; no canine equivalent (a known
-    gap for comparative-oncology baselines).
-
-    '
+  agent_access: The portal at https://hla-ligand-atlas.org/ and its /data page both returned HTTP 503
+    on 2026-12-27. For a stable fallback, use the paper supplements or the verified PXD019643 API and
+    archive for DDA. See hla-ligand-atlas-dia for the DIA release.
+  caveats: Umbrella record. Do not count the portal, papers, PRIDE, MassIVE or the DDA and DIA acquisitions
+    as independent cohorts. Portal-specific data terms could not be verified. The PRIDE deposits have
+    separate explicit CC0 terms. PXD020186 is the glioblastoma example and must be excluded from benign
+    samples.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
+  accessions:
+  - PXD019643
+  - PXD024837
 - id: hla-ligand-atlas-normal
-  name: HLA Ligand Atlas (benign / normal-tissue immunopeptidome)
+  name: HLA Ligand Atlas benign DDA reference and MassIVE import
   category: healthy-baseline
   species:
   - human
-  description: 'Reference of naturally presented HLA class I and class II ligands eluted from benign (non-malignant)
-    human tissues across many organs and multiple donors, with paired HLA typing. The key normal-tissue
-    immunopeptidomics "self-presentation" reference for filtering candidate presented antigens. (Note:
-    an immunopeptidomics resource — cross-references the presentation agent.)
-
-    '
-  scale: ~227 benign tissue samples; tens of thousands of HLA-I/II ligands; DIA extension added
+  description: Benign human tissue HLA class I and class II measurements. MassIVE identifies MSV000096271
+    as an imported PXD019643 dataset. This record resolves to the original PRIDE deposit.
+  scale: 227 benign tissue samples reported in the original paper. 1,470 raw files in the PRIDE DDA
+    deposit
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -493,17 +492,18 @@
   - csv
   - raw
   - web
-  landing_url: https://hla-ligand-atlas.org/
-  download_url: https://hla-ligand-atlas.org/data
-  api: https://www.ebi.ac.uk/pride/archive/projects/PXD020186
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000096271
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD019643/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
   license: CC0 1.0
-  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
   access: open
   provenance:
     maintainer: University of Tübingen (Rammensee/Walz groups) and collaborators
     key_refs:
-    - 10.1136/jitc-2020-001566
-  last_updated: 2024 (DIA extension); orig. 2021
+    - 10.1136/jitc-2020-002071
+    - PMID:33858848
+  last_updated: 2021 DDA, mirrored at MassIVE
   relevance:
     programs:
     - presentation
@@ -513,16 +513,16 @@
       for target/epitope selection, removing candidates whose HLA ligands appear on benign tissue.
 
       '
-  agent_access: 'Downloadable tables from hla-ligand-atlas.org; raw MS data mirrored on PRIDE (PXD020186)
-    and MassIVE (MSV000096271) via FTP/Globus. No auth.
-
-    '
-  caveats: 'Data is CC0 (public domain) — unusually permissive; the paper text is CC BY 4.0 (don''t conflate).
-    Sample/ligand counts differ between preprint/published versions — note version. OVERLAPS the presentation
-    agent''s catalog; cross-reference rather than deep-duplicate. Donor HLA coverage is finite (not all
-    alleles represented).
-
-    '
+  agent_access: Resolve the PRIDE project API and paginated files route for PXD019643 or follow the
+    HTTPS archive. The MassIVE landing page identifies the source accession and CC0 terms. Both endpoints
+    checked on 2026-12-27.
+  caveats: Alias of hla-ligand-atlas-dda and marcu-2021-hla-ligand-atlas-raw. The separate PXD020186
+    project comprises three glioblastoma samples despite the similar project title. Exclude it from
+    the benign baseline. PXD024837 is a paired acquisition extension. CC0 applies to the deposited data,
+    not automatically to portal content.
+  accessions:
+  - PXD019643
+  - MSV000096271
 - id: hpa
   name: Human Protein Atlas (HPA)
   category: healthy-baseline
