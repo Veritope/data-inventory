@@ -7937,3 +7937,100 @@
     Multiple records can share a model name. A repeated allele may reflect
     expression imbalance or copy loss. No binding, presentation or genomic
     zygosity follows from RNA typing alone. No repository license verified.
+- id: gse76307-sw480-apc-restoration
+  name: GSE76307 — APC restoration in human SW480 colorectal cancer cells
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    King et al. compared parental APC-defective SW480 with a vector control and
+    restored functional APC in the same colorectal model. The public recount3
+    count matrix allows direct measurement of exon junction usage in each arm.
+  scale: Nine RNA-seq runs from three biological replicates per condition in one cell line
+  modalities: [bulk-rna-seq, perturbation, splicing]
+  formats: [matrix-market, tsv, gz]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76307
+  download_url: https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/48/SRP067748/sra.junctions.SRP067748.ALL.MM.gz
+  accessions: [GSE76307, SRP067748, PRJNA306863]
+  license: unknown
+  access: open
+  provenance:
+    maintainer: King et al. via NCBI GEO and recount3
+    key_refs: ['10.1016/j.gdata.2016.02.001', 'PMID:26981430']
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      For EP-003-HUMAN-MSS-CRC G28, compare splice usage in two APC-defective
+      controls against APC restoration in a Cellosaurus MSS line, then test the
+      same junctions in isogenic human colon organoids and primary tumors.
+  agent_access: >-
+    Download .ALL.MM.gz plus .ALL.ID.gz and .ALL.RR.gz from the same directory.
+    Join ID rail_id to https://duffel.rail.bio/recount3/human/data_sources/sra/metadata/48/SRP067748/sra.sra.SRP067748.MD.gz
+    using sample_title to identify sw480, sw480+CONTROL and sw480+APC.
+  caveats: >-
+    One cell line, stable restoration context, single-end RNA. Replicates do not
+    add donors. SW480 and SW620 share a donor. A junction response alone cannot
+    establish an essential peptide or malignant specificity. License unverified.
+- id: gse125472-colon-organoids-apc-wnt
+  name: GSE125472 — Isogenic human colon organoids with APC editing and Wnt stimulation
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    Michels et al. compared matched wild-type and APC-mutant human colon organoids
+    across three donors with and without Wnt stimulation. RNA-seq junction counts
+    allow separate contrasts of APC mutation and exogenous ligand.
+  scale: Twelve RNA-seq libraries from three donors and four conditions per donor
+  modalities: [bulk-rna-seq, perturbation, splicing]
+  formats: [matrix-market, tsv, gz]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125472
+  download_url: https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/98/SRP181198/sra.junctions.SRP181198.ALL.MM.gz
+  accessions: [GSE125472, SRP181198, PRJNA516452]
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Michels et al. via NCBI GEO and recount3
+    key_refs: ['10.1084/jem.20180823', 'PMID:30792186']
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Test whether an APC-linked candidate junction persists across both Wnt
+      contexts and normal donor backgrounds before inferring cancer specificity.
+  agent_access: >-
+    Download .ALL.MM.gz plus .ALL.ID.gz and .ALL.RR.gz from the same directory.
+    Join ID rail_id to https://duffel.rail.bio/recount3/human/data_sources/sra/metadata/98/SRP181198/sra.sra.SRP181198.MD.gz
+    using donor, mutation status and Wnt in medium in sample_attributes.
+  caveats: >-
+    Engineered colon organoids with unverified MSS status. No established cancer
+    dependence or peptide presentation follows from RNA. Donor 3 recurs in
+    GSE125578. Dataset license unverified.
+- id: gse125578-apc-alleles-wnt-dose
+  name: GSE125578 — Human colon organoid APC repeat variants and Wnt dose
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    A complementary Michels et al. human organoid series comparing APC states
+    and Wnt dose in donor 3. It includes APC variants retaining two or three
+    20-amino-acid repeats alongside wild-type organoids.
+  scale: Thirty RNA-seq libraries from one donor across two related panels
+  modalities: [bulk-rna-seq, perturbation, splicing]
+  formats: [matrix-market, tsv, gz]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125578
+  download_url: https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/59/SRP181859/sra.junctions.SRP181859.ALL.MM.gz
+  accessions: [GSE125578, SRP181859, PRJNA516869]
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Michels et al. via NCBI GEO and recount3
+    key_refs: ['10.1084/jem.20180823', 'PMID:30792186']
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Stress-test apparent APC-linked splice changes for dose sensitivity and
+      robustness to the number of remaining APC 20-amino-acid repeats.
+  agent_access: >-
+    Download .ALL.MM.gz plus .ALL.ID.gz and .ALL.RR.gz from the same directory.
+    Join ID rail_id to https://duffel.rail.bio/recount3/human/data_sources/sra/metadata/59/SRP181859/sra.sra.SRP181859.MD.gz
+    using sample_title and sample_attributes. Preserve case and experiment blocks.
+  caveats: >-
+    Donor 3 overlaps GSE125472. Do not pool both dose and allele panels as extra
+    donors. Technical or clone replicates and Wnt treatment can influence splice
+    ratios. Engineered model with unverified MSS status. License unverified.

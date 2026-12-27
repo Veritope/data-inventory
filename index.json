@@ -2845,6 +2845,114 @@
     "commercial_use": null
   },
   {
+    "id": "gse125472-colon-organoids-apc-wnt",
+    "name": "GSE125472 — Isogenic human colon organoids with APC editing and Wnt stimulation",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Michels et al. compared matched wild-type and APC-mutant human colon organoids across three donors with and without Wnt stimulation. RNA-seq junction counts allow separate contrasts of APC mutation and exogenous ligand.",
+    "scale": "Twelve RNA-seq libraries from three donors and four conditions per donor",
+    "modalities": [
+      "bulk-rna-seq",
+      "perturbation",
+      "splicing"
+    ],
+    "formats": [
+      "matrix-market",
+      "tsv",
+      "gz"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125472",
+    "download_url": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/98/SRP181198/sra.junctions.SRP181198.ALL.MM.gz",
+    "accessions": [
+      "GSE125472",
+      "SRP181198",
+      "PRJNA516452"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Michels et al. via NCBI GEO and recount3",
+      "key_refs": [
+        "10.1084/jem.20180823",
+        "PMID:30792186"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Test whether an APC-linked candidate junction persists across both Wnt contexts and normal donor backgrounds before inferring cancer specificity."
+    },
+    "agent_access": "Download .ALL.MM.gz plus .ALL.ID.gz and .ALL.RR.gz from the same directory. Join ID rail_id to https://duffel.rail.bio/recount3/human/data_sources/sra/metadata/98/SRP181198/sra.sra.SRP181198.MD.gz using donor, mutation status and Wnt in medium in sample_attributes.",
+    "caveats": "Engineered colon organoids with unverified MSS status. No established cancer dependence or peptide presentation follows from RNA. Donor 3 recurs in GSE125578. Dataset license unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/98/SRP181198/sra.junctions.SRP181198.ALL.MM.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "gse125578-apc-alleles-wnt-dose",
+    "name": "GSE125578 — Human colon organoid APC repeat variants and Wnt dose",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "A complementary Michels et al. human organoid series comparing APC states and Wnt dose in donor 3. It includes APC variants retaining two or three 20-amino-acid repeats alongside wild-type organoids.",
+    "scale": "Thirty RNA-seq libraries from one donor across two related panels",
+    "modalities": [
+      "bulk-rna-seq",
+      "perturbation",
+      "splicing"
+    ],
+    "formats": [
+      "matrix-market",
+      "tsv",
+      "gz"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125578",
+    "download_url": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/59/SRP181859/sra.junctions.SRP181859.ALL.MM.gz",
+    "accessions": [
+      "GSE125578",
+      "SRP181859",
+      "PRJNA516869"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Michels et al. via NCBI GEO and recount3",
+      "key_refs": [
+        "10.1084/jem.20180823",
+        "PMID:30792186"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Stress-test apparent APC-linked splice changes for dose sensitivity and robustness to the number of remaining APC 20-amino-acid repeats."
+    },
+    "agent_access": "Download .ALL.MM.gz plus .ALL.ID.gz and .ALL.RR.gz from the same directory. Join ID rail_id to https://duffel.rail.bio/recount3/human/data_sources/sra/metadata/59/SRP181859/sra.sra.SRP181859.MD.gz using sample_title and sample_attributes. Preserve case and experiment blocks.",
+    "caveats": "Donor 3 overlaps GSE125472. Do not pool both dose and allele panels as extra donors. Technical or clone replicates and Wnt treatment can influence splice ratios. Engineered model with unverified MSS status. License unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/59/SRP181859/sra.junctions.SRP181859.ALL.MM.gz",
+    "commercial_use": null
+  },
+  {
     "id": "gse149175",
     "name": "Mouse SCLC RPM and RPR2 tumors, feature counts (GEO GSE149175)",
     "category": "cancer-genomics",
@@ -3975,6 +4083,60 @@
       3
     ],
     "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE72970[Accession]+OR+GSE62080[Accession]+OR+GSE42387[Accession]&retmode=json",
+    "commercial_use": null
+  },
+  {
+    "id": "gse76307-sw480-apc-restoration",
+    "name": "GSE76307 — APC restoration in human SW480 colorectal cancer cells",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "King et al. compared parental APC-defective SW480 with a vector control and restored functional APC in the same colorectal model. The public recount3 count matrix allows direct measurement of exon junction usage in each arm.",
+    "scale": "Nine RNA-seq runs from three biological replicates per condition in one cell line",
+    "modalities": [
+      "bulk-rna-seq",
+      "perturbation",
+      "splicing"
+    ],
+    "formats": [
+      "matrix-market",
+      "tsv",
+      "gz"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76307",
+    "download_url": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/48/SRP067748/sra.junctions.SRP067748.ALL.MM.gz",
+    "accessions": [
+      "GSE76307",
+      "SRP067748",
+      "PRJNA306863"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "King et al. via NCBI GEO and recount3",
+      "key_refs": [
+        "10.1016/j.gdata.2016.02.001",
+        "PMID:26981430"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "For EP-003-HUMAN-MSS-CRC G28, compare splice usage in two APC-defective controls against APC restoration in a Cellosaurus MSS line, then test the same junctions in isogenic human colon organoids and primary tumors."
+    },
+    "agent_access": "Download .ALL.MM.gz plus .ALL.ID.gz and .ALL.RR.gz from the same directory. Join ID rail_id to https://duffel.rail.bio/recount3/human/data_sources/sra/metadata/48/SRP067748/sra.sra.SRP067748.MD.gz using sample_title to identify sw480, sw480+CONTROL and sw480+APC.",
+    "caveats": "One cell line, stable restoration context, single-end RNA. Replicates do not add donors. SW480 and SW620 share a donor. A junction response alone cannot establish an essential peptide or malignant specificity. License unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/48/SRP067748/sra.junctions.SRP067748.ALL.MM.gz",
     "commercial_use": null
   },
   {
@@ -20787,6 +20949,62 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD071022",
+    "commercial_use": true
+  },
+  {
+    "id": "de-beijer-2022-hepatocyte-hla",
+    "name": "Human primary hepatocyte HLA-I ligandome with six non-tumor controls (de Beijer et al., 2022)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Public human liver HLA-I immunopeptidomes in PXD023143, including hepatocyte isolates from one transplant-rejected liver and five patients with no liver tumor. The workbook links donor numbers, tissue, peptide assignments, scores, filenames and scans. Supplementary Table 1 gives HLA types. The project contains additional tumor and non-tumor samples.",
+    "scale": "22 study donors, 72 vendor acquisitions and a 29,126,458-byte identification workbook",
+    "size_bytes": 70992448597,
+    "modalities": [
+      "immunopeptidomics",
+      "peptide-spectrum-matches",
+      "hla-typing"
+    ],
+    "formats": [
+      "xlsx",
+      "raw-ms",
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD023143",
+    "download_url": "https://ftp.ebi.ac.uk/pride-archive/2022/09/PXD023143/Peptide_overview_and_donor_key.xlsx",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD023143/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD023143",
+    "access": "open",
+    "accessions": [
+      "PXD023143",
+      "PMC9523389"
+    ],
+    "provenance": {
+      "maintainer": "de Beijer et al. and PRIDE",
+      "key_refs": [
+        "10.1016/j.jhepr.2022.100576",
+        "PMID:36185575"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 and EP-003 can challenge apparent tumor selectivity in human liver with donor-resolved normal spectra from public LC-MS data."
+    },
+    "agent_access": "Read the Donor key and All DB search included pep worksheets, joining Source File to the exact raw basename and Scan after the fraction prefix. Retrieve public peak arrays from https://www.ebi.ac.uk/pride/proxi/archive/v0.1/spectra with resultType=full and an mzspec USI containing the run without .raw and the native scan number. Verify the precursor and retention time before combining searches.",
+    "caveats": "The PRIDE v2 project metadata states Creative Commons Public Domain (CC0) for the deposit. Check separate article and supplementary publication terms. The NYU reanalysis has separate terms. Its 12 hepatocyte normal runs overlap this project. Retain only independent human samples and count paired acquisitions together. Hepatocyte isolates contain residual other cells and surgical controls do not all come from healthy donors. HLA-I capture is pan-allelic.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD023143/files?pageSize=100&page=0",
     "commercial_use": true
   },
   {
