@@ -6696,3 +6696,82 @@
   caveats: Pairing is inferred from sample labels. Check tumor-adjacent concordance, possible admixture
     and overlap with other series before estimating prevalence. Adjacent lung cannot substitute for vital
     normal organs. Dataset redistribution and commercial terms are unverified.
+
+- id: crc-msk-2026
+  name: Colorectal Adenocarcinoma (MSK-IMPACT, cBioPortal 2026)
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    Matched tumor and normal panel sequencing from Memorial Sloan Kettering covers 7,237 colorectal specimens from 6,789 patients. The sample annotations include microsatellite status, panel version and collection site for primary and metastatic disease.
+  scale: 7,237 sequenced samples from 6,789 patients, including 6,114 samples marked Stable
+  modalities: [targeted-sequencing, mutation-calls, copy-number, structural-variants, clinical]
+  formats: [json, api]
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_msk_2026
+  api: https://www.cbioportal.org/api/studies/crc_msk_2026
+  license: unknown
+  access: open
+  accessions: [crc_msk_2026]
+  provenance:
+    maintainer: Memorial Sloan Kettering Cancer Center and cBioPortal
+    key_refs: ['cBioPortal:crc_msk_2026']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Supports EP-003-HUMAN-MSS-CRC and G28 estimates of how often distinct driver mutations predict a shared altered peptide and whether mutations recur in paired primary and metastatic specimens.
+  agent_access: >-
+    Use the public cBioPortal API with the crc_msk_2026_sequenced sample list and crc_msk_2026_mutations profile. Page through calls by Entrez gene ID. Join samples to MSI_TYPE, SAMPLE_TYPE and GENE_PANEL. Verified on 2026-12-27.
+  caveats: >-
+    Use the clinical SAMPLE_TYPE attribute for specimen site. The generic samples endpoint labels even metastatic specimens as primary. Deduplicate patients, exclude ambiguous MSI calls and check coverage across IMPACT341/410/468/505. Expect overlap with older MSK-IMPACT and GENIE releases. Calls use GRCh37. DNA alone cannot establish peptide presentation. Verify redistribution and commercial terms before reuse.
+- id: coadread-dfci-2016
+  name: Colorectal Adenocarcinoma Exomes (DFCI, Giannakis et al. 2016)
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    Whole-exome sequencing of 619 colorectal cancers with matched normal samples and clinicopathologic annotations. The portal reports microsatellite status for 529 tumors, including 438 marked MSS and 91 marked MSI-high.
+  scale: 619 sequenced patients, 438 explicitly microsatellite stable
+  modalities: [wes, mutation-calls, clinical]
+  formats: [json, api]
+  landing_url: https://www.cbioportal.org/study/summary?id=coadread_dfci_2016
+  api: https://www.cbioportal.org/api/studies/coadread_dfci_2016
+  license: unknown
+  access: open
+  accessions: [coadread_dfci_2016]
+  provenance:
+    maintainer: Dana-Farber Cancer Institute and cBioPortal
+    key_refs: ['10.1016/j.celrep.2016.03.075', 'PMID:27149842']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Gives EP-003-HUMAN-MSS-CRC and G28 an exome cohort outside TCGA to check recurrence of frameshift and splice variants that predict altered proteins.
+  agent_access: >-
+    Use the public cBioPortal API with the coadread_dfci_2016_sequenced sample list and coadread_dfci_2016_mutations profile. Page through calls by Entrez gene ID and join MSI_STATUS by sample. Verified on 2026-12-27.
+  caveats: >-
+    Do not infer MSS in the 90 samples missing MSI_STATUS. Calls use GRCh37. Check overlap with other releases of these cohorts. Mutation calls give no direct evidence of translation or HLA presentation. Verify commercial use and redistribution separately.
+- id: crc-sysucc-2022
+  name: ChangKang Project Colorectal Cancer Exomes (SYSUCC, Zhao et al. 2022)
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    The ChangKang Project sequenced colorectal tumors and matched normal samples from 1,015 patients in China using HapOnco WESplus. The public study contains 729 colon and 286 rectal cancers with microsatellite and clinical annotations.
+  scale: 1,015 sequenced patients, 939 marked MSS and 76 marked MSI
+  modalities: [wes, mutation-calls, clinical]
+  formats: [json, api]
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_sysucc_2022
+  api: https://www.cbioportal.org/api/studies/crc_sysucc_2022
+  license: unknown
+  access: open
+  accessions: [crc_sysucc_2022]
+  provenance:
+    maintainer: Sun Yat-sen University Cancer Center and cBioPortal
+    key_refs: ['10.1038/s41467-022-30062-8', 'PMID:35487942']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Provides a geographically distinct exome series for EP-003-HUMAN-MSS-CRC and G28 to assess recurrent driver alterations and separate the effects of sample selection and assay type.
+  agent_access: >-
+    Use the public cBioPortal API with the crc_sysucc_2022_sequenced sample list and crc_sysucc_2022_mutations profile. Join MSI_STATUS and, where present, MMR by sample. Verified on 2026-12-27.
+  caveats: >-
+    MMR annotations cover 873 of 1,015 samples. Of the 939 MSS samples, 34 are also labelled dMMR. Use separate strata and avoid pooling releases without an overlap check. Coordinates use GRCh37. No translation or HLA presentation assay is implied. Verify commercial and redistribution rights for the data separately.
