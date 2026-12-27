@@ -7715,3 +7715,78 @@
     donors. Paired tissue immunohistochemistry does not establish donor-matched human RNA availability.
     This open designation covers the public study metadata only. Verify reuse and redistribution terms
     separately.
+- id: coadread-tcga-pub
+  name: TCGA colorectal adenocarcinoma 2012 exomes via cBioPortal
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    The original TCGA colorectal study profiled 276 tumors and included 224 tumor-normal exomes. Its public cBioPortal mutation profile preserves early variant calls that can differ from later consensus calls.
+  scale: 224 sequenced primary tumors among 276 samples
+  modalities: [wes, mutation-calls, clinical]
+  formats: [api, json]
+  landing_url: https://www.cbioportal.org/api/studies/coadread_tcga_pub
+  api: https://www.cbioportal.org/api/studies/coadread_tcga_pub
+  license: unknown
+  access: open
+  accessions: [coadread_tcga_pub]
+  provenance:
+    maintainer: TCGA and cBioPortal
+    key_refs: ['PMID:22810696', '10.1038/nature11252']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: Compare historical frameshift calls against current masked data for EP-003-HUMAN-MSS-CRC and G28.
+  agent_access: >-
+    Fetch the coadread_tcga_pub_sequenced sample list and coadread_tcga_pub_mutations molecular profile from the public cBioPortal REST API. The study record and APC calls were checked on 2026-12-27.
+  caveats: >-
+    Expect substantial overlap with Firehose, MC3, PanCancer Atlas and GDC. Use GRCh37 coordinates and one record per donor. Confirm current terms for redistribution and commercial reuse.
+- id: coadread-tcga-firehose
+  name: TCGA colorectal adenocarcinoma Firehose Legacy via cBioPortal
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    This public snapshot of the TCGA colorectal Firehose Legacy data includes a 223-sample sequencing list. The older GRCh37 variant profile supports comparisons of exome mutation concordance across data freezes.
+  scale: 223 sequenced primary tumors among 640 samples
+  modalities: [wes, mutation-calls, clinical]
+  formats: [api, json]
+  landing_url: https://www.cbioportal.org/api/studies/coadread_tcga
+  api: https://www.cbioportal.org/api/studies/coadread_tcga
+  license: unknown
+  access: open
+  accessions: [coadread_tcga]
+  provenance:
+    maintainer: Broad Institute, TCGA and cBioPortal
+    key_refs: ['cBioPortal:coadread_tcga', 'GDAC:COADREAD-20160128']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: Identify unstable APC calls before estimating EP-003-HUMAN-MSS-CRC and G28 target prevalence.
+  agent_access: >-
+    Fetch the coadread_tcga_sequenced sample list and coadread_tcga_mutations molecular profile from the public cBioPortal REST API. Study metadata and APC calls were checked on 2026-12-27.
+  caveats: >-
+    Firehose and the original publication can reflect the same variant call and donor. Deduplicate against other TCGA releases. Validation and depth fields are incomplete. Confirm terms before redistribution or commercial reuse.
+- id: coadread-tcga-pancan-2018
+  name: TCGA colorectal adenocarcinoma PanCancer Atlas via cBioPortal
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    The colorectal subset of TCGA PanCancer Atlas includes 534 sequenced primary tumors in the 594-sample cBioPortal study. Its GRCh37 mutation calls enable direct comparison with public MC3 calls and later GDC somatic releases.
+  scale: 534 sequenced primary tumors among 594 samples
+  modalities: [wes, mutation-calls, clinical]
+  formats: [api, json]
+  landing_url: https://www.cbioportal.org/api/studies/coadread_tcga_pan_can_atlas_2018
+  api: https://www.cbioportal.org/api/studies/coadread_tcga_pan_can_atlas_2018
+  license: unknown
+  access: open
+  accessions: [coadread_tcga_pan_can_atlas_2018]
+  provenance:
+    maintainer: TCGA and cBioPortal
+    key_refs: ['PMID:29625048', 'cBioPortal:coadread_tcga_pan_can_atlas_2018']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: Test whether EP-003-HUMAN-MSS-CRC and G28 predicted frameshift boundaries recur across variant releases.
+  agent_access: >-
+    Fetch coadread_tcga_pan_can_atlas_2018_sequenced and coadread_tcga_pan_can_atlas_2018_mutations through the public cBioPortal REST API. The study record and APC calls were checked on 2026-12-27.
+  caveats: >-
+    A subset of TCGA PanCancer Atlas with shared MC3 processing. Never pool donors with GDC, MC3 or legacy TCGA releases as independent observations. Confirm terms before redistribution or commercial reuse.
