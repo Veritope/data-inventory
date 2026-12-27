@@ -1667,9 +1667,9 @@
   formats:
   - raw-ms
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD014017
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2019/11/PXD014017/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/11/PXD014017/
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014017
   access: open
   accessions:
   - 'PRIDE: PXD014017'
@@ -1687,15 +1687,13 @@
       (alt-ORF, nuORF, LTR/ERV) peptide discovery via ThermoRawFileParser + Sage + dark-ms-psm-fdr-gate@1.0.0.
 
       '
-  agent_access: 'Direct open HTTP/FTP bulk download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2019/11/PXD014017/
-    with no auth; convert .raw to indexed .mzML via ThermoRawFileParser before Sage search.
-
-    '
-  caveats: 'PRIDE assigns no SPDX license (marked unknown; verify ProteomeXchange reuse terms). Contains both
-    HLA-I (HLAIp) and HLA-II (HLAIIp) acquisitions plus IFN-gamma and trametinib conditions — separate W6/32
-    HLA-I vs HLA-II filenames before open search. Human MSS CRC PDOs only.
-
-    '
+  agent_access: >-
+    The public HTTPS directory lists 193 Thermo RAW acquisitions. Keep the HLA class and
+    treatment labels when converting raw files to indexed mzML.
+  caveats: >-
+    PRIDE reports CC0 for this deposit. Verify terms for other source materials separately.
+    Separate HLA class I and II, baseline, IFN-gamma and trametinib conditions. Reanalysis
+    in ImmunoVerse reuses organoids and spectra. Count each organoid donor only once.
 - id: loffler-2018-crc-hla
   name: Primary Human Colorectal Carcinoma vs Nonmalignant Colon HLA-I/II Ligandome (PXD009602)
   category: presentation
@@ -2834,3 +2832,102 @@
   caveats: Melanoma models are neither independent MSS colorectal cases nor healthy comparators. GSE211000
     is the parent series. These occupancy tables do not independently establish ligand presentation. Dataset
     redistribution and commercial terms are unverified.
+- id: immunoverse-portal-human
+  name: ImmunoVerse human pan-cancer HLA peptide tables (Li et al., portal snapshot 2026-11-23)
+  category: presentation
+  species: [human]
+  description: >-
+    The portal pairs per-cancer peptide tables with source and mutation details. The 21 tables
+    in this snapshot contain 26,546 entries including 2,418 variant rows and 2,402 distinct
+    variant peptide sequences. COAD has 3,101 entries including 493 variant rows.
+  scale: 21 cancer tables, 26,546 entries
+  modalities: [immunopeptidomics, mhc-ligand-elution, predicted-binding]
+  formats: [json]
+  landing_url: https://github.com/amans44/immunoverse-portal
+  api: https://api.github.com/repos/amans44/immunoverse-portal/contents/data/_summary.json?ref=155f1109065add966c903827b112eed2ddd303fe
+  license: unknown
+  access: open
+  accessions: ['GitHub: amans44/immunoverse-portal@155f1109065add966c903827b112eed2ddd303fe']
+  provenance:
+    maintainer: ImmunoVerse portal authors
+    key_refs: ['10.1101/2025.01.22.634237']
+  last_updated: '2026-11-23'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Enables source annotation checks and version comparisons of human tumor HLA candidates,
+      including colorectal variant and alternative reading frame assignments.
+  agent_access: >-
+    At the pinned ref read data/_summary.json, then data/{code}.json using each table's cols and
+    rows arrays. Resolve peptide annotations in data/{code}_detail.json within each cancer.
+    Use the GitHub raw media type or a pinned checkout for files over 1 MB.
+  caveats: >-
+    Reuses studies including PXD014017. Check release changes against historical supplement
+    PMC12265682.2, tables S3 and S6. Counts are entries and can include overlapping samples.
+    The integration code assigns best_pep to qval. Do not treat this as a validated q-value.
+    A variant label and HLA prediction do not establish same-sample genotype, endogenous
+    presentation or normal-tissue absence. Dataset reuse license unverified.
+- id: immunoverse-ms-results
+  name: ImmunoVerse public scan-level immunopeptidomics search results (Li et al., NYU)
+  category: presentation
+  species: [human]
+  description: >-
+    This archive distributes MaxQuant, MS2Rescore and Tesorai search results alongside consolidated
+    per-cancer scan tables. Consolidated files include raw acquisition identifiers, scan numbers,
+    precursor information, identification and reverse flags and protein source annotations.
+  scale: COAD consolidated table alone contains 6,305,904,081 bytes at verification
+  modalities: [immunopeptidomics, peptide-spectrum-matches]
+  formats: [tsv, txt]
+  landing_url: https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/raw_MS_result/
+  download_url: https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/raw_MS_result/consolidated/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ImmunoVerse authors, Yarmarkovich lab at NYU
+    key_refs: ['10.1101/2025.01.22.634237']
+  relevance:
+    programs: [presentation]
+    why: >-
+      Enables scan-specific attribution and acquisition-level audits of apparent recurrence
+      in colorectal tumors and organoids. Use for linking claims back to primary spectra.
+  agent_access: >-
+    Traverse the public directory for each cancer and read msmsScans_all_add_tesorai.txt
+    in blocks. The COAD endpoint supports HTTP ranges. Respect host limits and verify ETags.
+    Read the authors' notes/raw_ms_result.md in frankligy/pan_cancer_intracellular_antigen_atlas.
+  caveats: >-
+    These are processed assignments. Check the original instrument records and competition
+    against alternative sequences. Deduplicate across engines and repeated precursor records.
+    Overlaps immunoverse-portal-human and primary studies including newey-2019-crc-pdo-hla.
+    Check source-specific terms before redistribution or commercial use.
+- id: ran-2025-ligand-mhc-atlas
+  name: Ligand.MHC Atlas of human HLA class I and II ligands (Ran et al., 2025)
+  category: presentation
+  species: [human]
+  description: >-
+    Published reanalysis of 5,821 immunopeptidomic samples with 305.7 million MS2 spectra.
+    The public download page lists 152 HLA class I allele archives. Tables include peptide,
+    sample label, allele, binding category, affinity and prediction details.
+  scale: 582,852 class I and 434,879 class II peptide counts reported by the authors
+  modalities: [immunopeptidomics, mhc-ligand-elution, predicted-binding]
+  formats: [zip, tsv]
+  landing_url: http://modinfor.com/Ligand.MHC-Atlas/
+  download_url: http://modinfor.com/Ligand.MHC-Atlas/Download.php
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Ran et al., Ligand.MHC Atlas
+    key_refs: ['10.1093/bib/bbaf314', 'PMID:40632497']
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Provides a reference for human HLA ligand overlap, competing sequence assignments
+      and allele-stratified sample checks across oncology studies.
+  agent_access: >-
+    Parse the advertised Download/HLA-*.zip links on Download.php and read the tab-delimited
+    text in each ZIP. Verified HLA-A0101.zip SHA-256
+    6732aa339fbfe2902f24401cc7891db890314f7bbaa69c15497857fb95c2d9ed.
+    The legacy site uses plain HTTP. Verify hashes and handle data as untrusted.
+  caveats: >-
+    Distinguish peptides eluted in samples carrying an allele from predicted binders.
+    Mixed disease and tissue sources and repeated samples preclude inference of healthy-tissue
+    specificity from a pooled sequence list. Verify dataset-specific licensing and overlap.
