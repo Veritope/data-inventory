@@ -663,13 +663,16 @@
   - fasta
   landing_url: https://hla-ligand-atlas.org/
   download_url: https://www.ebi.ac.uk/pride/archive/projects/PXD019643
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/license
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
+  license: CC0 1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
   access: open
   provenance:
     maintainer: Rammensee/Walz groups, University of Tübingen (deposited to PRIDE/ProteomeXchange)
     key_refs:
     - 10.1136/jitc-2020-002071
+  accessions:
+  - PXD019643
   last_updated: 2021 (DDA); portal ongoing
   relevance:
     programs:
@@ -684,11 +687,12 @@
     Very large (~1.4 TB) — plan storage/bandwidth. Portal also serves a queryable peptide table.
 
     '
-  caveats: 'PRIDE attaches no SPDX license (license: unknown) but ProteomeXchange policy is open download/reuse
-    — confirm before redistribution. Massive volume. Benign reference, not cancer peptides — use as negative
-    set/filter.
-
-    '
+  caveats: The PRIDE project API explicitly reports Creative Commons Public Domain (CC0), checked 2026-12-27.
+    This applies to the PRIDE deposit. Check separate terms for the portal and article supplements.
+    The same samples occur in marcu-2021-hla-ligand-atlas-raw. For G28, the 244 class-I W6-32 DDA mzIdentML
+    reports use a conventional search space. Also inspect Marcu et al. Supplementary Table S3 for the
+    separate cryptic search. A missing database entry cannot support a negative presentation call. Technical
+    injections are repeated measurements.
 - id: hla-ligand-atlas-dia
   name: HLA Ligand Atlas — DIA-SWATH benign immunopeptidome extension
   category: presentation
@@ -712,13 +716,15 @@
   - tsv
   landing_url: https://hla-ligand-atlas.org/
   download_url: https://www.ebi.ac.uk/pride/archive/projects/PXD024837
-  license: unknown
-  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024837
+  license: CC0 1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024837
   access: open
   provenance:
     maintainer: University of Tübingen (PRIDE/ProteomeXchange)
     key_refs:
     - 10.1136/jitc-2020-002071
+    - 10.1136/jitc-2025-012083
     - 10.1093/nar/gkaf365
     - 10.1136/jitc-2020-001566
     - 10.1093/nar/...
@@ -736,12 +742,11 @@
     No auth.
 
     '
-  caveats: 'Accession attribution between DDA/DIA records is inconsistent across the paper''s text — verify
-    PXD024837 vs PXD020186/PXD019643 on PRIDE before use. OVERLAPS presentation agent and the domain-5
-    hla-ligand-atlas-normal entry — cross-reference, do not deep-duplicate. Confirm the DIA paper''s exact
-    DOI.
-
-    '
+  caveats: The PRIDE API explicitly identifies PXD024837 as DIA-SWATH and lists DOI 10.1136/jitc-2025-012083
+    and a CC0 license, verified 2026-12-27. This is the PRIDE deposit license. Portal, supplements and
+    related deposits may differ. PXD019643 is the benign DDA accession. PXD020186 is a separate companion
+    cancer deposit. Reconcile donor and specimen overlap across acquisition modes before counting independent
+    observations. A library-limited search cannot exclude unrepresented peptides.
   accessions:
   - 'PRIDE/ProteomeXchange: PXD024837 (DIA-SWATH)'
   - 'related DDA: PXD020186, PXD019643; dynamic-range: PXD024809'
@@ -2625,3 +2630,87 @@
     **renal cell carcinoma (RCC)**, NOT colorectal cancer; (3) `MHC1-TIP` uses mild acid elution rather
     than W6/32 pan-HLA IP — always subtract `MB_30` B2M-KO and `MB_45` post-MAE IP controls and enforce
     NetMHCpan/HLAthena motif deconvolution. Human only.'
+- id: mitotic-arrest-hla-pxd057839
+  name: HLA-I peptides in mitotically arrested human cancer cells (PXD057839)
+  category: presentation
+  species:
+  - human
+  description: Kowar et al. reported HLA-I peptide measurements in U2OS, SUM159 and MDA-MB-231 cancer
+    cells with vehicle or paclitaxel. The PRIDE deposit includes DIA results and the upstream reading-frame
+    search library. The FASTA has 9,324 records compared with 9,008 distinct products in the companion
+    table.
+  scale: 36 DIA measurements across 3 cell lines, 2 conditions, 3 biological replicates and 2 compensation
+    voltages
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  - dia
+  - proteogenomics
+  formats:
+  - raw-ms
+  - tsv
+  - fasta
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD057839
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD057839
+  license: CC0 1.0
+  access: open
+  accessions:
+  - PXD057839
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1038/s41467-025-63405-2
+    - PMID:40866359
+  relevance:
+    programs:
+    - presentation
+    why: G28 human ligand evidence for upstream reading frames. Allows sequence competition against conventional
+      and extended references and overlap with benign-ligand cohorts.
+  agent_access: Project and files API checked 2026-12-27. Append /files to the API path and paginate.
+    Pair voltage measurements within a biological replicate, preserve missing values and check the exact
+    FASTA entries.
+  caveats: Linked to GSE281253. Technical observations are not independent. Cell lines and drug arrest
+    cannot estimate untreated MSS colorectal or small-cell lung cancer prevalence. Check I/L equivalence
+    and competing source annotations. CC0 applies at the PRIDE project level.
+- id: liu-crc-ipms-cnp0005402
+  name: Colorectal tissue immunopeptidome and reported neoepitope identifications (CNP0005402)
+  category: presentation
+  species:
+  - human
+  description: Liu et al. report tissue HLA ligands and putative neoepitopes for colorectal cancer. Published
+    Table S4 has 112 search rows for 96 distinct sequences. The underlying IP-MS archive is marked Controlled
+    in the public CNSA project metadata.
+  scale: 22 GB listed by CNSA, 96 published peptide sequences across 101 distinct spectral identifiers
+    in the supplement
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  - proteogenomics
+  formats:
+  - raw-ms
+  - xlsx
+  - json
+  landing_url: https://db.cngb.org/data_resources/project/CNP0005402/
+  api: https://db.genomics.cn/cnsa/ajax/project/public_view/?q=CNP0005402
+  license: unknown
+  access: controlled-access
+  accessions:
+  - CNP0005402
+  provenance:
+    maintainer: China National GeneBank Nucleotide Sequence Archive
+    key_refs:
+    - 10.26036/CNP0005402
+    - 10.1016/j.xgen.2025.101062
+    - PMID:41237784
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 G28 test of peptide origin, recurrence, exon specificity and competing benign HLA evidence.
+      Preserve the source tumor subtype and identification evidence per sequence.
+  agent_access: Public landing and CNSA metadata checked 2026-12-27. The API is metadata only. Use the
+    journal supplements under their own terms. Obtain repository authorization before accessing underlying
+    IP-MS data.
+  caveats: Public article wording and archive access status differ. The deposit is classified as controlled
+    here. Multiple engines can report the same spectrum. Predicted HLA alleles and splice labels do not
+    establish allele restriction or a unique transcript of origin. Verify reuse rights separately.

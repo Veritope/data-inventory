@@ -1950,3 +1950,82 @@
   caveats: A subseries of GSE269376. Stimuli were pooled, so these are not independent patient samples
     or untreated mucosa. Overlapping ORFs require frame and mapping checks. Ribosome occupancy does not
     establish HLA presentation. Dataset redistribution and commercial terms are unverified.
+- id: mitotic-arrest-ribosome-profiling-gse281253
+  name: Mitotic arrest and upstream ORF translation (GSE281253)
+  category: functional-assay
+  species:
+  - human
+  description: Kowar et al. profiled translation under mitosis-arresting drugs and vehicle controls. The
+    GEO archive holds processed files related to the short ORF reference used by the companion immunopeptidome.
+  scale: 43 GEO samples in the study
+  modalities:
+  - ribosome-profiling
+  - translation
+  - small-orfs
+  formats:
+  - tar
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281253
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE281nnn/GSE281253/suppl/GSE281253_RAW.tar
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281253&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE281253
+  - PRJNA1182812
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - 10.1038/s41467-025-63405-2
+    - PMID:40866359
+  relevance:
+    programs:
+    - presentation
+    why: G28 check on whether upstream translation in drug-arrested cells could be mistaken for a constitutive
+      cancer-restricted product.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Read the RAW tar file listing
+    and retain cell line, treatment, replicate and ORF coordinates. Compare supplementary entries to the
+    exact sequence database in PXD057839.
+  caveats: Same study as PXD057839. Drug-induced profiles are not untreated tumor expression. Many upstream
+    ORF labels are ambiguous without full sequence and position. The PRIDE license does not automatically
+    cover GEO. Dataset redistribution and commercial terms are unverified.
+- id: hct116-mek-ribosome-input-gse312196
+  name: HCT116 ribosome footprints and corresponding RNA after MEK inhibition (GSE312196)
+  category: functional-assay
+  species:
+  - human
+  description: The HCT116 subseries compares trametinib to DMSO with three biological replicates. Both
+    ribosome-protected and input RNA libraries accompany a public gene-level differential results table.
+  scale: 12 libraries across 2 conditions, 2 fractions and 3 replicates
+  modalities:
+  - ribosome-profiling
+  - bulk-rna-seq
+  - translation
+  formats:
+  - csv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312196
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312196/suppl/GSE312196_RiboSeq_HCT116_DESeq2_results.csv.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312196&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE312196
+  - PRJNA1372652
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42204589
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 G28 test of whether apparent coding-frame differences follow RNA abundance or change relative
+      to matched input in a pathway perturbation.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Preserve fraction and replicate
+    labels from GEO. Retrieve the processed differential table and resolve the raw sequencing runs through
+    PRJNA1372652. Calibrate footprint lengths before interpreting frame counts.
+  caveats: Subseries of GSE312197. This is a single MSI cell line. One inhibitor response does not establish
+    a genetic dependency, driver entrapment or constitutive presentation in primary MSS cases. Dataset
+    redistribution and commercial terms are unverified.

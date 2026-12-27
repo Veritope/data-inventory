@@ -800,13 +800,16 @@
   - mzML
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD019643
   download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD019643/
-  license: CC0 1.0 (PRIDE default; verify per-file)
-  license_url: https://www.ebi.ac.uk/pride/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
+  license: CC0 1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019643
   access: open
   provenance:
     maintainer: University of Tübingen (Marcu/Rammensee); PRIDE (MassIVE mirror MSV000096271)
     key_refs:
     - 10.1136/jitc-2020-002071
+  accessions:
+  - PXD019643
   last_updated: '2021'
   relevance:
     programs:
@@ -820,10 +823,11 @@
     no auth.
 
     '
-  caveats: 'Companion glioblastoma samples are a SEPARATE accession (PXD020186). Human only; no canine
-    benign reference exists anywhere (key gap).
-
-    '
+  caveats: Same PRIDE deposit as hla-ligand-atlas-dda. CC0 was verified in its project API on 2026-12-27.
+    The companion glioblastoma study is separate (PXD020186). The benign W6-32 colon set has 24 mzML
+    injections from eight donor codes and the aorta set has 30 from ten. Count shared donors across
+    tissues only once. These human data cannot establish a canine baseline. Recheck terms for other
+    repositories and published supplements.
 - id: monaco-immune-rnaseq
   name: Monaco immune cell RNA-seq reference (29 PBMC cell types)
   category: healthy-baseline
@@ -1651,3 +1655,207 @@
   caveats: A subset of GTEx, overlapping the bulk resource. Some structural models lack a count row. Distinguish
     cell lines, cultures and natural tissues. There is no comprehensive retina or colon coverage here.
     This record covers public derivatives only. Verify GTEx terms before commercial use.
+- id: eye-retina-grades-gse115828
+  name: Human retina transcriptome across macular degeneration grades (GSE115828)
+  category: healthy-baseline
+  species:
+  - human
+  description: The series covers postmortem neural retina across the Minnesota grading scale for age-related
+    macular degeneration. A public normalized CPM table accompanies sequencing records. Submitted samples
+    and the published quality-controlled cohort have different denominators.
+  scale: 523 GEO labels, 453 matched published QC labels including 105 grade-one controls
+  modalities:
+  - bulk-rna-seq
+  - retinal-tissue
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115828
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE115nnn/GSE115828/suppl/GSE115828_Normalized_CPM.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115828&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE115828
+  - PRJNA476171
+  - SRP151763
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:30742112
+    - PMID:31631019
+  relevance:
+    programs:
+    - presentation
+    why: EP-001 G28 normal-organ evidence for neural isoforms in a tissue poorly represented by general
+      normal expression panels.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the normalized CPM table
+    for gene context. Resolve sequencing runs in SRP151763 for direct splice evidence and reconcile the
+    published QC and AMD-grade labels.
+  caveats: Grade-one controls are older postmortem donors without AMD. Do not combine disease grades into
+    a healthy series. Additional publications reusing this cohort are not independent patients. Dataset
+    redistribution and commercial terms are unverified.
+- id: eye-peripheral-retina-rcs-gse99248
+  name: Peripheral retina and RPE, choroid and sclera in AMD and controls (GSE99248)
+  category: healthy-baseline
+  species:
+  - human
+  description: Peripheral neural retina and mixed retinal pigment epithelium, choroid and sclera were
+    sampled in controls and age-related macular degeneration. Processed sense and antisense count files
+    accompany the linked sequencing study.
+  scale: 31 GEO records, 25 matched in Snaptron SRAv3h for G28 including 10 paired tissue labels
+  modalities:
+  - bulk-rna-seq
+  - retinal-tissue
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99248
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99248/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99248&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE99248
+  - PRJNA387704
+  - SRP107937
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:29445097
+  relevance:
+    programs:
+    - presentation
+    why: EP-001 G28 paired evaluation of neural-retina signal, disease status and possible admixture across
+      tissue dissections.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Follow the GEO supplement
+    listing for gene tables. Map SRP107937 runs explicitly before comparing junctions. Preserve donor,
+    tissue and AMD labels.
+  caveats: Missing alignments are unobserved. The RCS dissection contains several tissue types, and expression
+    there cannot be localized to a specific cell type. A tissue pair is a single paired observation. Dataset
+    redistribution and commercial terms are unverified.
+- id: eye-regional-retina-rcs-gse94437
+  name: Regional neural retina and supporting tissues from normal postmortem eyes (GSE94437)
+  category: healthy-baseline
+  species:
+  - human
+  description: The study compares macula and periphery in neural retina and a combined retinal pigment
+    epithelium, choroid and sclera preparation. Eight postmortem eyes were each sampled in four tissue
+    and region combinations.
+  scale: 32 libraries from 8 eyes, 4 dissections per eye
+  modalities:
+  - bulk-rna-seq
+  - retinal-tissue
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE94437
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE94nnn/GSE94437/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE94437&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE94437
+  - PRJNA369687
+  - SRP098761
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:24634144
+  relevance:
+    programs:
+    - presentation
+    why: EP-001 G28 spatial specificity check on putative neural splice targets across eye compartments
+      and regions.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. The public supplement gives
+    gene FPKM. For splicing resolve SRP098761 and keep the two regions and dissections paired by eye.
+  caveats: Eyes and libraries are not independent donors. Preserve laterality and donor linkage when available
+    and check overlapping releases before pooling. The supporting layer is a mixed dissection. Dataset
+    redistribution and commercial terms are unverified.
+- id: human-neural-retina-isoquant-zenodo-10371395
+  name: Human Neural Retina Atlas long-read models and read assignments
+  category: healthy-baseline
+  species:
+  - human
+  description: The Riepe et al. resource includes long-read transcript structures, IsoQuant model assignments
+    and abundance estimates from three eyes without reported visual impairment. It supplies exon paths
+    and read-level model links for comparisons with splice candidates.
+  scale: 3 human eyes, 12 files in the Zenodo deposit
+  modalities:
+  - long-read-rna-seq
+  - isoforms
+  - retinal-tissue
+  formats:
+  - bed12
+  - tsv
+  - gtf
+  - json
+  landing_url: https://zenodo.org/records/10371395
+  download_url: https://zenodo.org/api/records/10371395/files/transcripts.bed12/content
+  api: https://zenodo.org/api/records/10371395
+  size_bytes: 744776988
+  license: GPL-3.0-or-later
+  access: open
+  accessions:
+  - 10.5281/zenodo.10371395
+  provenance:
+    maintainer: Riepe et al. / Zenodo
+    key_refs:
+    - 10.5281/zenodo.10371395
+    - 10.3389/fgene.2024.1451024
+    - PMID:39371417
+  relevance:
+    programs:
+    - presentation
+    why: EP-001 G28 full-length counterevidence for apparently cancer-specific splice and alternative
+      reading-frame candidates in a vital sensory tissue.
+  agent_access: Record and transcripts.bed12 verified 2026-12-27. Retrieve the model-read assignment and
+    quantification files through the record API. Group by read identifier and separate unambiguous from
+    shared assignments.
+  caveats: A model can share reads with other isoforms. A linked exon path does not prove a particular
+    initiation codon or HLA display. Same study as PXD045187. Zenodo labels this deposit GPL-3.0-or-later.
+    Check the applicable scope and obligations before reuse.
+- id: human-neural-retina-proteome-pxd045187
+  name: Human neural retina proteogenomic atlas, three digestion conditions (PXD045187)
+  category: healthy-baseline
+  species:
+  - human
+  description: The retinal proteogenomic study deposits native Bruker timsTOF data, a hybrid search library
+    and reported identifications. Three sample labels have trypsin, chymotrypsin and sequential AspN/LysC
+    data. This is bulk protein mass spectrometry.
+  scale: 9 raw acquisitions across 3 samples and 3 digestion conditions, 103,744 non-reverse library records
+  modalities:
+  - proteomics
+  - proteogenomics
+  - retinal-tissue
+  formats:
+  - bruker-d
+  - zip
+  - mzidentml
+  - fasta
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD045187
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD045187
+  license: CC0 1.0
+  access: open
+  accessions:
+  - PXD045187
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.3389/fgene.2024.1451024
+    - PMID:39371417
+  relevance:
+    programs:
+    - presentation
+    why: EP-001 G28 normal-tissue protein check with complementary cleavage patterns and a verifiable
+      search-space denominator.
+  agent_access: PRIDE project and files API checked 2026-12-27. Append /files to the API path and paginate.
+    Verify checksums, distinguish the three digests and inspect the actual FASTA before interpreting filtered
+    results.
+  caveats: Same retinal study as Zenodo 10371395. Repeated digests are technical conditions. Bulk peptide
+    evidence does not establish HLA presentation. Database omission prevents a negative inference. CC0
+    is the PRIDE project field. Other resources have their own terms.

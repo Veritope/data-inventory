@@ -6775,3 +6775,42 @@
     Use the public cBioPortal API with the crc_sysucc_2022_sequenced sample list and crc_sysucc_2022_mutations profile. Join MSI_STATUS and, where present, MMR by sample. Verified on 2026-12-27.
   caveats: >-
     MMR annotations cover 873 of 1,015 samples. Of the 939 MSS samples, 34 are also labelled dMMR. Use separate strata and avoid pooling releases without an overlap check. Coordinates use GRCh37. No translation or HLA presentation assay is implied. Verify commercial and redistribution rights for the data separately.
+- id: kidney-ccrcc-adjacent-ribosome-gse346551
+  name: Clear cell renal cancer and adjacent kidney ribosome profiling (GSE346551)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study includes five clear cell renal cell carcinomas and five adjacent kidney tissue
+    samples. A processed RPKM table and associated raw footprint reads support translation analyses.
+  scale: 10 libraries, 5 tumor and 5 adjacent kidney
+  modalities:
+  - ribosome-profiling
+  - translation
+  - small-orfs
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE346551
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346551/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE346551&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE346551
+  - PRJNA1525739
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE346551
+  relevance:
+    programs:
+    - presentation
+    why: G28 extra-organ challenge for short reading frames flagged in human CRC or lung data. Kidney
+      signal can motivate closer normal-tissue review.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Retrieve the ribo_rpkm table
+    through the GEO directory and use PRJNA1525739 for run metadata and raw data. Keep NT and tumor labels
+    separate and confirm pairing before paired tests.
+  caveats: Adjacent kidney is a disease-context comparator, not a healthy population. Counts over an overlapping
+    parent CDS do not resolve which frame is translated. A null result cannot clear a tissue-safety gate.
+    Dataset redistribution and commercial terms are unverified.
