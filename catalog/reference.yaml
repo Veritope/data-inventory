@@ -4487,3 +4487,67 @@
     Use REST GET with an rsID and JSON response, preserve assembly, transcript and allele. Cache each response. Use only public aggregate frequencies.
   caveats: >-
     This is a specific Ensembl service. Frequency sources may overlap gnomAD. Count no additional cohorts from this resource. Verify upstream annotations and redistribution terms by provider. Population frequencies do not reveal the genotype of a particular specimen.
+
+- id: ucsc-hg38-repeatmasker
+  name: UCSC RepeatMasker annotations for the human GRCh38 reference
+  category: reference
+  species: [human]
+  description: >-
+    Genomic intervals of human reference repeats, including their orientation,
+    family, class and repeat-consensus alignment coordinates. The archived
+    hg38 database table supports coordinate joins to cancer splice donors and
+    annotated transcript starts.
+  scale: 5,683,690 intervals on 711 human hg38 reference sequences, including alternate contigs
+  size_bytes: 155633856
+  modalities: [genome-reference, repeat-annotation]
+  formats: [tsv, gz, sql]
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/rmsk.txt.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs: ['https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/rmsk.sql']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      A splice-junction overlap can identify transcripts with a
+      repeat-derived donor, distinguish repeats near annotated first exons,
+      and flag ambiguous loci for independent mapping checks.
+  agent_access: >-
+    Stream the gzip file without a header. The 6th through 8th columns are
+    chromosome, start and exclusive end in zero-based genomic coordinates.
+    Strand, name, class and family occupy columns 10 through 13.
+  caveats: >-
+    Repeat overlap alone does not establish promoter initiation, transcript
+    structure, tumor selectivity or antigen presentation. Pair with Umap and
+    independent RNA controls. The UCSC directory is mutable. Verify reuse terms for repeat annotations and underlying libraries before redistribution.
+
+- id: uniprot-human-protein-variation
+  name: UniProt human protein-altering variation index and Swiss-Prot humsavar
+  category: reference
+  species: [human]
+  description: >-
+    UniProtKB protein changes mapped from Ensembl and other submitted variation plus manually curated Swiss-Prot human variants. Includes protein accessions, residue changes, dbSNP identifiers, transcript metadata and source evidence. The downloadable index includes overlapping transcripts and annotations.
+  scale: 41,031,917 listed source variants in the 2026_04 header. Separate manually curated humsavar lists 85,164 human missense variants.
+  size_bytes: 664699399
+  modalities: [protein-sequence, variant-annotation]
+  formats: [txt, tsv, gz]
+  landing_url: https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/variants/
+  download_url: https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/variants/homo_sapiens_variation.txt.gz
+  license: CC-BY-4.0
+  license_url: https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/variants/LICENSE
+  access: open
+  provenance:
+    maintainer: UniProt Consortium
+    key_refs: ['10.1093/nar/gkae1010', '10.1093/nar/gkac1052']
+    verified_on: '2026-12-27'
+  relevance:
+    programs: [presentation]
+    why: >-
+      Screens putative tumor-restricted ligands for identical peptides arising from ordinary human missense alleles in paralogs, and for mass-equivalent competitors with support from product ions.
+  agent_access: >-
+    Verify against the same-directory RELEASE.metalink. Stream the gzip file, require matching reference residues, and collapse redundant accessions and annotations as appropriate. Swiss-Prot humsavar is at https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/docs/humsavar.txt.
+  caveats: >-
+    A specialized subset of UniProtKB. Contains mixed germline and somatic reports. Evidence tags can apply to an rsID carrying several alternate alleles. Check exact codon and allele before estimating population frequencies. Retain copyright notice and review any upstream terms before redistributing source annotations.
