@@ -7790,3 +7790,78 @@
     Fetch coadread_tcga_pan_can_atlas_2018_sequenced and coadread_tcga_pan_can_atlas_2018_mutations through the public cBioPortal REST API. The study record and APC calls were checked on 2026-12-27.
   caveats: >-
     A subset of TCGA PanCancer Atlas with shared MC3 processing. Never pool donors with GDC, MC3 or legacy TCGA releases as independent observations. Confirm terms before redistribution or commercial reuse.
+- id: geo-gse5851-cetuximab-crc
+  name: Cetuximab monotherapy in metastatic colorectal cancer (Khambata-Ford et al. 2007, GSE5851)
+  category: cancer-genomics
+  species:
+  - human
+  description: The phase II trial enrolled 110 patients. GEO contains pretreatment metastatic biopsy microarrays
+    from 80 patients. A secondary response table in Perron et al. links 68 arrays to 1 complete response,
+    5 partial responses, 19 stable cases and 43 progressions.
+  scale: 80 arrays, 68 externally annotated outcomes, 12 arrays without matched labels
+  modalities:
+  - gene-expression-microarray
+  - clinical
+  formats:
+  - txt.gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE5851&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE5nnn/GSE5851/matrix/GSE5851_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE5851
+  - GPL571
+  - PRJNA97257
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus, Khambata-Ford et al.
+    key_refs:
+    - 10.1200/JCO.2006.10.5437
+    - PMID:17664471
+    - 10.1038/s41467-024-53163-y
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: G30 can test a preclinical cetuximab score in a separate human cohort.
+  agent_access: Download and decompress the public GEO matrix without authentication. It contains no response
+    labels. Join exact GSM accessions to Sample in the ssGSEA sheet of Perron Supplementary Data 4 at
+    https://pmc-oa-opendata.s3.amazonaws.com/PMC11555063.1/41467_2024_53163_MOESM7_ESM.xlsx Source checked
+    2026-12-27.
+  caveats: No paired xenografts. Perron reused this cohort. Disease control includes stable disease and
+    only six patients had objective responses. The Perron article reports CC BY-NC-ND 4.0, so check separate
+    permissions for response labels. Verify GEO submitter and commercial reuse terms.
+- id: geo-gse19860-mfolfox6-crc
+  name: First-line mFOLFOX6 response in metastatic or recurrent colorectal cancer (GSE19860)
+  category: cancer-genomics
+  species:
+  - human
+  description: Resected primary colorectal tumors have expression profiles and best-response annotations
+    for first-line mFOLFOX6. Twelve of the 40 arrays also have a bevacizumab response annotation.
+  scale: 40 arrays, 15 mFOLFOX6 responders and 25 nonresponders
+  modalities:
+  - gene-expression-microarray
+  - clinical
+  formats:
+  - txt.gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE19860&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE19nnn/GSE19860/matrix/GSE19860_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE19860
+  - GPL570
+  - PRJNA122139
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus, Watanabe et al.
+    key_refs:
+    - GSE19860
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: G30 can assess the specificity of expression scores across colorectal cancer regimens.
+  agent_access: Download and decompress the public GEO matrix without authentication. Parse the FL response
+    token in sample characteristics separately from the optional BV annotation. Source checked 2026-12-27.
+  caveats: The BV annotations belong to the same samples. The two labels alone do not establish the treatment
+    sequence. No matched xenografts. GEO lists no primary PMID for this series. Verify GEO submitter and
+    commercial reuse terms.
