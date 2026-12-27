@@ -1865,3 +1865,88 @@
   caveats: 'Zenodo deposit `13350497` is explicitly licensed CC-BY-4.0. Contains both human and mouse
     perturbation datasets — enforce strict species filtering (`Homo sapiens` vs `Mus musculus`) and note
     that K562 is BCR-ABL+ CML while RPE1 is immortalized human retinal pigment epithelium.'
+- id: crc-cryptic-orf-dependency-gse184322
+  name: Colorectal cryptic ORF dependency screen and ribosome profiles (GSE184322)
+  category: functional-assay
+  species:
+  - human
+  description: Zheng et al. deposited an HCT116 guide-count workbook, ribosome footprint counts and additional
+    gene-expression results. The paper and its supplements link perturbation assignments to 1,046 noncanonical
+    products.
+  scale: 28 GEO samples, 9,097 guide IDs and 9 count columns in the HCT116 screen
+  modalities:
+  - crispr-screen
+  - ribosome-profiling
+  - bulk-rna-seq
+  formats:
+  - xlsx
+  - tsv
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184322
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184322/suppl/GSE184322_HCT116.sgRNA.xlsx
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184322&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE184322
+  - PRJNA764064
+  - SRP337586
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - 10.1038/s41594-023-01117-1
+    - PMID:37932451
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 G28 audit of whether the apparent functional signal can be attributed to a particular
+      translated product.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the HCT116.sgRNA workbook
+    with paper Supplementary Table 1. Link by guide identifier and retain many-to-many guide assignments.
+    Other tables are listed in SOFT.
+  caveats: The workbook and paper report the same screen. Reused guide IDs and overlapping frames confound
+    product attribution. HCT116 is MSI and does not independently establish a dependency in primary MSS
+    colorectal tumors. Dataset redistribution and commercial terms are unverified.
+- id: colon-inflammatory-ribosome-profiling-gse269371
+  name: Pooled colon-related cell ribosome profiling and short ORF annotations (GSE269371)
+  category: functional-assay
+  species:
+  - human
+  description: The ribosome profiling subseries covers Caco-2, HCEC-1CT, CCD-18Co and PBMC preparations
+    following exposure to inflammatory or fibrotic stimuli. Processed short ORF coordinates, intersection
+    summaries and counts accompany eight public read libraries.
+  scale: 8 libraries, two pools per cell source, 796,017,849 deposited reads
+  modalities:
+  - ribosome-profiling
+  - translation
+  - small-orfs
+  formats:
+  - fastq
+  - tsv
+  - gtf
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269371
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269371/suppl/GSE269371_RiboSeq.colonCellLines.smORFs_combined.countTable.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269371&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE269371
+  - PRJNA1121289
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:39497054
+    - 10.1186/s12864-024-10948-1
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 G28 comparison of coding-frame signal and local splice-spanning footprints in transformed
+      and nonmalignant sources.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Resolve runs via PRJNA1121289.
+    Use the GEO count table with the coordinate and intersection tables. Retain library-specific read
+    length and frame calibration for raw analyses.
+  caveats: A subseries of GSE269376. Stimuli were pooled, so these are not independent patient samples
+    or untreated mucosa. Overlapping ORFs require frame and mapping checks. Ribosome occupancy does not
+    establish HLA presentation. Dataset redistribution and commercial terms are unverified.

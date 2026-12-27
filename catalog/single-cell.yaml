@@ -3146,3 +3146,88 @@
     Deduplicate multiple spatial ROIs per patient (`audit_donor_overlap`) before donor-level statistical
     testing, and keep `GSE318663` SuperSeries murine vascular-organoid/syngeneic SubSeries strictly
     firewalled from `Homo sapiens` primary tumor spatial profiles (`GSE318867`).'
+- id: crc-epithelial-long-read-gse248094
+  name: Paired primary and adjacent MSS colorectal single-cell isoforms (GSE248094)
+  category: single-cell
+  species:
+  - human
+  description: Lu et al. profiled sorted epithelial cells from 12 people with microsatellite-stable colorectal
+    cancer using two SCAN-seq protocols. The processed release links cell annotations to gene counts,
+    fractional isoform counts, a merged assembly and SQANTI3 categories. Cell-line tables are separate.
+  scale: 12 paired donors, 3,262 clinical cells, 29,429 assembled models, 51 GEO samples overall
+  modalities:
+  - scrna-seq
+  - long-read-rna-seq
+  - isoforms
+  - alternative-splicing
+  formats:
+  - csv
+  - gtf
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE248094
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE248nnn/GSE248094/suppl/GSE248094_CRC_Isoform_Counts.csv.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE248094&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE248094
+  - PRJNA1041770
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - 10.1093/procel/pwaf049
+    - PMID:40702779
+  relevance:
+    programs:
+    - presentation
+    why: EP-003-HUMAN-MSS-CRC G28 discovery data for patient-level tests of exact junctions and connected
+      exon paths. Allows separate comparisons by tissue, cell class and protocol.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Download all five CRC files
+    listed in SOFT, match columns to the cell metadata and keep SCAN-seq and SCAN-seq2 identifiable. Raw
+    human sequence access is separate from this public processed record.
+  caveats: Analyze at the level of 12 donors. Fractional assignments are neither independent molecules
+    nor read coverage of a splice. Tissue and malignant-cell calls differ. Adjacent tissue is a limited
+    comparator. Dataset redistribution and commercial terms are unverified.
+- id: singapore-crc-isoseq-zenodo-12750017
+  name: Colorectal cancer single-cell isoform atlas, PacBio and short-read derivatives
+  category: single-cell
+  species:
+  - human
+  description: The Zenodo deposit lists a PacBio isoform GFF archive, PacBio gene and isoform matrices
+    and a combined 10x/Illumina matrix. The associated publication describes 12 colorectal cancer cases.
+    This record describes deposited metadata only.
+  scale: 12 colorectal cancer cases in the study, 6 files in the Zenodo record
+  modalities:
+  - scrna-seq
+  - long-read-rna-seq
+  - isoforms
+  formats:
+  - h5ad
+  - gff
+  - zip
+  - gzip
+  - json
+  landing_url: https://zenodo.org/records/12750017
+  api: https://zenodo.org/api/records/12750017
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - 10.5281/zenodo.12750017
+  - PRJEB68074
+  provenance:
+    maintainer: Study authors / Zenodo
+    key_refs:
+    - 10.5281/zenodo.12750017
+    - PMID:39216476
+  relevance:
+    programs:
+    - presentation
+    why: Independent EP-003 candidate cohort for frozen G28 isoform tests. The file list supports feasibility
+      checks without accessing validation outcomes.
+  agent_access: Record and API metadata checked 2026-12-27. For the G28 holdout, restrict discovery to
+    catalog metadata. Keep matrices and annotations sealed until eligibility and analysis criteria are
+    fixed.
+  caveats: Separate from GSE248094. Verify donor independence, tumor subtypes and assay comparability
+    before pooling. The Zenodo data license is distinct from paper and raw archive terms. No matrix was
+    opened for this entry.

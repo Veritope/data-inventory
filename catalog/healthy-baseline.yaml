@@ -1570,3 +1570,84 @@
     musculus — always filter strictly to `Homo sapiens` nuclei for human safety floors and use non-human
     subsets solely for G30 preclinical tox sign-inversion forensics. Raw human Visium FASTQs from
     Tavares-Ferreira et al. 2022 (`PMID:35171654`) require controlled dbGaP `phs001158` access (do not scrape).'
+- id: ibd-intestinal-merged-isoseq-gse277415
+  name: Inflammatory bowel disease and comparator intestinal full-length transcripts (GSE277415)
+  category: healthy-baseline
+  species:
+  - human
+  description: The intestinal study includes inflammatory bowel disease and comparator surgical or biopsy
+    material. A single filtered GTF combines the six full-length datasets into a common transcript model
+    set.
+  scale: 6 GEO samples, 36,445 models in the merged filtered GTF
+  modalities:
+  - long-read-rna-seq
+  - isoforms
+  - alternative-splicing
+  formats:
+  - gtf
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277415
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE277nnn/GSE277415/suppl/GSE277415_All_6datasets.polished.all.uniq.sorted.collapsed_classification.filtered_lite.gtf.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277415&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE277415
+  - PRJNA1162133
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE277415
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 G28 structural cross-check for apparently new colorectal junctions in intestinal material
+      that includes inflammatory disease.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Read the deposited all-six
+    filtered GTF and compare strand, genomic assembly and ordered introns. Preserve the pooled source
+    label.
+  caveats: The combined models do not identify the donor, condition, cell type or abundance supporting
+    an individual splice. The series includes disease and comparator material. Do not count six independent
+    healthy negatives. Dataset redistribution and commercial terms are unverified.
+- id: gtex-v9-long-read-flair
+  name: GTEx v9 adult long-read transcript models and FLAIR counts
+  category: healthy-baseline
+  species:
+  - human
+  description: The GTEx adult long-read release provides a filtered transcript GTF and corresponding assignment
+    matrix. The GTF has 93,718 models and the count matrix has 93,630 transcript rows. The matrix includes
+    four K562 columns and 22 cultured fibroblast libraries.
+  scale: 88 GTEx libraries from 56 donors plus 4 K562 libraries, including 66 uncultured libraries from
+    46 donors among the GTEx samples
+  modalities:
+  - long-read-rna-seq
+  - isoforms
+  - alternative-splicing
+  formats:
+  - gtf
+  - tsv
+  - gzip
+  - json
+  landing_url: https://www.gtexportal.org/home/downloads/adult-gtex/long-read-rna-seq
+  download_url: https://storage.googleapis.com/adult-gtex/long-read-data/v9/long-read-RNA-seq/flair_filter_transcripts.gtf.gz
+  api: https://storage.googleapis.com/storage/v1/b/adult-gtex/o?prefix=long-read-data%2Fv9%2Flong-read-RNA-seq%2F
+  license: unknown
+  access: open
+  accessions:
+  - GTEx-v9
+  provenance:
+    maintainer: GTEx Consortium / Broad Institute
+    key_refs:
+    - 10.1038/s41586-022-05035-y
+    - PMID:35922509
+  relevance:
+    programs:
+    - presentation
+    why: G28 normal-organ check for complete intron chains. More informative for a linked splice hypothesis
+      than querying parent-gene expression alone.
+  agent_access: Verified 2026-12-27. Use the public bucket listing to retrieve flair_filter_transcripts.gtf.gz
+    and quantification_flair_filter.counts.txt.gz. Match transcript identifiers and link the public sample
+    attributes before aggregating by donor.
+  caveats: A subset of GTEx, overlapping the bulk resource. Some structural models lack a count row. Distinguish
+    cell lines, cultures and natural tissues. There is no comprehensive retina or colon coverage here.
+    This record covers public derivatives only. Verify GTEx terms before commercial use.

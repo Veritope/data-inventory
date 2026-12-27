@@ -6658,3 +6658,41 @@
     / MOSEK and community-uploaded WGS amplification calls span mixed academic/source terms with no uniform
     SPDX dataset redistribution license (marked `unknown` conservatively). Filter strictly to `Homo sapiens`
     projects when running human oncology analyses.'
+- id: sclc-paired-tumor-adjacent-rna-gse330338
+  name: Small-cell lung cancer tumor and adjacent RNA series (GSE330338)
+  category: cancer-genomics
+  species:
+  - human
+  description: The public transcriptomic component of a human SCLC multi-omics study contains 16 RNA libraries
+    and a processed raw-count workbook. Sample titles group eight tumors with eight adjacent tissues in
+    apparent pairs. The linked project contains paired-end reads.
+  scale: 16 RNA libraries, 8 tumor and 8 adjacent, 150-base paired ends
+  modalities:
+  - bulk-rna-seq
+  - alternative-splicing
+  formats:
+  - xlsx
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE330338
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE330nnn/GSE330338/suppl/GSE330338_processed_data_rawcount.xlsx
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE330338&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE330338
+  - PRJNA1463671
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE330338
+  relevance:
+    programs:
+    - presentation
+    why: EP-001-HUMAN-SCLC G28 independent series for direct exon-junction and read-pair checks alongside
+      transcriptomic context.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Read sample titles and source
+    fields from GEO and join the GSM-to-run mappings in PRJNA1463671. The workbook is suitable for sample
+    concordance. Exact splicing requires read-level data.
+  caveats: Pairing is inferred from sample labels. Check tumor-adjacent concordance, possible admixture
+    and overlap with other series before estimating prevalence. Adjacent lung cannot substitute for vital
+    normal organs. Dataset redistribution and commercial terms are unverified.
