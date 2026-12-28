@@ -3651,3 +3651,435 @@
   caveats: The series explicitly withholds raw reads for privacy. Only the processed files are open. Aggregate
     by donor and avoid exporting patient metadata. Gene counts cannot identify short exon paths. Dataset
     redistribution and commercial terms are unverified.
+- id: cellxgene-sclc-node-immune
+  name: SCLC immune cells from thoracic nodes, lung and blood (Ng et al., 2026, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Two CEL-seq2 datasets cover 3,640 immune cells from SCLC biopsies and a 450-cell gamma delta
+    T-cell comparison that includes blood and lymph nodes. Collection metadata distinguish affected and
+    control compartments.
+  scale: 2 H5AD files, 4,090 observations.
+  modalities:
+  - scrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/0d281971-11ea-4f85-9c0f-a3a4a7b4f888
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/0d281971-11ea-4f85-9c0f-a3a4a7b4f888
+  size_bytes: 20419308
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:0d281971-11ea-4f85-9c0f-a3a4a7b4f888
+  - CELLxGENE collection version:344bdb8f-b77b-4ced-a99e-f03723b61c00
+  provenance:
+    maintainer: Ng et al., 2026 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1016/j.ccell.2026.08.015
+    - PMID:42759517
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G27 and G31. Compare immune compartment composition in human SCLC with the separate Chan collection.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Immune enrichment precludes estimates of malignant-cell prevalence. Match biospecimen and donor
+    before treating tissues or subsets as independent.
+- id: cellxgene-crc-liver-perfusion
+  name: Colorectal liver metastasis and adjacent tissue during ex vivo perfusion (Trebo et al., 2025, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Single-cell profiles of tumor core and adjacent liver around normothermic machine perfusion.
+    Six donor labels are represented. The deposit describes 75,075 high-quality cells while the H5AD metadata
+    list 75,104 observations. The material field distinguishes 31,536 metastasis and 43,568 adjacent liver
+    rows.
+  scale: 1 H5AD file, 75,104 observations.
+  modalities:
+  - scrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/be679cb1-35f0-46c9-9a2d-30691862a54a
+  download_url: https://datasets.cellxgene.cziscience.com/a3bcb68b-a36d-460f-bdde-da4fc0771c8c.h5ad
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/be679cb1-35f0-46c9-9a2d-30691862a54a
+  size_bytes: 615277702
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:be679cb1-35f0-46c9-9a2d-30691862a54a
+  - CELLxGENE collection version:1a1192e4-8255-48b5-b654-183e3bafb1ee
+  provenance:
+    maintainer: Trebo et al., 2025 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1186/s12943-025-02430-7
+    - PMID:41121208
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G33. Estimate shifts associated with ex vivo handling before comparing liver metastases with in
+      vivo tissue.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Check the authors’ filters before reproducing the paper. Adjacent liver is a disease-context
+    control. Verify microsatellite status separately.
+- id: cellxgene-crc-cms-visium
+  name: Replicate spatial sections of colorectal molecular subtypes (Valdeolivas et al., 2024, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Visium expression from paired replicate sections with seven donor labels and 14 arrays. The
+    series spans caecum, colon and rectum and allows regional comparisons of bulk molecular subtype assignments.
+    Across the 14 matrices, 20,733 of 69,888 positions have in_tissue equal to 1.
+  scale: 14 H5AD files, 69,888 array positions.
+  modalities:
+  - spatial-transcriptomics
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/68cba939-4e72-4405-80ef-512a05044fba
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/68cba939-4e72-4405-80ef-512a05044fba
+  size_bytes: 478585084
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:68cba939-4e72-4405-80ef-512a05044fba
+  - CELLxGENE collection version:0677db75-4099-4064-9405-c3b571c57f92
+  provenance:
+    maintainer: Valdeolivas et al., 2024 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1038/s41698-023-00488-4
+    - PMID:38200223
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G29. Test how much apparent colorectal subtype variation comes from section choice and tissue composition.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. In spatial objects filter positions by in_tissue and
+    retain section IDs. Size covers the listed H5AD files.
+  caveats: Spots can mix cells and include off-tissue positions. Filter in_tissue, group replicates by donor
+    and keep CMS distinct from MSI.
+- id: cellxgene-crc-polyp-htan
+  name: HTAN colorectal polyp epithelial and nonepithelial compartments (Chen et al., 2021, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Single-cell profiles from a colorectal polyp study separate epithelial discovery and validation
+    sets from a combined nonepithelial object. The data span precursor histologies and anatomic sites.
+  scale: 3 H5AD files, 133,507 observations.
+  modalities:
+  - scrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/a48f5033-3438-4550-8574-cdff3263fdfd
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/a48f5033-3438-4550-8574-cdff3263fdfd
+  size_bytes: 2814271082
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:a48f5033-3438-4550-8574-cdff3263fdfd
+  - CELLxGENE collection version:b8761ee4-86a7-4353-a352-47253d76bbad
+  provenance:
+    maintainer: Chen et al., 2021 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1016/j.cell.2021.11.031
+    - PMID:34910928
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G29. Compare expression in precursor lesions with invasive colorectal disease by epithelial compartment.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Overlaps crc-hta11-htan-2021. Discovery and validation labels do not make the combined cell object
+    a third cohort. No default MSS assignment.
+- id: cellxgene-crc-integrated-atlas
+  name: Integrated single-cell colorectal cancer atlas across 45 studies (Marteau et al., 2026, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: The authors report 1,553 samples from 588 patients across 45 studies. A core H5AD integrates
+    colorectal tumors, normal compartments and metastatic sites and includes immune lineages such as neutrophils.
+  scale: 1 H5AD file, 3,790,266 observations, 2,945,593 flagged primary.
+  modalities:
+  - scrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/3a844375-60ea-474b-adf1-98e76928baee
+  download_url: https://datasets.cellxgene.cziscience.com/4a8b9568-965e-46b8-a427-baab6bf018e5.h5ad
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/3a844375-60ea-474b-adf1-98e76928baee
+  size_bytes: 30875155333
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:3a844375-60ea-474b-adf1-98e76928baee
+  - CELLxGENE collection version:f7281b78-3e3a-4c89-b2e7-96155853871b
+  provenance:
+    maintainer: Marteau et al., 2026 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1016/j.ccell.2025.12.003
+    - PMID:41529665
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G27 and G29. Identify underrepresented sites and cohorts where apparent tumor expression might
+      originate in infiltrating cells.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Use study and donor identifiers to exclude reused constituent cohorts from a holdout. Separate
+    subtypes, sites and protocols. Do not assume all tumors are MSS.
+- id: cellxgene-crohn-gut-control
+  name: Inflammatory and control human ileum and colon (Kong et al., 2023, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Six objects contain single-cell profiles from intestinal tissue with normal and Crohn disease
+    annotations. Tissue and cell compartment fields distinguish epithelial and lamina propria populations.
+  scale: 6 H5AD files, 720,633 observations, 630,696 flagged primary.
+  modalities:
+  - scrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/5c868b6f-62c5-4532-9d7f-a346ad4b50a7
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/5c868b6f-62c5-4532-9d7f-a346ad4b50a7
+  size_bytes: 3392377475
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:5c868b6f-62c5-4532-9d7f-a346ad4b50a7
+  - CELLxGENE collection version:f522ebc2-636e-4485-917b-1dbfc19e0ad4
+  provenance:
+    maintainer: Kong et al., 2023 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1016/j.immuni.2023.01.002
+    - PMID:36720220
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G27. Assess whether an apparent colorectal cancer signal is also present in nonmalignant inflamed
+      intestine.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Inflamed bowel is a separate comparator. Match by location, disease state and donor and check
+    cohort reuse in integrated gut atlases.
+- id: cellxgene-lung-allograft
+  name: Injury and recovery in human lung allograft biopsies (Potter et al., 2026, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: The single-cell collection covers human lung allograft biopsies with immune and parenchymal
+    compartments. It includes normal-labeled samples in a transplant setting.
+  scale: 1 H5AD file, 56,676 observations.
+  modalities:
+  - scrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/e276e3e2-197a-4524-abd1-a753a48dc33a
+  download_url: https://datasets.cellxgene.cziscience.com/af6e81be-e65c-4821-987e-e0eb6c8acd59.h5ad
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/e276e3e2-197a-4524-abd1-a753a48dc33a
+  size_bytes: 1180621333
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:e276e3e2-197a-4524-abd1-a753a48dc33a
+  - CELLxGENE collection version:48fee413-a6d9-41fe-9a7f-c8550bdb5ca2
+  provenance:
+    maintainer: Potter et al., 2026 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1016/j.healun.2026.02.1666
+    - PMID:41740941
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G27. Check for injury-associated lung expression that healthy lung references alone might miss.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Transplantation, rejection history and treatment alter the baseline. Use the study time points
+    and clinical definitions before assigning groups.
+- id: cellxgene-marrow-therapy
+  name: Control and post-treatment bone marrow in a cytopenia study (Strati et al., 2023, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Bone marrow aspirate profiles include healthy donors and lymphoma patients after CD19-directed
+    cell therapy. The release supports comparison of hematopoietic and immune states.
+  scale: 1 H5AD file, 92,676 observations.
+  modalities:
+  - scrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/26b5b4f6-828c-4791-b4a3-abb19e3b1952
+  download_url: https://datasets.cellxgene.cziscience.com/4f515692-9f9c-47db-889d-efc6cffc303d.h5ad
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/26b5b4f6-828c-4791-b4a3-abb19e3b1952
+  size_bytes: 682628818
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:26b5b4f6-828c-4791-b4a3-abb19e3b1952
+  - CELLxGENE collection version:095af21f-f2e2-48e3-be10-469b2b8d343e
+  provenance:
+    maintainer: Strati et al., 2023 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1016/j.xcrm.2023.101158
+    - PMID:37586321
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G27. Distinguish baseline marrow expression from changes in a clinical toxicity cohort.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Prior disease and therapy are confounded. Keep treated samples separate from healthy controls
+    and avoid causal attribution to treatment alone.
+- id: cellxgene-retina-choroid-amd
+  name: Human RPE and choroid in health and macular degeneration (Voigt et al., 2019, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Single-cell transcriptomes include foveal and peripheral material in this retinal pigment
+    epithelium and choroid study. The deposited object mixes primary and previously represented observations.
+  scale: 1 H5AD file, 4,335 observations, 1,701 flagged primary.
+  modalities:
+  - scrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/f8057c47-fcd8-4fcf-88b0-e2f930080f6e
+  download_url: https://datasets.cellxgene.cziscience.com/96d8896a-905d-409a-8cb4-92e1073563ac.h5ad
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/f8057c47-fcd8-4fcf-88b0-e2f930080f6e
+  size_bytes: 52044457
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:f8057c47-fcd8-4fcf-88b0-e2f930080f6e
+  - CELLxGENE collection version:68f43ccb-6ab8-450a-a309-1a391441bf10
+  provenance:
+    maintainer: Voigt et al., 2019 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1073/pnas.1914143116
+    - PMID:31712411
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G27. Test whether ocular disease context reveals expression missed by healthy neural retina alone.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Keep age-related macular degeneration separate from normal tissue. Verify contributor overlap
+    with later ocular atlases.
+- id: cellxgene-right-atrial-nuclei
+  name: Right atrial nuclei from cardiac surgery cohorts (Linna-Kuosmanen et al., 2024, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Two objects contain nuclear profiles from human right atrial appendages with cardiovascular
+    disease annotations. The collection separates CAREBANK and PERIHEART.
+  scale: 2 H5AD files, 614,575 observations.
+  modalities:
+  - snrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/8c782494-01ed-491b-97b9-6f0d3b76c676
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/8c782494-01ed-491b-97b9-6f0d3b76c676
+  size_bytes: 4399492034
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:8c782494-01ed-491b-97b9-6f0d3b76c676
+  - CELLxGENE collection version:04da145a-4712-4f18-b56a-e89b582e6ec1
+  provenance:
+    maintainer: Linna-Kuosmanen et al., 2024 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1016/j.xcrm.2024.101556
+    - PMID:38776872
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G27. Compare microvascular and stromal detection in diseased atrium with normal ventricular and
+      atrial baselines.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: Cardiac surgery samples are a selected comparison population. Atrial tissue cannot stand in for
+    all ventricular compartments.
+- id: cellxgene-muscle-myositis-stroma
+  name: Muscle stromal nuclei in inflammatory myopathies (Nelke et al., 2026, CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: The object concentrates on fibro-adipogenic progenitors in human muscle. Disease and cell-state
+    labels describe a nonmalignant inflammatory setting.
+  scale: 1 H5AD file, 96,822 observations.
+  modalities:
+  - snrna-seq
+  formats:
+  - h5ad
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/bec32fb0-9b52-423a-83c4-5e15053b84ad
+  download_url: https://datasets.cellxgene.cziscience.com/91ba3bce-750f-4273-bfd1-8b41ba19e568.h5ad
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/bec32fb0-9b52-423a-83c4-5e15053b84ad
+  size_bytes: 475027300
+  license: CC BY 4.0
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - CELLxGENE:bec32fb0-9b52-423a-83c4-5e15053b84ad
+  - CELLxGENE collection version:024ec288-3fc1-419b-95cf-8908b2fe7ddd
+  provenance:
+    maintainer: Nelke et al., 2026 via CZ CELLxGENE Discover
+    key_refs:
+    - 10.1038/s41419-026-08966-w
+    - PMID:42285969
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G27. Check for muscle stromal expression induced by inflammation and missed in bulk muscle controls.
+  agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
+    and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
+    for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
+  caveats: The selected compartment is not an atlas of muscle fibers. Keep inflammatory subgroups separate.
