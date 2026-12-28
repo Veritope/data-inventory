@@ -37126,3 +37126,257 @@
     and passed a byte-range content check. Check standalone data terms before reuse.
   caveats: Record counts differ by tissue and stage. Confirm participant mapping and replicate status before
     paired inference. GEO materials do not state a separate license in the study metadata.
+
+- category: cancer-genomics
+  species:
+  - human
+  id: guo-2025-shanghai-crc-processed-proteomics
+  name: Shanghai colorectal cancer proteome and phosphoprotein summaries with paired sample map
+  description: Guo et al. provide matched colorectal tumor and adjacent tissue measurements at protein level.
+    S1 links patients and assays, S4 gives isolation windows, S5 lists proteins and phosphoproteins, and S6
+    and S12 give subtype summaries.
+  scale: 144 patients in S1. S5 contains 7,063 protein rows for 102 pairs and 5,972 phosphoprotein rows for
+    74 pairs. All 74 have the paired protein assay.
+  size_bytes: 39681915
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - clinical-metadata
+  formats:
+  - xlsx
+  - docx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12686132/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12686132.1/MCO2-6-e70492-s011.xlsx
+  accessions:
+  - PMC12686132
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Guo et al. and Shanghai Changzheng Hospital via MedComm and PMC
+    key_refs:
+    - 10.1002/mco2.70492
+    - PMID:41377767
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: An additional CRC paired series for checking protein abundance and mapping PXD067508 acquisitions
+      to patient pairs. Use explicit microsatellite annotations when testing MSS claims.
+  agent_access: Start from Table S5 at download_url. Other files use the same public PMC prefix and MCO2-6-e70492-
+    followed by s007.xlsx for S1, s012.docx for S4, s008.xlsx for S6 and s004.xlsx for S12. The byte total
+    covers these five files. Align S1 assay labels to S5 by exact match. The S5 digest is f4431a746b5b211e83bb3e193472ff42878cbc1fd7131544ef08e8b0ffa837e8.
+  caveats: The assayed subsets overlap. The S5 phosphoprotein sheet has accessions and gene labels without
+    residue positions. It cannot reproduce the article’s site-level tests. S1 lacks individual MSI status.
+    Respect attribution, third-party exceptions and participant privacy. The instrument archive and human sequencing
+    records have separate terms.
+- category: cancer-genomics
+  species:
+  - human
+  id: pxd067508-shanghai-crc-proteome-and-phosphoproteome
+  name: Shanghai paired colorectal tumor and adjacent tissue DIA instrument data
+  description: iProX records human colorectal cancer samples profiled on a Q Exactive HF-X. The first subproject
+    holds the global proteome and the second holds the phosphoproteome. The archive also provides a protein
+    summary workbook for each assay.
+  scale: 354 objects. The 204 global and 148 phosphopeptide instrument files match 102 and 74 paired cases
+    respectively in Guo et al.
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - mass-spectrometry
+  formats:
+  - raw
+  - xlsx
+  - json
+  landing_url: https://www.iprox.org/page/project.html?id=IPX0013051000
+  api: https://www.iprox.org/proxi/datasets/PXD067508
+  accessions:
+  - PXD067508
+  - IPX0013051000
+  - IPX0013051001
+  - IPX0013051002
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Guo et al. and Shanghai Changzheng Hospital via iProX and ProteomeXchange
+    key_refs:
+    - 10.1002/mco2.70492
+    - PMID:41377767
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Raw spectrum checks of site assignment and peptide interference in an independent CRC series. Both
+      global and enriched data are available.
+  agent_access: Read the PROXI JSON and select HTTPS dataFiles by subproject. Check Content-Length and range
+    support before large transfers. Use Table S1 of PMC12686132 for linkage and the S4 instrument settings.
+    S4 describes 60 contiguous windows for the phosphoproteome.
+  caveats: Same participants as the Guo et al. supplement. The two processed workbooks are accession summaries.
+    Site analysis requires additional processing, site localization and error control. No inference of individual
+    MSI status. Verify archive reuse terms and respect participant privacy.
+- category: cancer-genomics
+  species:
+  - human
+  id: hra013067-guo-crc-sequencing-deposit
+  name: Guo colorectal cancer exome and RNA sequencing deposit at GSA Human
+  description: The publication identifies HRA013067 as the Genome Sequence Archive deposit for whole-exome
+    and RNA sequencing in the Shanghai colorectal cancer study. Its data availability statement links this
+    deposit to the matched proteomics project.
+  scale: The paper reports 81 paired exome cases and 79 paired transcriptome cases. Archive file counts have
+    not been verified.
+  modalities:
+  - whole-exome-sequencing
+  - bulk-rna-seq
+  formats:
+  - repository-record
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12686132/#mco270492-sec-0390
+  accessions:
+  - HRA013067
+  license: unknown
+  access: controlled-access
+  provenance:
+    maintainer: Guo et al. and Shanghai Changzheng Hospital via the Genome Sequence Archive for Human data,
+      as reported in MedComm
+    key_refs:
+    - 10.1002/mco2.70492
+    - PMID:41377767
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Defines the sequencing documentation associated with PXD067508. Participant-level analyses require
+      separately authorized linkage and assay-specific consent.
+  agent_access: The public publication section gives the accession and repository. Search GSA Human for HRA013067
+    to review the current release and data access requirements. This is a metadata reference only. No direct
+    sequence download is advertised here.
+  caveats: Assume controlled handling of participant-level human sequences. The authoritative archive entry
+    and project-specific permissions require verification before use. The record relies on the publication
+    and does not establish that individual-level files are available for automated use. Counts describe the
+    article. The proteomic and sequencing groups overlap.
+- id: pxd070402-panc1-dda-cellular-phosphoproteome
+  name: PANC-1 cellular phosphoproteome and DDA spectral library
+  category: cancer-genomics
+  species:
+  - human
+  description: The second part of the PANC-1 series provides cellular phosphoproteome data. The processed files
+    include a peptide table with assigned modifications and a DDA-derived spectral library.
+  scale: 62 PRIDE files including 12 DATA, 12 MZML, 12 SCAN, 2 TSV, 12 WIFF, 12 WIFF2.
+  modalities:
+  - phosphoproteomics
+  - mass-spectrometry
+  formats:
+  - data
+  - json
+  - mzml
+  - scan
+  - tsv
+  - wiff
+  - wiff2
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD070402
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070402
+  accessions:
+  - PXD070402
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    verified_on: '2026-12-28'
+    key_refs:
+    - PRIDE:PXD070402
+  relevance:
+    programs:
+    - presentation
+    why: G32 direct cellular support for phosphorylation in a model with HLA elution results in PXD070392.
+  agent_access: Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Select the peptides.tsv
+    and SpecLib.tsv files.
+  caveats: Peptide probability and localization probability differ. Cellular digestion measures neither HLA
+    elution nor accessibility. PXD070548 lists a library of the same name and size.
+  size_bytes: 46092538739
+- id: pxd070548-panc1-dia-cellular-phosphoproteome
+  name: PANC-1 DIA proteome and phosphoproteome time series
+  category: cancer-genomics
+  species:
+  - human
+  description: The final part of the PANC-1 study contains paired cellular proteome and phosphoproteome measurements
+    across four time points. The two DIA-NN reports include quantitative precursor fields, confidence measures
+    and PTM annotations.
+  scale: 123 PRIDE files including 24 DATA, 24 MZML, 24 SCAN, 3 TSV, 24 WIFF, 24 WIFF2.
+  modalities:
+  - phosphoproteomics
+  - proteomics
+  - time-series
+  formats:
+  - data
+  - json
+  - mzml
+  - scan
+  - tsv
+  - wiff
+  - wiff2
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD070548
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070548
+  accessions:
+  - PXD070548
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    verified_on: '2026-12-28'
+    key_refs:
+    - PRIDE:PXD070548
+  relevance:
+    programs:
+    - presentation
+    why: G32 sensitivity analysis of within-protein phosphosite ratios and total-protein coverage in the same
+      cell model.
+  agent_access: Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Choose the Phos-PTX-DIA
+    or Tot-PTX-DIA main-report.tsv.
+  caveats: A source library also appears in PXD070402. Treat time points and repeated acquisitions as dependent.
+    Cellular modification is distinct from HLA elution.
+  size_bytes: 447241866208
+- id: gdc-hcmi-cmdc-case-sample-map
+  name: HCMI–CMDC human cancer model and primary tissue sample registry
+  category: cancer-genomics
+  species:
+  - human
+  description: Public GDC case-to-sample metadata across the HCMI–CMDC project. Exact case and specimen submitter
+    labels connect cancer model records with tissue sources and sample type. The project-wide join covers 637
+    cases with a cancer model label, including 222 with both a model and a primary tumor label. The molecular
+    file index restricted to colorectal adenocarcinoma is a separate view of this project.
+  scale: 805 cases and 2,200 distinct sample labels, including 879 next-generation and 44 expanded model samples
+  modalities:
+  - metadata
+  formats:
+  - json
+  landing_url: https://portal.gdc.cancer.gov/projects/HCMI-CMDC
+  api: https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22HCMI-CMDC%22%5D%7D%7D&fields=submitter_id%2Cprimary_site%2Cdisease_type%2Csamples.submitter_id%2Csamples.sample_type&format=JSON&size=5000
+  access: open
+  license: unknown
+  license_url: https://gdc.cancer.gov/about-gdc/gdc-policies
+  accessions:
+  - HCMI-CMDC
+  provenance:
+    maintainer: National Cancer Institute Genomic Data Commons and Human Cancer Models Initiative
+    key_refs:
+    - HCMI-CMDC
+    - PDC000711
+    - PDC000712
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The public lineage labels connect the CPTAC–HCMI original protein and phosphorylation tables to model
+      context, including all 20 uniquely labeled colorectal models. They distinguish model and primary sample
+      records when evaluating tumor-associated measurements.
+  agent_access: Use the GDC cases endpoint with project.project_id set to HCMI-CMDC. Retain submitter_id, primary_site,
+    disease_type, samples.submitter_id and samples.sample_type. Check pagination.total, then deduplicate case
+    and sample submitter labels independently. The public snapshot on 2026-12-28 covered the entire project.
+    Match PDC model labels at case level. No molecular values are returned.
+  caveats: Several samples may share a case. A shared case identifier does not guarantee matched analytes,
+    matched assays or independent individuals. The metadata do not establish MSI status, molecular quality
+    or sample availability. Controlled-access results require separate authorization. Counts can change with
+    GDC releases.

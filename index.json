@@ -5969,6 +5969,56 @@
     "commercial_use": null
   },
   {
+    "id": "gdc-hcmi-cmdc-case-sample-map",
+    "name": "HCMI–CMDC human cancer model and primary tissue sample registry",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Public GDC case-to-sample metadata across the HCMI–CMDC project. Exact case and specimen submitter labels connect cancer model records with tissue sources and sample type. The project-wide join covers 637 cases with a cancer model label, including 222 with both a model and a primary tumor label. The molecular file index restricted to colorectal adenocarcinoma is a separate view of this project.",
+    "scale": "805 cases and 2,200 distinct sample labels, including 879 next-generation and 44 expanded model samples",
+    "modalities": [
+      "metadata"
+    ],
+    "formats": [
+      "json"
+    ],
+    "landing_url": "https://portal.gdc.cancer.gov/projects/HCMI-CMDC",
+    "api": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22HCMI-CMDC%22%5D%7D%7D&fields=submitter_id%2Cprimary_site%2Cdisease_type%2Csamples.submitter_id%2Csamples.sample_type&format=JSON&size=5000",
+    "access": "open",
+    "license": "unknown",
+    "license_url": "https://gdc.cancer.gov/about-gdc/gdc-policies",
+    "accessions": [
+      "HCMI-CMDC"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute Genomic Data Commons and Human Cancer Models Initiative",
+      "key_refs": [
+        "HCMI-CMDC",
+        "PDC000711",
+        "PDC000712"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "The public lineage labels connect the CPTAC–HCMI original protein and phosphorylation tables to model context, including all 20 uniquely labeled colorectal models. They distinguish model and primary sample records when evaluating tumor-associated measurements."
+    },
+    "agent_access": "Use the GDC cases endpoint with project.project_id set to HCMI-CMDC. Retain submitter_id, primary_site, disease_type, samples.submitter_id and samples.sample_type. Check pagination.total, then deduplicate case and sample submitter labels independently. The public snapshot on 2026-12-28 covered the entire project. Match PDC model labels at case level. No molecular values are returned.",
+    "caveats": "Several samples may share a case. A shared case identifier does not guarantee matched analytes, matched assays or independent individuals. The metadata do not establish MSI status, molecular quality or sample availability. Controlled-access results require separate authorization. Counts can change with GDC releases.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22HCMI-CMDC%22%5D%7D%7D&fields=submitter_id%2Cprimary_site%2Cdisease_type%2Csamples.submitter_id%2Csamples.sample_type&format=JSON&size=5000",
+    "commercial_use": null
+  },
+  {
     "id": "gdc-hcmi-cmdc-colorectal-open-index",
     "name": "HCMI–CMDC colorectal adenocarcinoma open-file index and publication manifest",
     "category": "cancer-genomics",
@@ -29542,6 +29592,60 @@
     "commercial_use": null
   },
   {
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "id": "guo-2025-shanghai-crc-processed-proteomics",
+    "name": "Shanghai colorectal cancer proteome and phosphoprotein summaries with paired sample map",
+    "description": "Guo et al. provide matched colorectal tumor and adjacent tissue measurements at protein level. S1 links patients and assays, S4 gives isolation windows, S5 lists proteins and phosphoproteins, and S6 and S12 give subtype summaries.",
+    "scale": "144 patients in S1. S5 contains 7,063 protein rows for 102 pairs and 5,972 phosphoprotein rows for 74 pairs. All 74 have the paired protein assay.",
+    "size_bytes": 39681915,
+    "modalities": [
+      "proteomics",
+      "phosphoproteomics",
+      "clinical-metadata"
+    ],
+    "formats": [
+      "xlsx",
+      "docx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12686132/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12686132.1/MCO2-6-e70492-s011.xlsx",
+    "accessions": [
+      "PMC12686132"
+    ],
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Guo et al. and Shanghai Changzheng Hospital via MedComm and PMC",
+      "key_refs": [
+        "10.1002/mco2.70492",
+        "PMID:41377767"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "An additional CRC paired series for checking protein abundance and mapping PXD067508 acquisitions to patient pairs. Use explicit microsatellite annotations when testing MSS claims."
+    },
+    "agent_access": "Start from Table S5 at download_url. Other files use the same public PMC prefix and MCO2-6-e70492- followed by s007.xlsx for S1, s012.docx for S4, s008.xlsx for S6 and s004.xlsx for S12. The byte total covers these five files. Align S1 assay labels to S5 by exact match. The S5 digest is f4431a746b5b211e83bb3e193472ff42878cbc1fd7131544ef08e8b0ffa837e8.",
+    "caveats": "The assayed subsets overlap. The S5 phosphoprotein sheet has accessions and gene labels without residue positions. It cannot reproduce the article’s site-level tests. S1 lacks individual MSI status. Respect attribution, third-party exceptions and participant privacy. The instrument archive and human sequencing records have separate terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12686132.1/MCO2-6-e70492-s011.xlsx",
+    "commercial_use": true
+  },
+  {
     "id": "gwas-coin-crc-toxicity-2021",
     "name": "COIN and COIN-B colorectal toxicity by treatment arm (Watts et al., 2021)",
     "category": "cancer-genomics",
@@ -31591,6 +31695,54 @@
       3
     ],
     "ingest_endpoint": "https://www.proteinatlas.org/download/tsv/cancer_prognostic_data.tsv.zip",
+    "commercial_use": null
+  },
+  {
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "id": "hra013067-guo-crc-sequencing-deposit",
+    "name": "Guo colorectal cancer exome and RNA sequencing deposit at GSA Human",
+    "description": "The publication identifies HRA013067 as the Genome Sequence Archive deposit for whole-exome and RNA sequencing in the Shanghai colorectal cancer study. Its data availability statement links this deposit to the matched proteomics project.",
+    "scale": "The paper reports 81 paired exome cases and 79 paired transcriptome cases. Archive file counts have not been verified.",
+    "modalities": [
+      "whole-exome-sequencing",
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "repository-record"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12686132/#mco270492-sec-0390",
+    "accessions": [
+      "HRA013067"
+    ],
+    "license": "unknown",
+    "access": "controlled-access",
+    "provenance": {
+      "maintainer": "Guo et al. and Shanghai Changzheng Hospital via the Genome Sequence Archive for Human data, as reported in MedComm",
+      "key_refs": [
+        "10.1002/mco2.70492",
+        "PMID:41377767"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Defines the sequencing documentation associated with PXD067508. Participant-level analyses require separately authorized linkage and assay-specific consent."
+    },
+    "agent_access": "The public publication section gives the accession and repository. Search GSA Human for HRA013067 to review the current release and data access requirements. This is a metadata reference only. No direct sequence download is advertised here.",
+    "caveats": "Assume controlled handling of participant-level human sequences. The authoritative archive entry and project-specific permissions require verification before use. The record relies on the publication and does not establish that individual-level files are available for automated use. Counts describe the article. The proteomic and sequencing groups overlap.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12686132/#mco270492-sec-0390",
     "commercial_use": null
   },
   {
@@ -45293,6 +45445,62 @@
     "commercial_use": true
   },
   {
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "id": "pxd067508-shanghai-crc-proteome-and-phosphoproteome",
+    "name": "Shanghai paired colorectal tumor and adjacent tissue DIA instrument data",
+    "description": "iProX records human colorectal cancer samples profiled on a Q Exactive HF-X. The first subproject holds the global proteome and the second holds the phosphoproteome. The archive also provides a protein summary workbook for each assay.",
+    "scale": "354 objects. The 204 global and 148 phosphopeptide instrument files match 102 and 74 paired cases respectively in Guo et al.",
+    "modalities": [
+      "proteomics",
+      "phosphoproteomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "raw",
+      "xlsx",
+      "json"
+    ],
+    "landing_url": "https://www.iprox.org/page/project.html?id=IPX0013051000",
+    "api": "https://www.iprox.org/proxi/datasets/PXD067508",
+    "accessions": [
+      "PXD067508",
+      "IPX0013051000",
+      "IPX0013051001",
+      "IPX0013051002"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Guo et al. and Shanghai Changzheng Hospital via iProX and ProteomeXchange",
+      "key_refs": [
+        "10.1002/mco2.70492",
+        "PMID:41377767"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Raw spectrum checks of site assignment and peptide interference in an independent CRC series. Both global and enriched data are available."
+    },
+    "agent_access": "Read the PROXI JSON and select HTTPS dataFiles by subproject. Check Content-Length and range support before large transfers. Use Table S1 of PMC12686132 for linkage and the S4 instrument settings. S4 describes 60 contiguous windows for the phosphoproteome.",
+    "caveats": "Same participants as the Guo et al. supplement. The two processed workbooks are accession summaries. Site analysis requires additional processing, site localization and error control. No inference of individual MSI status. Verify archive reuse terms and respect participant privacy.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.iprox.org/proxi/datasets/PXD067508",
+    "commercial_use": null
+  },
+  {
     "id": "pxd067850-sclc-h69-model",
     "name": "SCLC H69 protein states in a chromatin study (PRIDE PXD067850)",
     "category": "cancer-genomics",
@@ -45456,6 +45664,119 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD070147/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd070402-panc1-dda-cellular-phosphoproteome",
+    "name": "PANC-1 cellular phosphoproteome and DDA spectral library",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The second part of the PANC-1 series provides cellular phosphoproteome data. The processed files include a peptide table with assigned modifications and a DDA-derived spectral library.",
+    "scale": "62 PRIDE files including 12 DATA, 12 MZML, 12 SCAN, 2 TSV, 12 WIFF, 12 WIFF2.",
+    "modalities": [
+      "phosphoproteomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "data",
+      "json",
+      "mzml",
+      "scan",
+      "tsv",
+      "wiff",
+      "wiff2"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD070402",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070402",
+    "accessions": [
+      "PXD070402"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PRIDE:PXD070402"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 direct cellular support for phosphorylation in a model with HLA elution results in PXD070392."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Select the peptides.tsv and SpecLib.tsv files.",
+    "caveats": "Peptide probability and localization probability differ. Cellular digestion measures neither HLA elution nor accessibility. PXD070548 lists a library of the same name and size.",
+    "size_bytes": 46092538739,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070402",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd070548-panc1-dia-cellular-phosphoproteome",
+    "name": "PANC-1 DIA proteome and phosphoproteome time series",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The final part of the PANC-1 study contains paired cellular proteome and phosphoproteome measurements across four time points. The two DIA-NN reports include quantitative precursor fields, confidence measures and PTM annotations.",
+    "scale": "123 PRIDE files including 24 DATA, 24 MZML, 24 SCAN, 3 TSV, 24 WIFF, 24 WIFF2.",
+    "modalities": [
+      "phosphoproteomics",
+      "proteomics",
+      "time-series"
+    ],
+    "formats": [
+      "data",
+      "json",
+      "mzml",
+      "scan",
+      "tsv",
+      "wiff",
+      "wiff2"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD070548",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070548",
+    "accessions": [
+      "PXD070548"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PRIDE:PXD070548"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 sensitivity analysis of within-protein phosphosite ratios and total-protein coverage in the same cell model."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Choose the Phos-PTX-DIA or Tot-PTX-DIA main-report.tsv.",
+    "caveats": "A source library also appears in PXD070402. Treat time points and repeated acquisitions as dependent. Cellular modification is distinct from HLA elution.",
+    "size_bytes": 447241866208,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070548",
     "commercial_use": true
   },
   {
@@ -83425,10 +83746,11 @@
     ],
     "formats": [
       "web",
-      "download"
+      "download",
+      "tsv"
     ],
     "landing_url": "https://www.zhang-lab.org/caatlas/",
-    "download_url": "https://www.zhang-lab.org/caatlas/",
+    "download_url": "https://www.zhang-lab.org/caatlas/assets/PTMAntigenList_SiteLevel.txt",
     "license": "unknown",
     "license_url": "unknown",
     "access": "open",
@@ -83445,8 +83767,8 @@
       ],
       "why": "Large harmonized MS immunopeptidome across cancers — direct experimental presentation evidence (ligandome) for training/benchmarking presentation predictors; complements binding-only predictions.\n"
     },
-    "agent_access": "Web portal (HTTP 200) with on-site download. No documented API; expect bulk file(s)/table export. No login.\n",
-    "caveats": "No explicit data license found — license: unknown; underlying 43 source datasets each carry their own terms (check PRIDE/MassIVE originals before redistribution/ML use). MS-presentation evidence only — not immunogenicity-validated.\n",
+    "agent_access": "Use download_url for the tab-delimited site-level PTM antigen table. It held 3,451 data rows and 17 columns on 2026-12-28. Keep the peptide, modification and site fields together. The portal lists additional products at https://www.zhang-lab.org/caatlas/index.php/download.",
+    "caveats": "The linked file is a selected PTM table, not the full atlas. No explicit data license found — license: unknown; underlying 43 source datasets each carry their own terms (check PRIDE/MassIVE originals before redistribution/ML use). MS-presentation evidence only — not immunogenicity-validated.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -83455,7 +83777,7 @@
       2,
       3
     ],
-    "ingest_endpoint": "https://www.zhang-lab.org/caatlas/",
+    "ingest_endpoint": "https://www.zhang-lab.org/caatlas/assets/PTMAntigenList_SiteLevel.txt",
     "commercial_use": null
   },
   {
@@ -85885,6 +86207,63 @@
     "commercial_use": true
   },
   {
+    "id": "molvi-2023-hla-i-phosphopeptide-supplements",
+    "name": "Mixed human tissue HLA-I phosphopeptide search tables and published reanalysis",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Molvi et al. report healthy and neoplastic tissue measurements and a pooled reanalysis of prior human HLA-I studies. The publication provides search results as supplementary workbooks. Original data are available on request.",
+    "scale": "The study reports 11 newly measured healthy and neoplastic samples, and 96 samples spanning 20 tissue types after pooling. Supplementary files 1 and 2 are 4,937,058 and 5,724,791 bytes.",
+    "modalities": [
+      "immunopeptidomics",
+      "phosphopeptides"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10546156/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10546156.1/jitc-2023-006889supp001.xlsx",
+    "accessions": [
+      "PMC10546156"
+    ],
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Molvi et al. via Journal for ImmunoTherapy of Cancer and PubMed Central",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1136/jitc-2023-006889",
+        "PMID:37775115"
+      ],
+      "accessions": [
+        "PXD004746",
+        "PXD005704",
+        "PXD012083",
+        "PXD013831"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "This reference identifies the search materials and overlapping cohorts for a G32 phosphopeptide availability audit, including healthy tissue."
+    },
+    "agent_access": "Publication metadata and both workbook URLs verified. The second workbook is https://pmc-oa-opendata.s3.amazonaws.com/PMC10546156.1/jitc-2023-006889supp002.xlsx. Obtain appropriate rights before commercial reuse. The open designation concerns the article and its supplements only.",
+    "caveats": "The article explicitly prohibits commercial reuse under its CC BY-NC terms. Check any separate supplement terms. This is a bibliographic registration. No workbook ingestion for commercial reuse. The cited PRIDE deposits have their own terms and overlap other reanalyses. Do not add source counts.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10546156.1/jitc-2023-006889supp001.xlsx",
+    "commercial_use": false
+  },
+  {
     "id": "murine-mhci-immunopeptidome-draftmap",
     "name": "Tissue-based draft map of the murine MHC class I immunopeptidome (PXD008733 / SYSMHC00018)",
     "category": "presentation",
@@ -86104,6 +86483,58 @@
     "commercial_use": null
   },
   {
+    "id": "penny-2021-crc-phosphopeptide-supplement",
+    "name": "Human colorectal tumor and adjacent-tissue HLA-I phosphopeptide observations",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Penny et al. report mass spectrometry of enriched HLA-I phosphopeptides from primary colorectal cancers, liver metastases, adjacent tissues and cell lines. Supplementary Tables S3 to S5 show observed peptide annotations and sample marks. Assignment to an HLA allele is computational.",
+    "scale": "Three primary tumors, two liver metastases and three cell lines in the discovery panel. The paper reports 198 phosphopeptides. The selected PDF tables contain 126 rows representing 124 distinct peptide backbones.",
+    "size_bytes": 1679562,
+    "modalities": [
+      "immunopeptidomics",
+      "phosphopeptides"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8421858/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8421858.1/DataSheet_1.pdf",
+    "accessions": [
+      "PMC8421858"
+    ],
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Penny et al. via Frontiers in Immunology and PubMed Central",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.3389/fimmu.2021.723566",
+        "PMID:34504498"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Supplementary comparisons for EP-003-HUMAN-MSS-CRC and G32. Check whether a reported modified ligand also has a mark in the adjacent tissue columns. The paper does not establish MSS status for every source."
+    },
+    "agent_access": "Retrieve DataSheet_1.pdf from the PMC open data object. Check Tables S3, S4 and S5 on PDF pages 3 through 5 by combining text layout with coordinates. The reported lowercase letters and three alternate localization rows must be preserved before comparing with human protein coordinates.",
+    "caveats": "Selected rows only. Neighboring tissue is an imperfect healthy reference. The sample marks do not supply per-spectrum error probabilities. Verify source isoforms and alternate positions. Credit the authors and publication under the article license. Do not infer tumor specificity from missing marks.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8421858.1/DataSheet_1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "peptideatlas-human-hla-2025-08",
     "name": "PeptideAtlas Human HLA Immunopeptidome Build (2025-08, Build 602)",
     "category": "presentation",
@@ -86267,6 +86698,286 @@
     "commercial_use": true
   },
   {
+    "id": "pxd000450-early-hla-i-phospholigands",
+    "name": "Early human HLA class I phosphopeptide study",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "This human HLA elution project preserves seven compressed mzIdentML search outputs, eight peak lists and a complete PRIDE XML report. The result file and per-search outputs describe overlapping measurements.",
+    "scale": "38 PRIDE files including 17 GZ, 14 HTML, 1 TSV, 6 ZIP.",
+    "modalities": [
+      "immunopeptidomics",
+      "phosphopeptide-enrichment",
+      "peak-lists"
+    ],
+    "formats": [
+      "gz",
+      "html",
+      "json",
+      "tsv",
+      "zip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD000450",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000450",
+    "accessions": [
+      "PXD000450"
+    ],
+    "license": "EBI terms of use",
+    "license_url": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1074/mcp.M113.034314",
+        "PMID:24366607"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 archival control on HLA modification assignment, reference release and coordinate mapping."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Use the mzid.gz outputs for structured search records and compare the PRIDE XML export separately.",
+    "caveats": "The PRIDE data processing summary is unavailable. Check the search definitions and article before interpreting confidence, coordinates or overlap with later C1R work. Verify reuse and redistribution terms for this older EBI deposit.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000450",
+    "commercial_use": null
+  },
+  {
+    "id": "pxd004233-hla-arginine-methylation",
+    "name": "Arginine methylation in human HLA class I peptides",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "The project reports human peptide analysis of arginine methylation associated with HLA class I. PRIDE supplies 34 instrument files, three search outputs and an experimental design table.",
+    "scale": "38 PRIDE files including 3 MSF, 34 RAW, 1 TSV.",
+    "modalities": [
+      "immunopeptidomics",
+      "methylation",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "json",
+      "msf",
+      "raw",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD004233",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004233",
+    "accessions": [
+      "PXD004233"
+    ],
+    "license": "EBI terms of use",
+    "license_url": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:27503676"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 modification-specific search and confounding control."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Use the TSV design table and three MSF report files.",
+    "caveats": "A methylated assignment is distinct from phosphorylation and native tissue accessibility. Compatible reading software may be necessary for MSF files. Verify reuse and redistribution terms for this older EBI deposit.",
+    "size_bytes": 15373275450,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004233",
+    "commercial_use": null
+  },
+  {
+    "id": "pxd004746-mantle-cell-lymphoma-hla",
+    "name": "Mantle cell lymphoma HLA class I and II elution search results",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Original PRIDE data underlying Khodadoust et al. The project reports HLA class I and II peptidomes from 17 people with mantle cell lymphoma and two cell lines. Database searches included phosphorylation, oxidation, cysteinylation and deamidation.",
+    "scale": "142 archived files, including 135 instrument files, two search result ZIPs, three protein sequence databases and an experimental design table.",
+    "modalities": [
+      "immunopeptidomics",
+      "peptide-spectrum-matches"
+    ],
+    "formats": [
+      "raw",
+      "zip",
+      "tsv",
+      "fasta",
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD004746",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004746",
+    "accessions": [
+      "PXD004746"
+    ],
+    "license": "EBI terms of use",
+    "license_url": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Khodadoust et al. via EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1038/nature21433",
+        "PMID:28329770"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 human HLA search control for phosphosite annotation and peptide localization. Check whether downstream tables reuse this source."
+    },
+    "agent_access": "Use the PRIDE v2 project URL. Append /files?pageSize=100&page=0 and retrieve both zero-based pages. Select the search output ZIPs and use the listed publicFileLocations for aggregate search-result analysis.",
+    "caveats": "The older deposit specifies EBI terms. Check rights with the data owner before redistribution. Personalized databases may contain sensitive sequence information. Keep raw identities out of reports. This is a source for the Erhard and Molvi reanalyses. Disease and cell-line observations cannot establish benign expression.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004746",
+    "commercial_use": null
+  },
+  {
+    "id": "pxd005084-c1r-gr-hla-phosphopeptides",
+    "name": "C1R and GR human HLA-I phosphopeptide studies",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "The deposits include four search workbooks and 26 peak lists from human cell-model HLA and phosphoproteome experiments. C1R cellular proteome measurements are distinct from the HLA-eluted peptide groups.",
+    "scale": "63 PRIDE files including 26 MGF, 20 RAW, 6 SCAN, 1 TSV, 6 WIFF, 4 XLSX.",
+    "modalities": [
+      "immunopeptidomics",
+      "phosphoproteomics",
+      "peak-lists"
+    ],
+    "formats": [
+      "json",
+      "mgf",
+      "raw",
+      "scan",
+      "tsv",
+      "wiff",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD005084",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005084",
+    "accessions": [
+      "PXD005084"
+    ],
+    "license": "EBI terms of use",
+    "license_url": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1074/mcp.M116.063800",
+        "PMID:27920218"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 older model-based human phosphopeptide sensitivity check with direct spectral evidence."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Select the XLSX search outputs or MGF peak lists.",
+    "caveats": "C1R preparations can recur in related studies and reanalyses. Do not add cell-model runs across publications as independent observations. Verify reuse and redistribution terms for this older EBI deposit.",
+    "size_bytes": 17540817092,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005084",
+    "commercial_use": null
+  },
+  {
+    "id": "pxd005704-raji-hla-companion",
+    "name": "Human Raji cell line HLA class I search results from the lymphoma study",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Companion PRIDE project from Khodadoust et al. It reports HLA-I measurements in two Raji cell conditions with a cell-specific sequence database and phosphorylation among the searched modifications.",
+    "scale": "16 archived files, including 12 instrument files, one search result ZIP, one protein sequence database and one experimental design table.",
+    "modalities": [
+      "immunopeptidomics",
+      "peptide-spectrum-matches"
+    ],
+    "formats": [
+      "raw",
+      "zip",
+      "tsv",
+      "fasta",
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD005704",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005704",
+    "accessions": [
+      "PXD005704"
+    ],
+    "license": "EBI terms of use",
+    "license_url": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Khodadoust et al. via EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1038/nature21433",
+        "PMID:28329770"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 cell-model HLA search control. Separates the model-specific observations from the clinical lymphoma source in the same paper."
+    },
+    "agent_access": "Use the PRIDE v2 project URL. Append /files?pageSize=100&page=0. The search output ZIP is listed with its exact public file locations.",
+    "caveats": "The older deposit specifies EBI terms. Check any further restrictions with the data owner before redistribution. This companion study shares the publication of PXD004746 and is cited in Erhard and Molvi reanalyses. Cells are neither patient replicates nor a normal tissue reference.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005704",
+    "commercial_use": null
+  },
+  {
     "id": "pxd009531-hla-c-g-motifs",
     "name": "PXD009531 — Naturally presented HLA-C and HLA-G peptides",
     "category": "presentation",
@@ -86373,6 +87084,170 @@
     "commercial_use": true
   },
   {
+    "id": "pxd012437-jy-ethcd-hcd-elution",
+    "name": "JY HLA peptides after acid elution with EThcD or HCD",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Human JY cell measurements compare two fragmentation modes after mild acid elution. Four instrument files and two search files accompany an experimental design table.",
+    "scale": "7 PRIDE files including 2 MSF, 4 RAW, 1 TSV.",
+    "modalities": [
+      "immunopeptidomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "json",
+      "msf",
+      "raw",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD012437",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012437",
+    "accessions": [
+      "PXD012437"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1021/acs.jproteome.0c00386",
+        "PMID:33141586"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 assay control for fragmentation-dependent HLA peptide recovery."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Read the TSV experimental design before selecting the MSF files.",
+    "caveats": "The source paper also reports PXD012498 and PXD012771. Treat acquisition and preparation comparisons as related, never independent clinical cohorts.",
+    "size_bytes": 4789130174,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012437",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd012498-jy-ethcd-elution",
+    "name": "JY HLA peptide EThcD analysis after mild acid elution",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "A human JY cell study reports mild acid elution followed by EThcD. Twenty instrument files and four search outputs accompany an experimental design table.",
+    "scale": "25 PRIDE files including 4 MSF, 20 RAW, 1 TSV.",
+    "modalities": [
+      "immunopeptidomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "json",
+      "msf",
+      "raw",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD012498",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012498",
+    "accessions": [
+      "PXD012498"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1021/acs.jproteome.0c00386",
+        "PMID:33141586"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 companion resource for preparation and analytical sensitivity checks."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Use the experimental design TSV to map the MSF search reports.",
+    "caveats": "This project shares its publication with PXD012437 and PXD012771. MSF files may require compatible software. Cell-model results do not define human tissue safety.",
+    "size_bytes": 11655213165,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012498",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd012771-hla-elution-affinity",
+    "name": "Human HLA recovery by acid elution and immunoaffinity chromatography",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "The broader human HLA method comparison contains 98 instrument files and 88 MSF search outputs. It compares two methods of recovering HLA-associated peptides.",
+    "scale": "186 PRIDE files including 88 MSF, 98 RAW.",
+    "modalities": [
+      "immunopeptidomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "json",
+      "msf",
+      "raw"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD012771",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012771",
+    "accessions": [
+      "PXD012771"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1021/acs.jproteome.0c00386",
+        "PMID:33141586"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 analysis of preparation bias in observed HLA repertoires."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Retrieve both manifest pages and separate MSF reports from instrument files.",
+    "caveats": "This is a companion project to PXD012437 and PXD012498. Check shared sample provenance and search definitions before comparisons.",
+    "size_bytes": 83053793626,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012771",
+    "commercial_use": true
+  },
+  {
     "id": "pxd013831-phosphorylated-hla-ligands",
     "name": "PXD013831 — Phosphorylated human HLA class I ligands",
     "category": "presentation",
@@ -86429,6 +87304,120 @@
     "commercial_use": true
   },
   {
+    "id": "pxd025073-carrier-immunopeptidome-ptyr",
+    "name": "Protein carrier effects in immunopeptidomics and phosphotyrosine analysis",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "The project measures the effects of a carrier proteome in two multiplexed MS assays. It includes human HLA analysis and a separate phosphotyrosine experiment.",
+    "scale": "15 PRIDE files including 2 GZ, 2 MZML, 2 PDRESULT, 8 RAW, 1 TSV.",
+    "modalities": [
+      "immunopeptidomics",
+      "phosphoproteomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "gz",
+      "json",
+      "mzml",
+      "pdresult",
+      "raw",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD025073",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025073",
+    "accessions": [
+      "PXD025073"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1016/j.mcpro.2021.100104",
+        "PMID:34052394"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 analytical control for interference and transfer across multiplexed readouts."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Use the experimental design TSV and distinguish the two processed result groups.",
+    "caveats": "The phosphotyrosine experiment cannot be treated as phosphotyrosine-bearing HLA evidence. Source assays and labels must remain separate.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025073",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd028874-hla-o-glcnac",
+    "name": "Human HLA ligandome O-GlcNAc study",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "This human HLA project investigates O-GlcNAc modified peptides using mass spectrometry. It provides four instrument files, four search workbooks, search parameters and a sequence database.",
+    "scale": "14 PRIDE files including 4 BYPARMS, 1 FASTA, 4 RAW, 1 TSV, 4 XLSX.",
+    "modalities": [
+      "immunopeptidomics",
+      "glycoproteomics"
+    ],
+    "formats": [
+      "byparms",
+      "fasta",
+      "json",
+      "raw",
+      "tsv",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD028874",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD028874",
+    "accessions": [
+      "PXD028874"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.3389/fimmu.2021.796584",
+        "PMID:34925382"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 control for a separately observed modification in HLA elution data."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Select the four XLSX outputs and match each to the search parameter files.",
+    "caveats": "O-GlcNAc annotation requires direct localization evidence. A sugar assignment cannot substitute for phosphorylation or establish native extracellular accessibility.",
+    "size_bytes": 5589567404,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD028874",
+    "commercial_use": true
+  },
+  {
     "id": "pxd037587-crc-cryptic-hla",
     "name": "MSI-H Colorectal Cancer Cryptic & Neoantigenic HLA-I Immunopeptidome (PXD037587)",
     "category": "presentation",
@@ -86480,6 +87469,118 @@
     ],
     "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/03/PXD037587/",
     "commercial_use": null
+  },
+  {
+    "id": "pxd064573-hla-i-ethcd-depth",
+    "name": "Human HLA-I fragmentation comparison by EThcD",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "An instrument comparison dataset surveys human HLA-I peptide detection under different fragmentation conditions. PRIDE provides 32 instrument files and eight spreadsheets.",
+    "scale": "40 PRIDE files including 32 RAW, 8 XLSX.",
+    "modalities": [
+      "immunopeptidomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "json",
+      "raw",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD064573",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064573",
+    "accessions": [
+      "PXD064573"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1016/j.mcpro.2025.101049",
+        "PMID:40812732"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 control for fragmentation-dependent detection biases in human HLA analysis."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Select the five search-output workbooks and distinguish the three ancillary spreadsheets.",
+    "caveats": "The published variable-modification list does not establish a phosphate search. A missing annotation cannot be used as a negative phosphosite result.",
+    "size_bytes": 8785811265,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064573",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd070392-panc1-hla-phosphopeptide",
+    "name": "PANC-1 and C1R HLA elution with phosphopeptide enrichment",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "The first part of a human pancreatic carcinoma cell model study includes immunopeptidomic measurements in PANC-1 and C1R cells. Public peptide tables separate total and phosphopeptide-enriched spectral counts. Twenty centroid mzML files correspond to the enriched model runs.",
+    "scale": "102 PRIDE files including 20 DATA, 20 MZML, 20 SCAN, 2 TSV, 20 WIFF, 20 WIFF2.",
+    "modalities": [
+      "immunopeptidomics",
+      "phosphopeptide-enrichment",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "data",
+      "json",
+      "mzml",
+      "scan",
+      "tsv",
+      "wiff",
+      "wiff2"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD070392",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070392",
+    "accessions": [
+      "PXD070392"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PRIDE:PXD070392"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 comparison between intracellular and HLA-associated residue coverage in a pancreatic cancer model."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Use the two peptides.tsv files and the mzML files.",
+    "caveats": "Enrichment alone cannot identify a phosphate or its site. Technical counts lack per-spectrum q values. The two companion proteome projects share material.",
+    "size_bytes": 30185625070,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070392",
+    "commercial_use": true
   },
   {
     "id": "pxd074485",
@@ -86587,6 +87688,62 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd076608-cml-hla-phosphoproteome",
+    "name": "Chronic myeloid leukemia model HLA peptides and cellular phosphorylation",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "A human leukemia cell model study includes HLA-I peptidomics, a phospho-HLA report, cellular proteome and cellular phosphoproteome data. Spectronaut reports provide modified forms, PTM site probabilities and quantitative fields.",
+    "scale": "9 PRIDE files including 1 PARQUET, 5 TSV, 3 ZIP.",
+    "modalities": [
+      "immunopeptidomics",
+      "phosphoproteomics",
+      "proteomics"
+    ],
+    "formats": [
+      "json",
+      "parquet",
+      "tsv",
+      "zip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD076608",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD076608",
+    "accessions": [
+      "PXD076608"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "EMBL-EBI PRIDE",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1016/j.isci.2026.115944",
+        "PMID:42181250"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 independent model archive for matching a reported HLA peptide with the corresponding cellular phosphosite."
+    },
+    "agent_access": "Append /files?pageSize=100&page=0 to the PRIDE API and follow all pages. Select the phospho_HLA_Report and PhosphoproteomeCelllines_Report TSV files.",
+    "caveats": "DIA peak-group error differs from spectrum-level error. Preserve source conditions and distinguish report rows from imputed publication summaries. This cell model cannot support prevalence claims.",
+    "size_bytes": 170470041266,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD076608",
     "commercial_use": true
   },
   {
@@ -94369,6 +95526,56 @@
     "commercial_use": null
   },
   {
+    "id": "idppub-phosphosite-literature",
+    "name": "IDPpub published phosphosite evidence from biomedical abstracts",
+    "category": "reference",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Savage et al. link phosphorylation sites to sentences mined from MEDLINE. Human sites were normalized using ProtMapper and mouse sites by direct matching. The portal provides single and batch queries plus a download.",
+    "scale": "The paper reports 18,458 human sites from 58,227 abstracts and 5,918 mouse sites from 14,610 abstracts.",
+    "size_bytes": 70987673,
+    "modalities": [
+      "phosphosite-annotations",
+      "text-mining"
+    ],
+    "formats": [
+      "zip",
+      "web"
+    ],
+    "landing_url": "https://idppub.ptmax.org/",
+    "download_url": "https://idppub.ptmax.org/IDPpub_data_10_13_2023.zip",
+    "accessions": [
+      "PMC10716774"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Savage et al. via the IDPpub portal",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1016/j.mcpro.2023.100682",
+        "PMID:37993103"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G32 prior-art checks for legacy phosphosite labels and residue renumbering. Compare the original and mapped sites before interpreting apparent conflicts across studies."
+    },
+    "agent_access": "Use the portal for bibliographic lookup. A live byte-range request verified the ZIP signature and full size for the October 2023 release. Check use rights before bulk ingestion.",
+    "caveats": "Dataset terms were not identified. The publication has CC BY-NC-ND terms and cited abstracts may have distinct rights. Verify the primary paper and the exact species and isoform. A mined sentence cannot establish localization, HLA presentation, tissue origin or exposure.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://idppub.ptmax.org/IDPpub_data_10_13_2023.zip",
+    "commercial_use": null
+  },
+  {
     "id": "igsr-1kg-3202-phased-20220422",
     "name": "1000 Genomes Project high-coverage phased GRCh38 variants in the expanded panel",
     "category": "reference",
@@ -96806,6 +98013,56 @@
     "commercial_use": false
   },
   {
+    "id": "park-caco2-surface-glycoforms-2018",
+    "name": "Caco-2 cell-surface glycopeptide identifications and mass fields in Park Table S3",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "This supplement gives protein accessions, modified peptides, nominal glycan compositions, theoretical and observed protonated masses, charges, mass errors and Byonic scores from a human colorectal cell line.",
+    "scale": "2,985 rows with accessions and 48 unassigned glycopeptide rows, including 12 CDH17 N250 entries among the assigned rows.",
+    "modalities": [
+      "glycoproteomics",
+      "mass-spectrometry",
+      "glycosylation"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://europepmc.org/articles/PMC6063140",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6063140.1/SC-009-C8SC01875H-s003.xlsx",
+    "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+    "license": "CC BY-NC 3.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Park and colleagues via PubMed Central",
+      "key_refs": [
+        "10.1039/c8sc01875h",
+        "PMID:30123482"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PMC6063140:SC-009-C8SC01875H-s003.xlsx"
+    ],
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Audit prior site assignments, isotope offsets and competing glycan masses for the same peptide."
+    },
+    "agent_access": "Read the first sheet with two header rows. Check absolute log probability, delta mod and Byonic score against the manuscript thresholds. Use the observed and theoretical [M+H]+ fields and charge separately.",
+    "caveats": "The supplementary table is a selected set of identifications from the study linked to MassIVE MSV000082036. It does not provide independent raw evidence or one-to-one scan mapping. The publication license limits commercial reuse and differs from the archive license.",
+    "size_bytes": 287127,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6063140.1/SC-009-C8SC01875H-s003.xlsx",
+    "commercial_use": false
+  },
+  {
     "id": "pdc-mertins-29988108-tmt-benchmark",
     "name": "CPTAC multiplexed proteome benchmark — reference sequences and channel metadata",
     "category": "reference",
@@ -97215,6 +98472,51 @@
     ],
     "ingest_endpoint": "https://github.com/GfellerLab/PRIME",
     "commercial_use": false
+  },
+  {
+    "id": "protmapper-manual-site-map",
+    "name": "ProtMapper manually curated site-number corrections",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "The ProtMapper repository includes a curated CSV of original site labels, accessions, corrected residue positions and curator comments. It provides concrete examples of legacy numbering and site normalization.",
+    "scale": "134 rows covering 45 accessions in the current reviewed human reference. There are 122 distinct accession, original residue and position keys.",
+    "size_bytes": 6760,
+    "modalities": [
+      "site-mapping",
+      "residue-numbering"
+    ],
+    "formats": [
+      "csv"
+    ],
+    "landing_url": "https://github.com/indralab/protmapper",
+    "download_url": "https://raw.githubusercontent.com/indralab/protmapper/03a977afe37e4a0763a1dfd97ee8098d9963397e/protmapper/curated_site_map.csv",
+    "license": "BSD-2-Clause",
+    "license_url": "https://raw.githubusercontent.com/indralab/protmapper/03a977afe37e4a0763a1dfd97ee8098d9963397e/LICENSE",
+    "access": "open",
+    "provenance": {
+      "maintainer": "INDRA Lab via the ProtMapper repository",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "10.1101/822668"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Concrete reference cases for a G32 coordinate safety audit. Verify that a site is compared in a common reference sequence before assigning an observed modification to a current protein."
+    },
+    "agent_access": "Retrieve the pinned raw CSV and parse columns UniprotId, Gene, OrigRes, OrigPos, CorrectRes, CorrectPos and Comment. SHA-256 is 78d7fa632a6f00dca93931d4973d48d5da3a11a437cf4c022c6f991f3d20a98f.",
+    "caveats": "The license is the repository license. Additional data resources used by the software can have their own terms. Repeated original site keys and one row with a missing correction require care. Confirm version, isoform and context before using a corrected position.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://raw.githubusercontent.com/indralab/protmapper/03a977afe37e4a0763a1dfd97ee8098d9963397e/protmapper/curated_site_map.csv",
+    "commercial_use": true
   },
   {
     "id": "pxd000332-dlbcl-cell-line-nglycosites",

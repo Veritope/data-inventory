@@ -12552,3 +12552,116 @@
     Match transcript cluster identifiers before symbol conversion.
   caveats: Some clusters have no unique gene. Do not substitute related Gene ST array generations or exon
     feature IDs. The package declares Artistic-2.0. Check third-party annotation terms separately.
+
+- id: park-caco2-surface-glycoforms-2018
+  name: Caco-2 cell-surface glycopeptide identifications and mass fields in Park Table S3
+  category: reference
+  species:
+  - human
+  description: This supplement gives protein accessions, modified peptides, nominal glycan compositions, theoretical
+    and observed protonated masses, charges, mass errors and Byonic scores from a human colorectal cell line.
+  scale: 2,985 rows with accessions and 48 unassigned glycopeptide rows, including 12 CDH17 N250 entries among
+    the assigned rows.
+  modalities:
+  - glycoproteomics
+  - mass-spectrometry
+  - glycosylation
+  formats:
+  - xlsx
+  landing_url: https://europepmc.org/articles/PMC6063140
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6063140.1/SC-009-C8SC01875H-s003.xlsx
+  license_url: https://creativecommons.org/licenses/by-nc/3.0/
+  license: CC BY-NC 3.0
+  access: open
+  provenance:
+    maintainer: Park and colleagues via PubMed Central
+    key_refs:
+    - 10.1039/c8sc01875h
+    - PMID:30123482
+    verified_on: '2026-12-28'
+  accessions:
+  - PMC6063140:SC-009-C8SC01875H-s003.xlsx
+  relevance:
+    programs:
+    - design
+    why: Audit prior site assignments, isotope offsets and competing glycan masses for the same peptide.
+  agent_access: Read the first sheet with two header rows. Check absolute log probability, delta mod and Byonic
+    score against the manuscript thresholds. Use the observed and theoretical [M+H]+ fields and charge separately.
+  caveats: The supplementary table is a selected set of identifications from the study linked to MassIVE MSV000082036.
+    It does not provide independent raw evidence or one-to-one scan mapping. The publication license limits
+    commercial reuse and differs from the archive license.
+  size_bytes: 287127
+- id: idppub-phosphosite-literature
+  name: IDPpub published phosphosite evidence from biomedical abstracts
+  category: reference
+  species:
+  - human
+  - mouse
+  description: Savage et al. link phosphorylation sites to sentences mined from MEDLINE. Human sites were normalized
+    using ProtMapper and mouse sites by direct matching. The portal provides single and batch queries plus
+    a download.
+  scale: The paper reports 18,458 human sites from 58,227 abstracts and 5,918 mouse sites from 14,610 abstracts.
+  size_bytes: 70987673
+  modalities:
+  - phosphosite-annotations
+  - text-mining
+  formats:
+  - zip
+  - web
+  landing_url: https://idppub.ptmax.org/
+  download_url: https://idppub.ptmax.org/IDPpub_data_10_13_2023.zip
+  accessions:
+  - PMC10716774
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Savage et al. via the IDPpub portal
+    verified_on: '2026-12-28'
+    key_refs:
+    - 10.1016/j.mcpro.2023.100682
+    - PMID:37993103
+  relevance:
+    programs:
+    - presentation
+    why: G32 prior-art checks for legacy phosphosite labels and residue renumbering. Compare the original and
+      mapped sites before interpreting apparent conflicts across studies.
+  agent_access: Use the portal for bibliographic lookup. A live byte-range request verified the ZIP signature
+    and full size for the October 2023 release. Check use rights before bulk ingestion.
+  caveats: Dataset terms were not identified. The publication has CC BY-NC-ND terms and cited abstracts may
+    have distinct rights. Verify the primary paper and the exact species and isoform. A mined sentence cannot
+    establish localization, HLA presentation, tissue origin or exposure.
+- id: protmapper-manual-site-map
+  name: ProtMapper manually curated site-number corrections
+  category: reference
+  species:
+  - human
+  description: The ProtMapper repository includes a curated CSV of original site labels, accessions, corrected
+    residue positions and curator comments. It provides concrete examples of legacy numbering and site normalization.
+  scale: 134 rows covering 45 accessions in the current reviewed human reference. There are 122 distinct accession,
+    original residue and position keys.
+  size_bytes: 6760
+  modalities:
+  - site-mapping
+  - residue-numbering
+  formats:
+  - csv
+  landing_url: https://github.com/indralab/protmapper
+  download_url: https://raw.githubusercontent.com/indralab/protmapper/03a977afe37e4a0763a1dfd97ee8098d9963397e/protmapper/curated_site_map.csv
+  license: BSD-2-Clause
+  license_url: https://raw.githubusercontent.com/indralab/protmapper/03a977afe37e4a0763a1dfd97ee8098d9963397e/LICENSE
+  access: open
+  provenance:
+    maintainer: INDRA Lab via the ProtMapper repository
+    verified_on: '2026-12-28'
+    key_refs:
+    - 10.1101/822668
+  relevance:
+    programs:
+    - presentation
+    why: Concrete reference cases for a G32 coordinate safety audit. Verify that a site is compared in a common
+      reference sequence before assigning an observed modification to a current protein.
+  agent_access: Retrieve the pinned raw CSV and parse columns UniprotId, Gene, OrigRes, OrigPos, CorrectRes,
+    CorrectPos and Comment. SHA-256 is 78d7fa632a6f00dca93931d4973d48d5da3a11a437cf4c022c6f991f3d20a98f.
+  caveats: The license is the repository license. Additional data resources used by the software can have their
+    own terms. Repeated original site keys and one row with a missing correction require care. Confirm version,
+    isoform and context before using a corrected position.
