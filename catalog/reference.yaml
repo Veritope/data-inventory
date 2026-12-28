@@ -4600,3 +4600,43 @@
   caveats: CC BY 4.0 applies to this Zenodo deposit. Attribute the authors and record transformations.
     The accompanying repositories have their own terms. Predicted reading frames are distinct from detected
     peptides. No HLA restriction or tissue prevalence follows.
+
+- id: ucsc-hg38-dbsnp155
+  name: UCSC dbSNP build 155 short human variants on GRCh38
+  category: reference
+  species:
+  - human
+  description: Frozen UCSC bigDbSnp track of NCBI dbSNP build 155. Includes genomic positions, strand-normalized
+    allele strings, rs identifiers, source-specific minor alleles, frequencies, and impact summaries for human
+    short variants.
+  scale: Human hg38 indexed dbSNP build 155 track
+  modalities:
+  - genome-reference
+  - genetic-variation
+  - population-alleles
+  formats:
+  - bigDbSnp
+  - json
+  landing_url: https://hgdownload.soe.ucsc.edu/gbdb/hg38/snp/
+  download_url: https://hgdownload.soe.ucsc.edu/gbdb/hg38/snp/dbSnp155.bb
+  license: unknown
+  access: open
+  provenance:
+    maintainer: UCSC Genome Browser with NCBI dbSNP
+    key_refs:
+    - https://api.genome.ucsc.edu/getData/track?genome=hg38;track=dbSnp155;chrom=chr7;start=105532337;end=105532357
+    verified_on: '2026-12-27'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: In overlapping reading frames, human variant catalogs can show existing alternate alleles that change
+      the putative peptide while preserving the primary protein sequence. Compare transcript, position, orientation
+      and exact allele to independent consequence and population records.
+  agent_access: Prefer small genomic intervals through the UCSC getData/track endpoint. Input coordinates are
+    zero-based half-open, including promoter boundaries. Match each minorAllele value to minorAlleleFreq by
+    its source index. The indexed track supports byte-range requests.
+  caveats: A dbSNP record alone does not establish inheritance, benignity or functional tolerance. Frequency
+    maxima can reflect very small cohorts. Use current Ensembl or gnomAD frequencies and check UCSC redistribution
+    terms.
+  size_bytes: 72483171620
