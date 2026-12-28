@@ -19982,3 +19982,976 @@
     disabled.
   caveats: Restrict to the relevant MSI and BRAF strata. Keep the comparator trial signature separate from
     the primary trial. The article is CC BY 4.0. Verify supplement and third-party rights separately.
+- id: geo-gse281374-mss-colorectal-vorbipiprant
+  name: Metastatic MSS colorectal expression in a vorbipiprant and PD-1 study (GEO GSE281374)
+  category: cancer-genomics
+  species:
+  - human
+  description: The merged RSEM count table covers a study of MSS metastatic colorectal cancer. Tissue labels
+    span primary and distant sites, including six lung and three liver records.
+  scale: 23 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - clinical
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281374&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE281nnn/GSE281374/suppl/GSE281374_rsem.merged.gene_counts.tsv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1183748&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 2451666
+  license: unknown
+  access: open
+  accessions:
+  - GSE281374
+  - PRJNA1183748
+  - SRP544011
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:39620921
+    - 10.1158/1078-0432.ccr-24-2611
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 treatment-associated expression context across metastatic biopsy sites.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. The separate ENA TSV lists 23 runs. Check
+    availability, file sizes and MD5 individually.
+  caveats: Resolve tissue origin, visit timing and outcome linkage in the study. The series matrix lists
+    tissue but no per-sample response field. Dataset reuse terms unverified.
+- id: geo-gse303444-dmmr-crc-transcriptome
+  name: Mismatch repair-deficient colorectal tumor transcriptome comparator (GEO GSE303444)
+  category: cancer-genomics
+  species:
+  - human
+  description: Thirty tumors have RNA expression data and MMR deficiency annotations. The series supplies
+    separate raw-count and CPM tables and describes matched repertoire profiling.
+  scale: 30 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE303444&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE303nnn/GSE303444/suppl/GSE303444_rawcounts_matrix.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1295433&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE303444
+  - PRJNA1295433
+  - SRP603036
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42491875
+    - 10.1016/j.isci.2026.116544
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 molecular comparator for distinguishing MSI-enriched and MSS expression patterns.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects rawcounts_matrix.txt.gz.
+    Use !Series_supplementary_file for all 2 file links. The separate ENA TSV lists 30 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: This is a dMMR series. The two deposited expression files do not by themselves supply paired
+    normal repertoires. Dataset reuse terms unverified.
+- id: geo-gse10961-crc-liver-timing
+  name: Synchronous and metachronous colorectal liver metastases (GEO GSE10961)
+  category: cancer-genomics
+  species:
+  - human
+  description: Eighteen single liver metastases were profiled, ten synchronous and eight metachronous. The
+    source separates metastatic timing at collection.
+  scale: 54,675 processed rows by 18 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE10961&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE10nnn/GSE10961/matrix/GSE10961_series_matrix.txt.gz
+  size_bytes: 3807968
+  license: unknown
+  access: open
+  accessions:
+  - GSE10961
+  - PRJNA107161
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:18827815
+    - 10.1038/sj.bjc.6604681
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G31 contrast metastatic timing with the site held constant.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Historical cohort, no matched primary in this series. Verify prior treatment and molecular status.
+    Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse41568-crc-primary-met-sites
+  name: Primary and metastatic colorectal sites in the explant study (GEO GSE41568)
+  category: cancer-genomics
+  species:
+  - human
+  description: The investigators report 133 non-replicate tissue samples with molecular subgroup labels.
+    Liver, lung and omental sites appear in the metastatic annotations.
+  scale: 54,675 processed rows by 133 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE41568&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41568/matrix/GSE41568_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE41568
+  - PRJNA177568
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:28060954
+    - 10.1371/journal.pone.0169439
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G33 contextualize correspondence between clinical material and related explants.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Part of GSE51244 and related to GSE35144. Keep clinical specimens and matched explant models
+    together when splitting cohorts. Probe-level signal has limited isoform resolution. Dataset reuse terms
+    unverified.
+  size_bytes: 39539904
+- id: geo-gse106535-crc-exon-recurrence
+  name: Colorectal exon array and recurrence flags in a TP53 isoform study (GEO GSE106535)
+  category: cancer-genomics
+  species:
+  - human
+  description: Of 35 array records, 27 are stage II. Eight carry a recurrence label, 24 carry no recurrence
+    and three have missing status. Disease-free time is listed in months.
+  scale: 18,708 processed rows by 35 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106535&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE106nnn/GSE106535/matrix/GSE106535_series_matrix.txt.gz
+  size_bytes: 3657664
+  license: unknown
+  access: open
+  accessions:
+  - GSE106535
+  - PRJNA417177
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:29343721
+    - 10.1038/s41467-017-02408-0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G31 early-stage recurrence assessment with an exon-level expression platform.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: The separate RT-qPCR measurement and the array are distinct sources. Confirm MSI and the isoform-specific
+    assay before inference. Dataset reuse terms unverified.
+- id: geo-gse12945-crc-surgery-followup
+  name: Resected colorectal cancers with recurrence and survival fields (GEO GSE12945)
+  category: cancer-genomics
+  species:
+  - human
+  description: The cohort includes 62 elective resections. The matrix lists death status and a rezidiv variable
+    with eight positive, 47 negative and seven NA records.
+  scale: 22,283 processed rows by 62 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE12945&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE12nnn/GSE12945/matrix/GSE12945_series_matrix.txt.gz
+  size_bytes: 7528300
+  license: unknown
+  access: open
+  accessions:
+  - GSE12945
+  - PRJNA110971
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:19399471
+    - 10.1007/s00109-009-0467-y
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 historical surgical outcome context and missing-event sensitivity checks.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Verify the source definitions, follow-up times and MSI before grouping. Unknown recurrence cannot
+    be coded as disease-free. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse161158-crc-smad4-followup
+  name: Colorectal expression and disease-free follow-up in a SMAD4 signature study (GEO GSE161158)
+  category: cancer-genomics
+  species:
+  - human
+  description: The deposited series contains 250 tumors. After matching clinical fields by key, 59 have
+    dfs_event 1, 145 have 0 and 46 have NA. Seventeen records repeat the same dfs_event value.
+  scale: 54,675 processed rows by 250 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161158&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE161nnn/GSE161158/matrix/GSE161158_series_matrix.txt.gz
+  size_bytes: 73311494
+  license: unknown
+  access: open
+  accessions:
+  - GSE161158
+  - PRJNA675780
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34114372
+    - 10.1002/cnr2.1423
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 assess endpoint coverage for independent expression validation.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Clinical fields change position and duplicate keys occur. Deduplicate within each sample before
+    counting. The full matrix includes stages outside the stage II–III study focus. Probe-level signal has
+    limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse16125-sporadic-colon-assays
+  name: Sporadic colon cancer SNP and expression array study (GEO GSE16125)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study combines 48 SNP array records and 36 expression array records. Clinical stage and
+    several mutation fields accompany the two platforms.
+  scale: 84 GEO sample records
+  modalities:
+  - expression-array
+  - snp-array
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE16125&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE16nnn/GSE16125/suppl/GSE16125_RAW.tar
+  size_bytes: 2277969920
+  license: unknown
+  access: open
+  accessions:
+  - GSE16125
+  - PRJNA115015
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:19672874
+    - 10.1002/gcc.20697
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 assess which genetic and expression measurements are jointly available.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: These are 84 assay records. Confirm patient keys and coverage before estimating independent cases.
+    Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse24551-crc-paired-exon-gene
+  name: Stage II and III colorectal exon and gene profiles with MSI and survival annotations (GEO GSE24551)
+  category: cancer-genomics
+  species:
+  - human
+  description: Exon and gene sample titles match for 160 tumor labels after stripping platform suffixes.
+    Stage and MSI annotations agree across both platforms, including 110 MSS tumor labels. The gene platform
+    adds 13 normal mucosa records.
+  scale: 333 GEO assay records, 160 tumor label pairs, 13 normal mucosa records
+  modalities:
+  - expression-array
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24551&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE24nnn/GSE24551/suppl/GSE24551_RAW.tar
+  size_bytes: 7561707520
+  license: unknown
+  access: open
+  accessions:
+  - GSE24551
+  - PRJNA132583
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:21619627
+    - 10.1186/gm248
+    - PMID:22213796
+    - 10.1136/gutjnl-2011-301179
+    - PMID:29900672
+    - 10.1002/1878-0261.12347
+    - PMID:31321083
+    - 10.1136/esmoopen-2019-000523
+    - PMID:21909432
+    - 10.1371/journal.pone.0024419
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 paired assay comparison in early disease. G29 and G33 prevent leakage between gene-level
+      and exon-level validation sets.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Includes GSE24549 and GSE24550. The event field contains time-like values and the years field
+    is binary. Resolve with the authors before survival modeling. GSE30378 shares 83 accessions. Probe-level
+    signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse30378-crc-test-prognosis
+  name: Colorectal prognosis test series with MSI and event metadata (GEO GSE30378)
+  category: cancer-genomics
+  species:
+  - human
+  description: The 95 gene expression arrays include 79 labeled MSS, eight MSI-low, seven MSI-high and one
+    unclassified. Eighty-three sample accessions are also in GSE24551.
+  scale: 22,011 processed rows by 95 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30378&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE30nnn/GSE30378/matrix/GSE30378_series_matrix.txt.gz
+  size_bytes: 7157466
+  license: unknown
+  access: open
+  accessions:
+  - GSE30378
+  - PRJNA143423
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:22213796
+    - 10.1136/gutjnl-2011-301179
+    - PMID:22991413
+    - 10.1158/1078-0432.ccr-11-3302
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G33 check sample reuse across prognostic signatures.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Separate the 12 additional records from reused material. Inspect event and time fields by sample.
+    Both contain unexpected values for their nominal roles. Probe-level signal has limited isoform resolution.
+    Dataset reuse terms unverified.
+- id: geo-gse29621-colon-mrna-outcomes
+  name: Colon cancer mRNA with external cohort crosswalk (GEO GSE29621)
+  category: cancer-genomics
+  species:
+  - human
+  description: The 65 mRNA profiles have staging, chemotherapy, overall survival and disease-free event
+    fields. Sixty-three distinct external GSM references are labeled corresponding to GSE17536.
+  scale: 54,675 processed rows by 65 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE29621&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE29nnn/GSE29621/matrix/GSE29621_series_matrix.txt.gz
+  size_bytes: 19414740
+  license: unknown
+  access: open
+  accessions:
+  - GSE29621
+  - PRJNA153829
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:22362069
+    - 10.1007/s11605-011-1815-0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 link treatment and clinical follow-up without duplicating a prior series.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Check each external link before merging. Only the mRNA component is represented in this accession.
+    Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse31595-colon-stage-ii-iii-recurrence
+  name: Stage II and III colon cancer relapse-free survival validation (GEO GSE31595)
+  category: cancer-genomics
+  species:
+  - human
+  description: Thirty-seven new tumors comprise 20 stage II and 17 stage III records. An affiliated third-party
+    analysis and training information are listed separately.
+  scale: 54,675 processed rows by 37 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE31595&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE31nnn/GSE31595/matrix/GSE31595_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE31595
+  - PRJNA145569
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:22710688
+    - 10.1007/s00384-012-1517-4
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 distinguish study validation cases from previously published training cohorts.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Some characteristic rows shift position by sample. Extract by attribute name. Restrict denominators
+    to the intended release. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+  size_bytes: 16229638
+- id: geo-gse38832-crc-nfat-dfs
+  name: Colorectal progression expression cohort with survival annotations (GEO GSE38832)
+  category: cancer-genomics
+  species:
+  - human
+  description: The array series contains 122 profiles across four stages. Disease-free event metadata list
+    nine recurrences, 83 without recurrence and 30 unknown.
+  scale: 54,675 processed rows by 122 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE38832&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE38nnn/GSE38832/matrix/GSE38832_series_matrix.txt.gz
+  size_bytes: 36801757
+  license: unknown
+  access: open
+  accessions:
+  - GSE38832
+  - PRJNA169023
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:25320007
+    - 10.1158/0008-5472.can-14-1592
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G31 characterize stage-dependent follow-up coverage.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Keep disease-free and disease-specific survival separate. Inspect censoring and missingness by
+    stage. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse39084-early-onset-crc-relapse
+  name: Colorectal age and mismatch repair groups with relapse annotations (GEO GSE39084)
+  category: cancer-genomics
+  species:
+  - human
+  description: Seventy cases were selected by age group and MMR status. The matrix includes 27 relapse flags,
+    42 negative flags and one missing. Lynch syndrome annotations are present.
+  scale: 54,675 processed rows by 70 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE39084&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE39nnn/GSE39084/matrix/GSE39084_series_matrix.txt.gz
+  size_bytes: 21033752
+  license: unknown
+  access: open
+  accessions:
+  - GSE39084
+  - PRJNA169918
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:25083765
+    - 10.1371/journal.pone.0103159
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 assess age- and MMR-dependent variation in tumor expression.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: The extremes-of-age design does not estimate population prevalence. Keep hereditary disease separate
+    and avoid using direct dates outside authorized analysis. Probe-level signal has limited isoform resolution.
+    Dataset reuse terms unverified.
+- id: geo-gse13067-primary-crc-msi
+  name: Primary colorectal frozen tissue by microsatellite status (GEO GSE13067)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series profiles 74 fresh-frozen primary tumors. The reported MSI field distinguishes
+    63 MSS from 11 MSI records.
+  scale: 54,675 processed rows by 74 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE13067&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE13nnn/GSE13067/matrix/GSE13067_series_matrix.txt.gz
+  size_bytes: 22083926
+  license: unknown
+  access: open
+  accessions:
+  - GSE13067
+  - PRJNA109985
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:19088021
+    - 10.1158/1078-0432.ccr-08-1431
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 tumor expression comparison with explicit molecular labels.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Retain the deposited MSI string. Confirm assay threshold before equating it to a modern MSI-high
+    classification. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse143985-crc-budding-dfs
+  name: Colorectal tumor budding expression, MSI and DFS events (GEO GSE143985)
+  category: cancer-genomics
+  species:
+  - human
+  description: Of 91 arrays, 85 are marked MSS, five MSI_H and one NA. Fifteen records carry a disease-free
+    event. The design lists 85 primary tumors and additional invasive-front and center dissections.
+  scale: 54,675 processed rows by 91 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143985&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143985/matrix/GSE143985_series_matrix.txt.gz
+  size_bytes: 18134656
+  license: unknown
+  access: open
+  accessions:
+  - GSE143985
+  - PRJNA602458
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:32328985
+    - 10.1245/s10434-020-08498-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G31 analyze early disease features with regional sampling accounted for.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Regional dissections share original tumors. The 85 MSS array records and 85 source tumors are
+    different denominators. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse156915-crc-ddir-ffpe
+  name: FFPE colorectal expression with DDIR, MSI and molecular subtype labels (GEO GSE156915)
+  category: cancer-genomics
+  species:
+  - human
+  description: Among 361 profiles, 330 carry MSS, 13 MSI and 18 blank status. DNA damage immune response
+    calls split into 294 negative and 67 positive. Consensus and intrinsic molecular classifications are
+    available.
+  scale: 27,054 processed rows by 361 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156915&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156915/matrix/GSE156915_series_matrix.txt.gz
+  size_bytes: 53422180
+  license: unknown
+  access: open
+  accessions:
+  - GSE156915
+  - PRJNA659503
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33028592
+    - 10.1158/1078-0432.ccr-20-3237
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 compare independent molecular classifiers with MSI and specimen processing held explicit.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: FFPE profiles have distinct technical properties. Unclassified subtypes and empty MSI fields
+    should remain unresolved. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse18088-stage-ii-colon-relapse
+  name: Stage II colon resection, microsatellite status and relapse (GEO GSE18088)
+  category: cancer-genomics
+  species:
+  - human
+  description: Of 53 stage II primary cancers, 34 are labeled MSS with ten recorded relapses. Nineteen are
+    MSI-high with three relapses. Adjuvant therapy was excluded according to the series design.
+  scale: 54,675 processed rows by 53 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE18088&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE18nnn/GSE18088/matrix/GSE18088_series_matrix.txt.gz
+  size_bytes: 15817157
+  license: unknown
+  access: open
+  accessions:
+  - GSE18088
+  - PRJNA119367
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:21465190
+    - 10.1007/s00384-011-1176-x
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 untreated postoperative recurrence benchmark with molecular strata.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Small selected cohort. A relapse label alone does not define a time horizon or account for censoring.
+    Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse26682-mecc-crc-msi
+  name: MECC colorectal arrays with microsatellite annotations (GEO GSE26682)
+  category: cancer-genomics
+  species:
+  - human
+  description: Across two platforms, 218 records are stable, 47 MSI-low, 35 MSI-high and 31 unknown. The
+    two processed matrices have 176 and 155 columns and 19,473 rows each.
+  scale: 331 GEO sample records
+  modalities:
+  - expression-array
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26682&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE26nnn/GSE26682/suppl/GSE26682_RAW.tar
+  size_bytes: 1448130560
+  license: unknown
+  access: open
+  accessions:
+  - GSE26682
+  - PRJNA136587
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:21300766
+    - 10.1158/0008-5472.can-10-1120
+    - PMID:21976543
+    - 10.1158/1078-0432.ccr-11-1570
+    - PMID:25342389
+    - 10.1158/1055-9965.epi-14-0219
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 evaluate whether an association persists across array batches and distinct microsatellite
+      classes.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: The design describes 300 tumors. There are 331 assay records, including 31 with unknown status.
+    Confirm technical overlap and provenance before using additional records. Probe-level signal has limited
+    isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse35896-crc-mutation-subtypes
+  name: Colorectal expression subtypes and mutation indicators (GEO GSE35896)
+  category: cancer-genomics
+  species:
+  - human
+  description: The 62 tumor arrays have five reported subtype categories. KRAS, BRAF, APC and p53 mutation
+    flags accompany the expression data.
+  scale: 54,675 processed rows by 62 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE35896&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE35nnn/GSE35896/matrix/GSE35896_series_matrix.txt.gz
+  size_bytes: 26911292
+  license: unknown
+  access: open
+  accessions:
+  - GSE35896
+  - PRJNA151957
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:23272949
+    - 10.1186/1755-8794-5-66
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 examine confounding by common genetic subgroups.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Study subtypes require mapping before comparison with CMS or iCMS. Verify MSI externally. Probe-level
+    signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse42284-crc-reference-pool
+  name: Colorectal two-color expression against a shared reference (GEO GSE42284)
+  category: cancer-genomics
+  species:
+  - human
+  description: There are 171 colon and 17 rectal profiles measured against a common colorectal reference
+    pool. The microsattelite field is populated for 90 records, 75 stable and 15 instable.
+  scale: 37,392 processed rows by 188 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42284&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42284/matrix/GSE42284_series_matrix.txt.gz
+  size_bytes: 16132688
+  license: unknown
+  access: open
+  accessions:
+  - GSE42284
+  - PRJNA179545
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:23852808
+    - 10.1002/ijc.28387
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 compare archival primary samples with explicit platform and partial molecular annotation.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Follow attribute names across positions. Retain the source spelling. Shared-reference values
+    and absolute expression counts differ in scale. Probe-level signal has limited isoform resolution. Dataset
+    reuse terms unverified.
+- id: geo-gse4554-crc-msi-signature
+  name: Colorectal MSI expression signature study matrix (GEO GSE4554)
+  category: cancer-genomics
+  species:
+  - human
+  description: The complete processed matrix has 54,675 rows and 84 aligned sample columns. The original
+    study compares MSI and MSS tumors and then compares sites within MSI cancers.
+  scale: 54,675 probe rows by 84 samples
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4554&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE4nnn/GSE4554/matrix/GSE4554_series_matrix.txt.gz
+  size_bytes: 8202554
+  license: unknown
+  access: open
+  accessions:
+  - GSE4554
+  - PRJNA94475
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:17047040
+    - GSE4554
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 historical molecular classifier reference with a complete matrix.
+  agent_access: Download the processed matrix. Parse tab-separated fields between the matrix table markers.
+    Check external MSI annotations before use.
+  caveats: The GEO characteristics lack a complete per-sample MSI field. Recover the assignment from the
+    publication before testing subgroup performance. Probe-level signal has limited isoform resolution.
+    Dataset reuse terms unverified.
+- id: geo-gse75315-crc-stage-iii-overlap
+  name: Predominantly stage III colorectal profiles with mutation and external sample keys (GEO GSE75315)
+  category: cancer-genomics
+  species:
+  - human
+  description: Of 211 arrays, 199 have stage III labels. The matrix records 182 MSS, 24 MSI-high and five
+    unknown profiles. All 52 nonmissing external GSM references match GSE63624.
+  scale: 22,011 processed rows by 211 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75315&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE75nnn/GSE75315/matrix/GSE75315_series_matrix.txt.gz
+  size_bytes: 15688867
+  license: unknown
+  access: open
+  accessions:
+  - GSE75315
+  - PRJNA303178
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:27354468
+    - 10.1158/1078-0432.ccr-16-0140
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G33 explicit reuse checks for prognostic validation across cohorts.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: GSE63624 is overlapping material. Also check the GSE75317 parent and retain batch assignments.
+    Use the external sample mapping to keep cases together. Probe-level signal has limited isoform resolution.
+    Dataset reuse terms unverified.
+- id: geo-gse37182-crc-collection-time
+  name: Colorectal tumor and normal tissue collection time series (GEO GSE37182)
+  category: cancer-genomics
+  species:
+  - human
+  description: There are 84 tumor and 88 normal tissue records across four time labels. Fifteen patient
+    labels appear. Fourteen have both tissue types. RNA integrity and replicate fields are available.
+  scale: 48,803 processed rows by 172 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37182&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37182/matrix/GSE37182_series_matrix.txt.gz
+  size_bytes: 43607546
+  license: unknown
+  access: open
+  accessions:
+  - GSE37182
+  - PRJNA158619
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:23308215
+    - 10.1371/journal.pone.0053406
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G33 assess handling-dependent shifts before interpreting tumor versus normal expression.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: SuperSeries of GSE37175 and GSE37178. Times and replicates are nested within biological material.
+    Normal colon is from a disease cohort. Probe-level signal has limited isoform resolution. Dataset reuse
+    terms unverified.
+- id: geo-gse44861-colon-adjacent-batches
+  name: Frozen colon tumor and adjacent profiles across two batches (GEO GSE44861)
+  category: cancer-genomics
+  species:
+  - human
+  description: Sample-wise attribute parsing recovers 56 tumor and 55 adjacent tissue labels. The two array
+    batches comprise 75 and 36 profiles.
+  scale: 22,277 processed rows by 111 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE44861&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE44nnn/GSE44861/matrix/GSE44861_series_matrix.txt.gz
+  size_bytes: 8129192
+  license: unknown
+  access: open
+  accessions:
+  - GSE44861
+  - PRJNA192427
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:23982929
+    - 10.1002/ijc.28457
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 estimate technical and tissue effects in archived samples.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: The tissue field changes row positions across samples. Match by key and verify pairing in the
+    source. Adjacent tissue is a local comparator. Probe-level signal has limited isoform resolution. Dataset
+    reuse terms unverified.
+- id: geo-gse71187-colon-progression-reference
+  name: Developmental, adenoma and colorectal tumor expression series (GEO GSE71187)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study labels 20 developmental, 12 normal and 58 adenoma records. Separate cancer and
+    cancer survival categories contain 47 and 52 records.
+  scale: 41,091 processed rows by 189 GEO columns
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71187&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71187/matrix/GSE71187_series_matrix.txt.gz
+  size_bytes: 37126574
+  license: unknown
+  access: open
+  accessions:
+  - GSE71187
+  - PRJNA290515
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:26325386
+    - 10.1371/journal.pone.0137171
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G29 distinguish developmental expression, premalignant tissue and established cancer.
+  agent_access: Read the compressed GEO series matrix as tab-separated data between the table markers. Sample
+    accession and matrix column order were checked. The SOFT page lists other files. Size covers this matrix.
+  caveats: Preserve the study-specific group labels. Developmental samples cannot substitute for normal
+    adult colon. Verify molecular and outcome coverage. Probe-level signal has limited isoform resolution.
+    Dataset reuse terms unverified.

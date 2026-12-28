@@ -6051,3 +6051,126 @@
   caveats: The 228 participants are not all matched outcome cases. Cluster prediction and clinical prediction
     have different endpoints. Mixed malignancies and small evaluable cohorts limit extrapolation. The article
     is CC BY 4.0. Verify supplement and third-party rights separately.
+- id: geo-gse100785-crc-organoid-paired
+  name: Paired normal and tumor colon organoid expression (GEO GSE100785)
+  category: functional-assay
+  species:
+  - human
+  description: The study reports six colorectal patients with normal and tumor-derived organoids. Each tissue
+    source contributes 12 profiles. The release includes a gene count table and separate paired expression
+    summaries.
+  scale: 24 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - patient-derived-organoids
+  formats:
+  - text
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100785&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE100nnn/GSE100785/suppl/GSE100785_counts_htseq_GeneInfo.csv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA393037&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE100785
+  - PRJNA393037
+  - SRP111061
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:31306552
+    - 10.1111/febs.14998
+    - PMID:42694971
+    - 10.7150/ijbs.131639
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G33 assess patient matching and organoid-specific expression.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects counts_htseq_GeneInfo.csv.gz.
+    Use !Series_supplementary_file for all 3 file links. The separate ENA TSV lists 24 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: The experimental conditions and paired specimens share donors. Organoids retain selected epithelial
+    states. Dataset reuse terms unverified.
+- id: geo-gse172404-colon-organoid-conditions
+  name: Human colon organoid condition and donor reference (GEO GSE172404)
+  category: functional-assay
+  species:
+  - human
+  description: The release covers 36 expression profiles from six donors. Healthy control and ulcerative
+    colitis groups each contribute 18. Oxygen and stimulation conditions vary within the experiment.
+  scale: 36 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - organoids
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE172404&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE172nnn/GSE172404/suppl/GSE172404_RAW.tar
+  size_bytes: 79882240
+  license: unknown
+  access: open
+  accessions:
+  - GSE172404
+  - PRJNA723260
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34054553
+    - 10.3389/fphar.2021.679741
+    - PMID:35655783
+    - 10.3389/fimmu.2022.882277
+    - PMID:36911731
+    - 10.3389/fimmu.2023.1097383
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G33 gauge whether culture conditions or inflammatory history distort epithelial baseline
+      measurements.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: There are three donors per clinical group. Repeated conditions do not provide additional independent
+    donors. Dataset reuse terms unverified.
+- id: geo-gse217663-intestinal-organoid-bulk
+  name: Intestinal organoid differentiation RNA profiles (GEO GSE217663)
+  category: functional-assay
+  species:
+  - human
+  description: Six untreated epithelial organoid profiles span differentiated and undifferentiated states.
+    The design names three donors. A companion study provides single-cell measurements.
+  scale: 6 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - organoids
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217663&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE217nnn/GSE217663/suppl/GSE217663_RAW.tar
+  size_bytes: 13721600
+  license: unknown
+  access: open
+  accessions:
+  - GSE217663
+  - PRJNA899901
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36793710
+    - 10.3389/fimmu.2023.1095812
+    - PMID:36911731
+    - 10.3389/fimmu.2023.1097383
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G33 compare pooled intestinal organoid expression across developmental states.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Study companion to GSE218623. Check donor overlap and avoid counting these as independent replications.
+    Dataset reuse terms unverified.
