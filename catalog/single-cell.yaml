@@ -5177,3 +5177,127 @@
     match its columns or member names to GEO sample metadata.
   caveats: Cells from the same developmental specimen are related. This is a developmental expression reference
     and does not determine adult tissue expression, translation or transmission. Dataset reuse terms unverified.
+
+- id: sclc-zhang-2022-slfn11-ctc-series
+  name: SCLC serial circulating tumor cell SLFN11 staining (Zhang et al. 2022)
+  category: single-cell
+  species:
+  - human
+  description: The human series reports circulating tumor cell counts and SLFN11 positivity by treatment status.
+    Figure 3 shows longitudinal examples during first-line platinum therapy. Archival tumor staining is a separate
+    comparison.
+  scale: 64 blood samples from 42 people. Fifty-three draws had detectable tumor cells. Four paired examples appear
+    in Figure 3.
+  modalities:
+  - circulating-tumor-cells
+  - protein-expression
+  - immunofluorescence
+  - longitudinal
+  formats:
+  - html
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9346119/
+  download_url: https://europepmc.org/articles/PMC9346119?pdf=render
+  size_bytes: 2673625
+  license: unknown
+  access: open
+  accessions:
+  - PMC9346119
+  provenance:
+    maintainer: MD Anderson Cancer Center / British Journal of Cancer
+    key_refs:
+    - 10.1038/s41416-022-01811-9
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Separate absolute SLFN11-positive circulating cell counts from the fraction among
+      detectable tumor cells.
+  agent_access: The open PMC article and Europe PMC PDF expose the reported panels. Read Figure 3 separately from
+    aggregate treatment strata. Limit use to the human observations.
+  caveats: Article under exclusive license to Springer Nature. No separate reuse license was identified. Some panels
+    contain animal-derived models. Repeated samples are not independent. No cells detected means the fraction is
+    undefined. One illustrated post-treatment denominator differs between figure and prose.
+- id: sclc-messaritakis-2019-dll3-ctc-series
+  name: SCLC circulating tumor cell DLL3 during platinum chemotherapy (Messaritakis et al. 2019)
+  category: single-cell
+  species:
+  - human
+  description: Public Supplementary Tables 1–3 include paired primary tumor and blood measurements at baseline,
+    a smaller tumor cell co-staining panel, and grouped detection counts by progression status. The article abstract
+    describes baseline, after one cycle and progression.
+  scale: 108 people at baseline, 68 after one cycle, 48 at progression per abstract. Supplementary Table 1 includes
+    20 tissue and blood comparisons, Table 2 includes 6 co-staining comparisons.
+  modalities:
+  - circulating-tumor-cells
+  - protein-expression
+  - immunofluorescence
+  - longitudinal
+  formats:
+  - docx
+  - json
+  landing_url: https://europepmc.org/article/MED/31447000
+  download_url: https://ars.els-cdn.com/content/image/1-s2.0-S0169500219305185-mmc3.docx
+  size_bytes: 11810
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31447000+AND+SRC%3AMED&format=json&pageSize=1&resultType=core
+  license: unknown
+  access: open
+  accessions:
+  - PMID:31447000
+  provenance:
+    maintainer: University of Crete / Lung Cancer
+    key_refs:
+    - 10.1016/j.lungcan.2019.06.025
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Bound how much apparent antigen change could reflect draw availability or cell recovery
+      at progression.
+  agent_access: The download is Table 3. Use the same publisher URL ending in mmc1.docx or mmc2.docx for Tables
+    1 and 2. Public metadata via Europe PMC.
+  caveats: The published progression count of 42 positive draws and 89.4% in Table 3 imply 47 evaluable draws, compared
+    with 48 in the abstract. No complete linked longitudinal matrix. Likely overlap with the 2017 study by the same
+    group. No independent reuse license identified.
+- id: sclc-messaritakis-2017-ttf1-cd56-ctc-series
+  name: SCLC circulating tumor cell TTF-1 and CD56 during chemotherapy (Messaritakis et al. 2017)
+  category: single-cell
+  species:
+  - human
+  description: Serial measurements include immunofluorescence and CellSearch at baseline, after one cycle and at
+    relapse. Supplementary Figure S1 documents missed samples and platform attrition. Table S2 reports detection
+    counts by progression status.
+  scale: 108 people at baseline, 89 with progression. The supplementary flow chart reports 76 second draws and 48
+    progression draws in the immunofluorescence branch.
+  modalities:
+  - circulating-tumor-cells
+  - immunofluorescence
+  - protein-expression
+  - longitudinal
+  formats:
+  - pdf
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5368597/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5368597.1/srep45351-s1.pdf
+  size_bytes: 157329
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC5368597.1/PMC5368597.1.xml
+  license: CC-BY-4.0
+  access: open
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  accessions:
+  - PMC5368597
+  provenance:
+    maintainer: University of Crete / Scientific Reports
+    key_refs:
+    - 10.1038/srep45351
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Check assay-specific sample losses and whether several phenotype markers move with
+      treatment timing.
+  agent_access: Use the linked supplementary PDF for the flow diagram and outcome tables, and the main article for
+    detection thresholds and absolute cell counts.
+  caveats: The second-draw detection percentages imply different evaluable denominators from the flow chart. Direct
+    donor links across platforms and times are incomplete. Likely overlap with the 2019 DLL3 study from the same
+    group.
