@@ -1517,20 +1517,20 @@
     denominator calculations, or analyze all 17 donors when auditing inflamed/aged BBB upregulation. Human only.'
 
 - id: gse201654-gse168243-human-drg-nociceptor-atlas
-  name: Adult Human Dorsal Root Ganglion (DRG) Sensory Neuron & Nociceptor snRNA-seq Atlases (Jung 2023 GSE201654 & Nguyen 2021 GSE168243)
+  name: Adult Human Dorsal Root Ganglion (DRG) Sensory Neuron & Nociceptor snRNA-seq Atlases (Jung 2023 GSE201654
+    & Nguyen 2021 GSE168243)
   category: healthy-baseline
   species:
   - human
   - mouse
   - other
-  description: 'Open-access single-nucleus transcriptomic atlases of primary adult human dorsal root
-    ganglion (DRG) peripheral sensory neurons, nociceptors, proprioceptors, satellite glia, and Schwann
-    cells, combining Genentech''s cross-species & human DRG sensory neuron snRNA-seq atlas (`GSE201654`,
-    52 samples with pre-integrated Seurat object `GSE201654_mousegpcynohumanDRG.rds.gz`; Jung et al.,
-    Nat Commun 2023) and NIH/NINDS adult human lumbar L4-L5 DRG snRNA-seq (`GSE168243`, 1,837 human
-    sensory neurons across 15 subtypes from 6 libraries; Nguyen et al., eLife 2021), complementing
-    Tavares-Ferreira et al. 2022 human DRG spatial transcriptomics.'
-  scale: '52 DRG snRNA-seq samples (GSE201654 incl. human + 3 preclinical species) + 6 adult human lumbar DRG snRNA-seq libraries (GSE168243)'
+  description: Open-access single-nucleus transcriptomic atlases of primary adult human dorsal root ganglion
+    (DRG) peripheral sensory neurons, nociceptors, proprioceptors, satellite glia, and Schwann cells, combining
+    Genentech's cross-species & human DRG sensory neuron snRNA-seq atlas (`GSE201654`, 52 samples with pre-integrated
+    Seurat object `GSE201654_mousegpcynohumanDRG.rds.gz`; Jung et al., Nat Commun 2023) and NIH/NINDS adult
+    human lumbar L4-L5 DRG snRNA-seq (`GSE168243`, 1,837 human sensory neurons across 15 subtypes from 6 libraries;
+    Nguyen et al., eLife 2021), complementing Tavares-Ferreira et al. 2022 human DRG spatial transcriptomics.
+  scale: 52 cross-species samples in GSE201654 and six GSE168243 libraries from five human donors
   modalities:
   - snrna-seq
   - healthy-baseline
@@ -1540,9 +1540,11 @@
   - tar
   - mtx
   - tsv
+  - csv
+  - gzip
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201654
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201654/suppl/
-  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE201654[Accession]+OR+GSE168243[Accession]&retmode=json
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168243&targ=self&form=text&view=quick
   license: unknown
   license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
   access: open
@@ -1550,7 +1552,8 @@
   - GSE201654
   - GSE168243
   provenance:
-    maintainer: Genentech Neuroscience (Jung / Dourado et al., GSE201654) & Claire E. Le Pichon / Alexander Chesler Labs (NIH NICHD/NCCIH, GSE168243)
+    maintainer: Genentech Neuroscience (Jung / Dourado et al., GSE201654) & Claire E. Le Pichon / Alexander
+      Chesler Labs (NIH NICHD/NCCIH, GSE168243)
     key_refs:
     - 10.1038/s41467-023-36014-0
     - 10.7554/eLife.71752
@@ -1558,23 +1561,24 @@
     - PMID:36690629
     - PMID:34825887
     - PMID:35171654
-  last_updated: '2023-01'
+    verified_on: '2026-12-28'
+  last_updated: 2023-01
   relevance:
     programs:
     - presentation
     - design
-    why: 'Essential peripheral sensory-ganglion safety baseline (absent or sparsely sampled in standard
-      GTEx/HPA panels and situated outside the BBB with fenestrated capillaries) for Planet X G27/G30
-      peripheral neuropathy and neuroendocrine-target cross-reactivity audits (e.g., GD2/SEZ6/GPC2/DLL3
-      family expression in human nociceptors vs rodent/cynomolgus DRG).'
-  agent_access: 'Direct unauthenticated HTTPS/FTP download of `GSE201654_mousegpcynohumanDRG.rds.gz` +
-    `GSE201654_RAW.tar` (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201654/suppl/`) and
-    `GSE168243_RAW.tar` (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168243/suppl/`).'
-  caveats: 'NCBI GEO assigns no dataset-level SPDX license (marked `unknown` conservatively). STRICT
-    SPECIES FIREWALL: `GSE201654` spans Homo sapiens, Macaca fascicularis, Cavia porcellus, and Mus
-    musculus — always filter strictly to `Homo sapiens` nuclei for human safety floors and use non-human
-    subsets solely for G30 preclinical tox sign-inversion forensics. Raw human Visium FASTQs from
-    Tavares-Ferreira et al. 2022 (`PMID:35171654`) require controlled dbGaP `phs001158` access (do not scrape).'
+    why: Essential peripheral sensory-ganglion safety baseline (absent or sparsely sampled in standard GTEx/HPA
+      panels and situated outside the BBB with fenestrated capillaries) for Planet X G27/G30 peripheral neuropathy
+      and neuroendocrine-target cross-reactivity audits (e.g., GD2/SEZ6/GPC2/DLL3 family expression in human
+      nociceptors vs rodent/cynomolgus DRG).
+  agent_access: GSE201654 has an integrated RDS and RAW archive. GSE168243_RAW.tar at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168243/suppl/GSE168243_RAW.tar
+    contains six gzipped CSV matrices. Treat hDRG3 and hDRG5 as two preparations from one donor. Use GSE168243
+    gene rows and nucleus columns directly.
+  caveats: 'NCBI GEO assigns no dataset-level SPDX license (marked `unknown` conservatively). STRICT SPECIES
+    FIREWALL: `GSE201654` spans Homo sapiens, Macaca fascicularis, Cavia porcellus, and Mus musculus — always
+    filter strictly to `Homo sapiens` nuclei for human safety floors and use non-human subsets solely for G30
+    preclinical tox sign-inversion forensics. Raw human Visium FASTQs from Tavares-Ferreira et al. 2022 (`PMID:35171654`)
+    require controlled dbGaP `phs001158` access (do not scrape).'
 - id: ibd-intestinal-merged-isoseq-gse277415
   name: Inflammatory bowel disease and comparator intestinal full-length transcripts (GSE277415)
   category: healthy-baseline
@@ -4814,3 +4818,124 @@
   caveats: A blank intensity is missing. Protein intensity does not establish surface accessibility, dosing
     or therapeutic window. Related to the hpa parent entry. Data are from overlapping reference sources. Cite
     the original dataset URL and check third-party terms.
+
+- id: human-drg-proteome-rank-2018
+  name: Human dorsal root ganglion protein abundance ranks, Supplementary Table 1
+  category: healthy-baseline
+  species:
+  - human
+  description: Human postmortem T11 and L2 dorsal root ganglia from four donors were analyzed by shotgun proteomics.
+    Supplementary Table 1 ranks 5,245 proteins detected in at least two people.
+  scale: 5,245 ranked proteins from four human donors
+  modalities:
+  - proteomics
+  - healthy-baseline
+  - peripheral-nervous-system
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6128859/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6128859.1/41598_2018_31189_MOESM2_ESM.xlsx
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC6128859 Supplementary Table 1
+  provenance:
+    maintainer: Scientific Reports / PubMed Central
+    key_refs:
+    - 10.1038/s41598-018-31189-9
+    - PMID:30194433
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: A direct human protein safety reference for EP-001 and G32 peripheral sensory tissue checks, complementary
+      to GSE168243 RNA.
+  agent_access: Read the second row as headers in Supplementary Table 1. Columns contain protein and gene names
+    and abundance ranks.
+  caveats: The paper also studies rats. The linked workbook is human only. Rank is relative to this tissue
+    and cannot be compared numerically with tumor intensity. Bulk DRG includes several cell types. Absence
+    is inconclusive.
+- id: pxd061129
+  name: Human lumbar dorsal root ganglion and nerve root proteomics (PXD061129)
+  category: healthy-baseline
+  species:
+  - human
+  description: Barry and colleagues deposited proteomics from human donor tissue. The ST11 matrix includes
+    paired ganglia and nerve root from eight donors in 16 columns. The sample map contains two technical records
+    per tissue per person.
+  scale: 8 donors, 32 sample records, 12,038 protein group rows in the deposited matrix
+  size_bytes: 302994144818
+  modalities:
+  - proteomics
+  - healthy-baseline
+  - peripheral-nervous-system
+  formats:
+  - csv
+  - xlsx
+  - zip
+  - raw-ms
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD061129
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD061129/files?pageSize=100&page=0
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061129
+  access: open
+  provenance:
+    maintainer: PRIDE / EMBL-EBI
+    key_refs:
+    - 10.1101/2024.12.06.626968
+    - PMID:39713351
+    - 10.1097/j.pain.0000000000003656
+    - PMID:40388638
+    verified_on: '2026-12-28'
+  accessions:
+  - PXD061129
+  last_updated: '2025-09-21'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G32 and EP-001 can check measured protein abundance in peripheral sensory tissue where standard normal
+      tissue panels have incomplete coverage.
+  agent_access: Use the PRIDE v3 file list and follow the public file locations. Read ST11-ExpressionMatrix.csv
+    and samples.xlsx. Skip the 303 GB raw ZIP for matrix analysis. The study links each tissue to its subject
+    before summarization.
+  caveats: Bulk tissues include non-neuronal cells. DIA-NN match-between-runs was active, so a reported value
+    is not evidence of a unique spectrum in that donor. Repeated gene labels can occur across protein groups.
+    Avoid comparisons of uncalibrated intensity across studies.
+  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD061129/ST11-ExpressionMatrix.csv
+- id: pxd035280-serum-o-glyco-controls
+  name: PXD035280 — Serum O-glycoproteomics in healthy individuals
+  category: healthy-baseline
+  species:
+  - human
+  description: Clinical serum O-glycoproteomic data from healthy individuals. The two arms of the study use
+    separate jPOST deposits.
+  scale: One study arm, with distinct CRC and healthy populations
+  modalities:
+  - glycoproteomics
+  - o-glycosylation
+  - mass-spectrometry
+  formats:
+  - xml
+  - mass-spectrometry
+  landing_url: https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035280
+  api: https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035280&outputMode=XML
+  accessions:
+  - PXD035280
+  - JPST001692
+  license: unknown
+  access: open
+  provenance:
+    maintainer: jPOST / ProteomeXchange
+    key_refs:
+    - 10.3389/fonc.2023.1104936
+    - PMID:36845686
+  relevance:
+    programs:
+    - design
+    why: Identify circulating glycoprotein context and independent healthy controls for CRC biomarker review.
+  agent_access: Public ProteomeCentral XML links to jPOST. Resolve sample counts and release conditions in
+    the jPOST record.
+  caveats: PXD035279 and PXD035280 are complementary arms of one study. Serum O-glycosylation does not independently
+    verify tissue N-glycosylation. Archive terms require verification.

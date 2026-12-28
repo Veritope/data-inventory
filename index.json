@@ -3597,26 +3597,28 @@
   },
   {
     "id": "desai-2024-sclc-lcm-tme-proteome",
-    "name": "NCI Primary Human SCLC Laser-Capture Microdissected Tumor & TME TMTpro18 Proteome (PXD052033)",
+    "name": "NCI human rapid-autopsy SCLC tumor and microenvironment TMTpro18 proteome (PXD052033)",
     "category": "cancer-genomics",
     "species": [
       "human"
     ],
-    "description": "Q Exactive HF-X TMTpro18-multiplexed global proteomics (72 Thermo .raw files totaling 130.80 GB plus community-annotated SDRF and sample reference tables) profiling laser-capture microdissected primary human small cell lung cancer neuroendocrine (NE) and non-NE tumor states and matched tumor microenvironment (TME).",
-    "scale": "72 Q Exactive HF-X TMTpro18 .raw files (130.80 GB) + 1,152-row SDRF",
-    "size_bytes": 130800000000,
+    "description": "Laser-capture microdissected metastatic human SCLC tissue from rapid autopsy. The protein reference key links 15 tumor regions and 13 tumor microenvironment regions to 11 donors. All tumor regions are in plex 1 and all microenvironment regions in plex 2, with a common reference channel.",
+    "scale": "11 donors, 28 tissue channels, 72 RAW files, 427,908 reporter peptide-spectrum match rows across two tables and 79 deposited files",
+    "size_bytes": 131254247855,
     "modalities": [
       "proteomics"
     ],
     "formats": [
       "raw-ms",
       "tsv",
-      "xlsx"
+      "xlsx",
+      "fasta",
+      "pdf"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD052033",
     "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD052033/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD052033",
     "access": "open",
     "accessions": [
       "PRIDE: PXD052033"
@@ -3626,18 +3628,20 @@
       "key_refs": [
         "10.1016/j.xcrm.2024.101610",
         "PMID:38897168"
-      ]
+      ],
+      "verified_on": "2026-12-28"
     },
-    "last_updated": "2024-05",
+    "last_updated": "2024-05-15",
     "relevance": {
       "programs": [
         "presentation",
         "design"
       ],
-      "why": "Deep primary human SCLC LCM tumor proteome enabling direct protein-level MS/MS validation of HLA-independent cell-surface ectodomain splice/TE neo-proteoforms across NE and non-NE EP-001-HUMAN-SCLC states."
+      "why": "EP-001 can examine late-stage metastatic human SCLC protein and peptide abundance with mapped tissue compartments and donor-level controls."
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD052033/ with no auth (prefer http:// to avoid PRIDE port-443 connection refusals); includes PXD052033_community_annotated.sdrf.tsv and NCI_SCLC_Sample_Reference_File_v1.xlsx.",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown). TMTpro18-labeled whole-cell tryptic proteomics (configure fixed TMTpro +304.207146 Da on N-term/Lys K in Sage; not HLA-I immunopeptidomics). Human only.",
+    "agent_access": "Read NCI_SCLC_Sample_Reference_File_v1.xlsx, both Global_PSMs.txt tables and Human_SP_120117.fasta. Processed Data S3 is at https://pmc-oa-opendata.s3.amazonaws.com/PMC11228806.1/mmc14.xlsx. GSE267310 is an overlapping RNA subset.",
+    "caveats": "Tumor compartment and plex are completely confounded. The common reference does not independently estimate that batch effect. Collapse repeated regions within donors and avoid absolute tumor-to-normal ratios. Whole-cell proteomics does not establish surface or conformational presentation.",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD052033/files?pageSize=100&page=0",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -3645,8 +3649,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD052033/",
-    "commercial_use": null
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD052033/files?pageSize=100&page=0",
+    "commercial_use": true
   },
   {
     "id": "e-mtab-10880-sclc-cdx-exomes",
@@ -10962,6 +10966,57 @@
     "commercial_use": null
   },
   {
+    "id": "gse1037",
+    "name": "Pulmonary neuroendocrine tumor and lung model expression study (GSE1037)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "A cDNA microarray series contains 15 titles denoting primary small cell lung carcinoma, 11 SCLC cell-line profiles and two primary combined SCLC and adenocarcinoma profiles. Other samples include lung tumors and lung controls.",
+    "scale": "91 GEO samples across GPL962",
+    "modalities": [
+      "gene-expression-microarray"
+    ],
+    "formats": [
+      "soft"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1037",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1037&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE1037",
+      "PRJNA87111"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:15016488",
+        "PMID:21737174"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2013-01-17",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Gives a historical comparison of SCLC, mixed histology and LCNEC for evaluating EP-001 lineage signals."
+    },
+    "caveats": "The registered series contains 91 GEO samples, whereas the study summary discusses 105 samples. Use accession-level counts and separate mixed tumors and cell lines. GEO does not establish a dataset-specific redistribution license here.",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use sample titles to define the tissue and cell-line subsets. The complete GEO SOFT records provide the array data.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1037&targ=gsm&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
     "id": "gse108191-crc-splicing",
     "name": "GSE108191 | KRAS G12V versus WT time course in CaCO-2et",
     "category": "cancer-genomics",
@@ -11604,6 +11659,58 @@
     "commercial_use": null
   },
   {
+    "id": "gse126353",
+    "name": "PKA-associated SCLC xenograft RNA profiles (GSE126353)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The PKA study deposited RNA profiles from xenografts of H82 and H29 human SCLC cells under control and PKA conditions. GEO lists 12 H82 and eight H29 profiles.",
+    "scale": "20 GEO samples across GPL18573",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126353",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126353&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE126353",
+      "PRJNA521690"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:32531271"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2020-06-16",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Provides transcriptional context for PXD018209 and PXD017704 without conflating RNA with phosphoproteomics."
+    },
+    "caveats": "GEO annotates human material. Screen for host contributions and collapse to the two model backgrounds for across-model comparisons. The study shares investigators and models with its proteomics branches. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126353/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use GSE126353_RNAseqresults.xlsx and separate model, condition and replicate.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126353&targ=gsm&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
     "id": "gse145356-crc-rehman-persister",
     "name": "Colorectal cancer model during irinotecan response, regrowth and resistance (Rehman et al., GSE145356)",
     "category": "cancer-genomics",
@@ -11756,6 +11863,57 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149370/suppl/GSE149370_normCounts_DESeq2_96h_SFPQkd.tsv.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "gse15459-gastric-comparator",
+    "name": "GSE15459 — Gastric cancer expression comparator, Singapore",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Microarray measurements of primary gastric tumor from Singapore. These samples provide an extraintestinal cancer comparator for candidate gastrointestinal lineage markers.",
+    "scale": "200 profiles, with 192 gastric adenocarcinomas retained for the reported final analysis",
+    "modalities": [
+      "bulk-gene-expression",
+      "microarray"
+    ],
+    "formats": [
+      "soft",
+      "txt",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15459",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15459&targ=self&form=text&view=full",
+    "accessions": [
+      "GSE15459",
+      "PRJNA122965"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI GEO",
+      "key_refs": [
+        "10.1371/journal.pgen.1000676",
+        "PMID:19798449"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Check broader GI lineage expression when interpreting putative colon-specific protein signals."
+    },
+    "agent_access": "Read public GEO series metadata with the text endpoint and follow the supplementary file links.",
+    "caveats": "Check the authors’ exclusion list before reanalysis. Transcript abundance alone cannot test a PTM or establish surface accessibility. Verify reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15459&targ=self&form=text&view=full",
     "commercial_use": null
   },
   {
@@ -12007,6 +12165,60 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE223526",
+    "commercial_use": null
+  },
+  {
+    "id": "gse232387",
+    "name": "Human H1975 RB1 perturbation transcriptomes in a lung lineage study (GSE232387)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "This study compared three control and three RB1 knockdown RNA profiles from NCI-H1975. The series provides a processed gene FPKM table.",
+    "scale": "6 GEO samples across GPL24676",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE232387",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE232387&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE232387",
+      "PRJNA971899"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:37583423",
+        "10.3389/fmed.2023.1203461"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2023-07-25",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "The linked PXD042073 whole-cell proteome permits an RNA-versus-protein check of an RB1 association relevant to EP-001."
+    },
+    "caveats": "H1975 is a lung adenocarcinoma model. The six libraries are within-model observations and do not establish a driver lock in primary SCLC. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE232nnn/GSE232387/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use GSE232387_gene_fpkm.txt.gz with the control and knockdown sample titles.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE232387&targ=gsm&form=text&view=brief",
     "commercial_use": null
   },
   {
@@ -12282,6 +12494,160 @@
     "commercial_use": null
   },
   {
+    "id": "gse26899-gastric-comparator",
+    "name": "GSE26899 — Gastric cancer expression comparator, Korea University Guro Hospital",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Microarray measurements of primary gastric adenocarcinoma and surrounding tissue from Korea University Guro Hospital. These samples provide an extraintestinal cancer comparator for candidate gastrointestinal lineage markers.",
+    "scale": "108 samples",
+    "modalities": [
+      "bulk-gene-expression",
+      "microarray"
+    ],
+    "formats": [
+      "soft",
+      "txt",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26899",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26899&targ=self&form=text&view=full",
+    "accessions": [
+      "GSE26899",
+      "PRJNA142165"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI GEO",
+      "key_refs": [
+        "10.1038/s41467-018-04179-8",
+        "PMID:29725014"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Check broader GI lineage expression when interpreting putative colon-specific protein signals."
+    },
+    "agent_access": "Read public GEO series metadata with the text endpoint and follow the supplementary file links.",
+    "caveats": "Use patient-level grouping. This is a component series of GSE26942. Transcript abundance alone cannot test a PTM or establish surface accessibility. Verify reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26899&targ=self&form=text&view=full",
+    "commercial_use": null
+  },
+  {
+    "id": "gse26901-gastric-comparator",
+    "name": "GSE26901 — Gastric cancer expression comparator, Kosin University",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Microarray measurements of primary gastric adenocarcinoma from Kosin University. These samples provide an extraintestinal cancer comparator for candidate gastrointestinal lineage markers.",
+    "scale": "109 samples",
+    "modalities": [
+      "bulk-gene-expression",
+      "microarray"
+    ],
+    "formats": [
+      "soft",
+      "txt",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26901",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26901&targ=self&form=text&view=full",
+    "accessions": [
+      "GSE26901",
+      "PRJNA142167"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI GEO",
+      "key_refs": [
+        "10.1038/s41467-018-04179-8",
+        "PMID:29725014"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Check broader GI lineage expression when interpreting putative colon-specific protein signals."
+    },
+    "agent_access": "Read public GEO series metadata with the text endpoint and follow the supplementary file links.",
+    "caveats": "This is a component series of GSE26942. Transcript abundance alone cannot test a PTM or establish surface accessibility. Verify reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26901&targ=self&form=text&view=full",
+    "commercial_use": null
+  },
+  {
+    "id": "gse274458",
+    "name": "Human SCLC H196 and MRC5 fibroblast expression in culture (GSE274458)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The study compares H196 and MRC5 cells cultured separately and together. GEO records six H196 and nine MRC5 samples, with separate gene tables for each cell type.",
+    "scale": "15 GEO samples across GPL23227",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274458",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274458&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE274458",
+      "PRJNA1146455"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:39722014"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2025-01-02",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Provides a model-based challenge to tumor-versus-stroma assignments from bulk SCLC profiles in G32."
+    },
+    "caveats": "There is one cancer line and one fibroblast line. The transcript counts do not measure protein expression or extracellular exposure. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE274nnn/GSE274458/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use the H196 and MRC5 text tables. The alternate spreadsheet versions are not additional samples.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274458&targ=gsm&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
     "id": "gse28702-tsuji-crc-folfox",
     "name": "Unresectable colorectal cancer response to FOLFOX (Tsuji et al., GSE28702)",
     "category": "cancer-genomics",
@@ -12380,6 +12746,110 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288068",
+    "commercial_use": null
+  },
+  {
+    "id": "gse29016",
+    "name": "Human lung tumor expression panel with histology annotations (GSE29016)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The series title emphasizes adenocarcinoma, but the 72 tumor profiles also include SCLC, LCNEC and squamous carcinomas. Seven samples carry an explicit SCLC histology value.",
+    "scale": "72 GEO samples across GPL6947",
+    "modalities": [
+      "gene-expression-microarray"
+    ],
+    "formats": [
+      "soft",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE29016",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE29016&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE29016",
+      "PRJNA143121"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:22676229"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2018-08-16",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Gives a direct test of how phenotype definitions alter RNA signatures used in G32 prioritization."
+    },
+    "caveats": "Twenty source labels say small cell lung cancer. The histology field identifies seven of those as SCLC, eight as LCNEC and five as unavailable. Retain only verified histology in SCLC analyses. GSE29066 is the superseries. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE29nnn/GSE29016/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Join the annotation workbook to the series expression files and check histology against the sample records.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE29016&targ=gsm&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
+    "id": "gse291451",
+    "name": "Cyclin study RNA profiles from human SCLC models (GSE291451)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Human SCLC transcript profiles cover 11 DFCI393 patient-derived xenograft samples and ten NCI-H1048 samples. The deposit contains both count and FPKM matrices.",
+    "scale": "21 GEO samples across GPL24676",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291451",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291451&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE291451",
+      "PRJNA1233782"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:40836083"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2025-08-29",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Allows a transcriptional sensitivity analysis of the interaction study in PXD055112 and a check across model systems."
+    },
+    "caveats": "Two model backgrounds contribute multiple profiles. Separate host material from xenograft reads. H1048 also appears in other SCLC studies. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291451/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use the raw-count table and map model and condition from the GEO metadata.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291451&targ=gsm&form=text&view=brief",
     "commercial_use": null
   },
   {
@@ -12587,6 +13057,60 @@
     "commercial_use": null
   },
   {
+    "id": "gse32036",
+    "name": "Human lung cancer and airway cell-line expression panel (GSE32036)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The two-platform study covers lung cancer lines and bronchial or small airway epithelial cultures. Thirty-nine GEO records explicitly list SCLC histology.",
+    "scale": "222 GEO samples across GPL6884, GPL10558",
+    "modalities": [
+      "gene-expression-microarray"
+    ],
+    "formats": [
+      "soft",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE32036",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE32036&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE32036",
+      "PRJNA147685"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:23091115",
+        "PMID:24618618",
+        "PMID:32512502"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2020-06-22",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Gives EP-001 a model-based check of lung-lineage specificity with nonmalignant airway comparators."
+    },
+    "caveats": "Multiple platforms and cell-line overlap with other panels require alias resolution. The clinical narrative in the series summary should not be interpreted as individual response labels for the profiled lines. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32036/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use sample characteristics, platform ID and the non-normalized tables to define compatible subsets.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE32036&targ=gsm&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
     "id": "gse324733-tarlatamab-cfepigenome",
     "name": "Serial plasma chromatin and APEX-inferred transcriptomes during tarlatamab treatment (GSE324733)",
     "category": "cancer-genomics",
@@ -12790,6 +13314,110 @@
     "commercial_use": null
   },
   {
+    "id": "gse40275",
+    "name": "Human lung tumor and normal lung exon arrays (GSE40275)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The study describes SCLC, NSCLC and normal lung RNA samples and reports exon-array measurements. The public records include primary and metastatic material on the same platform.",
+    "scale": "84 GEO samples across GPL15974",
+    "modalities": [
+      "gene-expression-microarray"
+    ],
+    "formats": [
+      "soft",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40275",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40275&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE40275",
+      "PRJNA173724"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:22912338"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2020-11-04",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Provides a tissue-level check on SCLC transcript associations that can be compared with protein measurements in independent studies."
+    },
+    "caveats": "The design statement lists 8 SCLC, 16 NSCLC and 14 normal samples, whereas GEO contains 84 records. Confirm replicate and specimen mapping before counting subjects. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40275/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Inspect source and histology fields alongside the raw archive. Do not infer a diagnosis from the accession alone.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40275&targ=gsm&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
+    "id": "gse43346",
+    "name": "Clinical SCLC, normal tissue and SCLC cell-line expression panel (GSE43346)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The study includes 23 clinical SCLC samples, 42 normal tissue samples, cancer cell lines and a small-airway epithelial control. Three array platforms are represented.",
+    "scale": "70 GEO samples across GPL96, GPL97, GPL570",
+    "modalities": [
+      "gene-expression-microarray"
+    ],
+    "formats": [
+      "soft",
+      "tar"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE43346",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE43346&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE43346",
+      "PRJNA185493"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:23714854"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2019-03-25",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supplies a historical SCLC and normal tissue comparison for assessing clinical and cell-line expression discrepancies."
+    },
+    "caveats": "Keep clinical cells, normal tissues and models separate. Lu130a and Lu130b represent a shared line. Platform and specimen type may be confounded. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE43nnn/GSE43346/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Map GEO platform ID to probe definitions before comparing samples in the archive.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE43346&targ=gsm&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
     "id": "gse45832-fcr-hs-array",
     "name": "GSE45832 — Flat-Coated Retriever Histiocytic Sarcoma Expression Arrays (PLoS ONE 2013)",
     "category": "cancer-genomics",
@@ -12943,6 +13571,58 @@
     "commercial_use": true
   },
   {
+    "id": "gse6044",
+    "name": "Human lung cancer histology arrays with treatment and control samples (GSE6044)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Nine GEO titles identify small cell lung cancer. Other profiles include squamous cancers, adenocarcinomas, normal lung and therapy-related samples.",
+    "scale": "47 GEO samples across GPL201",
+    "modalities": [
+      "gene-expression-microarray"
+    ],
+    "formats": [
+      "soft",
+      "tar"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6044",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6044&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE6044",
+      "PRJNA97779"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:18992152"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2016-07-08",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Permits a separate historical check of human SCLC lineage specificity in EP-001."
+    },
+    "caveats": "The untreated comparison in the study description covers only part of the 47-profile deposit. Exclude therapy-labeled records unless the analysis explicitly models them. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE6nnn/GSE6044/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use the sample titles and disease field to map the RAW archive.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6044&targ=gsm&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
     "id": "gse62320-oral-squamous-model-shift",
     "name": "Oral squamous cell models before and after transplantation (GSE62320)",
     "category": "cancer-genomics",
@@ -13094,6 +13774,60 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69091/suppl/GSE69091_RAW.tar",
+    "commercial_use": null
+  },
+  {
+    "id": "gse69398",
+    "name": "ASCL1 and NEUROD1 pulmonary neuroendocrine tumor RNA and chromatin profiles (GSE69398)",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "The superseries contains six RNA-seq and nine ChIP-seq records. Eleven samples are human and four are mouse. Human profiles include H2107, H889, H82, H524 and H128.",
+    "scale": "15 GEO samples across GPL9520, GPL10999, GPL13112",
+    "modalities": [
+      "bulk-rna-seq",
+      "chip-seq"
+    ],
+    "formats": [
+      "soft",
+      "tar"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE69398",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE69398&targ=gsm&form=text&view=brief",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE69398",
+      "PRJNA285363"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:27452466"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2020-02-19",
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "Helps separate neuroendocrine lineage regulation from protein display in G32."
+    },
+    "caveats": "Split by species, assay and input control. Several lines are shared with SCLC proteomics. GSE69393 and GSE69394 are subseries and should not be double counted. GEO does not establish a dataset-specific redistribution license here.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69398/suppl/",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use organism and library strategy in the sample SOFT output to select human samples before reading the archive.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE69398&targ=gsm&form=text&view=brief",
     "commercial_use": null
   },
   {
@@ -14408,6 +15142,56 @@
     "commercial_use": null
   },
   {
+    "id": "koba-2026-lat1-lung-ihc",
+    "name": "Kanazawa LAT1 lung cancer immunohistochemistry tables",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Koba and colleagues reported aggregate LAT1 immunohistochemistry in 127 lung cancer cases. Table 2 covers 48 surgically resected neuroendocrine carcinomas with histology and lineage markers.",
+    "scale": "127 lung cancer cases, including 48 neuroendocrine resections in Table 2",
+    "modalities": [
+      "immunohistochemistry",
+      "clinical"
+    ],
+    "formats": [
+      "xml"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13846917/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13846917.1/PMC13846917.1.xml",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC13846917 Tables 1 and 2"
+    ],
+    "provenance": {
+      "maintainer": "Cancer Research Communications / PubMed Central",
+      "key_refs": [
+        "10.1158/2767-9764.CRC-26-0461",
+        "PMID:43056511"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "Provides clinical context for G32 studies of LAT1 in SCLC and checks the distinction between lineage markers and transporter abundance."
+    },
+    "agent_access": "Parse the first two table-wrap elements in the open full-text XML. Use the histology rows to identify pure SCLC denominators.",
+    "caveats": "The abstract groups several neuroendocrine histologies under small cell carcinoma. Table 2 separates pure SCLC, combined SCLC and LCNEC. The tables are aggregate and cannot test within-patient LAT1 versus DLL3 covariance.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13846917.1/PMC13846917.1.xml",
+    "commercial_use": true
+  },
+  {
     "id": "linkedomics-cptac-coad-bcm-matched",
     "name": "LinkedOmics CPTAC-COAD — matched BCM protein, site and clinical matrices",
     "category": "cancer-genomics",
@@ -15518,6 +16302,56 @@
     "commercial_use": null
   },
   {
+    "id": "omix006183",
+    "name": "Pulmonary neuroendocrine carcinoma tissue proteomics (OMIX006183)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The discovery series covers human FFPE high-grade lung neuroendocrine carcinomas. After quality control 76 specimens had proteomic data, including 30 SCLC, 30 LCNEC and 16 combined SCLC-LCNEC cases.",
+    "scale": "76 quality-controlled proteomes in the publication, 93 cases with WES",
+    "modalities": [
+      "proteomics"
+    ],
+    "formats": [
+      "raw-ms"
+    ],
+    "landing_url": "https://ngdc.cncb.ac.cn/omix/release/OMIX006183",
+    "license": "unknown",
+    "access": "controlled-access",
+    "accessions": [
+      "OMIX006183",
+      "PRJCA024980"
+    ],
+    "provenance": {
+      "maintainer": "Wenzhou Medical University / CNCB-NGDC OMIX",
+      "key_refs": [
+        "10.34133/research.0671",
+        "PMID:40230612"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2025-04-28",
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "Potential histology-resolved human protein replication source for EP-001 after formal access approval."
+    },
+    "agent_access": "Public metadata only. Obtain explicit OMIX data approval before accessing any controlled files. The linked WES resource is HRA007102.",
+    "caveats": "Study and archive counts refer to different stages of quality control. Keep combined histologies separate. Paired exomes and proteins do not constitute independent cohorts.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ngdc.cncb.ac.cn/omix/release/OMIX006183",
+    "commercial_use": null
+  },
+  {
     "id": "openpbta",
     "name": "Open Pediatric Brain Tumor Atlas (OpenPBTA) — open processed analysis layer",
     "category": "cancer-genomics",
@@ -15977,6 +16811,57 @@
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs003416.v1.p1",
     "commercial_use": null
+  },
+  {
+    "id": "pmc11662706-sclc-metastasis-tables",
+    "name": "Human SCLC primary and metastatic tumor proteomics summary tables",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Supplementary material 2 contains study-level group comparisons and cohort annotations for a human SCLC proteomics study. The authors retained 85 primary tumors, 15 lymph node metastases and 11 brain metastases after quality control.",
+    "scale": "120 original sample records from 105 patients, 111 retained specimens and 6,304 protein rows per S2A and S2B table",
+    "modalities": [
+      "proteomics",
+      "clinical"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11662706/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11662706.1/12967_2024_5926_MOESM2_ESM.xlsx",
+    "license": "CC-BY-NC-ND-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC11662706 Supplementary material 2"
+    ],
+    "provenance": {
+      "maintainer": "Journal of Translational Medicine / PubMed Central",
+      "key_refs": [
+        "10.1186/s12967-024-05926-w",
+        "PMID:39707352"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "Provides published group-level background on metastasis and recurrence relevant to interpretation of G32 and EP-001."
+    },
+    "agent_access": "Inspect the Table Description sheet and the inclusion rules in the article. S1A lists the cohort and S2A and S2B are summary tables.",
+    "caveats": "Article terms restrict commercial use and sharing adaptations. Verify permissions for the specific material before use. Cohort records are not independent people. These group-level statistics do not establish within-sample covariance.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11662706.1/12967_2024_5926_MOESM2_ESM.xlsx",
+    "commercial_use": false
   },
   {
     "id": "pog570",
@@ -18034,6 +18919,61 @@
     "commercial_use": true
   },
   {
+    "id": "pxd013267",
+    "name": "Human pulmonary neuroendocrine tumor secretome, set 1 (PXD013267)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "This first multiplex in the IGFBP5 study profiles proteins released into conditioned medium from human lung models. It contains the Set 1 workbook, raw acquisitions and the annotated SDRF.",
+    "scale": "16 RAW files, one set-specific workbook and one SDRF",
+    "size_bytes": 1635851054,
+    "modalities": [
+      "proteomics",
+      "secretome"
+    ],
+    "formats": [
+      "raw-ms",
+      "xlsx",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD013267",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD013267/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013267",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "10.1038/s41467-019-11153-5",
+        "PMID:31324758"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD013267"
+    ],
+    "last_updated": "2019-07-22",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Completes the secretome screen already catalogued for PXD013298 and permits G32 checks for material released into culture medium."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Use SCLC_secretome_set1.xlsx and the annotated SDRF.",
+    "caveats": "Set 2 in PXD013298 belongs to the same study. Do not treat fractions as additional lines or equate conditioned-medium abundance with cell-surface availability.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD013267/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
     "id": "pxd013583",
     "name": "Human SCLC and large-cell neuroendocrine carcinoma tissue proteomics (PXD013583)",
     "category": "cancer-genomics",
@@ -18196,6 +19136,173 @@
     "commercial_use": true
   },
   {
+    "id": "pxd015405",
+    "name": "Membrane-enriched proteomics in human H69AR SCLC and MRC5 fibroblasts (PXD015405)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The study profiled enriched membrane preparations of drug-resistant H69AR lung cancer cells and the MRC5 nonmalignant lung fibroblast line by data-independent acquisition. It supplies peptide and protein reports for HAR and MRC runs.",
+    "scale": "12 peptide or protein CSVs, ten acquisition archives and one workbook",
+    "size_bytes": 65615899163,
+    "modalities": [
+      "proteomics"
+    ],
+    "formats": [
+      "raw-ms",
+      "zip",
+      "csv",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD015405",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD015405/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015405",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "PMID:36015341",
+        "10.3390/pharmaceutics14081715"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD015405"
+    ],
+    "last_updated": "2022-08-19",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Provides a direct peptide-level check of membrane enrichment for EP-001 and G32 in a resistant SCLC model."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Read Read_Me.xlsx first and pair the HAR and MRC peptide and protein CSVs by run suffix.",
+    "caveats": "H69AR derives from H69. Runs within each line are technical or within-model replicates. MRC5 is a fibroblast comparator. Membrane enrichment includes intracellular membranes.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD015405/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd017658",
+    "name": "MAX-associated protein complexes in Lu134 and Lu165 human SCLC models (PXD017658)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The deposit compares MAX-deficient Lu134 and Lu165 cells with derivative conditions in a study of noncanonical PRC1.6. It includes model-specific workbooks, acquisition files and an experimental design.",
+    "scale": "Eight RAW files, five workbooks, four ZIP archives and one SDRF",
+    "size_bytes": 7926339705,
+    "modalities": [
+      "proteomics",
+      "interaction-proteomics"
+    ],
+    "formats": [
+      "raw-ms",
+      "zip",
+      "xlsx",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD017658",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017658/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017658",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "PXD017658"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD017658"
+    ],
+    "last_updated": "2021-09-22",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supports G32 checks of protein complex composition in MAX-deficient SCLC."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Read Experimentaldesign.xlsx and the SDRF before comparing Lu134 and Lu165 files.",
+    "caveats": "Two human parental models. Derivatives and repeated fractions are not independent biological models. The repository record does not supply a publication identifier.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017658/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd017704",
+    "name": "PKA interaction proteomics in human NCI-H446 SCLC cells (PXD017704)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The study mapped proteins associated with PRKACA, PRKACB and PRKAR1A in NCI-H446 cells. Spectra and search outputs are organized by PKA subunit and fraction.",
+    "scale": "289 files including 48 acquisition archives, 48 workbooks and 48 MGF peak lists",
+    "size_bytes": 224567310705,
+    "modalities": [
+      "proteomics",
+      "interaction-proteomics"
+    ],
+    "formats": [
+      "7z",
+      "xlsx",
+      "mgf",
+      "mztab",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD017704",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017704/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017704",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "10.1016/j.ccell.2020.05.003",
+        "PMID:32531271"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD017704"
+    ],
+    "last_updated": "2020-06-17",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Complements phosphosite and kinase profiles in PXD018209 with interaction evidence for EP-001."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Fetch pages 0 through 2 with pageSize=100. Use the experimental design and filenames to separate bait subunits from technical fractions.",
+    "caveats": "H446 contributes one human model. Affinity purification can recover indirect complex partners. PXD018209 and GSE126353 share the parent study.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017704/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
     "id": "pxd018209-sclc-kinase-models",
     "name": "SCLC kinase and protein profiles across human and mouse material (PRIDE PXD018209)",
     "category": "cancer-genomics",
@@ -18305,6 +19412,61 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD023302/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd025856",
+    "name": "Lectin-enriched urinary proteins across SCLC, lung adenocarcinoma, squamous cancer and controls (PXD025856)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "This human study enriched glycosylated urinary proteins using concanavalin A. Nine RAW files are deposited per group for SCLC, LUAD, LUSC and controls, with an MSF result file and SDRF.",
+    "scale": "36 RAW files across four groups, one MSF result and one SDRF",
+    "size_bytes": 28114714638,
+    "modalities": [
+      "proteomics",
+      "glycoprotein-enrichment"
+    ],
+    "formats": [
+      "raw-ms",
+      "msf",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD025856",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD025856/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025856",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "10.1016/j.jpba.2021.114352",
+        "PMID:34509662"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD025856"
+    ],
+    "last_updated": "2021-10-12",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Provides an orthogonal fluid background for G32 assessments of glycoprotein recovery and disease specificity."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Read the sample annotations before comparing the four file prefixes.",
+    "caveats": "Concanavalin A enrichment biases the glycan repertoire. A urinary protein assignment does not determine a tumor-specific glycosite, stoichiometry or cell-surface origin.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD025856/files?pageSize=100&page=0",
     "commercial_use": true
   },
   {
@@ -19042,6 +20204,57 @@
     "commercial_use": true
   },
   {
+    "id": "pxd035279-serum-o-glyco-crc",
+    "name": "PXD035279 — Serum O-glycoproteomics in colorectal cancer patients",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Clinical serum O-glycoproteomic data from colorectal cancer patients. The two arms of the study use separate jPOST deposits.",
+    "scale": "One study arm, with distinct CRC and healthy populations",
+    "modalities": [
+      "glycoproteomics",
+      "o-glycosylation",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "xml",
+      "mass-spectrometry"
+    ],
+    "landing_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035279",
+    "api": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035279&outputMode=XML",
+    "accessions": [
+      "PXD035279",
+      "JPST001691"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "jPOST / ProteomeXchange",
+      "key_refs": [
+        "10.3389/fonc.2023.1104936",
+        "PMID:36845686"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Identify circulating glycoprotein context and independent healthy controls for CRC biomarker review."
+    },
+    "agent_access": "Public ProteomeCentral XML links to jPOST. Resolve sample counts and release conditions in the jPOST record.",
+    "caveats": "PXD035279 and PXD035280 are complementary arms of one study. Serum O-glycosylation does not independently verify tissue N-glycosylation. Archive terms require verification.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035279&outputMode=XML",
+    "commercial_use": null
+  },
+  {
     "id": "pxd035408-rectal-multiomics",
     "name": "Rectal tumor and reference tissue proteomics (PRIDE PXD035408)",
     "category": "cancer-genomics",
@@ -19660,6 +20873,57 @@
     "commercial_use": true
   },
   {
+    "id": "pxd046518-plasma-cea-glycoproteomics",
+    "name": "PXD046518 — Site-specific glycosylation of plasma CEA in cancer",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Plasma carcinoembryonic antigen glycoproteomics with affinity enrichment and multiple digests. The report compares different malignancies and stages of colorectal cancer.",
+    "scale": "164 raw file references in the ProteomeXchange XML",
+    "modalities": [
+      "glycoproteomics",
+      "n-glycosylation",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "xml",
+      "raw"
+    ],
+    "landing_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD046518",
+    "api": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD046518&outputMode=XML",
+    "accessions": [
+      "PXD046518",
+      "IPX0006102000"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "iProX / ProteomeXchange",
+      "key_refs": [
+        "10.1016/j.mcpro.2023.100662",
+        "PMID:37820924"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Assess whether circulating CEA glycoforms could confound interpretation of tumor-associated measurements."
+    },
+    "agent_access": "Use ProteomeCentral XML to find study and file identifiers. Check access and licensing with iProX before transfer.",
+    "caveats": "Released antigen and membrane-bound protein can differ. The article license does not resolve archive-specific reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD046518&outputMode=XML",
+    "commercial_use": null
+  },
+  {
     "id": "pxd046999-adenoma-spatial-proteomics",
     "name": "Deep visual proteomics in colorectal adenoma classification (PRIDE PXD046999)",
     "category": "cancer-genomics",
@@ -19976,6 +21240,62 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD054727",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd055112",
+    "name": "Cyclin B1 interaction proteomics in human NCI-H1048 SCLC cells (PXD055112)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "This cyclin interaction study profiles cyclin B1 immunoprecipitates from NCI-H1048 under two study compounds and vehicle. The authors deposited a DIA-NN protein matrix and sample key.",
+    "scale": "Nine RAW files, two TSV files and one XLSX sample key",
+    "size_bytes": 17772061337,
+    "modalities": [
+      "proteomics",
+      "interaction-proteomics",
+      "drug-perturbation"
+    ],
+    "formats": [
+      "raw-ms",
+      "tsv",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD055112",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055112/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD055112",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "10.1038/s41586-025-09433-w",
+        "PMID:40836083"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD055112"
+    ],
+    "last_updated": "2025-05-30",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supports G32 evaluation of protein-complex changes in a checkpoint-compromised SCLC model."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Join DIA-NN_MSQ2619_SampleKey.xlsx with the corresponding pg_matrix.tsv columns.",
+    "caveats": "One human cell line and a selected protein complex. Differences can reflect changes in input abundance or recovery. The data cannot establish direct contact or selectivity in patients.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055112/files?pageSize=100&page=0",
     "commercial_use": true
   },
   {
@@ -20300,6 +21620,60 @@
     "commercial_use": true
   },
   {
+    "id": "pxd061190-fap-polyps-protein-phospho",
+    "name": "PXD061190 — Colorectal polyp and non-polyp proteomes in familial adenomatous polyposis",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Human FAP tissue proteomics and phosphoproteomics. Includes region-level observations in polyps and non-polyp mucosa with protein and phosphorylation outputs.",
+    "scale": "Six polyps and four non-polyp mucosal specimens described by the study. PRIDE lists 36 raw files among 45 files",
+    "modalities": [
+      "proteomics",
+      "phosphoproteomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "thermo-raw",
+      "csv",
+      "mzid",
+      "mgf",
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD061190",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061190",
+    "size_bytes": 21658747112,
+    "accessions": [
+      "PXD061190"
+    ],
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / ProteomeXchange",
+      "key_refs": [
+        "10.21037/tgh-2025-138",
+        "PMID:41969555"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Check whether a CRC-associated change is already present in premalignant epithelium."
+    },
+    "agent_access": "Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations for bulk transfer. Check the archive file sizes and checksums.",
+    "caveats": "Multiple regions or specimens can come from the same donor. FAP and sporadic MSS disease are different clinical settings. The companion article has noncommercial terms. CC0 applies to the PRIDE deposit. Check related resources separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061190",
+    "commercial_use": true
+  },
+  {
     "id": "pxd063364-crc-irradiation-lines",
     "name": "SW480 and HCT116 parental and radiation-resistant proteomes (PRIDE PXD063364)",
     "category": "cancer-genomics",
@@ -20432,13 +21806,14 @@
       "IPX0004230000"
     ],
     "access": "open",
-    "license": "unknown",
+    "license": "CC-BY-4.0",
     "provenance": {
       "maintainer": "iProX and ProteomeXchange",
       "key_refs": [
         "10.1093/gpbjnl/qzae033",
         "PMID:38961535"
-      ]
+      ],
+      "verified_on": "2026-12-28"
     },
     "relevance": {
       "programs": [
@@ -20448,7 +21823,8 @@
       "why": "Provides a human tumor protein coverage reference and an independent check on RNA-based hypotheses in SCLC."
     },
     "agent_access": "Download the public article supplement over HTTPS and select Table S2-done.xlsx from the ZIP. Use the third row for gene and specimen headers. Source checked 2026-12-27.",
-    "caveats": "The article discusses missing-value imputation. Table S2 contains literal zeros. Preserve non-detections and distinguish the discovery samples from separate validation cohorts. Verify reuse and redistribution terms separately.",
+    "caveats": "The CC BY 4.0 license applies to the linked publication, subject to material-specific credits. Verify iProX terms separately. Table S2 has literal zeros and the article describes missing-value imputation. Preserve non-detections and separate discovery from validation cohorts.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -20457,7 +21833,7 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11423856.1/qzae033_supplementary_data.zip",
-    "commercial_use": null
+    "commercial_use": true
   },
   {
     "id": "pxd065812-crlm-histopathology",
@@ -20569,6 +21945,61 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD067850/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd069264",
+    "name": "Human HCT116 cancer cell surface proximity proteomics (PXD069264)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Slezak and colleagues evaluated noncanonical cell surface localization of intracellular proteins. The deposition describes HCT116 colorectal cancer cells and includes eight acquisitions, a protein workbook and sample annotations.",
+    "scale": "8 RAW acquisitions, 1 XLSX protein workbook and 1 SDRF",
+    "size_bytes": 15928883140,
+    "modalities": [
+      "proteomics",
+      "surfaceome"
+    ],
+    "formats": [
+      "raw-ms",
+      "xlsx",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD069264",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD069264/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD069264",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "10.1073/pnas.2529493123",
+        "PMID:41875162"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD069264"
+    ],
+    "last_updated": "2026-03-09",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "A human cancer cell surface assay comparator for EP-003 and G32 when intracellular proteins appear in membrane-associated panels."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Start with the SDRF and the protein workbook. Verify group labels and matched negative controls before comparing intensities.",
+    "caveats": "This is a cell line study. Surface proximity alone does not establish extracellular orientation or uniqueness to a tumor. The broader article includes additional cell line and in vivo data.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD069264/files?pageSize=100&page=0",
     "commercial_use": true
   },
   {
@@ -23316,25 +24747,27 @@
   },
   {
     "id": "zhang-2023-rb1-tp53-sclc-transform-proteome",
-    "name": "TP53/RB1 Co-Inactivation Neuroendocrine SCLC Transformation Whole-Cell Proteome (PXD042073)",
+    "name": "Human H1975 lung adenocarcinoma RB1 perturbation proteome (PXD042073)",
     "category": "cancer-genomics",
     "species": [
       "human"
     ],
-    "description": "Orbitrap Exploris 480 label-free whole-cell proteomics (18 Thermo .raw files, 7.74 GB, plus MaxQuant outputs and SDRF) profiling TP53-mutant human lung adenocarcinoma NCI-H1975 cells following lentiviral RB1 knockdown (shRB1 n=3 vs shNC n=3) to model neuroendocrine transformation toward small cell lung cancer (SCLC).",
-    "scale": "18 Orbitrap Exploris 480 .raw files (7.74 GB; shRB1 vs shNC n=3 each)",
-    "size_bytes": 7740000000,
+    "description": "Zhang and colleagues assessed a neuroendocrine phenotype shift in the TP53-mutant NCI-H1975 lung adenocarcinoma model. MaxQuant reports three shRB and three shNC experiments.",
+    "scale": "One human cell line, six MaxQuant experiments, 18 RAW acquisitions and 21 deposited files",
+    "size_bytes": 8066114588,
     "modalities": [
       "proteomics"
     ],
     "formats": [
       "raw-ms",
+      "zip",
+      "xml",
       "tsv"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD042073",
     "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/08/PXD042073/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD042073",
     "access": "open",
     "accessions": [
       "PRIDE: PXD042073"
@@ -23344,18 +24777,20 @@
       "key_refs": [
         "10.3389/fmed.2023.1203461",
         "PMID:37583423"
-      ]
+      ],
+      "verified_on": "2026-12-28"
     },
-    "last_updated": "2023-08",
+    "last_updated": "2023-08-20",
     "relevance": {
       "programs": [
         "presentation",
         "design"
       ],
-      "why": "Direct causal genetic perturbation (RB1 knockdown in TP53-mutant human lung cells) modeling the defining RB1+TP53 driver-trap of EP-001-HUMAN-SCLC for G28 dark-proteome translation mining."
+      "why": "A limited model-based cross-check of proposed associations with RB1 status in EP-001 and G32."
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/08/PXD042073/ with no auth (compact 7.74 GB total; includes PXD042073_community_annotated.sdrf.tsv).",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown). Whole-cell tryptic proteomics (not HLA-I immunopeptidomics); validates endogenous dark-ORF protein translation upon RB1+TP53 loss rather than direct pMHC presentation. Human only.",
+    "agent_access": "Use txt.zip for proteinGroups.txt and summary.txt. The experiment names map the FS45 and FS65 acquisitions to six groups. Companion RNA data are at GSE232387.",
+    "caveats": "This is a single human adenocarcinoma model. The published summary maps 12 FS45 and FS65 acquisitions to six experiments. Do not treat the 18 deposited acquisitions as independent replicates or as clinical SCLC cases.",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042073/files?pageSize=100&page=0",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -23363,8 +24798,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/08/PXD042073/",
-    "commercial_use": null
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042073/files?pageSize=100&page=0",
+    "commercial_use": true
   },
   {
     "id": "zhao-crlm-s2-ipx0007391001",
@@ -25995,6 +27430,60 @@
     "commercial_use": true
   },
   {
+    "id": "pxd022228-mouse-ulk-phosphoproteome",
+    "name": "PXD022228 — ULK1 and ULK2 phosphoproteomics in fibroblasts",
+    "category": "comparative-oncology",
+    "species": [
+      "mouse"
+    ],
+    "description": "Mouse embryonic fibroblast dataset used to identify phosphorylation changes associated with ULK status. It contains experimental spectra and search outputs.",
+    "scale": "Mouse cell models. PRIDE lists 234 raw files among 237 files",
+    "modalities": [
+      "phosphoproteomics",
+      "proteomics"
+    ],
+    "formats": [
+      "thermo-raw",
+      "zip",
+      "tsv",
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD022228",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022228",
+    "size_bytes": 276411590109,
+    "accessions": [
+      "PXD022228"
+    ],
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / ProteomeXchange",
+      "key_refs": [
+        "10.15252/embj.2020105985",
+        "PMID:34121209"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Identify species and model limitations of prior literature on junctional phosphosites."
+    },
+    "agent_access": "Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations for bulk transfer. Check the archive file sizes and checksums.",
+    "caveats": "Use only for comparative annotation. Mouse measurements do not validate human site numbering or a human tumor effect. CC0 applies to the PRIDE deposit. Check related resources separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022228",
+    "commercial_use": true
+  },
+  {
     "id": "pxd030256-mouse-intestinal-organoids",
     "name": "Murine intestinal organoid proteomics from a colorectal study (PRIDE PXD030256)",
     "category": "comparative-oncology",
@@ -26049,6 +27538,119 @@
       5
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD030256/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd042153",
+    "name": "Extracellular vesicle proteomics of mouse SCLC neuroendocrine states (PXD042153)",
+    "category": "comparative-oncology",
+    "species": [
+      "mouse"
+    ],
+    "description": "This mouse SCLC study compared small extracellular vesicles from neuroendocrine and non-neuroendocrine cell populations. Peptide and protein workbooks accompany the TMT acquisitions.",
+    "scale": "13 RAW files, two workbooks and one SDRF",
+    "size_bytes": 11271847475,
+    "modalities": [
+      "proteomics",
+      "extracellular-vesicles"
+    ],
+    "formats": [
+      "raw-ms",
+      "xlsx",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD042153",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042153/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD042153",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "PXD042153"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD042153"
+    ],
+    "last_updated": "2023-11-01",
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "Offers a separate comparative reference for the G32 distinction between vesicular release and cellular abundance."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Use the two workbooks and the SDRF for model and channel assignments.",
+    "caveats": "Mouse only. The results cannot validate protein expression, PTMs or surface accessibility in human SCLC. TMT fractions are not independent model systems.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042153/files?pageSize=100&page=0",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd065735",
+    "name": "Mouse SCLC proteomics accompanying the ERBB2 immune-evasion study (PXD065735)",
+    "category": "comparative-oncology",
+    "species": [
+      "mouse"
+    ],
+    "description": "The ERBB2 study includes human and animal analyses. PRIDE assigns this proteomic deposit to Mus musculus and provides a protein-group report and experiment key.",
+    "scale": "16 RAW files, a workbook, two TSV files and one SNE file",
+    "size_bytes": 15292351060,
+    "modalities": [
+      "proteomics"
+    ],
+    "formats": [
+      "raw-ms",
+      "xlsx",
+      "tsv",
+      "sne"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD065735",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD065735/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD065735",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "10.1038/s41467-025-66800-x",
+        "PMID:41361170"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD065735"
+    ],
+    "last_updated": "2025-10-15",
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "Provides a species-separated comparator for G32 assessments of whether an inferred SCLC surface state transfers across models."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Join 4351_ExperimentName.xlsx to the protein-group TSV and check the annotated SDRF.",
+    "caveats": "Mouse only in this PRIDE deposit. Human clinical data described in the same paper should be tracked separately. Do not count these runs toward a human replication threshold.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD065735/files?pageSize=100&page=0",
     "commercial_use": true
   },
   {
@@ -31205,6 +32807,62 @@
     "commercial_use": true
   },
   {
+    "id": "pxd005846",
+    "name": "Human cell surface N-glycoproteome and dynamics (PXD005846)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Kalxdorf and colleagues profiled plasma membrane N-glycoproteins in 15 laboratory human cell lines and three primary cell types. The study includes measurements across cell states and an annotated sample map.",
+    "scale": "15 human cell lines and 3 primary cell types in the article, 226 deposited files",
+    "size_bytes": 224963113581,
+    "modalities": [
+      "proteomics",
+      "surfaceome",
+      "glycoproteomics"
+    ],
+    "formats": [
+      "rar",
+      "dat",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD005846",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD005846/files?pageSize=100&page=0",
+    "license": "unknown",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005846",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "10.1074/mcp.m116.063859",
+        "PMID:28336715"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD005846"
+    ],
+    "last_updated": "2017-03-27",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "A human comparator for G32 to distinguish glycoprotein enrichment from whole-cell protein abundance."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Fetch pages 0 through 2 with pageSize=100. The archive contains 136 RAR, 89 DAT and one SDRF file. Identify the relevant models from the SDRF before downloading acquisitions.",
+    "caveats": "The primary cells and model lines are not a patient cohort. Cell type, batch, treatment and enrichment affect detection. Check EBI terms before reuse.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD005846/files?pageSize=100&page=0",
+    "commercial_use": null
+  },
+  {
     "id": "pxd022511-kuljanin-slc-abpp",
     "name": "PXD022511 — Three-cell-line SLC-ABPP cysteine screen and matched TMT channel maps (Kuljanin et al., 2021)",
     "category": "functional-assay",
@@ -31700,6 +33358,60 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD047840",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd050961-colon-mek-phosphoproteome",
+    "name": "PXD050961 — Colon cancer phosphoproteomics under MEK inhibition",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Quantitative spike-in DIA phosphoproteomics of human colon cancer models. The public PRIDE deposit includes archived raw and processed files and the study links a software archive at Zenodo 15045498.",
+    "scale": "Human cellular models with multiple perturbation conditions. PRIDE lists 9 raw files among 30 files",
+    "modalities": [
+      "phosphoproteomics",
+      "dia",
+      "proteomics"
+    ],
+    "formats": [
+      "zip",
+      "csv",
+      "fasta",
+      "pdf",
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD050961",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD050961",
+    "size_bytes": 444842969736,
+    "accessions": [
+      "PXD050961"
+    ],
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / ProteomeXchange",
+      "key_refs": [
+        "10.1038/s41467-025-59404-y",
+        "PMID:40419504"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Challenge the specificity of colorectal signaling-state associations in an orthogonal molecular context."
+    },
+    "agent_access": "Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations for bulk transfer. Check the archive file sizes and checksums.",
+    "caveats": "Archives and runs do not correspond to independent patient donors. Keep baseline and treated states separate. CC0 applies to the PRIDE deposit. Check related resources separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD050961",
     "commercial_use": true
   },
   {
@@ -36985,7 +38697,7 @@
       "other"
     ],
     "description": "Open-access single-nucleus transcriptomic atlases of primary adult human dorsal root ganglion (DRG) peripheral sensory neurons, nociceptors, proprioceptors, satellite glia, and Schwann cells, combining Genentech's cross-species & human DRG sensory neuron snRNA-seq atlas (`GSE201654`, 52 samples with pre-integrated Seurat object `GSE201654_mousegpcynohumanDRG.rds.gz`; Jung et al., Nat Commun 2023) and NIH/NINDS adult human lumbar L4-L5 DRG snRNA-seq (`GSE168243`, 1,837 human sensory neurons across 15 subtypes from 6 libraries; Nguyen et al., eLife 2021), complementing Tavares-Ferreira et al. 2022 human DRG spatial transcriptomics.",
-    "scale": "52 DRG snRNA-seq samples (GSE201654 incl. human + 3 preclinical species) + 6 adult human lumbar DRG snRNA-seq libraries (GSE168243)",
+    "scale": "52 cross-species samples in GSE201654 and six GSE168243 libraries from five human donors",
     "modalities": [
       "snrna-seq",
       "healthy-baseline",
@@ -36995,11 +38707,13 @@
       "rds",
       "tar",
       "mtx",
-      "tsv"
+      "tsv",
+      "csv",
+      "gzip"
     ],
     "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201654",
     "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201654/suppl/",
-    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE201654[Accession]+OR+GSE168243[Accession]&retmode=json",
+    "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168243&targ=self&form=text&view=quick",
     "license": "unknown",
     "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
     "access": "open",
@@ -37016,7 +38730,8 @@
         "PMID:36690629",
         "PMID:34825887",
         "PMID:35171654"
-      ]
+      ],
+      "verified_on": "2026-12-28"
     },
     "last_updated": "2023-01",
     "relevance": {
@@ -37026,7 +38741,7 @@
       ],
       "why": "Essential peripheral sensory-ganglion safety baseline (absent or sparsely sampled in standard GTEx/HPA panels and situated outside the BBB with fenestrated capillaries) for Planet X G27/G30 peripheral neuropathy and neuroendocrine-target cross-reactivity audits (e.g., GD2/SEZ6/GPC2/DLL3 family expression in human nociceptors vs rodent/cynomolgus DRG)."
     },
-    "agent_access": "Direct unauthenticated HTTPS/FTP download of `GSE201654_mousegpcynohumanDRG.rds.gz` + `GSE201654_RAW.tar` (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201654/suppl/`) and `GSE168243_RAW.tar` (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168243/suppl/`).",
+    "agent_access": "GSE201654 has an integrated RDS and RAW archive. GSE168243_RAW.tar at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168243/suppl/GSE168243_RAW.tar contains six gzipped CSV matrices. Treat hDRG3 and hDRG5 as two preparations from one donor. Use GSE168243 gene rows and nucleus columns directly.",
     "caveats": "NCBI GEO assigns no dataset-level SPDX license (marked `unknown` conservatively). STRICT SPECIES FIREWALL: `GSE201654` spans Homo sapiens, Macaca fascicularis, Cavia porcellus, and Mus musculus — always filter strictly to `Homo sapiens` nuclei for human safety floors and use non-human subsets solely for G30 preclinical tox sign-inversion forensics. Raw human Visium FASTQs from Tavares-Ferreira et al. 2022 (`PMID:35171654`) require controlled dbGaP `phs001158` access (do not scrape).",
     "agent_automatable": true,
     "open_access": true,
@@ -37034,7 +38749,7 @@
       0,
       2
     ],
-    "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE201654[Accession]+OR+GSE168243[Accession]&retmode=json",
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168243&targ=self&form=text&view=quick",
     "commercial_use": null
   },
   {
@@ -37943,6 +39658,56 @@
       2
     ],
     "ingest_endpoint": "https://portal.hubmapconsortium.org/apis",
+    "commercial_use": true
+  },
+  {
+    "id": "human-drg-proteome-rank-2018",
+    "name": "Human dorsal root ganglion protein abundance ranks, Supplementary Table 1",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Human postmortem T11 and L2 dorsal root ganglia from four donors were analyzed by shotgun proteomics. Supplementary Table 1 ranks 5,245 proteins detected in at least two people.",
+    "scale": "5,245 ranked proteins from four human donors",
+    "modalities": [
+      "proteomics",
+      "healthy-baseline",
+      "peripheral-nervous-system"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6128859/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6128859.1/41598_2018_31189_MOESM2_ESM.xlsx",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC6128859 Supplementary Table 1"
+    ],
+    "provenance": {
+      "maintainer": "Scientific Reports / PubMed Central",
+      "key_refs": [
+        "10.1038/s41598-018-31189-9",
+        "PMID:30194433"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "A direct human protein safety reference for EP-001 and G32 peripheral sensory tissue checks, complementary to GSE168243 RNA."
+    },
+    "agent_access": "Read the second row as headers in Supplementary Table 1. Columns contain protein and gene names and abundance ranks.",
+    "caveats": "The paper also studies rats. The linked workbook is human only. Rank is relative to this tissue and cannot be compared numerically with tumor intensity. Bulk DRG includes several cell types. Absence is inconclusive.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6128859.1/41598_2018_31189_MOESM2_ESM.xlsx",
     "commercial_use": true
   },
   {
@@ -38889,6 +40654,56 @@
     "commercial_use": null
   },
   {
+    "id": "pxd035280-serum-o-glyco-controls",
+    "name": "PXD035280 — Serum O-glycoproteomics in healthy individuals",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Clinical serum O-glycoproteomic data from healthy individuals. The two arms of the study use separate jPOST deposits.",
+    "scale": "One study arm, with distinct CRC and healthy populations",
+    "modalities": [
+      "glycoproteomics",
+      "o-glycosylation",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "xml",
+      "mass-spectrometry"
+    ],
+    "landing_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035280",
+    "api": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035280&outputMode=XML",
+    "accessions": [
+      "PXD035280",
+      "JPST001692"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "jPOST / ProteomeXchange",
+      "key_refs": [
+        "10.3389/fonc.2023.1104936",
+        "PMID:36845686"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Identify circulating glycoprotein context and independent healthy controls for CRC biomarker review."
+    },
+    "agent_access": "Public ProteomeCentral XML links to jPOST. Resolve sample counts and release conditions in the jPOST record.",
+    "caveats": "PXD035279 and PXD035280 are complementary arms of one study. Serum O-glycosylation does not independently verify tissue N-glycosylation. Archive terms require verification.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035280&outputMode=XML",
+    "commercial_use": null
+  },
+  {
     "id": "pxd046494-human-jejunal-enteroid-n-glyco",
     "name": "PXD046494 — Jejunal enteroid N-glycoproteomes (Nilsson et al., 2024)",
     "category": "healthy-baseline",
@@ -38938,6 +40753,65 @@
       2
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD046494",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd061129",
+    "name": "Human lumbar dorsal root ganglion and nerve root proteomics (PXD061129)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Barry and colleagues deposited proteomics from human donor tissue. The ST11 matrix includes paired ganglia and nerve root from eight donors in 16 columns. The sample map contains two technical records per tissue per person.",
+    "scale": "8 donors, 32 sample records, 12,038 protein group rows in the deposited matrix",
+    "size_bytes": 302994144818,
+    "modalities": [
+      "proteomics",
+      "healthy-baseline",
+      "peripheral-nervous-system"
+    ],
+    "formats": [
+      "csv",
+      "xlsx",
+      "zip",
+      "raw-ms"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD061129",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD061129/files?pageSize=100&page=0",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061129",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE / EMBL-EBI",
+      "key_refs": [
+        "10.1101/2024.12.06.626968",
+        "PMID:39713351",
+        "10.1097/j.pain.0000000000003656",
+        "PMID:40388638"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "PXD061129"
+    ],
+    "last_updated": "2025-09-21",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G32 and EP-001 can check measured protein abundance in peripheral sensory tissue where standard normal tissue panels have incomplete coverage."
+    },
+    "agent_access": "Use the PRIDE v3 file list and follow the public file locations. Read ST11-ExpressionMatrix.csv and samples.xlsx. Skip the 303 GB raw ZIP for matrix analysis. The study links each tissue to its subject before summarization.",
+    "caveats": "Bulk tissues include non-neuronal cells. DIA-NN match-between-runs was active, so a reported value is not evidence of a unique spectrum in that donor. Repeated gene labels can occur across protein groups. Avoid comparisons of uncalibrated intensity across studies.",
+    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD061129/ST11-ExpressionMatrix.csv",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD061129/files?pageSize=100&page=0",
     "commercial_use": true
   },
   {
@@ -51507,6 +53381,98 @@
       0
     ],
     "ingest_endpoint": "https://www.gsea-msigdb.org/gsea/msigdb/",
+    "commercial_use": true
+  },
+  {
+    "id": "msv000082036-membrane-glycosylation",
+    "name": "MSV000082036 — Membrane glycosite localization in Caco-2 and PNT2",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "MassIVE deposit of membrane-associated glycoprotein measurements in two human cell lines. The study maps CDH17 glycosylation and compares site-specific sialylation.",
+    "scale": "Two human cell-line models",
+    "modalities": [
+      "glycoproteomics",
+      "n-glycosylation",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "mass-spectrometry"
+    ],
+    "landing_url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082036",
+    "accessions": [
+      "MSV000082036"
+    ],
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "MassIVE / UC San Diego",
+      "key_refs": [
+        "10.1039/c8sc01875h",
+        "PMID:30123482"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Check prior site-level observations at CDH17 N250 and N587 and distinguish them from tumor-versus-adjacent evidence."
+    },
+    "agent_access": "Public MassIVE dataset record. Inspect the file browser and study design before bulk download.",
+    "caveats": "The public deposit is labeled CC0. Check the associated paper terms separately. These measurements do not establish tumor-specific accessibility in living human tissue.",
+    "agent_automatable": false,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082036",
+    "commercial_use": true
+  },
+  {
+    "id": "msv000086774-cea-glycosites",
+    "name": "MSV000086774 — Tissue-derived CEA glycopeptides by capillary electrophoresis",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Site-resolved N-linked glycosylation measurements of purified human carcinoembryonic antigen from patient tissues. The study covers multiple digests and clinical specimen sources.",
+    "scale": "Purified CEA analyzed by three enzyme workflows",
+    "modalities": [
+      "glycoproteomics",
+      "n-glycosylation",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "mass-spectrometry"
+    ],
+    "landing_url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086774",
+    "accessions": [
+      "MSV000086774"
+    ],
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "MassIVE / UC San Diego",
+      "key_refs": [
+        "10.1021/acs.jproteome.0c00875",
+        "PMID:33560857"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Check CEACAM5 site assignments, repeated-domain ambiguity and prior art on shared CRC glycoforms."
+    },
+    "agent_access": "Public MassIVE dataset record. Inspect the file browser and study design before bulk download.",
+    "caveats": "The public deposit is labeled CC0. Check the associated paper terms separately. These measurements do not establish tumor-specific accessibility in living human tissue.",
+    "agent_automatable": false,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086774",
     "commercial_use": true
   },
   {
@@ -68409,6 +70375,53 @@
     ],
     "ingest_endpoint": "https://zenodo.org/api/records/14443693",
     "commercial_use": true
+  },
+  {
+    "id": "zenodo15045498-spied-dia",
+    "name": "SPIED-DIA v1.0 — analysis archive for spike-in quantitative phosphoproteomics",
+    "category": "tooling",
+    "species": [
+      "human"
+    ],
+    "description": "Versioned software archive associated with the colon cancer signaling study PXD050961. Zenodo metadata give the archive size and content checksum.",
+    "scale": "One release archive",
+    "modalities": [
+      "analysis-software",
+      "phosphoproteomics"
+    ],
+    "formats": [
+      "zip",
+      "json"
+    ],
+    "landing_url": "https://zenodo.org/records/15045498",
+    "api": "https://zenodo.org/api/records/15045498",
+    "accessions": [
+      "10.5281/zenodo.15045498"
+    ],
+    "license": "GPL-3.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Zenodo / study authors",
+      "key_refs": [
+        "10.5281/zenodo.15045498",
+        "PMID:40419504"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Audit preprocessing and normalization of phosphosite measurements in the accompanying model dataset."
+    },
+    "agent_access": "Public JSON contains file and checksum links.",
+    "caveats": "Zenodo lists GPL version 3. Check the included license and any dependencies before redistribution. Underlying PRIDE data have separate terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/15045498",
+    "commercial_use": null
   },
   {
     "id": "zenodo20181185-organ-n-glycoproteome",
