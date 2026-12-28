@@ -48500,3 +48500,521 @@
     direction of effect. Liver function, sampling time, treatment exposure and other host variables can explain
     differences. Nominal and adjusted lists have different sizes. CC BY applies to the article. Check file-specific
     and third-party rights. Use only aggregate public research summaries and protect source records.
+- id: tcga-gdc-wgs-gatk4-crc-segments
+  name: TCGA COAD and READ GDC whole-genome GATK4 CNV segments
+  category: cancer-genomics
+  species:
+  - human
+  description: Open tumor-level segmented estimates of total copy-number change from whole-genome sequencing for
+    colorectal tumors. The tables contain genomic spans, segment means and probe counts.
+  scale: 515 GATK4 CNV files among 561 open WGS records for COAD and READ at verification. File counts include
+    repeated samples.
+  modalities:
+  - whole-genome-sequencing
+  - copy-number-variation
+  formats:
+  - json
+  - tsv
+  landing_url: https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/CNV_Pipeline/
+  api: https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A+%22and%22%2C+%22content%22%3A+%5B%7B%22op%22%3A+%22in%22%2C+%22content%22%3A+%7B%22field%22%3A+%22cases.project.project_id%22%2C+%22value%22%3A+%5B%22TCGA-COAD%22%2C+%22TCGA-READ%22%5D%7D%7D%2C+%7B%22op%22%3A+%22%3D%22%2C+%22content%22%3A+%7B%22field%22%3A+%22access%22%2C+%22value%22%3A+%22open%22%7D%7D%2C+%7B%22op%22%3A+%22%3D%22%2C+%22content%22%3A+%7B%22field%22%3A+%22experimental_strategy%22%2C+%22value%22%3A+%22WGS%22%7D%7D%5D%7D&fields=file_id%2Cfile_name%2Cfile_size%2Cmd5sum%2Canalysis.workflow_type%2Ccases.project.project_id%2Ccases.submitter_id%2Ccases.samples.submitter_id%2Cassociated_entities.entity_submitter_id%2Cplatform%2Cdata_type&size=7000
+  license: unknown
+  access: open
+  accessions:
+  - TCGA-COAD
+  - TCGA-READ
+  provenance:
+    maintainer: NCI Genomic Data Commons / The Cancer Genome Atlas
+    key_refs:
+    - 10.1073/pnas.1009843107
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Compare focal CTNNB1 alterations and broad chromosome-level copy changes in colorectal cancer. Segment
+      boundaries set a limit on the resolution of open derived measurements.
+  agent_access: Query open WGS metadata for TCGA-COAD and TCGA-READ. Retain workflow GATK4 CNV and data type Copy
+    Number Segment. Fetch public TSVs through the GDC data endpoint using file_id. Verify MD5 and length. Match
+    associated tumor entities separately from normal metadata and account for repeated files.
+  caveats: No raw sequencing is needed to use this resource. Segment means are smoothed across probes. Broad spans
+    do not rule out short intragenic deletions. Files do not directly establish allelic loss, tumor purity, breakpoint
+    sequence or phasing.
+- id: ena-prjna399198-hcc-models
+  name: HCCLM3 and comparator liver cancer cell models
+  category: cancer-genomics
+  species:
+  - human
+  description: HCCLM3, MHCC97L and Huh-7 exome libraries. ENA designates these as genomic WXS although a secondary
+    article calls the project transcriptomics.
+  scale: 3 public runs in ENA, one exome verified in full
+  modalities:
+  - whole-exome-sequencing
+  formats:
+  - tsv
+  - sra
+  landing_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA399198&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5&format=tsv
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA399198&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5&format=tsv
+  accessions:
+  - PRJNA399198
+  - SRR5949618
+  license: unknown
+  access: open
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs:
+    - 10.1074/mcp.ra118.000586
+    - 10.7150/thno.31693
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Tests the genomic basis of alternative CTNNB1 RNA processing across liver cancer cell lines of shared
+      origin.
+  agent_access: Inspect study and experiment labels in the ENA run table. SRR5949618 has a public SRA object at
+    https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR5949618/SRR5949618. Verified 6392610416 bytes with local SHA-256
+    d8ee2cbca5187e3b9946db1abbdf226466f01836a316356ad78c34b5b4381069. Use the correct reference and both flanks
+    of each junction.
+  caveats: The exome is from a related cell line. It cannot establish MHCC97H DNA haplotypes or independent patient
+    prevalence. Dataset redistribution and commercial reuse terms unverified.
+- id: ena-prjna588754-hcc-models
+  name: HCCLM6 and comparator liver cancer cell models
+  category: cancer-genomics
+  species:
+  - human
+  description: Paired model project with WGS, WXS and transcriptomic libraries. The HCCLM6 exome has SOLiD sequence
+    data.
+  scale: 6 public runs in ENA, one exome verified in full
+  modalities:
+  - whole-exome-sequencing
+  formats:
+  - tsv
+  - sra
+  landing_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA588754&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5&format=tsv
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA588754&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5&format=tsv
+  accessions:
+  - PRJNA588754
+  - SRR10435667
+  license: unknown
+  access: open
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Tests the genomic basis of alternative CTNNB1 RNA processing across liver cancer cell lines of shared
+      origin.
+  agent_access: Inspect study and experiment labels in the ENA run table. SRR10435667 has a public SRA object
+    at https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR10435667/SRR10435667. Verified 2310668196 bytes with local
+    SHA-256 8903efa2bdf197ab1d3964d7e1d1cce493b139b31926b03fde75525bd12de21b. Use the correct reference and both
+    flanks of each junction.
+  caveats: The exome is from a related cell line. It cannot establish MHCC97H DNA haplotypes or independent patient
+    prevalence. Dataset redistribution and commercial reuse terms unverified.
+- id: geo-gse121072-human-rna
+  name: Stable knockdown of PLAGL2 in hepatocellular carcinoma cells
+  category: cancer-genomics
+  species:
+  - human
+  description: HCCLM3 shCtrl and PLAGL2 knockdown. Strong baseline model differences complicate interpretation
+    of a splicing contrast.
+  scale: 4 runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121072&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/12/SRP164912/sra.sra.SRP164912.MD.gz
+  accessions:
+  - GSE121072
+  - PRJNA495569
+  - SRP164912
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1016/j.apsb.2025.12.016
+    - PMID:41909729
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Checks the reproducibility of CTNNB1 splice products across human liver cell models and experimental
+      conditions. Separate multiple assays of the same named line.
+  agent_access: Read the GEO series text and the compressed recount3 sample metadata. Resolve rail_id to run and
+    title, check library type and link to the study junction matrix. Cross-check the run list with ENA.
+  caveats: Lineage overlap and technical replicates limit independence. The evidence measures RNA. Dataset redistribution
+    and commercial reuse terms unverified.
+- id: geo-gse97098-human-rna
+  name: RNAseq data of 81 liver cancer cell lines
+  category: cancer-genomics
+  species:
+  - human
+  description: Liver cancer cell line survey containing MHCC97H. GEO includes reanalysed runs.
+  scale: 73 runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97098&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/49/SRP102549/sra.sra.SRP102549.MD.gz
+  accessions:
+  - GSE97098
+  - PRJNA380668
+  - SRP102549
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1016/j.ccell.2019.07.001
+    - PMID:31378681
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Checks the reproducibility of CTNNB1 splice products across human liver cell models and experimental
+      conditions. Separate multiple assays of the same named line.
+  agent_access: Read the GEO series text and the compressed recount3 sample metadata. Resolve rail_id to run and
+    title, check library type and link to the study junction matrix. Cross-check the run list with ENA.
+  caveats: Lineage overlap and technical replicates limit independence. The evidence measures RNA. Dataset redistribution
+    and commercial reuse terms unverified.
+- id: geo-gse133684-human-rna
+  name: Blood extracellular vesicle long RNA sequencing of human blood from pancreatic ductal adenocarcinoma (PDAC),
+    chronic pancreatitis (CP) and healthy individuals
+  category: cancer-genomics
+  species:
+  - human
+  description: Plasma extracellular vesicle long RNA. Two public runs from healthy and pancreatic cancer labels
+    were checked directly for a terminal rearrangement.
+  scale: 501 records in the recount3 table. The analysis used 401 matching ENA runs.
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133684&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/55/SRP212755/sra.sra.SRP212755.MD.gz
+  accessions:
+  - GSE133684
+  - PRJNA552230
+  - SRP212755
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1136/gutjnl-2019-318860
+    - PMID:31562239
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Blood extracellular RNA provides a check for recurrent CTNNB1 splice products outside the tumor tissue.
+      Deduplicate reads and retain condition labels.
+  agent_access: Read the GEO series text and the compressed recount3 sample metadata. Resolve rail_id to run and
+    title, check library type and link to the study junction matrix. Cross-check the run list with ENA.
+  caveats: Plasma labels cannot assign the tissue source. Duplicate amplification or carryover remains possible.
+    Dataset redistribution and commercial reuse terms unverified.
+- id: geo-gse100232-human-rna
+  name: RNA-seq reveals abundant circRNA, lncRNA and mRNA in blood exosomes of patients with pancreatic carcinoma
+  category: cancer-genomics
+  species:
+  - human
+  description: Blood exosomal RNA from pancreatic cancer. Used only as an independent alignment check for the
+    terminal junction.
+  scale: 14 runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100232&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/86/SRP109786/sra.sra.SRP109786.MD.gz
+  accessions:
+  - GSE100232
+  - PRJNA391134
+  - SRP109786
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Blood extracellular RNA provides a check for recurrent CTNNB1 splice products outside the tumor tissue.
+      Deduplicate reads and retain condition labels.
+  agent_access: Read the GEO series text and the compressed recount3 sample metadata. Resolve rail_id to run and
+    title, check library type and link to the study junction matrix. Cross-check the run list with ENA.
+  caveats: Plasma labels cannot assign the tissue source. Duplicate amplification or carryover remains possible.
+    Dataset redistribution and commercial reuse terms unverified.
+- id: geo-gse92328-human-rna
+  name: Next Generation Sequencing for Genome-wide Maps of DNA Methylation, ChIP-seq and RNA-seq in Liver Cells
+  category: cancer-genomics
+  species:
+  - human
+  description: Multi-assay liver study with HCCLM3 and MHCC97L labels. Only public human RNA runs in recount3
+    were included.
+  scale: 4 runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92328&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/35/SRP095035/sra.sra.SRP095035.MD.gz
+  accessions:
+  - GSE92328
+  - PRJNA357266
+  - SRP095035
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - PMID:30670627
+    - PMID:39381371
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Checks the reproducibility of CTNNB1 splice products across human liver cell models and experimental
+      conditions. Separate multiple assays of the same named line.
+  agent_access: Read the GEO series text and the compressed recount3 sample metadata. Resolve rail_id to run and
+    title, check library type and link to the study junction matrix. Cross-check the run list with ENA.
+  caveats: Lineage overlap and technical replicates limit independence. The evidence measures RNA. Dataset redistribution
+    and commercial reuse terms unverified.
+- id: geo-gse111829-human-rna
+  name: NCOA5 knockout suppresses epithelial-to-mesenchymal transition (EMT) impairing cell proliferation and
+    migration in Hepatocellular Carcinoma cells
+  category: cancer-genomics
+  species:
+  - human
+  description: HCCLM3 RNA with NCOA5 perturbation. Both model libraries inform recurrent RNA junctions.
+  scale: 2 runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111829&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/86/SRP135686/sra.sra.SRP135686.MD.gz
+  accessions:
+  - GSE111829
+  - PRJNA438307
+  - SRP135686
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Checks the reproducibility of CTNNB1 splice products across human liver cell models and experimental
+      conditions. Separate multiple assays of the same named line.
+  agent_access: Read the GEO series text and the compressed recount3 sample metadata. Resolve rail_id to run and
+    title, check library type and link to the study junction matrix. Cross-check the run list with ENA.
+  caveats: Lineage overlap and technical replicates limit independence. The evidence measures RNA. Dataset redistribution
+    and commercial reuse terms unverified.
+- id: geo-gse123039-human-rna
+  name: mRNA expression profile in MHCC-97H-SH-NC And MHCC-97H-SH-UCK2 liver cancer cells
+  category: cancer-genomics
+  species:
+  - human
+  description: MHCC97H RNA with UCK2 perturbation and control libraries. Used to check concordance across transcript
+    ends.
+  scale: 4 runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123039&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/24/SRP171024/sra.sra.SRP171024.MD.gz
+  accessions:
+  - GSE123039
+  - PRJNA507372
+  - SRP171024
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Checks the reproducibility of CTNNB1 splice products across human liver cell models and experimental
+      conditions. Separate multiple assays of the same named line.
+  agent_access: Read the GEO series text and the compressed recount3 sample metadata. Resolve rail_id to run and
+    title, check library type and link to the study junction matrix. Cross-check the run list with ENA.
+  caveats: Lineage overlap and technical replicates limit independence. The evidence measures RNA. Dataset redistribution
+    and commercial reuse terms unverified.
+- id: ena-srp102769-liver-models
+  name: Liver cancer cell lines with different metastatic potential
+  category: cancer-genomics
+  species:
+  - human
+  description: Expression profiles including MHCC97H, MHCC97L, HCCLM1, HCCLM3 and other comparators.
+  scale: 18 ENA runs
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP102769&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Csubmitted_format%2Csubmitted_bytes&format=tsv
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP102769&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Csubmitted_format%2Csubmitted_bytes&format=tsv
+  accessions:
+  - SRP102769
+  - PRJNA381115
+  license: unknown
+  access: open
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare alternative CTNNB1 splice junctions in liver cancer with matched context from the study design.
+      Cell stocks can recur across projects.
+  agent_access: Inspect the ENA run table for sample titles and library strategies. Link to recount3 junction
+    counts by run. Group by cell line or tissue and treatment before comparing.
+  caveats: Public metadata and recount3 alignments. Cell-line relationships and technical replication confound
+    prevalence. Dataset redistribution and commercial reuse terms unverified.
+- id: ena-srp026600-liver-models
+  name: Liver cancer tissue and cell line RNA
+  category: cancer-genomics
+  species:
+  - human
+  description: Liver cancer and normal tissue labels alongside MHCC97L and HCCLM6 cell models. Multiple runs can
+    represent the same source.
+  scale: 28 ENA runs
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP026600&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Csubmitted_format%2Csubmitted_bytes&format=tsv
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP026600&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Csubmitted_format%2Csubmitted_bytes&format=tsv
+  accessions:
+  - SRP026600
+  - PRJNA210124
+  license: unknown
+  access: open
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare alternative CTNNB1 splice junctions in liver cancer with matched context from the study design.
+      Cell stocks can recur across projects.
+  agent_access: Inspect the ENA run table for sample titles and library strategies. Link to recount3 junction
+    counts by run. Group by cell line or tissue and treatment before comparing.
+  caveats: Public metadata and recount3 alignments. Cell-line relationships and technical replication confound
+    prevalence. Dataset redistribution and commercial reuse terms unverified.
+- id: ena-srp216911-liver-models
+  name: Sorafenib treated HCC cell lines
+  category: cancer-genomics
+  species:
+  - human
+  description: MHCC97L during sorafenib exposure. Used to test persistence of two transcript endpoints.
+  scale: 5 ENA runs
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP216911&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Csubmitted_format%2Csubmitted_bytes&format=tsv
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP216911&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Csubmitted_format%2Csubmitted_bytes&format=tsv
+  accessions:
+  - SRP216911
+  - PRJNA557663
+  license: unknown
+  access: open
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs:
+    - 10.1038/s41467-019-12606-7
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare alternative CTNNB1 splice junctions in liver cancer with matched context from the study design.
+      Cell stocks can recur across projects.
+  agent_access: Inspect the ENA run table for sample titles and library strategies. Link to recount3 junction
+    counts by run. Group by cell line or tissue and treatment before comparing.
+  caveats: Public metadata and recount3 alignments. Cell-line relationships and technical replication confound
+    prevalence. Dataset redistribution and commercial reuse terms unverified.
+- id: ena-srp165940-liver-models
+  name: Liver model RNA in the exosomal circPTGR1 study
+  category: cancer-genomics
+  species:
+  - human
+  description: HepG2, LM3 and 97L labels. A separate LM3 library supports the retained deletion breakpoint by
+    recount3 alignment.
+  scale: 3 ENA runs
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP165940&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Csubmitted_format%2Csubmitted_bytes&format=tsv
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP165940&result=read_run&fields=run_accession%2Cstudy_accession%2Cexperiment_accession%2Csample_accession%2Cexperiment_alias%2Cexperiment_title%2Csample_title%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Csubmitted_format%2Csubmitted_bytes&format=tsv
+  accessions:
+  - SRP165940
+  - PRJNA497138
+  license: unknown
+  access: open
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs:
+    - 10.1016/j.ebiom.2018.12.062
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare alternative CTNNB1 splice junctions in liver cancer with matched context from the study design.
+      Cell stocks can recur across projects.
+  agent_access: Use ENA experiment aliases HepG2, LM3 and 97L. The general sample title omits the line identity.
+    Link SRR8067686 to LM3 and verify the junction type before interpreting deletions.
+  caveats: Public metadata and recount3 alignments. Cell-line relationships and technical replication confound
+    prevalence. Dataset redistribution and commercial reuse terms unverified.
+- id: pride-pxd005647-hcc-cell-proteomes
+  name: Deciphering the Protein-Protein Interaction Network Regulating Hepatocelluler Carcinoma Metastasis
+  category: cancer-genomics
+  species:
+  - human
+  description: Dimethyl quantification study of three liver cell models. A secondary article also links this project
+    to PRJNA399198.
+  scale: 60 acquisition files in PRIDE metadata
+  modalities:
+  - proteomics
+  formats:
+  - raw
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005647
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005647/files?pageSize=100&page=0
+  accessions:
+  - PXD005647
+  license: unknown
+  access: open
+  provenance:
+    maintainer: PRIDE
+    key_refs:
+    - 10.1016/j.bbapap.2017.06.005
+    - 10.7150/thno.31693
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Human liver cancer cell proteomes for translation checks. The publication reports several related models.
+      Match channel labels before attributing a protein spectrum to one stock.
+  agent_access: Read project metadata and all file pages. Match the 60 raw acquisitions to the channel table in
+    the publication. Check size and SHA-1 before analysis.
+  caveats: Metadata only. EBI terms of use. Channel mappings require verification and a blocked lysine-free peptide
+    may have no dimethyl label. Dataset redistribution and commercial reuse terms unverified.
