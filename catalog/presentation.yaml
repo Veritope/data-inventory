@@ -3132,28 +3132,51 @@
 - id: minegishi-2022-crc-faims
   name: Matched colorectal tissue immunopeptidomes with FAIMS (Minegishi et al., 2022)
   category: presentation
-  species: [human]
-  description: >-
-    The study reports 44,815 unique peptides from 17 paired colorectal tumors and adjacent normal tissues. Supplementary Data 2b provides the KRAS status and HLA typing used for the tissue-level identification of a KRAS G12V peptide. The publication also describes validation by targeted mass spectrometry.
-  scale: 17 patients with paired tissues
-  modalities: [immunopeptidomics, mhc-ligand-elution, mutation-calls, hla-typing]
-  formats: [xlsx, xml]
-  landing_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9388627/fullTextXML
-  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9388627.1/42003_2022_3807_MOESM5_ESM.xlsx
+  species:
+  - human
+  description: Public W6/32 HLA-I FAIMS of 17 paired colorectal tumor and normal-region specimens, with public
+    matched somatic SNV result tables and HLA/KRAS annotations. Fifteen primary sites and two liver metastases.
+    Supplementary Data 2b has OptiType typing and mutation counts for personalized protein searches.
+  scale: 17 donors, 102 tumor and 102 normal-region vendor acquisitions, 17 somatic SNV result tables
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  - mutation-calls
+  - hla-typing
+  formats:
+  - raw-ms
+  - xlsx
+  - tsv
+  - xml
+  landing_url: https://doi.org/10.1038/s42003-022-03807-w
+  download_url: https://storage.jpostdb.org/JPST001069/
   license: unknown
   access: open
-  accessions: [PMC9388627, JPST001069, JPST001070, PXD023805]
+  accessions:
+  - PMC9388627
+  - JPST001069
+  - JPST001070
+  - PXD023805
   provenance:
     maintainer: Minegishi et al., jPOST and PubMed Central
-    key_refs: ['10.1038/s42003-022-03807-w', 'PMID:35982173']
+    key_refs:
+    - 10.1038/s42003-022-03807-w
+    - PMID:35982173
+    verified_on: '2026-12-28'
   relevance:
-    programs: [presentation, design]
-    why: >-
-      A clinical driver-positive comparator for testing the linkage of human colorectal HLA peptides and DNA variants in EP-003 and G28. Verify MSI status separately.
-  agent_access: >-
-    Query open full text by PMID or PMC ID. Use the recorded spreadsheet and its worksheet named Supplemntary Data 2b to verify the KRAS and HLA annotations.
-  caveats: >-
-    The public mutation summary is distinct from protected exome reads. Published cell line results and other papers reusing the spectra cannot add independent tumor donors. HLA binding and allele assignment are predicted. Verify redistribution and commercial use terms separately before reuse.
+    programs:
+    - presentation
+    - design
+    why: A clinical driver-positive comparator for testing the linkage of human colorectal HLA peptides and
+      DNA variants in EP-003 and G28. Verify MSI status separately.
+  agent_access: Use directory indexes https://storage.jpostdb.org/JPST001069/ (tumors) and https://storage.jpostdb.org/JPST001070/
+    (normal-region tissues and matched *_fs.snv.exome.result.txt tables). HTTP range reads supported for RAW.
+    Join stems to the Supplemntary Data 2b and Supplementary Data 2c worksheets of https://pmc-oa-opendata.s3.amazonaws.com/PMC9388627.1/42003_2022_3807_MOESM5_ESM.xlsx.
+    Use only the public filtered somatic calls, HLA tables and MS files. Avoid exome reads and bulk archives.
+  caveats: MSS is not documented in the linked summary. Missense counts cannot assign it. The 259HT1 acquisition
+    stem maps to 259HT. Sample 112T has an Approx4ul arm. The 261HT merged filename and supplementary count
+    differ. ImmunoVerse reuses 172T. KRAS assignments are reported prior art. Multiple FAIMS sets or input
+    amounts are technical runs, not extra patients. Separate reuse rights must be verified.
 - id: chong-2020-public-hla-psms
   name: Public human melanoma and matched lung HLA peptide identifications from NewAnce (Chong et al., 2020)
   category: presentation
@@ -3570,3 +3593,51 @@
   caveats: Workbook rows are not unique ligands. Sample numbers may be shared by related injections. Verify
     retention time and precursor concordance before attributing a raw scan. Confirm cell line histology and
     file reuse terms separately. The article license applies to the article.
+- id: hirama-2021-crc-a24-jpst001211
+  name: HLA-A24 ligandomes and personalized mutation databases of primary colorectal tumors (Hirama et al.,
+    2021)
+  category: presentation
+  species:
+  - human
+  description: Surgically resected primary colorectal cancer. The paper identifies five mismatch-repair-proficient
+    tumors and one deficient tumor. It reports all subjects HLA-A*24:02 positive. C7709A2 immunoaffinity enrichment
+    and Q Exactive Plus LC-MS/MS. Directory includes four paired pMMR normal samples and personalized WES
+    and RNA-filtered mutation sequences.
+  scale: Six tumors, five normal tissue files, 11 MGF, 11 RAW, 11 mzTab, 23 FASTA files in public metadata
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  - peptide-spectrum-matches
+  - mutation-calls
+  formats:
+  - mgf
+  - raw-ms
+  - mztab
+  - fasta
+  landing_url: https://doi.org/10.1172/jci.insight.146356
+  download_url: https://storage.jpostdb.org/JPST001211/
+  accessions:
+  - JPST001211
+  - PXD026573
+  - PMC8410045
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Hirama et al. via jPOST
+    key_refs:
+    - 10.1172/jci.insight.146356
+    - PMID:34185709
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 human G28. Test sequence-level presentation in pMMR colorectal tissues and challenge candidate
+      ligands against adjacent nonmalignant tissues.
+  agent_access: Use the jPOST HTTPS index. CRC09 is CRC009. Resolve the phenotype from the paper and tissue
+    from the normal suffix. MGF SCANS map to the scan component of mzTab spectra_ref. Prefer per-run public
+    files and respect independent holdout reservations.
+  caveats: The paper title emphasizes dMMR but codes 009, 052, 054, 057 and 059 are pMMR. No direct MSI result
+    inferred. HLA-A24-specific and limited depth. Mutation FASTA is a hypothesis database, not proof of mutant
+    RNA translation or binding. Sequence labels can differ from canonical numbering. File-level reuse rights
+    unknown.

@@ -8914,3 +8914,250 @@
   caveats: An additional cancer context outside SCLC and MSS colorectal cancer. The omental metastases
     are mixed tissues. Patient normal tissue is not an independent healthy cohort. Repeated technical
     measurements must stay paired. Redistribution and commercial terms are unverified.
+- id: sclc-wang-2025-fusion-junctions
+  name: Human SCLC fusion junctions and splicing, Wang et al. 2025 Tables S7 and S8
+  category: cancer-genomics
+  species:
+  - human
+  description: Public supplements to a multiomics study of small cell lung cancer. S7 includes joined transcript
+    sequence, separate strand and coordinate fields, split and spanning counts, predicted reading frames and
+    proteins. S8 reports gene-level alternative splicing flags across 45 SCLC samples.
+  scale: 165 S7 transcript rows, 32 gene pairs in 16 sample labels and 45 samples in the S8 splicing screen
+  modalities:
+  - bulk-rna-seq
+  - fusions
+  - splicing
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12420805/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12420805.1/41392_2025_2378_MOESM8_ESM.xlsx
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC12420805
+  provenance:
+    maintainer: Wang et al. via Signal Transduction and Targeted Therapy and PubMed Central
+    key_refs:
+    - 10.1038/s41392-025-02378-6
+    - PMID:40925909
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Enables direct checks of recurrent tumor RNA junctions and their predicted coding consequences against
+      other open human data.
+  agent_access: Use row two for headings. Split Fusion_TranscriptSeq on the vertical bar to recover the two
+    flanks. S8 is the same URL with MOESM9 replacing MOESM8.
+  caveats: Repeated isoform rows can share the same specimen and supporting reads. Check joined sequence before
+    trusting coordinates. SF3A2–AMH has two coordinate representations differing by one base. These are filtered
+    calls and predicted products. Absence cannot establish a negative assay.
+- id: asclc-rekhtman-2024-structural-rna
+  name: Atypical human SCLC paired structural and RNA calls, Rekhtman et al. 2024
+  category: cancer-genomics
+  species:
+  - human
+  description: Public supplementary workbook on chromothripsis-mediated small cell lung carcinoma. Includes
+    detailed DNA and RNA junction summaries, case-level availability and clinical classification. S9 supplies
+    WGS structural variant coordinates. S10 supplies predicted frame and caller-level RNA evidence including
+    read counts and confidence when available.
+  scale: 5,785 S9 structural calls from 11 cases, 99 S10 fusion rows from six cases
+  modalities:
+  - wgs
+  - bulk-rna-seq
+  - fusions
+  - structural-variants
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11726019/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11726019.1/cd-24-0286_supplementary_tables_s1-s13_suppst1.xlsx
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC11726019
+  provenance:
+    maintainer: Rekhtman et al. via Cancer Discovery and PubMed Central
+    key_refs:
+    - 10.1158/2159-8290.CD-24-0286
+    - PMID:39185963
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Separates genomic rearrangements from expressed RNA fusions in an uncommon human SCLC group, including
+      uncertainty at the caller level.
+  agent_access: Read S3 for assay coverage and S9 and S10 for DNA and RNA respectively. Use row three for
+    S10 headings. Match case labels and inspect direction and caller notes before interpreting a join as coding.
+  caveats: Atypical SCLC selected for lack of usual TP53 and RB1 co-inactivation. Overlaps cBioPortal asclc_msk_2024.
+    Case labels can appear multiple times. Caller-predicted reading frames are not evidence of protein presentation.
+- id: sclc-jiang-2016-somatic-s8
+  name: Human SCLC patient-specific nonsilent somatic calls, Jiang et al. 2016 Table S8
+  category: cancer-genomics
+  species:
+  - human
+  description: Public S8 workbook accompanying the GSE60052 study. Includes per-call chromosome, position,
+    reference and alternate alleles, exonic and splice annotations, paired or tumor-only status and normal
+    and tumor read counts.
+  scale: 32,566 reported variant rows across 99 case labels
+  modalities:
+  - wes
+  - mutation-calls
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4836692/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4836692.1/pgen.1005895.s019.xlsx
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC4836692
+  provenance:
+    maintainer: Jiang et al. via PLOS Genetics and PubMed Central
+    key_refs:
+    - 10.1371/journal.pgen.1005895
+    - PMID:27093186
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports comparison of independently measured coding and splice variants against existing SCLC expression
+      and junction matrices.
+  agent_access: Open the first worksheet with row two as field names. Group by patient internally and distinguish
+    matched-normal and tumor-only calls.
+  caveats: Overlaps GSE60052. Patient labels require explicit validation before linking RNA. No direct coverage
+    for sites missing from the filtered nonsilent call table can be inferred. Keep individual labels private.
+- id: sun-2023-crc-ont-fusion-srp303779
+  name: Human primary colorectal full-length RNA, fusion calls and short-read companion data (Sun et al.,
+    2023)
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA sequencing of primary colorectal tumors and adjacent controls. The article supplement provides
+    breakpoint coordinates and supporting read counts for 4,538 RNA fusion calls, including alternative isoforms
+    of gene pairs. The companion short-read study uses the same cohort.
+  scale: 78 primary tumors, 10 adjacent normal samples. Each platform has 88 public ENA runs.
+  modalities:
+  - bulk-rna-seq
+  - long-read-rna-seq
+  - gene-fusions
+  - alternative-splicing
+  formats:
+  - fastq
+  - xlsx
+  - tsv
+  landing_url: https://doi.org/10.1186/s13073-023-01226-y
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10512518.1/13073_2023_1226_MOESM2_ESM.xlsx
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP303779&result=read_run&fields=study_accession,run_accession,sample_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,instrument_platform,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  accessions:
+  - SRP303779
+  - PRJNA696645
+  - SRP303082
+  - PRJNA694010
+  - PMC10512518
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Sun et al. via NCBI SRA, ENA and Genome Medicine
+    key_refs:
+    - 10.1186/s13073-023-01226-y
+    - PMID:37735421
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 human G28. Test candidate driver-coupled splicing and gene fusions against published ONT calls
+      and orthogonal RNA.
+  agent_access: Table S6 of the linked workbook has sample, gene pair, breakpoints and support. Use ENA filereport
+    with SRP303779 for the ONT library and SRP303082 for short-read metadata. Resolve the publisher-to-run
+    sample crosswalk independently before any linked analysis.
+  caveats: MSI inferred using PreMSIm, without direct MSI testing in this release. Adjacent tissue count is
+    ten. RNA fusions need read-level mapping review and normal subtraction. Recurrence counts require sample
+    and breakpoint deduplication. No strand or within-read junction sequence appears in Table S6. CPTAC bulk
+    protein comparison is from a separate cohort. Check dataset reuse terms.
+- id: qu-2022-crc-promethion-prjna758110
+  name: Paired CRC long-read transcript records in mismatch repair groups (Qu et al., PRJNA758110)
+  category: cancer-genomics
+  species:
+  - human
+  description: Oxford Nanopore PromethION cDNA from paired primary colorectal tumors and adjacent tissue.
+    The study uses immunohistochemistry for mismatch repair classification. Submitter aliases distinguish
+    MSS and MSI groups.
+  scale: 20 public runs, 5 MSS and 5 MSI tumor and adjacent tissue pairs.
+  modalities:
+  - long-read-rna-seq
+  - alternative-splicing
+  formats:
+  - fastq
+  - xml
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA758110
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA758110&result=read_run&fields=study_accession,run_accession,sample_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,instrument_platform,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - PRJNA758110
+  - PMC9334049
+  provenance:
+    maintainer: Qu et al. via NCBI SRA and ENA
+    key_refs:
+    - 10.1155/2022/4433270
+    - PMID:35909892
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides tissue-matched transcript sequence checks for human colorectal splice junctions and alternative
+      reading frames.
+  agent_access: Fetch the ENA run table and use each sample_accession in the ENA Browser XML endpoint. Check
+    SAMPLE alias against the tissue field. Pair the Ca and N suffixes only within a subgroup. Check FASTQ
+    MD5, sequence count and base total against ENA.
+  caveats: The MSS records have locus annotations in their headers and constant quality symbols. Treat these
+    as processed transcript entries. Raw single-molecule depth, read error and direct microsatellite assays
+    cannot be inferred. Adjacent tissue is a limited comparator. Reuse terms unverified.
+- id: smeby-2019-crc-tp53-splicing
+  name: Transcriptional and functional consequences of TP53 splice mutations in colorectal cancer
+  species:
+  - human
+  landing_url: https://doi.org/10.1038/s41389-019-0141-3
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6520361.1/PMC6520361.1.xml
+  accessions:
+  - PMC6520361
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Smeby et al. via PubMed Central
+    key_refs:
+    - 10.1038/s41389-019-0141-3
+    - PMID:31092812
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 human G28. Orthogonal human splice evidence at TP53 alleles helps prioritize plausible variant
+      products for sequence-specific antigen presentation checks.
+  category: cancer-genomics
+  description: Primary human CRC TP53 splice mutations and corresponding RNA alterations. Table 1 and Supplementary
+    Table 1 report the mutations, transcript routes and MSS status. Supplementary Figure 1 reports junction
+    and retention evidence for individual tumors.
+  scale: 401 primary CRCs screened. 16 splice-mutant tumors, 12 with corresponding altered splice patterns.
+  modalities:
+  - mutation-calls
+  - alternative-splicing
+  - bulk-rna-seq
+  formats:
+  - xml
+  - docx
+  agent_access: Read Table 1 in the XML and retrieve https://pmc-oa-opendata.s3.amazonaws.com/PMC6520361.1/41389_2019_141_MOESM1_ESM.docx.
+    Cross-check sample numbers between tables and figures. Figure 1F of the supplement reports TP53 c.782+1G>A
+    sample 3.
+  caveats: Scope limited to the public article and its linked supplement. Intron median depth and junction
+    counts are different measures. The normal comparator is unmatched. No allele-specific translation or HLA
+    elution measured. Check any separate third-party credit lines.
