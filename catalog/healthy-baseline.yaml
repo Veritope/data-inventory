@@ -6943,3 +6943,139 @@
     license before accessing any files.
   caveats: An organoid intervention study. It cannot establish intact site-specific glycan composition, adult
     mucosal accessibility or tumor restriction. No patient-level measurements were analyzed.
+- id: mage-lcl-public-quantification-and-splicing-zenodo-10535719
+  name: MAGE lymphoblastoid expression and splicing quantifications and QTL results
+  category: healthy-baseline
+  species:
+  - human
+  description: Original Multi-ancestry Analysis of Gene Expression release for human lymphoblastoid cell
+    lines. Includes expression and splicing phenotypes, FastQTL outputs and SuSiE fine mapping. The published
+    junction grouping table links 157,221 intron and gene assignments to 140,598 genomic intervals.
+  scale: 731 study individuals from 26 populations. One 59.48 GB ZIP containing 111 directory entries.
+    The sQTL summary lists 33,071 intron-specific credible sets.
+  modalities:
+  - bulk-rna-seq
+  - gene-counts
+  - splice-junctions
+  - eqtl
+  - sqtl
+  - fine-mapping
+  formats:
+  - zip
+  - tsv
+  - tsv.gz
+  landing_url: https://zenodo.org/records/10535719
+  download_url: https://zenodo.org/api/records/10535719/files/MAGE.v1.0.data.zip/content
+  api: https://zenodo.org/api/records/10535719
+  size_bytes: 59477326151
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - Zenodo:10535719
+  - PRJNA851328
+  - QTD000768
+  provenance:
+    maintainer: Dylan Taylor and colleagues via Zenodo
+    key_refs:
+    - PMID:39020179
+    - 10.1038/s41586-024-07708-2
+    - 10.5281/zenodo.10535719
+  relevance:
+    programs:
+    - presentation
+    why: Audit genetic and splice annotation evidence before using a human junction as a novelty claim.
+      Compare exact coordinates with the eQTL Catalogue reanalysis. The original filtered intron map has
+      no doubly stranded interval and agrees with the canonical genomic direction for all 139,538 informative
+      coordinates.
+  agent_access: Verified 2026-12-28. ZIP length, directory, byte ranges and 12 selected member CRCs and
+    SHA-256 hashes checked. Use the phenotype_groups file, intron credibleSet_summary and intron significantAssociations.
+    Two intron and credible-set IDs in the summary have no variant row in the selected significant table.
+    The complete ZIP MD5 remains unchecked.
+  caveats: Read the March and April 2026 sample correction notice first. It concerns two library assignments,
+    one used in mapping. Do not assume the deposited analysis reflects the correction. MAGE, PRJNA851328
+    and QTD000768 overlap. Repeated gene labels and opposite cluster strand suffixes are not separate
+    replications. These are transformed lines. Apply attribution to the authors and flag modifications.
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: mage-lymphoblastoid-paired-rna-prjna851328
+  name: MAGE lymphoblastoid paired RNA sequencing run manifest (PRJNA851328)
+  category: healthy-baseline
+  species:
+  - human
+  description: European Nucleotide Archive run-level crosswalk for the MAGE RNA sequencing project. Links
+    public run, sample and study accessions to read layout and run sizes for source and coverage checks.
+  scale: 779 paired runs and 7,177,118,315,400 reported bases in the verified ENA response. The paper
+    reports 731 individuals.
+  modalities:
+  - bulk-rna-seq
+  - sequencing-metadata
+  formats:
+  - tsv
+  - fastq
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJNA851328
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA851328&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,library_layout,read_count,base_count&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - PRJNA851328
+  - Zenodo:10535719
+  provenance:
+    maintainer: European Nucleotide Archive and the MAGE study team
+    key_refs:
+    - PMID:39020179
+    - 10.5281/zenodo.10535719
+  relevance:
+    programs:
+    - presentation
+    why: Resolve assay coverage and replicates when evaluating recurrent human splice signals in lymphoblastoid
+      controls. Check read layout before inferring strand.
+  agent_access: Verified the complete ENA run metadata response on 2026-12-28. Use run_accession and the
+    current archive metadata. The count refers to the returned manifest, not the number of independent
+    samples. No read download is implied by this verification.
+  caveats: Review the MAGE record correction notice for replaced runs before use. Do not combine release-specific
+    libraries by label alone. Overlaps Zenodo 10535719 and eQTL Catalogue MAGE. Raw sequence licensing
+    and commercial reuse remain unverified. Protect participant privacy. This is an immortalized cell
+    model.
+- id: gtex-v10-v11-sample-attributes-and-tissue-changes
+  name: GTEx v10 and v11 public sample attributes and tissue label changes
+  category: healthy-baseline
+  species:
+  - human
+  description: Public sample annotation tables, variable dictionary and a crosswalk of tissue label changes
+    since v8. Use the attributes to assign tissue and check library and processing context for human expression
+    and junction matrices.
+  scale: 48,231 unique sample IDs in the attributes file and 36 entries in the tissue change file. All
+    three v10 tables are byte-identical to their corresponding v11 tables.
+  modalities:
+  - sample-annotation
+  - tissue-metadata
+  formats:
+  - tsv
+  - xlsx
+  - json
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/annotations%2Fv11%2Fmetadata-files%2FGTEx_Analysis_v11_Annotations_SampleAttributesDS.txt
+  download_url: https://storage.googleapis.com/adult-gtex/annotations/v11/metadata-files/GTEx_Analysis_v11_Annotations_SampleAttributesDS.txt?generation=1768503573256191
+  api: https://storage.googleapis.com/storage/v1/b/adult-gtex/o?prefix=annotations%2Fv11%2F&fields=items%28name%2Csize%2Cmd5Hash%2Cgeneration%29%2CnextPageToken&maxResults=500
+  size_bytes: 38497961
+  license: custom
+  access: open
+  accessions:
+  - GTEx-v10
+  - GTEx-v11
+  - phs000424
+  provenance:
+    maintainer: GTEx Consortium
+    key_refs:
+    - PMID:32913098
+  relevance:
+    programs:
+    - presentation
+    why: Reconcile tissue definitions and library overlap in normal human panels. Distinguish repeated
+      measurements from new coverage when G28 junctions differ between gene annotations.
+  agent_access: Verified 2026-12-28 against the provider MD5 and generation metadata for all six files.
+    Use the v11 annotations prefix and select SampleAttributesDS, SampleAttributesDD and Sample_Tissue_Changes_From_v8.
+    Match SAMPID to actual expression columns and review SMTSD.
+  caveats: The linked download size refers to SampleAttributesDS only. The manifest contains more samples
+    than the RNA matrices and is not a donor count. The v11 crosswalk retains the SMTSD_V10 column name.
+    Keep all results aggregate. No controlled genotypes are included. Follow GTEx terms and acknowledgment
+    requirements and verify commercial rights.
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
