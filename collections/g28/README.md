@@ -305,3 +305,32 @@ python3 verify_amplicon_joins.py --folder /path/to/inputs --capture ./capture --
 ```
 
 The checker fetches a 208-base [hg38 interval](https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr8;start=127639025;end=127639233) or reads its cached JSON with `--gap`. The 1R to 3L test inserts its reverse complement. The 3R to 1L test skips the first 47 bases of edge 1. Relative to direct concatenation these templates lowered edit distance for 147 of 147 and 145 of 145 even rapid spots and 396 of 398 and 451 of 452 ligation spots. Odd rapid spots informed the diagnostic. The even split tests internal consistency after the initial screen. It is not independent replication. Both fits are conditional on finding the inward anchors. Other nearby templates could fit. Preserve the unmodified graph and avoid inferring a unique breakpoint, complete circle, splice product or peptide from these comparisons.
+
+## ProCan raw spectra and model labels
+
+The public [ProCan-DepMapSanger study](https://doi.org/10.1016/j.ccell.2022.06.010) pairs Sciex WIFF files with WIFF.scan data. For a model such as NCI-H2170 filter [procan-pairs.tsv](procan-pairs.tsv) by `SIDM00716`. Keep the eight different acquisition pairs separate. Use [procan-archives.tsv](procan-archives.tsv) to recover the ZIP URL. This avoids downloading 168,542,846,210 bytes in eight archives when the corresponding members occupy 4,525,182,118 compressed bytes.
+
+The [source hashes](procan-sources.tsv) cover three PRIDE API pages, the community [SDRF](https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD030304/PXD030304_community_annotated.sdrf.tsv) and the [run map](https://ndownloader.figshare.com/files/34411136) from [Gonçalves et al., Figshare](https://doi.org/10.6084/m9.figshare.19345397.v1). Credit the study and the run map under its DOI terms, including CC BY 4.0. The PRIDE project has its own license. The table retains the original instrument and batch fields and adds comparison flags and ZIP offsets. All 283 central directories were parsed. Their tail digests cover the ranged bytes only. PRIDE supplies the full-archive SHA1 values. The directory checks do not establish that every spectrum can be read.
+
+| Selection | Number | Interpretation |
+|---|---:|---|
+| Archive pairs | 6,981 | Each WIFF has a matching path with `.scan` appended |
+| Author map | 6,864 | Case-insensitive match preserving spaces |
+| Model-linked | 5,800 | 949 SIDM identifiers |
+| HEK293T controls | 1,064 | Keep separate from cancer models |
+| Outside author map | 117 | Unassigned even when filenames suggest a possible source |
+| Joint labels | 5,798 | All cell-line strings agree. Of these, 96 require removal of embedded spaces for the SDRF join |
+| Model runs absent from SDRF | 2 | One TC-71 and one ABC-1 acquisition |
+| Instrument conflicts | 3,253 | The author instrument is in the WIFF name for all 5,800 model runs |
+| Batch conflicts | 275 | Retain both labels for sensitivity checks |
+
+Spaces and case in `wiff` are significant inside ZIPs. The join removes ASCII spaces from the author key only after checking uniqueness. A blank comparison means there is no second source. Cell-line agreement alone does not validate a technical covariate. Six of the eight H2170 instrument fields differ between the maps. The ZIP offsets locate local headers in bytes, starting at zero. The compressed windows start after the local filename and extra fields.
+
+```sh
+python3 verify_procan_pairs.py
+python3 verify_procan_pairs.py --live
+python3 verify_procan_pairs.py --zip 190629.zip
+python3 verify_procan_pairs.py --check-pair '190629_8851_00552_00EAE_M01_S_1.wiff'
+```
+
+Use `--zip all` for all ZIP directory tails. The last example retrieves about 433 MB, checks decompressed lengths and CRC32 and prints the SHA256 for each member without saving spectra. The original filenames and model assignments refer to a single study. Agreement across metadata representations does not create an independent sample or a peptide identification.
