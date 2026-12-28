@@ -21805,3 +21805,343 @@
   caveats: This curated subset of the existing UniSave collection covers 895 rows of the study phosphosite
     tables. Both dates yield the same amino acid sequences for the listed proteins. It cannot recover the exact
     original search database, software filters or raw assignments. The article tables have their own rights.
+
+- id: uniprot-reviewed-human-topology-and-domains
+  name: Human Swiss-Prot membrane segments, domain boundaries and signal peptides
+  category: reference
+  species:
+  - human
+  description: A residue-level UniProtKB feature export lists transmembrane segments, topological domains,
+    signal peptides and protein domains for reviewed human entries. It preserves records without boundary annotations.
+  scale: 20,429 entries in release 2026_04 on 28 December 2026
+  modalities:
+  - protein-localization
+  - membrane-topology
+  - protein-domains
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.uniprot.org/uniprotkb?query=%28reviewed%3Atrue%29%20AND%20%28organism_id%3A9606%29
+  download_url: https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Clength%2Cft_transmem%2Cft_topo_dom%2Cft_signal%2Cft_domain&compressed=true
+  api: https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Clength%2Cft_transmem%2Cft_topo_dom%2Cft_signal%2Cft_domain&compressed=true
+  license: CC-BY-4.0
+  license_url: https://rest.uniprot.org/help/license
+  access: open
+  provenance:
+    maintainer: UniProt Consortium via UniProtKB
+    key_refs:
+    - 10.1093/nar/gkae1010
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Map positions in protein termini and cross-check predicted membrane sides against direct localization
+      experiments.
+  agent_access: Use the compressed REST export, decompress and parse tab-separated feature fields. The uncompressed
+    snapshot has SHA256 a5da867295c9862f7e19f9f77a8c07347a0112811cae90a1cf866d445f33dda1.
+  caveats: This is a live reviewed human export. A topological domain may describe a predicted side, and a
+    protein may have multiple orientations. These fields overlap the same accession universe as the sequence
+    and subcellular-location records. A domain boundary alone never establishes cleavage.
+- id: pxd028769-human-20200214-fasta
+  name: Study-deposited human protein FASTA from February 2020 (PXD028769)
+  category: reference
+  species:
+  - human
+  description: A historical human canonical FASTA deposited with the public SPPL3 terminal proteomics project.
+    Its reviewed human headers allow a sequence-level assessment of processing, homolog and isobaric alternatives
+    against the study-era reference.
+  scale: 20,352 distinct reviewed human accession records in a 13,721,093-byte project file
+  modalities:
+  - protein-sequences
+  - mass-spectrometry
+  formats:
+  - fasta
+  accessions:
+  - PXD028769
+  - PXD028769/uniprot_human_rev_can_14022020.fasta
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD028769
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/03/PXD028769/uniprot_human_rev_can_14022020.fasta
+  license: CC-BY-4.0
+  license_url: https://rest.uniprot.org/help/license
+  access: open
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - 10.1007/s00018-022-04163-y
+    - PMID:35279766
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Audit peptide identity against source-era and current protein sequences.
+  agent_access: Use uniprot_human_rev_can_14022020.fasta with repository SHA1 461bc7a046479feb885d644c2b726f83df22a1e0
+    and independently checked SHA256 8d2035cb560427872b7d58cf4e1f6ce69ae8c2177d4003318f951598545a7303.
+  caveats: The project is marked CC0. For the UniProt entries in this companion file follow the UniProt CC
+    BY 4.0 terms. This subset excludes the contaminant reference and is included in the same archive size as
+    the parent project.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD028769
+- id: pxd001719-arginylation-reference
+  name: Arabidopsis Arg N-degron quantitative proteomics (PXD001719)
+  category: reference
+  species:
+  - arabidopsis-thaliana
+  description: A plant protein-degradation study in the original Arg N-end rule literature. Its source taxonomy
+    distinguishes it from mammalian arginylation studies.
+  scale: One partial PRIDE submission
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - post-translational-modifications
+  formats:
+  - api
+  - json
+  accessions:
+  - PXD001719
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD001719
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD001719
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - 10.1002/pmic.201400530
+    - PMID:25728785
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check species, evidence type and technical assumptions of arginylation data before interpreting N-terminal
+      signals.
+  agent_access: Use the PRIDE project API, then append /files?pageSize=100&page=0 and follow pagination to
+    verify file availability.
+  caveats: Nonhuman technical comparator. No inference about human terminal sites.
+- id: pxd035443-arginylation-reference
+  name: Breast cell line N-terminal proteome measurements (PXD035443)
+  category: reference
+  species:
+  - human
+  description: Human cell-model proteomics project linked by PRIDE to PMID 40898325. The study reports N-terminal
+    proteomics of a breast cell line.
+  scale: One partial PRIDE submission
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - post-translational-modifications
+  formats:
+  - api
+  - json
+  accessions:
+  - PXD035443
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD035443
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD035443
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - 10.1186/s12964-025-02376-9
+    - PMID:40898325
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check species, evidence type and technical assumptions of arginylation data before interpreting N-terminal
+      signals.
+  agent_access: Use the PRIDE project API, then append /files?pageSize=100&page=0 and follow pagination to
+    verify file availability.
+  caveats: Shares the publication with PXD064220. These are source metadata only. A terminal annotation can
+    be compatible with an encoded residue.
+- id: pxd064220-arginylation-reference
+  name: Human R-catcher N-terminal and total protein profiling (PXD064220)
+  category: reference
+  species:
+  - human
+  description: Human cell-model proteomics project linked by PRIDE to PMID 40898325. The study reports terminal
+    peptide and whole-protein analyses of R-catcher-enriched samples.
+  scale: One partial PRIDE submission
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - post-translational-modifications
+  formats:
+  - api
+  - json
+  accessions:
+  - PXD064220
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD064220
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD064220
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - 10.1186/s12964-025-02376-9
+    - PMID:40898325
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check species, evidence type and technical assumptions of arginylation data before interpreting N-terminal
+      signals.
+  agent_access: Use the PRIDE project API, then append /files?pageSize=100&page=0 and follow pagination to
+    verify file availability.
+  caveats: Shares the publication with PXD035443. These are source metadata only. A terminal annotation can
+    be compatible with an encoded residue.
+- id: msv000091388-arginylation-reference
+  name: Mouse protein side-chain arginylation study (MSV000091388)
+  category: reference
+  species:
+  - mouse
+  description: Mouse mass spectrometry reference distinguishing side-chain arginine attachment from canonical
+    N-terminal arginylation.
+  scale: One MassIVE project, also registered as PXD040534
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - post-translational-modifications
+  formats:
+  - api
+  - json
+  accessions:
+  - PXD040534
+  - MSV000091388
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000091388
+  api: https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000091388
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: MassIVE and ProteomeXchange
+    key_refs:
+    - 10.1016/j.mcpro.2023.100664
+    - PMID:37832787
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check species, evidence type and technical assumptions of arginylation data before interpreting N-terminal
+      signals.
+  agent_access: Use the MassIVE PROXI record for accessions and taxonomy and follow its dataset link. The article
+    data availability statement is at https://pmc.ncbi.nlm.nih.gov/articles/PMC10656225/
+  caveats: Not human evidence. A side-chain linkage cannot be treated as an N-terminal peptide bond. Article
+    linkage verified in the paper. The PROXI record itself lacks an associated publication.
+- id: msv000097195-arginylation-reference
+  name: Arginylation profiling on the Exploris 240 (MSV000097195)
+  category: reference
+  species:
+  - human
+  description: An instrument-specific project from a published arginylation profiling study. The MassIVE project
+    record lists human material. The paper also describes other sample types and analysis layers.
+  scale: One MassIVE project, also registered as PXD061084
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - post-translational-modifications
+  formats:
+  - api
+  - json
+  accessions:
+  - PXD061084
+  - MSV000097195
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000097195
+  api: https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000097195
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: MassIVE and ProteomeXchange
+    key_refs:
+    - 10.1038/s41589-025-01996-z
+    - PMID:40855110
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check species, evidence type and technical assumptions of arginylation data before interpreting N-terminal
+      signals.
+  agent_access: Use the MassIVE PROXI record for accessions and taxonomy and follow its dataset link. The article
+    data availability statement is at https://pmc.ncbi.nlm.nih.gov/articles/PMC12643917/
+  caveats: The three instrument projects belong to the same publication. Do not assume independent biological
+    material or assign individual files to human cell models from project taxonomy alone. No participant-level
+    data inspected. Article linkage verified in the paper. The PROXI record itself lacks an associated publication.
+- id: msv000097196-arginylation-reference
+  name: Arginylation profiling on the Ascend (MSV000097196)
+  category: reference
+  species:
+  - human
+  description: An instrument-specific project from a published arginylation profiling study. The MassIVE project
+    record lists human material. The paper also describes other sample types and analysis layers.
+  scale: One MassIVE project, also registered as PXD061087
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - post-translational-modifications
+  formats:
+  - api
+  - json
+  accessions:
+  - PXD061087
+  - MSV000097196
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000097196
+  api: https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000097196
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: MassIVE and ProteomeXchange
+    key_refs:
+    - 10.1038/s41589-025-01996-z
+    - PMID:40855110
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check species, evidence type and technical assumptions of arginylation data before interpreting N-terminal
+      signals.
+  agent_access: Use the MassIVE PROXI record for accessions and taxonomy and follow its dataset link. The article
+    data availability statement is at https://pmc.ncbi.nlm.nih.gov/articles/PMC12643917/
+  caveats: The three instrument projects belong to the same publication. Do not assume independent biological
+    material or assign individual files to human cell models from project taxonomy alone. No participant-level
+    data inspected. Article linkage verified in the paper. The PROXI record itself lacks an associated publication.
+- id: msv000097197-arginylation-reference
+  name: Arginylation profiling on the SCIEX 7600 (MSV000097197)
+  category: reference
+  species:
+  - human
+  description: An instrument-specific project from a published arginylation profiling study. The MassIVE project
+    record lists human material. The paper also describes other sample types and analysis layers.
+  scale: One MassIVE project, also registered as PXD061088
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - post-translational-modifications
+  formats:
+  - api
+  - json
+  accessions:
+  - PXD061088
+  - MSV000097197
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000097197
+  api: https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000097197
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: MassIVE and ProteomeXchange
+    key_refs:
+    - 10.1038/s41589-025-01996-z
+    - PMID:40855110
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check species, evidence type and technical assumptions of arginylation data before interpreting N-terminal
+      signals.
+  agent_access: Use the MassIVE PROXI record for accessions and taxonomy and follow its dataset link. The article
+    data availability statement is at https://pmc.ncbi.nlm.nih.gov/articles/PMC12643917/
+  caveats: The three instrument projects belong to the same publication. Do not assume independent biological
+    material or assign individual files to human cell models from project taxonomy alone. No participant-level
+    data inspected. Article linkage verified in the paper. The PROXI record itself lacks an associated publication.
