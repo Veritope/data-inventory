@@ -23096,3 +23096,49 @@
     the study metadata YAML and md5sum.txt.
   caveats: Use the specific trait file independently of the publication’s broader risk hypotheses. Check
     UK Biobank overlap before meta-analysis. This release contains no tumor staging or MSI assignment.
+
+- id: gdc-hcmi-cmdc-colorectal-open-index
+  name: HCMI–CMDC colorectal adenocarcinoma open-file index and publication manifest
+  category: cancer-genomics
+  species:
+  - human
+  description: A GDC metadata query counts public molecular files linked to colon, rectal and rectosigmoid adenocarcinoma
+    cases in the Human Cancer Models Initiative. The linked paper and its separate publication manifest describe
+    a collection of human tumors and matched model profiles. The file facets span the released project and are
+    not limited to the publication subset.
+  scale: 329 allele-specific copy segment, 209 masked somatic mutation and 296 expression file records in the
+    GDC query. The separate open publication manifest has 70 entries across cancer types.
+  modalities:
+  - metadata
+  - copy-number
+  - mutation-calls
+  - gene-expression
+  formats:
+  - json
+  - tsv
+  landing_url: https://gdc.cancer.gov/about-data/publications/HCMI-CMDC-2026
+  api: https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.primary_site%22%2C%22value%22%3A%5B%22Colon%22%2C%22Rectum%22%2C%22Rectosigmoid+junction%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.disease_type%22%2C%22value%22%3A%5B%22Adenomas+and+Adenocarcinomas%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22HCMI-CMDC%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%5D%7D&facets=data_type%2Canalysis.workflow_type&size=0
+  download_url: https://gdc.cancer.gov/system/files/public/file/HCMI_Open_Manifest_1.txt
+  license: unknown
+  access: open
+  accessions:
+  - HCMI-CMDC
+  - PMC13581597
+  provenance:
+    maintainer: NCI Genomic Data Commons / Human Cancer Models Initiative
+    key_refs:
+    - 10.1038/s41586-026-10806-y
+    - PMID:42557316
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Identifies candidate human colorectal DNA profiles for comparing read fractions
+      with allele-specific copy state. Human primary tissue requires explicit verification.
+  agent_access: Verified unauthenticated GDC API project and facet metadata, article XML and the public manifest
+    text file. The API currently returns counts rather than patient records. No raw sequencing or clinical files
+    are provided by this entry.
+  caveats: File counts are not patient counts. Distinguish tumors, derived models, post-treatment specimens and
+    paired normals. No MSS status inferred. The publication manifest covers several diseases. A linked clinical
+    workbook returned HTTP 403 during verification. Do not assume all manifest entries are available. Raw sequencing
+    has separate access restrictions. Review applicable consent and licensing before use.
