@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 516 reviewed records include 515 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 519 reviewed records include 518 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -27,6 +27,25 @@ Start with the question that changes how a dataset should be used.
 * **Discontinuation.** The sponsors of [NCT05167409](https://clinicaltrials.gov/study/NCT05167409), [NCT06784947](https://clinicaltrials.gov/study/NCT06784947) and [NCT03791398](https://clinicaltrials.gov/study/NCT03791398) respectively cite safety concerns, drug availability and lack of efficacy. Keep these different reasons visible.
 * **Genetic associations.** The [2021](https://doi.org/10.1002/ijc.33739) and [2022](https://doi.org/10.1002/ijc.34046) COIN publications share trial populations. Their 60 original summary files provide chromosome, position and p-value. They cannot establish effect magnitude or direction on their own. The first publication describes 40 genome-wide analyses and the catalog distributes 41 files.
 
+## Matching specimens in the colorectal atlas
+
+The [integrated atlas](https://datasets.cellxgene.cziscience.com/4a8b9568-965e-46b8-a427-baab6bf018e5.h5ad) includes 3,790,266 observations from [45 studies](atlas-inputs.tsv). Of these, 844,673 are marked secondary. Another 78,954 primary cells have a log-normalized source matrix. Of the remaining 2,866,639 primary raw-count cells, 2,857,465 fall into groups of at least ten. The source label `MSS` occurs on 1,524,302 primary observations, including normal, tumor and other specimen types. Only 428,321 of them also carry an explicit `pMMR` label.
+
+Two matched analyses use primary raw counts, require an explicit MSS label and retain pMMR and unassigned MMR in separate groups. Each donor contributes at least ten cells on both sides of each comparison. A group must have three or more matched donor labels. The same donor may contribute to multiple groups.
+
+| Comparison | Coverage | Interpretation |
+|---|---|---|
+| [Tumor and normal specimens](atlas-paired-mss.tsv) | 50 donor labels, 8 studies, 69 groups, 222,482 cells | Match the donor, tissue, anatomic region, treatment status, study, assay, MMR and cell annotations. Cancer-cell labels are excluded. A normal-labeled specimen from a cancer study need not be a healthy population control. |
+| [Liver metastasis and colorectal tumor](atlas-paired-liver.tsv) | 37 donor labels, 3 studies, 57 groups, 286,445 cells | Preserve the colorectal sites represented in each group. Match the other factors and retain cancer-cell labels. Organ, sampling and disease site change together. |
+
+[Rebuild the paired summaries](reproduce/README.md) to compare per-donor RNA detection. Deltas describe the mean within-donor difference. They do not estimate a treatment effect. These comparisons reuse part of the same atlas.
+
+Three checks matter when combining studies.
+
+* [Study reuse](atlas-geo.tsv). All 813 assigned GEO sample accessions matched one series in the checked set. The Lee component shares 60 labels with the inputs of another integration. Splitting by atlas name can leave the same specimens in two datasets.
+* [Cell labels](atlas-cell-checks.tsv). For [Qi et al.](https://doi.org/10.1038/s41467-022-29366-6), the 53,564 atlas cells all matched the published workbook using library plus barcode. The workbook has 539 additional cells. Original RNA and feature counts agree exactly with `total_counts` and `n_genes_by_counts`. Summing the atlas raw matrix produces smaller counts for 47,571 cells. For [Borràs et al.](https://doi.org/10.1038/s41421-023-00605-4), only 41 distinct Random ID values occur in 63 patient rows. The internal workbook keys are distinct.
+* [Status fields](atlas-label-checks.tsv). In the Chen component, 56,883 primary cells from one donor label say MSS and dMMR. Another 37,206 from a different label say MSI and pMMR. Neither field is explicit in the checked GSE236581 sample metadata or cell table. Keep the discordant combinations visible and check the original assessment before resolving them.
+
 ## Why the GTEx release and full gene ID matter
 
 [GTEx v10](https://gtexportal.org/api/v2/metadata/dataset?datasetId=gtex_v10) and [v11](https://gtexportal.org/api/v2/metadata/dataset?datasetId=gtex_v11) report the same 946 subjects and 19,788 RNA-seq samples. Their junction files have identical sets of sample labels. Reanalysis with another annotation can change the reported feature set without adding an independent cohort.
@@ -34,6 +53,8 @@ Start with the question that changes how a dataset should be used.
 * **Conjecture 25.** The GTEx input cites `ENSG00000289007`. In GENCODE v39, GTEx separates the X entry `ENSG00000289007.1` from `ENSG00000289007.1_PAR_Y`. In v47, [the X entry](https://rest.ensembl.org/lookup/id/ENSG00000289007?content-type=application/json) and [the Y entry](https://rest.ensembl.org/lookup/id/ENSG00000292360?content-type=application/json) share the symbol LINC03112. Retain chromosome, annotation and full versioned ID. The GTEx median junction API returns 11 distinct junctions for the v10 X gene and 34 for v11 across the same 54 tissue groups. These are represented features, including zero medians. No inference about translation follows.
 * **Conjecture 322.** The MITD1 gene ID remains `ENSG00000158411.11` and each version has 13 distinct junctions per tissue. The normal-tissue comparison alone cannot confirm or exclude a tumor RNA event.
 * **Sample accounting.** The 19,616 standard tissue columns and 172 laser capture microdissection columns form disjoint sets. Their union matches all 19,788 v10 read-count labels. Three microdissection GCT files report 174 columns, including Name and Description. Every data row has 172 measurements. Keep the 14 additional compartment columns in the median matrices distinct from the 54 standard groups.
+
+The [exact-ID check](conjecture-features.tsv) found no column for the X identifier in any of 149 selected CELLxGENE versions. One liver perfusion matrix contains five positive rows out of 75,091 for the Y identifier. Missing columns cannot be interpreted as measured zeros or assigned to the other chromosome. MITD1 has positive gene counts in all 149 versions. These gene-level results cannot test translation or resolve RNA excision.
 
 See [GTEx file checks](gtex-files.tsv), [feature coverage](gtex-annotations.tsv) and [response hashes](gtex-api-checks.tsv). Check current [GTEx terms](https://www.gtexportal.org/home/aboutAdultGtex) before reuse and cite the [GTEx Consortium](https://doi.org/10.1126/science.aaz1776).
 
@@ -58,6 +79,6 @@ The [90 links](conjecture-sources.tsv) cover 83 distinct catalog IDs. There are 
 
 ## Use the review
 
-Join the TSVs by `catalog_id` to `id` in the current [index](../../index.json). Start with [TABLES.md](TABLES.md) for definitions, source terms and reproducible checks. Keep the source accession, sample or participant unit, patient overlap, tissue type, assay and release date with every analysis. Use `commercial_use` and the current provider terms before acquisition. An accessible URL alone establishes no right to redistribute data.
+Join the TSVs by `catalog_id` to `id` in the current [index](../../index.json). Use [the data dictionary](TABLES.md) for definitions and source terms. The [reproduction guide](reproduce/README.md) links source manifests, scripts and data checks. Keep the source accession, sample or participant unit, patient overlap, tissue type, assay and release date with every analysis. Use `commercial_use` and the current provider terms before acquisition. An accessible URL alone establishes no right to redistribute data.
 
 ClinicalTrials.gov data are sponsor submitted. Source attribution goes to ClinicalTrials.gov, U.S. National Library of Medicine. Retrieved 28 December 2026 and transformed into counts. See [terms](https://clinicaltrials.gov/about-site/terms-conditions). This review supplies research metadata and makes no clinical recommendation.

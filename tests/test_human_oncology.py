@@ -227,6 +227,132 @@ class HumanOncology(unittest.TestCase):
                          "SRP477277", "NCT03668431"} <= set(study["accessions"]))
         self.assertNotIn("PRJNA923100", {r["project"] for r in rows("ena-manifests")})
 
+    def test_atlas_evidence(self):
+        studies = {r["study_id"]: r for r in rows("atlas-inputs")}
+        self.assertEqual(len(studies), 45)
+        self.assertEqual(sum(bool(r["source_pmid"]) for r in studies.values()), 44)
+        self.assertEqual(sum(int(r["all_cells"]) for r in studies.values()), 3790266)
+        self.assertEqual(sum(int(r["primary_cells"]) for r in studies.values()), 2945593)
+        self.assertEqual(sum(int(r["profiled_cells"]) for r in studies.values()), 2857465)
+        for r in studies.values():
+            self.assertEqual(int(r["primary_cells"]), int(r["eligible_cells"]) + int(r["primary_log_cells"]))
+            self.assertLessEqual(int(r["profiled_cells"]), int(r["eligible_cells"]))
+        geo = rows("atlas-geo")
+        self.assertEqual(len(geo), len({r["accession"] for r in geo}))
+        self.assertEqual(sum(int(r["atlas_geo_keys"]) for r in geo), 813)
+        self.assertEqual(sum(int(r["all_cells"]) for r in geo), 2405392)
+        self.assertEqual(sum(int(r["primary_cells"]) for r in geo), 1994095)
+        for r in geo:
+            self.assertIn(r["study_id"], studies)
+            self.assertIn(r["accession"], INDEX[r["right_id"]]["accessions"])
+            self.assertLessEqual(int(r["atlas_geo_keys"]),int(r["series_geo_keys"]))
+        projects = {r["project"] for r in rows("atlas-reports")}
+        self.assertEqual(len(projects),24)
+        records = rows("atlas-archive")
+        for r in records:
+            self.assertIn(r["study_id"], studies)
+            if r["checked_projects"]:
+                self.assertTrue(set(r["checked_projects"].split(",")) <= projects)
+            else:
+                self.assertEqual(r["distinct_ids"], r["sample_xml_only"])
+                self.assertFalse(r["matched_projects"])
+            self.assertEqual(int(r["distinct_ids"]), sum(int(r[k]) for k in
+                             ["matched_in_reports","sample_xml_only","unresolved"]))
+        self.assertEqual(sum(int(r["distinct_ids"]) for r in records),1151)
+        self.assertEqual(sum(int(r["unresolved"]) for r in records),3)
+        checks = rows("atlas-cell-checks")
+        for r in checks:
+            self.assertEqual(int(r["compared_cells"]),sum(int(r[k]) for k in ["equal","lower","higher"]))
+        self.assertEqual({r["atlas_measurement"] for r in checks if r["compared_cells"] == r["equal"]},
+                         {"total_counts", "n_genes_by_counts"})
+        self.assertTrue(all(int(r["explicit_msi_mmr_fields"])==0 for r in rows("atlas-label-checks")))
+        self.assertEqual(INDEX["scp259-smillie-colon-uc"]["access"], "registration")
+        self.assertFalse(INDEX["scp259-smillie-colon-uc"]["agent_automatable"])
+
+    def test_pair_coverage(self):
+        inputs = {r["study_id"]:r for r in rows("atlas-inputs")}
+        for key, arms in [("mss",("normal","tumor")),("liver",("primary","liver"))]:
+            groups = rows("atlas-paired-"+key)
+            stats = json.loads((COLLECTION/"reproduce"/("paired_"+key+".json")).read_text(encoding="utf-8"))
+            self.assertEqual([int(r["paired_row"]) for r in groups],list(range(stats["groups"])))
+            self.assertEqual(sum(int(r["matched_donor_labels"]) for r in groups), stats["donor_group_pairs"])
+            self.assertEqual(len({r["study_id"] for r in groups}),stats["studies"])
+            for arm in arms:
+                self.assertEqual(sum(int(r[arm+"_cells"]) for r in groups),stats["matched_"+arm+"_cells"])
+            for r in groups:
+                self.assertEqual(inputs[r["study_id"]]["version"],r["version"])
+                self.assertIn(r["mismatch_repair_deficiency_status"],{"unassigned","pMMR"})
+                self.assertIn(r["treatment_status_before_resection"],{"naive","treated"})
+                n = int(r["matched_donor_labels"])
+                self.assertGreaterEqual(n,stats["minimum_pairs"])
+                for arm in arms:
+                    self.assertGreaterEqual(int(r[arm+"_cells"]),n*stats["minimum_cells_per_arm"])
+                    self.assertGreaterEqual(int(r[arm+"_sample_labels"]),n)
+                if key=="mss":
+                    self.assertNotEqual(r["cell_type_coarse_crc_atlas"],"Cancer cell")
+
+    def test_expression_files_and_gene_ids(self):
+        original = {r["version"]:r for r in rows("single-cell-files")}
+        full = {r["version"]:r for r in rows("expression-checks")}
+        materials = COLLECTION/"reproduce"/"expression"
+        src = {}
+        for d in (materials, materials/"reference"):
+            for s in json.loads((d/"sources.json").read_text(encoding="utf-8")):
+                self.assertNotIn(s["version"],src)
+                src[s["version"]] = s
+        self.assertEqual(set(src),set(full))
+        self.assertEqual(len(full),149)
+        self.assertEqual(set(full) & set(original),
+                         {v for v,r in original.items() if int(r["primary_observations"])>0})
+        self.assertEqual(sum(int(r["asset_bytes"]) for r in full.values()),126607638165)
+        self.assertEqual(sum(int(r["groups"])*int(r["features"]) for r in full.values()),350995560)
+        self.assertEqual(sum(int(r["supported_groups"]) for r in full.values()),2978)
+        for v,r in full.items():
+            self.assertEqual(r["license"],"CC BY 4.0")
+            self.assertEqual(r["url"],src[v]["source_url"])
+            self.assertEqual(r["sha256"],src[v]["sha256"])
+            self.assertEqual(int(r["asset_bytes"]),src[v]["bytes"])
+            self.assertEqual(int(r["profiled_rows"]),sum(int(r[k]) for k in ("cell","nucleus","spot")))
+            self.assertEqual(int(r["eligible_rows"]),int(r["profiled_rows"])+int(r["below_minimum_rows"]))
+            self.assertLessEqual(int(r["eligible_rows"]),int(r["primary_rows"]))
+            self.assertLessEqual(int(r["supported_observations"]),int(r["profiled_rows"]))
+            if v in original:
+                for k in ("url","asset_bytes","dataset_id","catalog_id"):
+                    self.assertEqual(original[v][k],r[k])
+        coverage = rows("conjecture-features")
+        self.assertEqual(len(coverage),3*len(full))
+        seen = set()
+        counts = Counter()
+        for r in coverage:
+            k = (r["version"],r["requested_id"])
+            self.assertNotIn(k,seen)
+            seen.add(k)
+            self.assertEqual(r["profiled_rows"],full[r["version"]]["profiled_rows"])
+            if r["status"] == "not_in_matrix":
+                self.assertFalse(r["detected_rows"] or r["sum_counts"] or r["groups_with_counts"])
+            else:
+                self.assertLessEqual(int(r["detected_rows"]),int(r["profiled_rows"]))
+                counts[r["requested_id"]] += 1
+        self.assertEqual(counts,{"ENSG00000158411":149,"ENSG00000292360":1})
+        self.assertEqual({r["requested_id"] for r in coverage},
+                         {"ENSG00000158411","ENSG00000292360","ENSG00000289007"})
+
+    def test_gwas_complete_files(self):
+        source = {r["accession"]:r for r in rows("gwas-review") if r["terms"]=="cc0"}
+        receipts = rows("gwas-checks")
+        self.assertEqual(len(receipts),len(source))
+        self.assertEqual({r["accession"] for r in receipts},set(source))
+        self.assertEqual(sum(int(r["bytes"]) for r in receipts),13221743756)
+        self.assertEqual(sum(int(r["rows_after_header"]) for r in receipts),483422852)
+        for r in receipts:
+            study = source[r["accession"]]
+            self.assertEqual(study["original_bytes"], r["bytes"])
+            for k in ("catalog_id","assembly","provider_md5"):
+                self.assertEqual(study[k],r[k])
+            self.assertIn(r["coordinate_fields"],{"point","start_end"})
+            if r["p_value_only"] == "yes":
+                self.assertEqual(r["column_count"],"3")
+
     def test_clinical_counts(self):
         broad = rows("registry-coverage")
         focused = rows("trial-screen")
