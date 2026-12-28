@@ -4896,3 +4896,132 @@
   caveats: An encompassing chromStart to chromEnd span may include a gap or a different nested element.
     Family assignments can change between releases. Check terms for the track and component repeat libraries
     before redistribution.
+- id: geve-hsap38-search-reference
+  name: Human gEVE sequence and annotation files archived with the mesothelioma search
+  category: reference
+  species:
+  - human
+  description: Nakagawa and Takahashi compiled human endogenous viral element candidates in the gEVE reference.
+    These specific Hsap38 files were deposited with PXD054498. IDs contain chromosome, endpoints and orientation.
+    Annotations include profile, reference and overlap fields.
+  scale: 33,966 unique human GRCh38 sequence IDs with 33,966 matching annotation rows
+  modalities:
+  - genome-reference
+  - repeat-annotation
+  - proteogenomics
+  formats:
+  - fasta
+  - tsv
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4885607/
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD054498/Hsap38.geve.aa_v1.fa
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD054498/files?pageSize=100&page=0
+  size_bytes: 9488712
+  license: unknown
+  access: open
+  accessions:
+  - Hsap38
+  - PXD054498
+  - GRCh38
+  provenance:
+    maintainer: Nakagawa and Takahashi / archived by Pandey et al. in PRIDE
+    key_refs:
+    - 10.1093/database/baw087
+    - PMID:27242033
+    - 10.1016/j.mcpro.2025.100925
+  relevance:
+    programs:
+    - presentation
+    why: G28 exact and isobaric mapping of published retroelement antigen labels to all compatible reference
+      products and nearby repeat annotations.
+  agent_access: Verified 2026-12-28. Hsap38.geve.aa_v1.fa is the sequence file. Fetch Hsap_HERV_Annotation.tsv
+    alongside it from the PRIDE file list. Verify one-to-one ID coverage and check strand, reading frame
+    and translated residues before assigning coordinates.
+  caveats: The database includes LINE-related proteins. Reference sequence matches alone cannot identify
+    a transcribed element, LTR origin or tumor specificity. This is a component of PXD054498 with no additional
+    subjects. Intrinsic rights to the reference were not independently confirmed from the deposit.
+- id: bcl2l11-bim-isoforms-2001
+  name: Six archived human BCL2L11 mRNAs from the 2001 Bim isoform study
+  category: reference
+  species:
+  - human
+  description: The original human Bim-alpha1, alpha2 and beta1 through beta4 records include complete
+    coding sequences and translations, submitted in September 2001 and released that December.
+  scale: 6 cDNA records, 223 to 722 nucleotides
+  modalities:
+  - transcript-reference
+  - isoforms
+  - alternative-splicing
+  formats:
+  - embl
+  - fasta
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/AB071199
+  download_url: https://www.ebi.ac.uk/ena/browser/api/embl/AB071195,AB071196,AB071197,AB071198,AB071199,AB071200?download=false
+  api: https://www.ebi.ac.uk/ena/browser/api/embl/AB071199?download=false
+  size_bytes: 33513
+  license: unknown
+  access: open
+  accessions:
+  - AB071195
+  - AB071196
+  - AB071197
+  - AB071198
+  - AB071199
+  - AB071200
+  - BAB78593.1
+  provenance:
+    maintainer: INSDC / European Nucleotide Archive
+    key_refs:
+    - 10.1016/S0014-5793(01)03145-3
+    - PMID:11734221
+  relevance:
+    programs:
+    - presentation
+    why: G28 checks historical coding alternatives that can share a peptide with an assigned retroelement.
+      AB071199 records Bim-beta3 and its original stop position.
+  agent_access: Verified 2026-12-28. The download returns all six records in EMBL format. Split at record
+    terminators. Preserve CDS annotations, version, nucleotide sequence, protein identifiers and dates.
+    The API opens the individual beta3 record.
+  caveats: The old and current reference products can overlap. This is prior sequence evidence, with no
+    quantitative tissue coverage or evidence of a particular HLA ligand. Distinguish the short beta3 CDS
+    from longer products with the same prefix. Check ENA and INSDC terms before redistribution.
+- id: dfam-alusx-consensus
+  name: Dfam AluSx consensus and profile metadata for human repeat comparisons
+  category: reference
+  species:
+  - human
+  description: The Dfam 4.0 AluSx entry supplies a 312-base consensus for an Alu subfamily found in human
+    genomes, with family classification, taxonomic scope and versioned annotation.
+  scale: One primate repeat consensus used for human genome annotation, 312 bases
+  modalities:
+  - genome-reference
+  - repeat-annotation
+  formats:
+  - embl
+  - fasta
+  - json
+  landing_url: https://www.dfam.org/family/DF000000047
+  download_url: https://www.dfam.org/api/families/DF000000047/sequence?format=embl
+  api: https://www.dfam.org/api/families/DF000000047
+  size_bytes: 1455
+  license: CC0-1.0
+  access: open
+  accessions:
+  - DF000000047.4
+  - Dfam-4.0
+  provenance:
+    maintainer: Dfam Consortium
+    key_refs:
+    - https://www.dfam.org/releases/Dfam_4.0/relnotes.txt
+  relevance:
+    programs:
+    - presentation
+    why: G28 tests whether dispersed peptide-coding placements in human repeats come from a shared portion
+      of the Alu structure. The record is limited to this family.
+  agent_access: Verified 2026-12-28 against version 4 of the entry. Check release and sequence version
+    because the API serves current data. Parse the EMBL entry or request the same endpoint in FASTA format.
+    Record strand when comparing a genomic fragment.
+  caveats: AluSx is a primate family shared beyond humans. A consensus is neither the sequence of every
+    insertion nor a locus-specific assay. Confirm placements with human coordinates, orientation and subfamily-specific
+    annotations. Third-party track rights are separate.
+  license_url: https://www.dfam.org/releases/Dfam_4.0/relnotes.txt
