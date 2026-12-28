@@ -2,6 +2,17 @@
 
 Run these commands from the repository root. Use Python 3.11 or later with NumPy, h5py, openpyxl and defusedxml. Keep assertions enabled. Use a separate working directory for downloads and outputs. The expression inputs below are pinned to the bytes distributed by CZ CELLxGENE Discover. The scripts verify content before reading a file.
 
+## Replay the literature screen
+
+```bash
+root=collections/human-oncology
+work=$(mktemp -d)
+python3 -B "$root/reproduce/literature.py" "$work/input" "$work/output" --sources "$root" --fetch
+for file in "$work"/output/literature-*.tsv; do cmp "$file" "$root/$(basename "$file")"; done
+```
+
+Omit `--fetch` for a fully local replay. The script uses the standard library and the supplied registry citation table. A source cache follows `file_key` in `literature-inputs.tsv`. Live PubMed and Europe PMC records can change, including citation counts and order. A changed byte stops this pinned replay. Keep a new search snapshot separate if updating and refresh the exclusion list, version links and alerts. Only public identifiers, counts and provenance are included in the repository.
+
 ## Rebuild the topic index
 
 Save the public [Genome Gazing index](https://conjectures.claude.com/genome-gazing) as original HTML. The checker verifies its digest, extracts the 270 navigation titles, assigns broad retrieval tags and checks the page IDs against the screen. It preserves the four separately verified title prefixes and the 26 curated topics. A different HTML edition requires review before comparison.

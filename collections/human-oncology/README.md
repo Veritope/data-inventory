@@ -28,6 +28,15 @@ Start with the question that changes how a dataset should be used.
 * **Discontinuation.** The sponsors of [NCT05167409](https://clinicaltrials.gov/study/NCT05167409), [NCT06784947](https://clinicaltrials.gov/study/NCT06784947) and [NCT03791398](https://clinicaltrials.gov/study/NCT03791398) respectively cite safety concerns, drug availability and lack of efficacy. Keep these different reasons visible.
 * **Genetic associations.** The [2021](https://doi.org/10.1002/ijc.33739) and [2022](https://doi.org/10.1002/ijc.34046) COIN publications share trial populations. Their 60 original summary files provide chromosome, position and p-value. They cannot establish effect magnitude or direction on their own. The first publication describes 40 genome-wide analyses and the catalog distributes 41 files.
 
+## Which recent articles share data or have corrections?
+
+The [seven searches](literature-searches.tsv) cover 2023 through 28 December 2026. They include SCLC recurrence and spatial profiling, MSS or pMMR colorectal disease, organoid concordance, model identity and translation. They returned 1,034 hits and [1,013 distinct provider records](literature-screen.tsv). Records include protocols, preprints, notices and incidental matches.
+
+* **Versions.** [Europe PMC](https://europepmc.org/) links 49 of the 156 preprints to articles. Crossref supplied 35 links and title and first-author matching supplied 14 candidates. For 41 links both records passed the searches. Inspect the [version links](literature-relationships.tsv) before counting independent reports.
+* **Corrections.** Thirteen articles have 14 PubMed correction links. [PMID 37416284](https://pubmed.ncbi.nlm.nih.gov/37416284/) is the retraction notice for [PMID 35586668](https://pubmed.ncbi.nlm.nih.gov/35586668/). The underlying article falls outside this search. Preserve the direction of the notice.
+* **Data reuse.** [Archive mentions](literature-archives.tsv) connect 13 records to GSE39582 and 11 to GSE60052. A mention can refer to a comparator. [PMID 42192968](https://pubmed.ncbi.nlm.nih.gov/42192968/) cites [GSE279570](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279570), a COPD series. Check the tissue and population at the archive.
+* **Trial links.** Of 257 [paper–registration pairs](literature-registrations.tsv), 68 have evidence on both sides and only 13 carry the registry's explicit RESULT role. An NCT number can refer to a prior trial, a citation or enrollment criteria. Check the actual outcome and analysis population.
+
 ## Which registered populations can support a comparison?
 
 The two ClinicalTrials.gov screens found [8,417 interventional](registry-coverage.tsv) and [2,301 observational](observational-studies.tsv) study records. The criteria use wording in titles and condition fields. Check the actual population before using a study.

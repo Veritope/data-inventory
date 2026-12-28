@@ -1067,5 +1067,66 @@ class HumanOncology(unittest.TestCase):
         self.assertEqual(tuple(sum(int(r[k]) for r in rna) for k in
                    ("cases","paired_portions","cases_ge_10pp","cases_ge_20pp")),(168,171,63,16))
 
+    def test_literature_scope(self):
+        sources = {r["file_key"]: r for r in rows("literature-inputs")}
+        self.assertEqual(Counter(r["kind"] for r in sources.values()),
+                         {"fulltext":314, "pubmed":14, "search":7, "preprint":5})
+        self.assertEqual(sum(int(r["bytes"]) for r in sources.values()), 64651461)
+        terms = [r["article_terms"] for r in sources.values() if r["kind"] == "fulltext"]
+        self.assertEqual(Counter(terms), {"by-4.0":312, "by-3.0":2})
+        hits = Counter()
+        reports = rows("literature-screen")
+        self.assertEqual(len({r["publication"] for r in reports}), 1013)
+        self.assertEqual(Counter(r["source"] for r in reports), {"MED":855, "PPR":156, "AGR":2})
+        self.assertEqual(Counter(v["notice_flags"] for v in reports),
+                         {"":997, "correction_notice":2, "retraction_notice":1, "has_correction":13})
+        self.assertEqual(sum(r["screen"] == "identifier_only" for r in reports),25)
+        self.assertEqual(sum(int(r["abstract_checked"]) for r in reports),979)
+        for r in reports:
+            self.assertEqual(r["publication"], r["source"]+"-"+r["source_id"])
+            self.assertTrue("2023-01-01" <= r["first_publication"] <= "2026-12-28")
+            hits.update(r["searches"].split(" | "))
+            if r["source"] != "AGR":
+                self.assertEqual(sources[r["lookup_file"]]["kind"],
+                                 "pubmed" if r["source"]=="MED" else "preprint")
+            if r["xml_file"]:
+                self.assertEqual(sources[r["xml_file"]]["kind"],"fulltext")
+                self.assertIn("/"+r["pmcid"]+"/",r["xml_file"])
+                self.assertEqual(r["screen"], "discovery")
+        self.assertEqual(hits, {r["search"]:int(r["hits"]) for r in rows("literature-searches")})
+        self.assertEqual(sum(hits.values()),1034)
+
+    def test_literature_versions_and_mentions(self):
+        papers = {r["publication"]:r for r in rows("literature-screen")}
+        edges = rows("literature-relationships")
+        self.assertEqual(Counter(r["relation"] for r in edges),
+                         dict(ErratumIn=14, ErratumFor=2, RetractionOf=1, UpdateOf=19, PreprintOf=49, LaterVersionOf=2))
+        self.assertEqual(Counter(r["linkage"] for r in edges if r["relation"]=="PreprintOf"),
+                         {"crossref":35,"title_author":14})
+        for r in edges:
+            self.assertIn(r["publication"],papers)
+            self.assertTrue(r["related_doi"].startswith("10."))
+            self.assertEqual(r["in_search"]=="1",r["related_key"] in papers)
+            if r["in_search"]=="1":
+                self.assertEqual(papers[r["related_key"]]["doi"],r["related_doi"])
+            if r["relation"]=="RetractionOf":
+                self.assertEqual((r["publication"],r["related_key"]),("MED-37416284","MED-35586668"))
+                self.assertIn("Retracted Publication", r["related_types"])
+        for name, field, expected in (("archives","archive_id",(302,219)), ("registrations","nct",(257,202))):
+            records = rows("literature-"+name)
+            self.assertEqual((len(records),len({r[field] for r in records})),expected)
+            self.assertEqual(len({(r["publication"],r[field]) for r in records}),len(records))
+            for r in records:
+                self.assertEqual(papers[r["publication"]]["screen"], "discovery")
+                if r["in_bibliography"]=="1" or r["availability_section"]=="1":
+                    self.assertEqual(r["article_xml"],"1")
+                if r["article_xml"]=="1":
+                    self.assertTrue(papers[r["publication"]]["xml_file"])
+        self.assertEqual(Counter(v["direction"] for v in records),
+                         {"publication_only":163, "registry_only":26, "both":68})
+        registry = {("MED-"+v["pmid"],v["nct"],v["reference_type"]) for v in rows("registry-references")
+                    if papers.get("MED-"+v["pmid"],{}).get("screen")=="discovery"}
+        self.assertEqual(registry,{(v["publication"],v["nct"],v["registry_roles"]) for v in records if v["registry_roles"]})
+
 if __name__ == "__main__":
     unittest.main()
