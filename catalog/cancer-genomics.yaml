@@ -9161,3 +9161,769 @@
   caveats: Scope limited to the public article and its linked supplement. Intron median depth and junction
     counts are different measures. The normal comparator is unmatched. No allele-specific translation or HLA
     elution measured. Check any separate third-party credit lines.
+- id: coadread-genentech
+  name: Colon cancer mutation calls by microsatellite status (Genentech)
+  category: cancer-genomics
+  species:
+  - human
+  description: Somatic calls and clinical annotations from a whole-genome study of colon tumor and normal
+    pairs. MSI_STATUS labels 59 samples MSS and 15 MSI. The portal reports 72 sequenced samples across 74
+    records.
+  scale: 74 sample records across 74 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=coadread_genentech
+  api: https://www.cbioportal.org/api/studies/coadread_genentech
+  license: unknown
+  access: open
+  accessions:
+  - coadread_genentech
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1038/nature11282
+    - PMID:22895193
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G25. Compare the same recorded variants between MSS and MSI tumors in an older whole-genome series.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/coadread_genentech_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Check membership in the mutation profile before calculating frequencies. No fusion calls or raw
+    whole genomes are supplied by this mutation profile. Verify dataset reuse rights separately from the
+    publication.
+- id: coad-caseccc-2015
+  name: MSS colon cancer exome calls from African American patients (CaseCCC)
+  category: cancer-genomics
+  species:
+  - human
+  description: The portal records 29 MSS samples from an exome study. SAMPLE_SITE_SOURCE distinguishes 21
+    colon from eight liver specimens. SAMPLE_CLASS labels 28 tumors and one cell line.
+  scale: 29 sample records across 29 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=coad_caseccc_2015
+  api: https://www.cbioportal.org/api/studies/coad_caseccc_2015
+  license: unknown
+  access: open
+  accessions:
+  - coad_caseccc_2015
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1073/pnas.1417064112
+    - PMID:25583493
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G25. Check the portability of mutation frequencies across primary sites, metastatic samples and
+      an underrepresented study population.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/coad_caseccc_2015_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Exclude the cell line from primary tissue counts. The small, selected series cannot estimate
+    population prevalence or ancestry effects. Verify dataset reuse rights separately from the publication.
+- id: coadread-mskcc
+  name: Primary and metastatic colorectal cancer pairs (MSK, Brannon et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: Targeted somatic calls cover one primary and one metastatic specimen for each of 69 linked
+    patient IDs. METASTATIC_SITE, RESECTION_TIMING and TUMOR_TREATED distinguish sampling contexts.
+  scale: 138 sample records across 69 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=coadread_mskcc
+  api: https://www.cbioportal.org/api/studies/coadread_mskcc
+  license: unknown
+  access: open
+  accessions:
+  - coadread_mskcc
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1186/s13059-014-0454-7
+    - PMID:25164765
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G31. Test within-patient concordance across sites before using a primary specimen as a surrogate
+      for metastatic disease.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/coadread_mskcc_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Matched normal tissue informed calling. It is not a third portal tumor sample. No direct MSI
+    field was found. A site difference alone does not establish acquired resistance. Verify dataset reuse
+    rights separately from the publication.
+- id: coadread-cass-2020
+  name: Metastatic and nonmetastatic colorectal exome study (CAS Shanghai)
+  category: cancer-genomics
+  species:
+  - human
+  description: Primary tumors have matched blood or remote normal comparators. METASTATIC_STATUS separates
+    70 metastatic and 76 nonmetastatic cases across several labels. PRETHERAPY and TUMOR_SITE are patient
+    fields.
+  scale: 146 sample records across 146 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=coadread_cass_2020
+  api: https://www.cbioportal.org/api/studies/coadread_cass_2020
+  license: unknown
+  access: open
+  accessions:
+  - coadread_cass_2020
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1016/j.ccell.2020.08.002
+    - PMID:32888432
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G29. Assess whether a metastatic association persists after stratification by preoperative treatment
+      and primary site.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/coadread_cass_2020_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: PAIRED_STATUS describes the source of the normal comparator. It does not identify 146 paired
+    metastases. MSI status needs independent annotation. Verify dataset reuse rights separately from the
+    publication.
+- id: coad-silu-2022
+  name: AC-ICAM primary colon cancers with recurrence and immune annotations (Sidra and LUMC)
+  category: cancer-genomics
+  species:
+  - human
+  description: Colon cancer profiles connect bulk RNA and molecular subtypes to local, regional and distant
+    recurrence fields. The study lists 348 primary specimens and reports 281 with sequencing and 281 with
+    copy-number profiles.
+  scale: 348 sample records across 348 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - gene-expression
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=coad_silu_2022
+  api: https://www.cbioportal.org/api/studies/coad_silu_2022
+  license: unknown
+  access: open
+  accessions:
+  - coad_silu_2022
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1038/s41591-023-02324-5
+    - PMID:37202560
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G29. Examine recurrence by site within stage and adjuvant-treatment groups using CMS and immune
+      context.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/coad_silu_2022_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: The available modalities differ by sample. CMS includes mixed cases and cannot replace MSI testing.
+    Separate time to recurrence from survival. Verify dataset reuse rights separately from the publication.
+- id: crc-msk-2017
+  name: Metastatic colorectal cancer clinical sequencing and early-stage comparators (MSK, Yaeger et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: MCRC_TYPE distinguishes 533 metastatic biopsies, 478 primaries in metastatic disease and
+    123 early-stage primaries. MSI_STATUS labels 701 specimens from 677 patient IDs MSS, 105 MSI and one
+    inconclusive. Another 327 lack this field.
+  scale: 1,134 sample records across 1,099 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_msk_2017
+  api: https://www.cbioportal.org/api/studies/crc_msk_2017
+  license: unknown
+  access: open
+  accessions:
+  - crc_msk_2017
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1016/j.ccell.2017.12.004
+    - PMID:29316426
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G29 and G31. Compare site and prior chemotherapy in the explicitly labeled MSS subset and examine
+      repeated observations separately.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/crc_msk_2017_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Use MSI_STATUS, not the placeholder “MSI Status” in MOLECULAR_SUBTYPE. Overlap with other MSK
+    releases is possible. Multiple tumors from one person are correlated. Verify dataset reuse rights separately
+    from the publication.
+- id: crc-apc-impact-2020
+  name: APC mutation groups and clinical annotations in unresectable colorectal cancer (MSK)
+  category: cancer-genomics
+  species:
+  - human
+  description: Targeted profiles include APC_GROUPS, first-line metastatic treatment, tumor location and
+    analysis-set flags. MSI_TYPE marks 428 samples Stable, 27 Instable, eight Indeterminate and seven Do
+    not report. One lacks a call.
+  scale: 471 sample records across 471 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_apc_impact_2020
+  api: https://www.cbioportal.org/api/studies/crc_apc_impact_2020
+  license: unknown
+  access: open
+  accessions:
+  - crc_apc_impact_2020
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1053/j.gastro.2020.07.041
+    - PMID:32730818
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G25 and G29. Compare clinical associations within the recorded APC groups after conditioning on
+      tumor site and analysis eligibility.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/crc_apc_impact_2020_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: APC_GROUPS has fewer observations than the full series. Check USED_IN_GENOMIC_ANALYSIS and prior
+    adjuvant therapy. Potential overlap with other MSK panels. Verify dataset reuse rights separately from
+    the publication.
+- id: crc-eo-2020
+  name: Early and average onset colorectal cancer with explicit MSS analysis flags (MSK)
+  category: cancer-genomics
+  species:
+  - human
+  description: Age-at-onset study with targeted profiles, primary site and specimen metadata. MSI_TYPE marks
+    1,332 samples Stable, whereas USED_IN_GENOMIC_MSS_ANALYSIS includes 1,356. The metastatic survival analysis
+    flag includes 1,139.
+  scale: 1,516 sample records across 1,516 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_eo_2020
+  api: https://www.cbioportal.org/api/studies/crc_eo_2020
+  license: unknown
+  access: open
+  accessions:
+  - crc_eo_2020
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1093/jnci/djab124
+    - PMID:34405229
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G29. Quantify how assay labels versus analysis eligibility change the denominator for age- and
+      site-specific comparisons.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/crc_eo_2020_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: The three definitions select different sets. Preserve indeterminate, missing and unreported calls.
+    Reconcile other MSK-IMPACT releases before pooling. Verify dataset reuse rights separately from the
+    publication.
+- id: crc-nigerian-2020
+  name: West African colorectal cancer targeted panel and subtype annotations (Alatise et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: Targeted genomic calls, copy number, grade and stage from a Nigerian cohort. MOLECULAR_SUBTYPE
+    records 46 MSS and 18 MSI specimens. MSI_PREDICTION_SCORE is a separate field.
+  scale: 64 sample records across 64 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_nigerian_2020
+  api: https://www.cbioportal.org/api/studies/crc_nigerian_2020
+  license: unknown
+  access: open
+  accessions:
+  - crc_nigerian_2020
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1038/s41467-021-27106-w
+    - PMID:34819518
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G25 and G29. Evaluate robustness across recruitment settings and assay panels using the author-supplied
+      subtype groups.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/crc_nigerian_2020_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Subtype assignment and measurement method must be checked against the paper. The selected series
+    does not estimate national prevalence. Verify dataset reuse rights separately from the publication.
+- id: crc-dd-2022
+  name: Colorectal tumors with dual RAS and BRAF variants (MSK)
+  category: cancer-genomics
+  species:
+  - human
+  description: A selected group with co-occurring RAS hotspot and BRAF V600E alterations has separate clonality
+    and copy-number annotations for each driver. MSI_TYPE marks 36 Stable and 11 Instable samples.
+  scale: 47 sample records across 47 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_dd_2022
+  api: https://www.cbioportal.org/api/studies/crc_dd_2022
+  license: unknown
+  access: open
+  accessions:
+  - crc_dd_2022
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1200/po.21.00365
+    - PMID:35235413
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G25. Check whether apparently co-occurring variants have compatible cancer-cell fractions under
+      alternative ploidy assumptions.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/crc_dd_2022_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Ascertainment depends on the dual genotype. Estimates in bulk tissue do not establish single-cell
+    colocalization. Check overlap with other MSK series. Verify dataset reuse rights separately from the
+    publication.
+- id: coadread-mskresistance-2022
+  name: Clinical and model specimens in colorectal KRAS G12C and EGFR resistance (MSK)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: The targeted study combines clinical tumors, cultured lines and xenografts. SAMPLE_CLASS
+    separates eight tumor records, 12 cell-line records and two PDX records. Seven tumor records are MSI_TYPE
+    Stable and one is Indeterminate.
+  scale: 22 sample records across 10 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=coadread_mskresistance_2022
+  api: https://www.cbioportal.org/api/studies/coadread_mskresistance_2022
+  license: unknown
+  access: open
+  accessions:
+  - coadread_mskresistance_2022
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1158/2159-8290.cd-22-0405
+    - PMID:36355783
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: G31 and G33. Compare which genomic observations are supported by actual tissue versus model-derived
+      material in a published resistance study.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/coadread_mskresistance_2022_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Use SAMPLE_CLASS for provenance. SAMPLE_TYPE alone obscures some cell lines. Patient keys group
+    models as well as clinical material. Only six keys carry a Stable tumor record. Do not assume paired
+    biopsies or add these to other MSK cohorts. Verify dataset reuse rights separately from the publication.
+- id: rectal-msk-2019
+  name: Rectal cancer targeted sequencing from a tumoroid study (MSK, Ganesh et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: Tumor and tumoroid study with targeted somatic and copy-number profiles. MSI_TYPE marks 264
+    specimens from 258 patient keys Stable. SAMPLE_TYPE includes primary, metastatic and recurrent disease.
+  scale: 339 sample records across 300 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=rectal_msk_2019
+  api: https://www.cbioportal.org/api/studies/rectal_msk_2019
+  license: unknown
+  access: open
+  accessions:
+  - rectal_msk_2019
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1038/s41591-019-0584-2
+    - PMID:31591597
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: G33. Anchor comparison of published organoid observations to the original rectal specimens and
+      their disease sites.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/rectal_msk_2019_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: The clinical patient table includes one extra key with only a sex annotation. SAMPLE_CLASS alone
+    cannot recover tumor to culture links. Verify the publication crosswalk and MSK overlap before comparing
+    responses. Verify dataset reuse rights separately from the publication.
+- id: rectal-msk-2022
+  name: Rectal cancer neoadjuvant outcomes, mutation and expression profiles (MSK)
+  category: cancer-genomics
+  species:
+  - human
+  description: The sample endpoint lists 801 records across 738 patient keys. The portal all-samples list
+    contains 788 records, including 744 labeled MSS by MOLECULAR_SUBTYPE across 685 patient keys. Patient
+    annotations separate two-year analysis eligibility from recorded response. Of 310 patient keys with
+    a binary two-year response, 302 have USE_FOR_RESPONSE_2YEAR equal to 1 and 279 of those have an explicit
+    MSS label.
+  scale: 801 sample records across 738 linked patient IDs. The rectal_msk_2022_all list contains 788 samples
+    across 725 IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - gene-expression
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=rectal_msk_2022
+  api: https://www.cbioportal.org/api/studies/rectal_msk_2022
+  license: unknown
+  access: open
+  accessions:
+  - rectal_msk_2022
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1038/s41591-022-01930-z
+    - PMID:35970919
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G29. Distinguish pretreatment, response-evaluable and molecularly typed denominators in rectal
+      cancer.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/rectal_msk_2022_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Restrict to the named list before joining per-patient outcomes. The 13 additional sample records
+    lack subtype. Expression overlaps GSE209746. Do not infer independent replication from the two archives
+    or other MSK studies. Verify dataset reuse rights separately from the publication.
+- id: rectal-radiation-msk-2024
+  name: Secondary rectal cancers after prostate radiotherapy (MSK)
+  category: cancer-genomics
+  species:
+  - human
+  description: The release includes somatic variants, copy-number profiles, mutational signatures and prior
+    radiation fields. MSI_TYPE records 21 Stable and ten Indeterminate specimens. The remaining 17 have
+    no value.
+  scale: 48 sample records across 31 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - cell-composition
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=rectal_radiation_msk_2024
+  api: https://www.cbioportal.org/api/studies/rectal_radiation_msk_2024
+  license: unknown
+  access: open
+  accessions:
+  - rectal_radiation_msk_2024
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1001/jamanetworkopen.2025.1039
+    - PMID:40100215
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G27 and G29. Separate prior pelvic irradiation from sporadic disease when comparing rectal cancer
+      patterns.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/rectal_radiation_msk_2024_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Repeated specimens and selective ascertainment limit interpretation. Exposure history alone cannot
+    attribute causation. Check for other MSK releases of the same individuals. Verify dataset reuse rights
+    separately from the publication.
+- id: bowel-colitis-msk-2022
+  name: Colitis-associated colorectal cancer clinical genomics (MSK)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study covers targeted sequencing and clinical history for colitis-associated disease.
+    The sample endpoint returns 180 records for 175 patient keys. The default all-samples list contains
+    179, including 105 MSI_TYPE Stable samples across 102 patient keys.
+  scale: 180 sample records across 175 linked patient IDs. The bowel_colitis_msk_2022_all list contains
+    179 samples across 175 IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - copy-number
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=bowel_colitis_msk_2022
+  api: https://www.cbioportal.org/api/studies/bowel_colitis_msk_2022
+  license: unknown
+  access: open
+  accessions:
+  - bowel_colitis_msk_2022
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1038/s41467-022-35592-9
+    - PMID:36611031
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G27 and G29. Provide an inflammation-associated disease comparator to help identify confounding
+      by inflammatory history.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/bowel_colitis_msk_2022_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: This is a cancer cohort, not healthy mucosa. The portal reports 165 sequenced samples. Missing
+    MSI calls and other MSK releases require separate accounting. Verify dataset reuse rights separately
+    from the publication.
+- id: crc-hta11-htan-2021
+  name: HTAN colorectal polyp genomic profiles and cell composition (Vanderbilt)
+  category: cancer-genomics
+  species:
+  - human
+  description: Colorectal polyp study with expression, cell-count and mutation profiles. The release has
+    45 Premalignant, eight Atypia - hyperplasia and eight Not Otherwise Specified tissue labels. Thirty
+    records are listed as sequenced.
+  scale: 61 sample records across 52 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - cell-composition
+  - gene-expression
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_hta11_htan_2021
+  api: https://www.cbioportal.org/api/studies/crc_hta11_htan_2021
+  license: unknown
+  access: open
+  accessions:
+  - crc_hta11_htan_2021
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1016/j.cell.2021.11.031
+    - PMID:34910928
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G29. Distinguish changes already detectable in precursors from those seen in invasive colorectal
+      tumors.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/crc_hta11_htan_2021_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Match HTAN identifiers across portals before splitting cohorts. Several lesions can belong to
+    the same person. Histology does not determine microsatellite status. Verify dataset reuse rights separately
+    from the publication.
+- id: crc-hta8-htan-2024
+  name: HTAN normal colon, primary and metastatic colorectal specimen crosswalk (MSK)
+  category: cancer-genomics
+  species:
+  - human
+  description: The genomic and cell-count release includes H5AD_SAMPLE_ID for all 83 records. There are
+    21 normal, 29 primary and 33 metastatic samples. Nineteen patient keys link all three compartments.
+  scale: 83 sample records across 29 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - cell-composition
+  - copy-number
+  - gene-expression
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_hta8_htan_2024
+  api: https://www.cbioportal.org/api/studies/crc_hta8_htan_2024
+  license: unknown
+  access: open
+  accessions:
+  - crc_hta8_htan_2024
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1038/s41586-024-08150-0
+    - PMID:39478232
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G31 and G33. Join existing Moorman single-cell data to paired tissue, clinical and genomic metadata
+      and check the site composition of each comparison.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/crc_hta8_htan_2024_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Same study as moorman-2024-mss-crc-metastasis-plasticity. Count it once. The portal reports only
+    28 sequenced samples. Confirm MSI and specimen linkage before subgroup use. Verify dataset reuse rights
+    separately from the publication.
+- id: crc-orion-2024
+  name: Colorectal Orion spatial cell densities and genomic profiles (DFCI)
+  category: cancer-genomics
+  species:
+  - human
+  description: The spatial study links a cell-density profile with targeted genomics and clinical fields.
+    MMR_STATUS reports 64 pMMR and ten dMMR patient records. MMR_IHC is present for 72.
+  scale: 74 sample records across 74 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  - cell-density
+  - copy-number
+  - structural-variants
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=crc_orion_2024
+  api: https://www.cbioportal.org/api/studies/crc_orion_2024
+  license: unknown
+  access: open
+  accessions:
+  - crc_orion_2024
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1101/2024.09.24.614701
+    - PMID:39386479
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: G27 and G29. Separate compartment-level cell density from bulk expression and assess how tissue
+      context varies within pMMR tumors.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/crc_orion_2024_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: The portal cites a preprint. pMMR and genomic MSS are distinct labels. Resolve HTAN participant
+    overlap and tissue area before inference. The profile contains derived measures rather than whole-slide
+    images. Verify dataset reuse rights separately from the publication.
+- id: sclc-cancercell-gardner-2017
+  name: Paired chemosensitive and resistant SCLC xenograft exome calls (Gardner et al.)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: Public somatic calls from human small cell lung cancer xenografts. Each of ten portal patient
+    keys links one Primary and one Recurrence specimen. The study description identifies these as paired
+    PDX profiles.
+  scale: 20 sample records across 10 linked patient IDs.
+  modalities:
+  - mutation-calls
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://www.cbioportal.org/study/summary?id=sclc_cancercell_gardner_2017
+  api: https://www.cbioportal.org/api/studies/sclc_cancercell_gardner_2017
+  license: unknown
+  access: open
+  accessions:
+  - sclc_cancercell_gardner_2017
+  provenance:
+    maintainer: cBioPortal for Cancer Genomics
+    key_refs:
+    - 10.1016/j.ccell.2017.01.006
+    - PMID:28196596
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: G30, G31 and G33. Compare within-model changes with human longitudinal cohorts without treating
+      xenograft pairs as patient relapse biopsies.
+  agent_access: Use /samples and /molecular-profiles under the study API. Read /clinical-data with clinicalDataType=SAMPLE
+    and PATIENT separately. Join on studyId and the corresponding ID. Check /api/sample-lists/sclc_cancercell_gardner_2017_all/sample-ids
+    and profile-specific coverage before analysis. Genome build hg19.
+  caveats: Human-derived tumor calls from mouse hosts. The sparse SAMPLE_CLASS field cannot identify all
+    xenografts. Raw dbGaP phs001249 reads require separate authorization. Verify dataset reuse rights separately
+    from the publication.
