@@ -6002,3 +6002,906 @@
   caveats: Small series. Determine tissue source and donor identity before aggregation with other retinal
     collections. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution
     terms.
+- id: gtex-v10-gene-median-tpm
+  name: GTEx v10 median gene expression by tissue and compartment
+  category: healthy-baseline
+  species:
+  - human
+  description: RNASeQC 2.4.2 reports tissue medians for GENCODE v39. The fully checked matrix has 54 standard
+    tissue groups and 14 additional compartment columns, including transverse colon mucosa and muscularis.
+  scale: 59,033 unique versioned gene entries across 68 columns
+  modalities:
+  - bulk-rna-seq
+  - gene-tpm
+  formats:
+  - gct
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv10%2Frna-seq%2FGTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz
+  size_bytes: 8846936
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare normal tissue and compartment medians with the precise RNA feature under review. Link the
+      X and Y annotations for LINC03112 by full identifier.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: Several columns are cell lines or tissue fractions. A median can hide rare expression. Preserve
+    pseudoautosomal identifiers and check tissue spelling across releases. GTEx v10 and v11 reuse samples.
+    Check GTEx terms before commercial use or redistribution.
+- id: gtex-v10-gene-counts
+  name: GTEx v10 gene read counts
+  category: healthy-baseline
+  species:
+  - human
+  description: The RNASeQC 2.4.2 gene count file uses GENCODE v39. The 19,788-column header includes both
+    standard tissue and laser capture samples.
+  scale: 59,033 declared rows and 19,788 checked sample columns
+  modalities:
+  - bulk-rna-seq
+  - gene-counts
+  formats:
+  - gct
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv10%2Frna-seq%2FGTEx_Analysis_v10_RNASeQCv2.4.2_gene_reads.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_reads.gct.gz
+  size_bytes: 941668791
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_RNASeQCv2.4.2_gene_reads.gct.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Audit how sample inclusion and gene annotation change the tissue background used for colorectal
+      and lung analyses.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: Gene counts are sensitive to library depth. Several tissues can come from one donor. Confirm
+    the release-specific denominator and keep restricted genotypes separate. GTEx v10 and v11 reuse samples.
+    Check GTEx terms before commercial use or redistribution.
+- id: gtex-v10-gene-tpm
+  name: GTEx v10 sample-level gene TPM outside the microdissection pilot
+  category: healthy-baseline
+  species:
+  - human
+  description: The RNASeQC 2.4.2 matrix contains expression per RNA sample using GENCODE v39. The 19,616
+    sample labels exclude the 172 laser capture labels. The sample set is narrower than the v10 read count
+    matrix.
+  scale: 59,033 declared rows and 19,616 checked sample columns
+  modalities:
+  - bulk-rna-seq
+  - gene-tpm
+  formats:
+  - gct
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv10%2Frna-seq%2FGTEx_Analysis_v10_RNASeQCv2.4.2_gene_tpm.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_tpm.gct.gz
+  size_bytes: 2256625137
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_RNASeQCv2.4.2_gene_tpm.gct.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use sample distributions to inspect tissue variability hidden by a single median. Preserve donor
+      structure in any permitted analysis.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: Sample counts exceed donor counts. Bulk RNA alone cannot localize a signal to a cell type or
+    confirm protein expression. GTEx v10 and v11 reuse samples. Check GTEx terms before commercial use or
+    redistribution.
+- id: gtex-v10-laser-capture
+  name: GTEx v10 laser capture microdissection pilot
+  category: healthy-baseline
+  species:
+  - human
+  description: The RNASeQC 2.4.2 release separates tissue compartments for a pilot of 172 sample labels.
+    The TPM file uses GENCODE v39. The corresponding count columns appear in the combined v10 matrix.
+  scale: 59,033 verified rows and 172 sample columns per GCT
+  modalities:
+  - bulk-rna-seq
+  - gene-tpm
+  - laser-capture
+  formats:
+  - gct
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv10%2Frna-seq%2FGTEx_Analysis_v10_RNASeQCv2.4.2_gene_tpm_lcm.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_tpm_lcm.gct.gz
+  size_bytes: 21431219
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_RNASeQCv2.4.2_gene_tpm_lcm.gct.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare mucosa, muscularis and other compartment backgrounds before interpreting a signal in bulk
+      colon tissue.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: Each checked pilot GCT declares 174 columns but includes Name and Description in that number.
+    The header and every data row have 172 measurements. Avoid positional joins. GTEx v10 and v11 reuse
+    samples. Check GTEx terms before commercial use or redistribution.
+- id: gtex-v10-transcript-abundance
+  name: GTEx v10 RSEM transcript abundance and expected counts
+  category: healthy-baseline
+  species:
+  - human
+  description: RSEM v1.3.3 supplies distinct TPM and expected-count tables for GENCODE v39. Both headers
+    contain 19,788 unique RNA sample labels.
+  scale: Two matrices with 19,788 verified sample columns each
+  modalities:
+  - bulk-rna-seq
+  - transcript-tpm
+  - transcript-counts
+  formats:
+  - txt
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv10%2Frna-seq%2FGTEx_Analysis_v10_RSEMv1.3.3_transcripts_tpm.txt.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RSEMv1.3.3_transcripts_tpm.txt.gz
+  size_bytes: 10225076803
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_RSEMv1.3.3_transcripts_tpm.txt.gz
+  - GTEx_Analysis_v10_RSEMv1.3.3_transcripts_expected_count.txt.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether a proposed RNA feature can be distinguished by the transcript models supplied with
+      the relevant release.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: Expected counts are estimated. An abundance estimate cannot on its own verify a particular splice
+    junction, RNA editing event or translation product. GTEx v10 and v11 reuse samples. Check GTEx terms
+    before commercial use or redistribution.
+- id: gtex-v10-exon-reads
+  name: GTEx v10 exon-level read counts
+  category: healthy-baseline
+  species:
+  - human
+  description: The GTEx Consortium distributes exon read counts from RNASeQC 2.4.2. The GENCODE v39 matrix
+    is released in Parquet format.
+  scale: 21,221,630,813 bytes in one Parquet object
+  modalities:
+  - bulk-rna-seq
+  - exon-counts
+  formats:
+  - parquet
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv10%2Frna-seq%2FGTEx_Analysis_v10_RNASeQCv2.4.2_exon_reads.parquet
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_exon_reads.parquet
+  size_bytes: 21221630813
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_RNASeQCv2.4.2_exon_reads.parquet
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check exon coverage separately from whole-gene medians when comparing alternative RNA annotations
+      in normal tissues.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: Object size and Parquet prefix checked. Resolve exon coordinates and version before comparison.
+    Overlapping exons may share reads. GTEx v10 and v11 reuse samples. Check GTEx terms before commercial
+    use or redistribution.
+- id: gtex-v10-junctions
+  name: GTEx v10 exon junction counts
+  category: healthy-baseline
+  species:
+  - human
+  description: The STAR 2.7.10a matrix reports exon junction counts across adult tissue samples. Its header
+    contains both standard and microdissected RNA labels.
+  scale: 392,955 declared rows and 19,788 checked sample columns
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  formats:
+  - gct
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv10%2Frna-seq%2FGTEx_Analysis_v10_STARv2.7.10a_junctions.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_STARv2.7.10a_junctions.gct.gz
+  size_bytes: 4131304702
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_STARv2.7.10a_junctions.gct.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check tissue background for junction-level hypotheses, including the public LINC03112 and MITD1
+      conjectures. Review coordinates against the same annotation release.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: A junction count alone cannot establish a complete isoform, RNA excision, coding potential or
+    a displayed peptide. Different STAR releases and annotations affect the junction set. GTEx v10 and v11
+    reuse samples. Check GTEx terms before commercial use or redistribution.
+- id: gtex-v10-small-rna
+  name: GTEx v10 small RNA-seq read counts and microRNA TPM
+  category: healthy-baseline
+  species:
+  - human
+  description: The March 2026 files provide small RNA counts and a separate normalized microRNA TPM table.
+    Their sample headers agree on all 16,760 labels.
+  scale: 16,760 verified sample columns per file
+  modalities:
+  - small-rna-seq
+  - mirna-expression
+  formats:
+  - txt
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv10%2Fsmall-RNA%2FGTEx_Analysis_v10_miRNA_TPM_2026_03_29.txt.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v10/small-RNA/GTEx_Analysis_v10_miRNA_TPM_2026_03_29.txt.gz
+  size_bytes: 160470635
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_miRNA_TPM_2026_03_29.txt.gz
+  - GTEx_Analysis_v10_smallRNA_gene_reads_2026_03_29.txt.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use an assay designed for small RNAs to interpret tissue patterns alongside the independently cataloged
+      tumor microRNA series.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: The TPM matrix covers microRNAs only. None of the complete small RNA library labels match the
+    19,788 standard RNA labels verbatim. Confirm links with official sample metadata. GTEx v10 and v11 reuse
+    samples. Check GTEx terms before commercial use or redistribution.
+- id: gtex-v10-small-rna-eqtl
+  name: GTEx v10 small RNA expression associations
+  category: healthy-baseline
+  species:
+  - human
+  description: The file contains significant small RNA expression associations from the adult GTEx project.
+    The first archive entry identifies the v10 small RNA eQTL release.
+  scale: 155,688,202 bytes in one archive
+  modalities:
+  - small-rna-seq
+  - eqtl
+  formats:
+  - tar
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-qtl%2Fv10%2Fsmall-RNA%2FGTEx_Analysis_v10_smallRNA_eQTL.tar
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/small-RNA/GTEx_Analysis_v10_smallRNA_eQTL.tar
+  size_bytes: 155688202
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_smallRNA_eQTL.tar
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Distinguish population-associated expression variation from a disease-specific tissue signal.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: The .tar download has gzip framing. Significant associations are a selected subset. Check genotype
+    and phenotype units before comparing results. GTEx v10 and v11 reuse samples. Check GTEx terms before
+    commercial use or redistribution.
+- id: gtex-v10-eqtl-associations
+  name: GTEx v10 expression associations and fine mapping
+  category: healthy-baseline
+  species:
+  - human
+  description: This release reports tissue-specific QTL results for gene expression. The companion SuSiE
+    summary archive contains fine-mapping results for the same analysis family.
+  scale: Two archives with 2,735,516,838 listed bytes
+  modalities:
+  - eqtl
+  - fine-mapping
+  formats:
+  - tar
+  - parquet
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-qtl%2Fv10%2Fsingle-tissue-cis-qtl%2FGTEx_Analysis_v10_eQTL.tar
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/single-tissue-cis-qtl/GTEx_Analysis_v10_eQTL.tar
+  size_bytes: 2735516838
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_eQTL.tar
+  - GTEx_v10_SuSiE_eQTL.tar
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use healthy tissue context to assess genetically associated expression differences before attributing
+      changes to cancer.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: The main .tar file uses gzip framing. Fine mapping reuses the association evidence. It does not
+    add independent donors or establish causality. Match tissue, build and phenotype definition. GTEx v10
+    and v11 reuse samples. Check GTEx terms before commercial use or redistribution.
+- id: gtex-v10-sqtl-associations
+  name: GTEx v10 splicing associations and fine mapping
+  category: healthy-baseline
+  species:
+  - human
+  description: This release reports tissue-specific QTL results for splice usage. The companion SuSiE summary
+    archive contains fine-mapping results for the same analysis family.
+  scale: Two archives with 2,128,589,296 listed bytes
+  modalities:
+  - sqtl
+  - fine-mapping
+  formats:
+  - tar
+  - parquet
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-qtl%2Fv10%2Fsingle-tissue-cis-qtl%2FGTEx_Analysis_v10_sQTL.tar
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/single-tissue-cis-qtl/GTEx_Analysis_v10_sQTL.tar
+  size_bytes: 2128589296
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_sQTL.tar
+  - GTEx_v10_SuSiE_sQTL.tar
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use healthy tissue context to identify ordinary inherited variation in splice usage before attributing
+      changes to cancer.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: The main .tar file uses gzip framing. Fine mapping reuses the association evidence. It does not
+    add independent donors or establish causality. Match tissue, build and phenotype definition. GTEx v10
+    and v11 reuse samples. Check GTEx terms before commercial use or redistribution.
+- id: gtex-v10-apaqtl-associations
+  name: GTEx v10 alternative polyadenylation associations and fine mapping
+  category: healthy-baseline
+  species:
+  - human
+  description: This release reports tissue-specific QTL results for alternative polyadenylation. The companion
+    SuSiE summary archive contains fine-mapping results for the same analysis family.
+  scale: Two archives with 460,285,250 listed bytes
+  modalities:
+  - apaqtl
+  - fine-mapping
+  formats:
+  - tar
+  - parquet
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-qtl%2Fv10%2Fsingle-tissue-cis-qtl%2FGTEx_Analysis_v10_apaQTL.tar
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/single-tissue-cis-qtl/GTEx_Analysis_v10_apaQTL.tar
+  size_bytes: 460285250
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v10_apaQTL.tar
+  - GTEx_v10_SuSiE_apaQTL.tar
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v10
+    annotation: GENCODE v39
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use healthy tissue context to assess population variation in transcript ends before attributing
+      changes to cancer.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: The main .tar file uses gzip framing. Fine mapping reuses the association evidence. It does not
+    add independent donors or establish causality. Match tissue, build and phenotype definition. GTEx v10
+    and v11 reuse samples. Check GTEx terms before commercial use or redistribution.
+- id: gtex-v11-gene-median-tpm
+  name: GTEx v11 median gene expression by tissue and compartment
+  category: healthy-baseline
+  species:
+  - human
+  description: RNASeQC 2.4.3 reports tissue medians for GENCODE v47. The fully checked matrix has 54 standard
+    tissue groups and 14 additional compartment columns, including transverse colon mucosa and muscularis.
+  scale: 74,628 unique versioned gene entries across 68 columns
+  modalities:
+  - bulk-rna-seq
+  - gene-tpm
+  formats:
+  - gct
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv11%2Frna-seq%2FGTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_gene_median_tpm.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v11/rna-seq/GTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_gene_median_tpm.gct.gz
+  size_bytes: 10129906
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_gene_median_tpm.gct.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare normal tissue and compartment medians with the precise RNA feature under review. Link the
+      X and Y annotations for LINC03112 by full identifier.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: Several columns are cell lines or tissue fractions. A median can hide rare expression. Preserve
+    pseudoautosomal identifiers and check tissue spelling across releases. GTEx v10 and v11 reuse samples.
+    Check GTEx terms before commercial use or redistribution.
+- id: gtex-v11-gene-counts
+  name: GTEx v11 gene read counts
+  category: healthy-baseline
+  species:
+  - human
+  description: The RNASeQC 2.4.3 gene count file uses GENCODE v47. The May 2026 count revision excludes
+    the 172 laser capture columns and has a Parquet companion.
+  scale: 74,628 declared rows and 19,616 checked sample columns
+  modalities:
+  - bulk-rna-seq
+  - gene-counts
+  formats:
+  - gct
+  - gzip
+  - parquet
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv11%2Frna-seq%2FGTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_reads.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v11/rna-seq/GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_reads.gct.gz
+  size_bytes: 3169546098
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_reads.gct.gz
+  - GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_reads.parquet
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Audit how sample inclusion and gene annotation change the tissue background used for colorectal
+      and lung analyses.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: Gene counts are sensitive to library depth. Several tissues can come from one donor. Confirm
+    the release-specific denominator and keep restricted genotypes separate. GTEx v10 and v11 reuse samples.
+    Check GTEx terms before commercial use or redistribution.
+- id: gtex-v11-gene-tpm
+  name: GTEx v11 sample-level gene TPM outside the microdissection pilot
+  category: healthy-baseline
+  species:
+  - human
+  description: The RNASeQC 2.4.3 matrix contains expression per RNA sample using GENCODE v47. The 19,616
+    sample labels exclude the 172 laser capture labels. The May 2026 revision also has a Parquet export.
+  scale: 74,628 declared rows and 19,616 checked sample columns
+  modalities:
+  - bulk-rna-seq
+  - gene-tpm
+  formats:
+  - gct
+  - gzip
+  - parquet
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv11%2Frna-seq%2FGTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_tpm.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v11/rna-seq/GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_tpm.gct.gz
+  size_bytes: 6870531867
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_tpm.gct.gz
+  - GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_tpm.parquet
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use sample distributions to inspect tissue variability hidden by a single median. Preserve donor
+      structure in any permitted analysis.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: Sample counts exceed donor counts. Bulk RNA alone cannot localize a signal to a cell type or
+    confirm protein expression. GTEx v10 and v11 reuse samples. Check GTEx terms before commercial use or
+    redistribution.
+- id: gtex-v11-laser-capture
+  name: GTEx v11 laser capture microdissection pilot
+  category: healthy-baseline
+  species:
+  - human
+  description: The RNASeQC 2.4.3 release separates tissue compartments for a pilot of 172 sample labels.
+    The May 2026 revision provides TPM and read counts in GCT and Parquet.
+  scale: 74,628 verified rows and 172 sample columns per GCT
+  modalities:
+  - bulk-rna-seq
+  - gene-tpm
+  - laser-capture
+  - gene-counts
+  formats:
+  - gct
+  - gzip
+  - parquet
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv11%2Frna-seq%2FGTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_tpm_lcm.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v11/rna-seq/GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_tpm_lcm.gct.gz
+  size_bytes: 106125327
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_tpm_lcm.gct.gz
+  - GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_reads_lcm.gct.gz
+  - GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_reads_lcm.parquet
+  - GTEx_Analysis_2026-05-19_v11_RNASeQCv2.4.3_gene_tpm_lcm.parquet
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare mucosa, muscularis and other compartment backgrounds before interpreting a signal in bulk
+      colon tissue.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: Each checked pilot GCT declares 174 columns but includes Name and Description in that number.
+    The header and every data row have 172 measurements. Avoid positional joins. GTEx v10 and v11 reuse
+    samples. Check GTEx terms before commercial use or redistribution.
+- id: gtex-v11-transcript-abundance
+  name: GTEx v11 RSEM transcript abundance and expected counts
+  category: healthy-baseline
+  species:
+  - human
+  description: RSEM v1.3.3 supplies distinct TPM and expected-count tables for GENCODE v47. Both headers
+    contain 19,788 unique RNA sample labels.
+  scale: Two matrices with 19,788 verified sample columns each
+  modalities:
+  - bulk-rna-seq
+  - transcript-tpm
+  - transcript-counts
+  formats:
+  - txt
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv11%2Frna-seq%2FGTEx_Analysis_2025-08-22_v11_RSEMv1.3.3_transcripts_tpm.txt.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v11/rna-seq/GTEx_Analysis_2025-08-22_v11_RSEMv1.3.3_transcripts_tpm.txt.gz
+  size_bytes: 12157124193
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_2025-08-22_v11_RSEMv1.3.3_transcripts_tpm.txt.gz
+  - GTEx_Analysis_2025-08-22_v11_RSEMv1.3.3_transcripts_expected_count.txt.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether a proposed RNA feature can be distinguished by the transcript models supplied with
+      the relevant release.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: Expected counts are estimated. An abundance estimate cannot on its own verify a particular splice
+    junction, RNA editing event or translation product. GTEx v10 and v11 reuse samples. Check GTEx terms
+    before commercial use or redistribution.
+- id: gtex-v11-exon-reads
+  name: GTEx v11 exon-level read counts
+  category: healthy-baseline
+  species:
+  - human
+  description: The GTEx Consortium distributes exon read counts from RNASeQC 2.4.3. The GENCODE v47 matrix
+    is released in Parquet format.
+  scale: 21,849,125,411 bytes in one Parquet object
+  modalities:
+  - bulk-rna-seq
+  - exon-counts
+  formats:
+  - parquet
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv11%2Frna-seq%2FGTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_exon_reads.parquet
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v11/rna-seq/GTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_exon_reads.parquet
+  size_bytes: 21849125411
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_exon_reads.parquet
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check exon coverage separately from whole-gene medians when comparing alternative RNA annotations
+      in normal tissues.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: Object size and Parquet prefix checked. Resolve exon coordinates and version before comparison.
+    Overlapping exons may share reads. GTEx v10 and v11 reuse samples. Check GTEx terms before commercial
+    use or redistribution.
+- id: gtex-v11-junctions
+  name: GTEx v11 exon junction counts
+  category: healthy-baseline
+  species:
+  - human
+  description: The STAR 2.7.11b matrix reports exon junction counts across adult tissue samples. Its header
+    contains both standard and microdissected RNA labels.
+  scale: 523,817 declared rows and 19,788 checked sample columns
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  formats:
+  - gct
+  - gzip
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-gex%2Fv11%2Frna-seq%2FGTEx_Analysis_2025-08-22_v11_STARv2.7.11b_junctions.gct.gz
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v11/rna-seq/GTEx_Analysis_2025-08-22_v11_STARv2.7.11b_junctions.gct.gz
+  size_bytes: 4329808666
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_2025-08-22_v11_STARv2.7.11b_junctions.gct.gz
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check tissue background for junction-level hypotheses, including the public LINC03112 and MITD1
+      conjectures. Review coordinates against the same annotation release.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum.
+  caveats: A junction count alone cannot establish a complete isoform, RNA excision, coding potential or
+    a displayed peptide. Different STAR releases and annotations affect the junction set. GTEx v10 and v11
+    reuse samples. Check GTEx terms before commercial use or redistribution.
+- id: gtex-v11-eqtl-associations
+  name: GTEx v11 expression associations and fine mapping
+  category: healthy-baseline
+  species:
+  - human
+  description: This release reports tissue-specific QTL results for gene expression. The companion SuSiE
+    summary archive contains fine-mapping results for the same analysis family.
+  scale: Two archives with 3,471,093,760 listed bytes
+  modalities:
+  - eqtl
+  - fine-mapping
+  formats:
+  - tar
+  - parquet
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-qtl%2Fv11%2Fsingle-tissue-cis-qtl%2FGTEx_Analysis_v11_eQTL.tar
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-qtl/v11/single-tissue-cis-qtl/GTEx_Analysis_v11_eQTL.tar
+  size_bytes: 3471093760
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v11_eQTL.tar
+  - GTEx_Analysis_v11_eQTL_SuSiE.tar
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use healthy tissue context to assess genetically associated expression differences before attributing
+      changes to cancer.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: Fine mapping reuses the association evidence. It does not add independent donors or establish
+    causality. Match tissue, build and phenotype definition. GTEx v10 and v11 reuse samples. Check GTEx
+    terms before commercial use or redistribution.
+- id: gtex-v11-sqtl-associations
+  name: GTEx v11 splicing associations and fine mapping
+  category: healthy-baseline
+  species:
+  - human
+  description: This release reports tissue-specific QTL results for splice usage. The companion SuSiE summary
+    archive contains fine-mapping results for the same analysis family.
+  scale: Two archives with 2,745,323,520 listed bytes
+  modalities:
+  - sqtl
+  - fine-mapping
+  formats:
+  - tar
+  - parquet
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-qtl%2Fv11%2Fsingle-tissue-cis-qtl%2FGTEx_Analysis_v11_sQTL.tar
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-qtl/v11/single-tissue-cis-qtl/GTEx_Analysis_v11_sQTL.tar
+  size_bytes: 2745323520
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v11_sQTL.tar
+  - GTEx_Analysis_v11_sQTL_SuSiE.tar
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use healthy tissue context to identify ordinary inherited variation in splice usage before attributing
+      changes to cancer.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: Fine mapping reuses the association evidence. It does not add independent donors or establish
+    causality. Match tissue, build and phenotype definition. GTEx v10 and v11 reuse samples. Check GTEx
+    terms before commercial use or redistribution.
+- id: gtex-v11-apaqtl-associations
+  name: GTEx v11 alternative polyadenylation associations and fine mapping
+  category: healthy-baseline
+  species:
+  - human
+  description: This release reports tissue-specific QTL results for alternative polyadenylation. The companion
+    SuSiE summary archive contains fine-mapping results for the same analysis family.
+  scale: Two archives with 506,726,400 listed bytes
+  modalities:
+  - apaqtl
+  - fine-mapping
+  formats:
+  - tar
+  - parquet
+  landing_url: https://storage.googleapis.com/storage/v1/b/adult-gtex/o/bulk-qtl%2Fv11%2Fsingle-tissue-cis-qtl%2FGTEx_Analysis_v11_apaQTL.tar
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-qtl/v11/single-tissue-cis-qtl/GTEx_Analysis_v11_apaQTL.tar
+  size_bytes: 506726400
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions:
+  - GTEx_Analysis_v11_apaQTL.tar
+  - GTEx_Analysis_v11_apaQTL_SuSiE.tar
+  provenance:
+    maintainer: GTEx Consortium via the Broad Institute GTEx Portal
+    key_refs:
+    - 10.1126/science.aaz1776
+    verified_on: '2026-12-28'
+    release: v11
+    annotation: GENCODE v47
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use healthy tissue context to assess population variation in transcript ends before attributing
+      changes to cancer.
+  agent_access: Check the public object metadata and generation, then fetch the listed object and verify
+    the provider checksum. The companion release files are listed in gtex-files.tsv.
+  caveats: Fine mapping reuses the association evidence. It does not add independent donors or establish
+    causality. Match tissue, build and phenotype definition. GTEx v10 and v11 reuse samples. Check GTEx
+    terms before commercial use or redistribution.
