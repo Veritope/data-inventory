@@ -33432,3 +33432,170 @@
   caveats: Cohort overlap with Csende et al. 2025 is plausible given the shared investigators and surgical
     design. These surgical data are spatial. They provide no treatment interval. Public access to article
     text does not establish dataset redistribution rights, so the license is unknown.
+- id: hpa-v26-cancer-ihc
+  name: Human Protein Atlas v26.0 cancer staining counts by tumor type
+  category: cancer-genomics
+  species:
+  - human
+  description: Immunohistochemistry counts in four staining categories for 13,277 genes across 20 cancer
+    labels. All colorectal rows include five to twelve scored patients per gene.
+  scale: 265,538 gene and cancer combinations
+  modalities:
+  - immunohistochemistry
+  - protein-expression
+  formats:
+  - zip
+  - tsv
+  landing_url: https://www.proteinatlas.org/humanproteome/cancer/data#hpa_cancer_types_ihc
+  download_url: https://www.proteinatlas.org/download/tsv/cancer_data.tsv.zip
+  size_bytes: 1498637
+  license: CC BY 4.0
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  accessions:
+  - HPA v26.0:cancer_data.tsv.zip
+  - HPA v26.0:cancer_cancers.tsv.zip
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.aan2507
+    - PMID:28818916
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 compare staining coverage with normal colorectal tissues. Retain the number scored for each
+      protein.
+  agent_access: Direct ZIP containing cancer_data.tsv. Preserve the original headers and Ensembl identifiers
+    where provided. Companion files are linked in the same data section. Cite the Human Protein Atlas, the
+    study and the specific file URL.
+  caveats: The lung category does not distinguish SCLC. The colorectal label does not give MSI status. Patients
+    can recur across markers. Counts alone are insufficient for patient-level coexpression.
+- id: hpa-v26-cptac-contrasts
+  name: Human Protein Atlas v26.0 CPTAC protein abundance contrasts
+  category: cancer-genomics
+  species:
+  - human
+  description: The HPA download gives a tumor category, gene identifier and name, adjusted p-value and log
+    fold change. The 7,215 Colon AC rows correspond to a colon adenocarcinoma resource listed as PDC000116.
+  scale: 109,388 rows, 13,781 genes and 11 cancer categories
+  modalities:
+  - mass-spectrometry
+  - protein-expression
+  formats:
+  - zip
+  - tsv
+  landing_url: https://www.proteinatlas.org/humanproteome/cancer/data#cptac_cancer_types_ms
+  download_url: https://www.proteinatlas.org/download/tsv/cancer_cptac.tsv.zip
+  size_bytes: 1560503
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  accessions:
+  - HPA v26.0:cancer_cptac.tsv.zip
+  - HPA v26.0:cancer_cptac_cancers.tsv.zip
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.aan2507
+    - PMID:28818916
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 check which colorectal gene-level findings have quantitative protein measurements and explicit
+      statistical summaries.
+  agent_access: Direct ZIP containing cancer_cptac.tsv. Preserve the original headers and Ensembl identifiers
+    where provided. Companion files are linked in the same data section. Cite the Human Protein Atlas, the
+    study and the specific file URL. Check external source conditions separately before reuse.
+  caveats: The HPA methods describe unpaired CPTAC comparisons. No individual tumor-to-normal pairing is
+    available here. The lung adenocarcinoma and squamous groups do not represent SCLC. Link to PDC000116
+    before counting studies. Confirm PDC terms.
+- id: hpa-v26-prognostic-tables
+  name: Human Protein Atlas v26.0 cancer survival association categories
+  category: cancer-genomics
+  species:
+  - human
+  description: Gene-level association fields and companion cohort metadata for 21 TCGA and ten validation
+    groups, including colon and rectal adenocarcinoma.
+  scale: 610,303 rows, 19,973 gene IDs and 31 source-specific categories
+  modalities:
+  - bulk-rna-seq
+  - survival-association
+  formats:
+  - zip
+  - tsv
+  landing_url: https://www.proteinatlas.org/humanproteome/cancer/data#survival_analysis_cancer_types
+  download_url: https://www.proteinatlas.org/download/tsv/cancer_prognostic_data.tsv.zip
+  size_bytes: 4397795
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  accessions:
+  - HPA v26.0:cancer_prognostic_data.tsv.zip
+  - HPA v26.0:cancer_rna_tcga_cancers.tsv.zip
+  - HPA v26.0:cancer_rna_validation_cancers.tsv.zip
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.aan2507
+    - PMID:28818916
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 track external validation availability without mixing discovery and validation sources.
+  agent_access: Direct ZIP containing cancer_prognostic_data.tsv. Preserve the original headers and Ensembl
+    identifiers where provided. Companion files are linked in the same data section. Cite the Human Protein
+    Atlas, the study and the specific file URL. Check external source conditions separately before reuse.
+  caveats: The table is sparse across reported categories. A blank field is not a zero p-value. These are
+    published associations with no patient-level survival times or confirmation of MSS. Check TCGA and validation
+    cohort terms.
+- id: hpa-v26-cell-line-reference
+  name: Human Protein Atlas v26.0 cell-line identities and cancer group summaries
+  category: cancer-genomics
+  species:
+  - human
+  description: The model roster includes 1,206 cell lines, 1,132 labeled cancer, including 57 labeled SCLC
+    and 63 with colorectal cancer. Four companion tables cover disease-group RNA summaries, group names,
+    pathway results and comparisons to TCGA.
+  scale: 1,206 model rows, 1,202 distinct nonempty Cellosaurus IDs and 30 RNA groups
+  modalities:
+  - cell-lines
+  - model-provenance
+  - bulk-rna-seq
+  formats:
+  - zip
+  - tsv
+  landing_url: https://www.proteinatlas.org/humanproteome/cell+line/data#cell_lines
+  download_url: https://www.proteinatlas.org/download/tsv/rna_cell_lines.tsv.zip
+  size_bytes: 5555334
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  accessions:
+  - HPA v26.0:rna_cell_lines.tsv.zip
+  - HPA v26.0:rna_cell_line_cancer.tsv.zip
+  - HPA v26.0:rna_cell_line_cancer_cancers.tsv.zip
+  - HPA v26.0:cell_line_analysis_data.tsv.zip
+  - HPA v26.0:rna_cell_line_tcga_comparison.tsv.zip
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1038/s41467-023-41132-w
+    - PMID:37669926
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 and EP-003 compare model identity, classification changes and overlap with DepMap.
+  agent_access: Direct ZIP containing rna_cell_lines.tsv. Preserve the original headers and Ensembl identifiers
+    where provided. Companion files are linked in the same data section. Cite the Human Protein Atlas, the
+    study and the specific file URL. Check external source conditions separately before reuse.
+  caveats: Of the 57 SCLC labels, 55 match DepMap 24Q4 by exact Cellosaurus ID. Five matches have a different
+    diagnosis there. HPA methods describe integration of CCLE and HPA data. The listed input counts do not
+    explain the full roster. Check CCLE, TCGA and analysis resource rights separately.
