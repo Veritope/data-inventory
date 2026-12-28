@@ -27395,6 +27395,8 @@
   formats:
   - thermo-raw
   - json
+  - tsv
+  - zip
   landing_url: https://pdc.cancer.gov/pdc/study/PDC000412
   api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000412%22%2Cdata_category%3A%22Raw+Mass+Spectra%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
   size_bytes: 354435020200
@@ -27413,11 +27415,14 @@
     - design
     why: Challenge the tissue specificity of human colorectal and lung cancer molecular findings and identify
       cross-platform confounding.
-  agent_access: Use filesPerStudy for Raw Mass Spectra and signed public file links. Retrieve biospecimenPerStudy
-    separately and distinguish cases, tissue sources and acquisition runs.
-  caveats: Matched DIA discovery challenge, with 110 tumor and 85 adjacent-tissue records. No site assembly
-    table was returned by the category query. Reconcile with PDC000411 and remove any case overlap with the
-    earlier PDC000128 cohort. Linked genomic access and reuse terms are separate.
+  agent_access: Use filesPerStudy with Raw Mass Spectra for the raw files or Publication Supplementary Material
+    for processed data. The latter lists Supplementary_Processed_Proteomic_Data_for_PMID-36563681.zip (76,630,237
+    bytes). Check its MD5 before reading CPTAC_ccRCC_phosphoproteome_DIA_site.tsv and match against biospecimenPerStudy.
+  caveats: The 110 primary tumor records include 85 matched normal controls. Resolve the exact RefSeq version
+    before assigning current protein positions. The site table omits version suffixes and uses historical coordinates
+    for some genes. Exclude compound sites from single-residue inference. PDC000411, PDC000412 and PDC000413
+    share the same processed archive. Count each individual only once. The raw-file volume is reported here.
+    Check access and reuse conditions separately for other layers.
 - id: pdc000411-cptac-ccrcc-confirmatory-study-dia-proteome
   name: PDC000411 — CPTAC CCRCC Confirmatory Study - DIA Proteome
   category: cancer-genomics
@@ -27432,6 +27437,8 @@
   formats:
   - thermo-raw
   - json
+  - tsv
+  - zip
   landing_url: https://pdc.cancer.gov/pdc/study/PDC000411
   api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000411%22%2Cdata_category%3A%22Raw+Mass+Spectra%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
   size_bytes: 376762672474
@@ -27450,11 +27457,13 @@
     - design
     why: Challenge the tissue specificity of human colorectal and lung cancer molecular findings and identify
       cross-platform confounding.
-  agent_access: Use filesPerStudy for Raw Mass Spectra and signed public file links. Retrieve biospecimenPerStudy
-    separately and distinguish cases, tissue sources and acquisition runs.
-  caveats: A parent-abundance comparator for the DIA phosphoproteome in PDC000412. Exact metadata describe
-    85 tumor and adjacent-tissue pairs. Treat the two layers as one cohort. Linked genomic access and reuse
-    terms are separate.
+  agent_access: Use filesPerStudy with Raw Mass Spectra for the raw files or Publication Supplementary Material
+    for processed data. The latter lists Supplementary_Processed_Proteomic_Data_for_PMID-36563681.zip (76,630,237
+    bytes). Check its MD5 before reading CPTAC_ccRCC_global_proteome_DIA.tsv and match against biospecimenPerStudy.
+  caveats: The global DIA table contains discovery material and a repeated column label. Confirm uniqueness
+    and membership with both biospecimen manifests. The confirmatory DIA series has 85 paired cases. PDC000411,
+    PDC000412 and PDC000413 share the same processed archive. Count each individual only once. The raw-file
+    volume is reported here. Check access and reuse conditions separately for other layers.
 - id: pdc000465-cptac-non-ccrcc-study-phosphoproteome
   name: PDC000465 — CPTAC non-ccRCC Study - Phosphoproteome
   category: cancer-genomics
@@ -27584,6 +27593,8 @@
   formats:
   - thermo-raw
   - json
+  - tsv
+  - zip
   landing_url: https://pdc.cancer.gov/pdc/study/PDC000413
   api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000413%22%2Cdata_category%3A%22Raw+Mass+Spectra%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
   size_bytes: 258866994816
@@ -27602,11 +27613,14 @@
     - design
     why: Challenge the tissue specificity of human colorectal and lung cancer molecular findings and identify
       cross-platform confounding.
-  agent_access: Use filesPerStudy for Raw Mass Spectra and signed public file links. Retrieve biospecimenPerStudy
-    separately and distinguish cases, tissue sources and acquisition runs.
-  caveats: Intact glycoproteome for the confirmatory cohort. Shares participants with the DIA protein and phosphosite
-    layers PDC000411 and PDC000412. Check exact site, mass and glycoform assignment. Linked genomic access
-    and reuse terms are separate.
+  agent_access: Use filesPerStudy with Raw Mass Spectra for the raw files or Publication Supplementary Material
+    for processed data. The latter lists Supplementary_Processed_Proteomic_Data_for_PMID-36563681.zip (76,630,237
+    bytes). Check its MD5 before reading CPTAC_ccRCC_glycoproteome_DIA_IGP_filtered_MD-MAD_50quant_imputed.tsv
+    and match against biospecimenPerStudy.
+  caveats: The shared ZIP contains an explicitly imputed table. Require an observed-value mask or the underlying
+    spectra to interpret presence, missingness and tissue differences. PDC000411, PDC000412 and PDC000413 share
+    the same processed archive. Count each individual only once. The raw-file volume is reported here. Check
+    access and reuse conditions separately for other layers.
 - id: pdc000466-cptac-non-ccrcc-study-intact-glycoproteome
   name: PDC000466 — CPTAC non-ccRCC Study - Intact Glycoproteome
   category: cancer-genomics
@@ -29437,3 +29451,46 @@
     title matches PMID 32297656. The linked GEO publication is PMID 34376784. Multiple reports need not imply
     independent participants. Check microsatellite status and original reuse terms. Independent redistribution
     rights were not established.
+
+- id: prjna1171785-colorectal-hervominer-sequencing-metadata
+  name: PRJNA1171785 — Colorectal RNA and genome sequencing run metadata for HERVOminer
+  category: cancer-genomics
+  species:
+  - human
+  description: Public run index for the sequencing resource linked to the colorectal HLA study PXD057687. The
+    ENA records list paired-end Illumina NovaSeq 6000 experiments, with tumor and normal tissue distinguished
+    in experiment titles.
+  scale: 62 run and experiment records. RNA-seq has 32 records across 16 sample accessions and WGS has 30 records
+    across 15. Each accession carries tumor and normal labels within a strategy.
+  modalities:
+  - bulk-rna-seq
+  - whole-genome-sequencing
+  - sample-metadata
+  formats:
+  - tsv
+  - xml
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1171785
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1171785&result=read_run&fields=study_accession%2Csecondary_study_accession%2Csample_accession%2Cexperiment_accession%2Crun_accession%2Ctax_id%2Cscientific_name%2Clibrary_strategy%2Clibrary_source%2Clibrary_layout%2Cinstrument_model%2Csample_title%2Cexperiment_title%2Cstudy_title%2Cread_count&format=tsv
+  accessions:
+  - PRJNA1171785
+  - SRP545083
+  license: unknown
+  access: open
+  provenance:
+    maintainer: National Taiwan University / NCBI BioProject and European Nucleotide Archive
+    key_refs:
+    - 10.1038/s41698-026-01370-9
+    - PMID:41851347
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check the denominator and study overlap behind colorectal HLA ligand reports before assigning a discovery
+      or replication cohort.
+  agent_access: The ENA filereport API returns public run metadata in TSV. Use library strategy and experiment
+    titles with the primary report. Human reads and personal attributes are outside this metadata entry.
+  caveats: The source field says GENOMIC for RNA-seq too. The paper describes 15 participants in its integrated
+    example. Sample accessions and experiment counts alone cannot establish donor identity or microsatellite
+    status. RNA abundance cannot establish HLA display or a post-translational modification. Verify permissions
+    independently for any sequence data.

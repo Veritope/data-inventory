@@ -4381,3 +4381,148 @@
     and chem_comp_bond, and use the parent entry for linkage and coordinates.
   caveats: The dictionary describes shared chemistry across species. Human is the scope of the selected structures.
     Its idealized coordinates do not measure a particular biological state.
+
+- id: rcsb-human-fucosylated-core-xray-controls
+  name: Human glycoprotein crystal structures with modeled O6-linked core fucose
+  category: structure
+  species:
+  - human
+  description: This fixed accession search returns a comparison panel of human proteins expressed in human
+    cells. Each X-ray entry contains an Asn-linked first N-acetylglucosamine with a modeled O6–C1 fucose link.
+    The panel includes Fc constant domains and other unrelated human proteins, with one polymer entity per
+    entry.
+  scale: 19 PDB entries spanning 14 UniProt accessions at 1.79–2.75 Å resolution, 41 O6 links across the asymmetric
+    units
+  modalities:
+  - structural-biology
+  - x-ray-crystallography
+  - glycosylation
+  formats:
+  - json
+  - mmcif
+  - gz
+  landing_url: https://www.rcsb.org/search?request=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%222C10%22%2C%222C9A%22%2C%223HG2%22%2C%224AMT%22%2C%224B7I%22%2C%224BYH%22%2C%224C54%22%2C%224HAF%22%2C%224Q7D%22%2C%224WI2%22%2C%224NZD%22%2C%225D4K%22%2C%225FQL%22%2C%225JII%22%2C%225LG1%22%2C%225MX0%22%2C%226D58%22%2C%226HZZ%22%2C%227JIK%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D
+  api: https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%222C10%22%2C%222C9A%22%2C%223HG2%22%2C%224AMT%22%2C%224B7I%22%2C%224BYH%22%2C%224C54%22%2C%224HAF%22%2C%224Q7D%22%2C%224WI2%22%2C%224NZD%22%2C%225D4K%22%2C%225FQL%22%2C%225JII%22%2C%225LG1%22%2C%225MX0%22%2C%226D58%22%2C%226HZZ%22%2C%227JIK%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D
+  license_url: https://www.rcsb.org/pages/policies
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: wwPDB and RCSB PDB, fixed accessions selected for G32
+    key_refs:
+    - 10.1016/j.jmb.2013.10.039
+    - 10.1016/j.jmb.2014.07.006
+    - 10.1016/j.matbio.2017.02.002
+    - 10.1016/j.molimm.2013.03.018
+    - 10.1016/j.molimm.2016.11.021
+    - 10.1016/j.str.2017.04.014
+    - 10.1021/ja306068g
+    - 10.1038/ncomms15786
+    - 10.1038/sj.emboj.7600974
+    - 10.1073/pnas.1310657110
+    - 10.1073/pnas.1818333116
+    - 10.1074/jbc.m109.060145
+    - 10.1107/s0907444905028805
+    - 10.7554/elife.10640
+  accessions:
+  - 2C10
+  - 2C9A
+  - 3HG2
+  - 4AMT
+  - 4B7I
+  - 4BYH
+  - 4C54
+  - 4HAF
+  - 4NZD
+  - 4Q7D
+  - 4WI2
+  - 5D4K
+  - 5FQL
+  - 5JII
+  - 5LG1
+  - 5MX0
+  - 6D58
+  - 6HZZ
+  - 7JIK
+  relevance:
+    programs:
+    - design
+    why: Compare protein clearance around human GlcNAc rings and evaluate how often a comparison with measured
+      core-fucose conformations succeeds at sites with a known modeled fucose.
+  agent_access: The exact ID query in the API returns 19 entries. Obtain https://files.rcsb.org/download/{PDB_ID}.cif.gz
+    per entry, then match _struct_conn and both sugars to the wwPDB validation report before comparing coordinates.
+  caveats: Selected panel with overlapping constructs, protein families and multiple chains from a single crystal.
+    Occupancies, local density and linkage geometry vary. In 4Q7D chain C several fucose atoms have zero occupancy.
+    These archived poses do not identify a tissue glycan or establish steric impossibility.
+- id: rcsb-human-transferrin-ceruloplasmin-glycan-coverage
+  name: Human transferrin and ceruloplasmin X-ray glycosite coverage panel
+  category: structure
+  species:
+  - human
+  description: The fixed query groups native human or human-cell-expressed single-protein X-ray entries. It
+    includes crystals with only sparse carbohydrate coordinates, providing a check on which glycan sites can
+    be examined in the same crystal. 3QYT uses the mature transferrin numbering and a naturally observed I448V
+    sequence difference relative to canonical UniProt P02787.
+  scale: 30 PDB entries, 27 transferrin and three ceruloplasmin. Fifteen Asn-linked GlcNAc rings model the
+    principal literature sites in their asymmetric units.
+  modalities:
+  - structural-biology
+  - x-ray-crystallography
+  - glycosylation
+  formats:
+  - json
+  - mmcif
+  - gz
+  landing_url: https://www.rcsb.org/search?request=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%221KCW%22%2C%2228MR%22%2C%2228MS%22%2C%222HAV%22%2C%222J5W%22%2C%223QYT%22%2C%223V83%22%2C%224ENZ%22%2C%224H0W%22%2C%224X1B%22%2C%224X1D%22%2C%225H52%22%2C%225WTD%22%2C%225X5P%22%2C%225Y6K%22%2C%226CTC%22%2C%226JAS%22%2C%226UJ6%22%2C%227FFM%22%2C%227FFU%22%2C%227Q1L%22%2C%228BRC%22%2C%229H49%22%2C%229H4V%22%2C%229RTB%22%2C%229RTF%22%2C%229RTH%22%2C%229THO%22%2C%229THQ%22%2C%229THR%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D
+  api: https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%221KCW%22%2C%2228MR%22%2C%2228MS%22%2C%222HAV%22%2C%222J5W%22%2C%223QYT%22%2C%223V83%22%2C%224ENZ%22%2C%224H0W%22%2C%224X1B%22%2C%224X1D%22%2C%225H52%22%2C%225WTD%22%2C%225X5P%22%2C%225Y6K%22%2C%226CTC%22%2C%226JAS%22%2C%226UJ6%22%2C%227FFM%22%2C%227FFU%22%2C%227Q1L%22%2C%228BRC%22%2C%229H49%22%2C%229H4V%22%2C%229RTB%22%2C%229RTF%22%2C%229RTH%22%2C%229THO%22%2C%229THQ%22%2C%229THR%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D
+  license_url: https://www.rcsb.org/pages/policies
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: wwPDB and RCSB PDB, fixed accessions selected for G32
+    key_refs:
+    - 10.2210/pdb3QYT/pdb
+    - 10.1002/rcm.1718
+    - 10.1007/s10719-015-9626-2
+    - 10.1093/glycob/cwag013
+  accessions:
+  - 1KCW
+  - 28MR
+  - 28MS
+  - 2HAV
+  - 2J5W
+  - 3QYT
+  - 3V83
+  - 4ENZ
+  - 4H0W
+  - 4X1B
+  - 4X1D
+  - 5H52
+  - 5WTD
+  - 5X5P
+  - 5Y6K
+  - 6CTC
+  - 6JAS
+  - 6UJ6
+  - 7FFM
+  - 7FFU
+  - 7Q1L
+  - 8BRC
+  - 9H49
+  - 9H4V
+  - 9RTB
+  - 9RTF
+  - 9RTH
+  - 9THO
+  - 9THQ
+  - 9THR
+  relevance:
+    programs:
+    - design
+    why: Examine structural and missing-data controls for claims of site-specific differences in human N-glycan
+      core processing.
+  agent_access: Use the exact query in the API. For each ID retrieve https://files.rcsb.org/download/{PDB_ID}.cif.gz
+    and map the deposited sequence to UniProt P02787 or P00450. Verify complete glycan rings and check local
+    validation metrics.
+  caveats: Variants, disordered glycans and shared crystals or templates limit comparisons. Absence of a modeled
+    sugar does not show absence of glycosylation. Only 3QYT had attached first rings on both principal transferrin
+    sites. The reported local map correlations for those two rings were below 0.8.

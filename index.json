@@ -27380,7 +27380,9 @@
     ],
     "formats": [
       "thermo-raw",
-      "json"
+      "json",
+      "tsv",
+      "zip"
     ],
     "landing_url": "https://pdc.cancer.gov/pdc/study/PDC000411",
     "api": "https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000411%22%2Cdata_category%3A%22Raw+Mass+Spectra%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D",
@@ -27404,8 +27406,8 @@
       ],
       "why": "Challenge the tissue specificity of human colorectal and lung cancer molecular findings and identify cross-platform confounding."
     },
-    "agent_access": "Use filesPerStudy for Raw Mass Spectra and signed public file links. Retrieve biospecimenPerStudy separately and distinguish cases, tissue sources and acquisition runs.",
-    "caveats": "A parent-abundance comparator for the DIA phosphoproteome in PDC000412. Exact metadata describe 85 tumor and adjacent-tissue pairs. Treat the two layers as one cohort. Linked genomic access and reuse terms are separate.",
+    "agent_access": "Use filesPerStudy with Raw Mass Spectra for the raw files or Publication Supplementary Material for processed data. The latter lists Supplementary_Processed_Proteomic_Data_for_PMID-36563681.zip (76,630,237 bytes). Check its MD5 before reading CPTAC_ccRCC_global_proteome_DIA.tsv and match against biospecimenPerStudy.",
+    "caveats": "The global DIA table contains discovery material and a repeated column label. Confirm uniqueness and membership with both biospecimen manifests. The confirmatory DIA series has 85 paired cases. PDC000411, PDC000412 and PDC000413 share the same processed archive. Count each individual only once. The raw-file volume is reported here. Check access and reuse conditions separately for other layers.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -27432,7 +27434,9 @@
     ],
     "formats": [
       "thermo-raw",
-      "json"
+      "json",
+      "tsv",
+      "zip"
     ],
     "landing_url": "https://pdc.cancer.gov/pdc/study/PDC000412",
     "api": "https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000412%22%2Cdata_category%3A%22Raw+Mass+Spectra%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D",
@@ -27456,8 +27460,8 @@
       ],
       "why": "Challenge the tissue specificity of human colorectal and lung cancer molecular findings and identify cross-platform confounding."
     },
-    "agent_access": "Use filesPerStudy for Raw Mass Spectra and signed public file links. Retrieve biospecimenPerStudy separately and distinguish cases, tissue sources and acquisition runs.",
-    "caveats": "Matched DIA discovery challenge, with 110 tumor and 85 adjacent-tissue records. No site assembly table was returned by the category query. Reconcile with PDC000411 and remove any case overlap with the earlier PDC000128 cohort. Linked genomic access and reuse terms are separate.",
+    "agent_access": "Use filesPerStudy with Raw Mass Spectra for the raw files or Publication Supplementary Material for processed data. The latter lists Supplementary_Processed_Proteomic_Data_for_PMID-36563681.zip (76,630,237 bytes). Check its MD5 before reading CPTAC_ccRCC_phosphoproteome_DIA_site.tsv and match against biospecimenPerStudy.",
+    "caveats": "The 110 primary tumor records include 85 matched normal controls. Resolve the exact RefSeq version before assigning current protein positions. The site table omits version suffixes and uses historical coordinates for some genes. Exclude compound sites from single-residue inference. PDC000411, PDC000412 and PDC000413 share the same processed archive. Count each individual only once. The raw-file volume is reported here. Check access and reuse conditions separately for other layers.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -27484,7 +27488,9 @@
     ],
     "formats": [
       "thermo-raw",
-      "json"
+      "json",
+      "tsv",
+      "zip"
     ],
     "landing_url": "https://pdc.cancer.gov/pdc/study/PDC000413",
     "api": "https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000413%22%2Cdata_category%3A%22Raw+Mass+Spectra%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D",
@@ -27508,8 +27514,8 @@
       ],
       "why": "Challenge the tissue specificity of human colorectal and lung cancer molecular findings and identify cross-platform confounding."
     },
-    "agent_access": "Use filesPerStudy for Raw Mass Spectra and signed public file links. Retrieve biospecimenPerStudy separately and distinguish cases, tissue sources and acquisition runs.",
-    "caveats": "Intact glycoproteome for the confirmatory cohort. Shares participants with the DIA protein and phosphosite layers PDC000411 and PDC000412. Check exact site, mass and glycoform assignment. Linked genomic access and reuse terms are separate.",
+    "agent_access": "Use filesPerStudy with Raw Mass Spectra for the raw files or Publication Supplementary Material for processed data. The latter lists Supplementary_Processed_Proteomic_Data_for_PMID-36563681.zip (76,630,237 bytes). Check its MD5 before reading CPTAC_ccRCC_glycoproteome_DIA_IGP_filtered_MD-MAD_50quant_imputed.tsv and match against biospecimenPerStudy.",
+    "caveats": "The shared ZIP contains an explicitly imputed table. Require an observed-value mask or the underlying spectra to interpret presence, missingness and tissue differences. PDC000411, PDC000412 and PDC000413 share the same processed archive. Count each individual only once. The raw-file volume is reported here. Check access and reuse conditions separately for other layers.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -30345,6 +30351,59 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1154710",
+    "commercial_use": null
+  },
+  {
+    "id": "prjna1171785-colorectal-hervominer-sequencing-metadata",
+    "name": "PRJNA1171785 — Colorectal RNA and genome sequencing run metadata for HERVOminer",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Public run index for the sequencing resource linked to the colorectal HLA study PXD057687. The ENA records list paired-end Illumina NovaSeq 6000 experiments, with tumor and normal tissue distinguished in experiment titles.",
+    "scale": "62 run and experiment records. RNA-seq has 32 records across 16 sample accessions and WGS has 30 records across 15. Each accession carries tumor and normal labels within a strategy.",
+    "modalities": [
+      "bulk-rna-seq",
+      "whole-genome-sequencing",
+      "sample-metadata"
+    ],
+    "formats": [
+      "tsv",
+      "xml"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1171785",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1171785&result=read_run&fields=study_accession%2Csecondary_study_accession%2Csample_accession%2Cexperiment_accession%2Crun_accession%2Ctax_id%2Cscientific_name%2Clibrary_strategy%2Clibrary_source%2Clibrary_layout%2Cinstrument_model%2Csample_title%2Cexperiment_title%2Cstudy_title%2Cread_count&format=tsv",
+    "accessions": [
+      "PRJNA1171785",
+      "SRP545083"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "National Taiwan University / NCBI BioProject and European Nucleotide Archive",
+      "key_refs": [
+        "10.1038/s41698-026-01370-9",
+        "PMID:41851347"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check the denominator and study overlap behind colorectal HLA ligand reports before assigning a discovery or replication cohort."
+    },
+    "agent_access": "The ENA filereport API returns public run metadata in TSV. Use library strategy and experiment titles with the primary report. Human reads and personal attributes are outside this metadata entry.",
+    "caveats": "The source field says GENOMIC for RNA-seq too. The paper describes 15 participants in its integrated example. Sample accessions and experiment counts alone cannot establish donor identity or microsatellite status. RNA abundance cannot establish HLA display or a post-translational modification. Verify permissions independently for any sequence data.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1171785&result=read_run&fields=study_accession%2Csecondary_study_accession%2Csample_accession%2Cexperiment_accession%2Crun_accession%2Ctax_id%2Cscientific_name%2Clibrary_strategy%2Clibrary_source%2Clibrary_layout%2Cinstrument_model%2Csample_title%2Cexperiment_title%2Cstudy_title%2Cread_count&format=tsv",
     "commercial_use": null
   },
   {
@@ -74599,6 +74658,55 @@
     "commercial_use": true
   },
   {
+    "id": "clerc-human-plasma-n-glycosylation-table-2016",
+    "name": "Human plasma protein N-glycosylation, Clerc Table 1",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "A literature compilation of human plasma protein glycosylation with site numbers, annotated glycan species, selective percentage estimates, and source reference numbers. The article uses Oxford glycan notation and UniProt numbering.",
+    "scale": "One published aggregate table with 144 body rows across proteins and sites.",
+    "modalities": [
+      "glycosylation",
+      "glycoproteomics",
+      "protein-annotation"
+    ],
+    "formats": [
+      "xml"
+    ],
+    "landing_url": "https://europepmc.org/articles/PMC4891372",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4891372.1/PMC4891372.1.xml",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license": "CC BY 4.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Clerc and colleagues via PubMed Central",
+      "key_refs": [
+        "10.1007/s10719-015-9626-2",
+        "PMID:26555091"
+      ]
+    },
+    "accessions": [
+      "PMC4891372",
+      "10.1007/s10719-015-9626-2#Tab1"
+    ],
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Check known human site differences in core fucosylation against archived protein geometry."
+    },
+    "agent_access": "Read Table 1 in the article XML. Distinguish the location of the F prefix in Oxford notation, use site-specific rows and retain limitations on rounded and partial coverage. Trace sources to original measurements.",
+    "caveats": "Compiled summaries mix methods and include missing values. An unlisted glycan is not an observed zero. Matched protein coordinates need separate provenance. Attribute the authors, cite CC BY 4.0, and label any adaptation.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4891372.1/PMC4891372.1.xml",
+    "commercial_use": true
+  },
+  {
     "id": "clinicaltrials-gov-v2",
     "name": "ClinicalTrials.gov REST API v2 (NLM/NIH)",
     "category": "reference",
@@ -87465,6 +87573,56 @@
     "commercial_use": null
   },
   {
+    "id": "wada-serum-transferrin-core-fucose-summary-2024",
+    "name": "Serum transferrin core fucose, Wada and Kadoya summary",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "The results describe site-dependent fucosylation in circulating human transferrin and report a group-level ratio for a glycopeptide including Asn630. The article distinguishes core from antennary fucosylation.",
+    "scale": "One published group summary with 68 observations. No individual spectra or underlying records are included in this catalog.",
+    "modalities": [
+      "mass-spectrometry",
+      "glycosylation",
+      "glycoproteomics"
+    ],
+    "formats": [
+      "xml"
+    ],
+    "landing_url": "https://europepmc.org/articles/PMC11604788",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11604788.1/PMC11604788.1.xml",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "license": "CC BY-NC 4.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Wada and Kadoya via PubMed Central",
+      "key_refs": [
+        "10.5702/massspectrometry.A0159",
+        "PMID:39619241",
+        "10.1002/rcm.1718"
+      ]
+    },
+    "accessions": [
+      "PMC11604788",
+      "10.5702/massspectrometry.A0159"
+    ],
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Assess counterevidence to claims of uniform human transferrin fucosylation as a control for interpreting site-specific glycan comparisons."
+    },
+    "agent_access": "Read the reported summary in the results text near Figures 2 and 3. Trace the site-specific structural statement to reference 17. Use only the published summary.",
+    "caveats": "The article describes low total fucosylation at N432 and permits a mixture of linkages there. Its cited primary study reports reducing-terminal core fucosylation specifically at N630. This is a clinical assay paper, not a general-population baseline. Check noncommercial terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11604788.1/PMC11604788.1.xml",
+    "commercial_use": false
+  },
+  {
     "id": "wikipathways",
     "name": "WikiPathways",
     "category": "reference",
@@ -99085,6 +99243,171 @@
       5
     ],
     "ingest_endpoint": "https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%222O72%22%2C%224OY9%22%2C%224XHZ%22%2C%224ZML%22%2C%224ZMN%22%2C%224ZMO%22%2C%224ZMP%22%2C%224ZMQ%22%2C%224ZMT%22%2C%224ZMV%22%2C%224ZMW%22%2C%224ZMX%22%2C%224ZMY%22%2C%224ZMZ%22%2C%224ZT1%22%2C%225CZR%22%2C%225EQX%22%2C%225ERD%22%2C%225ERP%22%2C%225IRY%22%2C%225K8R%22%2C%225T4M%22%2C%225T4N%22%2C%225TFM%22%2C%225ULY%22%2C%225VVM%22%2C%225WJ8%22%2C%226BX7%22%2C%226E8F%22%2C%226EB5%22%2C%226MEQ%22%2C%226MER%22%2C%226MFO%22%2C%226MGA%22%2C%226OAE%22%2C%226PIM%22%2C%226VFP%22%2C%226VFQ%22%2C%226VFR%22%2C%226VFT%22%2C%226VFU%22%2C%226VFV%22%2C%226VFW%22%2C%226VG4%22%2C%226ZTB%22%2C%227CME%22%2C%227CMF%22%2C%227N86%22%2C%227SZ8%22%2C%228D40%22%2C%228EGW%22%2C%228EGX%22%2C%228HYI%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D",
+    "commercial_use": true
+  },
+  {
+    "id": "rcsb-human-fucosylated-core-xray-controls",
+    "name": "Human glycoprotein crystal structures with modeled O6-linked core fucose",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "This fixed accession search returns a comparison panel of human proteins expressed in human cells. Each X-ray entry contains an Asn-linked first N-acetylglucosamine with a modeled O6–C1 fucose link. The panel includes Fc constant domains and other unrelated human proteins, with one polymer entity per entry.",
+    "scale": "19 PDB entries spanning 14 UniProt accessions at 1.79–2.75 Å resolution, 41 O6 links across the asymmetric units",
+    "modalities": [
+      "structural-biology",
+      "x-ray-crystallography",
+      "glycosylation"
+    ],
+    "formats": [
+      "json",
+      "mmcif",
+      "gz"
+    ],
+    "landing_url": "https://www.rcsb.org/search?request=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%222C10%22%2C%222C9A%22%2C%223HG2%22%2C%224AMT%22%2C%224B7I%22%2C%224BYH%22%2C%224C54%22%2C%224HAF%22%2C%224Q7D%22%2C%224WI2%22%2C%224NZD%22%2C%225D4K%22%2C%225FQL%22%2C%225JII%22%2C%225LG1%22%2C%225MX0%22%2C%226D58%22%2C%226HZZ%22%2C%227JIK%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D",
+    "api": "https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%222C10%22%2C%222C9A%22%2C%223HG2%22%2C%224AMT%22%2C%224B7I%22%2C%224BYH%22%2C%224C54%22%2C%224HAF%22%2C%224Q7D%22%2C%224WI2%22%2C%224NZD%22%2C%225D4K%22%2C%225FQL%22%2C%225JII%22%2C%225LG1%22%2C%225MX0%22%2C%226D58%22%2C%226HZZ%22%2C%227JIK%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "wwPDB and RCSB PDB, fixed accessions selected for G32",
+      "key_refs": [
+        "10.1016/j.jmb.2013.10.039",
+        "10.1016/j.jmb.2014.07.006",
+        "10.1016/j.matbio.2017.02.002",
+        "10.1016/j.molimm.2013.03.018",
+        "10.1016/j.molimm.2016.11.021",
+        "10.1016/j.str.2017.04.014",
+        "10.1021/ja306068g",
+        "10.1038/ncomms15786",
+        "10.1038/sj.emboj.7600974",
+        "10.1073/pnas.1310657110",
+        "10.1073/pnas.1818333116",
+        "10.1074/jbc.m109.060145",
+        "10.1107/s0907444905028805",
+        "10.7554/elife.10640"
+      ]
+    },
+    "accessions": [
+      "2C10",
+      "2C9A",
+      "3HG2",
+      "4AMT",
+      "4B7I",
+      "4BYH",
+      "4C54",
+      "4HAF",
+      "4NZD",
+      "4Q7D",
+      "4WI2",
+      "5D4K",
+      "5FQL",
+      "5JII",
+      "5LG1",
+      "5MX0",
+      "6D58",
+      "6HZZ",
+      "7JIK"
+    ],
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Compare protein clearance around human GlcNAc rings and evaluate how often a comparison with measured core-fucose conformations succeeds at sites with a known modeled fucose."
+    },
+    "agent_access": "The exact ID query in the API returns 19 entries. Obtain https://files.rcsb.org/download/{PDB_ID}.cif.gz per entry, then match _struct_conn and both sugars to the wwPDB validation report before comparing coordinates.",
+    "caveats": "Selected panel with overlapping constructs, protein families and multiple chains from a single crystal. Occupancies, local density and linkage geometry vary. In 4Q7D chain C several fucose atoms have zero occupancy. These archived poses do not identify a tissue glycan or establish steric impossibility.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%222C10%22%2C%222C9A%22%2C%223HG2%22%2C%224AMT%22%2C%224B7I%22%2C%224BYH%22%2C%224C54%22%2C%224HAF%22%2C%224Q7D%22%2C%224WI2%22%2C%224NZD%22%2C%225D4K%22%2C%225FQL%22%2C%225JII%22%2C%225LG1%22%2C%225MX0%22%2C%226D58%22%2C%226HZZ%22%2C%227JIK%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D",
+    "commercial_use": true
+  },
+  {
+    "id": "rcsb-human-transferrin-ceruloplasmin-glycan-coverage",
+    "name": "Human transferrin and ceruloplasmin X-ray glycosite coverage panel",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "The fixed query groups native human or human-cell-expressed single-protein X-ray entries. It includes crystals with only sparse carbohydrate coordinates, providing a check on which glycan sites can be examined in the same crystal. 3QYT uses the mature transferrin numbering and a naturally observed I448V sequence difference relative to canonical UniProt P02787.",
+    "scale": "30 PDB entries, 27 transferrin and three ceruloplasmin. Fifteen Asn-linked GlcNAc rings model the principal literature sites in their asymmetric units.",
+    "modalities": [
+      "structural-biology",
+      "x-ray-crystallography",
+      "glycosylation"
+    ],
+    "formats": [
+      "json",
+      "mmcif",
+      "gz"
+    ],
+    "landing_url": "https://www.rcsb.org/search?request=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%221KCW%22%2C%2228MR%22%2C%2228MS%22%2C%222HAV%22%2C%222J5W%22%2C%223QYT%22%2C%223V83%22%2C%224ENZ%22%2C%224H0W%22%2C%224X1B%22%2C%224X1D%22%2C%225H52%22%2C%225WTD%22%2C%225X5P%22%2C%225Y6K%22%2C%226CTC%22%2C%226JAS%22%2C%226UJ6%22%2C%227FFM%22%2C%227FFU%22%2C%227Q1L%22%2C%228BRC%22%2C%229H49%22%2C%229H4V%22%2C%229RTB%22%2C%229RTF%22%2C%229RTH%22%2C%229THO%22%2C%229THQ%22%2C%229THR%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D",
+    "api": "https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%221KCW%22%2C%2228MR%22%2C%2228MS%22%2C%222HAV%22%2C%222J5W%22%2C%223QYT%22%2C%223V83%22%2C%224ENZ%22%2C%224H0W%22%2C%224X1B%22%2C%224X1D%22%2C%225H52%22%2C%225WTD%22%2C%225X5P%22%2C%225Y6K%22%2C%226CTC%22%2C%226JAS%22%2C%226UJ6%22%2C%227FFM%22%2C%227FFU%22%2C%227Q1L%22%2C%228BRC%22%2C%229H49%22%2C%229H4V%22%2C%229RTB%22%2C%229RTF%22%2C%229RTH%22%2C%229THO%22%2C%229THQ%22%2C%229THR%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "wwPDB and RCSB PDB, fixed accessions selected for G32",
+      "key_refs": [
+        "10.2210/pdb3QYT/pdb",
+        "10.1002/rcm.1718",
+        "10.1007/s10719-015-9626-2",
+        "10.1093/glycob/cwag013"
+      ]
+    },
+    "accessions": [
+      "1KCW",
+      "28MR",
+      "28MS",
+      "2HAV",
+      "2J5W",
+      "3QYT",
+      "3V83",
+      "4ENZ",
+      "4H0W",
+      "4X1B",
+      "4X1D",
+      "5H52",
+      "5WTD",
+      "5X5P",
+      "5Y6K",
+      "6CTC",
+      "6JAS",
+      "6UJ6",
+      "7FFM",
+      "7FFU",
+      "7Q1L",
+      "8BRC",
+      "9H49",
+      "9H4V",
+      "9RTB",
+      "9RTF",
+      "9RTH",
+      "9THO",
+      "9THQ",
+      "9THR"
+    ],
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Examine structural and missing-data controls for claims of site-specific differences in human N-glycan core processing."
+    },
+    "agent_access": "Use the exact query in the API. For each ID retrieve https://files.rcsb.org/download/{PDB_ID}.cif.gz and map the deposited sequence to UniProt P02787 or P00450. Verify complete glycan rings and check local validation metrics.",
+    "caveats": "Variants, disordered glycans and shared crystals or templates limit comparisons. Absence of a modeled sugar does not show absence of glycosylation. Only 3QYT had attached first rings on both principal transferrin sites. The reported local map correlations for those two rings were below 0.8.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%221KCW%22%2C%2228MR%22%2C%2228MS%22%2C%222HAV%22%2C%222J5W%22%2C%223QYT%22%2C%223V83%22%2C%224ENZ%22%2C%224H0W%22%2C%224X1B%22%2C%224X1D%22%2C%225H52%22%2C%225WTD%22%2C%225X5P%22%2C%225Y6K%22%2C%226CTC%22%2C%226JAS%22%2C%226UJ6%22%2C%227FFM%22%2C%227FFU%22%2C%227Q1L%22%2C%228BRC%22%2C%229H49%22%2C%229H4V%22%2C%229RTB%22%2C%229RTF%22%2C%229RTH%22%2C%229THO%22%2C%229THQ%22%2C%229THR%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D",
     "commercial_use": true
   },
   {
