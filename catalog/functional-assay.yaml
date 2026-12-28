@@ -5352,16 +5352,17 @@
   category: functional-assay
   species:
   - human
-  description: An organ-on-chip study compared colorectal cancer treatment responses with clinical experience.
-    The supplement includes organoid diameter summaries and preoperative and postoperative treatment histories
-    for the eight tested cases. Drug-response results appear in the article figures.
-  scale: 14 patients sampled, 8 tested models
+  description: An organ-on-chip study compared colorectal drug response measurements with clinical histories.
+    Table S1 summarizes organoid diameter. Table S2 includes preoperative and postoperative treatments for
+    the eight tested cases. Figure 4 shows responses in those models.
+  scale: 14 patients sampled, 13 established organoid cultures and 8 tested models.
   modalities:
   - organoid
   - drug-response
   - clinical
   formats:
   - docx
+  - pdf
   landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13725798.1/PMC13725798.1.xml
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13725798.1/BTM2-9999-e70190-s001.docx
   license: CC-BY-4.0
@@ -5374,18 +5375,20 @@
     key_refs:
     - 10.1002/btm2.70190
     - PMID:42974327
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - design
     why: G31, EP-003-HUMAN-MSS-CRC. Provides a small alternative-platform check for irinotecan and multidrug-regimen
       interpretations.
-  agent_access: Public PMC OA package. Verified 2026-12-28 against citation identifiers, package membership,
-    license and checksum. The official PMC JATS XML gives publication and supplement metadata. The direct DOCX
-    contains Tables S1 and S2.
+  agent_access: The verified DOCX provides Tables S1 and S2. Treatment histories and tumor features appear
+    in Table S2. Use the paired study figures in https://pmc-oa-opendata.s3.amazonaws.com/PMC13725798.1/PMC13725798.1.pdf
   caveats: The eight histories cannot establish predictive validity. The supplement does not include complete
     individual raw curves. Verify repair status before using as an MSS subset. License covers the named publication
     materials only, subject to any separate credit lines. Recheck other repositories and patient-level reuse
     terms separately.
+  size_bytes: 3871552
+
 - id: zhang-2026-crlm-pdo-sacituzumab-govitecan
   name: Human colorectal liver metastasis organoids tested with sacituzumab govitecan (Zhang 2026)
   category: functional-assay
@@ -5890,22 +5893,29 @@
   caveats: Three selected workbooks only. Screen lists refer to separate primary datasets with their own
     terms. The article is CC BY 4.0. Verify supplement and third-party rights separately.
 - id: pmc-13352955-colon-organoid-wes
-  name: Colon cancer organoid exome and cross-model supporting tables (Grochowski et al., 2026)
+  name: Colon cancer organoid exomes and clinical assay comparisons across three digestive cancers (Grochowski
+    et al., 2026)
   category: functional-assay
   species:
   - human
-  description: The direct link opens selected WES results for colon organoids in Table S2. Other sheets
-    cover pancreatic and gastric organoids, copy number and the reported model coordinates.
-  scale: 5 selected supplement files, 5 worksheets indexed
+  description: Table S2 gives selected exome results for colon organoids. The other workbooks cover pancreatic
+    and gastric organoids, copy number and model coordinates. Clinical treatment assessments and organoid viability
+    with and without cancer-associated fibroblasts are displayed in Figure 3 and Figure S3.
+  scale: Five workbooks with five worksheets, an article PDF and a supplementary figure ZIP. The clinical comparison
+    includes 19 donors and 20 treatment assessments.
   modalities:
   - patient-derived-organoids
   - mutation-calls
   - copy-number
+  - drug-response
+  - clinical
   formats:
   - xlsx
+  - zip
+  - pdf
   landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13352955.1/PMC13352955.1.xml
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13352955.1/MOL2-20-1694-s006.xlsx
-  size_bytes: 60508
+  size_bytes: 18103909
   license: unknown
   access: open
   accessions:
@@ -5920,11 +5930,16 @@
     programs:
     - presentation
     - design
-    why: EP-003 and G33 assess which tumor characteristics are represented in organoid response models.
-  agent_access: Direct link to MOL2-20-1694-s006.xlsx. Resolve companion xlink:href values relative to the
-    PMC XML in the same versioned directory. Read as data with external links and active content disabled.
-  caveats: Selected variants only. Keep tissue type and assay system explicit when comparing clinical associations.
-    The article is CC BY 4.0. Verify supplement and third-party rights separately.
+    why: EP-003 and G33 assess tumor characteristics in organoids. G31 can compare treatment response measurements
+      in organoids with and without fibroblasts.
+  agent_access: Read Table S2 from the direct workbook. Resolve companion file names against the versioned
+    XML directory with active content disabled. The supplementary ZIP contains mol270282-sup-0003-FigureS3.pdf
+    with the paired plots in panels E to G. Download https://pmc-oa-opendata.s3.amazonaws.com/PMC13352955.1/MOL2-20-1694-s009.zip
+    and compare with clinical figures in https://pmc-oa-opendata.s3.amazonaws.com/PMC13352955.1/PMC13352955.1.pdf
+  caveats: The workbooks list selected variants. The clinical charts group therapies by cancer type and patient
+    response. A pancreatic case has two treatment assessments. Distinguish patient and treatment counts. The
+    article is CC BY 4.0. Verify supplement and third-party rights separately.
+
 - id: pmc-13581617-organoid-biobank
   name: Multi-cancer organoid biobank study tables (Herranz-Ors et al., 2026)
   category: functional-assay
@@ -8312,9 +8327,12 @@
   category: functional-assay
   species:
   - human
-  description: Table S1 supplies the clinical cohort table for the multi-regional breast cancer organoid study.
-    The paper describes response variation across sampled tumor regions and four antineoplastic agents.
-  scale: 68 regional models from 50 patients
+  description: Table S1 provides clinical features for the multiregion breast organoid study. Table S2 lists
+    public expression datasets, Table S3 summarizes differential transcription factor activity and Table S5
+    gives model annotations for the expression and assay subset. Figure 2 compares four agents in the organoid
+    panel.
+  scale: 68 regional organoids screened from 50 patients. Table S5 lists a 13-row subset for transcriptome
+    and drug sensitivity analyses.
   modalities:
   - organoid
   - drug-response
@@ -8322,6 +8340,7 @@
   - intratumor-heterogeneity
   formats:
   - xlsx
+  - pdf
   landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13384037.2/PMC13384037.2.xml
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13384037.2/ADVS-13-e76541-s001.xlsx
   license: CC-BY-4.0
@@ -8334,15 +8353,20 @@
     key_refs:
     - 10.1002/advs.76541
     - PMID:42474943
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - design
     why: G31. Provides an independent example of donor-level grouping for multiregional pharmacology studies.
-  agent_access: Public article, citation identifiers, package license and direct file checksum verified. Direct
-    link to Table S1 in version 2 of the PMC article package.
-  caveats: The linked file contains cohort annotations. The four-agent breast cancer panel cannot replicate
-    the colorectal SN-38 and gemcitabine contrast. License applies only to the cited publication materials,
-    subject to separate credit lines.
+  agent_access: The direct link points to Table S1 in the second version of the PMC package. In that directory
+    ADVS-13-e76541-s003.xlsx is Table S2 and ADVS-13-e76541-s002.xlsx is Table S3. Get Table S5 at https://pmc-oa-opendata.s3.amazonaws.com/PMC13384037.2/ADVS-13-e76541-s006.xlsx
+    and the paper at https://pmc-oa-opendata.s3.amazonaws.com/PMC13384037.2/PMC13384037.2.pdf
+  caveats: Clinical annotations and observed responses to therapy are distinct. Verify GEO names against the
+    accession itself when reviewing Table S2. The four-agent breast cancer panel cannot replicate the colorectal
+    SN-38 and gemcitabine contrast. License applies only to the cited publication materials, subject to separate
+    credit lines.
+  size_bytes: 8537287
+
 - id: thng-2024-mcrc-personalized-organoid-panels
   name: Matched metastatic colorectal cancer organoid drug-response comparisons (Thng 2024)
   category: functional-assay
@@ -23180,3 +23204,360 @@
   api: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9526814/fullTextXML
   license_url: https://creativecommons.org/licenses/by/4.0/
   size_bytes: 186227
+
+- id: catozzi-2025-sclc-cdx-precist
+  name: Small cell lung cancer model subtypes and preclinical chemotherapy response
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Published preclinical response classifications after one cycle of chemotherapy for human
+    small cell lung cancer models derived from circulating tumor cells and studied in mice. Includes transcription
+    factor subtypes.
+  scale: 37 CDX model rows in supplementary Table S3. The study also includes clinical samples assessed
+    by immunohistochemistry.
+  modalities:
+  - drug-response
+  - xenograft
+  - clinical
+  formats:
+  - pdf
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12116416/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12116416.1/mmc1.pdf
+  size_bytes: 866975
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC12116416
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1016/j.celrep.2025.115603
+    - PMID:40305287
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. A discrete pharmacology endpoint for assessing the role of model lineage and prior treatment
+      in apparent chemotherapy resistance.
+  agent_access: The linked supplementary PDF includes Tables S1 and S3. The related files are the main
+    article and Tables S4 and S5. Related public files include https://pmc-oa-opendata.s3.amazonaws.com/PMC12116416.1/PMC12116416.1.pdf
+    and https://pmc-oa-opendata.s3.amazonaws.com/PMC12116416.1/mmc3.xlsx and https://pmc-oa-opendata.s3.amazonaws.com/PMC12116416.1/mmc4.xlsx
+  caveats: Repeated models may come from the same person. Separate clinical assessment timing from experimental
+    endpoints and check overlaps with other CDX studies, including Schenk et al., DOI 10.1038/s41467-021-26823-6.
+- id: schenk-2021-sclc-paired-cdx-response
+  name: Paired small cell lung cancer models before treatment and after progression
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Clinical treatment histories with donor response, time to progression and preclinical response
+    of human circulating tumor cell derived explants studied in mice. The article includes additional tumor
+    volume and expression summaries.
+  scale: Six pre-treatment and post-progression model pairs in supplementary Table 1. The Figure 2 source
+    workbook also includes 21 model expression and clinical response observations.
+  modalities:
+  - drug-response
+  - xenograft
+  - clinical
+  - gene expression
+  formats:
+  - pdf
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8599617/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8599617.1/41467_2021_26823_MOESM1_ESM.pdf
+  size_bytes: 15774434
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC8599617
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1038/s41467-021-26823-6
+    - PMID:34789728
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Matched clinical histories and model response categories help distinguish acquired resistance
+      from baseline differences.
+  agent_access: See supplementary Table 1 in the PDF and the Figure 2 sheets of the source workbook. Molecular
+    data are indexed separately under E-MTAB-8465 and E-MTAB-10880. Related public files include https://pmc-oa-opendata.s3.amazonaws.com/PMC8599617.1/41467_2021_26823_MOESM6_ESM.xlsx
+    and https://pmc-oa-opendata.s3.amazonaws.com/PMC8599617.1/PMC8599617.1.pdf
+  caveats: Model and clinical treatments may differ. Separate donor time points from multiple mice and
+    check overlapping CDX labels across studies.
+- id: anderson-2015-sclc-pdx-response
+  name: Small cell lung cancer clinical response and xenograft growth
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Treatment histories and response to platinum and etoposide in human small cell lung cancer
+    with growth endpoints for patient-derived xenografts in mice.
+  scale: 12 donor entries in Table 1. Table 3 gives growth and treatment information for the xenograft
+    models.
+  modalities:
+  - drug-response
+  - xenograft
+  - clinical
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4425530/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4425530.1/PMC4425530.1.pdf
+  size_bytes: 4760520
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC4425530
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1371/journal.pone.0125255
+    - PMID:25955027
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Matched model and clinical endpoints allow checks against baseline tumor growth.
+  agent_access: Use the PDF Tables 1 and 3 and Figure 2.
+  caveats: The authors discuss an outlier and differences in clinical treatment. Check exclusions, survival
+    censoring and the model identity before comparing outcomes.
+- id: owonikoko-2016-relapsed-sclc-pdx
+  name: Relapsed small cell lung cancer clinical trial and xenograft outcomes
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Single-arm phase II trial outcomes and corresponding human small cell lung cancer xenograft
+    data in mice, including response histories for earlier platinum treatment.
+  scale: 20 patients in the clinical characteristics table. Nine biopsied patients in Table 5, with successful
+    xenografts from five. Two selected models feature in comparative response figures.
+  modalities:
+  - drug-response
+  - xenograft
+  - clinical
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4855771/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4855771.1/PMC4855771.1.pdf
+  size_bytes: 2061290
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC4855771
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1186/s12967-016-0861-5
+    - PMID:27142472
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. A clinical reference for previous platinum response and a different investigational treatment
+      at relapse.
+  agent_access: See Tables 1 and 5 and Figures 4 to 6 in the linked PDF.
+  caveats: The models used in selected drug comparisons are a small subset. Distinguish prior platinum
+    response, subsequent trial outcome and model endpoints.
+- id: lee-2020-sclc-ctc-response
+  name: Circulating tumor cell sensitivity and clinical response in small cell lung cancer
+  category: functional-assay
+  species:
+  - human
+  description: Drug sensitivity charts from circulating tumor cell models with imaging assessments of response
+    to platinum and etoposide in human small cell lung cancer.
+  scale: 22 patients were enrolled. Three treatment comparisons appear in Figure 5.
+  modalities:
+  - clinical
+  - drug-response
+  - ex-vivo
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7696848/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7696848.1/PMC7696848.1.pdf
+  size_bytes: 10573721
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC7696848
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.3390/cancers12113394
+    - PMID:33207745
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. A pretreatment comparator for treatment response concordance in small cell lung cancer.
+  agent_access: See clinical Table 1 and Figure 5 of the PDF.
+  caveats: The direct treatment comparison involves a selected subset of enrolled patients. Distinguish
+    individual drug sensitivity from combination therapy response.
+- id: choi-2021-sclc-tumor-organoids
+  name: Small cell lung cancer organoid responses and clinical histories
+  category: functional-assay
+  species:
+  - human
+  description: Clinical history and reported organoid responses to platinum or etoposide in human small
+    cell lung cancer.
+  scale: Ten samples in Table 1. Drug response curves cover a subset of organoid models.
+  modalities:
+  - drug-response
+  - organoid
+  - clinical
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7866263/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7866263.1/PMC7866263.1.pdf
+  size_bytes: 3803158
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC7866263
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.3390/ijms22031349
+    - PMID:33572899
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Comparison for persistent drug effects and clinical treatment histories in small cell lung
+      cancer.
+  agent_access: See Table 1 and Figure 4 in the main article and related supplementary figures. Related
+    public files include https://pmc-oa-opendata.s3.amazonaws.com/PMC7866263.1/ijms-22-01349-s001.pdf
+  caveats: Tissue availability and successful organoid establishment limit paired observations. Keep assay
+    replicates separate from independent patients.
+- id: gmeiner-2020-sclc-organoid-fluoropyrimidines
+  name: Small cell lung cancer organoid fluoropyrimidine sensitivity
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Published drug sensitivity curves for 5-FU, CF10 and cisplatin in organoids derived from
+    human small cell lung cancer xenografts in mice.
+  scale: Four distinct biopsy sources in the Figure 5 organoid comparison.
+  modalities:
+  - drug-response
+  - organoid
+  - xenograft
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7226016/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7226016.1/PMC7226016.1.pdf
+  size_bytes: 1438597
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC7226016
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.3390/cancers12040788
+    - PMID:32224870
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Cross-drug sensitivity comparator for human small cell lung cancer.
+  agent_access: Read the drug response panels in Figure 5 of the PDF and Figure S4 of the supplement. Related
+    public files include https://pmc-oa-opendata.s3.amazonaws.com/PMC7226016.1/cancers-12-00788-s001.pdf
+  caveats: These organoids came through a xenograft stage. Distinguish internal assay responses from clinical
+    outcomes.
+- id: yan-2022-sclc-lsd1-inhibitor-response
+  name: Small cell lung cancer LSD1 inhibitor sensitivity and transcriptional phenotypes
+  category: functional-assay
+  species:
+  - human
+  description: Published human small cell lung cancer model responses and single-cell state summaries across
+    intrinsic and acquired drug resistance settings.
+  scale: Six main figures including a cell line response panel in Figure 2 and single-cell and chromatin
+    summaries in Figures 5 and 6.
+  modalities:
+  - drug-response
+  - cell line
+  - gene expression
+  formats:
+  - pdf
+  - docx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8936524/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8936524.1/PMC8936524.1.pdf
+  size_bytes: 8915727
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC8936524
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1002/1878-0261.13124
+    - PMID:34669238
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. A separate drug class comparator for baseline and treatment-associated cell state variation
+      in small cell lung cancer.
+  agent_access: Use the article figures and supplementary document for aggregate comparisons. Related public
+    files include https://pmc-oa-opendata.s3.amazonaws.com/PMC8936524.1/MOL2-16-1309-s001.docx
+  caveats: Model conditions and cell clusters are dependent observations. Treatment in a cell line does
+    not establish clinical response.
+- id: yu-2023-lung-pdc-pharmacogenomics
+  name: Lung cancer patient-derived cell pharmacogenomic screen metadata
+  category: functional-assay
+  species:
+  - human
+  description: Published clinical characteristics, RNA subtypes, tissue categories and drug screen coverage
+    in patient-derived cells from advanced lung cancer. Includes additional supplementary analysis tables.
+  scale: 102 samples in supplementary Table S1 including 84 adenocarcinomas, 6 small cell lung cancers
+    and 12 other records.
+  modalities:
+  - clinical
+  - drug-response
+  - patient-derived cells
+  formats:
+  - xlsx
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9885631/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9885631.1/13046_2023_2606_MOESM2_ESM.xlsx
+  size_bytes: 49956
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC9885631
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1186/s13046-023-02606-3
+    - PMID:36717865
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Treatment and tissue metadata for assessing case mix in pharmacogenomic comparisons of lung
+      cancer.
+  agent_access: Use the TableS1 sheet and the additional five sheets in the linked supplementary workbook.
+    The related GEO RNA series is GSE165611. Related public files include https://pmc-oa-opendata.s3.amazonaws.com/PMC9885631.1/PMC9885631.1.pdf
+  caveats: Table S1 indicates assay availability. Verify source-level identifiers before linking to drug
+    response or sequence data. The small cell subgroup is limited.
