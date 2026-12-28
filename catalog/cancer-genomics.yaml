@@ -52152,3 +52152,37 @@
   caveats: Pretreatment tissue only in the linked description. Cross-study overlap is documented at the file provenance
     level. Do not infer person identities, serial pairs or benefit. No controlled data examined. Use public aggregate
     information only. Do not redistribute individual records.
+
+- id: ncbi-prjna1420246-muc20-chromatin
+  name: MUC20 study chromatin data (PRJNA1420246)
+  category: cancer-genomics
+  species:
+  - human
+  accessions:
+  - PRJNA1420246
+  description: The NCBI project record links to a human colorectal cancer report. The ENA file report lists
+    ChIP-seq runs. The mass spectrometry project is separate.
+  scale: 2 ENA run records
+  modalities:
+  - chip-seq
+  formats:
+  - xml
+  - json
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1420246
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI BioProject and ENA
+    key_refs:
+    - 10.1038/s42003-026-10017-1
+    verified_on: '2026-12-28'
+  relevance:
+    why: Keep the chromatin evidence separate from the MUC20 interaction study and peptide-level evidence.
+    programs:
+    - design
+  agent_access: Use NCBI BioProject and the ENA run-level metadata report. Check the declared assay type before
+    comparing this series with PXD075133.
+  caveats: The number of runs does not establish a patient count. Verify access conditions, consent and source
+    terms separately before any reuse.
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=1420246&retmode=xml
+  download_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1420246&result=read_run&fields=study_accession,scientific_name,tax_id,instrument_platform,library_strategy&format=json
