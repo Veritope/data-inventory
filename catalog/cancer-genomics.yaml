@@ -42063,6 +42063,9 @@
   - rna-seq
   - clinical
   formats:
+  - soft
+  - fastq
+  - tsv
   - txt
   - gzip
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317536&targ=self&form=text&view=brief
@@ -42083,7 +42086,10 @@
     - design
     why: G31. Provides a site-change comparison for apparent longitudinal gene-expression signals.
   agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE317536_processed_DataUM26.txt.gz
-    and passed a byte-range content check. Check standalone data terms before reuse.
+    and passed a byte-range content check. Check standalone data terms before reuse. Use collections/g28/translation-columns.tsv
+    for the 23 processed columns and 10 shared primary and metastatic labels. Join translation-runs.tsv
+    by run. SRR36985120 is labeled paired but ENA lists one FASTQ. Inspect its read structure. Check
+    the mapping with verify_translation.py.
   caveats: Check the patient codes and observed sites before constructing pairs. Baseline primary samples had
     no prior therapy. GEO materials do not state a separate license in the study metadata.
 - id: geo-gse228600-melanoma-braf-persistence
@@ -92523,3 +92529,91 @@
   caveats: Counts include all submitted materials. Require unique aliquot matches and inspect unreported
     sample types. Related experiments can share cases. Check the source scale, normalization and file-specific
     terms.
+- id: melanoma-m238-resistance-flair-gse171882
+  name: Long-read RNA in parental M238P and resistant M238R melanoma cells (GSE171882)
+  category: cancer-genomics
+  species:
+  - human
+  description: One long-read library per cell state. The FLAIR count matrix includes both columns with
+    source isoform IDs.
+  scale: 2 GEO samples, 2 runs, 37,825,752 sequencing spots
+  modalities:
+  - long-read-rna-seq
+  - isoforms
+  - alternative-splicing
+  formats:
+  - soft
+  - tsv
+  - gzip
+  - fastq
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171882
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171882/suppl/GSE171882_FLAIR_counts_matrix.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA721322&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE171882
+  - PRJNA721322
+  - SRP314440
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:35156321
+    - SRP314440
+  relevance:
+    programs:
+    - presentation
+    why: G28 can use these data to look for full molecules carrying a candidate junction in two related
+      melanoma cell states.
+  agent_access: Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE171882. Use assay
+    and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See
+    translation-files.tsv for supplements and SHA256 values.
+  caveats: One library per state cannot establish a reproducible resistance effect. ENA uses ncRNA-Seq.
+    Coordinate-like strings in the count matrix are insufficient to establish exon boundaries. Commercial
+    and redistribution terms are unverified.
+- id: uveal-melanoma-illumina-promethion-gse206464
+  name: Long and short RNA sequencing of uveal melanoma (GSE206464)
+  category: cancer-genomics
+  species:
+  - human
+  description: Twenty Illumina libraries and 18 PromethION libraries link by the case labels in GEO. The
+    supplement contains 20 gene FPKM files and 18 long-read count files.
+  scale: 38 GEO samples, 38 runs, 761,384,681 sequencing spots
+  modalities:
+  - long-read-rna-seq
+  - bulk-rna-seq
+  - isoforms
+  - alternative-splicing
+  formats:
+  - soft
+  - tsv
+  - gzip
+  - fastq
+  - txt
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE206464
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE206nnn/GSE206464/suppl/GSE206464_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA851027&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE206464
+  - PRJNA851027
+  - SRP382702
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - SRP382702
+  relevance:
+    programs:
+    - presentation
+    why: G28 can use these data to ask whether separate short reads support the junctions of long RNA
+      molecules in the same tumor sample.
+  agent_access: Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE206464. Use assay
+    and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See
+    translation-files.tsv for supplements and SHA256 values. Pair within this series only using within_study.
+    Keep Illumina and PromethION separate.
+  caveats: Two labels have only short reads. Check sequence alignments before equating long-read IDs across
+    samples. The study does not establish translation, HLA presentation or normal-tissue selectivity.
+    Commercial and redistribution terms are unverified.

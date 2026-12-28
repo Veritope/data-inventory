@@ -71759,6 +71759,9 @@
       "clinical"
     ],
     "formats": [
+      "soft",
+      "fastq",
+      "tsv",
       "txt",
       "gzip"
     ],
@@ -71784,7 +71787,7 @@
       ],
       "why": "G31. Provides a site-change comparison for apparent longitudinal gene-expression signals."
     },
-    "agent_access": "Verified the public GEO SOFT metadata and sample count. The link points to GSE317536_processed_DataUM26.txt.gz and passed a byte-range content check. Check standalone data terms before reuse.",
+    "agent_access": "Verified the public GEO SOFT metadata and sample count. The link points to GSE317536_processed_DataUM26.txt.gz and passed a byte-range content check. Check standalone data terms before reuse. Use collections/g28/translation-columns.tsv for the 23 processed columns and 10 shared primary and metastatic labels. Join translation-runs.tsv by run. SRR36985120 is labeled paired but ENA lists one FASTQ. Inspect its read structure. Check the mapping with verify_translation.py.",
     "caveats": "Check the patient codes and observed sites before constructing pairs. Baseline primary samples had no prior therapy. GEO materials do not state a separate license in the study metadata.",
     "agent_automatable": true,
     "open_access": true,
@@ -98008,6 +98011,62 @@
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE306319",
     "commercial_use": false
+  },
+  {
+    "id": "melanoma-m238-resistance-flair-gse171882",
+    "name": "Long-read RNA in parental M238P and resistant M238R melanoma cells (GSE171882)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "One long-read library per cell state. The FLAIR count matrix includes both columns with source isoform IDs.",
+    "scale": "2 GEO samples, 2 runs, 37,825,752 sequencing spots",
+    "modalities": [
+      "long-read-rna-seq",
+      "isoforms",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171882",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171882/suppl/GSE171882_FLAIR_counts_matrix.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA721322&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE171882",
+      "PRJNA721322",
+      "SRP314440"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:35156321",
+        "SRP314440"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to look for full molecules carrying a candidate junction in two related melanoma cell states."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE171882. Use assay and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See translation-files.tsv for supplements and SHA256 values.",
+    "caveats": "One library per state cannot establish a reproducible resistance effect. ENA uses ncRNA-Seq. Coordinate-like strings in the count matrix are insufficient to establish exon boundaries. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA721322&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "met500",
@@ -125233,6 +125292,63 @@
     "commercial_use": null
   },
   {
+    "id": "uveal-melanoma-illumina-promethion-gse206464",
+    "name": "Long and short RNA sequencing of uveal melanoma (GSE206464)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Twenty Illumina libraries and 18 PromethION libraries link by the case labels in GEO. The supplement contains 20 gene FPKM files and 18 long-read count files.",
+    "scale": "38 GEO samples, 38 runs, 761,384,681 sequencing spots",
+    "modalities": [
+      "long-read-rna-seq",
+      "bulk-rna-seq",
+      "isoforms",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "txt",
+      "tar"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE206464",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE206nnn/GSE206464/suppl/GSE206464_RAW.tar",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA851027&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE206464",
+      "PRJNA851027",
+      "SRP382702"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "SRP382702"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to ask whether separate short reads support the junctions of long RNA molecules in the same tumor sample."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE206464. Use assay and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See translation-files.tsv for supplements and SHA256 values. Pair within this series only using within_study. Keep Illumina and PromethION separate.",
+    "caveats": "Two labels have only short reads. Check sequence alignments before equating long-read IDs across samples. The study does not establish translation, HLA presentation or normal-tissue selectivity. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA851027&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "van-allen-2015-ctla4",
     "name": "Van Allen et al. 2015 — anti-CTLA-4 melanoma (WES/RNA-seq + response)",
     "category": "cancer-genomics",
@@ -135997,6 +136113,60 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10968669.1/PMC10968669.1.pdf",
     "commercial_use": true
+  },
+  {
+    "id": "chl1-snord50-ribosome-gse71763",
+    "name": "Ribosome profiling in CHL-1 melanoma under editing and stress (GSE71763)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "CHL-1 control, CRISPR and AZC plus MG132 conditions each have a second library labeled rRNA removed. The deposit includes three average position tables and a pausing index workbook.",
+    "scale": "6 GEO samples, 6 runs, 139,246,226 sequencing spots",
+    "modalities": [
+      "ribosome-profiling"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "xlsx",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71763",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71763/suppl/GSE71763_MG132_AZC_averageGraph.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA292020&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE71763",
+      "PRJNA292020",
+      "SRP062074"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "SRP062074"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to distinguish translation signals from position-specific pausing in a melanoma line."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE71763. Use assay and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See translation-files.tsv for supplements and SHA256 values.",
+    "caveats": "Keep library processing and perturbation labels separate. A pair of differently processed libraries does not establish biological replication. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA292020&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "cho-2022-crc-pdo-therapy-scores",
@@ -152412,6 +152582,60 @@
     "commercial_use": null
   },
   {
+    "id": "melanoma-a375-arginine-rpf-gse309063",
+    "name": "Ribosome profiling under arginine deprivation in A375 melanoma (GSE309063)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Two control and two arginine-deprived A375 replicates with a featureCounts table and raw sequencing links.",
+    "scale": "4 GEO samples, 4 runs, 339,187,774 sequencing spots",
+    "modalities": [
+      "ribosome-profiling"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE309063",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309063/suppl/GSE309063_raw_counts_riboseq.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1333883&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE309063",
+      "PRJNA1333883",
+      "SRP626367"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:42095547",
+        "SRP626367"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check whether a model-specific footprint signal depends on nutrient stress."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE309063. Use assay and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See translation-files.tsv for supplements and SHA256 values.",
+    "caveats": "Footprint abundance cannot establish amino acid substitution, antigen processing or HLA restriction. The companion assays in the publication require separate accession joins. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1333883&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "melanoma-lineage-human-gse172069",
     "name": "Human developmental states and oncogenic competence in melanoma models (GSE172069)",
     "category": "functional-assay",
@@ -152476,6 +152700,115 @@
     "commercial_use": null
   },
   {
+    "id": "melanoma-mel624-ribosome-subunits-gse230060",
+    "name": "Ribosome profiling by tagged subunit in cytokine-treated MEL624 cells (GSE230060)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Two LP1 and two L22 pull-down replicates from a melanoma model, with an ORF feature-count table containing lengths and four sample columns.",
+    "scale": "4 GEO samples, 4 runs, 378,148,033 sequencing spots",
+    "modalities": [
+      "ribosome-profiling"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE230060",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE230nnn/GSE230060/suppl/GSE230060_ORFs.feature_counts.exon.tsv.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA957309&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE230060",
+      "PRJNA957309",
+      "SRP433387"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:39437780",
+        "SRP433387"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check consistency of candidate ORF occupancy between ribosome capture methods."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE230060. Use assay and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See translation-files.tsv for supplements and SHA256 values.",
+    "caveats": "The two groups use different subunit tags. All four samples received cytokine treatment. The feature table includes fractional values. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA957309&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "melanoma-wm902b-tincr-gse125832",
+    "name": "Ribosome footprints and RNA after TINCR silencing in WM902B (GSE125832)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Primary melanoma line WM902B, two hairpin conditions and two replicates per measurement. The author table reports changes in translation efficiency. Four libraries are ribosome footprints and four are total RNA.",
+    "scale": "8 GEO samples, 8 runs, 168,048,859 sequencing spots",
+    "modalities": [
+      "ribosome-profiling",
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125832",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125832/suppl/GSE125832_WM902B_shTINCR_shSCR_diffTE_genes.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA517673&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE125832",
+      "PRJNA517673",
+      "SRP182817"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:33586907",
+        "SRP182817"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to ask whether short ORF signals change with total RNA or translation in a melanoma line."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE125832. Use assay and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See translation-files.tsv for supplements and SHA256 values.",
+    "caveats": "All eight records say paired but have one ENA FASTQ each. Check the read structure before alignment. One total RNA title reads torRNA. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA517673&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "melhorn-nen-pfs-sequences",
     "name": "Neuroendocrine neoplasm PFS and treatment sequences",
     "category": "functional-assay",
@@ -152526,6 +152859,60 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12660416.1/259_2025_7411_MOESM1_ESM.pdf",
     "commercial_use": true
+  },
+  {
+    "id": "melst-melstr-eif2a-rna-rpf-gse279472",
+    "name": "RNA and ribosome profiling in MelST and MelSTR after eIF2A silencing (GSE279472)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The two models each have shControl and eIF2A knockdown groups, with triplicates for ribosome profiling and RNA sequencing. Experiment and BioSample joins group 45 runs under 24 GEO samples.",
+    "scale": "24 GEO samples, 45 runs, 1,178,916,846 sequencing spots",
+    "modalities": [
+      "ribosome-profiling",
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279472",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE279nnn/GSE279472/soft/GSE279472_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1173087&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE279472",
+      "PRJNA1173087",
+      "SRP538618"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40749049",
+        "SRP538618"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check whether the RNA denominator explains changes in candidate footprint abundance."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE279472. Use assay and experiment with the ENA file list. Run verify_translation.py to check metadata and joins.",
+    "caveats": "The same sample can have several runs. The run map uses GEO and ENA metadata. The large GEO supplement has not been checked. Preserve experiment and BioSample when merging. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1173087&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "miller-ras-isoform-silac-pxd034847",
@@ -178838,6 +179225,60 @@
     "commercial_use": true
   },
   {
+    "id": "yap-293ad-serum-rpf-gse224263",
+    "name": "Ribosome profiling by YAP status and serum availability in 293AD (GSE224263)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Vector and YAP 5SA groups with and without serum deprivation in 293AD cells. Each combination has two ribosome libraries. Two normalized tables compare the constructs within each serum condition.",
+    "scale": "8 GEO samples, 8 runs, 206,945,227 sequencing spots",
+    "modalities": [
+      "ribosome-profiling"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE224263",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE224nnn/GSE224263/suppl/GSE224263_293AD_5SA_vs_Vec_normalized_abundance.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA930426&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE224263",
+      "PRJNA930426",
+      "SRP420489"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:39349825",
+        "SRP420489"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check for short ORFs shared with a transformed comparator across two serum conditions."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/translation-runs.tsv by GSE224263. Use assay and experiment with the ENA file list. Run verify_translation.py to check metadata and joins. See translation-files.tsv for supplements and SHA256 values.",
+    "caveats": "293AD is a transformed model and cannot establish safety in kidney tissue. Normalized translation contrasts are separate from the raw ribosome libraries. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA930426&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "yeh-pretreatment-pgp-2005-sclc",
     "name": "Yeh et al. pretreatment SCLC biopsy proteins and chemotherapy response",
     "category": "functional-assay",
@@ -195794,7 +196235,7 @@
       ],
       "why": "G28 out-of-lineage technical comparator for expression and ligand search-space bias. Useful for calibration separate from EP-003 and EP-001 discovery."
     },
-    "agent_access": "GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Pair each RP_occupancy file with its protein_data file in the GEO tar. Processed files combine replicates and are linked to the first GSM per line. Use PRJNA868576 for individual sequencing runs.",
+    "agent_access": "GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Pair each RP_occupancy file with its protein_data file in the GEO tar. Processed files combine replicates and are linked to the first GSM per line. Use PRJNA868576 for individual sequencing runs. See collections/g28/translation-runs.tsv and translation-members.tsv for the six runs and six files. The archive groups an occupancy table and a protein table under each first replicate GSM. Check the mapping with verify_translation.py.",
     "caveats": "Melanoma models are neither independent MSS colorectal cases nor healthy comparators. GSE211000 is the parent series. These occupancy tables do not independently establish ligand presentation. Dataset redistribution and commercial terms are unverified.",
     "agent_automatable": true,
     "open_access": true,
