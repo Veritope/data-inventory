@@ -14485,3 +14485,83 @@
   caveats: The same group sizes recur across adverse event definitions. Repeated rows describe multiple
     outcomes from the same cohort. Aggregate data only. Verify disease subgroup and applicable reuse terms
     independently.
+
+- id: ensembl-human-grch37-grch38-reciprocal-chains
+  name: Ensembl reciprocal human genome assembly mapping chains for GRCh37 and GRCh38
+  category: reference
+  species:
+  - human
+  description: Two Ensembl reference coordinate maps for translating human chromosome positions in both directions
+    between GRCh37 and GRCh38.
+  scale: Two compressed chain files. GRCh37 to GRCh38 is 285,250 bytes. The reverse file is 730,394 bytes. Both match
+    the public CHECKSUMS file.
+  modalities:
+  - genome-assembly
+  - coordinate-mapping
+  formats:
+  - chain
+  - gzip
+  - txt
+  landing_url: https://ftp.ensembl.org/pub/assembly_mapping/homo_sapiens/
+  download_url: https://ftp.ensembl.org/pub/assembly_mapping/homo_sapiens/GRCh37_to_GRCh38.chain.gz
+  size_bytes: 285250
+  license: unknown
+  license_url: https://www.ensembl.org/info/about/legal/disclaimer.html
+  access: open
+  provenance:
+    maintainer: Ensembl / EMBL-EBI
+    key_refs:
+    - https://ftp.ensembl.org/pub/assembly_mapping/homo_sapiens/CHECKSUMS
+    - https://ftp.ensembl.org/pub/assembly_mapping/homo_sapiens/GRCh38_to_GRCh37.chain.gz
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Audit exact molecular measurements across public cancer releases using different human
+      reference assemblies without sending clinical coordinates to outside services.
+  agent_access: Forward file at download_url. The same directory contains GRCh38_to_GRCh37.chain.gz and CHECKSUMS.
+    Read both locally and verify unique reciprocal correspondence. Distinguish zero-based intervals from one-based
+    study positions.
+  caveats: Reference resource only. Repetitive or gapped intervals may fail reciprocal mapping. Clinical sample equivalence
+    requires independent documentation. Ensembl permits use of its own material subject to third-party rights and
+    attribution. The directory does not give a separate file-specific license.
+
+- id: nci-dtp-nsc-identifier-crosswalk-october-2026
+  name: NCI DTP compound identifier tables, October 2026
+  category: reference
+  species:
+  - human
+  description: NSC identifiers for public NCI compound records and links to PubChem substance and compound
+    IDs. Other tables in this release provide CAS numbers, alternate names and structure descriptors.
+  scale: 333,734 entries in the NSC to PubChem file. The CAS and molecular weight files each contain 334,951
+    records.
+  modalities:
+  - drug-identifiers
+  - compound-metadata
+  formats:
+  - csv
+  landing_url: https://wiki.nci.nih.gov/display/NCIDTPdata/Chemical+Data
+  download_url: https://wiki.nci.nih.gov/download/attachments/155844992/nsc_sid_cid.csv?version=12&modificationDate=1791507378056&api=v2
+  accessions:
+  - nsc_sid_cid.csv
+  - nsc_cas.csv
+  - nsc_chemical_names.csv
+  - nsc_mw_mf.csv
+  - nsc_smiles.csv
+  license: unknown
+  access: open
+  provenance:
+    maintainer: US National Cancer Institute, Developmental Therapeutics Program
+    key_refs:
+    - DTP Chemical Data, October 2026 public release
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Verifies compound identity across public human pharmacology screens and identifies repeated measurements
+      of related substances.
+  agent_access: Use the NSC column with the public S-series identifier. Resolve the other named files from
+    the same October 2026 page. The chemical names file can have multiple names per identifier.
+  caveats: Human refers to use with human cell panels. This resource describes substances and is independent
+    of species. NSC identifiers need not represent unique compounds and can refer to mixtures or alternate
+    forms. Check missing mappings and file-specific reuse terms.
