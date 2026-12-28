@@ -113,3 +113,23 @@ python3 -B collections/g28/verify_promoter_runs.py --live
 ~~~
 
 The live check reads 26 public GEO and ENA metadata files and the 11 NCBI archive records. It stops on a change in the matching logic, selected fields or totals.
+
+## Start-site and splice-model supplements
+
+[The file manifest](start-files.tsv) gives 55 directly retrievable objects for four studies in [the human run crosswalk](promoter-runs.tsv). Each row identifies the public GEO series, series or sample record, source SOFT file, supplement, exact compressed byte count, SHA-256 digests and retrieval time. All 291,605,114 bytes were retrieved and hashed on 2026-12-28. The hashes identify the fetched versions. They are independent of FASTQ and SRA checksums. The repository contains metadata and a verifier. Check reuse terms before commercial use or redistribution.
+
+| Series | Files | Reference | Contents and counting unit |
+| --- | ---: | --- | --- |
+| GSE88257 | 15 | GRCh38 | One pooled BED, two individual BEDs, two GFFs, eight strand-specific bigWigs and two sample READMEs. Compare all-read with unique-read signal. The pooled calls reuse the individual libraries. |
+| GSE263449 | 9 | hg19 | One filtered table per cell line. Each lists genomic intervals, strand and differential analysis of the unique-read subset. These are neither raw counts nor replicate-level start lists. |
+| GSE290597 | 4 | GRCh38 | Three FLAIR GTF files marked denovo.removed and one merged count table. Preserve gene and transcript versions. Verify the model-to-count join and the two splice coordinates before using an isoform. |
+| GSE294673 | 27 | GRCh38 | Count tables for 22 human cell-line libraries and five tissues. Human muscle, spleen and kidney occur after interleaved non-human samples. The sum of the Count column is 282,377,369 over the human files. Positions can repeat across annotation rows. |
+
+For ReCappable-seq, retain the strand and the original expansion class. The positions of matching, unclipped records agree with 1-based reference coordinates on the transcribed strand in a 1.28 Mb X/Y check. Verify coordinate conventions locally before combining with BED. Use both X and Y assignments when assessing an identical PAR1 locus. Report flanking coverage separately because a unique-mapping filter can remove both copies. Avoid using a missing filtered call to establish absence.
+
+~~~bash
+python3 -B collections/g28/verify_start_files.py
+python3 -B collections/g28/verify_start_files.py --live
+~~~
+
+The default verifies the manifest, run joins and totals. The live option retrieves four family SOFT files and the 55 selected products, checks file membership, hashes, lengths and basic formats. Use `--cache DIR` instead to check a flat local copy containing the original GEO filenames.
