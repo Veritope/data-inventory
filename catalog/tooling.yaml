@@ -697,7 +697,9 @@
   - tsv
   - code
   landing_url: https://mtokuyama.github.io/ERVmap/
-  download_url: https://github.com/mtokuyama/ERVmap
+  download_url: https://raw.githubusercontent.com/mtokuyama/ERVmap/master/ref/ERVmap.bed
+  api: https://api.github.com/repos/mtokuyama/ERVmap/contents/ref/ERVmap.bed
+  size_bytes: 102336
   license: unknown
   license_url: https://github.com/mtokuyama/ERVmap
   access: open
@@ -715,14 +717,15 @@
       provides the standard locus set and pipeline to screen tumors for ERV antigen sources.
 
       '
-  agent_access: 'Code + locus annotation on GitHub, no auth. Accuracy debated vs Telescope (see PNAS exchange
-    10.1073/pnas.1907705116 / 10.1073/pnas.1915450116).
-
-    '
-  caveats: 'NO LICENSE file located in the GitHub repo (flag before reuse). It is a tool + annotation,
-    not a tumor antigen dataset per se. Human only; read-assignment accuracy is contested.
-
-    '
+  agent_access: >-
+    Checked 2026-12-28. The direct link returns 3,220 tab-separated six-field loci from
+    ref/ERVmap.bed. The API provides the file identity. Follow the project documentation
+    for GRCh38. Chromosome names omit the chr prefix. Preserve both text and numeric IDs.
+  caveats: >-
+    All 3,220 strand fields are plus in this file. They cannot identify the strand
+    of transcription. Many loci also occur in the older RetroTector collection. Read
+    assignment has been debated (10.1073/pnas.1907705116 and 10.1073/pnas.1915450116).
+    This is a reference tool and annotation. Dataset reuse terms remain unverified.
 - id: figshare
   name: figshare
   category: tooling

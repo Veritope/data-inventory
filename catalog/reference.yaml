@@ -4521,7 +4521,8 @@
   formats: [tsv, gz, sql]
   landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/
   download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/rmsk.txt.gz
-  license: unknown
+  license: UCSC database files and tables freely usable for any purpose
+  license_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/
   access: open
   provenance:
     maintainer: UCSC Genome Browser
@@ -4540,7 +4541,7 @@
   caveats: >-
     Repeat overlap alone does not establish promoter initiation, transcript
     structure, tumor selectivity or antigen presentation. Pair with Umap and
-    independent RNA controls. The UCSC directory is mutable. Verify reuse terms for repeat annotations and underlying libraries before redistribution.
+    independent RNA controls. The UCSC directory is mutable. The directory permits use of its files and tables for any purpose. Verify separate terms for underlying repeat libraries before redistribution.
 
 - id: uniprot-human-protein-variation
   name: UniProt human protein-altering variation index and Swiss-Prot humsavar
@@ -4658,3 +4659,240 @@
     maxima can reflect very small cohorts. Use current Ensembl or gnomAD frequencies and check UCSC redistribution
     terms.
   size_bytes: 72483171620
+- id: ucsc-human-hg19-2bit
+  name: Human GRCh37 genome sequence in UCSC twoBit (hg19)
+  category: reference
+  species:
+  - human
+  description: The original UCSC hg19 chromosome sequences include alternative haplotypes and unplaced
+    contigs. The nominal 25 primary sequences here mean chromosomes 1 to 22, X, Y and M.
+  scale: 93 reference sequences spanning 3,137,161,264 bases, including 3,095,693,983 on the 25 chromosomes
+  modalities:
+  - genome-assembly
+  - genome-reference
+  formats:
+  - 2bit
+  - json
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.2bit
+  api: https://api.genome.ucsc.edu/list/chromosomes?genome=hg19
+  size_bytes: 816241703
+  license: unknown
+  access: open
+  accessions:
+  - hg19
+  - GRCh37
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/md5sum.txt
+  relevance:
+    programs:
+    - presentation
+    why: G28 direct matching of human peptide-encoding intervals, untranslated regions and multi-mapping
+      flanks across references. Supports an independent check of coordinate conventions.
+  agent_access: Verified 2026-12-28. The whole-file digest matches md5sum.txt. Open as a twoBit sequence
+    file and select chromosomes explicitly. The API lists sequence lengths. Read zero-based, half-open
+    offsets and normalize soft masking for literal comparisons.
+  caveats: Keep the original non-rCRS chrM of 16,571 bases separate from the patch release and revised
+    mitochondrial sequence. Use the original assembly when interpreting hg19 sources. Check provider terms
+    before redistribution. This sequence record excludes third-party annotations and separately licensed
+    coordinate conversion files.
+- id: ucsc-human-hg38-2bit
+  name: Human GRCh38 genome sequence in UCSC twoBit (hg38)
+  category: reference
+  species:
+  - human
+  description: The UCSC hg38 reference sequence contains chromosomes, alternate haplotypes and additional
+    contigs. The 25 primary sequences here mean chromosomes 1 to 22, X, Y and M.
+  scale: 455 reference sequences spanning 3,209,286,105 bases, including 3,088,286,401 on the 25 chromosomes
+  modalities:
+  - genome-assembly
+  - genome-reference
+  formats:
+  - 2bit
+  - json
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit
+  api: https://api.genome.ucsc.edu/list/chromosomes?genome=hg38
+  size_bytes: 835393456
+  license: unknown
+  access: open
+  accessions:
+  - hg38
+  - GRCh38
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/md5sum.txt
+  relevance:
+    programs:
+    - presentation
+    why: G28 direct matching of human peptide-encoding intervals, untranslated regions and multi-mapping
+      flanks across references. Supports an independent check of coordinate conventions.
+  agent_access: Verified 2026-12-28. The whole-file digest matches md5sum.txt. Open as a twoBit sequence
+    file and select chromosomes explicitly. The API lists sequence lengths. Read zero-based, half-open
+    offsets and normalize soft masking for literal comparisons.
+  caveats: This is the base assembly. Do not silently mix patch, alternate, analysis-set or decoy references
+    with the 25-chromosome denominator. Check provider terms before redistribution. This sequence record
+    excludes third-party annotations and separately licensed coordinate conversion files.
+- id: ucsc-human-hs1-2bit
+  name: Human T2T-CHM13v2.0 genome sequence in UCSC twoBit (hs1)
+  category: reference
+  species:
+  - human
+  description: The UCSC release of T2T-CHM13 version 2 contains chromosomes 1 to 22, X, Y and M, including
+    difficult repeat-rich regions. Its coordinates and chromosome lengths differ from GRCh38.
+  scale: 25 reference sequences spanning 3,117,292,070 bases, including 3,117,292,070 on the 25 chromosomes
+  modalities:
+  - genome-assembly
+  - genome-reference
+  formats:
+  - 2bit
+  - json
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.2bit
+  api: https://api.genome.ucsc.edu/list/chromosomes?genome=hs1
+  size_bytes: 812327608
+  license: unknown
+  access: open
+  accessions:
+  - hs1
+  - T2T-CHM13v2.0
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/md5sum.txt
+  relevance:
+    programs:
+    - presentation
+    why: G28 direct matching of human peptide-encoding intervals, untranslated regions and multi-mapping
+      flanks across references. Supports an independent check of coordinate conventions.
+  agent_access: Verified 2026-12-28. The whole-file digest matches md5sum.txt. Open as a twoBit sequence
+    file and select chromosomes explicitly. The API lists sequence lengths. Read zero-based, half-open
+    offsets and normalize soft masking for literal comparisons.
+  caveats: A second reference can check local coding possibilities and repeat annotations. It cannot measure
+    population variation or independently validate tumor specificity. Check provider terms before redistribution.
+    This sequence record excludes third-party annotations and separately licensed coordinate conversion
+    files.
+- id: vargiu-hg19-retrotector-master
+  name: RetroTector catalog of 3,173 human endogenous retroviral regions on hg19
+  category: reference
+  species:
+  - human
+  description: Vargiu et al. provide the genomic endpoints, chain scores, structural classifications and
+    other fields of RetroTector regions. The 115-column master sheet retains decreasing endpoints as well
+    as increasing ones.
+  scale: 3,173 distinct region IDs, 23,935,025 distinct reference bases when both endpoints are included
+  modalities:
+  - genome-reference
+  - erv-locus-annotation
+  - repeat-annotation
+  formats:
+  - xls
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4724089/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4724089.1/12977_2015_232_MOESM1_ESM.xls
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4724089/fullTextXML
+  size_bytes: 6710272
+  license: CC0-1.0
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4724089/
+  access: open
+  accessions:
+  - PMC4724089
+  - hg19
+  provenance:
+    maintainer: Vargiu et al. / Retrovirology
+    key_refs:
+    - 10.1186/s12977-015-0232-y
+    - PMID:26800882
+  relevance:
+    programs:
+    - presentation
+    why: G28 distinguishes broad regional membership from local Alu or LTR overlap when assessing published
+      human peptide sources. The regions overlap the later ERVmap collection.
+  agent_access: Verified 2026-12-28. Parse sheet hg19_herv_master_20150608 with an XLS reader. Preserve
+    rvnr and the order of chainstart and chainend before deriving a sorted interval. Verify endpoints
+    and strand against sequence.
+  caveats: Broad spans can contain unrelated nested repeats. Membership does not establish an active retroviral
+    promoter or a specific coding locus. The paper applies CC0 to its data unless indicated otherwise.
+    The article itself is CC BY 4.0. This record covers the supplementary data only.
+- id: ucsc-hg19-repeatmasker
+  name: UCSC RepeatMasker annotations for GRCh37 on hg19
+  category: reference
+  species:
+  - human
+  description: Orientation, name, class, family and consensus positions of repeat alignments in the UCSC
+    hg19 database. Local element boundaries can be narrower than a larger genomic region of interest.
+  scale: 5,481,341 RepeatMasker rows in the hg19 dump
+  modalities:
+  - genome-reference
+  - repeat-annotation
+  formats:
+  - tsv
+  - gzip
+  - sql
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/rmsk.txt.gz
+  size_bytes: 148359433
+  license: UCSC database files and tables freely usable for any purpose
+  license_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/
+  access: open
+  accessions:
+  - hg19
+  - GRCh37
+  - rmsk
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/rmsk.sql
+  relevance:
+    programs:
+    - presentation
+    why: G28 direct comparison of local transposable element assignments to older human cancer RNA and
+      peptide coordinates.
+  agent_access: Verified 2026-12-28. Read the headerless gzip table with rmsk.sql. Columns 6 through 8
+    give chromosome and zero-based half-open boundaries. Columns 10 through 13 give strand, name, class
+    and family.
+  caveats: Use the matching assembly and count overlap bases once. Distinguish local identity from co-transcription.
+    The directory statement applies to its files and tables. Check separate terms for underlying repeat
+    libraries.
+- id: ucsc-hs1-t2t-repeatmasker
+  name: T2T-CHM13v2.0 RepeatMasker alignments on UCSC hs1
+  category: reference
+  species:
+  - human
+  description: The t2tRepeatMasker track stores individual human repeat alignments and interrupted blocks
+    as a bigRmsk bigBed. It includes local family names and orientation on the hs1 coordinate system.
+  scale: 25 chromosome sequences, 360,721,062 bytes in the primary bigBed file
+  modalities:
+  - genome-reference
+  - repeat-annotation
+  formats:
+  - bigbed
+  - json
+  landing_url: https://hgdownload.soe.ucsc.edu/gbdb/hs1/t2tRepeatMasker/
+  download_url: https://hgdownload.soe.ucsc.edu/gbdb/hs1/t2tRepeatMasker/chm13v2.0_rmsk.bb
+  api: https://api.genome.ucsc.edu/list/schema?genome=hs1;track=t2tRepeatMasker
+  size_bytes: 360721062
+  license: unknown
+  access: open
+  accessions:
+  - hs1
+  - T2T-CHM13v2.0
+  - t2tRepeatMasker
+  provenance:
+    maintainer: UCSC Genome Browser / T2T
+    key_refs:
+    - https://api.genome.ucsc.edu/list/tracks?genome=hs1
+  relevance:
+    programs:
+    - presentation
+    why: G28 cross-assembly check for local Alu and LTR assignments of reported human peptide-encoding
+      segments.
+  agent_access: Verified 2026-12-28. Query by chromosome and zero-based half-open interval in the bigBed
+    or use getData/track with genome hs1 and track t2tRepeatMasker. Pair blockSizes with blockStarts.
+    Keep aligned blocks with nonnegative offsets.
+  caveats: An encompassing chromStart to chromEnd span may include a gap or a different nested element.
+    Family assignments can change between releases. Check terms for the track and component repeat libraries
+    before redistribution.
