@@ -2653,3 +2653,37 @@
     a spectrum may depend on the original project. No universal content reuse license was confirmed for the
     MassIVE conversion. The two PROXI examples retrieve the same SW480 spectrum from PXD001550 and count as
     one observation.
+
+- id: rcsb-pdb-modelserver
+  name: RCSB PDB ModelServer coordinate API
+  category: tooling
+  species:
+  - human
+  description: RCSB ModelServer exports selected atoms and local residue neighborhoods from experimental structures.
+    It supports access to individual subunits of large assemblies using entity and chain identifiers.
+  scale: Public service with per-entry queries. Human example 5GJQ.
+  modalities:
+  - structural-biology
+  - coordinate-query
+  formats:
+  - api
+  - mmcif
+  landing_url: https://models.rcsb.org/
+  api: https://models.rcsb.org/v1/5gjq/residueInteraction?auth_asym_id=Q&label_seq_id=14&radius=10&encoding=cif
+  license: CC0-1.0 for deposited PDB data
+  license_url: https://www.rcsb.org/pages/policies
+  access: open
+  provenance:
+    maintainer: RCSB Protein Data Bank
+    key_refs:
+    - 10.2210/pdb5GJQ/pdb
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check the presence and local environment of a mapped human residue without downloading an entire large
+      assembly.
+  agent_access: The API example returns coordinates near auth_asym_id Q, label_seq_id 14 for human 5GJQ. ModelServer
+    also supports C-alpha queries by label_entity_id. Use the API documentation for parameter definitions.
+  caveats: The service covers many species. The example concerns a human structure. Empty coordinate selections
+    are possible. Crystal contacts and modeled fragments require independent assembly and validation checks.
