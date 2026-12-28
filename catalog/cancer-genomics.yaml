@@ -40585,7 +40585,10 @@
     associated source independently. Keep clinical identifiers private. Experimental design conflict. The PXD024696
     community SDRF assigns all tumors to the heavy channel. The authors document seven heavy and six light
     tumors in PMC9637947 File S1. Only 12 of the 13 numerical sample labels coincide directly. Check the original
-    map, raw evidence and prior ratio inversions before directional analysis.
+    map, raw evidence and prior ratio inversions before directional analysis. Treat the numerical suffixes
+    of the AACR H/L columns as study labels. A shared number with a PRIDE filename is insufficient to establish
+    a sample link or the direction of the tissue ratio. Require a documented crosswalk and verify assay consistency
+    using unrelated control measurements before any directional comparison.
 - category: cancer-genomics
   species:
   - human
@@ -40632,7 +40635,10 @@
     clinical identifiers private. Experimental design conflict. The PXD024696 community SDRF assigns all tumors
     to the heavy channel. The authors document seven heavy and six light tumors in PMC9637947 File S1. Only
     12 of the 13 numerical sample labels coincide directly. Check the original map, raw evidence and prior
-    ratio inversions before directional analysis.
+    ratio inversions before directional analysis. Treat the numerical suffixes of the AACR H/L columns as study
+    labels. A shared number with a PRIDE filename is insufficient to establish a sample link or the direction
+    of the tissue ratio. Require a documented crosswalk and verify assay consistency using unrelated control
+    measurements before any directional comparison.
 - category: cancer-genomics
   species:
   - human
@@ -41020,6 +41026,9 @@
   caveats: The selected table does not include all measured proteins. Its H/L labels alone do not establish
     tissue orientation. Inspect the author sample annotation and verify patient numbering and swaps before
     merging PXD024696 or PXD028428. Same discovery cohort. Attribute the authors and check third-party rights.
+    Treat the numerical suffixes of the AACR H/L columns as study labels. A shared number with a PRIDE filename
+    is insufficient to establish a sample link or the direction of the tissue ratio. Require a documented crosswalk
+    and verify assay consistency using unrelated control measurements before any directional comparison.
 - category: cancer-genomics
   species:
   - human
@@ -54310,3 +54319,40 @@
   agent_access: Public study metadata verified. Consult the study page for authorized access options.
   caveats: Sample counts overlap across assays. Keep repeated passages and related molecular analyses grouped.
     This entry covers public metadata only. Individual data require separate authorization.
+
+- id: geo-gse86958-rna
+  name: Lung invasive mucinous adenocarcinoma and adjacent lung RNA sequencing (GSE86958)
+  category: cancer-genomics
+  species:
+  - human
+  description: Public human lung transcriptome study with paired tissue sources from six people. This project
+    was cited by a later PLEKHA6 study. Only the public series and platform metadata were checked.
+  scale: 12 sample links on Illumina HiSeq 2500 (Homo sapiens)
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - soft
+  - text
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86958
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86958&targ=self&form=text&view=brief
+  accessions:
+  - GSE86958
+  - GPL16791
+  - PRJNA343087
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:28255028
+    - GSE86958
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Identify source species and sample context behind published cell and tissue expression comparisons.
+  agent_access: Use the GEO series brief for metadata only. Confirm the linked platform and BioProject, and
+    consult the original paper for source definitions and reuse conditions.
+  caveats: This is a transcriptome study in mucinous adenocarcinoma. It cannot establish a small-cell or other
+    cancer phosphosite event. Linked biosamples may be reused across publications.

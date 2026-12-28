@@ -18898,3 +18898,78 @@
     header. The landing link is the text GenPept record.
   caveats: The original table lacks a version suffix. Matching the archived coordinates identifies a compatible
     sequence without proving which FASTA the study used. Rat residues require explicit alignment to human.
+
+- id: ksr-live-substrate-tables
+  name: KSR-LIVE temporal kinase–substrate reference tables
+  category: reference
+  species:
+  - human
+  - mouse
+  description: Supporting tables containing identified kinase–substrate relationships and Akt and Rps6kb1 prediction
+    scores with training assignments. The study integrates human and mouse sources and maps orthologs.
+  scale: Two public supplementary workbooks with verified headers
+  size_bytes: 836488
+  modalities:
+  - phosphoproteomics
+  - kinase-substrate
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4918924/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4918924.1/pone.0157763.s002.xlsx
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC4918924
+  - 10.1371/journal.pone.0157763
+  provenance:
+    maintainer: PLOS ONE and PubMed Central
+    key_refs:
+    - 10.1371/journal.pone.0157763
+    - PMID:27336693
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Separate inferred upstream activity from observations of a particular substrate site.
+  agent_access: Check the publication supplement S1 Table. S2 Table is at https://pmc-oa-opendata.s3.amazonaws.com/PMC4918924.1/pone.0157763.s003.xlsx.
+    Both were verified by source metadata and ZIP signatures.
+  caveats: The underlying references have separate terms. Site labels and predicted relationships may inherit
+    cross-species mapping or database ambiguity.
+- id: geo-gse345955-rna
+  name: Long-read RNA sequencing of mouse podocyte models (GSE345955)
+  category: reference
+  species:
+  - mouse
+  description: Published Oxford Nanopore RNA profiles in murine kidney cell models. The study links a separate
+    mass spectrometry project.
+  scale: 8 sample links on PromethION (Mus musculus)
+  modalities:
+  - bulk-rna-seq
+  - cell-lines
+  formats:
+  - soft
+  - text
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE345955
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE345955&targ=self&form=text&view=brief
+  accessions:
+  - GSE345955
+  - GPL26624
+  - PRJNA1522455
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42695984
+    - GSE345955
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    why: Identify source species and sample context behind published cell and tissue expression comparisons.
+  agent_access: Use the GEO series brief for metadata only. Confirm the linked platform and BioProject, and
+    consult the original paper for source definitions and reuse conditions.
+  caveats: Related to PXD051018 via the same article. Mouse RNA does not establish human phosphorylation or
+    PTM occupancy.
