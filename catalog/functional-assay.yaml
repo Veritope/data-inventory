@@ -15864,3 +15864,47 @@
     verified_on: '2026-12-28'
   agent_access: Figshare API and listed file checksums verified 2026-12-28. The study endpoint also returns
     other supplements. Restrict to the indexed dataset DOIs and review rights.
+
+- id: nci-sclc-dtp-concentration-response-20211222
+  name: NCI Small Cell Lung Cancer Project concentration-response archive, December 2021 file
+  category: functional-assay
+  species:
+  - human
+  description: Official NCI concentration-response tables for the SCLC project. The release includes measured
+    percent of control, replicate counts and dispersion, fitted curves, censoring flags and the line and compound
+    dictionaries.
+  scale: 70 assayed cell lines and 526 compounds. 43,304 experiments with 389,736 dose rows, including 226
+    rows with no observed response.
+  modalities:
+  - cell-lines
+  - drug-response
+  - dose-response
+  formats:
+  - zip
+  - csv
+  - txt
+  landing_url: https://sclccelllines.cancer.gov/sclc/downloads.xhtml
+  download_url: https://sclccelllines.cancer.gov/sclc/files/sclc.data.22DEC2021.zip
+  accessions:
+  - sclc.data.22DEC2021.zip
+  license: unknown
+  access: open
+  provenance:
+    maintainer: US National Cancer Institute, Developmental Therapeutics Program
+    key_refs:
+    - PMID:27247353
+    - PMID:32586373
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. A primary source for checking fitted drug-response estimates against the underlying observations
+      and separating technical repeats from model diversity.
+  agent_access: Use the corrected archive on the NCI page. Read the README. Join experiment id to experiment_id
+    in the curve and dose tables. The dictionary uses NSC numbers. Reported curve concentrations and log IC50
+    are in molar units.
+  caveats: The download page labels this as the December 2019 release, and the archive filename is dated 22
+    December 2021. NCI documents historical SW-1271 and NCI-H2066 label corrections. The 76-line dictionary
+    exceeds the number assayed. Includes comparison histologies, lines of shared origin and varying numbers
+    of experiments. Overlaps GSE73160 and the NCI component of SCLC-CellMiner. Do not count these as independent
+    screens. Reuse terms unverified.
