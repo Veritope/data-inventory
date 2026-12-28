@@ -24563,3 +24563,94 @@
   caveats: The abstract and figure denominators differ. Plasma immunoreactivity does not establish native tissue
     exposure. Reuse is noncommercial under the article terms.
   api: https://pmc-oa-opendata.s3.amazonaws.com/PMC10674625.1/PMC10674625.1.xml
+
+- id: gse183984-asan-crc-cetuximab-paired-rna
+  name: Colorectal tumor RNA before and after cetuximab-based chemotherapy (Asan, GSE183984)
+  category: cancer-genomics
+  species:
+  - human
+  description: Bulk RNA profiles from formalin-fixed colorectal tumors with specimen site and pre-treatment,
+    post-treatment progression or nonprogression labels. GEO supplies raw counts and FPKM with Ensembl identifiers.
+    The associated Kim et al. supplement lists 394 transcripts with fold changes and adjusted probabilities.
+  scale: 113 specimen columns in each of two tables with 58,735 rows. Only part of the series is paired.
+  modalities:
+  - bulk-rna-seq
+  - clinical
+  - gene-expression-signature
+  formats:
+  - csv
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183984&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE183nnn/GSE183984/suppl/GSE183984_ASAN_RNASEQ_FPKM_ensg.csv.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE183984
+  - GPL16791
+  - PRJNA762571
+  - SRP336745
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34779495
+    - PMID:35102212
+    - 10.1038/s41598-022-05694-x
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31 and EP-003. Separates site, treatment timing and progression labels for evaluating bulk RNA signatures
+      in metastatic CRC.
+  agent_access: Read sample fields in the GEO series matrix and files under suppl/. The counts file is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE183nnn/GSE183984/suppl/GSE183984_ASAN_RNASEQ_raw_counts_ensg.csv.gz.
+    Kim et al. Supplementary Table 2 is a separate CSV at https://pmc-oa-opendata.s3.amazonaws.com/PMC8803829.1/41598_2022_5694_MOESM4_ESM.csv.
+  caveats: Resolve expression columns against GEO labels explicitly. One string differs in numeric padding.
+    Check visit, organ, donor key and combination regimen before pairing. The papers use the same GEO accession.
+    Do not assume MSS, identical exposure, prior response or independent subjects from specimen count. The
+    Kim article is CC BY 4.0. Separate GEO reuse terms are unverified.
+- id: gse84270-li-paired-liver-cetuximab-folfox
+  name: Paired liver metastasis mRNA and small RNA after cetuximab and FOLFOX (Li et al., GSE84270)
+  category: cancer-genomics
+  species:
+  - human
+  description: Two metastatic colorectal cancer cases with a reported prolonged initial response had liver
+    biopsies before treatment and after acquired resistance. Corresponding processed expression counts in
+    GSE84267 and GSE84269 cover genes and mature microRNAs, respectively.
+  scale: Two donor pairs, four biopsy specimens and eight count files across two assays.
+  modalities:
+  - bulk-rna-seq
+  - small-rna-seq
+  - clinical
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84270&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84267/matrix/GSE84267_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE84270
+  - GSE84267
+  - GSE84269
+  - GPL11154
+  - PRJNA328492
+  - PRJNA328500
+  - PRJNA328501
+  - SRP078268
+  - SRP078266
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:31018951
+    - 10.21873/cgp.20126
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31 and EP-003. The same organ at both biopsies and a second RNA assay enable a case-level check
+      on treatment-associated expression shifts.
+  agent_access: Fetch both subseries matrices. Follow Sample_supplementary_file_1 over HTTPS for each specimen.
+    Match the exact title stem and treatment state across assays. All eight count files were readable.
+  caveats: The two assays reuse biopsies. The series reports tumor purities above 50 percent. Residual differences
+    in cellularity and lesion identity remain possible. The regimen does not isolate cetuximab. Check microsatellite
+    status before stratification. The series is too small for reliable inference. Redistribution terms unverified.

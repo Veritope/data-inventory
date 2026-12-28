@@ -14169,6 +14169,62 @@
     "commercial_use": null
   },
   {
+    "id": "gse183984-asan-crc-cetuximab-paired-rna",
+    "name": "Colorectal tumor RNA before and after cetuximab-based chemotherapy (Asan, GSE183984)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Bulk RNA profiles from formalin-fixed colorectal tumors with specimen site and pre-treatment, post-treatment progression or nonprogression labels. GEO supplies raw counts and FPKM with Ensembl identifiers. The associated Kim et al. supplement lists 394 transcripts with fold changes and adjusted probabilities.",
+    "scale": "113 specimen columns in each of two tables with 58,735 rows. Only part of the series is paired.",
+    "modalities": [
+      "bulk-rna-seq",
+      "clinical",
+      "gene-expression-signature"
+    ],
+    "formats": [
+      "csv",
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183984&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE183nnn/GSE183984/suppl/GSE183984_ASAN_RNASEQ_FPKM_ensg.csv.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE183984",
+      "GPL16791",
+      "PRJNA762571",
+      "SRP336745"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:34779495",
+        "PMID:35102212",
+        "10.1038/s41598-022-05694-x"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31 and EP-003. Separates site, treatment timing and progression labels for evaluating bulk RNA signatures in metastatic CRC."
+    },
+    "agent_access": "Read sample fields in the GEO series matrix and files under suppl/. The counts file is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE183nnn/GSE183984/suppl/GSE183984_ASAN_RNASEQ_raw_counts_ensg.csv.gz. Kim et al. Supplementary Table 2 is a separate CSV at https://pmc-oa-opendata.s3.amazonaws.com/PMC8803829.1/41598_2022_5694_MOESM4_ESM.csv.",
+    "caveats": "Resolve expression columns against GEO labels explicitly. One string differs in numeric padding. Check visit, organ, donor key and combination regimen before pairing. The papers use the same GEO accession. Do not assume MSS, identical exposure, prior response or independent subjects from specimen count. The Kim article is CC BY 4.0. Separate GEO reuse terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE183nnn/GSE183984/suppl/GSE183984_ASAN_RNASEQ_FPKM_ensg.csv.gz",
+    "commercial_use": null
+  },
+  {
     "id": "gse190374-prostate-celllines",
     "name": "GSE190374 / PRJNA786902 — Nine Canine Prostate Cancer Cell Lines RNA-seq",
     "category": "cancer-genomics",
@@ -16309,6 +16365,65 @@
       3
     ],
     "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/40/SRP070840/sra.junctions.SRP070840.ALL.MM.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "gse84270-li-paired-liver-cetuximab-folfox",
+    "name": "Paired liver metastasis mRNA and small RNA after cetuximab and FOLFOX (Li et al., GSE84270)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Two metastatic colorectal cancer cases with a reported prolonged initial response had liver biopsies before treatment and after acquired resistance. Corresponding processed expression counts in GSE84267 and GSE84269 cover genes and mature microRNAs, respectively.",
+    "scale": "Two donor pairs, four biopsy specimens and eight count files across two assays.",
+    "modalities": [
+      "bulk-rna-seq",
+      "small-rna-seq",
+      "clinical"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84270&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84267/matrix/GSE84267_series_matrix.txt.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE84270",
+      "GSE84267",
+      "GSE84269",
+      "GPL11154",
+      "PRJNA328492",
+      "PRJNA328500",
+      "PRJNA328501",
+      "SRP078268",
+      "SRP078266"
+    ],
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:31018951",
+        "10.21873/cgp.20126"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31 and EP-003. The same organ at both biopsies and a second RNA assay enable a case-level check on treatment-associated expression shifts."
+    },
+    "agent_access": "Fetch both subseries matrices. Follow Sample_supplementary_file_1 over HTTPS for each specimen. Match the exact title stem and treatment state across assays. All eight count files were readable.",
+    "caveats": "The two assays reuse biopsies. The series reports tumor purities above 50 percent. Residual differences in cellularity and lesion identity remain possible. The regimen does not isolate cetuximab. Check microsatellite status before stratification. The series is too small for reliable inference. Redistribution terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84267/matrix/GSE84267_series_matrix.txt.gz",
     "commercial_use": null
   },
   {
@@ -36007,6 +36122,56 @@
     "commercial_use": null
   },
   {
+    "id": "an-2024-pdac-organoid-prior-treatment-response",
+    "name": "Pancreatic cancer organoid drug-response matrix with prior-treatment labels (An 2024)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Figure 2A prints individual IC50 values for five clinical agents and Metavert. The aligned column labels identify prior chemotherapy and reported PDAC subtype.",
+    "scale": "36 organoids from 36 patients, 29 untreated and seven previously treated",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "clinical"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402625/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11402625.1/PMC11402625.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC11402625"
+    ],
+    "provenance": {
+      "maintainer": "An et al. / PubMed Central",
+      "key_refs": [
+        "10.1016/j.tranon.2024.102109",
+        "PMID:39217851"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Supports tests of co-response after adjustment for prior chemotherapy and the remaining drugs."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the PDF. Figure 2A on page six contains numeric cells above the summary distributions.",
+    "caveats": "Irinotecan is the tested parent compound. Two coded columns have identical six-agent profiles. Some background scores are right-censored. No longitudinal contrast is established. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11402625.1/PMC11402625.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "antijen",
     "name": "AntiJen Database (quantitative binding, functional & immunogenicity data)",
     "category": "functional-assay",
@@ -36172,6 +36337,57 @@
     ],
     "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/",
     "commercial_use": null
+  },
+  {
+    "id": "beutel-2021-pdac-therapy-response-and-history",
+    "name": "Pancreatic organoid response classes, treatment history and clinical outcomes (Beutel 2021)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Supplementary Figure S4A classifies single-agent response to gemcitabine, paclitaxel, irinotecan, fluorouracil and oxaliplatin. A clinical table provides prior treatment counts. Figure 3 in the article matches a subset to actual regimens and outcomes.",
+    "scale": "28 organoids, 16 evaluable cases with clinical response labels including five with prior treatment",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "clinical"
+    ],
+    "formats": [
+      "zip",
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8196829/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8196829.1/cancers-13-02539-s001.zip",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC8196829"
+    ],
+    "provenance": {
+      "maintainer": "Beutel et al. / PubMed Central",
+      "key_refs": [
+        "10.3390/cancers13112539",
+        "PMID:34064221"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Supports checks of response concordance across drugs and line of treatment as well as selection into clinical evaluation."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the supplemental ZIP with a PDF. Compare Figure S4A with Figure 3B and 3C of the main article and retain one model per person.",
+    "caveats": "The three-level classes are ordinal. The tested agent is irinotecan. The 28 cases include two other pancreatic histologies alongside 26 PDACs. Clinical outcome data are incomplete. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8196829.1/cancers-13-02539-s001.zip",
+    "commercial_use": true
   },
   {
     "id": "beyer-kras-back-pocket-source",
@@ -37960,6 +38176,56 @@
     "commercial_use": null
   },
   {
+    "id": "ekawa-2026-pdac-organoid-ic50-clinical-outcomes",
+    "name": "Pancreatic cancer organoid IC50 and clinical drug response tables (Ekawa 2026)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Published Tables 1 and 2 link anonymized organoid response to SN-38, gemcitabine, paclitaxel, oxaliplatin and fluorouracil with clinical regimens and observed response categories.",
+    "scale": "Seven patients contributed ten lines. The linked tables show six patients and nine models.",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "clinical"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099696/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13099696.1/PMC13099696.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC13099696"
+    ],
+    "provenance": {
+      "maintainer": "Ekawa et al. / PubMed Central",
+      "key_refs": [
+        "10.1007/s12094-025-04111-9",
+        "PMID:41269488"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Provides a small independent check of direct drug responses with multiple model rows per person."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the PDF. The two tables on the third PDF page are embedded images.",
+    "caveats": "Repeated models from one specimen are not distinct metastatic lesions. Two controls are marked ND. One case includes two clinical lines. The single-agent results cannot isolate benefit from combination regimens. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13099696.1/PMC13099696.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "fang-2026-pancreatic-biliary-tumoroid-screens",
     "name": "Pancreatic and biliary cancer tumoroid response matrices (Fang 2026)",
     "category": "functional-assay",
@@ -38174,6 +38440,57 @@
     "commercial_use": true
   },
   {
+    "id": "forciniti-2026-pdac-tumorsphere-clinical-outcomes",
+    "name": "Pancreatic tumorsphere response summaries with clinical concordance (Forciniti 2026)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Published patient-level findings compare several pancreatic tumor responses with clinical outcomes. Metabolic and imaging summaries complement conventional assay readouts.",
+    "scale": "Five patients with tumorspheres among twelve processed specimens",
+    "modalities": [
+      "drug-response",
+      "tumorsphere",
+      "clinical",
+      "imaging"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13676843/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13676843.1/PMC13676843.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC13676843"
+    ],
+    "provenance": {
+      "maintainer": "Forciniti et al. / PubMed Central",
+      "key_refs": [
+        "10.1002/smll.75149",
+        "PMID:42592718"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Provides a distinct measurement platform for testing the applicability of organoid-based drug associations."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the PDF. The clinical outcome figure is labeled Correlation of sensing-integrated tumorspheres predictions with clinical outcomes in PDAC patients.",
+    "caveats": "Tumorsphere, organoid and patient-level responses use different endpoints. The small cohort cannot support broad generalization. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13676843.1/PMC13676843.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "fortuno-2025-tp53-minigene",
     "name": "Exploring the role of splicing in TP53 variant pathogenicity through predictions and minigene assays",
     "species": [
@@ -38223,6 +38540,55 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11715486.1/PMC11715486.1.xml",
+    "commercial_use": true
+  },
+  {
+    "id": "gassl-2022-pancreatic-organoid-context-response",
+    "name": "Chemotherapy response summaries for two pancreatic tumor organoid models (Gassl 2022)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Published curves and IC50 comparisons describe response variation across measurements in two coded patient-derived models. Agents include SN-38, gemcitabine, fluorouracil, oxaliplatin and paclitaxel.",
+    "scale": "Two source organoid models with repeated observations",
+    "modalities": [
+      "drug-response",
+      "organoid"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9688175/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9688175.1/PMC9688175.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC9688175"
+    ],
+    "provenance": {
+      "maintainer": "Gassl et al. / PubMed Central",
+      "key_refs": [
+        "10.3390/cancers14225617",
+        "PMID:36428711"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Supports checks of sensitivity to measurement context for the clinical pancreatic drug panel."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the PDF, including the response summaries for PANCO09b and PANCO11b.",
+    "caveats": "Distinguish source organoids and derived two-dimensional measurements. Replicates cannot increase the number of donors. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9688175.1/PMC9688175.1.pdf",
     "commercial_use": true
   },
   {
@@ -39448,6 +39814,106 @@
     "commercial_use": null
   },
   {
+    "id": "hennig-2019-pdac-organoid-subtype-response",
+    "name": "Pancreatic organoid subtype and chemotherapy response summaries (Hennig 2019)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Figure 4 reports response curves and grouped IC50 comparisons for gemcitabine, fluorouracil, oxaliplatin and irinotecan across pancreatic tumor subtypes.",
+    "scale": "22 lines in the source biobank and ten used for marker characterization",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "histology"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6525827/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6525827.1/PMC6525827.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC6525827"
+    ],
+    "provenance": {
+      "maintainer": "Hennig et al. / PubMed Central",
+      "key_refs": [
+        "10.1155/2019/1024614",
+        "PMID:31191661"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Provides a comparator for subtype differences in clinical-drug response."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the article PDF. Figure 4 contains the pharmacology summaries.",
+    "caveats": "The grouped figure does not establish patient-level pairing of each drug. Check the published erratum before reuse. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6525827.1/PMC6525827.1.pdf",
+    "commercial_use": true
+  },
+  {
+    "id": "hogenson-2022-gi-organoid-assay-variation",
+    "name": "Gastrointestinal organoid drug responses across assay contexts and clinical outcomes (Hogenson 2022)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Figure 3 compares relative response areas across five PDAC organoids for five agents including SN-38 and gemcitabine. Table 1 presents clinical treatment concordance in a larger gastrointestinal cancer cohort.",
+    "scale": "Five paired PDAC models for the five-drug comparison, eleven models in the clinical concordance analysis",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "clinical"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9746806.1/PMC9746806.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9746806.1/PMC9746806.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC9746806"
+    ],
+    "provenance": {
+      "maintainer": "Hogenson et al. / PubMed Central",
+      "key_refs": [
+        "10.1172/jci.insight.158060",
+        "PMID:36256477"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Helps assess whether co-response may reflect assay context or repeated measurements of the same donor."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the article PDF. Figure 3B includes the individual model labels and Figure 3C summarizes changes by assay context.",
+    "caveats": "The Figure 3 points include technical replicates. Some settings have overlapping markers. The paper also covers xenograft-derived samples. Linked GEO GSE212014 is an RNA series with overlapping models and separate terms. Count each donor once across sources. The article license covers only the published assay summaries. License applies only to the cited publication materials, subject to separate credit lines. The companion GSE212014 RNA series is cataloged separately as geo-gse212014-pdac-organoid-medium-control. Do not count it as an independent cohort.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9746806.1/PMC9746806.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "holderfield-rmc7977-source",
     "name": "RMC-7977 paper source data and crystal statistics",
     "category": "functional-assay",
@@ -39496,6 +39962,106 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11111408.1/41586_2024_7205_MOESM5_ESM.xlsx",
+    "commercial_use": true
+  },
+  {
+    "id": "hossan-2023-pancreatic-ampullary-organoid-heterogeneity",
+    "name": "Heterogeneity of response in pancreatic and ampullary organoids (Hossan 2023)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The figures compare aggregate response with distributions of single-organoid responses in human cancer models. One clinical course illustrates resistance during combination treatment.",
+    "scale": "Three named models covering pancreatic and ampullary cancer",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "imaging",
+      "clinical"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9854538.1/PMC9854538.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9854538.1/PMC9854538.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC9854538"
+    ],
+    "provenance": {
+      "maintainer": "Hossan et al. / PubMed Central",
+      "key_refs": [
+        "10.3390/bioengineering10010091",
+        "PMID:36671664"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Supports evaluation of the observational unit in within-tumor heterogeneity and mixed-response studies."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. The direct link opens the article figures and clinical example in the PDF.",
+    "caveats": "Distinct organoids within one culture cannot establish distinct metastatic sites or independent patient counts. Responses to mixtures do not establish each agent’s effect. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9854538.1/PMC9854538.1.pdf",
+    "commercial_use": true
+  },
+  {
+    "id": "hou-2018-human-pancreatic-organoid-response",
+    "name": "Comparative human pancreatic organoid pharmacology summaries (Hou 2018)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The published figures compare standard cytotoxics and a broader oncology panel in pancreatic tumor-derived models and related cells. Clinical controls include SN-38 and gemcitabine.",
+    "scale": "Two source pancreatic tumor models and related cells, 114 drugs in the oncology heatmap",
+    "modalities": [
+      "drug-response",
+      "organoid"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6013403/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6013403.2/PMC6013403.2.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC6013403"
+    ],
+    "provenance": {
+      "maintainer": "Hou et al. / PubMed Central",
+      "key_refs": [
+        "10.1177/2472555218766842",
+        "PMID:29673279"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Helps identify reused organoid model families and context-dependent response readouts."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the second PMC package version of the PDF. The control-drug curves and activity heatmap are separate figures.",
+    "caveats": "The model names hT1 and hM1 suggest possible overlap with other pancreatic organoid collections. Multiple cell types from one specimen cannot represent independent patients. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6013403.2/PMC6013403.2.pdf",
     "commercial_use": true
   },
   {
@@ -40845,6 +41411,56 @@
     "commercial_use": true
   },
   {
+    "id": "li-2025-pdac-organoid-chemosensitivity-panel",
+    "name": "Pancreatic cancer organoid screening and clinical treatment sensitivity (Li 2025)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The study reports patient-level variation in response to clinical agents and screening results for a broader antineoplastic panel in pancreatic cancer organoids.",
+    "scale": "Five pancreatic ductal adenocarcinoma organoids, four models in the 111-agent figure",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "clinical"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11863571/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11863571.1/PMC11863571.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC11863571"
+    ],
+    "provenance": {
+      "maintainer": "Li et al. / PubMed Central",
+      "key_refs": [
+        "10.1186/s13046-025-03332-8",
+        "PMID:40001264"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Supports checks of drug-panel breadth, exposure history and phenotype in a small independent pancreatic cohort."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the PDF. Locate the figure captioned High-throughput drug screening platform utilizing pancreatic cancer organoids.",
+    "caveats": "The paper includes additional xenograft analyses. Limit comparisons to the source human organoids. Irinotecan is a separate drug from its active metabolite. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11863571.1/PMC11863571.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "lin-2026-crc-tumor-like-clusters",
     "name": "Patient-derived resectable CRC cluster response figures (Lin 2026)",
     "category": "functional-assay",
@@ -41904,6 +42520,56 @@
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/",
     "commercial_use": null
+  },
+  {
+    "id": "nitschke-2025-pdac-functional-drug-sensitivity",
+    "name": "Pancreatic cancer organoid drug testing and clinical follow-up (Nitschke 2025)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Figure 3 shows tumor organoid responses to clinical agents and multidrug panels. Table 3 describes the linked clinical cohort and follow-up available after treatment.",
+    "scale": "Ten pancreatic ductal adenocarcinoma organoid cases with functional drug results",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "clinical"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178096/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12178096.1/PMC12178096.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC12178096"
+    ],
+    "provenance": {
+      "maintainer": "Nitschke et al. / PubMed Central",
+      "key_refs": [
+        "10.1002/ijc.35443",
+        "PMID:40296444"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Supports audits of matched therapy and outcome completeness in organoid studies."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the article PDF. Use Figure 3 and Table 3 to check the eligible sample counts.",
+    "caveats": "Assay formats vary across models. SN-38 is a component of a multidrug panel. The data do not establish a complete series of standalone SN-38 values. Follow-up is incomplete. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12178096.1/PMC12178096.1.pdf",
+    "commercial_use": true
   },
   {
     "id": "nolan-kras-interactomes-pxd043536",
@@ -45507,6 +46173,57 @@
     "commercial_use": true
   },
   {
+    "id": "sharick-2020-organoid-metabolic-treatment-heterogeneity",
+    "name": "Single-cell metabolic response and clinical course in patient tumor organoids (Sharick 2020)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The article reports response distributions in pancreatic and breast tumor organoids. Pancreatic cases include comparison of organoid response with recurrence-free survival during adjuvant treatment.",
+    "scale": "Two tumor types with clinical and imaging summaries across pancreatic cases",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "imaging",
+      "clinical"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7242740.1/PMC7242740.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7242740.1/PMC7242740.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC7242740"
+    ],
+    "provenance": {
+      "maintainer": "Sharick et al. / PubMed Central",
+      "key_refs": [
+        "10.3389/fonc.2020.00553",
+        "PMID:32500020"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Provides an alternative phenotypic endpoint for checking concordance between assay readouts and observed patient response."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the PDF. Figures 5 and 6 cover pancreatic clinical examples and outcomes.",
+    "caveats": "Use only the human clinical material. The study also includes xenograft and single-cell analyses with different units. Follow-up and treatment combinations vary. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7242740.1/PMC7242740.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "shee-2019-pan-cancer-drug-transcript-correlations",
     "name": "CTRP, GDSC and NCI60 transcript–drug correlations (Shee et al. 2019)",
     "category": "functional-assay",
@@ -46675,6 +47392,55 @@
     "commercial_use": null
   },
   {
+    "id": "wang-2026-pdac-organoid-drug-sensitivity-variation",
+    "name": "Pancreatic cancer organoid drug sensitivity and repeated model measurements (Wang 2026)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Figure 2 reports inter-model variation in pancreatic cancer organoid response and repeated drug comparisons. A small panel of selected agents is compared across four models.",
+    "scale": "A 32-agent initial screen and eight selected drugs in four models",
+    "modalities": [
+      "drug-response",
+      "organoid"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13218876/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13218876.1/PMC13218876.1.pdf",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC13218876"
+    ],
+    "provenance": {
+      "maintainer": "Wang et al. / PubMed Central",
+      "key_refs": [
+        "10.3389/fimmu.2026.1760379",
+        "PMID:42220503"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Supports auditing model reuse and the impact of selecting a panel for further study."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to the PDF. Figure 2 covers pharmacodynamic heterogeneity.",
+    "caveats": "Selection of active drugs limits estimates of broad drug sensitivity. Additional xenograft results should remain separate from direct patient organoid summaries. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13218876.1/PMC13218876.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "wansch-2025-pdac-combination-response",
     "name": "Pancreatic organoid single-agent and multidrug clinical response summaries (Wansch 2025)",
     "category": "functional-assay",
@@ -47030,6 +47796,57 @@
       3
     ],
     "ingest_endpoint": "https://data.mendeley.com/public-api/datasets/f4th68x66j",
+    "commercial_use": true
+  },
+  {
+    "id": "yang-2026-pdac-organoid-temporal-treatment-response",
+    "name": "Longitudinal response measurements in pancreatic tumor organoids (Yang 2026)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The linked supplemental spreadsheet contains day-indexed measurements accompanying the reported treatment-response models for chemotherapy, radiotherapy and their combination.",
+    "scale": "Three patient-derived models, one worksheet of repeated measurements",
+    "modalities": [
+      "drug-response",
+      "organoid",
+      "longitudinal",
+      "radiotherapy"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221962/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13221962.1/NIHMS2179288-supplement-2.xlsx",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC13221962"
+    ],
+    "provenance": {
+      "maintainer": "Yang et al. / PubMed Central",
+      "key_refs": [
+        "10.1016/j.radonc.2026.111470",
+        "PMID:41786221"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Distinguishes changes during an assay from serial patient sampling and supports outcome-time sensitivity checks."
+    },
+    "agent_access": "Public article, citation identifiers, package license and direct file checksum verified. Direct link to supplementary spreadsheet 2 in the PMC package. The first row gives observation day labels.",
+    "caveats": "Repeated measurements within each experiment are dependent. This endpoint cannot establish a new resistant tumor after clinical relapse. License applies only to the cited publication materials, subject to separate credit lines.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13221962.1/NIHMS2179288-supplement-2.xlsx",
     "commercial_use": true
   },
   {
