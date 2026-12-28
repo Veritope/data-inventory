@@ -4983,3 +4983,85 @@
     availability, file sizes and MD5 individually.
   caveats: The perfusion comparison includes diseased lung and repeated time points. The normalized summary
     alone cannot verify a novel RNA junction. Dataset reuse terms unverified.
+
+- id: cspa-cell-surface-capture-s2
+  name: Cell Surface Protein Atlas capture tables and peptides, S2 File
+  category: healthy-baseline
+  species:
+  - human
+  - mouse
+  description: Bausch-Fluck et al. report mass spectrometric cell-surface capture at the protein and peptide
+    levels. The human summary contains UniProt accessions, a confidence category and cell-type counts. A separate
+    table covers mouse proteins. Table C lists peptides with modification and motif annotations.
+  scale: 1,492 human proteins, 1,713 mouse proteins and 14,516 peptide table rows
+  modalities:
+  - proteomics
+  - glycoproteomics
+  - cell-surface-capture
+  formats:
+  - xlsx
+  landing_url: https://wollscheidlab.org/CSPA/
+  download_url: https://doi.org/10.1371/journal.pone.0121314.s003
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: Bausch-Fluck et al. via PLOS and Wollscheid Lab
+    key_refs:
+    - PMID:25894527
+    - 10.1371/journal.pone.0121314
+    - 10.1371/journal.pone.0121314.s003
+  accessions:
+  - 10.1371/journal.pone.0121314.s003
+  - PMC4404347
+  relevance:
+    programs:
+    - design
+    why: Check whether a predicted surface protein has experimental support and verify species and peptide
+      evidence.
+  agent_access: Read human IDs in Table A column ID_link. Use Table B for mouse. Table_C reports peptide matches.
+    The DOI file was byte-identical to the Wollscheid Lab S2 workbook on 2026-12-28.
+  caveats: Same study as PXD000589. Detection depends on cell types surveyed and the capture chemistry. Missing
+    glycopeptides cannot establish inaccessibility or normal-tissue safety. This experimental release is distinct
+    from the computational SURFY atlas.
+  size_bytes: 1430284
+- id: gse6894-normal-colon-crypts
+  name: GSE6894 — Paired normal human colonic crypt and surface expression measurements
+  category: healthy-baseline
+  species:
+  - human
+  description: Two-color transcript microarrays compare normal colonic crypt and upper surface compartments
+    in nine human pairs. Each array measures one compartment against a common reference.
+  scale: 18 GEO samples on GPL4787, GPL4788 and GPL4789, distributed as 1, 15 and 2 arrays respectively.
+  modalities:
+  - microarray
+  - tissue-compartment-expression
+  formats:
+  - soft
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6894
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE6nnn/GSE6894/matrix/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6894&targ=self&form=text&view=full
+  accessions:
+  - GSE6894
+  - GPL4787
+  - GPL4788
+  - GPL4789
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - PMID:17881565
+    - GEO:GSE6894
+  relevance:
+    programs:
+    - design
+    why: A normal proliferative-compartment reference for interpreting G32 tissue-level safety claims. Bulk
+      colon RNA can average proliferating crypt and upper epithelium signals.
+  agent_access: The GEO Series text record and three platform-specific matrix archives are public. Download
+    the matrices from the listed GEO directory and pair by the sample title and channel metadata.
+  caveats: Three of the nine crypt samples were measured on a different platform from their paired surface
+    sample. Check probe and platform compatibility and analyze same-platform pairs separately. Relative RNA
+    does not measure tissue injury. No dataset-specific redistribution license was found.

@@ -10047,3 +10047,126 @@
     organism and library type before counting samples.
   caveats: Multiple assays can use the same material. Verify study-specific rights. Public sequencing metadata
     do not establish a translated product.
+
+- id: zenodo10925250-vespa-supplements
+  name: VESPA — Supplementary data
+  category: reference
+  species:
+  - human
+  description: Supplementary tables and network analysis files spanning the inference, signaling and perturbation
+    results.
+  scale: 20 archived files
+  modalities:
+  - phosphoproteomics
+  - network-inference
+  formats:
+  - xlsx
+  - zip
+  - json
+  landing_url: https://zenodo.org/records/10925250
+  api: https://zenodo.org/api/records/10925250
+  size_bytes: 180484130
+  accessions:
+  - 10.5281/zenodo.10925250
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Califano laboratory / Zenodo
+    key_refs:
+    - 10.5281/zenodo.10925250
+    - PMID:38724493
+    - 10.1038/s41467-024-47957-3
+  relevance:
+    programs:
+    - design
+    why: Reconstruct the supplementary data used for the published VESPA comparison of human phosphoproteomic
+      networks.
+  agent_access: Public Zenodo JSON gives version, filenames, sizes and checksums. Check the publication for
+    reuse of source cohorts.
+  caveats: Zenodo lists CC BY 4.0 for this record. Verify bundled and dependency licenses separately. CPTAC
+    data and reanalyses can overlap with other study accessions. This release adds no independent cohort.
+- id: uniprot-reviewed-human-subcellular-locations
+  name: Reviewed human subcellular-location comments in UniProtKB
+  category: reference
+  species:
+  - human
+  description: A live Swiss-Prot export joins canonical accessions and primary gene symbols to the reviewed
+    human subcellular-location comment field. Comments can distinguish cytoplasmic and extracellular sides
+    of the plasma membrane and may describe more than one form or condition.
+  scale: 20,429 human entries on 2026-12-28, including entries without comments
+  modalities:
+  - protein-localization
+  - membrane-topology
+  formats:
+  - tsv
+  landing_url: https://www.uniprot.org/help/subcellular_location
+  download_url: https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Ccc_subcellular_location
+  api: https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Ccc_subcellular_location
+  license: CC BY 4.0
+  license_url: https://www.uniprot.org/help/license
+  access: open
+  provenance:
+    maintainer: UniProt Consortium via UniProtKB
+    key_refs:
+    - 10.1093/nar/gkae1010
+  accessions:
+  - P01116
+  - P01112
+  - P01111
+  relevance:
+    programs:
+    - design
+    why: Screen intracellular lipid anchors before interpreting structural patch or polarity scores as evidence
+      of extracellular access.
+  agent_access: Stream the TSV and retain accession, gene_primary and cc_subcellular_location. Preserve the
+    date and checksum. Check the original accession for evidence qualifiers.
+  caveats: A field export of the indexed UniProtKB resource. Do not count as independent evidence. The live
+    API changes between releases. Missing comments leave orientation unknown. Cellular localization does not
+    imply surface copy number.
+  size_bytes: 4392161
+- id: uniprot-unisave-annotation-history
+  name: UniSave historical UniProtKB sequences and annotation versions
+  category: reference
+  species:
+  - human
+  - mouse
+  - dog
+  - other
+  description: UniSave preserves prior versions of individual UniProtKB entries, including feature annotations
+    and the sequence that each version used. This enables reproducible comparison of older proteome FASTA identifiers,
+    current canonical residue numbering and versioned feature descriptions.
+  scale: Version history per accession. The verified human P08195 example returns 257 historical entries through
+    UniProt 2026_04.
+  modalities:
+  - protein-sequence
+  - protein-annotation
+  - version-history
+  formats:
+  - json
+  - txt
+  - api
+  landing_url: https://www.uniprot.org/help/unisave
+  api: https://rest.uniprot.org/unisave/P08195?format=json
+  download_url: https://rest.uniprot.org/unisave/P08195?format=txt&versions=253
+  license: CC-BY-4.0
+  license_url: https://www.uniprot.org/help/license
+  access: open
+  accessions:
+  - UniSave
+  provenance:
+    maintainer: UniProt Consortium
+    key_refs:
+    - 10.1093/nar/gkae1010
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G32 can separate an annotation numbering change from a newly detected structural feature in archived
+      human tumor proteomics.
+  agent_access: Replace P08195 with a primary accession. List the entry versions using format=json, then request
+    the desired entry version with format=txt and versions=253 or another entry number. Save the entry, sequence
+    version and retrieval date.
+  caveats: UniSave keeps entry-specific sequence and annotation history, while UniParc indexes distinct sequences.
+    Release dates vary across entries. Independently align canonical, historical and structure sequences before
+    interpreting coordinates or cross-chain annotation text.
