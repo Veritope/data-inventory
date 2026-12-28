@@ -103,6 +103,9 @@ class DriverEvidence(unittest.TestCase):
     def test_modality_boundaries(self):
         triplets = reader.search(["TP53+KRAS+APC"], providers=["cBioPortal"])
         self.assertEqual(len(triplets), 123)
+        pan = reader.search(["TP53+KRAS+APC"], providers=["PanCan"], roles=["three_mc3_calls"])
+        self.assertEqual({r["accession"] for r in pan},
+                         {"COAD", "READ", "LUAD", "LUSC", "PAAD", "STAD", "UCEC"})
         star = reader.search(["APC"], providers=["CPTAC"], roles=["paired_solid_tpm"])
         self.assertEqual(len(star), 6)
         loss = reader.search(["CDKN2A+MTAP"], providers=["PanCan"], roles=["joint_modal_zero"])
@@ -112,6 +115,45 @@ class DriverEvidence(unittest.TestCase):
         self.assertTrue(reader.search(["TP53"], providers=["PanCan"], roles=["call_with_loh"]))
         linked = reader.search(["APC"], providers=["PDC-Protein"], roles=["four_modalities"])
         self.assertTrue(linked)
+
+    def test_matched_star_files(self):
+        files = [x for x in reader.objects("all", providers=["GDC"], assays=["rna"])
+                 if x["accession"].startswith("TCGA-")]
+        self.assertEqual(len({x["file_id"] for x in files}), 1312)
+        self.assertEqual(sum(int(x["bytes"]) for x in files), 5560265233)
+        self.assertTrue(all(x["receipt"] == "tcstar-obj/" + x["file_id"] + ".json" and
+                            x["manifest"] == "tcstar-manifest/" + x["accession"] + ".json"
+                            for x in files))
+        hits = reader.search(["TP53", "APC", "KRAS"], shared=True, roles=["star_aliquot_pairs"])
+        self.assertEqual(len(hits), 45)
+        self.assertEqual({r["provider"] for r in hits}, {"PanCan"})
+        self.assertNotIn("CHOL", {r["accession"] for r in hits})
+
+    def test_pdc_assembly_roles(self):
+        ntrk3 = reader.search(["NTRK3"], roles=["paired_ms"], providers=["PDC-Protein"])
+        self.assertEqual({r["accession"] for r in ntrk3}, {"PDC000563"})
+        self.assertFalse(reader.search(["NTRK1"], roles=["paired_ms"]))
+        primary = reader.search(["APC"], roles=["modified_primary"])
+        paired = reader.search(["APC"], roles=["modified_paired"])
+        self.assertEqual(len(paired), 15)
+        self.assertEqual({r["provider"] for r in primary + paired}, {"PDC-Modification"})
+        self.assertLess({r["resource"] for r in paired}, {r["resource"] for r in primary})
+        self.assertTrue(all(any(q.startswith("pdcfiles/") for q in r["checks"].split("|"))
+                            for r in primary + paired))
+        self.assertFalse(reader.search(["APC"], roles=["modified_paired"], providers=["PDC-Protein"]))
+        files = reader.objects("all", providers=["PDC"], scopes=["all"])
+        self.assertEqual(sum(x["level"] == "file" for x in files), 177)
+
+    def test_count_matrix_reconciliation(self):
+        records = {r["source"] for r in reader.records("checks")}
+        observed = [x for x in reader.records("evidence")
+                    if x["role"] in {"positive_cell_or_nucleus", "positive_spatial"}]
+        self.assertEqual(len(observed), 2799 + 3427)
+        self.assertEqual(len({x["resource"] for x in observed}), 157)
+        for key in {x["resource"] for x in observed}:
+            name = key.split("/")[1] + ".json"
+            self.assertIn("cxraw/" + name, records)
+            self.assertIn("cxcontext/" + name, records)
 
     def test_source_safety(self):
         for item in reader.records("resources"):

@@ -54,6 +54,8 @@ microdissection_tpm	reported	GTEx v10 laser capture medians checked against the 
 model_copy	reported	DepMap model has a gene copy-number value	Use the release scale and group related lines together
 model_protein	reported	ProCan reports protein abundance for a mapped model	Models can also occur in CCLE and DepMap
 model_rna	reported	DepMap or HPA reports cell-line RNA	Separate cell lines from tissue data
+modified_paired	reported	At least one human modification row has a compatible measurement in ten or more tumor and solid normal case pairs	Each row must meet the threshold separately. Assay material may overlap with the total protein release.
+modified_primary	reported	At least one human modification row for the gene has quantitative scores in ten or more primary tumor cases	Different rows can measure different features. These values cannot establish occupancy or function.
 ms_intensity	reported	HPA mass spectrometry tissue intensity	Instrument intensity has no universal concentration scale
 mutation	reported	Positive cBioPortal mutation count with aligned panel counts	Multiple calls can occur in the same sample
 normal_staining	reported	HPA normal-tissue staining annotation	Review cell type and antibody reliability
@@ -77,11 +79,13 @@ snp6_rna_pairs	reported	At least twenty primary vials have variable array signal
 snp6_span	reported	TCGA array segments cover the full gene span in at least ten eligible primary samples	The SNP 6.0 segment mean is a relative signal
 spectral_count	reported	PDC reports a positive spectral count for a gene in a study	Study totals do not locate a signal in patient tissue
 ssm_occurrence	reported	GDC gene and project have a simple somatic mutation occurrence	Occurrences can recur within one case
+star_aliquot_pairs	reported	At least ten original Pan-Cancer Atlas primary and solid normal pairs have STAR TPM in the same aliquots	This is a processing sensitivity comparison on reused TCGA material.
 star_ms_changes	reported	RNA and protein within-case changes available and variable for at least twenty matching primary and normal specimen pairs	Compare ranks only across different units
 star_ms_pairs	reported	Variable GDC RNA and PDC protein measurements in at least twenty matching primary specimens	Match by case and sample. Verify channel and peptide scope
 structural_variant	reported	Positive cBioPortal structural variant count with aligned panel counts	A rearrangement need not produce a fusion transcript
 sv_second_partner	reported	cBioPortal structural variant filter identifies this second partner	The filter can admit multiple first partners
 three_masked_calls	reported	TP53, KRAS and APC each have eligible coding or splice records in a single masked CPTAC profile	A co-occurrence does not imply causal dependence or a particular allele
+three_mc3_calls	reported	TP53, KRAS and APC have passing coding or splice calls in the same TCGA primary profile with a matching RNA vial	Selected MC3 profiles use different filters from cBioPortal. The releases can reuse specimens.
 tissue_rna	reported	HPA reports tissue RNA expression	Keep source-specific scale and overlapping cohorts
 triple_mutation	reported	The same cBioPortal profile meets TP53, KRAS and APC mutation filters	Uses only cohorts passing the full intersection checks
 tumor_staining	reported	HPA tumor staining annotation	Check tissue, cell type and denominator

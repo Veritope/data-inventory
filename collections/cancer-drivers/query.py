@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 LAYERS = ("reported", "axis", "reference", "registry", "lead")
 SPECIAL = ("BCR::ABL1", "CDKN2A+MTAP", "TP53+KRAS+APC", "NTRK-family", "TEAD-family")
 SCOPES_HIDDEN = {"mixed_or_xenograft", "model_or_mixed", "model", "unclassified"}
-ORDER = ("PanCan", "PDC-Protein", "Gao", "GDC", "PDC", "cBioPortal", "CELLxGENE", "GTEx", "HPA")
+ORDER = ("PanCan", "CPTAC", "PDC-Protein", "PDC-Modification", "Gao", "GDC", "PDC", "cBioPortal", "CELLxGENE", "GTEx", "HPA")
 FIELDS = ("marker", "resource", "layer", "role", "provider", "accession", "scope",
           "title", "context", "overlap_hint", "catalog_ids", "url", "checks")
 COUNTS = ("marker", "layer", "provider", "role", "scope", "resources")
