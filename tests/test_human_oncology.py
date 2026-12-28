@@ -286,7 +286,7 @@ class HumanOncology(unittest.TestCase):
             self.assertTrue(0 < int(r["runs_with_fastq"]) <= int(r["runs"]))
             self.assertLessEqual(int(r["runs_with_fastq"]), int(r["fastq_objects"]))
             self.assertTrue(0 < int(r["sampled_bytes"]) < int(r["listed_bytes"]))
-        self.assertEqual(len(projects), 130)
+        self.assertEqual(len(projects), 147)
 
     def test_full_screen_receipts(self):
         first = {t["conjecture_id"]: t for t in rows("conjectures")}

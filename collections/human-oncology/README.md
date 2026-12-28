@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 572 reviewed records include 571 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 604 reviewed records include 603 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -36,6 +36,19 @@ The [seven searches](literature-searches.tsv) cover 2023 through 28 December 202
 * **Corrections.** Thirteen articles have 14 PubMed correction links. [PMID 37416284](https://pubmed.ncbi.nlm.nih.gov/37416284/) is the retraction notice for [PMID 35586668](https://pubmed.ncbi.nlm.nih.gov/35586668/). The underlying article falls outside this search. Preserve the direction of the notice.
 * **Data reuse.** [Archive mentions](literature-archives.tsv) connect 13 records to GSE39582 and 11 to GSE60052. A mention can refer to a comparator. [PMID 42192968](https://pubmed.ncbi.nlm.nih.gov/42192968/) cites [GSE279570](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279570), a COPD series. Check the tissue and population at the archive.
 * **Trial links.** Of 257 [paper–registration pairs](literature-registrations.tsv), 68 have evidence on both sides and only 13 carry the registry's explicit RESULT role. An NCT number can refer to a prior trial, a citation or enrollment criteria. Check the actual outcome and analysis population.
+
+## What do the newly linked archives add?
+
+The follow-up contributed 25 GEO series, five additional ENA projects and two CC0 PRIDE projects to the review. The [manifests](ena-manifests.tsv) also cover 12 projects linked to new GEO series. Adding archive records can improve provenance without adding independent patients.
+
+| Source | Deposited unit | Consequence for analysis |
+|---|---|---|
+| [Limited-stage SCLC](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1014231) | 79 regions from 25 patients | Keep regions from the same tumor together. The [publication supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC11336901/) describe this study. |
+| [Human liver biopsy](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150766) | One human SCLC biopsy | A single specimen can describe variation among its cells. Patient-level replication needs separate tissue. |
+| [Colorectal trial](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254054) | 480 runs for 120 regions, 60 tumor and 60 stroma | Recover patient and region keys before joining outcomes to [NCT03539822](https://clinicaltrials.gov/study/NCT03539822). |
+| [Rectal biopsies](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE242786) | 15 profiles from seven patients | The field named `genotype` holds five complete and ten incomplete response labels. It cannot establish molecular subtype. |
+| [Paired colon RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE146009) | 65 records with 32 matched tumor and adjacent tissue labels, plus one tumor | The study design describes 80 samples. Verify the matrix columns before using all public pairs. |
+| [Stage and recurrence](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106584) | 156 profiles, including 11 stage I and 14 stage IV | The title emphasizes stages II and III. Only 131 profile labels fall within those stages. |
 
 ## Which registered populations can support a comparison?
 
