@@ -78712,12 +78712,12 @@
   },
   {
     "id": "shields-2026-sclc-isl1-ffpe-proteome",
-    "name": "Primary Human SCLC FFPE ISL1 Neuroendocrine Subtype TMTpro18 Proteome (PXD064167)",
+    "name": "Primary human SCLC FFPE ISL1 and neuroendocrine subtype TMTpro proteome (PXD064167)",
     "category": "cancer-genomics",
     "species": [
       "human"
     ],
-    "description": "Multiplexed Orbitrap Exploris 480 proteomics of pretreatment FFPE tumor samples from a human relapsed SCLC study of neuroendocrine subtypes, ISL1 and response to lurbinectedin. PRIDE provides mass spectra and identification exports for fractions F01 through F24.",
+    "description": "The PRIDE sample-processing protocol specifies TMTpro 16plex in pretreatment FFPE tumor specimens from a human relapsed SCLC study of neuroendocrine subtypes, ISL1 and lurbinectedin. Orbitrap Exploris 480 spectra and search exports span fractions F01 through F24. File names include TMTpro18.",
     "scale": "24 raw acquisitions, 24 MGF peak lists, 24 mzIdentML exports and 48 DAT or DTA files",
     "size_bytes": 32007298272,
     "modalities": [
@@ -78743,7 +78743,8 @@
       "key_refs": [
         "10.1158/1535-7163.mct-25-0663",
         "PMID:41582485"
-      ]
+      ],
+      "verified_on": "2026-12-28"
     },
     "last_updated": "2026-12",
     "relevance": {
@@ -78754,7 +78755,8 @@
       "why": "Search human tumor proteins for splice-specific or alternative peptide sequences in EP-001. Use raw spectra to challenge assignments from the identification tables."
     },
     "agent_access": "Use the HTTPS directory for all 120 files. The PRIDE archive v3 files endpoint returns two pages (100 and 20 files) with pageSize=100 and page=0,1. Join fractions using the F01 to F24 token, which precedes .raw in the mzIdentML filenames.",
-    "caveats": "PRIDE marks the deposit CC0. Fractions and result files are not separate patients. This is a tryptic whole-proteome assay without HLA enrichment. The study describes TMT, while inspected mzIdentML exports annotate a +304.20535 iTRAQ8plex label. Verify label mass and chemistry before searching or assigning reporter channels.",
+    "caveats": "PRIDE marks the deposit CC0. This is a tryptic whole-proteome assay without HLA enrichment. The 24 fractions form one multiplex. The PRIDE protocol names TMTpro 16plex and describes MaxQuant for study results and a separate Mascot search for upload. File names say TMTpro18. The inspected Scaffold mzIdentML export includes both +229.16293 TMT6plex and +304.20535 iTRAQ8plex as nonfixed search choices. Verify reporter peaks and labels independently. Do not read reagent identity, TMT channel usage, participant labels or HLA presentation from these search names.",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064167",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -78762,7 +78764,80 @@
       2,
       3
     ],
-    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD064167/",
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064167",
+    "commercial_use": true
+  },
+  {
+    "id": "shields-2026-sclc-isl1-s3-protein-summary",
+    "name": "Shields SCLC protein differences by ISL1 expression and accompanying study supplements",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The study reports a selected list of differentially expressed proteins in pretreatment SCLC tissue. The companion spreadsheet includes protein identifiers, log2 ratios for ISL1-high versus ISL1-low groups and reported P values. Figshare also hosts image versions of Tables S1 to S3 and Figures S1 to S6.",
+    "scale": "142 populated data rows in one worksheet with three populated columns plus nine companion images",
+    "size_bytes": 36943800,
+    "modalities": [
+      "proteomics"
+    ],
+    "formats": [
+      "xlsx",
+      "png"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/33151863",
+    "api": "https://api.figshare.com/v2/articles/33151863/versions/1",
+    "download_url": "https://ndownloader.figshare.com/files/67229763",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Shields et al. / American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/1535-7163.MCT-25-0663",
+        "PMID:41582485",
+        "10.1158/1535-7163.33151863",
+        "10.1158/1535-7163.33151860",
+        "10.1158/1535-7163.33151857",
+        "10.1158/1535-7163.33151854",
+        "10.1158/1535-7163.33151851",
+        "10.1158/1535-7163.33151848",
+        "10.1158/1535-7163.33151845",
+        "10.1158/1535-7163.33151842",
+        "10.1158/1535-7163.33151839",
+        "10.1158/1535-7163.33151836"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "Figshare:33151863",
+      "Figshare:33151860",
+      "Figshare:33151857",
+      "Figshare:33151854",
+      "Figshare:33151851",
+      "Figshare:33151848",
+      "Figshare:33151845",
+      "Figshare:33151842",
+      "Figshare:33151839",
+      "Figshare:33151836"
+    ],
+    "last_updated": "2026-08-04",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "comparative"
+      ],
+      "why": "Check subtype differences in primary SCLC tissue and distinguish the archived peptide assignments from a selected protein summary."
+    },
+    "agent_access": "Read Figshare version 1, file 67229763, and filter empty rows. The workbook reports 8176 rows including formatting and only 143 populated rows including the header. Figshare 33151836 is the companion image for the same table. Verify the downloaded MD5 against 3eead39f24884c5248a401efd0f6651b. Replace the article number in the API path with each companion ID for the other images. The size includes all ten files listed by Figshare.",
+    "caveats": "These files accompany PXD064167. The figures and S3 spreadsheet add no independent patients and cannot establish a cell-surface change. The journal article has its own terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/33151863/versions/1",
     "commercial_use": true
   },
   {
@@ -102661,6 +102736,61 @@
     "commercial_use": false
   },
   {
+    "id": "nagy-platelet-zo2-cluster-supplement",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12861806/",
+    "api": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12861806.1/PMC12861806.1.xml",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC12861806"
+    ],
+    "provenance": {
+      "maintainer": "Nagy et al. via PubMed Central",
+      "key_refs": [
+        "10.1016/j.rpth.2025.102845",
+        "PMID:41635316"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "name": "Human platelet ZO-2 contact and phosphorylation supplementary figures",
+    "description": "Methods and annotated images of zonula occludens 2 in human platelet contacts. Supplementary Figure S2 summarizes older phosphoproteomic evidence and accompanies localization and perturbation images.",
+    "scale": "16-page supplementary PDF including 10 supplementary figures",
+    "modalities": [
+      "microscopy",
+      "protein-localization",
+      "phosphorylation-annotation"
+    ],
+    "formats": [
+      "pdf",
+      "xml"
+    ],
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12861806.1/mmc1.pdf",
+    "size_bytes": 37524651,
+    "relevance": {
+      "why": "Check platelet contacts as an alternative cellular source of junction protein signals in human cancer material.",
+      "programs": [
+        "presentation",
+        "design"
+      ]
+    },
+    "agent_access": "Use the XML to identify the article supplement and download the linked PDF. Read Figure S2 with its source citations. Use the underlying published tables for specific measurements.",
+    "caveats": "Open access applies to the supplement under the article terms, subject to third-party credits. Original data are available on request. The phosphorylation schematic reuses earlier reports, including Swieringa et al., and supplies no additional quantitative cohort.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12861806.1/PMC12861806.1.xml",
+    "commercial_use": true
+  },
+  {
     "id": "nair-2020-ovarian-prexasertib-acquired-response",
     "name": "Acquired prexasertib resistance and single-agent chemotherapy responses in ovarian cancer (Nair et al.)",
     "category": "functional-assay",
@@ -120812,6 +120942,62 @@
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312195&targ=self&form=text&view=full",
     "commercial_use": null
+  },
+  {
+    "id": "swieringa-platelet-iloprost-gnas-phosphoproteomics",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7347634/",
+    "api": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7347634.1/PMC7347634.1.xml",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC7347634"
+    ],
+    "provenance": {
+      "maintainer": "Swieringa et al. via PubMed Central",
+      "key_refs": [
+        "10.1038/s41598-020-68379-3",
+        "PMID:32647264"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "name": "Human platelet proteome and phosphosite response to iloprost in a GNAS study",
+    "description": "Supplementary data from a pseudohypoparathyroidism type Ia study. The first workbook contains global proteomics and phosphopeptide ratios across three sets with control and patient platelets. The second reports selected comparisons.",
+    "scale": "Two spreadsheets and one Word supplement. Datafile S1 contains 8,536 distinct accession, peptide and site combinations under an exact-key count.",
+    "modalities": [
+      "phosphoproteomics",
+      "proteomics",
+      "platelet-response"
+    ],
+    "formats": [
+      "xlsx",
+      "docx",
+      "xml"
+    ],
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7347634.1/41598_2020_68379_MOESM1_ESM.xlsx",
+    "size_bytes": 5449293,
+    "relevance": {
+      "why": "Use the platelet detections as a nonmalignant comparison when interpreting phosphorylation in bulk human tumor material.",
+      "programs": [
+        "presentation",
+        "design"
+      ]
+    },
+    "agent_access": "Read the linked Datafile S1. For Datafile S2 and the supplementary document use the MOESM2 and MOESM3 names in the article XML under the same directory. Use both header rows and keep sets, doses and forms separate.",
+    "caveats": "These small treated platelet sets include nonmalignant disease and control specimens. Their aggregate ratios cannot establish tumor specificity. Resolve the ratio orientation in Datafile S2 against the legend before assigning a direction. Author license applies subject to any separate credits.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7347634.1/PMC7347634.1.xml",
+    "commercial_use": true
   },
   {
     "id": "tahoe-100m-perturbation-atlas",
@@ -169515,6 +169701,153 @@
       0
     ],
     "ingest_endpoint": "https://wwwuser.gwdg.de/~compbiol/uniclust/",
+    "commercial_use": true
+  },
+  {
+    "id": "unisave-human-colorectal-september-2019",
+    "name": "Historical human UniProtKB protein and splice sequences for colorectal proteomics, September 2019",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "A versioned subset of UniSave for a human colorectal tumor and liver metastasis study. It includes canonical, splice and historical unreviewed records corresponding to accession labels in the supplementary protein and phosphosite tables. The methods specify a September 2019 database but give no exact day.",
+    "scale": "95 protein labels from 79 base accessions, 123 distinct archived entries across the two month boundaries",
+    "modalities": [
+      "protein-sequence",
+      "isoforms",
+      "version-history"
+    ],
+    "formats": [
+      "json",
+      "txt"
+    ],
+    "landing_url": "https://rest.uniprot.org/unisave/Q9UDY2?format=json",
+    "api": "https://rest.uniprot.org/unisave/Q9UDY2?format=json",
+    "download_url": "https://rest.uniprot.org/unisave/Q9UDY2?format=txt&versions=207",
+    "accessions": [
+      "A0A087WY61",
+      "A0A087X0K9",
+      "A0A087X2D8",
+      "A0A088AWP5",
+      "A0A096LP25",
+      "A0A1B0GUN5",
+      "A0A2R8Y804",
+      "A0A2R8YCH5",
+      "A0A2R8YE63",
+      "A0A384DVL6",
+      "A0A3B3ISQ4",
+      "A0A494C1F2",
+      "C9JE98",
+      "C9JFD3",
+      "C9JKI3",
+      "C9JUL9",
+      "D6RAM1",
+      "D6RF31",
+      "E7EQR4",
+      "E7EQT4",
+      "E7EVX2",
+      "E9PCT5",
+      "E9PDC2",
+      "E9PFR3",
+      "E9PGT3",
+      "E9PLK4",
+      "F8WDM7",
+      "G3V1L9",
+      "H0Y6I0",
+      "H0Y8C4",
+      "H3BLV9",
+      "H3BMD8",
+      "H3BTK3",
+      "H9KV75",
+      "O15173",
+      "O60271",
+      "O60271-3",
+      "O60271-4",
+      "O60716",
+      "O60716-24",
+      "O60716-3",
+      "O60825",
+      "O75533",
+      "P00558",
+      "P08670",
+      "P12814-4",
+      "P15311",
+      "P15924",
+      "P18206",
+      "P18206-2",
+      "P31943",
+      "P35749",
+      "P35749-4",
+      "P45880",
+      "P45880-2",
+      "P46019",
+      "Q01130",
+      "Q01130-2",
+      "Q07157",
+      "Q09666",
+      "Q12929",
+      "Q12955",
+      "Q12955-4",
+      "Q13439-5",
+      "Q14155-1",
+      "Q14247",
+      "Q14980",
+      "Q14980-2",
+      "Q2M2I8",
+      "Q5VTI5",
+      "Q5VV41",
+      "Q5VWV2",
+      "Q6PKG0",
+      "Q8N4C8",
+      "Q8N4C8-2",
+      "Q96CV9-2",
+      "Q96CV9-3",
+      "Q96SB4",
+      "Q9BX66",
+      "Q9BX66-10",
+      "Q9BX66-11",
+      "Q9BX66-8",
+      "Q9BXP5",
+      "Q9BXP5-5",
+      "Q9H3N1",
+      "Q9H6S3",
+      "Q9H8W4",
+      "Q9NZT2-2",
+      "Q9P270",
+      "Q9UDY2-7",
+      "Q9UQ35",
+      "Q9Y2V2",
+      "Q9Y490",
+      "S4R303",
+      "S4R3H4"
+    ],
+    "access": "open",
+    "license": "CC-BY-4.0",
+    "license_url": "https://www.uniprot.org/help/license",
+    "provenance": {
+      "maintainer": "UniProt Consortium",
+      "key_refs": [
+        "10.1093/nar/gkae1010",
+        "10.1002/advs.202511744",
+        "IPX0007391001"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "why": "Check older protein coordinates and separate isoform numbering changes from biological differences in colorectal cancer.",
+      "programs": [
+        "presentation",
+        "design"
+      ]
+    },
+    "agent_access": "Use the UniSave JSON history for each base accession. At 2019-09-01 and 2019-09-30 select the last entry released on or before that date. Request format=txt and versions equal to that entry number. Apply the VAR_SEQ edits referenced by a splice label, from right to left. Q9UDY2 uses entry versions 206 and 207.",
+    "caveats": "This curated subset of the existing UniSave collection covers 895 rows of the study phosphosite tables. Both dates yield the same amino acid sequences for the listed proteins. It cannot recover the exact original search database, software filters or raw assignments. The article tables have their own rights.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://rest.uniprot.org/unisave/Q9UDY2?format=json",
     "commercial_use": true
   },
   {

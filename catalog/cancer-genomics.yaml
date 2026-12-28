@@ -6262,14 +6262,13 @@
     SCLC cases.
   api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042073/files?pageSize=100&page=0
 - id: shields-2026-sclc-isl1-ffpe-proteome
-  name: Primary Human SCLC FFPE ISL1 Neuroendocrine Subtype TMTpro18 Proteome (PXD064167)
+  name: Primary human SCLC FFPE ISL1 and neuroendocrine subtype TMTpro proteome (PXD064167)
   category: cancer-genomics
   species:
   - human
-  description: >-
-    Multiplexed Orbitrap Exploris 480 proteomics of pretreatment FFPE tumor samples from
-    a human relapsed SCLC study of neuroendocrine subtypes, ISL1 and response to lurbinectedin.
-    PRIDE provides mass spectra and identification exports for fractions F01 through F24.
+  description: The PRIDE sample-processing protocol specifies TMTpro 16plex in pretreatment FFPE tumor specimens
+    from a human relapsed SCLC study of neuroendocrine subtypes, ISL1 and lurbinectedin. Orbitrap Exploris
+    480 spectra and search exports span fractions F01 through F24. File names include TMTpro18.
   scale: 24 raw acquisitions, 24 MGF peak lists, 24 mzIdentML exports and 48 DAT or DTA files
   size_bytes: 32007298272
   modalities:
@@ -6292,23 +6291,24 @@
     key_refs:
     - 10.1158/1535-7163.mct-25-0663
     - PMID:41582485
-  last_updated: '2026-12'
+    verified_on: '2026-12-28'
+  last_updated: 2026-12
   relevance:
     programs:
     - presentation
     - design
-    why: >-
-      Search human tumor proteins for splice-specific or alternative peptide sequences in EP-001.
-      Use raw spectra to challenge assignments from the identification tables.
-  agent_access: >-
-    Use the HTTPS directory for all 120 files. The PRIDE archive v3 files endpoint returns
-    two pages (100 and 20 files) with pageSize=100 and page=0,1. Join fractions using
-    the F01 to F24 token, which precedes .raw in the mzIdentML filenames.
-  caveats: >-
-    PRIDE marks the deposit CC0. Fractions and result files are not separate patients.
-    This is a tryptic whole-proteome assay without HLA enrichment. The study describes TMT,
-    while inspected mzIdentML exports annotate a +304.20535 iTRAQ8plex label. Verify label
-    mass and chemistry before searching or assigning reporter channels.
+    why: Search human tumor proteins for splice-specific or alternative peptide sequences in EP-001. Use raw
+      spectra to challenge assignments from the identification tables.
+  agent_access: Use the HTTPS directory for all 120 files. The PRIDE archive v3 files endpoint returns two
+    pages (100 and 20 files) with pageSize=100 and page=0,1. Join fractions using the F01 to F24 token, which
+    precedes .raw in the mzIdentML filenames.
+  caveats: PRIDE marks the deposit CC0. This is a tryptic whole-proteome assay without HLA enrichment. The
+    24 fractions form one multiplex. The PRIDE protocol names TMTpro 16plex and describes MaxQuant for study
+    results and a separate Mascot search for upload. File names say TMTpro18. The inspected Scaffold mzIdentML
+    export includes both +229.16293 TMT6plex and +304.20535 iTRAQ8plex as nonfixed search choices. Verify reporter
+    peaks and labels independently. Do not read reagent identity, TMT channel usage, participant labels or
+    HLA presentation from these search names.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064167
 - id: desai-2024-sclc-lcm-tme-proteome
   name: NCI human rapid-autopsy SCLC tumor and microenvironment TMTpro18 proteome (PXD052033)
   category: cancer-genomics
@@ -61088,3 +61088,66 @@
   agent_access: Read the public gzipped GEO series matrix by sample accession.
   caveats: The release is small and covers a subset of the genome. These are immune cell measurements and cannot
     establish tumor responses. Dataset reuse terms unverified.
+
+- id: shields-2026-sclc-isl1-s3-protein-summary
+  name: Shields SCLC protein differences by ISL1 expression and accompanying study supplements
+  category: cancer-genomics
+  species:
+  - human
+  description: The study reports a selected list of differentially expressed proteins in pretreatment SCLC
+    tissue. The companion spreadsheet includes protein identifiers, log2 ratios for ISL1-high versus ISL1-low
+    groups and reported P values. Figshare also hosts image versions of Tables S1 to S3 and Figures S1 to S6.
+  scale: 142 populated data rows in one worksheet with three populated columns plus nine companion images
+  size_bytes: 36943800
+  modalities:
+  - proteomics
+  formats:
+  - xlsx
+  - png
+  landing_url: https://api.figshare.com/v2/articles/33151863
+  api: https://api.figshare.com/v2/articles/33151863/versions/1
+  download_url: https://ndownloader.figshare.com/files/67229763
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Shields et al. / American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/1535-7163.MCT-25-0663
+    - PMID:41582485
+    - 10.1158/1535-7163.33151863
+    - 10.1158/1535-7163.33151860
+    - 10.1158/1535-7163.33151857
+    - 10.1158/1535-7163.33151854
+    - 10.1158/1535-7163.33151851
+    - 10.1158/1535-7163.33151848
+    - 10.1158/1535-7163.33151845
+    - 10.1158/1535-7163.33151842
+    - 10.1158/1535-7163.33151839
+    - 10.1158/1535-7163.33151836
+    verified_on: '2026-12-28'
+  accessions:
+  - Figshare:33151863
+  - Figshare:33151860
+  - Figshare:33151857
+  - Figshare:33151854
+  - Figshare:33151851
+  - Figshare:33151848
+  - Figshare:33151845
+  - Figshare:33151842
+  - Figshare:33151839
+  - Figshare:33151836
+  last_updated: '2026-08-04'
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Check subtype differences in primary SCLC tissue and distinguish the archived peptide assignments
+      from a selected protein summary.
+  agent_access: Read Figshare version 1, file 67229763, and filter empty rows. The workbook reports 8176 rows
+    including formatting and only 143 populated rows including the header. Figshare 33151836 is the companion
+    image for the same table. Verify the downloaded MD5 against 3eead39f24884c5248a401efd0f6651b. Replace the
+    article number in the API path with each companion ID for the other images. The size includes all ten files
+    listed by Figshare.
+  caveats: These files accompany PXD064167. The figures and S3 spreadsheet add no independent patients and
+    cannot establish a cell-surface change. The journal article has its own terms.
