@@ -143,3 +143,18 @@ GEO titles determine the within-series pairs. The verifier checks the early Norm
 Choose one archive per run. The two ENA mates and one NCBI SRA object represent the same library. The 2,647,866,326 spots count pairs once. The checksums and compressed file sizes are archive metadata checked 2026-12-28. Verify the corresponding bytes after transfer. The table includes no participant sequences. Follow the original data terms and verify any commercial use.
 
 Run `python3 -B collections/g28/verify_colorectal_pairs.py` for local checks. Add `--live` to compare every field against GEO SOFT, ENA and NCBI metadata using Python 3.10 or later.
+
+## Public SRA routes for the three FANTOM5 selections
+
+[The SRA table](fantom5-sra.tsv) adds a second download route for the same 1,200 public libraries. Join on **run**. The table preserves the CNhs identifier and submission accession. Library identifiers are distinct here even when times or sample labels repeat.
+
+| Run list | Libraries | Bytes of SRA archives |
+|---|---:|---:|
+| [Neuron differentiation](fantom5-neuron-runs.tsv) | 48 | 12,504,774,756 |
+| [Other differentiation courses](fantom5-lineage-runs.tsv) | 132 | 33,114,859,102 |
+| [Tissues, primary cells and cell lines](fantom5-atlas-runs.tsv) | 1,020 | 339,798,742,560 |
+| **All three lists** | **1,200** | **385,418,376,418** |
+
+The NCBI public SRA locator returned the archive size, MD5 and public URL for each run on 28 December 2026. The field `sdl` holds that metadata URL. The fields `sra_https`, `sra_bytes` and `sra_md5` describe the full SRA file. The earlier ENA tables describe compressed FASTQ. Use the checksum for the representation downloaded. This index verifies metadata. It does not assert that each archive has been downloaded or that its quality values represent measured error probabilities.
+
+Run `python3 -B collections/g28/verify_fantom5_sra.py` in the repository for a local audit. Add `--live --run DRR009476` to compare a single record with the public locator or `--live` for a paced check of all 1,200. Review changes before replacing recorded file versions. The access and reuse terms in the original three records still apply.

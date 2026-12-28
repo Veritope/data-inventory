@@ -16391,6 +16391,7 @@
   - tss-expression
   - time-course
   formats:
+  - json
   - fastq
   - gzip
   - tsv
@@ -16421,6 +16422,8 @@
     uses an underscore between the two fields and DRA002747 uses a period. Both TSVs are complete submission
     reports. Use collections/g28/fantom5-neuron-runs.tsv for the 48-run selection and FASTQ MD5 values.
     Verify each archive file separately.
+    Use collections/g28/fantom5-sra.tsv for NCBI SRA metadata and public archive locations for
+    these 48 runs. Verify SRA bytes with the SRA checksum and FASTQ bytes with the ENA checksum.
   caveats: Restrict the reports to the listed human samples. Matched processed tracks are in fantom5-human-grch38-reprocessed7.
     These are dependent measurements of cultures. Library selection and alignment can dominate regional
     counts. Keep human outputs aggregate and respect source usage restrictions. Redistribution terms are
@@ -16482,6 +16485,7 @@
   - cage
   - tss-expression
   formats:
+  - json
   - fastq
   - gzip
   - tsv
@@ -16513,6 +16517,8 @@
     and verify_atlas.py for a reproducible join. The linked ENA reports cover 944 and 68 selected runs
     respectively. The same report with DRA001026 or DRA001027 supplies 4 each. Validate each file against
     its ENA byte count and MD5.
+    Use collections/g28/fantom5-sra.tsv for a second download route for these 1,020 libraries.
+    It lists the public SRA URL, MD5, size and NCBI metadata endpoint for each run.
   caveats: These categories mix natural tissues, pools, cultured primary cells and cell lines including
     cancers. Eight ontology codes occur twice. A library is not an independent donor. Keep hCAGE and LQhCAGE
     distinct. Reprocessing and read filtering affect regional signal. Commercial and redistribution terms
@@ -19774,6 +19780,8 @@
   agent_access: Checked 2026-12-28. Use collections/g28/fantom5-lineage-runs.tsv and verify_lineages.py.
     The linked reports include many additional records. Select the 126 exact DRA002747 matches plus six
     DRA000991 matches. Check the received compressed bytes and MD5 separately for each FASTQ.
+    Use collections/g28/fantom5-sra.tsv for NCBI metadata, public SRA locations, sizes and MD5
+    values for all 132 runs. Key by run to retain repeated sample labels.
   caveats: Two melanocyte sample codes occur twice at day 12. Replicate counts and times are uneven. The
     preadipocyte series starts at day 4. Measurements share sources with the FANTOM5 processed atlas.
     Compare promoter usage only where local coverage is adequate. Commercial and redistribution terms
