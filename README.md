@@ -8,6 +8,11 @@ an archived comparative program.
 
 ## Start with the evidence
 
+The [human cancer driver atlas](collections/cancer-drivers/README.md) links gene
+symbols and specific events to studies, assay coverage and source checks.
+Use the [offline reader](collections/cancer-drivers/query.py) to separate measured
+evidence, feature coverage and search leads.
+
 The [human oncology review](collections/human-oncology/README.md) maps Claude
 Conjectures to study accessions and connects clinical outcomes, supplementary
 tables and tissue data. Its [study links](collections/human-oncology/study-links.tsv)

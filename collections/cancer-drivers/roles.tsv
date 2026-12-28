@@ -1,0 +1,65 @@
+role	layer	meaning	limit
+damaging_column	axis	DepMap damaging-call matrix has a measured column	A missing row or column is unknown
+hotspot_column	axis	DepMap hotspot-call matrix has a measured column	The column can contain zeroes
+protein_symbol_only	axis	CCLE protein row matches by gene label only	Accession unresolved
+unfiltered_feature	axis	The H5AD processed feature axis includes the Ensembl gene without a filter flag	This alone establishes neither counts nor cell identity
+mention_description	lead	Indexed study description mentions the marker	Review the original assay and records
+mention_title	lead	Study title mentions the marker	A mention need not be a measurement
+title_only	lead	Registry title match without a qualifying result label	Enrollment and outcome availability are separate questions
+assay_index_kd	reference	ChEMBL indexes exact positive binding Kd records in nM for the target	Human target mapping can include homologous assays. Inspect the experimental system and construct
+assay_index_ki	reference	ChEMBL indexes exact positive binding Ki records in nM for the target	Human target mapping can include homologous assays. Keep Ki distinct from Kd
+clinical_curation	reference	Accepted unflagged single-variant CIViC evidence	Review evidence type, direction and publication
+curated_cohort_call	reference	IntOGen driver call mapped to a source cohort	A derived result can reuse the same cases as another portal
+dosage	reference	ClinGen dosage sensitivity entry	Constitutional evidence requires its own interpretation
+fusion_curation	reference	Curated CIViC fusion evidence	Check partners and disease in the cited record
+gene_summary	reference	ClinVar gene summary with public gene queries	Submissions and alleles count different things
+gene_validity	reference	ClinGen gene and disease validity record	Check classification and disease
+prognostic_index	reference	HPA prognosis data table has a reported record	Consult the source cut points and cohort
+reviewed_protein	reference	Reviewed human UniProt entry	Distinct products of a gene can differ
+structure_map	reference	PDBe maps a human chain to a reviewed accession	Assess chain coverage, construct and method
+label_only	registry	Registry result text mentions a marker without a directly linked numeric result	Check the original table
+numeric_baseline_label	registry	Numeric baseline at a matching measure, class or category	Baseline characteristics alone cannot establish response
+numeric_group_only	registry	Only an arm or group label links the marker to a number	The endpoint may measure something else
+numeric_outcome_label	registry	Numeric outcome at a matching measure, class or category	A label does not specify the tested population
+numeric_with_denominator	registry	Matched numeric outcome with one explicit measure-level denominator of at least ten participants	Check population, unit, time and denominator in the registration
+amplification	reported	Positive cBioPortal amplification count with aligned panel counts	Study-specific threshold and panel
+cage	reported	HPA FANTOM CAGE expression value	Promoter activity has its own scale
+cell_group_rna	reported	HPA RNA value for a cell-type group	Grouped cell reference
+cell_type_rna	reported	HPA cell-type RNA value	Cell identity and tissue vary across sources
+cnv_occurrence	reported	GDC gene and project have a copy-number occurrence	Occurrences can recur within one case
+deep_deletion	reported	Positive cBioPortal deep deletion count with aligned panel counts	A discrete call does not resolve breakpoints
+filtered_fusion_call	reported	DepMap filtered fusion call	Model evidence only
+filtered_ordered_fusion	reported	DepMap filtered ordered BCR::ABL1 call	Model evidence only
+joint_deep_deletion	reported	The same cBioPortal profile meets the two deep-deletion filters	A joint profile does not resolve phase or deletion boundaries
+limited_primary_ms	reported	One to nine distinct primary tumor cases with quantitative PDC protein values	Sparse coverage only
+mc3_rna_groups	reported	TCGA RNA linked to MC3 with at least ten qualifying calls and ten no-row comparisons	No row does not imply wild type
+median_tpm	reported	GTEx v10 bulk gene medians checked against the sample matrix	Includes cell models. Tissue and donor composition matter
+microdissection_tpm	reported	GTEx v10 laser capture medians checked against the sample matrix	Small strata and shared donors
+model_copy	reported	DepMap model has a gene copy-number value	Use the release scale and group related lines together
+model_protein	reported	ProCan reports protein abundance for a mapped model	Models can also occur in CCLE and DepMap
+model_rna	reported	DepMap or HPA reports cell-line RNA	Separate cell lines from tissue data
+ms_intensity	reported	HPA mass spectrometry tissue intensity	Instrument intensity has no universal concentration scale
+mutation	reported	Positive cBioPortal mutation count with aligned panel counts	Multiple calls can occur in the same sample
+normal_staining	reported	HPA normal-tissue staining annotation	Review cell type and antibody reliability
+ordered_rna_fusion	reported	Gao supplemental table names BCR first and ABL1 second	An RNA call alone does not establish translated product
+ordered_sv	reported	Ordered BCR to ABL1 structural filter in cBioPortal	Structural variation and RNA junction evidence differ
+paired_adjacent_rna	reported	At least ten quality-checked primary and solid normal RNA pairs in the same TCGA cohort	Matched normal tissue is a local comparator
+paired_ms	reported	At least ten same-case primary and normal protein pairs with compatible source references	Keep each assay, scale and file separate
+positive_cell_or_nucleus	reported	Positive RNA count in a canonical tissue cell or nucleus with an oncology-related disease label	A disease label does not show the cell is malignant
+positive_spatial	reported	Positive RNA count in a canonical tissue spot or bead with an oncology-related disease label	A spatial observation can mix cells
+primary_ms	reported	Quantitative protein value in at least ten distinct primary tumor cases	A gene-assigned signal may include shared peptides
+primary_rna	reported	At least ten TCGA primary specimens with quality-checked bulk RNA	Values retain the released adjusted scale
+protein_contrast	reported	HPA provides a CPTAC protein comparison	Potential reuse of primary CPTAC measurements
+protein_isoform	reported	CCLE measured a protein mapped to an isoform	Review the exact product
+protein_primary	reported	CCLE measured a protein mapped to the reference accession	Cell-line reference with possible related models
+recurrent_ms	reported	At least ten same-case primary and recurrent protein pairs with compatible source references	Recurrence does not specify intervening treatment
+rna_fusion_first	reported	First gene in a published tumor RNA junction call	Check partner, cohort and assay
+rna_fusion_second	reported	Second gene in a published tumor RNA junction call	Check partner, cohort and assay
+rppa_rna_pairs	reported	At least twenty same-vial TCGA RNA and antibody measurements with variable values	Check antibody specificity and isoforms
+spectral_count	reported	PDC reports a positive spectral count for a gene in a study	Study totals do not locate a signal in patient tissue
+ssm_occurrence	reported	GDC gene and project have a simple somatic mutation occurrence	Occurrences can recur within one case
+structural_variant	reported	Positive cBioPortal structural variant count with aligned panel counts	A rearrangement need not produce a fusion transcript
+sv_second_partner	reported	cBioPortal structural variant filter identifies this second partner	The filter can admit multiple first partners
+tissue_rna	reported	HPA reports tissue RNA expression	Keep source-specific scale and overlapping cohorts
+triple_mutation	reported	The same cBioPortal profile meets TP53, KRAS and APC mutation filters	Uses only cohorts passing the full intersection checks
+tumor_staining	reported	HPA tumor staining annotation	Check tissue, cell type and denominator

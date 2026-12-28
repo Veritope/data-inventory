@@ -1,0 +1,84 @@
+"""Release integrity and evidence semantics for the public cancer driver lookup."""
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "collections" / "cancer-drivers"
+SPEC = importlib.util.spec_from_file_location("cancer_driver_reader", HERE / "query.py")
+reader = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(reader)
+
+
+class DriverEvidence(unittest.TestCase):
+    def test_release_and_catalog(self):
+        catalog = {r["id"] for r in json.loads((ROOT / "index.json").read_text(encoding="utf-8"))}
+        result = reader.verify(catalog=catalog)
+        self.assertEqual(result["symbols"], 41)
+        self.assertGreater(result["resources"], 14000)
+        self.assertGreater(result["links"], 60000)
+
+    def test_exact_identifiers(self):
+        self.assertEqual(reader.resolve(["HER2", "p53", "P04637", "HGNC:11998", "7157",
+                                         "ENSG00000141510", "BCR-ABL", "LKB1"]),
+                         {"ERBB2", "TP53", "BCR::ABL1", "STK11"})
+        self.assertEqual(reader.resolve(["NTRK", "TEAD", "NTRK3"]),
+                         {"NTRK-family", "TEAD-family", "NTRK3"})
+        with self.assertRaises(ValueError):
+            reader.resolve(["ambiguous-substring"])
+
+    def test_same_resource_and_joint_event(self):
+        pairs = reader.search(["TP53", "APC", "KRAS"], shared=True,
+                              roles=["paired_adjacent_rna"], providers=["pancan"])
+        self.assertEqual(len(pairs), 45)
+        self.assertEqual(len({r["accession"] for r in pairs}), 15)
+        triple = reader.search(["TP53+KRAS+APC"], providers=["cBioPortal"])
+        self.assertIn("coadread_tcga_pan_can_atlas_2018", {r["accession"] for r in triple})
+        self.assertEqual({r["role"] for r in triple}, {"triple_mutation"})
+        self.assertEqual({r["role"] for r in reader.search(["CDKN2A+MTAP"],
+                         providers=["cBioPortal"])}, {"joint_deep_deletion"})
+        with self.assertRaises(ValueError):
+            reader.search(["TP53", "p53"], shared=True)
+
+    def test_fusion_order_and_registry_boundaries(self):
+        found = reader.search(["BCR::ABL1"], providers=["Gao"])
+        self.assertEqual([(r["accession"], r["role"]) for r in found],
+                         [("LAML", "ordered_rna_fusion")])
+        records = reader.search(["TP53"], providers=["ClinicalTrials"], layers=["all"])
+        self.assertIn("numeric_with_denominator", {x["role"] for x in records})
+        self.assertLessEqual({r["layer"] for r in records}, {"registry", "lead"})
+
+    def test_scopes(self):
+        seen = reader.search(["TP53", "APC", "KRAS"])
+        self.assertTrue(all(r["layer"] == "reported" and
+                            r["scope"] not in reader.SCOPES_HIDDEN for r in seen))
+        self.assertTrue(reader.search(["KRAS"], providers=["DepMap"], scopes=["model"]))
+        self.assertFalse(reader.search(["KRAS"], providers=["DepMap"]))
+        subset = reader.search(["NTRK1"], providers=["PDC-Protein"], roles=["primary_ms"])
+        self.assertIn("PDC000771", {r["accession"] for r in subset})
+        with self.assertRaises(ValueError):
+            reader.search(["APC"], scopes=["bad_scope"])
+
+    def test_source_safety(self):
+        for item in reader.records("resources"):
+            for field in ("title", "context", "accession", "overlap_hint"):
+                self.assertFalse(item[field].startswith(("=", "+", "@")))
+            self.assertNotRegex(item["title"], r"[\x00-\x1f\u200b\u202e]")
+        for record in reader.records("checks"):
+            self.assertNotRegex(record["url"].lower(), "x-amz-|signature=|access_token=|api_key=")
+
+    def test_tamper_detection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "collection"
+            shutil.copytree(HERE, copy)
+            with (copy / "genes.tsv").open("a", encoding="utf-8") as f:
+                f.write("changed\n")
+            with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
+                reader.verify(copy)
+
+
+if __name__ == "__main__":
+    unittest.main()

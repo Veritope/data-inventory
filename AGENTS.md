@@ -81,3 +81,10 @@ git push origin main
 See [comparative oncology references](collections/comparative-oncology/README.md) and [the ten-year bibliography](collections/literature-decade/README.md) for curated literature collections (keep discovery searches separate from reviewed imports).
 
 The [human oncology evidence review](collections/human-oncology/README.md) includes source checks, study overlap and conjecture links. Use its [data dictionary](collections/human-oncology/TABLES.md) for units, rights and review scope. Run `python3 -B tests/test_human_oncology.py` after changing a referenced URL or accession.
+
+## Cancer driver coverage
+
+Use the [driver atlas](collections/cancer-drivers/README.md) for gene and event lookups
+across cancer types. Run `python3 -B tests/test_cancer_drivers.py` when changing a
+linked accession or evidence category. Treat identifiers as links between resources.
+Check the source terms and cohort overlap before combining measurements.
