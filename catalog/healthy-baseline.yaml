@@ -7909,3 +7909,46 @@
   caveats: The 1,785 extra rows exactly repeat marker values. Retaining them would weight markers unequally.
     Uses overlapping sources with GSE122126. Confirm marker availability on each platform. Dataset reuse terms
     unverified.
+- id: ipsc-rampage-encsr410osb-gse88257
+  name: Human induced pluripotent stem cell RAMPAGE ENCSR410OSB (GSE88257)
+  category: healthy-baseline
+  species:
+  - human
+  description: Two paired-end initiation profiling libraries from independent cell growths. GEO provides
+    start calls for GRCh38 and hg19 and sample-level tracks.
+  scale: 2 human GEO samples, 2 archive runs, 2 with ENA FASTQ links totaling 62,031,619 paired-end spots
+  modalities:
+  - rampage
+  - transcription-start-sites
+  formats:
+  - soft
+  - tsv
+  - fastq
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE88257
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE88nnn/GSE88257/soft/GSE88257_family.soft.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA30709&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE88257
+  - PRJNA30709
+  - SRP013565
+  - ENCSR410OSB
+  provenance:
+    maintainer: NCBI GEO, SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:22955616
+    - SRP013565
+    - ENCSR410OSB
+  relevance:
+    programs:
+    - presentation
+    why: G28 can use this series to check alternative 5-prime ends in a stem-cell baseline with an assay
+      independent of the FANTOM5 cap profiles.
+  agent_access: Verified 2026-12-28. Download the GEO family SOFT and query the ENA run report. Filter
+    collections/g28/promoter-runs.tsv by GSE88257 for the exact human subset. Use the join column and
+    retain all runs per GSM when pooling.
+  caveats: Only two of the 20 run records sharing these BioSamples match the specified SRA experiments
+    in the ENA project report. Both are from one source. Keep assemblies separate. Verify reuse rights
+    before redistribution or commercial use.

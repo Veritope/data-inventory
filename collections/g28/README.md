@@ -78,3 +78,38 @@ Together the three tables in this directory contain 1,200 distinct CNhs identifi
 ## Human cell-line proteome annotations
 
 [Five projects and 400 native acquisitions](LIVER.md) include a reproducible check of missing sample rows and conflicting Cellosaurus identifiers. Preserve the original name and accession separately when linking studies.
+
+## Human promoter and developmental controls
+
+The [run table](promoter-runs.tsv) connects 352 human GEO samples in 13 series to 396 ENA run records. A [verification script](verify_promoter_runs.py) checks the table locally or compares it with the public GEO and ENA records. Filter by `geo` before selecting libraries.
+
+| Series | Human samples | Run records | Runs with FASTQ | Interpretation |
+| --- | ---: | ---: | ---: | --- |
+| GSE200674 | 18 | 18 | 18 | Two iPSC sources, three stages and three inductions per stage |
+| GSE172069 | 84 | 84 | 84 | RNA and chromatin across lineage states and genetic backgrounds |
+| GSE225586 | 28 | 68 | 64 | Single-cell, melanoma perturbation and CD44 subsets in one SuperSeries |
+| GSE290597 | 3 | 3 | 3 | MEL-st nanopore cDNA and filtered FLAIR models |
+| GSE88257 | 2 | 2 | 2 | RAMPAGE from independent growths of the same iPSC source |
+| GSE294673 | 27 | 27 | 27 | ReCappable-seq in human tissues and cell lines |
+| GSE263449 | 36 | 36 | 36 | CAGE after NIPBL perturbation in nine cancer lines |
+| GSE311293 | 26 | 30 | 23 | Targeted ERV methylation and accessibility in DNA |
+| GSE233555 | 70 | 70 | 70 | Human ribosome profiling and RNA controls |
+| GSE279471 | 18 | 18 | 18 | RNA binding, input and IgG controls |
+| GSE206048 | 8 | 8 | 8 | Neural crest marker panel |
+| GSE261638 | 8 | 8 | 8 | Neural crest marker panel |
+| GSE222639 | 24 | 24 | 24 | Stem-cell to melanocyte marker panel |
+
+### How to join
+
+Use `run` as the file key and `gsm` as the deposited sample key. Keep the condition, assay, biological source and technical splits when estimating independent units. The parent project in `project` can contain subprojects in `run_project` and experiments from other series or species. Use only the matching human GEO entries. In particular, GSE88257 shares BioSample identifiers with 18 additional runs of other assays. Its two RAMPAGE experiments require both the SRA experiment and the BioSample. The GSE206048 SOFT samples lack SRX links. These eight matches use the GSM in the ENA experiment title and a matching BioSample. In GSE290597 the ENA titles omit the GSM, so the SRX and BioSample are essential.
+
+The 385 rows with ENA FASTQ links list a combined 14,180,932,578 spots, 1,860,170,316,413 bases and 1,048,802,742,169 compressed bytes in the 2026-12-28 snapshot. Each row gives the total compressed bytes and matching semicolon-delimited URL and MD5 lists in source order. This is a metadata check. Eleven rows have zero reported reads and no listed ENA FASTQ in this snapshot. They affect four GSE225586 samples and seven runs of GSE311293, including five samples in that series without any listed FASTQ. NCBI Data Locator lists a public SRA archive for all 11 of those runs. For those rows only, the four `ncbi_` columns give the metadata URL, S3 HTTPS link, size and MD5. These are archive records for 85,402,255,211 bytes in total, without independent verification of the full file contents. The SRA archives use a different representation. Keep their checksums and sizes separate from ENA FASTQ. Treat the eleven zero counts as missing metadata until the underlying archives are read.
+
+The three marker panels use targeted assays. Check the primer design before using a panel for a splice or promoter claim. Keep the DNA, RNA-binding, cap, abundance and translation measurements separate. Open access does not resolve downstream use rights.
+
+~~~bash
+python3 -B collections/g28/verify_promoter_runs.py
+python3 -B collections/g28/verify_promoter_runs.py --live
+~~~
+
+The live check reads 26 public GEO and ENA metadata files and the 11 NCBI archive records. It stops on a change in the matching logic, selected fields or totals.
