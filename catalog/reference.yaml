@@ -5025,3 +5025,255 @@
     insertion nor a locus-specific assay. Confirm placements with human coordinates, orientation and subfamily-specific
     annotations. Third-party track rights are separate.
   license_url: https://www.dfam.org/releases/Dfam_4.0/relnotes.txt
+- id: mgc-human-full-cds-2009
+  name: Human Mammalian Gene Collection full-CDS clone archive (2009)
+  category: reference
+  species:
+  - human
+  description: NCBI project snapshot with matched human cDNA and protein sequences and a 16-column clone-to-accession
+    and gene map. It preserves early sequence evidence beyond canonical reference isoforms.
+  scale: 30,036 paired RNA and protein records, 21,764 distinct protein strings and 17,001 numeric gene
+    IDs
+  modalities:
+  - cdna
+  - full-length-transcript
+  - protein-sequence
+  formats:
+  - fasta
+  - tsv
+  - gzip
+  - genbank
+  landing_url: https://ftp.ncbi.nlm.nih.gov/repository/MGC/MGC_project/MGC_project_data/Homo_sapiens/
+  download_url: https://ftp.ncbi.nlm.nih.gov/repository/MGC/MGC_project/MGC_project_data/Homo_sapiens/9606_mgc_full_cds_prot.faa.gz
+  license: unknown
+  access: open
+  accessions:
+  - MGC
+  - taxid:9606
+  provenance:
+    maintainer: NCBI Mammalian Gene Collection
+    key_refs:
+    - 10.1101/gr.095976.109
+    - PMID:19767417
+  relevance:
+    programs:
+    - presentation
+    why: Check whether proposed G28 dark peptides in SCLC and colorectal studies already occur in historical
+      coding clones. Alternative terminal exons can be missed by a single-protein-per-gene screen.
+  agent_access: Checked 2026-12-28. The download returns 9606_mgc_full_cds_prot.faa.gz. Retrieve 9606_mgc_full_cds_nuc.fna.gz
+    and 9606_mgc_full_cds_info.txt in the same folder. Join by versioned accessions and preserve MGC and
+    IMAGE IDs. Counts were checked across all three files.
+  caveats: This is a sequence collection with repeated genes and historical annotations. A complete coding
+    region does not establish endogenous transcript abundance, translation, peptide presentation or tissue
+    safety. Multiple database appearances of one clone are dependent. Redistribution and commercial rights
+    have not been established.
+- id: mgc-human-other-2009
+  name: Human MGC project clones outside the full-CDS collection (2009)
+  category: reference
+  species:
+  - human
+  description: The separate NCBI MGC Other archive contains human cDNA sequences with partial, short or
+    unannotated coding regions. Only the subset with a protein record supplies a deposited translation.
+  scale: 26,889 RNA entries, 8,246 protein entries and 7,515 distinct protein strings
+  modalities:
+  - cdna
+  - partial-transcript
+  - protein-sequence
+  formats:
+  - fasta
+  - tsv
+  - gzip
+  - genbank
+  landing_url: https://ftp.ncbi.nlm.nih.gov/repository/MGC/MGC_project/MGC_project_data/
+  download_url: https://ftp.ncbi.nlm.nih.gov/repository/MGC/MGC_project/MGC_project_data/Homo_sapiens/9606_mgc_other_nuc.fna.gz
+  license: unknown
+  access: open
+  accessions:
+  - MGC-Other
+  - taxid:9606
+  provenance:
+    maintainer: NCBI Mammalian Gene Collection
+    key_refs:
+    - 10.1101/gr.095976.109
+    - PMID:19767417
+  relevance:
+    programs:
+    - presentation
+    why: Use the partial sequences as a separate check for pre-existing human isoforms or exons behind
+      G28 candidates.
+  agent_access: Checked 2026-12-28. Open Homo_sapiens in the project data directory. The nucleotide archive,
+    9606_mgc_other_info.txt and 9606_mgc_other_prot.faa.gz were checked. Require a positive protein length
+    and join to the protein FASTA by versioned accession.
+  caveats: 18,643 RNA entries have no corresponding protein in this file. Missing coding annotation and
+    truncation must not be scored as absence of translation. Keep separate from full-CDS coverage and
+    biological replication. Redistribution and commercial rights have not been established.
+- id: ucsc-mgc-genes-human
+  name: UCSC human MGC coding models on hg38 and hg19
+  category: reference
+  species:
+  - human
+  description: The UCSC mgcGenes table projects fully sequenced MGC transcripts onto human assemblies
+    and records exon blocks and coding bounds in a binned genePred table.
+  scale: hg38 has 36,638 rows for 29,969 accessions. hg19 has 32,574 rows for 29,962 accessions.
+  modalities:
+  - cdna
+  - transcript-model
+  - coding-sequence
+  - genome-annotation
+  formats:
+  - genepred
+  - tsv
+  - gzip
+  - sql
+  landing_url: https://api.genome.ucsc.edu/list/schema?genome=hg38;track=mgcGenes
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/mgcGenes.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - mgcGenes
+  - hg38
+  - hg19
+  provenance:
+    maintainer: UCSC Genome Browser and Mammalian Gene Collection
+    key_refs:
+    - 10.1101/gr.095976.109
+    - PMID:19767417
+  relevance:
+    programs:
+    - presentation
+    why: G28 can reconstruct coding bases and test if a historical cDNA places a peptide in a repeat,
+      across a splice junction or in an alternative terminal exon.
+  agent_access: Checked 2026-12-28. The landing URL is the machine-readable track schema. Download mgcGenes.txt.gz
+    and read the companion mgcGenes.sql. Substitute hg19 for hg38 in the two paths for the earlier assembly.
+    Both tables and schemas were checked. Retain bin, strand, exon arrays and half-open CDS boundaries.
+  caveats: On hg38, 2,249 accessions have more than one row. A placement does not prove transcript identity,
+    native expression or independent replication. Cross-check the MGC sequence, PSL and genomic bases.
+    Redistribution and commercial rights have not been established.
+- id: ucsc-mgc-full-mrna-human
+  name: UCSC human MGC full-length cDNA alignments on hg38 and hg19
+  category: reference
+  species:
+  - human
+  description: The mgcFullMrna track stores strand-aware cDNA-to-genome alignments with matched bases,
+    gaps, query coverage and block locations. It complements UCSC coding models for the same clone collection.
+  scale: hg38 has 36,640 alignments for 29,971 accessions. hg19 has 32,576 alignments for 29,964 accessions.
+  modalities:
+  - cdna
+  - genome-alignment
+  - splicing
+  formats:
+  - psl
+  - tsv
+  - gzip
+  - sql
+  landing_url: https://api.genome.ucsc.edu/list/schema?genome=hg38;track=mgcFullMrna
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/mgcFullMrna.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - mgcFullMrna
+  - hg38
+  - hg19
+  provenance:
+    maintainer: UCSC Genome Browser and Mammalian Gene Collection
+    key_refs:
+    - 10.1101/gr.095976.109
+    - PMID:19767417
+  relevance:
+    programs:
+    - presentation
+    why: Check alternative placements, terminal coverage and exon boundaries for G28 sequence-source assignments
+      in both human assemblies.
+  agent_access: Checked 2026-12-28. The landing URL is the track schema. Download mgcFullMrna.txt.gz and
+    read mgcFullMrna.sql. Replace hg38 by hg19 for the other assembly. Both downloads and schemas were
+    checked. Allow for the initial bin column and strand-dependent query coordinates.
+  caveats: The table includes repeated placements. Two more accessions have alignments than have coding
+    models per assembly. Verify sequence coverage, mismatches, strand and reference bases separately.
+    Do not add counts across the two UCSC tracks or builds. Redistribution and commercial rights have
+    not been established.
+- id: ena-ptger3-mgc-cdna
+  name: Human PTGER3 cDNA clone records for alternative carboxyl termini
+  category: reference
+  species:
+  - human
+  description: A bounded ENA set links three versioned MGC cDNA sequences to their original coding features,
+    translations and clone annotations. Two 2006 records share the same final nine residues while differing
+    by an internal 51-base segment.
+  scale: 3 PTGER3 cDNA records of 1,611, 1,504 and 1,453 bases
+  modalities:
+  - cdna
+  - protein-sequence
+  - alternative-splicing
+  formats:
+  - embl
+  - text
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/BC118659
+  download_url: https://www.ebi.ac.uk/ena/browser/api/embl/BC024229,BC118578,BC118659?download=false
+  license: unknown
+  access: open
+  accessions:
+  - BC024229.1
+  - BC118578.1
+  - BC118659.1
+  - AAH24229.1
+  - AAI18579.1
+  - AAI18660.1
+  provenance:
+    maintainer: EMBL-EBI European Nucleotide Archive and MGC
+    key_refs:
+    - 10.1073/pnas.242603899
+    - PMID:12477932
+    - 10.1101/gr.095976.109
+    - PMID:19767417
+  relevance:
+    programs:
+    - presentation
+    why: G28 can test how an apparent retroelement peptide also occurs at the exact ends of two historical
+      receptor proteins. The shorter comparator has a different tail.
+  agent_access: Checked 2026-12-28. The combined ENA response contains all three EMBL records separated
+    by double slashes. Check CDS coordinates, protein_id and translation. Compare the two 2006 clones
+    with the 2002 comparator and with the genomic alignment tracks.
+  caveats: BC118578 and BC118659 are labelled PCR rescued clones. The two accessions do not establish
+    distinct donors or the tissue producing a peptide. These are also represented in the MGC full-CDS
+    archive. The publication references describe the project. Redistribution and commercial rights have
+    not been established.
+- id: uniprot-ptger3-isoforms
+  name: Reviewed human PTGER3 alternative protein sequences (P43115)
+  category: reference
+  species:
+  - human
+  description: A UniProtKB Swiss-Prot isoform export for the human prostaglandin E2 receptor EP3 subtype,
+    with alternative-sequence annotations and cross-references in the parent entry.
+  scale: 12 protein sequences including the displayed form and P43115-12
+  modalities:
+  - protein-sequence
+  - protein-isoforms
+  formats:
+  - fasta
+  - json
+  landing_url: https://www.uniprot.org/uniprotkb/P43115/entry
+  download_url: https://rest.uniprot.org/uniprotkb/stream?format=fasta&includeIsoform=true&query=accession:P43115
+  api: https://rest.uniprot.org/uniprotkb/P43115.json
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - P43115
+  - P43115-12
+  - VSP_058943
+  provenance:
+    maintainer: UniProt Consortium
+    key_refs:
+    - P43115
+    - PMID:15489334
+  relevance:
+    programs:
+    - presentation
+    why: A curated sequence comparator for an apparent noncanonical G28 ligand. The last nine residues
+      of the 429-residue isoform 12 also occur in MGC coding records.
+  agent_access: Checked 2026-12-28. Use the JSON endpoint for alternative-sequence annotations and the
+    includeIsoform=true FASTA for all sequences. The separate P43115-12 FASTA was also checked. Preserve
+    the release, parent accession and isoform suffix.
+  caveats: Subset of UniProtKB. The reviewed parent, individual isoforms and the linked MGC sequences
+    do not constitute independent observations of protein expression. CC BY 4.0 covers copyrightable database
+    content. Preserve attribution and check patents and other rights separately.
+  license_url: https://rest.uniprot.org/help/license
