@@ -4216,6 +4216,7 @@
     - 10.1186/s12864-026-13499-9
     - PMID:34844637
     - PMID:28968736
+    verified_on: '2026-12-28'
   last_updated: '2026-11'
   relevance:
     programs:
@@ -4226,12 +4227,18 @@
       (v12.0) Wall 15 annotation-independent normal barrier-organ splice mimicry vetoing.'
   agent_access: 'Unauthenticated low-latency HTTP REST API at `https://snaptron.cs.jhu.edu/<compilation>/snaptron?regions=...`
     (`gtexv2`, `tcgav2`, `srav3h`, `encode`), bulk SQLite/bgzipped TSV dumps at `snaptron.cs.jhu.edu/data/`,
-    and native Python (`recount3`) / Bioconductor packages.'
+    and Bioconductor packages. Public human TCGA GRCh38 BigWigs support HTTP byte ranges at
+    https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/base_sums/PP/PROJECT/FF/tcga.base_sums.PROJECT_FILE.ALL.bw
+    with project code PROJECT, external_id FILE from tcgav2 samples.tsv, and their respective
+    final two characters in uppercase for PP and FF. Preserve the original FILE case in the basename.
+    The mirror prefix https://duffel.rail.bio/recount3/ also supports ranges. BigWig coordinates
+    are zero-based half-open. Snaptron junction coordinates are one-based inclusive.'
   caveats: 'Software is open source and papers are CC BY 4.0, but `snaptron-experiments` notes CC BY-NC 4.0
     on analysis notebooks while derived junction tables aggregate upstream SRA/GTEx/TCGA public runs with
     mixed source policies (marked license unknown conservatively). CRITICAL HYGIENE: `gtexv2` includes
     K-562 chronic myeloid leukemia control replicates — always exclude K-562 (`SMTSD` / cell-line filter
-    enforced in `engine.planet_x.dark_genome`) before declaring normal-tissue expression!'
+    enforced in `engine.planet_x.dark_genome`) before declaring normal-tissue expression. Collapse technical replicates by tissue and donor.
+    Unstranded base coverage alone cannot establish allele phase or full transcript structure.'
 
 - id: gwips-viz-ribosome-profiling
   name: GWIPS-viz — Genome-Wide Ribosome Profiling (Ribo-seq) Footprint & Translation Initiation Archive (Michel / Baranov Lab)
@@ -5484,3 +5491,70 @@
   caveats: The latest archived entry does not supply every intermediate sequence. Compare versioned GENCODE
     data. Replacement suggestions do not imply identical protein sequence or confirmed expression. Redistribution
     and commercial terms are unverified.
+- id: venables-2006-human-tp53-mrna-variants
+  name: Human TP53 exon 4 splice products in historical mRNA records, Venables 2006
+  category: reference
+  species: [human]
+  description: >-
+    Three partial human cDNA records distinguish exon 4 loss from combined loss
+    of exons 2 through 4. DQ401704 contains the reference exon 3 to exon 5 junction.
+    DQ648884 and DQ648885 are linked to the EASI report and labeled testis.
+  scale: Three human mRNA sequences of 339, 546 and 422 bases
+  modalities: [cDNA-sequencing, splicing]
+  formats: [embl, fasta]
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/DQ401704
+  download_url: https://www.ebi.ac.uk/ena/browser/api/embl/DQ401704
+  license: unknown
+  access: open
+  accessions: [DQ401704.1, DQ648884.1, DQ648885.1]
+  provenance:
+    maintainer: European Nucleotide Archive and INSDC
+    key_refs: ['10.1093/nar/gkl592', 'PMID:16951290']
+    verified_on: '2026-12-28'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Resolves sequence differences between apparently equivalent exon skipping
+      events and tests whether a proposed tumor sequence predates the tumor assay.
+  agent_access: >-
+    Replace the final accession with DQ648884 or DQ648885 for the other two
+    flat files. Compare nucleotides and the supplied protein sequence, taking
+    account of partial CDS boundaries and reading frame.
+  caveats: >-
+    DQ401704 is a separate unpublished submission titled p53 isoforms in testis
+    without a source tissue qualifier. The cited EASI paper covers the two later
+    records. Sequence differences may reflect amplification or cloning.
+    No donor independence, normal genotype, protein or HLA display is established.
+- id: ebi-proteins-api-human-peptide-mappings
+  name: EMBL-EBI Proteins API peptide mappings for human UniProt accessions
+  category: reference
+  species: [human]
+  description: >-
+    Per-accession peptide sequence, position, uniqueness, PeptideAtlas identifiers
+    and supporting ProteomicsDB information. The verified examples are the human
+    p53 isoform E9PFT5 and canonical P04637.
+  scale: 62 mapped peptide features for E9PFT5 on the verification date
+  modalities: [mass-spectrometry, protein-annotation]
+  formats: [json]
+  landing_url: https://www.ebi.ac.uk/proteins/api/doc/
+  api: https://www.ebi.ac.uk/proteins/api/proteomics/E9PFT5
+  download_url: https://www.ebi.ac.uk/proteins/api/proteomics/E9PFT5
+  license: unknown
+  access: open
+  accessions: [E9PFT5, P04637]
+  provenance:
+    maintainer: EMBL-EBI Proteins API
+    key_refs: ['10.1093/nar/gkx237', 'PMID:28383659']
+    verified_on: '2026-12-28'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Supports residue-specific checks of protein existence annotations when
+      an isoform shares most of its peptides with the canonical product.
+  agent_access: >-
+    Replace the terminal accession with the desired human accession. Check taxid
+    9606 and compare each one-based inclusive peptide interval to the sequence.
+  caveats: >-
+    Mapping to a protein accession does not establish translation of a distinct
+    isoform. Multiple resources can describe the same spectra. This is a
+    proteomic mapping service and does not by itself demonstrate HLA display.

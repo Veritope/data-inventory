@@ -18368,6 +18368,58 @@
     "commercial_use": true
   },
   {
+    "id": "takahashi-1990-sclc-h526-p53-forms",
+    "name": "H526 splice acceptor variants and p53 products in human lung cancer, Takahashi et al. 1990",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Original gel and sequence panels for lung cancer cell lines H526 and H647. Figures 1 to 3 document two competing TP53 RNAs, a splice acceptor substitution and paired human tissue DNA comparisons. Figure 5 compares PAb1801 with PAb421 immunoprecipitation of metabolically labeled proteins.",
+    "scale": "One H526 donor with a cell line and three tumor deposits, plus separate cell line comparisons",
+    "modalities": [
+      "splice-junctions",
+      "cDNA-sequencing",
+      "rnase-protection",
+      "immunoprecipitation"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://www.jci.org/articles/view/114710/files/pdf",
+    "download_url": "https://www.jci.org/articles/view/114710/files/pdf",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC296731"
+    ],
+    "provenance": {
+      "maintainer": "Journal of Clinical Investigation",
+      "key_refs": [
+        "10.1172/JCI114710",
+        "PMID:2164047"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Compares RNA splice choices and protein size in the same SCLC model used in a later HLA study. Helps distinguish a known truncated p53 product from evidence for a particular peptide sequence."
+    },
+    "agent_access": "Inspect the original gel labels and the results text. H526 form A loses 19 nt, form B skips exon 4. H647 represents an independent lesion at a different site.",
+    "caveats": "This is anti-p53 immunoprecipitation. No HLA elution or peptide sequencing was performed. The multiple samples from one donor must be grouped.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.jci.org/articles/view/114710/files/pdf",
+    "commercial_use": null
+  },
+  {
     "id": "tesla-benchmark",
     "name": "TESLA (Tumor nEoantigen SeLection Alliance) benchmark (Synapse syn21048999)",
     "category": "functional-assay",
@@ -30210,13 +30262,15 @@
     "modalities": [
       "immunopeptidomics",
       "peptide-spectrum-matches",
-      "mass-spec"
+      "mass-spec",
+      "hla-typing"
     ],
     "formats": [
       "zip",
       "xlsx",
       "raw-ms",
-      "tdf"
+      "tdf",
+      "docx"
     ],
     "landing_url": "https://www.iprox.org/page/project.html?id=IPX0010347000",
     "download_url": "https://download.iprox.org/IPX0010347000/IPX0010347001/MatchResult.zip",
@@ -30244,8 +30298,8 @@
       ],
       "why": "Permits direct HLA ligand and spectrum checks in genotyped human SCLC models, including NCI-H526 and NCI-H889."
     },
-    "agent_access": "Resolve the public dataFiles via PROXI. Inspect the sample sheet in MatchResult.zip and retain the assignment method, workbook and sample number. The Bruker archives contain analysis.tdf and analysis.tdf_bin.",
-    "caveats": "Workbook rows are not unique ligands. Sample numbers may be shared by related injections. Verify retention time and precursor concordance before attributing a raw scan. Confirm cell line histology and file reuse terms separately. The article license applies to the article.",
+    "agent_access": "Resolve the public dataFiles via PROXI. Inspect the sample sheet in MatchResult.zip and retain the assignment method, workbook and sample number. The Bruker archives contain analysis.tdf and analysis.tdf_bin. Read the high-resolution HLA genotypes from Supplementary Table 3 of https://pmc-oa-opendata.s3.amazonaws.com/PMC11782892.1/mmc1.docx and match by the named cell line. H526 has A*03:01, A*24:02, B*07:02 and C*07:02, with B and C each reported twice.",
+    "caveats": "Workbook rows are not unique ligands. Sample numbers may be shared by related injections. Verify retention time and precursor concordance before attributing a raw scan. Confirm cell line histology and file reuse terms separately. The article license applies to the article. These genotypes do not establish allele dosage, stock identity across studies or binding restriction for individual ligands.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -32360,6 +32414,56 @@
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/",
     "commercial_use": true
+  },
+  {
+    "id": "ebi-proteins-api-human-peptide-mappings",
+    "name": "EMBL-EBI Proteins API peptide mappings for human UniProt accessions",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Per-accession peptide sequence, position, uniqueness, PeptideAtlas identifiers and supporting ProteomicsDB information. The verified examples are the human p53 isoform E9PFT5 and canonical P04637.",
+    "scale": "62 mapped peptide features for E9PFT5 on the verification date",
+    "modalities": [
+      "mass-spectrometry",
+      "protein-annotation"
+    ],
+    "formats": [
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/proteins/api/doc/",
+    "api": "https://www.ebi.ac.uk/proteins/api/proteomics/E9PFT5",
+    "download_url": "https://www.ebi.ac.uk/proteins/api/proteomics/E9PFT5",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "E9PFT5",
+      "P04637"
+    ],
+    "provenance": {
+      "maintainer": "EMBL-EBI Proteins API",
+      "key_refs": [
+        "10.1093/nar/gkx237",
+        "PMID:28383659"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supports residue-specific checks of protein existence annotations when an isoform shares most of its peptides with the canonical product."
+    },
+    "agent_access": "Replace the terminal accession with the desired human accession. Check taxid 9606 and compare each one-based inclusive peptide interval to the sequence.",
+    "caveats": "Mapping to a protein accession does not establish translation of a distinct isoform. Multiple resources can describe the same spectra. This is a proteomic mapping service and does not by itself demonstrate HLA display.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/proteins/api/proteomics/E9PFT5",
+    "commercial_use": null
   },
   {
     "id": "ecod",
@@ -35801,7 +35905,8 @@
         "10.1186/s12864-026-13499-9",
         "PMID:34844637",
         "PMID:28968736"
-      ]
+      ],
+      "verified_on": "2026-12-28"
     },
     "last_updated": "2026-11",
     "relevance": {
@@ -35811,8 +35916,8 @@
       ],
       "why": "Directly powers live `engine.planet_x.dark_genome` normal-organ cryptic splice-junction and TE-chimeric junction subtraction (`gtexv2` + `srav3h` thymus/retina/marrow) and Spec 0034 Phase IV (v12.0) Wall 15 annotation-independent normal barrier-organ splice mimicry vetoing."
     },
-    "agent_access": "Unauthenticated low-latency HTTP REST API at `https://snaptron.cs.jhu.edu/<compilation>/snaptron?regions=...` (`gtexv2`, `tcgav2`, `srav3h`, `encode`), bulk SQLite/bgzipped TSV dumps at `snaptron.cs.jhu.edu/data/`, and native Python (`recount3`) / Bioconductor packages.",
-    "caveats": "Software is open source and papers are CC BY 4.0, but `snaptron-experiments` notes CC BY-NC 4.0 on analysis notebooks while derived junction tables aggregate upstream SRA/GTEx/TCGA public runs with mixed source policies (marked license unknown conservatively). CRITICAL HYGIENE: `gtexv2` includes K-562 chronic myeloid leukemia control replicates — always exclude K-562 (`SMTSD` / cell-line filter enforced in `engine.planet_x.dark_genome`) before declaring normal-tissue expression!",
+    "agent_access": "Unauthenticated low-latency HTTP REST API at `https://snaptron.cs.jhu.edu/<compilation>/snaptron?regions=...` (`gtexv2`, `tcgav2`, `srav3h`, `encode`), bulk SQLite/bgzipped TSV dumps at `snaptron.cs.jhu.edu/data/`, and Bioconductor packages. Public human TCGA GRCh38 BigWigs support HTTP byte ranges at https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/base_sums/PP/PROJECT/FF/tcga.base_sums.PROJECT_FILE.ALL.bw with project code PROJECT, external_id FILE from tcgav2 samples.tsv, and their respective final two characters in uppercase for PP and FF. Preserve the original FILE case in the basename. The mirror prefix https://duffel.rail.bio/recount3/ also supports ranges. BigWig coordinates are zero-based half-open. Snaptron junction coordinates are one-based inclusive.",
+    "caveats": "Software is open source and papers are CC BY 4.0, but `snaptron-experiments` notes CC BY-NC 4.0 on analysis notebooks while derived junction tables aggregate upstream SRA/GTEx/TCGA public runs with mixed source policies (marked license unknown conservatively). CRITICAL HYGIENE: `gtexv2` includes K-562 chronic myeloid leukemia control replicates — always exclude K-562 (`SMTSD` / cell-line filter enforced in `engine.planet_x.dark_genome`) before declaring normal-tissue expression. Collapse technical replicates by tissue and donor. Unstranded base coverage alone cannot establish allele phase or full transcript structure.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -36882,6 +36987,57 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4724089/fullTextXML",
     "commercial_use": true
+  },
+  {
+    "id": "venables-2006-human-tp53-mrna-variants",
+    "name": "Human TP53 exon 4 splice products in historical mRNA records, Venables 2006",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Three partial human cDNA records distinguish exon 4 loss from combined loss of exons 2 through 4. DQ401704 contains the reference exon 3 to exon 5 junction. DQ648884 and DQ648885 are linked to the EASI report and labeled testis.",
+    "scale": "Three human mRNA sequences of 339, 546 and 422 bases",
+    "modalities": [
+      "cDNA-sequencing",
+      "splicing"
+    ],
+    "formats": [
+      "embl",
+      "fasta"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/view/DQ401704",
+    "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/DQ401704",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "DQ401704.1",
+      "DQ648884.1",
+      "DQ648885.1"
+    ],
+    "provenance": {
+      "maintainer": "European Nucleotide Archive and INSDC",
+      "key_refs": [
+        "10.1093/nar/gkl592",
+        "PMID:16951290"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Resolves sequence differences between apparently equivalent exon skipping events and tests whether a proposed tumor sequence predates the tumor assay."
+    },
+    "agent_access": "Replace the final accession with DQ648884 or DQ648885 for the other two flat files. Compare nucleotides and the supplied protein sequence, taking account of partial CDS boundaries and reading frame.",
+    "caveats": "DQ401704 is a separate unpublished submission titled p53 isoforms in testis without a source tissue qualifier. The cited EASI paper covers the two later records. Sequence differences may reflect amplification or cloning. No donor independence, normal genotype, protein or HLA display is established.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/browser/api/embl/DQ401704",
+    "commercial_use": null
   },
   {
     "id": "wikipathways",

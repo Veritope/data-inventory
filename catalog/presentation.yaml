@@ -3553,19 +3553,21 @@
   category: presentation
   species:
   - human
-  description: Human SCLC cell line HLA class I peptide assignments and Bruker timsTOF data. The deposit contains
-    sample annotations, database search calls, de novo calls and homology-based assignments.
-  scale: 13 data files listed by PROXI. Among the workbook results, ten cell line tables contain 137,318 reported
-    rows, including 8,859 for NCI-H889.
+  description: Human SCLC cell line HLA class I peptide assignments and Bruker timsTOF data. The deposit
+    contains sample annotations, database search calls, de novo calls and homology-based assignments.
+  scale: 13 data files listed by PROXI. Among the workbook results, ten cell line tables contain 137,318
+    reported rows, including 8,859 for NCI-H889.
   modalities:
   - immunopeptidomics
   - peptide-spectrum-matches
   - mass-spec
+  - hla-typing
   formats:
   - zip
   - xlsx
   - raw-ms
   - tdf
+  - docx
   landing_url: https://www.iprox.org/page/project.html?id=IPX0010347000
   download_url: https://download.iprox.org/IPX0010347000/IPX0010347001/MatchResult.zip
   api: https://www.iprox.cn/proxi/datasets/PXD058303
@@ -3588,11 +3590,15 @@
     - design
     why: Permits direct HLA ligand and spectrum checks in genotyped human SCLC models, including NCI-H526
       and NCI-H889.
-  agent_access: Resolve the public dataFiles via PROXI. Inspect the sample sheet in MatchResult.zip and retain
-    the assignment method, workbook and sample number. The Bruker archives contain analysis.tdf and analysis.tdf_bin.
+  agent_access: Resolve the public dataFiles via PROXI. Inspect the sample sheet in MatchResult.zip and
+    retain the assignment method, workbook and sample number. The Bruker archives contain analysis.tdf
+    and analysis.tdf_bin. Read the high-resolution HLA genotypes from Supplementary Table 3 of https://pmc-oa-opendata.s3.amazonaws.com/PMC11782892.1/mmc1.docx
+    and match by the named cell line. H526 has A*03:01, A*24:02, B*07:02 and C*07:02, with B and C each
+    reported twice.
   caveats: Workbook rows are not unique ligands. Sample numbers may be shared by related injections. Verify
-    retention time and precursor concordance before attributing a raw scan. Confirm cell line histology and
-    file reuse terms separately. The article license applies to the article.
+    retention time and precursor concordance before attributing a raw scan. Confirm cell line histology
+    and file reuse terms separately. The article license applies to the article. These genotypes do not
+    establish allele dosage, stock identity across studies or binding restriction for individual ligands.
 - id: hirama-2021-crc-a24-jpst001211
   name: HLA-A24 ligandomes and personalized mutation databases of primary colorectal tumors (Hirama et al.,
     2021)
