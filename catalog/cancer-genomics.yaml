@@ -23556,6 +23556,9 @@
   caveats: Shares the cohort with PDC000153. Treat both assay layers as one patient source and collapse repeat
     measurements. The later integrative LUAD publication reuses discovery material. Preserve documented label
     corrections. Case labels are not a patient count. Verify reuse terms. Linked genomic data may be controlled.
+    The July 2020 r2 clinical workbook for PDC000149 flags 2 specimen rows as biospecimen_withdrawn. Check
+    the current release and exclude flagged material before linking the two layers. Some sample labels combine
+    several specimen IDs.
 - id: pdc000153-cptac-luad-discovery-study-proteome
   name: PDC000153 — CPTAC LUAD Discovery Study - Proteome
   category: cancer-genomics
@@ -23594,6 +23597,9 @@
   caveats: Shares the cohort with PDC000149. Treat both assay layers as one patient source and collapse repeat
     measurements. The later integrative LUAD publication reuses discovery material. Preserve documented label
     corrections. Case labels are not a patient count. Verify reuse terms. Linked genomic data may be controlled.
+    The July 2020 r2 clinical workbook for PDC000149 flags 2 specimen rows as biospecimen_withdrawn. Check
+    the current release and exclude flagged material before linking the two layers. Some sample labels combine
+    several specimen IDs.
 - id: pdc000221-cptac-hnscc-discovery-study-proteome
   name: PDC000221 — CPTAC HNSCC Discovery Study - Proteome
   category: cancer-genomics
@@ -23629,6 +23635,9 @@
     matching. Respect separate genomic access restrictions.
   caveats: Shares the cohort with PDC000222. Treat both assay layers as one patient source and collapse repeat
     measurements. Case labels are not a patient count. Verify reuse terms. Linked genomic data may be controlled.
+    The May 2020 r1 clinical workbook for PDC000222 flags 6 specimen rows as biospecimen_withdrawn. Check the
+    current release and exclude flagged material before linking the two layers. Some sample labels combine
+    several specimen IDs.
 - id: pdc000222-cptac-hnscc-discovery-study-phosphoproteome
   name: PDC000222 — CPTAC HNSCC Discovery Study - Phosphoproteome
   category: cancer-genomics
@@ -23665,6 +23674,9 @@
     matching. Respect separate genomic access restrictions.
   caveats: Shares the cohort with PDC000221. Treat both assay layers as one patient source and collapse repeat
     measurements. Case labels are not a patient count. Verify reuse terms. Linked genomic data may be controlled.
+    The May 2020 r1 clinical workbook for PDC000222 flags 6 specimen rows as biospecimen_withdrawn. Check the
+    current release and exclude flagged material before linking the two layers. Some sample labels combine
+    several specimen IDs.
 - id: pdc000232-cptac-lscc-discovery-study-phosphoproteome
   name: PDC000232 — CPTAC LSCC Discovery Study - Phosphoproteome
   category: cancer-genomics
@@ -25262,3 +25274,644 @@
   caveats: This genotype contrast cannot establish spontaneous target loss or acquired drug resistance. The broader
     study mentions mouse models. Every sample in this GEO accession is annotated human H82. GEO access is public.
     Dataset reuse terms remain unverified.
+
+- id: gse23400-esophageal-squamous-paired
+  name: GSE23400 — Matched esophageal squamous carcinoma expression arrays
+  category: cancer-genomics
+  species:
+  - human
+  description: Primary esophageal squamous cancers and matched non-tumor tissues measured with two Affymetrix
+    platforms. The design reports 53 pairs with incomplete coverage of the second platform.
+  scale: 208 GEO sample records
+  modalities:
+  - transcriptomics
+  - expression-array
+  formats:
+  - soft
+  - microarray
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE23400
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE23400&targ=self&form=text&view=full
+  accessions:
+  - GSE23400
+  - PRJNA131301
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus / study investigators
+    key_refs:
+    - 10.1158/1078-0432.ccr-10-2724
+    - PMID:21385931
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Challenge epithelial and squamous-lineage interpretations of phosphatidylserine pathway differences.
+  agent_access: Open GEO series metadata in SOFT format. Inspect sample and platform entries. Use the series
+    supplementary links for public processed matrices where available.
+  caveats: Count donors once across platforms. Clinical phenotypes were withheld by the submitters. Verify
+    rights and any linked raw-data restrictions independently.
+- id: gse209998-aurora-primary-metastatic-rna
+  name: GSE209998 — AURORA US breast tumor RNA sequencing
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA sequencing in primary and metastatic breast tumors from the AURORA US network. Series GSE209998
+    and GSE212370 share study participants.
+  scale: 129 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - soft
+  - txt.gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE209998
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE209998&targ=self&form=text&view=full
+  accessions:
+  - GSE209998
+  - PRJNA863291
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus / study investigators
+    key_refs:
+    - 10.1038/s43018-022-00491-x
+    - PMID:36585450
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Check lineage, microenvironment and paralog-expression confounding in primary versus metastatic tissue.
+  agent_access: Open GEO series metadata in SOFT format. Inspect sample and platform entries. Use the series
+    supplementary links for public processed matrices where available.
+  caveats: Organ sites and repeat collections need donor-level grouping. Processed data are public. Raw sequencing
+    is separately designated for dbGaP. Verify rights and any linked raw-data restrictions independently.
+- id: gse212370-aurora-primary-metastatic-methylation
+  name: GSE212370 — AURORA US breast tumor EPIC DNA methylation
+  category: cancer-genomics
+  species:
+  - human
+  description: EPIC DNA methylation in primary and metastatic breast tumors from the AURORA US network. Series
+    GSE209998 and GSE212370 share study participants.
+  scale: 152 GEO sample records
+  modalities:
+  - dna-methylation
+  formats:
+  - soft
+  - tar
+  - tsv.gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE212370
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE212370&targ=self&form=text&view=full
+  accessions:
+  - GSE212370
+  - PRJNA875134
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus / study investigators
+    key_refs:
+    - 10.1038/s43018-022-00491-x
+    - PMID:36585450
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Check lineage, microenvironment and paralog-expression confounding in primary versus metastatic tissue.
+  agent_access: Open GEO series metadata in SOFT format. Inspect sample and platform entries. Use the series
+    supplementary links for public processed matrices where available.
+  caveats: Organ sites and repeat collections need donor-level grouping. The series file name references 146
+    matrix entries. Resolve the full sample sheet against the processed file before counting. Verify rights
+    and any linked raw-data restrictions independently.
+- id: paired-crc-laterality-proteogenomics
+  name: Paired left-sided and right-sided colorectal tumor proteogenomics
+  category: cancer-genomics
+  species:
+  - human
+  description: Primary colorectal cancer and adjacent tissue proteogenomic comparison stratified by tumor laterality.
+    The paper includes exome, protein and phosphorylation measurements.
+  scale: 80 paired colorectal specimens in the reported study
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - whole-exome-sequencing
+  formats:
+  - docx
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13243882/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13243882.1/MCO2-7-e70806-s001.docx
+  accessions:
+  - PMC13243882
+  license: unknown
+  access: request
+  provenance:
+    maintainer: Study investigators / PubMed Central
+    key_refs:
+    - 10.1002/mco2.70806
+    - PMID:42266181
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Seek an independent donor-level replication of colorectal phosphosites and test whether tumor side
+      affects the comparison.
+  agent_access: Public article and supplementary material only. The full participant-level measurements require
+    an author request. The direct download is a public supplement. Retain the table and cohort mapping before
+    comparing groups.
+  caveats: The public clinical supplement does not provide a complete phosphosite matrix. The article license
+    does not grant access to the underlying measurements. Confirm cohort independence and MSI status before
+    reuse.
+- id: cancer-tissue-ischemia-matched
+  name: Reported ischemia times and matched tumor profiles in four cancers
+  category: cancer-genomics
+  species:
+  - human
+  description: Human cancer and matched adjacent tissues analyzed by recorded ischemia time, with protein,
+    phosphorylation and transcriptional measurements in colorectal, liver and two lung histologies.
+  scale: The paper reports 626 colorectal, 146 hepatocellular, 620 lung adenocarcinoma and 408 lung squamous
+    phosphoproteomic datasets.
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - transcriptomics
+  formats:
+  - pdf
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11427669/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11427669.1/41419_2024_7090_MOESM1_ESM.pdf
+  accessions:
+  - PMC11427669
+  license: unknown
+  access: request
+  provenance:
+    maintainer: Study investigators / PubMed Central
+    key_refs:
+    - 10.1038/s41419-024-07090-x
+    - PMID:39327466
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Evaluate how tissue procurement could change an apparent tumor phosphosite association.
+  agent_access: Public article and supplementary material only. The full participant-level measurements require
+    an author request. The direct download is a public supplement. Retain the table and cohort mapping before
+    comparing groups.
+  caveats: Cohort size varies by assay. Do not add modalities as separate people. Public supplementary figures
+    and tables do not include all individual measurements.
+- id: gastric-paired-endoscopy-phospho
+  name: Endoscopic gastric tumor and adjacent tissue phosphoproteomics
+  category: cancer-genomics
+  species:
+  - human
+  description: TMT data for gastric tumors and adjacent tissue sampled by endoscopy. Includes serial sampling
+    around trastuzumab-based therapy in the HER2-positive subgroup. Supplementary Tables S11 and S12 contain
+    spectrum matches and TMT designs.
+  scale: Four HER2-positive and four HER2-negative participants in the published comparison
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - mass-spectrometry
+  formats:
+  - xlsx
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8956597/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8956597.1/41598_2022_8430_MOESM12_ESM.xlsx
+  accessions:
+  - PMC8956597
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Study investigators / PubMed Central
+    key_refs:
+    - 10.1038/s41598-022-08430-7
+    - PMID:35338158
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Test site detectability under a collection route that differs from resection.
+  agent_access: Use the article for sample definitions and supplementary file names. The direct download is
+    a public supplement. Retain the table and cohort mapping before comparing groups.
+  caveats: Limited donors and repeated sampling. Separate baseline from post-treatment samples. Gastric tissue
+    is not an MSS colon validation cohort.
+- id: breast-tumor-isozyme-diversity
+  name: Breast cancer isozyme diversity analyses and supplemental tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary analyses for a Fudan cohort examining loss of isozyme diversity. The publication
+    integrates primary sources under OEP000155 and the multi-omics BioProject PRJCA017539.
+  scale: The combined study reports 1,111 cases with RNA sequencing and a subset of 308 with quantitative proteomics.
+  modalities:
+  - transcriptomics
+  - proteomics
+  - copy-number
+  formats:
+  - xlsx
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12817777/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12817777.1/13073_2025_1573_MOESM1_ESM.xlsx
+  accessions:
+  - PMC12817777
+  license: CC-BY-NC-ND-4.0
+  access: open
+  provenance:
+    maintainer: Study investigators / PubMed Central
+    key_refs:
+    - 10.1186/s13073-025-01573-y
+    - PMID:41382155
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Evaluate whether apparent paralog differences simply reflect abundance of the corresponding genes.
+  agent_access: Use the article for sample definitions and supplementary file names. The direct download is
+    a public supplement. Retain the table and cohort mapping before comparing groups.
+  caveats: The paper reports overlap between sequencing batches. Count each donor once across batches and components.
+    Verify component terms separately. The article restricts commercial use and distribution of adapted material.
+- id: prjca017539-asian-breast-multiomics
+  name: PRJCA017539 — Fudan breast cancer multi-omics project
+  category: cancer-genomics
+  species:
+  - human
+  description: NGDC BioProject metadata for human breast cancer exome, copy number, RNA and metabolome profiles.
+    Used in research on functional redundancy of metabolic enzymes.
+  scale: Project-level record for four named data modalities. Component sample counts differ.
+  modalities:
+  - whole-exome-sequencing
+  - bulk-rna-seq
+  - copy-number
+  - metabolomics
+  formats:
+  - html
+  landing_url: https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA017539
+  accessions:
+  - PRJCA017539
+  license: unknown
+  access: controlled-access
+  provenance:
+    maintainer: National Genomics Data Center / Fudan University Shanghai Cancer Center
+    key_refs:
+    - 10.1038/s43018-024-00725-0
+    - PMID:38347143
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Identify underlying data and potential donor overlap when evaluating paralog-expression specificity.
+  agent_access: Public BioProject metadata only. Check permissions for each human archive component and obtain
+    approval where required. Treat the raw data as restricted for planning.
+  caveats: The primary project uses PRJCA017539. Some secondary text prints PRiCA017539. The published combined
+    isozyme panel reuses this cohort. Do not infer rights to individual sequence data.
+- id: oep000155-fudan-tnbc
+  name: OEP000155 — Fudan triple-negative breast cancer molecular profiles
+  category: cancer-genomics
+  species:
+  - human
+  description: National Omics Data Encyclopedia project cited for the Fudan triple-negative breast cancer cohort.
+    The later isozyme analysis identifies this deposit explicitly and reuses its data.
+  scale: One linked study project. Verify the subset and assay counts in each analysis.
+  modalities:
+  - genomics
+  - transcriptomics
+  formats:
+  - html
+  landing_url: https://www.biosino.org/node/project/detail/OEP000155
+  accessions:
+  - OEP000155
+  license: unknown
+  access: request
+  provenance:
+    maintainer: NODE / Fudan University Shanghai Cancer Center
+    key_refs:
+    - 10.1016/j.ccell.2019.02.001
+    - PMID:30853353
+    - PMID:41382155
+    - 10.1186/s13073-025-01573-y
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Resolve common sources behind apparent independent evidence for metabolic paralog loss.
+  agent_access: Open the NODE project record and confirm project-specific access requirements. Request access
+    before use if the desired individual-level files are restricted.
+  caveats: The provider landing service is a JavaScript application. The exact accession and original study
+    link were verified through the later article, PMID 41382155. No participant files or project permissions
+    were inspected.
+- id: rdipuv-prostate-surgical-collection
+  name: Harvard Dataverse RDIPUV — Prostate proteomes under different surgical conditions
+  category: cancer-genomics
+  species:
+  - human
+  description: Harvard Dataverse protein and phosphoprotein measurements under differing surgical conditions
+    for human prostate cancer tissue.
+  scale: Two tab-separated data resources in the DataCite metadata
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  formats:
+  - tsv
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9482863/
+  api: https://api.datacite.org/dois/10.7910/DVN/RDIPUV
+  size_bytes: 11900956
+  accessions:
+  - 10.7910/DVN/RDIPUV
+  - PMC9482863
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: Harvard Dataverse / study investigators
+    key_refs:
+    - 10.5534/wjmh.210165
+    - PMID:35021302
+    - 10.7910/DVN/RDIPUV
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Check the plausibility of surgical effects on phosphorylation in a separate tissue context.
+  agent_access: Use the DataCite API response to resolve doi:10.7910/DVN/RDIPUV and verify file access when
+    Dataverse is available.
+  caveats: CC0 is the deposit license in DataCite. The paper has separate terms. Dataverse returned a service-status
+    page during verification. No access to underlying values is implied.
+- id: omix005102
+  name: Pulmonary LCNEC tumor and adjacent lung proteome and phosphoproteome (OMIX005102)
+  category: cancer-genomics
+  species:
+  - human
+  description: The Tongji pulmonary large-cell neuroendocrine carcinoma study deposited mass spectrometry data
+    for whole-cell lysates and phosphoproteomics. The controlled archive identifies 21 files of each type plus
+    a benchmark.
+  scale: 43 archives, published study reports 107 tumor and adjacent tissue pairs with 103 pairs in the phosphoproteomic
+    analysis
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - mass-spec
+  formats:
+  - zip
+  - raw-ms
+  landing_url: https://ngdc.cncb.ac.cn/omix/release/OMIX005102
+  license: unknown
+  access: controlled-access
+  provenance:
+    maintainer: OMIX / China National Center for Bioinformation
+    key_refs:
+    - 10.1126/sciadv.adz0583
+    - PMID:42585338
+    verified_on: '2026-12-28'
+  accessions:
+  - OMIX005102
+  - PRJCA017629
+  last_updated: '2023-10-17'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: A separate pulmonary neuroendocrine histology can challenge claimed squamous or small-cell lung specificity
+      of a phosphosite contrast.
+  agent_access: Public metadata only. Obtain approval from the repository for any controlled files. Public
+    processed measurements are linked in the article and Zenodo record 18492443.
+  caveats: LCNEC differs from SCLC. The Zenodo files and supplementary tables represent the same cases. Check
+    tumor purity, combined histologies, adjacent-tissue changes, imputation and reuse terms.
+- id: lcnec-omics-zenodo-18492443
+  name: Pulmonary LCNEC integrated omics workbook and separate mouse histology (Zenodo 18492443)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: The article directs readers to the updated human LCNEC workbook for the proteogenomic analysis.
+    A separate mouse IL33 histology archive is listed under the same record.
+  scale: One 130 MB workbook and one 39 MB image archive
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - bulk-rna-seq
+  - whole-exome-sequencing
+  - histopathology
+  formats:
+  - xlsx
+  - zip
+  - json
+  landing_url: https://zenodo.org/records/18492443
+  api: https://zenodo.org/api/records/18492443
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Yan et al. / Zenodo
+    key_refs:
+    - 10.1126/sciadv.adz0583
+    - PMID:42585338
+    - 10.5281/zenodo.18492443
+    verified_on: '2026-12-28'
+  accessions:
+  - 10.5281/zenodo.18492443
+  last_updated: '2026-03-02'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides a publicly accessible processed cohort for checking paired lung LCNEC tumor and adjacent
+      tissue signals independently of lung squamous cancer.
+  agent_access: Use the Zenodo files list to locate Updated_LCNEC-omics-Table_S1_full.xlsx. The workbook MD5
+    matches the Zenodo manifest. Identify assay, missingness and paired-sample keys before analysis.
+  caveats: Same people as OMIX005102 and the Science Advances article. Table S1E and S1F explicitly describe
+    DreamAI imputation. Mouse sections and human data are distinct evidence sources.
+  size_bytes: 169660508
+  license_url: https://zenodo.org/api/records/18492443
+- id: gse81513-hct116-oxygen-splicing
+  name: GSE81513 — HCT116 colorectal model transcript and splice profiles over time
+  category: cancer-genomics
+  species:
+  - human
+  description: Published colorectal cell-line RNA sequencing series with four recorded time points and three
+    replicate labels within each. Independent read runs from a single biosample represent the same experimental
+    unit.
+  scale: 48 RNA sequencing runs across 12 biosamples
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE81513
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/72/SRP075272/sra.sra.SRP075272.MD.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA321835&result=read_run&fields=study_accession,secondary_study_accession,run_accession,sample_accession,sample_title,library_strategy,library_layout,scientific_name,study_title&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE81513
+  - PRJNA321835
+  - SRP075272
+  provenance:
+    maintainer: ENA, SRA and recount3
+    key_refs:
+    - PMID:28480052
+    - ENA:PRJNA321835
+    - SRA:SRP075272
+  relevance:
+    programs:
+    - presentation
+    why: Retrospective comparisons of human colorectal RNA and splice signals when interpreting regional protein
+      measurements. RNA alone cannot establish epitope presentation.
+  agent_access: Verified the ENA run manifest against the compressed recount3 sample metadata on 2026-12-28.
+    Match ENA run_accession to external_id, then use rail_id for the corresponding srav3h exact-junction counts.
+    The download URL provides metadata. Verify current downstream use terms.
+  caveats: Do not treat the 48 runs as 48 biological observations. A cell line cannot establish a patient-level
+    splice change, protein stoichiometry or tumor specificity.
+- id: prjna393626-colon-cell-exosomes-rna
+  name: Colorectal cell models and extracellular vesicle RNA libraries
+  category: cancer-genomics
+  species:
+  - human
+  description: Public RNA sequencing across SW480, SW620 and NCM460 model labels. The series distinguishes
+    conventional cellular, exosome and circular RNA labels. The deposit concerns cell systems and is not a
+    patient metastasis series.
+  scale: 24 RNA sequencing runs across 24 biosamples
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJNA393626
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/64/SRP114664/sra.sra.SRP114664.MD.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA393626&result=read_run&fields=study_accession,secondary_study_accession,run_accession,sample_accession,sample_title,library_strategy,library_layout,scientific_name,study_title&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - PRJNA393626
+  - SRP114664
+  provenance:
+    maintainer: ENA, SRA and recount3
+    key_refs:
+    - ENA:PRJNA393626
+    - SRA:SRP114664
+  relevance:
+    programs:
+    - presentation
+    why: Retrospective comparisons of human colorectal RNA and splice signals when interpreting regional protein
+      measurements. RNA alone cannot establish epitope presentation.
+  agent_access: Verified the ENA run manifest against the compressed recount3 sample metadata on 2026-12-28.
+    Match ENA run_accession to external_id, then use rail_id for the corresponding srav3h exact-junction counts.
+    The download URL provides metadata. Verify current downstream use terms.
+  caveats: SW480 and SW620 share an origin. Different library enrichment methods are not interchangeable. Secreted
+    or intracellular RNA does not establish surface protein topology.
+- id: e-mtab-4065-colorectal-buds
+  name: E-MTAB-4065 — Colorectal tumor bud and main tumor RNA profiles
+  category: cancer-genomics
+  species:
+  - human
+  description: Public colorectal cancer gene expression series comparing eight bud-labeled samples with eight
+    main-tumor samples. Archive labels identify hybrid selection and single-end RNA sequencing. The paired
+    anatomical design requires a separate linkage table.
+  scale: 16 RNA sequencing runs across 16 biosamples
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJEB11806
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/15/ERP013215/sra.sra.ERP013215.MD.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB11806&result=read_run&fields=study_accession,secondary_study_accession,run_accession,sample_accession,sample_title,library_strategy,library_layout,scientific_name,study_title&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - E-MTAB-4065
+  - PRJEB11806
+  - ERP013215
+  provenance:
+    maintainer: ENA, SRA and recount3
+    key_refs:
+    - ENA:PRJEB11806
+    - SRA:ERP013215
+  relevance:
+    programs:
+    - presentation
+    why: Retrospective comparisons of human colorectal RNA and splice signals when interpreting regional protein
+      measurements. RNA alone cannot establish epitope presentation.
+  agent_access: Verified the ENA run manifest against the compressed recount3 sample metadata on 2026-12-28.
+    Match ENA run_accession to external_id, then use rail_id for the corresponding srav3h exact-junction counts.
+    The download URL provides metadata. Verify current downstream use terms.
+  caveats: Do not pair samples by run order. Library selection, dissection, cell admixture and low junction
+    depth can confound regional contrasts. These 16 sample labels are not a patient count.
+- id: gse92914-crc-liver-metastasis
+  name: GSE92914 — Right-colon primary and liver metastasis RNA profiles
+  category: cancer-genomics
+  species:
+  - human
+  description: The GEO series describes three matched primary, adjacent and liver-metastatic triples along
+    with three primary tumors without metastasis. The ENA manifest identifies 12 human RNA sequencing runs
+    across 12 biosamples.
+  scale: 12 RNA sequencing runs across 12 biosamples
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92914
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/72/SRP095672/sra.sra.SRP095672.MD.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA358825&result=read_run&fields=study_accession,secondary_study_accession,run_accession,sample_accession,sample_title,library_strategy,library_layout,scientific_name,study_title&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE92914
+  - PRJNA358825
+  - SRP095672
+  provenance:
+    maintainer: ENA, SRA and recount3
+    key_refs:
+    - PMID:30241526
+    - ENA:PRJNA358825
+    - SRA:SRP095672
+  relevance:
+    programs:
+    - presentation
+    why: Retrospective comparisons of human colorectal RNA and splice signals when interpreting regional protein
+      measurements. RNA alone cannot establish epitope presentation.
+  agent_access: Verified the ENA run manifest against the compressed recount3 sample metadata on 2026-12-28.
+    Match ENA run_accession to external_id, then use rail_id for the corresponding srav3h exact-junction counts.
+    The download URL provides metadata. Verify current downstream use terms.
+  caveats: Two samples with the PN suffix have right-colon primary tumor annotations in recount3. Confirm pathology
+    with source documentation before pairing these as nonmalignant. Other limitations include low patient count
+    and tissue admixture.
+- id: pdc000471-cptac-ccrcc-intact-glycoproteome
+  name: PDC000471 — CPTAC CCRCC Discovery Study intact glycoproteome
+  category: cancer-genomics
+  species:
+  - human
+  description: This CPTAC kidney cancer study includes TMT10 glycoproteomic measurements, corresponding spectra
+    and alternate processing tables. It accompanies the integrated clear cell renal carcinoma analysis by Lih
+    and colleagues.
+  scale: 600 public file metadata rows including 299 raw spectra, 299 processed spectra and two alternate pipeline
+    text files
+  modalities:
+  - glycoproteomics
+  - mass-spectrometry
+  - proteomics
+  formats:
+  - json
+  - text
+  - mass-spectrometry
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000471
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000471%22%29%7Bfile_id+file_type+data_category+file_size+md5sum%7D%7D
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCI Proteomic Data Commons and CPTAC
+    key_refs:
+    - 10.1016/j.celrep.2023.112409
+    - PMID:37074911
+  accessions:
+  - PDC000471
+  relevance:
+    programs:
+    - design
+    why: Trace the alternative CDH17 sites N546 and N587 linked by GlyGen to human renal cancer glycopeptide
+      measurements.
+  agent_access: The file metadata query supplies IDs, types, categories, sizes and MD5 values. Select files
+    by data category in PDC. Protein Assembly is empty for this accession.
+  caveats: Only public study metadata were checked here. Verify data-use terms and access for individual files,
+    including controlled linked omics. Kidney cancer is not a normal intestinal control. Cross-references do
+    not substantiate an N250 composition.
+  size_bytes: 155829669825

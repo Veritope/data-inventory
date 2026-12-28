@@ -10734,3 +10734,163 @@
   caveats: Cell-culture background only. Confirm the sample mapping with the depositor before comparing
     conditions. No clinical participant denominator or publication identifier is asserted. Study-specific
     reuse terms remain unverified.
+
+- id: glygen-human-q12864-glycosylation-references
+  name: GlyGen human CDH17 glycosylation evidence and glycan cross-references
+  category: reference
+  species:
+  - human
+  description: The protein record for canonical human Q12864 links site annotations to evidence sources including
+    UniProtKB, PDB entries, literature and PDC studies. It also references glycan identifiers and corresponding
+    structure records.
+  scale: 16 glycosylation annotation rows at the time of access, including an annotation without a site
+  modalities:
+  - glycosylation
+  - protein-annotation
+  - structural-biology
+  formats:
+  - json
+  - api
+  landing_url: https://glygen.org/protein/Q12864-1
+  download_url: https://api.glygen.org/glycan/detail/G22573RC
+  api: https://api.glygen.org/protein/detail/Q12864-1
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  license: CC BY 4.0
+  access: open
+  provenance:
+    maintainer: GlyGen
+    key_refs:
+    - 10.1093/bioinformatics/btaa238
+    - PMID:32324859
+    - 10.1093/database/baag064
+  accessions:
+  - Q12864-1
+  - G22573RC
+  - GLY_000143
+  relevance:
+    programs:
+    - design
+    why: Distinguish a deposited glycan fragment from site-only and intact-glycopeptide evidence in G32.
+  agent_access: Read the glycosylation array in the protein API. Follow each row’s evidence field to primary
+    data. The direct download is the separate glycan record linked to N250.
+  caveats: Multiple annotations reuse primary evidence. The N250 G22573RC link derives from 7CYM. One N81 assignment
+    lies outside canonical N-X-S/T. Confirm source coordinates and original rights.
+- id: nglycositeatlas-2019-human-supplement
+  name: N-GlycositeAtlas human glycoprotein and site database, 2019 supplement
+  category: reference
+  species:
+  - human
+  description: The published workbook links de-glycosylated peptides and candidate human N-glycosylation sites
+    to source tissues, fluids and cell lines. It includes a reference sheet. This is a frozen supplementary
+    file from Sun and colleagues.
+  scale: 38,667 populated or formatted data rows under two heading rows in the first sheet. The article describes
+    more than 30,000 unique peptides and 14,000 sites.
+  modalities:
+  - glycoproteomics
+  - mass-spectrometry
+  - glycosylation
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6731604/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6731604.1/12014_2019_9254_MOESM1_ESM.xlsx
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: Sun et al. via PubMed Central
+    key_refs:
+    - 10.1186/s12014-019-9254-0
+    - PMID:31516400
+  accessions:
+  - PMC6731604
+  - 12014_2019_9254_MOESM1_ESM.xlsx
+  relevance:
+    programs:
+    - design
+    why: Identify prior CDH17 site observations, then verify them against original human sources and current
+      canonical sequence.
+  agent_access: Read Additional file 1 Table S1. Filter by exact accession, verify lower-case asparagines and
+    trace reference numbers through the second sheet.
+  caveats: Article terms apply CC0 to data unless otherwise stated and CC BY 4.0 to article text. Linked original
+    studies can carry separate terms. Some records include unpublished evidence or I/L ambiguity. No intact
+    glycan assignment.
+- id: danzer-2012-human-islet-nglycopeptides
+  name: Human islet enriched N-glycopeptides, Danzer Table S3
+  category: reference
+  species:
+  - human
+  description: The Hs_ISLET_WCC table captures de-glycosylated human islet peptides, IPI and gene assignments,
+    peptide counts and protein-level probabilities. Its notation distinguishes deamidated asparagine and oxidized
+    methionine.
+  scale: 1,876 data rows below the two heading rows
+  modalities:
+  - glycoproteomics
+  - mass-spectrometry
+  - glycosylation
+  formats:
+  - xls
+  - json
+  landing_url: https://europepmc.org/article/MED/22148984
+  download_url: https://ndownloader.figshare.com/files/4188427
+  api: https://api.figshare.com/v2/articles/2545372
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/
+  license: CC BY-NC 4.0
+  access: open
+  provenance:
+    maintainer: ACS Publications via Figshare
+    key_refs:
+    - 10.1021/pr2007895
+    - PMID:22148984
+  accessions:
+  - 10.1021/pr2007895.s012
+  - figshare:2545372
+  relevance:
+    programs:
+    - design
+    why: Check the primary human islet evidence for CDH17 N250 and distinguish oxidation annotations from intact
+      glycan assignments.
+  agent_access: The ACS Figshare item API reports the exact file, checksum, license and download URL. Inspect
+    only the identified supplementary table.
+  caveats: The listed XLS is human only. Other supplements to the article cover nonhuman material. Whole islets
+    do not identify the expressing cell type or healthy intestinal exposure. The Figshare license restricts
+    commercial use. Check rights before reuse.
+  size_bytes: 424448
+- id: nicastri-2014-crc-glycopeptides
+  name: Colorectal cancer study glycopeptide identifications, Nicastri Table S1
+  category: reference
+  species:
+  - human
+  description: The published identification list reports glycopeptides across a colorectal cancer study. It
+    provides protein accessions and names, peptide sequences with site highlighting and a location field.
+  scale: 19 participants in the source study, one aggregate identification table
+  modalities:
+  - glycoproteomics
+  - mass-spectrometry
+  - glycosylation
+  formats:
+  - xls
+  - json
+  landing_url: https://europepmc.org/article/MED/25247386
+  download_url: https://ndownloader.figshare.com/files/3874537
+  api: https://api.figshare.com/v2/articles/2238601
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/
+  license: CC BY-NC 4.0
+  access: open
+  provenance:
+    maintainer: ACS Publications via Figshare
+    key_refs:
+    - 10.1021/pr500647y
+    - PMID:25247386
+  accessions:
+  - 10.1021/pr500647y.s001
+  - figshare:2238601
+  relevance:
+    programs:
+    - design
+    why: Cross-check prior identification of the CDH17 peptide containing N250 in a human colorectal study.
+  agent_access: The ACS Figshare item API reports the exact file, checksum, license and download URL. Inspect
+    only the identified supplementary table.
+  caveats: The aggregate table does not separate tissue groups or identify the intact glycan. Reported location
+    fields should be remapped to canonical sequence. The Figshare license restricts commercial use. Check rights
+    before reuse.
+  size_bytes: 254976
