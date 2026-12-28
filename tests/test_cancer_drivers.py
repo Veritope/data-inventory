@@ -62,6 +62,18 @@ class DriverEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             reader.search(["APC"], scopes=["bad_scope"])
 
+    def test_context_and_reuse(self):
+        resources = reader.index("resources", "resource", HERE)
+        for first, second in [("PDC000270", "PDC000629"), ("PDC000762", "PDC000771")]:
+            self.assertEqual(resources["PDC-Protein/" + first]["overlap_hint"],
+                             resources["PDC-Protein/" + second]["overlap_hint"])
+        direct = reader.search(["TP53"], layers=["reference"], roles=["direct_human_kd"])
+        self.assertTrue(direct)
+        self.assertFalse(reader.search(["TP53"], layers=["reference"],
+                                       roles=["several_documents_kd"]))
+        self.assertTrue(reader.search(["EGFR"], layers=["reference"],
+                                      roles=["several_documents_kd"]))
+
     def test_source_safety(self):
         for item in reader.records("resources"):
             for field in ("title", "context", "accession", "overlap_hint"):
