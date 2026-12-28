@@ -10412,3 +10412,83 @@
     overlap. This record does not establish genotype, effect or causality. Check NCBI and submitter terms
     for downstream reuse.
   license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+- id: gwas-catalog-v2-studies
+  name: NHGRI-EBI GWAS Catalog v2 study and summary-statistics index
+  category: reference
+  species:
+  - human
+  description: The study export contains 247,789 accessions at verification. Its count agrees with the paginated
+    v2 study endpoint. Trait, publication, cohort, sample description and availability fields support discovery
+    of population and survival studies.
+  scale: 247,789 studies at retrieval
+  modalities:
+  - gwas
+  - study-metadata
+  - clinical
+  formats:
+  - tsv
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/gwas/docs/file-downloads
+  download_url: https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-download-studies-v1.0.3.1.tsv
+  api: https://www.ebi.ac.uk/gwas/rest/api/v2/studies
+  size_bytes: 138262051
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  accessions:
+  - GWAS Catalog v2
+  provenance:
+    maintainer: NHGRI and EMBL-EBI
+    key_refs:
+    - NHGRI-EBI GWAS Catalog study export v1.0.3.1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 and EP-003 germline association and study-eligibility context. Useful for distinguishing
+      disease risk from survival effects.
+  agent_access: Fetch the full tab-separated export or use the v2 API and follow page links. Resolve each
+    summary file from its own study record. The former unversioned REST API returns HTTP 410.
+  caveats: This catalog is a discovery index. Check terms_of_license and the source README for each study.
+    Some underlying files explicitly exclude for-profit use. The latest export can change.
+- id: clinvar-variant-summary
+  name: NCBI ClinVar variant summary with assembly and review status
+  category: reference
+  species:
+  - human
+  description: The compressed summary table links variation, allele and gene identifiers with phenotype
+    accessions and submitted clinical classifications. The release includes genome assembly, origin, review
+    status and last evaluation fields.
+  scale: Rolling variant summary file with a separate MD5 record
+  modalities:
+  - clinical-variation
+  - germline-variation
+  - variant-annotation
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/
+  download_url: https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz
+  size_bytes: 460328007
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  access: open
+  accessions:
+  - ClinVar variant_summary.txt.gz
+  provenance:
+    maintainer: NCBI ClinVar
+    key_refs:
+    - ClinVar, NCBI tab-delimited release
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Human variant context for G28 and conjecture 281. Supports checks of reference variation and conflicting
+      clinical classifications.
+  agent_access: Use the public tab-delimited directory to fetch variant_summary.txt.gz and its matching
+    .md5 file. Match variation ID, allele, assembly and phenotype separately. Save the date of each release.
+  caveats: Clinical submissions may conflict and can change over time. This is not a population frequency
+    estimate or a tumor-specific clinical recommendation. Verify any submitter-specific rights.
