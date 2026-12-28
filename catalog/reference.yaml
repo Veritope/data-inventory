@@ -14636,3 +14636,231 @@
   caveats: Catalog construction incorporates RIKEN and ENCODE CAGE, FANTOM5 and RAMPAGE. Overlap with
     these sources is expected. Assignment or absence of a promoter does not establish which transcript
     is present in a specimen. Commercial and redistribution terms are unverified.
+
+- id: refseq-human-phosphosite-version-panel
+  name: Historical human RefSeq proteins for phosphosite registration
+  category: reference
+  species:
+  - human
+  description: Defined panel of human NP records and version histories for checking whether phosphoproteomic
+    study coordinates refer to the same sequence. Includes splice forms and earlier PGRMC2 numbering. All FASTA
+    sequences matched their corresponding GenPept translations.
+  scale: 102 sequence versions across 72 accession stems
+  accessions:
+  - NP_000282.1
+  - NP_000436.1
+  - NP_000436.2
+  - NP_001002877.1
+  - NP_001002878.1
+  - NP_001002879.1
+  - NP_001104026.1
+  - NP_001123525.1
+  - NP_001123525.2
+  - NP_001123525.3
+  - NP_001123527.1
+  - NP_001123528.1
+  - NP_001123529.1
+  - NP_001127949.1
+  - NP_001138829.1
+  - NP_001138830.1
+  - NP_001157616.1
+  - NP_001157617.1
+  - NP_001157789.1
+  - NP_001157790.1
+  - NP_001157791.1
+  - NP_001166366.1
+  - NP_001166367.1
+  - NP_001166368.1
+  - NP_001182132.1
+  - NP_001188267.1
+  - NP_001188268.1
+  - NP_001188269.1
+  - NP_001229921.1
+  - NP_001257411.1
+  - NP_001265170.1
+  - NP_001269550.1
+  - NP_001273086.1
+  - NP_001276879.1
+  - NP_001277154.1
+  - NP_001304672.1
+  - NP_001307500.1
+  - NP_001307501.1
+  - NP_001308021.1
+  - NP_001317575.1
+  - NP_001424391.1
+  - NP_001424392.1
+  - NP_001447.1
+  - NP_001447.2
+  - NP_001448.1
+  - NP_001448.2
+  - NP_001744.1
+  - NP_001744.2
+  - NP_001951.1
+  - NP_001951.2
+  - NP_002573.1
+  - NP_002806.1
+  - NP_002806.2
+  - NP_002958.1
+  - NP_002958.2
+  - NP_003165.1
+  - NP_003165.2
+  - NP_003364.1
+  - NP_003669.1
+  - NP_003669.2
+  - NP_003669.3
+  - NP_003669.4
+  - NP_004118.1
+  - NP_004118.2
+  - NP_004118.3
+  - NP_006132.1
+  - NP_006311.1
+  - NP_006311.2
+  - NP_006311.3
+  - NP_006658.1
+  - NP_036252.1
+  - NP_054706.1
+  - NP_055204.1
+  - NP_055204.2
+  - NP_055204.3
+  - NP_055204.4
+  - NP_055569.1
+  - NP_055750.1
+  - NP_055750.2
+  - NP_056101.1
+  - NP_056101.2
+  - NP_056101.3
+  - NP_056101.4
+  - NP_056101.5
+  - NP_056292.1
+  - NP_068506.1
+  - NP_068506.2
+  - NP_115754.1
+  - NP_115754.2
+  - NP_115754.3
+  - NP_115754.4
+  - NP_115812.1
+  - NP_663780.1
+  - NP_663780.2
+  - NP_958780.1
+  - NP_958781.1
+  - NP_958782.1
+  - NP_958783.1
+  - NP_958784.1
+  - NP_958785.1
+  - NP_958786.1
+  - NP_997657.1
+  modalities:
+  - reference-proteome
+  - isoforms
+  formats:
+  - fasta
+  - genpept
+  license: unknown
+  access: open
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=NP_006311.2&rettype=gp&retmode=text
+  download_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=NP_006311.2&rettype=fasta&retmode=text
+  landing_url: https://www.ncbi.nlm.nih.gov/protein/NP_006311.2
+  provenance:
+    maintainer: NCBI RefSeq
+    key_refs:
+    - NP_006311.2
+    - NP_006311.3
+    - O15173
+    verified_on: '2026-12-28'
+  relevance:
+    why: Verify historical coordinate changes and reject mismatched amino acids or nonunique mappings before
+      comparing studies.
+    programs:
+    - presentation
+    - design
+  agent_access: The example links return NP_006311.2. Replace the id parameter with an accession including
+    its numeric version. Retrieve one translation at a time with database protein, text mode, and rettype gp
+    or fasta. Respect NCBI request limits.
+  caveats: Version-defined subset of RefSeq. Different isoforms and versions are sequence references and do
+    not count as independent specimens. Check rights and protein provenance individually.
+- id: pxd000138-synthetic-phosphosite-calibration
+  name: Synthetic phosphate localization reference from Marx et al. (PXD000138)
+  category: reference
+  access: open
+  species:
+  - human
+  description: This synthetic mass spectrometry reference pairs unmodified and phosphorylated tryptic peptides
+    with known modification positions. PRIDE labels its source human. It supplies technical controls for checking
+    positional assignments.
+  scale: PRIDE describes 96 libraries with over 100,000 unmodified peptides and their phosphorylated counterparts.
+    Its seven inventory pages contain 694 files including 193 instrument files.
+  size_bytes: 69368909568
+  modalities:
+  - mass-spectrometry
+  - phosphosite-localization
+  formats:
+  - raw
+  - mgf
+  - xml
+  - csv
+  - tsv
+  - txt
+  - fasta
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD000138
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD000138
+  accessions:
+  - PXD000138
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  provenance:
+    maintainer: EMBL-EBI PRIDE and Marx et al.
+    key_refs:
+    - 10.1038/nbt.2585
+    - 10.1021/acs.jproteome.6c00570
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    - presentation
+    why: Estimate localization error against known phosphate positions before interpreting dense groups of
+      competing sites.
+  agent_access: Read the project record and enumerate files through the PRIDE v2 project files endpoint with
+    pageSize 100. Check file categories, fragmentation type and source labels before comparing identification
+    results.
+  caveats: Synthetic libraries measure technical recovery and assignment. They cannot establish a natural abundance
+    or presentation rate. The 2026 onsite benchmark reuses this source. The PRIDE license field uses the older
+    EBI terms.
+- id: scop3p-human-phosphosite-context
+  name: Scop3P human phosphosite evidence and structural annotations
+  category: reference
+  access: open
+  species:
+  - human
+  description: Scop3P combines reprocessed human phosphoproteomic evidence with curated annotations. The 2026
+    preprint describes localization confidence, peptide-spectrum links, UniProt sequence mapping and residue-level
+    structural context from experimental and predicted models.
+  scale: The 2026 preprint reports 152,350 unique serine, threonine or tyrosine sites on 16,533 human proteins,
+    using 116 PRIDE datasets plus curated annotation.
+  modalities:
+  - phosphosite-localization
+  - protein-annotation
+  - protein-structure
+  formats:
+  - json
+  - api
+  landing_url: https://iomics.ugent.be/scop3p/
+  license: unknown
+  provenance:
+    maintainer: Ghent University and Scop3P contributors
+    key_refs:
+    - 10.1021/acs.jproteome.0c00306
+    - 10.64898/2026.07.03.736340
+    - 10.5281/zenodo.18889470
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    - presentation
+    why: Trace a human site assignment back to source evidence and check residue identity before interpreting
+      a structural overlay.
+  agent_access: Start at the public Scop3P portal. The official Python client documentation is at https://bio2byte.github.io/scop3p-api-client/.
+    Match the UniProt accession and sequence, select experimental evidence explicitly and check the original
+    PRIDE accessions before combining sources.
+  caveats: The landing page, preprint summary and client documentation were checked. Site-level data were not
+    inspected. The preprint and client licenses cover those publications or software. Verify rights for each
+    contributing data source and the compiled records. Related archives can reuse the same experiments.
