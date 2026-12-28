@@ -13734,8 +13734,10 @@
     why: EP-003 within-person model fidelity for models and primary tumors from GSE171682.
   agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
     match its columns or member names to GEO sample metadata.
-  caveats: The two linked arms describe 87 paired patients. Keep all material from each person in the same
-    evaluation partition. Raw human data are separately restricted. Dataset reuse terms unverified.
+  caveats: Eleven organoid title keys also occur in GSE287468 after standardizing the AMC prefix and treatment
+    labels. Verify model overlap before defining independent cohorts. The two linked arms describe 87 paired
+    patients. Keep all material from each person in the same evaluation partition. Raw human data are separately
+    restricted. Dataset reuse terms unverified.
 - id: geo-gse294511-crc-liver-organoid-panel
   name: Colorectal liver metastasis organoids and corresponding tissues (GEO GSE294511)
   category: cancer-genomics
@@ -13996,8 +13998,10 @@
   agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
     match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
     RAW.tar is a GEO bundle and does not guarantee sequencing reads.
-  caveats: Source site, passage and clinical history may differ across groups. Only two normal mucosa controls
-    are present. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+  caveats: The deposited matrix contains 74 tumor-derived records across 21 title prefixes plus two normal
+    records. PMID 33711267 reports 72 organoids. Resolve the analytic subset before reproducing the paper.
+    Source site, passage and clinical history may differ across groups. Only two normal mucosa controls are
+    present. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
 - id: geo-gse74843-crc-normal-tumor-organoids
   name: Cultured human colorectal tumor and normal organoids (GEO GSE74843)
   category: cancer-genomics
@@ -14222,8 +14226,11 @@
     why: EP-003 measurement sensitivity to treatment and genotype within organoid models.
   agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
     match its columns or member names to GEO sample metadata.
-  caveats: Verify repeated lines and technical replicates. A transcriptional change alone does not establish
-    clinical response. Dataset reuse terms unverified.
+  caveats: The 28 untreated libraries collapse to 14 model keys after removing treatment and replicate suffixes.
+    Eleven keys also occur among GSE171681 titles after removal of its AMC prefix. Check possible model reuse
+    before treating this as independent validation. Key agreement alone does not establish identity. Verify
+    repeated lines and technical replicates. A transcriptional change alone does not establish clinical response.
+    Dataset reuse terms unverified.
 - id: geo-gse343714-crc-organoid-assay-repeat
   name: Single colorectal organoid model across drug-test conditions (GEO GSE343714)
   category: cancer-genomics
@@ -29307,3 +29314,126 @@
     the listed byte length and MD5.
   caveats: The profiles contain experimental conditions. Check controls and replicates before comparison
     with the bladder or colorectal lines. Study-specific data terms remain unverified.
+
+- id: crc-crlm-nissen-s5-proteome
+  name: CRC liver metastasis abundance and specimen workbook (Nissen 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplemental Table 1 links samples and patients with cohort, lesion order, phenotype, preoperative
+    therapy and partial MMR annotations. S2–S4 contain cohort protein tables and S5 contains normalized protein
+    abundances.
+  scale: 152 liver specimens from 111 patients across three centers, with 3,044 reported proteins in S5.
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - tissue-proteomics
+  - treatment-response
+  formats:
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12335997.1/PMC12335997.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12335997.1/mmc4.xlsx
+  size_bytes: 12762950
+  license: unknown
+  access: open
+  accessions:
+  - PMC12335997
+  provenance:
+    maintainer: Nissen et al. / NLM PubMed Central
+    key_refs:
+    - 10.1016/j.mcpro.2025.101026
+    - PMID:40617497
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Allows tissue protein checks within preoperative therapy groups and among
+      repeated liver specimens.
+  agent_access: Read the NLM article XML and its linked mmc4.xlsx attachment. Both URL retrieval and headers
+    verified.
+  caveats: Same specimens as PXD055821. Count this as a processed supplement, never a further cohort. Multiple
+    resections can carry different treatment labels, and most MMR values are unavailable. The article is CC
+    BY 4.0. Verify separate table reuse terms and microsatellite status.
+- id: crc-crlm-bohm-lfq-s3
+  name: Label-free protein area and histological response summaries (Böhm 2026)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary data 3 contains protein group identifiers, lesion-level areas and four histopathological
+    or treatment group summaries. Companion supplementary data 4 contains the broader measurement table.
+  scale: 5,865 LFQ rows and 33 colorectal liver metastases across 31 people. Companion table with 7,221 protein
+    rows.
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - tissue-proteomics
+  - treatment-response
+  formats:
+  - csv
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13064250.1/PMC13064250.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13064250.1/12967_2026_7945_MOESM3_ESM.csv
+  size_bytes: 3942256
+  license: unknown
+  access: open
+  accessions:
+  - PMC13064250
+  provenance:
+    maintainer: Böhm et al. / NLM PubMed Central
+    key_refs:
+    - 10.1186/s12967-026-07945-1
+    - PMID:41787508
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Supplies a lesion-level protein comparator for treatment-response RNA
+      signatures without reprocessing spectra.
+  agent_access: Read the NLM article XML and its linked 12967_2026_7945_MOESM3_ESM.csv attachment. Both URL
+    retrieval and headers verified. Additional table available from https://pmc-oa-opendata.s3.amazonaws.com/PMC13064250.1/12967_2026_7945_MOESM4_ESM.csv
+  caveats: Same cohort as PXD065812. No unambiguous patient or clinical grade link for each lesion was established
+    from the supplied area files. Do not infer donor independence from the 33 specimen codes. The article
+    is CC BY 4.0. Verify separate table reuse terms and microsatellite status.
+- id: geo-gse151165-crlm-histology
+  name: Treatment-naive colorectal liver lesions and normal liver with growth-pattern labels (GSE151165)
+  category: cancer-genomics
+  species:
+  - human
+  description: GEO describes replacement and desmoplastic growth patterns. The read-count workbook links 15
+    tumor and 15 normal specimens to exact sample-title prefixes. Suffixes DT and DN occur nine times each
+    and RT and RN occur six times each.
+  scale: 30 labeled samples and 18,089 workbook gene rows.
+  modalities:
+  - bulk-rna-seq
+  - histopathology
+  - gene-expression
+  formats:
+  - xlsx
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151165&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151165/suppl/GSE151165_RNA_seq.raw_read_count.xlsx
+  size_bytes: 3475720
+  license: unknown
+  access: open
+  accessions:
+  - GSE151165
+  provenance:
+    maintainer: CHA University / NCBI GEO
+    key_refs:
+    - PMID:34376784
+    - PMID:32297656
+    - 10.1002/path.5449
+    - 10.1038/s42003-021-02481-8
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Provides a treatment-naive hepatic tissue comparator for acquired-resistance
+      signatures and growth-pattern effects.
+  agent_access: Use only the 30 expression columns whose names match the sample prefixes. The workbook contains
+    a further unnamed column with three non-empty cells. Verified sample metadata and associated resources
+    https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151165/matrix/GSE151165_series_matrix.txt.gz
+  caveats: No explicit donor key for normal and tumor pairing was found in the GEO sample labels. The series
+    title matches PMID 32297656. The linked GEO publication is PMID 34376784. Multiple reports need not imply
+    independent participants. Check microsatellite status and original reuse terms. Independent redistribution
+    rights were not established.

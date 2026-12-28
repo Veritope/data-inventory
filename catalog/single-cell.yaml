@@ -5419,9 +5419,12 @@
   agent_access: Read the GEO series matrix. It supplies annotations only. Processed data are listed separately
     under GSE312260_RAW.tar. The GEO archive lists separate barcode, feature and sparse count matrices for
     CRC5 and CRC11. See PMID 41678386 for the response definitions.
-  caveats: The same models underlie the phenotypes in pan-2026-colorectal-pdo-sn38-single-cell. Each state
-    has just one named library. Individual cells cannot replace independent organoid donors. The two identifiers
-    cannot be treated as a serial patient pair. Dataset reuse terms unverified.
+  caveats: The six archive members include two feature-by-barcode matrices with 9,064 and 8,354 barcodes and
+    Cell Ranger 7.2.0 headers. PMID 41678386 reports 17,268 initial cells, 12,360 retained and Cell Ranger
+    6.0.2. Verify version and filtering differences before claiming an exact reproduction. The same models
+    underlie the phenotypes in pan-2026-colorectal-pdo-sn38-single-cell. Each state has just one named library.
+    Individual cells cannot replace independent organoid donors. The two identifiers cannot be treated as
+    a serial patient pair. Dataset reuse terms unverified.
 - id: geo-gse214695-ibd-colon-mucosa
   name: Colonic mucosa in two inflammatory bowel disorders (GEO GSE214695)
   category: single-cell
@@ -6270,3 +6273,141 @@
     file sizes and MD5 individually.
   caveats: The FPKM table covers a subset of the records. Bulk totals cannot distinguish RNA editing from
     a DNA change. Dataset reuse terms unverified.
+
+- id: geo-gse294385-crc-visium-pathology
+  name: Visium maps of colorectal primary, liver and lung lesions with pathology (GSE294385)
+  category: single-cell
+  species:
+  - human
+  description: The post-QC pathology table provides three annotation layers. The 37 public section titles
+    match 24 liver sections, eight primary colon sections and five lung sections. The authors group the 37
+    labels into 11 participants in the plotting script for Figure 2A.
+  scale: 341,328 post-QC capture spots in 37 sections. The entire publication includes 19 participants across
+    modalities.
+  modalities:
+  - spatial-transcriptomics
+  - histopathology
+  - gene-expression
+  formats:
+  - tar
+  - gzip
+  - tsv
+  - mtx
+  - csv
+  - rds
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE294385&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294385/suppl/GSE294385_RAW.tar
+  size_bytes: 8532766720
+  license: unknown
+  access: open
+  accessions:
+  - GSE294385
+  - PRJNA1249293
+  provenance:
+    maintainer: The University of Texas MD Anderson Cancer Center / NCBI GEO
+    key_refs:
+    - PMID:42425074
+    - 10.1016/j.ccell.2026.06.009
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Enables within-section tests for tissue-associated transcript shifts
+      in metastatic carcinoma, stroma and hepatic lobules.
+  agent_access: The GEO matrix contains each section’s separate supplemental link. The two further resources
+    are the published post-QC annotations and explicit patient groups, pinned to the authors’ revision. Treat
+    the script as text only. The compressed series archive endpoint and size were checked via HEAD. Verified
+    sample metadata and associated resources https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294385/matrix/GSE294385_series_matrix.txt.gz
+    https://raw.githubusercontent.com/yliuup/CRC_micromets_ST/b6c40903eeda67d812712f2bb77064041db38e6c/Meta_data/visium_meta_after_qc.rds
+    https://raw.githubusercontent.com/yliuup/CRC_micromets_ST/b6c40903eeda67d812712f2bb77064041db38e6c/Figure2/Figure2A.R
+  caveats: Do not count spots or sections as patients. Individual capture spots can mix cell types. Separate
+    Zenodo materials listed in the paper are marked restricted. The authors also analyze GSE231559 and GSE285991
+    as separate external sources. Check microsatellite status and original reuse terms. Independent redistribution
+    rights were not established.
+- id: geo-gse285990-crlm-human-gpl34281
+  name: Human colorectal liver metastasis single-cell counts in a mixed-species series (GSE285990)
+  category: single-cell
+  species:
+  - human
+  - mouse
+  description: The GPL34281 submatrix lists ten human liver metastasis samples with separate barcode, feature
+    and Matrix Market count files. Other platforms in GSE285990 are murine. This is a component of superseries
+    GSE285991.
+  scale: 10 human samples on GPL34281 among 23 total GEO samples. The full archive includes multiple species.
+  modalities:
+  - single-cell-rna-seq
+  - gene-expression
+  - treatment
+  formats:
+  - tar
+  - gzip
+  - tsv
+  - mtx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE285990&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE285nnn/GSE285990/suppl/GSE285990_RAW.tar
+  size_bytes: 2613964800
+  license: unknown
+  access: open
+  accessions:
+  - GSE285990
+  - PRJNA1207437
+  provenance:
+    maintainer: Shanghai Institute of Nutrition and Health / NCBI GEO
+    key_refs:
+    - PMID:41687606
+    - 10.1016/j.ccell.2026.01.010
+    - GEO:GSE285991
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Offers independent tissue-compartment comparisons after documented review
+      of therapy and cell annotations.
+  agent_access: Use only the GEO human-platform sample matrix to locate the separate count files. The ten
+    matrix objects sum to 611,984,831 bytes by HEAD. The compressed series archive endpoint and size were
+    checked via HEAD. Verified sample metadata and associated resources https://ftp.ncbi.nlm.nih.gov/geo/series/GSE285nnn/GSE285990/matrix/GSE285990-GPL34281_series_matrix.txt.gz
+  caveats: The ten GEO treatment protocol fields mention FOLFOX but do not establish untreated, partial response
+    or progressive status per sample. Human sequencing data were withheld for privacy. Grouped treatment specimens
+    must be independently documented. Also analyzed in PMID 42425074 under GSE285991. Check microsatellite
+    status and original reuse terms. Independent redistribution rights were not established.
+- id: geo-gse231559-crc-liver-single-cell
+  name: Human colon and liver tumor and normal tissue single-cell counts (GSE231559)
+  category: single-cell
+  species:
+  - human
+  description: Human CRC study with nine liver tumor, eight normal liver, six primary colon tumor and three
+    normal colon specimen labels. Single-cell feature, count and barcode files are linked in the sample matrix.
+  scale: 26 human sample records with three compressed links each.
+  modalities:
+  - single-cell-rna-seq
+  - gene-expression
+  formats:
+  - tar
+  - gzip
+  - tsv
+  - mtx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE231559&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE231nnn/GSE231559/suppl/GSE231559_RAW.tar
+  size_bytes: 725678080
+  license: unknown
+  access: open
+  accessions:
+  - GSE231559
+  - PRJNA966983
+  provenance:
+    maintainer: The University of Texas MD Anderson Cancer Center / NCBI GEO
+    key_refs:
+    - PMID:37768068
+    - 10.1158/2159-8290.CD-22-1467
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Enables compartment-aware tests of liver-associated tumor readouts with
+      normal tissue comparators.
+  agent_access: Read sample titles and tissue variables from GEO before reading the count archive. The compressed
+    series archive endpoint and size were checked via HEAD. Verified sample metadata and associated resources
+    https://ftp.ncbi.nlm.nih.gov/geo/series/GSE231nnn/GSE231559/matrix/GSE231559_series_matrix.txt.gz
+  caveats: Sample stems alone do not securely identify paired patients. This study was also used as an external
+    reference by the investigators of GSE294385, so check cohort overlap. Check microsatellite status and
+    original reuse terms. Independent redistribution rights were not established.
