@@ -1579,34 +1579,26 @@
   caveats: 'DepMap terms vary by release (CC-BY-4.0 on several Figshare drops, portal terms restrict some uses, marked unknown conservatively). See broad-prism-repurposing-19q4-dose-response and broad-prism-repurposing-20q2-dose-response for versioned direct downloads and license records. 2D monolayer viability lacks immune, stromal, and PK/PD context.'
 
 - id: best-2026-sclc-pdx-chemoresistance-crispr-proteome
-  name: Best et al. 2026 — Loss of USP22 & In Vivo Human SCLC PDX Cisplatin-Etoposide Chemoresistance CRISPR/cDNA Screen + TMT16 Proteome/Phosphoproteome (PXD048813)
+  name: FHSC14 mixed human and mouse SCLC xenograft phosphoproteomics (PXD048813)
   category: functional-assay
   species:
   - human
-  description: 'In vivo CRISPR knockout and cDNA overexpression chemoresistance discovery platform in
-    chemosensitive human small cell lung cancer patient-derived xenograft (PDX) models treated with
-    cisplatin + etoposide, paired with deep bRP-fractionated TMT-16plex global proteomics and IMAC
-    phosphoproteomics (`FHSC14` human SCLC PDX; 24 files totaling 19.97 GB on PRIDE `PXD048813`; Best,
-    Paulovich & MacPherson et al., *"Loss of the USP22 deubiquitylase confers resistance to chemotherapy
-    in small cell lung cancer"*, Nat Commun 17(1), 2026, PMC13473660). Demonstrates that SAGA complex
-    `USP22` loss (and `KEAP1`/`NRF2` activation) switches chemosensitive human SCLC PDXs into
-    platinum-etoposide chemoresistance, corroborated against IMpower133 clinical survival.'
-  scale: '24 TMT-16plex global + IMAC phosphoproteomics files (19.97 GB) + in vivo SCLC PDX CRISPR/cDNA cisplatin-etoposide screen tables'
-  size_bytes: 19970000000
+  - mouse
+  description: The linked publication describes a broader chemoresistance study. The PRIDE manifest lists only
+    the FHSC14 SCLC xenograft TMT16 IMAC phosphoproteomics run and search exports. Project metadata name both
+    species.
+  scale: 12 IMAC raw files and 12 pepXML search files, together 19.97 GB
+  size_bytes: 19967707843
   modalities:
-  - crispr-screen
-  - proteomics
   - phosphoproteomics
-  - drug-sensitivity
-  - pdx
+  - mass-spec
   formats:
   - raw-ms
   - pepxml
-  - xlsx
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD048813
   download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD048813
   access: open
   accessions:
   - 'PRIDE: PXD048813'
@@ -1617,24 +1609,21 @@
     - 10.1038/s41467-026-75117-2
     - PMID:42414273
     - PMC13473660
-  last_updated: '2026-04'
+    verified_on: '2026-12-28'
+  last_updated: 2026-04
   relevance:
     programs:
     - design
     - presentation
-    why: 'Directly powers EP-001-HUMAN-SCLC Planet X G31 (acquired platinum-etoposide chemoresistance
-      forensics & non-cross-resistant payload/target selection) in primary human SCLC PDXs in vivo rather
-      than 2D plastic cell lines alone.'
-  agent_access: 'Unauthenticated HTTP/FTP download of all 24 MS files at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD048813/`
-    (verified HTTP 200; prefer `http://` on PRIDE FTP; note nonexistent `PXD065352` is invalid and must
-    never be referenced) plus open supplementary CRISPR/cDNA screen tables in `10.1038/s41467-026-75117-2`.'
-  caveats: 'PRIDE assigns no SPDX license (marked unknown conservatively; Nat Commun 2026 paper PMC13473660
-    is CC BY 4.0). Contains TMTpro-16plex proteomics, IMAC phosphoproteomics, and pooled CRISPR/cDNA screen
-    counts on `FHSC14` PDX — **does NOT contain genome-wide WGS/WES or arm-level `chr17p` CNA profiles**
-    (`USP22` sits on `chr17p11.2`, but arm-level `chr17p` deletion calls must be obtained from segmented
-    CNA cohorts such as CCLE/DepMap rather than `PXD048813` or cBioPortal `sclc_ucologne_2015`). Human SCLC
-    tumors grown as PDXs in immunodeficient mice contain infiltrating murine host stroma — exclude shared
-    mouse/human tryptic peptides and configure TMTpro-16plex (+304.207146 Da) modifications.'
+    why: Test phosphorylation readouts in a human SCLC xenograft and assess species-specific evidence before
+      interpreting acquired resistance.
+  agent_access: The project API gives metadata. Its files endpoint lists 24 public objects. Use project and
+    file identifiers to verify individual sizes before analysis.
+  caveats: The PRIDE file list does not show independent global protein or functional screen archives. All
+    12 pepXML files contain search scores without the posterior or site-localization probabilities described
+    in the article. Reject human attribution for conserved peptides that also map to mouse. Article supplements
+    and controlled dbGaP material have separate terms.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD048813
 
 - id: gdsc1-gdsc2-sanger-pharmacogenomics
   name: GDSC1 & GDSC2 — Genomics of Drug Sensitivity in Cancer Bulk Dose-Response Screens (Wellcome Sanger / MGH)
@@ -11357,3 +11346,43 @@
   agent_access: Read the article and the linked supplementary file. Preserve the definitions of the assays
     and the distinction between summary data and raw material.
   caveats: Pathway summaries do not identify an exact phosphorylation site or a patient response.
+
+- id: gse246354
+  name: SCLC cell-line transcriptome study of NCI-H82 and NJH29 (GSE246354)
+  category: functional-assay
+  species:
+  - human
+  description: The study reports human RNA sequencing in two SCLC models. GEO contains three groups per model,
+    with three replicates per group and a transcript quantification file for each record.
+  scale: 18 GSM records, 18 quant.sf.gz files
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - soft
+  - fastq
+  - tsv
+  - gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE246354
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE246354&targ=gsm&form=text&view=brief
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - 10.1016/j.celrep.2024.114606
+    - PMID:39120974
+    verified_on: '2026-12-28'
+  accessions:
+  - GSE246354
+  - PRJNA1032594
+  last_updated: '2024-10-15'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides transcript-level context for the effects of cell state on expression in SCLC models.
+  agent_access: Consult each GSM record and its linked quantification file. Use both state and treatment fields
+    when interpreting the groups.
+  caveats: A two-model experiment without a patient comparator or a lung adenocarcinoma or squamous control.
+    The two DMSO groups per line differ in annotated state. No transfer of protein or PTM measurements can
+    be inferred. No separate data license identified.

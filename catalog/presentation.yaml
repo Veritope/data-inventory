@@ -1699,30 +1699,31 @@
   category: presentation
   species:
   - human
-  description: 'Large paired primary human colorectal carcinoma (n=30 HLA-I, n=19 HLA-II) and nonmalignant colon
-    mucosa (n=35 HLA-I, n=20 HLA-II) W6/32 immunoaffinity LC-MS/MS immunopeptidomics compendium identifying
-    35,367 CRC and 28,132 normal-colon HLA-I ligands across 528 Orbitrap RAW acquisitions.
-
-    '
-  scale: 30 primary CRC + 35 nonmalignant colon tissues (528 Thermo .raw files)
+  description: Primary colorectal cancer and nonmalignant colon HLA-I and HLA-II mass spectrometry. PRIDE lists
+    paired raw acquisitions and Proteome Discoverer MSF outputs. Two SDRFs accompany the study.
+  scale: 37 individual labels across 528 acquisitions, 528 MSF outputs and two SDRFs. The community class I
+    annotations include 30 tumor and 35 normal tissue labels.
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
   formats:
   - raw-ms
+  - msf
+  - tsv
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD009602
   download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2019/03/PXD009602/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009602
   access: open
   accessions:
   - 'PRIDE: PXD009602'
   provenance:
     maintainer: University of Tuebingen / Rammensee & Loeffler labs (PRIDE)
     key_refs:
-    - 10.1158/0008-5472.CAN-17-3491
+    - 10.1158/0008-5472.CAN-17-1745
     - PMID:29789417
-  last_updated: '2019-03'
+    verified_on: '2026-12-28'
+  last_updated: 2019-03
   relevance:
     programs:
     - presentation
@@ -1731,15 +1732,14 @@
       open-search discovery and matched-normal colon subtraction for EP-003-HUMAN-MSS-CRC G28 dark targets.
 
       '
-  agent_access: 'Direct open HTTP/FTP bulk download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2019/03/PXD009602/
-    (UPN_*_HLA-class_I_CRC_malignant_Rep*.RAW and normal colon controls); no auth required.
-
-    '
-  caveats: 'PRIDE assigns no SPDX license (marked unknown). Mixed sporadic CRC cohort (verify per-patient MSI/MSS
-    status in supplementary clinical table before pooling with MSS-strict cohorts); separate HLA-class_I vs
-    HLA-class_II filenames. Human only.
-
-    '
+  agent_access: Read the paginated PRIDE project file listing. Compare both SDRFs by data file. Match assay
+    class and individual before pairing tissues. Verify counts against the publication.
+  caveats: The community SDRF reports 355 class I and 173 class II acquisition rows. The other SDRF uses an
+    overall disease label and distinguishes malignant versus benign tissue in the disease factor. Collapse
+    technical repeats and verify per-patient microsatellite status. CC0 applies to the deposit. Check article
+    terms separately.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009602
+  size_bytes: 324081117584
 - id: pxd037587-crc-cryptic-hla
   name: MSI-H Colorectal Cancer Cryptic & Neoantigenic HLA-I Immunopeptidome (PXD037587)
   category: presentation
@@ -2258,24 +2258,22 @@
   category: presentation
   species:
   - human
-  description: 'Orbitrap Fusion Lumos LC-MS/MS immunopeptidomics of paired human colorectal cancer tumor
-    (T) and matched normal colon (N) specimens (32 ready-to-search .mgf peak lists totaling 2.69 GB plus
-    per-sample raw peptide tables), deposited with HERVOminer / NARWHAL for endogenous retrovirus (HERV)
-    and aberrantly expressed tumor-specific antigen (aeTSA) discovery.
-
-    '
-  scale: 32 paired human CRC tumor/normal .mgf files + peptide tables (2.69 GB)
-  size_bytes: 2690000000
+  description: Paired HLA class I immunopeptidomics from human colorectal cancer and normal colon, deposited
+    with NARWHAL and reported with HERVOminer. The community SDRF assigns each of 16 individuals one tumor
+    and one normal file.
+  scale: 16 paired labels, 32 MGF files, 32 search results and one annotation table
+  size_bytes: 2688919901
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
   formats:
   - mgf
   - txt
+  - tsv
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD057687
   download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD057687/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD057687
   access: open
   accessions:
   - 'PRIDE: PXD057687'
@@ -2284,25 +2282,21 @@
     key_refs:
     - 10.1038/s41698-026-01370-9
     - PMID:41851347
-  last_updated: '2026-01'
+    verified_on: '2026-12-28'
+  last_updated: 2026-01
   relevance:
     programs:
     - presentation
     - design
-    why: 'Compact, open paired primary human CRC vs normal colon Orbitrap Fusion Lumos immunopeptidome
-      supporting EP-003-HUMAN-MSS-CRC G28 HERV/aeTSA blinded holdout and normal-colon subtraction.
-
-      '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD057687/
-    with no auth (C*T.mgf tumor vs C*N.mgf normal colon peak lists plus *_raw_peptides.txt).
-
-    '
-  caveats: 'PRIDE assigns no SPDX license (marked unknown). Spectra are deposited as .mgf peak lists
-    (not vendor .raw); check MSS vs MSI-H status per patient in PMID:41851347 supplementary tables and
-    enforce strict I<->L + deamidation + benign PXD019643 subtraction before calling HERV hits. Human
-    only.
-
-    '
+    why: Test colorectal tumor and matched normal ligand presentation with explicit participant matching and
+      without assuming MSS status.
+  agent_access: Use PRIDE project files and the public community SDRF. Verify the 32 peak lists against checksum.txt.
+    Pair the tumor and normal files by individual. Spectra are in MGF format.
+  caveats: The publication describes 15 participants in the integrated example with RNA. Reconcile this with
+    the 16 paired archive labels before counting patients. There is no explicit microsatellite status in the
+    supplied SDRF. Check I/L ambiguity, deamidation and normal tissue evidence separately. CC0 applies to the
+    PRIDE deposit.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD057687
 - id: goyal-2023-dnmti-hdaci-erv-hla
   name: DNMTi + HDACi Epigenetic-Derepression ERV/LTR12C TINPATs HLA-I & HLA-II Immunopeptidome (PXD035750)
   category: presentation
