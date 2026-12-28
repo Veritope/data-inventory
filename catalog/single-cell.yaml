@@ -6114,3 +6114,159 @@
   caveats: Selection enriches specific fractions. A matching telomere measurement for every run is not established
     by the RNA manifest. This project contributes to the integrated colorectal atlas. Study-specific terms
     remain unverified.
+- id: geo-gse108989-crc-t-cell-lineage
+  name: Colorectal T-cell profiles and paired bulk data (GEO GSE108989)
+  category: single-cell
+  species:
+  - human
+  description: GEO lists twelve patient-specific T-cell records. Separate single-cell count, TPM, centered-expression,
+    bulk and exome tables accompany the study.
+  scale: 12 GEO sample records
+  modalities:
+  - single-cell-rna-seq
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/GSE108989_CRC.TCell.S11138.count.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE108989
+  - PRJNA429424
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:30479382
+    - 10.1038/s41586-018-0694-x
+    - PMID:31341169
+    - 10.1038/s41597-019-0131-5
+    - PMID:32286268
+    - 10.1038/s41467-020-15523-2
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Audit the source underlying a colorectal atlas T-cell subset.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects CRC.TCell.S11138.count.txt.gz.
+    Use !Series_supplementary_file for all 6 file links.
+  caveats: The centered matrix and the count table have different cell totals in their filenames. Require
+    a barcode match across tables. T-cell enrichment limits abundance estimates. The public link covers
+    processed GEO data. Raw read access is unconfirmed. Dataset reuse terms unverified.
+- id: geo-gse125970-ileum-colon-rectum-epithelium
+  name: Adult ileum, colon and rectum epithelium (GEO GSE125970)
+  category: single-cell
+  species:
+  - human
+  description: Two records each cover ileum, colon and rectum. GEO provides cell annotations and separate
+    UMI and scaled expression tables.
+  scale: 6 GEO sample records
+  modalities:
+  - single-cell-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125970&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125970/suppl/GSE125970_raw_UMIcounts.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA518129&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE125970
+  - PRJNA518129
+  - SRP183081
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:31753849
+    - 10.1084/jem.20191130
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check the anatomic baseline for epithelial expression in colorectal tumors.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects raw_UMIcounts.txt.gz.
+    Use !Series_supplementary_file for all 3 file links. The separate ENA TSV lists 6 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: The integrated atlas uses four of these six GEO accessions. Scaled expression cannot substitute
+    for UMI counts. Dataset reuse terms unverified.
+- id: geo-gse185224-intestinal-epithelium-pooling
+  name: Small intestine and colon with regional labels (GEO GSE185224)
+  category: single-cell
+  species:
+  - human
+  description: Six assay records represent three donors with pooled regions. The series supplies three filtered
+    feature matrices, region annotations and an H5AD archive.
+  scale: 6 GEO sample records
+  modalities:
+  - single-cell-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE185224&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE185nnn/GSE185224/suppl/GSE185224_Donors_IntestinalRegions_Hashtags.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA768275&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE185224
+  - PRJNA768275
+  - SRP339818
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:35176508
+    - 10.1016/j.jcmgh.2022.02.007
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Keep intestinal site, donor and assay separate in normal reference comparisons.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects Donors_IntestinalRegions_Hashtags.txt.gz.
+    Use !Series_supplementary_file for all 5 file links. The separate ENA TSV lists 24 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: The RNA and companion assays share donors. The regional assignments are needed before interpreting
+    the pooled records. Dataset reuse terms unverified.
+- id: geo-gse107552-pluripotent-differentiation
+  name: Human stem cell differentiation and RNA context (GEO GSE107552)
+  category: single-cell
+  species:
+  - human
+  description: GEO lists 23 profiles including single-cell and bulk design components. The FPKM file has
+    28,444 feature rows and twelve measurement columns.
+  scale: 23 GEO sample records
+  modalities:
+  - single-cell-rna-seq
+  - bulk-rna-seq
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE107552&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE107nnn/GSE107552/suppl/GSE107552_Bulk_FPKM.csv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP125954&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE107552
+  - PRJNA420514
+  - SRP125954
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:29622030
+    - 10.1186/s13059-018-1426-0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provide developmental comparison data for the RNA observations in conjecture 304.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects Bulk_FPKM.csv.gz.
+    Use !Series_supplementary_file for all 2 file links. The separate ENA TSV lists 25 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: The FPKM table covers a subset of the records. Bulk totals cannot distinguish RNA editing from
+    a DNA change. Dataset reuse terms unverified.

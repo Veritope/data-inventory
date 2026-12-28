@@ -29080,3 +29080,230 @@
   caveats: Project-specific files of snaptron-recount3-exon-junctions. The same patients recur in TCGA clinical,
     mutation and expression releases. Snaptron sample counts can differ slightly from UNIQUE values. Library counts
     include repeated patients. Matrix sparsity does not establish specificity. Observe TCGA data terms.
+- id: geo-gse214635-renal-mitd1-expression
+  name: MITD1 and companion expression tables in renal carcinoma cells (GEO GSE214635)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series has 18 records from a renal cancer cell line and three FPKM tables. The MITD1-labeled
+    file has 29,928 feature rows and six measurement columns.
+  scale: 18 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214635&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214635/suppl/GSE214635_MITD1_gene_fpkm_expression.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP400698&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE214635
+  - PRJNA886429
+  - SRP400698
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE214635
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provide a non-colorectal carcinoma comparison for transcript measurements in conjecture 322.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects MITD1_gene_fpkm_expression.txt.gz.
+    Use !Series_supplementary_file for all 3 file links. The separate ENA TSV lists 18 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: The other tables have 12 and six measurement columns. Reconcile controls and the OTUD1 columns
+    with GEO before joining. FPKM cannot establish RNA excision. Dataset reuse terms unverified.
+- id: geo-gse283029-hct116-expression-matrix
+  name: HCT116 expression across four exposure groups (GEO GSE283029)
+  category: cancer-genomics
+  species:
+  - human
+  description: The colorectal cell-line series includes eight GEO records and an eight-column table with
+    20,263 feature rows. The table is encoded in UTF-16.
+  scale: 8 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE283029&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE283nnn/GSE283029/suppl/GSE283029_raw_counts.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP548039&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE283029
+  - PRJNA1191469
+  - SRP548039
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE283029
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether the colorectal line and measurement units are appropriate for the stress comparisons
+      in conjecture 144.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects raw_counts.txt.gz.
+    Use !Series_supplementary_file for all 2 file links. The separate ENA TSV lists 8 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: The supplement named raw_counts contains 126,369 noninteger values among 162,104 measurements.
+    Resolve units before applying count models. A cell line cannot establish clinical activity. Dataset
+    reuse terms unverified.
+- id: geo-gse308449-renal-tumor-oxygen-response
+  name: Renal tumor RNA profiles with treatment and batch labels (GEO GSE308449)
+  category: cancer-genomics
+  species:
+  - human
+  description: Fifty-two kidney tumor records contain three treatment labels and two batch labels. The public
+    supplement and the run manifest are separate files.
+  scale: 52 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308449&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE308nnn/GSE308449/suppl/GSE308449_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP622484&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 537088000
+  license: unknown
+  access: open
+  accessions:
+  - GSE308449
+  - PRJNA1330614
+  - SRP622484
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41065553
+    - 10.1158/2159-8290.cd-25-0638
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether RNA patterns cited in conjecture 144 also occur in a distinct tumor and treatment
+      setting.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads. The separate ENA TSV lists 52 runs.
+    Check availability, file sizes and MD5 individually.
+  caveats: Keep batch and treatment separate. Verify the number of patients and the sampling time points
+    before inference. Dataset reuse terms unverified.
+- id: geo-gse329984-sw620-u138-exposure
+  name: Colon and brain cell-line expression with handling controls (GEO GSE329984)
+  category: cancer-genomics
+  species:
+  - human
+  description: GEO lists 54 SW620 and 54 U138 records with 18 treatment labels and three batch labels. The
+    count matrix contains 58,096 rows and 108 measurement columns.
+  scale: 108 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE329984&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE329nnn/GSE329984/suppl/GSE329984_all_featureCounts_counts_matrix.csv.gz
+  size_bytes: 5197178
+  license: unknown
+  access: open
+  accessions:
+  - GSE329984
+  - PRJNA1462325
+  - SRP697716
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42192973
+    - 10.3390/cancers18101613
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare exposure and processing variables in colorectal models cited in conjecture 144.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata.
+  caveats: The design names four lines but the deposited sample metadata identify only two. Preserve batches,
+    harvest time and the tissue-specific control arms. The public link covers processed GEO data. Raw read
+    access is unconfirmed. Dataset reuse terms unverified.
+- id: ena-sw480-rna-response
+  name: SW480 colorectal cell-line expression screen (ENA SRP511028)
+  category: cancer-genomics
+  species:
+  - human
+  description: The public study lists 592 RNA runs and 592 sample accessions for a SW480 cell-line screen.
+    Of these runs, 590 list two FASTQ objects each, one lists three objects and one has none.
+  scale: 592 RNA runs and 1,183 FASTQ objects
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - fastq
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJNA1118364
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP511028&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 6866030768866
+  license: unknown
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  accessions:
+  - PRJNA1118364
+  - SRP511028
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs:
+    - PRJNA1118364
+    - SRP511028
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: A colorectal carcinoma background for the RNA observation discussed in conjecture 322.
+  agent_access: Read the public run report and keep sample and study keys. Check every available file against
+    the listed byte length and MD5.
+  caveats: Resolve read structure before use. The exposure groups represent a single cell-line setting.
+    They cannot establish a clinical effect or a specific RNA junction. Study-specific data terms remain
+    unverified.
+- id: ena-liver-carcinoma-rna-comparison
+  name: Hepatocellular carcinoma cell-line RNA profiles (ENA DRP019574)
+  category: cancer-genomics
+  species:
+  - human
+  description: The DDBJ study mirrored at ENA reports eight human hepatocellular carcinoma RNA runs. The
+    manifest contains eight sample accessions with two objects per run.
+  scale: 8 RNA runs and 16 FASTQ objects
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - fastq
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJDB42197
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=DRP019574&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 18181878637
+  license: unknown
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  accessions:
+  - PRJDB42197
+  - DRP019574
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs:
+    - PRJDB42197
+    - DRP019574
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare liver cancer cell-line background in the RNA analysis cited by conjecture 322.
+  agent_access: Read the public run report and keep sample and study keys. Check every available file against
+    the listed byte length and MD5.
+  caveats: The profiles contain experimental conditions. Check controls and replicates before comparison
+    with the bladder or colorectal lines. Study-specific data terms remain unverified.
