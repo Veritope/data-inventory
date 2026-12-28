@@ -595,6 +595,79 @@ class HumanOncology(unittest.TestCase):
                 self.assertFalse(r["original_url"] or r["original_bytes"] or r["provider_md5"])
                 self.assertIn(r["terms"], {"review_ebi_terms", "review_study_terms", "excluded_for_profit"})
 
+    def test_registry_bibliography(self):
+        citations = rows("registry-references")
+        papers = {r["pmid"]: r for r in rows("registry-publications")}
+        plans = {r["nct"]: r for r in rows("registry-sharing")}
+        sources = {r["object_name"]: r for r in rows("registry-inputs")}
+        self.assertEqual((len(plans), len(citations), len(papers)), (8420, 12490, 9925))
+        self.assertEqual(len({(r["nct"], r["reference_index"]) for r in citations}), len(citations))
+        self.assertEqual({r["pmid"] for r in citations if r["pmid"]}, set(papers))
+        self.assertEqual(sum(not r["pmid"] for r in citations), 535)
+        self.assertEqual(Counter(r["provider"] for r in sources.values()),
+                         {"Europe PMC": 221, "PubMed": 14, "ClinicalTrials.gov": 146})
+        by_study = Counter()
+        by_paper = defaultdict(set)
+        for r in citations:
+            self.assertIn(r["nct"], plans)
+            self.assertEqual(plans[r["nct"]]["batch_file"], r["batch_file"])
+            by_study[r["nct"]] += 1
+            if r["pmid"]:
+                by_paper[r["pmid"]].add(r["nct"])
+            self.assertEqual(bool(r["pmid"]), bool(r["nct_in_title_or_abstract"]))
+        for n, plan in plans.items():
+            self.assertIn(plan["batch_file"], sources)
+            self.assertEqual(int(plan["reference_count"]), by_study[n])
+        for k, paper in papers.items():
+            self.assertIn(paper["lookup_file"], sources)
+            self.assertEqual(len(by_paper[k]), int(paper["studies"]))
+        self.assertEqual(sum(len(n) > 1 for n in by_paper.values()), 1169)
+        self.assertEqual(sum(r["ipd_plan"] == "YES" for r in plans.values()), 800)
+        self.assertEqual(sum(r["has_access_criteria"] == r["plan_url_listed"] == "1" for r in plans.values()), 171)
+
+    def test_registry_notices(self):
+        publications = {r["pmid"]: r for r in rows("registry-publications")}
+        notices = rows("registry-notices")
+        self.assertEqual(Counter(r["check_scope"] for r in notices),
+                         {"reciprocal": 300, "source_citation_only": 131})
+        links = defaultdict(set)
+        for n in notices:
+            self.assertIn(n["pmid"], publications)
+            self.assertEqual(n["check_scope"] == "reciprocal", bool(n["related_pmid"]))
+            self.assertEqual(n["related_registered"] == "1", n["related_pmid"] in publications)
+            links[n["relation"]].add(n["pmid"])
+        for field, kind in [("retracted", "RetractionIn"), ("concern", "ExpressionOfConcernIn"),
+                            ("has_update", "UpdateIn"), ("erratum", "ErratumIn")]:
+            self.assertEqual({k for k, r in publications.items() if r[field] == "1"}, links[kind])
+        self.assertEqual(links["RetractionIn"], {"39734708", "29669162"})
+        self.assertEqual(links["ExpressionOfConcernIn"], {"18279948"})
+        self.assertEqual(len(links["ErratumIn"]), 355)
+
+    def test_registry_file_checks(self):
+        docs = rows("registry-documents")
+        reviewed = {r["nct"] for r in rows("trial-review")}
+        self.assertEqual(len({r["document_url"] for r in docs}), len(docs))
+        self.assertEqual(Counter(r["verification"] for r in docs),
+                         {"full": 88, "prefix": 894, "metadata": 241})
+        self.assertEqual(Counter(r["nct"] for r in docs),
+                         {r["nct"]: int(r["listed_documents"]) for r in rows("registry-sharing")
+                          if int(r["listed_documents"]) > 0})
+        self.assertEqual(sum(int(r["pages"] or 0) for r in docs), 9572)
+        for r in docs:
+            self.assertEqual(r["reviewed"] == "1", r["nct"] in reviewed)
+            self.assertEqual(urlsplit(r["document_url"]).hostname, "cdn.clinicaltrials.gov")
+            if r["has_icf"] == "1":
+                self.assertEqual(r["verification"], "metadata")
+                self.assertFalse(r["checked_bytes"] or r["sha256"] or r["pages"])
+            elif r["nct"] in reviewed:
+                self.assertEqual(r["verification"], "full")
+                self.assertEqual(r["listed_bytes"], r["checked_bytes"])
+                self.assertGreater(int(r["pages"]), 0)
+            else:
+                self.assertEqual(r["verification"], "prefix")
+                self.assertEqual(r["checked_bytes"], "2048")
+                self.assertEqual(r["content_range"], "bytes 0-2047/" + r["listed_bytes"])
+
 
 if __name__ == "__main__":
     unittest.main()

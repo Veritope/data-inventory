@@ -144,3 +144,24 @@ python3 "$tools/clinical/normalize.py" "$work/clinical-cache" "$work/clinical.sq
 ```
 
 This step can take several minutes. Reuse an existing cache whenever available. The 361 single-study snapshots have complete HTTP response digests. For 806 additional studies the scripts verify the entire batch before checking the canonical serialized record. An updated study or API response can prevent historical replay. The scripts decline to mix new data with the dated release. The database contains 9,164 outcome definitions, 61,159 outcome measurement rows and 42,221 denominators. Select the correct outcome and class before interpreting a group. Blank results are not evidence of zero events.
+
+### Registry citations and protocol files
+
+The [input manifest](../registry-inputs.tsv) records the exact ClinicalTrials.gov, Europe PMC MED and NCBI PubMed queries. Use a private working directory for cached API responses. The first command makes 381 requests when run with an empty cache. Checksum validation stops if a provider changes a response. The tables in the collection remain usable offline.
+
+~~~bash
+python3 "$tools/clinical/check_sources.py" "$work/registry"
+python3 "$tools/clinical/publications.py" "$work/registry" "$work/review"
+for part in sharing references publications notices
+do
+    cmp "$work/review/registry-$part.tsv" "$tools/../registry-$part.tsv"
+done
+~~~
+
+For an optional document integrity check, run the following command after consulting the provider's terms. It covers the 88 full files and the first 2,048 bytes of the other 894 protocol and analysis-plan files. Files flagged for consent are skipped. None of the PDFs is redistributed here.
+
+~~~bash
+python3 "$tools/clinical/check_sources.py" "$work/registry" --mode documents
+~~~
+
+Append `--offline` to either source check to require previously downloaded files. Read `pdf_nct_match` as a text extraction check only. To repeat that check, use Poppler's `pdftotext -layout -enc UTF-8`, remove whitespace, uppercase the resulting text and search for the NCT ID. PDF extraction can differ by Poppler version.

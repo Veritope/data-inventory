@@ -27,6 +27,27 @@ Start with the question that changes how a dataset should be used.
 * **Discontinuation.** The sponsors of [NCT05167409](https://clinicaltrials.gov/study/NCT05167409), [NCT06784947](https://clinicaltrials.gov/study/NCT06784947) and [NCT03791398](https://clinicaltrials.gov/study/NCT03791398) respectively cite safety concerns, drug availability and lack of efficacy. Keep these different reasons visible.
 * **Genetic associations.** The [2021](https://doi.org/10.1002/ijc.33739) and [2022](https://doi.org/10.1002/ijc.34046) COIN publications share trial populations. Their 60 original summary files provide chromosome, position and p-value. They cannot establish effect magnitude or direction on their own. The first publication describes 40 genome-wide analyses and the catalog distributes 41 files.
 
+## Is a registry citation usable as a result?
+
+[ClinicalTrials.gov](https://clinicaltrials.gov/) lists 12,490 references across 2,929 of the screened studies. The [publication index](registry-publications.tsv) resolves all 9,925 distinct PMIDs. Another 535 references lack a PMID. A citation can supply background, reuse data from another report or describe the same analysis in another format. The same PMID occurs in multiple studies for 1,169 papers.
+
+**Check the publication record before using a number.** The [notice table](registry-notices.tsv) preserves 380 erratum links for 355 papers. Assess what an erratum changes before pooling outcomes. Two papers have been retracted and one has an expression of concern.
+
+| Registry record | Source type in the registry | Article and notice |
+|---|---|---|
+| [NCT04331535](https://clinicaltrials.gov/study/NCT04331535) | BACKGROUND | [29669162](https://pubmed.ncbi.nlm.nih.gov/29669162/) · [Retraction](https://pubmed.ncbi.nlm.nih.gov/30875106/) |
+| [NCT05396300](https://clinicaltrials.gov/study/NCT05396300) | DERIVED | [39734708](https://pubmed.ncbi.nlm.nih.gov/39734708/) · [Retraction](https://pubmed.ncbi.nlm.nih.gov/40656604/) |
+| [NCT07050485](https://clinicaltrials.gov/study/NCT07050485) | RESULT | [18279948](https://pubmed.ncbi.nlm.nih.gov/18279948/) · [Expression of concern](https://pubmed.ncbi.nlm.nih.gov/20226971/) |
+
+The notices apply to the cited papers. They do not automatically invalidate the registry studies. Only the first retraction appeared in the checked registry reference metadata. Join [registry references](registry-references.tsv) to the publication index by PMID and keep reference type and article status as separate fields.
+
+Two examples show why the [protocol and analysis plan index](registry-documents.tsv) matters.
+
+* [NCT04625803, analysis plan, page 2](https://cdn.clinicaltrials.gov/large-docs/03/NCT04625803/SAP_001.pdf#page=2) gives the planned sample size of 64. The registry's MSS/pMMR primary outcome uses eight participants as its denominator.
+* [NCT05740566, analysis plan, page 1](https://cdn.clinicaltrials.gov/large-docs/66/NCT05740566/SAP_001.pdf#page=1) describes a combined safety analysis for three protocols. Check the study-specific survival analysis separately. The registry labels the [phase III results article](https://pubmed.ncbi.nlm.nih.gov/40454646/) BACKGROUND.
+
+The [sharing statements](registry-sharing.tsv) include 800 studies reporting plans to share individual data. Of these, 453 list access criteria, 272 include a URL and 171 have both. Obtain current terms and any required approval from the study before using individual data. No individual participant data were acquired from these plans.
+
 ## Matching specimens in the colorectal atlas
 
 The [integrated atlas](https://datasets.cellxgene.cziscience.com/4a8b9568-965e-46b8-a427-baab6bf018e5.h5ad) includes 3,790,266 observations from [45 studies](atlas-inputs.tsv). Of these, 844,673 are marked secondary. Another 78,954 primary cells have a log-normalized source matrix. Of the remaining 2,866,639 primary raw-count cells, 2,857,465 fall into groups of at least ten. The source label `MSS` occurs on 1,524,302 primary observations, including normal, tumor and other specimen types. Only 428,321 of them also carry an explicit `pMMR` label.
