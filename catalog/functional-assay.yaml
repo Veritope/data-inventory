@@ -15911,3 +15911,87 @@
     exceeds the number assayed. Includes comparison histologies, lines of shared origin and varying numbers
     of experiments. Overlaps GSE73160 and the NCI component of SCLC-CellMiner. Do not count these as independent
     screens. Reuse terms unverified.
+
+- id: nci60-dtp-original-october-2026
+  name: NCI-60 historical concentration response and growth inhibition (October 2026)
+  category: functional-assay
+  species:
+  - human
+  description: The NCI Developmental Therapeutics Program publishes compound concentration responses across
+    its human cancer cell panel. The site also provides separate GI50, IC50, TGI and LC50 tables for the October
+    2026 release.
+  scale: 24,698,421 dose rows, 4,871,117 GI50 records and 4,895,862 IC50 records.
+  modalities:
+  - cell-lines
+  - drug-response
+  - dose-response
+  formats:
+  - csv
+  - zip
+  landing_url: https://wiki.nci.nih.gov/display/NCIDTPdata/NCI-60+Growth+Inhibition+Data
+  download_url: https://wiki.nci.nih.gov/download/attachments/147193864/DOSERESP.zip?version=21&modificationDate=1791427380930&api=v2
+  accessions:
+  - DOSERESP.zip
+  - GI50.zip
+  - IC50.zip
+  license: unknown
+  access: open
+  provenance:
+    maintainer: US National Cancer Institute, Developmental Therapeutics Program
+    key_refs:
+    - NCI DTP October 2026 public release
+    - DOSERESP.zip
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Tests whether contrasts between lines persist after accounting for shared experiments, readout,
+      censoring and the version of the screen.
+  agent_access: The dose archive uses Deflate64. Use a compatible streaming reader and check CRC on completion.
+    Exclude the cancelled files listed separately. Use EXPID, NSC and concentration fields to align contemporaneous
+    measurements. Read the column guide on the landing page.
+  caveats: NCI documents cell-line identity issues including the relationship of NCI/ADR-RES to OVCAR-8. Confirm
+    origin and distinguish historical labels. Check concentration units and the NSC identifier. Repeated tests,
+    derived endpoints and related models are dependent observations. Separate the older and newer assays. Terms
+    for reuse unverified.
+- id: nci60-dtp-hts384-september-2026
+  name: HTS384 NCI-60 concentration response and growth inhibition (September 2026)
+  category: functional-assay
+  species:
+  - human
+  description: The NCI Developmental Therapeutics Program publishes compound concentration responses across
+    its human cancer cell panel. The site also provides separate GI50, IC50, TGI and LC50 tables for the September
+    2026 release.
+  scale: 446,805 dose rows, 88,392 GI50 records and 88,392 IC50 records.
+  modalities:
+  - cell-lines
+  - drug-response
+  - dose-response
+  formats:
+  - csv
+  landing_url: https://wiki.nci.nih.gov/spaces/NCIDTPdata/pages/998965250/HTS384+Growth+Inhibition+Data
+  download_url: https://wiki.nci.nih.gov/download/attachments/998965250/HTS384_DOSERESP.csv?version=3&modificationDate=1790099021997&api=v2
+  accessions:
+  - HTS384_DOSERESP.csv
+  - HTS384_GI50.csv
+  - HTS384_IC50.csv
+  license: unknown
+  access: open
+  provenance:
+    maintainer: US National Cancer Institute, Developmental Therapeutics Program
+    key_refs:
+    - NCI DTP September 2026 public release
+    - HTS384_DOSERESP.csv
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Tests whether contrasts between lines persist after accounting for shared experiments, readout,
+      censoring and the version of the screen.
+  agent_access: Use LCONC, M_PTC and M_GIPRCNT in the flat dose file. Keep the successor screen separate from
+    the original assay. Use EXPID, NSC and concentration fields to align contemporaneous measurements. Read
+    the column guide on the landing page.
+  caveats: NCI documents cell-line identity issues including the relationship of NCI/ADR-RES to OVCAR-8. Confirm
+    origin and distinguish historical labels. Check concentration units and the NSC identifier. Repeated tests,
+    derived endpoints and related models are dependent observations. Separate the older and newer assays. Terms
+    for reuse unverified.
