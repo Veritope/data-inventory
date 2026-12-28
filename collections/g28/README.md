@@ -1,4 +1,4 @@
-# G28 human promoter data
+# G28 human promoter and proteome data
 
 ## Reconstructing a complete four-stage neural CAGE series
 
@@ -54,3 +54,7 @@ Each row requires exact agreement on the CNhs library ID and ontology code. Eigh
 The column definitions above also apply here. The atlas adds category and technology in place of line, day and replicate. For file validation, stream the compressed data from fastq_https and compare the received size and MD5 before counting results. The verifier checks archive claims and metadata only. This index does not package FASTQ data or assert a completed download of all 552 GB.
 
 The linked record is [fantom5-human-raw-atlas-1020](../../catalog/functional-assay.yaml). Use the UCSC track metadata to match a tag-count file by CNhs identifier and strand. File naming conventions and hg19 and hg38 coordinates differ. Check local coverage in duplicated regions before interpreting a zero. Follow the original source terms.
+
+## Human cell-line proteome annotations
+
+[Five projects and 400 native acquisitions](LIVER.md) include a reproducible check of missing sample rows and conflicting Cellosaurus identifiers. Preserve the original name and accession separately when linking studies.
