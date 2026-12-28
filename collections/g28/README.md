@@ -250,3 +250,23 @@ Run `python3 collections/g28/verify_model_runs.py` to verify the tables offline.
 On 2026-12-28 the [ENA project report](https://www.ebi.ac.uk/ena/browser/view/PRJNA1563310) returned zero reads and no FASTQ paths for 315 runs across all six models. NCBI reported 57,584,225 spots across those runs, including 224 runs with processed RNA. Keep the SRA counts. Use `sra_https` and compare the downloaded body with `sra_bytes` and `sra_md5` for the normalized SRA object. Original FASTQ, ENA FASTQ and SRA checksums refer to different objects. The table reports archive metadata. It makes no claim about local read retrieval. Check the live services for subsequent changes.
 
 Run `python3 collections/g28/verify_resolveome.py` for offline checks. Add `--live` to repeat the metadata join and `--files DIR` to verify the nine GEO downloads. With local files, `--rds` also rebuilds the barcode and column map using Python rdata 1.1.0, pandas and NumPy. The verifier replaces workbook hyphens with periods and allows one terminal period only for batch AAG7YVWM5. Each normalized barcode must match one well in the specified file.
+
+### One shared COLO320DM evidence source across two studies
+
+[The run map](ecdna-runs.tsv) joins 29 runs and 16 BioSamples from [PRJNA1110283](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1110283) and [PRJNA1346268](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1346268) to 39 ENA FASTQ paths. Use NCBI spot and base counts for normalized SRA, and `ena_spots` and `ena_bases` for ENA. The counts differ for SRR35919085. The [source list](ecdna-sources.tsv) records the NCBI XML retrievals. `python3 verify_ecdna_runs.py --live` repeats both metadata joins. The FASTQ and full-archive checksums in this map are provider metadata.
+
+**Keep SRR28996237 and SRR35919084 in the same split.** Their projects, BioSamples, submitted formats, archive checksums and spot order differ. All 1,906,845 read lengths agree after sorting, including 22,743 singleton lengths. Only 67 spots match by position. The [length table](ecdna-lengths.tsv) includes the expected count under a random permutation. Treat the two runs as one WGS evidence source. Distinct values of `length_group` elsewhere make no assertion of independence.
+
+The quality check was specified before comparing the two length profiles. In the first archive, 22,581 reads had unique lengths of at least 10,000. For j from 0 through 31, take zero-based rank floor((2j+1) × 22,581 / 64) in eligible spot order. Pair by unique length in the second archive. All 32 full quality vectors agree directly, covering 4,081,403 positions. No reversed vector or cyclic next-pair control agrees perfectly. The latter match at 141,684 of 3,257,241 positions in the forward orientation. See [block coordinates and digests](ecdna-quality-blocks.tsv) and [pair counts](ecdna-quality-pairs.tsv). This supports shared sequencing observations. It does not establish who generated them or full base-by-base identity. See the [CoRAL paper](https://pubmed.ncbi.nlm.nih.gov/38981681/) and [fusion study](https://pubmed.ncbi.nlm.nih.gov/41506267/) for the biological contexts.
+
+Run the following in this directory on little-endian Linux. The offline check needs Python 3. The optional replay requires a C++17 compiler and the NCBI VDB development package (tested with 3.2.1). Adjust the include root if installed outside /usr. Replay fetches only the two prefixes and the selected quality blocks into temporary sparse files. It checks range hashes and the compressed READ_LEN column MD5 before decoding with VDB. With local archives add `--archives /path/to/directory` containing the two SRR accessions with a .sra suffix.
+
+```sh
+python3 verify_ecdna_overlap.py
+inc=/usr/include/ncbi-vdb
+g++ -std=c++17 -O3 -I"$inc" -I"$inc/cc/gcc_x86_64" -I"$inc/cc/gcc/x86_64" \
+    -I"$inc/cc/gcc" -I"$inc/os/unix" genome_identity.cpp -lncbi-vdb -o /tmp/g28-vdb
+python3 verify_ecdna_overlap.py --replay /tmp/g28-vdb
+```
+
+Hashes refer to the archive representations inspected on 2026-12-28. Reinspect the layout if the archive changes. No raw reads or per-base qualities are included.

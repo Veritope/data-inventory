@@ -71512,3 +71512,97 @@
   agent_access: Read the published supplement directly from the NCBI public archive.
   caveats: Some material belongs to earlier collections. Verify case keys and assay coverage within each table.
     Supplement reuse terms unverified.
+- id: coral-ecdna-wgs-prjna1110283
+  name: CoRAL long and short read whole genomes of amplified cell lines (PRJNA1110283)
+  category: cancer-genomics
+  species:
+  - human
+  description: Eight nanopore and four paired Illumina whole genome experiments from COLO320, PC3 and
+    GBM39 derivatives. Includes matched assay types for selected monoclonal lines and ecDNA or chromosomal
+    amplification contexts.
+  scale: 12 runs, 8 BioSamples, 799,690,794 SRA spots, 507,104,846,841 bases, 16 ENA FASTQ links
+  modalities:
+  - whole-genome-sequencing
+  - long-read-dna-seq
+  - ecDNA
+  - structural-variants
+  formats:
+  - fastq
+  - gzip
+  - sra
+  - xml
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1110283
+  download_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=32840183,32840182,32840181,32840180,32840179,32840178,32840177,32840176,32840175,32840174&retmode=xml
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1110283&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - PRJNA1110283
+  - SRP507063
+  provenance:
+    maintainer: NCBI BioProject and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:38981681
+    - PMC11529860
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 G28 can compare the genomic structure of transcript candidates across COLO320 derivatives
+      and test whether two RNA alleles occur on the same genomic molecule.
+  agent_access: Verified 2026-12-28. Filter collections/g28/ecdna-runs.tsv by project. Use ecdna-sources.tsv
+    for both NCBI XML batches, check against ENA with verify_ecdna_runs.py and retain length_group across
+    projects. The listed NCBI download URL is the first XML batch. Keep monoclonal and bulk designations
+    separate.
+  caveats: Treat SRR28996237 and SRR35919084 as one evidence source. The full read length distributions
+    and 32 of 32 sampled quality vectors agree. See verify_ecdna_overlap.py. Other groups do not imply
+    biological independence. Verify commercial and redistribution terms.
+- id: ecdna-transcription-prjna1346268
+  name: Nanopore DNA and direct RNA, Flex and PVT1 perturbation in ecDNA models (PRJNA1346268)
+  category: cancer-genomics
+  species:
+  - human
+  description: Five nanopore genome runs, six nanopore direct RNA runs, two Flex experiments and four
+    paired COLO320DM RNA libraries following PVT1 CRISPR interference or control. The archive includes
+    COLO320, SNU16, PC3 and GBM39 models.
+  scale: 17 runs, 8 BioSamples, 1,570,616,918 SRA spots, 713,232,573,314 bases, 23 ENA FASTQ links
+  modalities:
+  - long-read-rna-seq
+  - whole-genome-sequencing
+  - single-cell-rna-seq
+  - bulk-rna-seq
+  - ecDNA
+  - crispri
+  formats:
+  - fastq
+  - gzip
+  - sra
+  - bam
+  - xml
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1346268
+  download_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=41343735,41343734,41343733,41343732,41343731,41343730,41343729,41343728,41343727,41343726&retmode=xml
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1346268&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - PRJNA1346268
+  - SRP637432
+  provenance:
+    maintainer: NCBI BioProject and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:41506267
+    - PMC13402033
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 G28 can test native RNA continuity, splice orientation and allele linkage in COLO320 and
+      check promoter dependence against separately labelled controls.
+  agent_access: Verified 2026-12-28. Filter collections/g28/ecdna-runs.tsv by project. Use ecdna-sources.tsv
+    for both NCBI XML batches, check against ENA with verify_ecdna_runs.py and retain length_group across
+    projects. The listed NCBI download URL is the first XML batch. For SRR35919085 the normalized SRA
+    and ENA FASTQ counts differ. Both sets are retained. Match denominators to the chosen file.
+  caveats: Flex data are probe based. Direct RNA can lose 5-prime sequence. Treat SRR28996237 and SRR35919084
+    as one evidence source. The full read length distributions and 32 of 32 sampled quality vectors agree.
+    See verify_ecdna_overlap.py. Other groups do not imply biological independence. Verify commercial
+    and redistribution terms.
