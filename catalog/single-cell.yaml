@@ -4451,3 +4451,47 @@
     Use !Series_supplementary_file for all 7 file links.
   caveats: Use the study metadata to distinguish specimen origin, treatment strategy and baseline. Confirm
     MSS individually. Barcode counts do not establish cohort size. Dataset reuse terms unverified.
+
+- id: mishra-2026-sclc-dll3-ctc-tarlatamab
+  name: SCLC circulating tumor cell DLL3 and biopsy co-detection tables (Mishra et al. 2026)
+  category: single-cell
+  species:
+  - human
+  description: Public supplementary tables from the Massachusetts General Hospital study of tarlatamab
+    in extensive-stage small cell lung cancer. Tables S3 and S4 report baseline circulating tumor cell
+    counts, DLL3 fractions and archival tumor immunohistochemistry. Data S2 reports per-specimen single-cell
+    transcript detection and overlap for DLL3, SEZ6 and CD276 in two tissue cohorts.
+  scale: 32 enrolled, 20 evaluable for baseline response, 5 evaluable baseline-positive progressors. Separate
+    tissue cohorts of 10 MGH and 19 previously published MSK tumors.
+  modalities:
+  - scrna-seq
+  - immunohistochemistry
+  - circulating-tumor-cells
+  - clinical
+  formats:
+  - xlsx
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13067943/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13067943.2/cd-25-1483_supplementary_data_s2_suppsd2.xlsx
+  license: unknown
+  access: open
+  accessions:
+  - PMC13067943
+  provenance:
+    maintainer: NCBI PubMed Central
+    key_refs:
+    - 10.1158/2159-8290.CD-25-1483
+    - PMID:41532856
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G31 and EP-001. Quantify how the denominator and compartment change observed coverage of alternative
+      targets in DLL3-undetected tumor cells.
+  agent_access: Download Data S2 from PMC Open Access. Data 2A and 2B in the first sheet use different
+    cohorts. Load S3 and S4 as PDFs from the article supplement links. Raw single-cell FASTQs require
+    authorized EGA access.
+  caveats: The MSK tissue set overlaps chan-2021-sclc-scrna. The tissue cohorts are separate from the
+    clinical CTC series. DLL3-undetected RNA and accessible surface protein are distinct endpoints. Published
+    CTC percentages are rounded. Article CC BY 4.0, independent supplemental data rights unverified.
