@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 551 reviewed records include 550 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 568 reviewed records include 567 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -35,6 +35,8 @@ The two ClinicalTrials.gov screens found [8,417 interventional](registry-coverag
 * **Study size.** [NCT04369053](https://clinicaltrials.gov/study/NCT04369053) reports 48,995 enrolled and a denominator of 27,010 for each of four primary outcomes. Neither number counts cancers. [NCT03039595](https://clinicaltrials.gov/study/NCT03039595) reports 150 enrolled but different denominators for the ploidy and stroma outcomes, 140 and 143 respectively.
 * **Measurement availability.** Across 1,210 studies with results, 751 outcomes in 216 studies are marked posted with no measurement rows. All 1,542 denominator entries for these outcomes are zero. The [outcome checks](outcome-checks.tsv) also flag 96 outcomes with a denominator unit other than participants, including lesions, sites and participant-weeks.
 * **Sample retention.** Of 712 observational studies reporting retained samples, 61 report plans to share individual data. Only four provide both criteria and a URL. A data-sharing plan gives no assurance of specimen access.
+
+The [eight denominator examples](observational-denominators.tsv) link to reviewed registry records. To see why a sharing link needs a separate check, follow [NCT06656936](https://clinicaltrials.gov/study/NCT06656936). Its repository lists [two survey instruments](registry-instruments.tsv), one for patients and one for pharmacists. The published versions predate trial enrollment. The files do not establish access to trial participants’ records.
 
 ## Is a registry citation usable as a result?
 
@@ -179,7 +181,9 @@ The [panel](prism-panel.tsv) includes 66 distinct laboratory models assigned to 
 
 [Anthropic's announcement](https://www.anthropic.com/conjectures) describes candidate discoveries. The [public catalog](https://conjectures.claude.com/) linked to [Genome Gazing](https://conjectures.claude.com/genome-gazing) at review time. We checked every canonical page, reviewed the titles and descriptions, then [scanned the full text and links](conjecture-screen.tsv) for archive identifiers. Both passes returned the same HTML digest for every page. Numbering is sparse. The [screen](conjectures.tsv) contains 270 pages. Of these, 236 contained at least one candidate identifier in the checked formats. We selected 26 for closer reading. Ten yielded relevant source links. Other pages remain in the screening log without an inference about their validity.
 
-The [97 links](conjecture-sources.tsv) cover 90 distinct catalog IDs. There are 69 direct identifier links, seven references to named resources and 21 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
+The [MassIVE file listings](massive-listings.tsv) show why a reference must retain its species and measurement type. Conjecture 25 cites both a developing mouse lung series and a rat brain imaging series. The mouse study lists 42 same-name, same-size pairs across two peak collections. Count biological specimens from the study design.
+
+The [104 links](conjecture-sources.tsv) cover 97 distinct catalog IDs. There are 76 direct identifier links, seven references to named resources and 21 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
 
 | Page | Why the source is useful | Limit on inference |
 |---|---|---|

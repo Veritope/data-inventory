@@ -172,6 +172,62 @@ class HumanOncology(unittest.TestCase):
             self.assertTrue(r["url"].endswith("/" + r["object_name"]))
             self.assertGreater(int(r["bytes"]), 0)
 
+    def test_observational_denominators(self):
+        examples = rows("observational-denominators")
+        obs = {r["nct"]: r for r in rows("observational-studies")}
+        outcomes = {(r["nct"], r["outcome_index"]): r for r in rows("outcome-checks")}
+        receipts = {(r["catalog_id"], r["field"]): r for r in rows("endpoint-checks")}
+        keys = set()
+        for r in examples:
+            k, n, i = r["catalog_id"], r["nct"], r["outcome_index"]
+            self.assertIn(n, INDEX[k]["accessions"])
+            self.assertEqual(obs[n]["status"], r["status"])
+            self.assertEqual(obs[n]["last_updated"], r["last_updated"])
+            self.assertEqual(r["url"], INDEX[k]["landing_url"])
+            self.assertEqual(r["api_sha256"], receipts[k, "api"]["response_sha256"])
+            result = outcomes[n, i]
+            self.assertEqual((result["study_type"], result["outcome_type"], result["reporting_status"]),
+                             ("OBSERVATIONAL", "PRIMARY", "POSTED"))
+            self.assertLessEqual(int(result["min_participants"]), int(r["participants"]))
+            self.assertLessEqual(int(r["participants"]), int(result["max_participants"]))
+            self.assertNotIn((n, i, r["group_id"]), keys)
+            keys.add((n, i, r["group_id"]))
+        self.assertEqual((len({n for n, i, g in keys}), len({(n, i) for n, i, g in keys}), len(keys)),
+                         (8, 20, 28))
+        files = rows("registry-instruments")
+        self.assertEqual({x["respondents"] for x in files}, {"patient", "pharmacist"})
+        self.assertEqual(len(files), 2)
+        for r in files:
+            k = r["catalog_id"]
+            self.assertEqual((r["scope"], r["nct"]), ("questionnaire", "NCT06656936"))
+            self.assertEqual(r["url"], INDEX[k]["download_url"])
+            self.assertEqual(r["sha256"], receipts[k, "download_url"]["response_sha256"])
+            self.assertIn(r["doi"], INDEX[k]["accessions"])
+            self.assertEqual(int(r["bytes"]), INDEX[k]["size_bytes"])
+            self.assertRegex(r["provider_md5"], r"^[a-f0-9]{32}$")
+
+    def test_massive_context(self):
+        files = rows("massive-listings")
+        sizes = Counter()
+        totals = Counter()
+        flags = Counter()
+        cited = {r["catalog_id"]: r for r in rows("conjecture-sources")}
+        listings = {(r["catalog_id"], r["response_sha256"]) for r in rows("supporting-checks")}
+        for r in files:
+            k = r["catalog_id"]
+            self.assertEqual(cited[k]["citation_key"], r["accession"])
+            self.assertIn((k, r["listing_sha256"]), listings)
+            self.assertEqual(urlsplit(r["listing_url"]).netloc, "massive.ucsd.edu")
+            self.assertNotIn("human", INDEX[k]["species"])
+            self.assertLessEqual(int(r["repeated_entries"]), int(r["listed_files"]))
+            sizes[k] += int(r["listed_bytes"])
+            totals[r["accession"]] += int(r["listed_files"])
+            flags[r["accession"]] += int(r["repeated_entries"])
+        self.assertEqual(totals, {"MSV000080000": 165, "MSV000088211": 28, "MSV000094992": 121})
+        self.assertEqual(flags["MSV000080000"], 84)
+        self.assertEqual(sum(flags.values()), 84)
+        self.assertTrue(all(sizes[k] == INDEX[k]["size_bytes"] for k in sizes))
+
     def test_ena_manifests(self):
         projects = set()
         for r in rows("ena-manifests"):
@@ -182,7 +238,7 @@ class HumanOncology(unittest.TestCase):
             self.assertTrue(0 < int(r["runs_with_fastq"]) <= int(r["runs"]))
             self.assertLessEqual(int(r["runs_with_fastq"]), int(r["fastq_objects"]))
             self.assertTrue(0 < int(r["sampled_bytes"]) < int(r["listed_bytes"]))
-        self.assertEqual(len(projects), 126)
+        self.assertEqual(len(projects), 130)
 
     def test_full_screen_receipts(self):
         first = {t["conjecture_id"]: t for t in rows("conjectures")}
