@@ -5558,3 +5558,183 @@
     Mapping to a protein accession does not establish translation of a distinct
     isoform. Multiple resources can describe the same spectra. This is a
     proteomic mapping service and does not by itself demonstrate HLA display.
+- id: gencode-human-v29-transcript-models
+  name: GENCODE v29 human transcript models for historical RNA quantification
+  category: reference
+  species:
+  - human
+  description: The chromosome-based human GENCODE v29 gene annotation and transcript FASTA for GRCh38.p12.
+    The two files provide version-specific transcript identifiers and exon structure needed to interpret
+    historical abundance tables, including recent deposits processed with an older annotation.
+  scale: 58,721 gene records, 206,694 transcript records and 1,262,773 exon records in the GTF, with 206,694
+    transcript FASTA entries
+  modalities:
+  - gene-annotation
+  - transcript-isoforms
+  - splice-junctions
+  formats:
+  - gtf
+  - fasta
+  - gzip
+  landing_url: https://www.gencodegenes.org/human/release_29.html
+  download_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_29/gencode.v29.annotation.gtf.gz
+  size_bytes: 105129613
+  license: unknown
+  access: open
+  accessions:
+  - GENCODE-v29
+  - GRCh38.p12
+  provenance:
+    maintainer: GENCODE consortium at EMBL-EBI
+    key_refs:
+    - GENCODE-v29
+    - GRCh38.p12
+  relevance:
+    programs:
+    - presentation
+    why: Check G28 assignments on the annotation used for long-read quantification. Test whether exact
+      historical transcript versions in ENCODE tables have identical exon chains in later releases.
+  agent_access: Verified 2026-12-28 against the release MD5SUMS. Download gencode.v29.annotation.gtf.gz
+    and its sibling gencode.v29.transcripts.fa.gz. Keep the version in transcript_id, compare both strands
+    and distinguish absent identifiers from zero assignments.
+  caveats: Some transcript names were changed or retired. The historical reference is shared with other
+    GENCODE records in the inventory. Quantification against version 29 does not confirm the corresponding
+    biological splice chain. Commercial and redistribution terms are unverified.
+- id: gencode-human-v50-transcript-and-protein-models
+  name: GENCODE human v50 transcript and protein releases, Ensembl 116
+  category: reference
+  species:
+  - human
+  description: Human GRCh38.p14 gene and transcript annotation, with chromosome-only and extended assemblies,
+    matched transcript sequence archive and protein translations. This snapshot preserves later transcript
+    revisions and alternate-locus coverage.
+  scale: 644,292 chromosome GTF transcripts, 670,670 transcripts in the extended GTF, 670,670 transcript
+    FASTA entries and 382,428 protein FASTA entries
+  modalities:
+  - gene-annotation
+  - transcript-isoforms
+  - reference-proteome
+  formats:
+  - gtf
+  - fasta
+  - gzip
+  landing_url: https://www.gencodegenes.org/human/release_50.html
+  download_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/gencode.v50.pc_translations.fa.gz
+  size_bytes: 457941911
+  license: unknown
+  access: open
+  accessions:
+  - GENCODE-v50
+  - Ensembl-116
+  - GCA_000001405.29
+  provenance:
+    maintainer: GENCODE consortium at EMBL-EBI
+    key_refs:
+    - GENCODE-v50
+    - Ensembl-116
+  relevance:
+    programs:
+    - presentation
+    why: Audit peptide-source attribution under a reference update and distinguish short sequence matches
+      from the presence of an entire coding isoform.
+  agent_access: Verified 2026-12-28 with release MD5SUMS. Start with gencode.v50.pc_translations.fa.gz.
+    Siblings checked include gencode.v50.transcripts.fa.gz, gencode.v50.annotation.gtf.gz and gencode.v50.chr_patch_hapl_scaff.annotation.gtf.gz.
+    Retain names and versions and compare protein, transcript and genomic sequence.
+  caveats: The extended GTF includes alternate loci. The chromosome-only file has fewer transcripts. Do
+    not count alternative assembly representations as independent genes or pool overlapping releases as
+    subjects. Confirm current usage and redistribution terms.
+- id: refseq-grch38-p14-human-protein-snapshots
+  name: NCBI human GRCh38.p14 RefSeq protein archive snapshots
+  category: reference
+  species:
+  - human
+  description: Versioned human protein FASTA releases for GCF_000001405.40. These archives contain both
+    curated and computationally predicted translations. The older 110 and three later snapshots allow
+    an exact accession and full-sequence check independent of the current web page.
+  scale: 130,184 proteins in release 110, 136,282 in RS_2024_08, 136,807 in RS_2025_08 and 137,108 in
+    RS_2026_11
+  modalities:
+  - reference-proteome
+  - coding-sequences
+  formats:
+  - fasta
+  - gzip
+  landing_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/9606/GCF_000001405.40-RS_2026_11/
+  download_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/9606/GCF_000001405.40-RS_2026_11/GCF_000001405.40_GRCh38.p14_protein.faa.gz
+  size_bytes: 113286930
+  license: unknown
+  access: open
+  accessions:
+  - GCF_000001405.40
+  - RS_2024_08
+  - RS_2025_08
+  - RS_2026_11
+  provenance:
+    maintainer: NCBI RefSeq
+    key_refs:
+    - GCF_000001405.40
+    - XP_005261615.1
+  relevance:
+    programs:
+    - presentation
+    why: Test G28 source alternatives that a single GENCODE release can miss. For example the full 617-amino-acid
+      GGT5 model XP_005261615.1 occurs in each checked RefSeq archive.
+  agent_access: All four human protein archives were checked against their adjacent md5checksums.txt on
+    2026-12-28. Use GCF_000001405.40_GRCh38.p14_protein.faa.gz under annotation_releases/9606/ followed
+    by GCF_000001405.40-RS_YYYY_MM/ or 110/GCF_000001405.40_GRCh38.p14/. Keep exact versions, protein
+    lengths and identical-sequence groups.
+  caveats: The same proteins occur across releases and may map to more than one genomic representation.
+    An XP prediction is not experimental evidence of translation. These are snapshots of the broader RefSeq
+    resource. Verify sequence-specific rights and redistribution terms.
+- id: ggt5-human-protein-isoform-comparison
+  name: Human GGT5 protein and coding isoform comparison
+  category: reference
+  species:
+  - human
+  description: Human gamma-glutamyltransferase 5 (GGT5) entries in UniProtKB with an exact gene and organism
+    filter. The paired RefSeq control panel spans the 586 and 587 residue curated forms and predicted
+    617 and 618 residue forms, enabling a check of two interacting exon choices.
+  scale: 103 human UniProtKB sequences at verification, plus four RefSeq protein and coding-transcript
+    pairs
+  modalities:
+  - reference-proteome
+  - transcript-isoforms
+  - coding-sequences
+  formats:
+  - fasta
+  - genbank
+  - json
+  - api
+  landing_url: https://www.uniprot.org/uniprotkb/P36269/entry
+  download_url: https://rest.uniprot.org/uniprotkb/stream?query=%28gene_exact%3AGGT5%29+AND+%28organism_id%3A9606%29&format=fasta&includeIsoform=true
+  api: https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AGGT5%29+AND+%28organism_id%3A9606%29&format=json&includeIsoform=true&size=500
+  license: unknown
+  access: open
+  accessions:
+  - P36269
+  - XP_005261615.1
+  - XM_005261558.4
+  - XP_005261614.1
+  - XM_005261557.4
+  - NP_004112.2
+  - NM_004121.5
+  - NP_001093251.1
+  - NM_001099781.2
+  provenance:
+    maintainer: UniProt Consortium and NCBI RefSeq
+    key_refs:
+    - P36269
+    - XP_005261615.1
+    - NP_004112.2
+  relevance:
+    programs:
+    - presentation
+    why: Disentangle G28 short-peptide matches from full coding identities. The protein products can differ
+      by one amino acid or by a 31-residue exon, with different coverage in reference sets.
+  agent_access: Checked 2026-12-28. Use the filtered FASTA and JSON links for reviewed and unreviewed
+    entries. Fetch the exact NP and XP accessions at NCBI EFetch with db=protein and rettype=gp. Follow
+    each coded_by accession with db=nuccore and rettype=gb. Compare each CDS translation and splice chain
+    with its versioned protein.
+  caveats: UniProtKB entries and RefSeq isoforms overlap and should not be added as independent observations.
+    P36269 and NP_004112.2 have the same amino acid sequence. XP and XM records are computational predictions.
+    Check underlying resource terms before redistribution.
