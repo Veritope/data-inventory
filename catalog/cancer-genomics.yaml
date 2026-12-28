@@ -5839,64 +5839,57 @@
 
     '
 - id: gse324733-tarlatamab-cfepigenome
-  name: GSE324733 — Plasma cfChIP-seq & APEX-Inferred Transcriptomes of Tarlatamab-Treated Human SCLC (2026)
+  name: Serial plasma chromatin and APEX-inferred transcriptomes during tarlatamab treatment (GSE324733)
   category: cancer-genomics
   species:
   - human
-  - mouse
-  description: 'Serial plasma cell-free chromatin immunoprecipitation sequencing (cfChIP-seq) and APEX-
-    inferred gene-level expression profiles across 177 human plasma samples from 46 patients (40 de novo
-    SCLC plus LCNEC/NEC) treated with DLL3-directed T-cell engager tarlatamab (C1D1 through C14D15) plus
-    healthy controls, alongside companion syngeneic mouse SCLC RNA-seq (Research Square preprint Oct 2026,
-    PMID:42926946). Links transcription-factor subtypes (ASCL1, NEUROD1, POU2F3) and dynamic transcriptional
-    remodeling to clinical tarlatamab response and resistance.
-
-    '
-  scale: 177 serial human plasma samples (46 tarlatamab-treated patients) + healthy controls (~25 MB gzipped matrix)
-  size_bytes: 25500000
+  description: This human GEO subseries contains plasma cell-free chromatin, methylation and low-pass genome sequencing
+    measurements. APEX estimates gene expression from plasma chromatin. The companion mouse data belong to GSE324848.
+    The clinical report links transcriptional subtypes to response and acquired resistance.
+  scale: 865 libraries representing 167 patient plasma draws from 46 people and 10 healthy controls. The inferred
+    expression matrix has 18,493 rows and 177 columns.
+  size_bytes: 25991237
   modalities:
   - cfdna
   - chip-seq
-  - bulk-rna-seq
+  - methylation
+  - lp-wgs
+  - inferred-expression
   - clinical
   formats:
   - tsv
-  - gz
-  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324733
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324733&targ=self&form=text&view=full
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324733/suppl/GSE324733_APEXinferredGEXP_tarlatamab.txt.gz
-  license: 'CC BY 4.0 (preprint & processed GEO matrices; raw human reads dbGaP controlled)'
-  license_url: https://creativecommons.org/licenses/by/4.0/
+  license: unknown
   access: open
   provenance:
-    maintainer: Dana-Farber / MGH / Broad APEX cfEpigenome team; hosted on NCBI GEO
+    maintainer: Dana-Farber Cancer Institute / NCBI Gene Expression Omnibus
     key_refs:
+    - 10.1016/j.ccell.2026.10.015
+    - PMID:43072366
+    - 10.64898/2026.04.02.715020
     - 10.21203/rs.3.rs-11043657/v1
     - PMID:42926946
+    verified_on: '2026-12-28'
   accessions:
   - GSE324733
+  - PRJNA1437074
   last_updated: '2026-11-19'
   relevance:
     programs:
     - presentation
     - design
-    why: 'Directly informs EP-001-HUMAN-SCLC tarlatamab resistance and non-invasive cfChIP-seq monitoring:
-      tracks longitudinal human SCLC transcription-factor subtype shifts (ASCL1/NEUROD1/POU2F3) and DLL3
-      resistance trajectories under real clinical tarlatamab pressure.
-
-      '
-  agent_access: 'Processed APEX-inferred human gene expression matrix (GSE324733_APEXinferredGEXP_tarlatamab.txt.gz)
-    is openly downloadable without auth via NCBI GEO HTTPS/FTP; raw human sequencing files are separately
-    controlled-access in dbGaP (do not scrape).
-
-    '
-  caveats: 'Associated publication (PMID:42926946, Oct 2026) is a Research Square preprint (mark pre-peer-
-    review status); no explicit SPDX license on GEO (marked unknown). Raw human BAM/FASTQ files require
-    dbGaP controlled access. STRICT SPECIES FIREWALL: series also includes syngeneic mouse SCLC RNA-seq
-    — keep human plasma samples strictly separated from murine samples.
-
-    '
-
-
+    why: G31. Test whether apparent changes in SCLC marker expression under tarlatamab persist after checking plasma
+      tumor fraction and follow-up timing.
+  agent_access: Download the inferred expression table and GEO series matrix. The expression header omits the gene
+    field. Prefer GEO gene symbols because the companion Table S3 workbook converts 25 gene labels to dates. Link
+    plasma draws by individual and timepoint. Each patient draw has five assay records with one shared tumor fraction.
+    Raw human reads require separate dbGaP access.
+  caveats: GEO identifies 40 de novo SCLC, two transformed SCLC, three other neuroendocrine carcinoma and one carcinoid
+    case. Some published baseline draws have GEO labels C1D2 to C1D5. Verify dates and histology before pairing.
+    Vasseur et al. is the clinical report. The Research Square entry is an APEX methods preprint. Plasma-inferred
+    expression is sensitive to tumor fraction and does not directly measure protein. GEO reuse terms unverified.
 
 - id: cptac-pdc-protease-degradomics
   name: NCI CPTAC / Proteomic Data Commons (PDC) Tumor & NAT Protease Proteomics
@@ -15783,3 +15776,155 @@
     file sizes and MD5 individually.
   caveats: The direct table covers one HCT116 comparison. A processed gene test does not identify a chimeric
     molecule. Dataset reuse terms unverified.
+
+- id: gse28702-tsuji-crc-folfox
+  name: Unresectable colorectal cancer response to FOLFOX (Tsuji et al., GSE28702)
+  category: cancer-genomics
+  species:
+  - human
+  description: Affymetrix GPL570 expression profiles with a reported treatment-response classification. The
+    study used a chronological split with 54 earlier and 29 later samples.
+  scale: 83 tumors, 42 responders and 41 nonresponders
+  modalities:
+  - expression-array
+  - clinical
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28702&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE28nnn/GSE28702/matrix/GSE28702_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE28702
+  - PRJNA138919
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:22095227
+    - 10.1038/bjc.2011.505
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31, EP-003. A separate oxaliplatin-containing regimen can test whether an irinotecan response marker
+      is specific to one treatment.
+  agent_access: Read sample annotations above the matrix and map probes to GPL570. Preserve the original split.
+    Verified the SOFT record and a byte range of the gzip file.
+  caveats: A combination regimen cannot isolate the effect of one drug. The time split is internal. Confirm
+    biopsy site, response definition and MSI status. Dataset redistribution terms were not verified.
+  size_bytes: 19750164
+- id: gse145356-crc-rehman-persister
+  name: Colorectal cancer model during irinotecan response, regrowth and resistance (Rehman et al., GSE145356)
+  category: cancer-genomics
+  species:
+  - human
+  description: Gene-level expression counts from the human POP66 colorectal cancer xenograft model. Deposited
+    conditions include controls, a drug-tolerant state, regrowth and resistance.
+  scale: 25 sample records from one model
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145356&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145356/suppl/GSE145356_merged_HTSeq_readCounts_V2.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE145356
+  - PRJNA606811
+  - SRP249585
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33417860
+    - 10.1016/j.cell.2020.11.018
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31, EP-003. Distinguishes expression changes associated with reversible persistence from those maintained
+      in a resistant state.
+  agent_access: The download points to processed HTSeq counts. Use the series matrix for metadata and confirm
+    the column key against deposited sample titles. Verified the SOFT record and a byte range of the gzip
+    file.
+  caveats: Human tumor xenografts in mice. Check host read filtering and batch. Do not count mice, time points
+    or replicates as separate human donors. Dataset redistribution terms were not verified.
+  size_bytes: 1191595
+- id: gse62322-crc-paired-liver-arrays
+  name: Colon primaries, hepatic metastases and normal tissue across two arrays (Del Rio et al., GSE62322)
+  category: cancer-genomics
+  species:
+  - human
+  description: Two complementary platforms cover the same colorectal tissue series. GSE49355 contains HG-U133A
+    and GSE62321 contains HG-U133B. The linked tissue analysis reports 13 untreated matched primary and liver
+    metastasis pairs.
+  scale: 114 array records across two platforms for 57 tissue samples, representing 28 patients with data
+    in the tissue study
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62322&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62322/matrix/GSE62322-GPL96_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE62322
+  - GSE49355
+  - GSE62321
+  - PRJNA263824
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:24023955
+    - 10.1371/journal.pone.0074599
+    - PMID:17327601
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31, EP-003. Untreated site differences can imitate a treatment effect when the baseline and progression
+      biopsies come from separate organs.
+  agent_access: The download selects GPL96. The adjacent GSE62322-GPL97_series_matrix.txt.gz provides GPL97.
+    Match tissue labels before joining probe sets. Verified the SOFT record and a byte range of the gzip file.
+  caveats: The parent title refers to FOLFIRI but the tissue comparison predates chemotherapy. The two arrays
+    are alternative measurements of the same tissues. Check overlap with other Del Rio series. Dataset redistribution
+    terms were not verified.
+- id: gse62320-oral-squamous-model-shift
+  name: Oral squamous cell models before and after transplantation (GSE62320)
+  category: cancer-genomics
+  species:
+  - human
+  description: GEO profiles the human oral cancer lines OSC19 and OSC20 in two contexts using GPL13497.
+  scale: 4 expression profiles, 2 cell lines
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62320&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62320/matrix/GSE62320_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE62320
+  - PRJNA263822
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE62320
+    - PRJNA263822
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    why: G33. An out-of-lineage illustration of expression shifts between in vitro and transplanted cancer
+      models.
+  agent_access: Use the series matrix sample labels and GPL13497 probe annotation. Verified the SOFT record
+    and a byte range of the gzip file.
+  caveats: Different disease and model contexts. No paired drug response or clinical resistance label. Host
+    material may affect the transplant comparison. Dataset redistribution terms were not verified.
+  size_bytes: 418756
