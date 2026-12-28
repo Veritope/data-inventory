@@ -8005,3 +8005,43 @@
     molecule. A sum of medians does not equal median total expression. The portal and study overview load through
     JavaScript. Verify current public-use conditions at GTEx and do not infer release equivalence from shared
     endpoints.
+
+- id: gtex-adult-tissue-site-detail-summary-api
+  name: GTEx public tissue-site summaries and RNA sequencing sample totals
+  category: healthy-baseline
+  species:
+  - human
+  description: The GTEx portal reports aggregate RNA sequencing sample counts, site labels and ontology metadata
+    by release. The public tissueSiteDetail endpoint supports comparisons of study coverage across versions
+    without requesting individual specimen data.
+  scale: 54 adult tissue and cultured-cell labels matched to each of GTEx v8, v10 and v11.
+  modalities:
+  - bulk-rna-seq
+  - tissue-ontology
+  - sample-counts
+  formats:
+  - api
+  - json
+  landing_url: https://gtexportal.org/api/v2/dataset/tissueSiteDetail?projectId=adult-gtex&datasetId=gtex_v11&itemsPerPage=250
+  license: custom
+  access: open
+  provenance:
+    maintainer: GTEx Consortium and Broad Institute
+    key_refs:
+    - 10.1126/science.aaz1776
+    - https://gtexportal.org/api/v2/metadata/dataset
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Control for changing normal tissue representation when comparing peptide context or RNA expression
+      across atlas releases.
+  agent_access: Select projectId adult-gtex and the required datasetId, request all pages, and retain only
+    tissueSiteDetailId and rnaSeqSampleSummary.totalCount for label-level coverage. The linked v11 query, v10
+    and v8 each returned a complete page.
+  caveats: An aggregate service for the GTEx resources already listed. Counts include samples, may differ between
+    releases, and need not equal an expression matrix denominator. Equal numbers do not establish matching
+    donors or specimens. Follow the GTEx data use terms.
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  api: https://gtexportal.org/api/v2/dataset/tissueSiteDetail?projectId=adult-gtex&datasetId=gtex_v11&itemsPerPage=250
