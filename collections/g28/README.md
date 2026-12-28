@@ -194,3 +194,19 @@ The lookup date is 28 December 2026. Run `python3 -B collections/g28/verify_spli
 | GSE60052 | 86 | SCLC tumors and normal lung. The series reports 79 tumors and seven normal tissues. |
 
 Run `python3 collections/g28/verify_contrast_runs.py` for offline checks. Add `--live` to rebuild the GEO and ENA joins or `--supplements` to check the files. The verification does not download the FASTQs. Check the source terms before reuse.
+
+## Sheffield 3-prime UTR splicing files
+
+[Sudbery, Riley, Wilson and Alexandru-Crivac, ORDA v2](https://doi.org/10.15131/shef.data.25612722.v2) report 7,897 TCGA tumor and normal samples. The provider lists CC BY 4.0. This index preserves file IDs and original names, adds folder links and checksums, and contains no patient measurements.
+
+Use `utr-files.tsv` to resolve all 157 file IDs. A join on filename would collapse the release to 56 entries. In particular, the assembly and the subset in the UTR annotation directory share a name. Use ID 55078838 for the larger TCGA assembly and 55078784 for the subset. The 20 cohort folders have different file sets.
+
+| Cohort | Transcript expression | Junction counts from rMATS | Retained intron tests | Splice fraction table |
+| --- | ---: | ---: | ---: | ---: |
+| Colon | 45691326 | 45688257 | 45688032 | 45688299 |
+| Rectal | 45688161 | 45687978 | 45687885 | 45688008 |
+| Lung | 45693186 | 45688422 | 45688167 | 45688437 |
+
+Read the [authors’ definitions](https://ndownloader.figshare.com/files/46351828) before combining outputs. The `pso.tsv.gz` definition uses spliced reads in the numerator, while the rMATS tables describe intron retention. Check against the actual counts. The colon expression file has seven fields on the first row. The other 17 expression files have six. Four rMATS test files have 24 fields and 13 have 23, excluding the older file.
+
+Run `python3 collections/g28/verify_utr_files.py` to check the saved table. Add `--live` to compare both API records, or `--prefixes` to also repeat the file checks. The index includes full-file MD5 values supplied by the host. Each independent SHA-256 covers the first 65,536 bytes or the entire file when shorter. The 9,313,842 checked bytes support format and identity checks. Full downloads require their own integrity checks.
