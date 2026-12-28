@@ -24,12 +24,12 @@ with (root / "conjecture-sources.tsv").open(encoding="utf-8", newline="") as f:
 
 | Table | Unit and interpretation |
 |---|---|
-| [datasets.tsv](datasets.tsv) | One row per reviewed addition. Group describes the route of review, which can include several kinds of evidence. This is a dated snapshot. Consult the live catalog for later corrections. |
+| [datasets.tsv](datasets.tsv) | One row per reviewed record. The pre-existing GSE108989 entry keeps the catalog ID gse108989-zhang-crc-tcells. Its former duplicate geo-gse108989-crc-t-cell-lineage resolves to this entry. Group describes the route of review, which can include several kinds of evidence. This is a dated snapshot. Consult the live catalog for later corrections. |
 | [conjectures.tsv](conjectures.tsv) | One row per official public page at screening. Append the ID to `https://conjectures.claude.com/genome-gazing/`. SHA-256 covers the page HTML. Four page titles had an extra status prefix. The other 266 agreed exactly after trimming surrounding whitespace. |
 | [conjecture-screen.tsv](conjecture-screen.tsv) | One row per page in the second pass. Counts cover distinct accession-shaped strings within each page across visible body text and link targets. The scan separates runs, studies, projects, GEO series, proteomics, GWAS and dbGaP identifiers. The repeat digest links to the original snapshot. |
 | [conjecture-sources.tsv](conjecture-sources.tsv) | One row per page and catalog record. `cited_accession` means a literal identifier, including the DOI and cell line identifier. `cited_reference` identifies a named resource. `same_study_companion`, `independent_context` and `model_context` are additional review links. An empty citation key means the link was supplied by this review. |
 | [study-links.tsv](study-links.tsv) | Selected relationships with evidence and the matching unit. `shared_accession` is an exact identifier intersection. `external_label` uses a cross-reference supplied by the study. A partial label match needs adjudication. A companion or shared population flags possible reuse without asserting one-to-one matching. |
-| [shared-publications.tsv](shared-publications.tsv) | Catalog ID and PubMed ID pairs where the same PMID appears in two or more records and at least one was added here. Includes pre-existing entries. A shared publication is a screening clue. Different publications may also share patients. |
+| [shared-publications.tsv](shared-publications.tsv) | Catalog ID and PubMed ID pairs where the same PMID appears in two or more records and at least one was reviewed here. Includes pre-existing entries. A shared publication is a screening clue. Different publications may also share patients. |
 
 The full-page pass found 8,706 page–identifier pairs or 8,421 distinct candidate strings across 236 pages. The check includes SRR, ERR, DRR, SRP, ERP, DRP, PRJNA, PRJEB, PRJDB, GSE, PXD, MSV, GCST and phs patterns. It excludes free-text names and DOI citations. Repeated runs can belong to the same study. A pattern match has no implication for validity, access or relevance.
 
@@ -37,7 +37,7 @@ The 270-page screen includes 244 outside this review's scope, 16 closer reads re
 
 ## Verification and rights
 
-The 516 records include 76 marked CC0 1.0, 43 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 366 with unresolved dataset reuse terms. Of these 516 additions, 515 have public data endpoints and one is a controlled study with a public metadata endpoint. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
+The 516 records include 76 marked CC0 1.0, 43 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 366 with unresolved dataset reuse terms. Of these 516 records, 515 have public data endpoints and one is a controlled study with a public metadata endpoint. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
 
 | Table | What was checked |
 |---|---|

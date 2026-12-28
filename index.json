@@ -92246,62 +92246,6 @@
     "commercial_use": null
   },
   {
-    "id": "geo-gse108989-crc-t-cell-lineage",
-    "name": "Colorectal T-cell profiles and paired bulk data (GEO GSE108989)",
-    "category": "single-cell",
-    "species": [
-      "human"
-    ],
-    "description": "GEO lists twelve patient-specific T-cell records. Separate single-cell count, TPM, centered-expression, bulk and exome tables accompany the study.",
-    "scale": "12 GEO sample records",
-    "modalities": [
-      "single-cell-rna-seq",
-      "bulk-rna-seq"
-    ],
-    "formats": [
-      "tsv",
-      "gzip"
-    ],
-    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989&targ=self&form=text&view=full",
-    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/GSE108989_CRC.TCell.S11138.count.txt.gz",
-    "license": "unknown",
-    "access": "open",
-    "accessions": [
-      "GSE108989",
-      "PRJNA429424"
-    ],
-    "provenance": {
-      "maintainer": "NCBI Gene Expression Omnibus",
-      "key_refs": [
-        "PMID:30479382",
-        "10.1038/s41586-018-0694-x",
-        "PMID:31341169",
-        "10.1038/s41597-019-0131-5",
-        "PMID:32286268",
-        "10.1038/s41467-020-15523-2"
-      ],
-      "verified_on": "2026-12-28"
-    },
-    "relevance": {
-      "programs": [
-        "presentation",
-        "design"
-      ],
-      "why": "Audit the source underlying a colorectal atlas T-cell subset."
-    },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. The direct link selects CRC.TCell.S11138.count.txt.gz. Use !Series_supplementary_file for all 6 file links.",
-    "caveats": "The centered matrix and the count table have different cell totals in their filenames. Require a barcode match across tables. T-cell enrichment limits abundance estimates. The public link covers processed GEO data. Raw read access is unconfirmed. Dataset reuse terms unverified.",
-    "agent_automatable": true,
-    "open_access": true,
-    "feeds_stages": [
-      0,
-      2,
-      3
-    ],
-    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/GSE108989_CRC.TCell.S11138.count.txt.gz",
-    "commercial_use": null
-  },
-  {
     "id": "geo-gse116222-colonic-epithelium-colitis",
     "name": "Colonic epithelium in ulcerative colitis and control samples (GEO GSE116222)",
     "category": "single-cell",
@@ -104451,39 +104395,55 @@
     "species": [
       "human"
     ],
-    "description": "Smart-seq2 single-cell RNA-seq with paired TCR of T cells from colorectal cancer tumor, adjacent normal and blood (12 patients), characterizing T-cell subsets and clonal dynamics.\n",
-    "scale": "~11,138 T cells, 12 CRC patients (Smart-seq2 + TCR)",
+    "description": "Smart-seq2 and paired T-cell receptor profiling cover colorectal tumor, adjacent mucosa and blood in twelve patients. The six GEO supplements include count, TPM and centered expression matrices, bulk expression and an exome table.",
+    "scale": "12 patient records. Count and TPM filenames specify 11,138 cells, the centered matrix 10,805.",
     "modalities": [
       "scrna-seq",
       "paired-tcr",
-      "cell-state-annotation"
+      "cell-state-annotation",
+      "bulk-rna-seq"
     ],
     "formats": [
+      "tsv",
+      "gzip",
       "txt",
       "matrix",
       "tcr-table"
     ],
-    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989",
-    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/",
-    "license": "GEO terms (submitter)",
-    "license_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/GSE108989_CRC.TCell.S11138.count.txt.gz",
+    "license": "unknown",
     "access": "open",
+    "accessions": [
+      "GSE108989",
+      "PRJNA429424"
+    ],
     "provenance": {
-      "maintainer": "Peking University (Zhang L./Zhang Zemin)",
+      "maintainer": "Peking University (Zhang L./Zhang Zemin) and NCBI GEO",
       "key_refs": [
-        "10.1038/s41586-018-0694-x"
+        "PMID:30479382",
+        "10.1038/s41586-018-0694-x",
+        "PMID:31341169",
+        "10.1038/s41597-019-0131-5",
+        "PMID:32286268",
+        "10.1038/s41467-020-15523-2"
+      ],
+      "verified_on": "2026-12-28",
+      "previous_catalog_ids": [
+        "geo-gse108989-crc-t-cell-lineage"
       ]
     },
-    "last_updated": "2018",
     "relevance": {
       "programs": [
         "recognition",
-        "comparative"
+        "comparative",
+        "presentation"
       ],
-      "why": "CRC TIL transcriptome+TCR reference completing the lung/liver/CRC trio from the Zhang lab for exhaustion-program modeling.\n"
+      "why": "CRC T-cell transcriptome and receptor reference for comparison with the lung and liver studies from the same group. This cohort contributes to the integrated colorectal atlas."
     },
-    "agent_access": "GEO supplementary matrices + TCR tables via FTP. Automatable.\n",
-    "caveats": "Smart-seq2; cell count approximate (confirm on series page). A companion 10x CRC dataset (GSE146771) exists from the same lab — separate accession.\n",
+    "agent_access": "Read the public GEO SOFT record. The direct download selects the single-cell count file. The complete supplement directory is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/ Check which receptor annotations accompany the expression files before joining.",
+    "caveats": "Require a barcode match across matrices. The T-cell enrichment limits abundance estimates. GSE146771 is a separate series. Treat the atlas subset and this series as overlapping. The direct link covers processed data. Raw read access and dataset-specific commercial reuse remain unverified.",
+    "last_updated": "2018",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -104492,8 +104452,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/",
-    "commercial_use": true
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/GSE108989_CRC.TCell.S11138.count.txt.gz",
+    "commercial_use": null
   },
   {
     "id": "gse156728-zheng-pancancer-tcells",

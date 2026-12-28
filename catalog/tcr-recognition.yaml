@@ -510,44 +510,54 @@
   category: tcr-recognition
   species:
   - human
-  description: 'Smart-seq2 single-cell RNA-seq with paired TCR of T cells from colorectal cancer tumor,
-    adjacent normal and blood (12 patients), characterizing T-cell subsets and clonal dynamics.
-
-    '
-  scale: ~11,138 T cells, 12 CRC patients (Smart-seq2 + TCR)
+  description: Smart-seq2 and paired T-cell receptor profiling cover colorectal tumor, adjacent mucosa and
+    blood in twelve patients. The six GEO supplements include count, TPM and centered expression matrices,
+    bulk expression and an exome table.
+  scale: 12 patient records. Count and TPM filenames specify 11,138 cells, the centered matrix 10,805.
   modalities:
   - scrna-seq
   - paired-tcr
   - cell-state-annotation
+  - bulk-rna-seq
   formats:
+  - tsv
+  - gzip
   - txt
   - matrix
   - tcr-table
-  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989
-  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/
-  license: GEO terms (submitter)
-  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/GSE108989_CRC.TCell.S11138.count.txt.gz
+  license: unknown
   access: open
+  accessions:
+  - GSE108989
+  - PRJNA429424
   provenance:
-    maintainer: Peking University (Zhang L./Zhang Zemin)
+    maintainer: Peking University (Zhang L./Zhang Zemin) and NCBI GEO
     key_refs:
+    - PMID:30479382
     - 10.1038/s41586-018-0694-x
-  last_updated: '2018'
+    - PMID:31341169
+    - 10.1038/s41597-019-0131-5
+    - PMID:32286268
+    - 10.1038/s41467-020-15523-2
+    verified_on: '2026-12-28'
+    previous_catalog_ids:
+    - geo-gse108989-crc-t-cell-lineage
   relevance:
     programs:
     - recognition
     - comparative
-    why: 'CRC TIL transcriptome+TCR reference completing the lung/liver/CRC trio from the Zhang lab for
-      exhaustion-program modeling.
-
-      '
-  agent_access: 'GEO supplementary matrices + TCR tables via FTP. Automatable.
-
-    '
-  caveats: 'Smart-seq2; cell count approximate (confirm on series page). A companion 10x CRC dataset (GSE146771)
-    exists from the same lab — separate accession.
-
-    '
+    - presentation
+    why: CRC T-cell transcriptome and receptor reference for comparison with the lung and liver studies
+      from the same group. This cohort contributes to the integrated colorectal atlas.
+  agent_access: Read the public GEO SOFT record. The direct download selects the single-cell count file.
+    The complete supplement directory is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108989/suppl/
+    Check which receptor annotations accompany the expression files before joining.
+  caveats: Require a barcode match across matrices. The T-cell enrichment limits abundance estimates. GSE146771
+    is a separate series. Treat the atlas subset and this series as overlapping. The direct link covers
+    processed data. Raw read access and dataset-specific commercial reuse remain unverified.
+  last_updated: '2018'
 - id: gse156728-zheng-pancancer-tcells
   name: Zheng et al. 2021 — pan-cancer T-cell atlas (GSE156728)
   category: tcr-recognition
