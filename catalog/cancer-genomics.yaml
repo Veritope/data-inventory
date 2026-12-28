@@ -31164,3 +31164,1813 @@
   caveats: Spatial surgical pairs provide no acquired-resistance endpoint. Percent-positive staining differs from
     H-scores. Equal plotted counts at the two sites do not guarantee complete pairs. Some heatmap entries have no
     value on the expression scale.
+
+- id: li-ccrcc-pmc9839644-cohort-histopathology-s1
+  name: CPTAC clear cell renal cancer — Li et al. clinical and histopathological annotations, Table S1
+  category: cancer-genomics
+  species:
+  - human
+  description: Published workbook with cohort membership, morphology, necrosis, tumor cellularity and purity
+    estimates. Additional worksheets list subtype and histologic feature associations.
+  scale: 213 distinct case labels in the metadata table. Ten worksheets including the README.
+  size_bytes: 5331564
+  modalities:
+  - clinical-metadata
+  - histopathology
+  - proteomics
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9839644/
+  download_url: https://ars.els-cdn.com/content/image/1-s2.0-S1535610822005657-mmc2.xlsx
+  accessions:
+  - PMC9839644
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Li et al. and the Clinical Proteomic Tumor Analysis Consortium
+    key_refs:
+    - 10.1016/j.ccell.2022.12.001
+    - PMID:36563681
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether renal modification differences track histology or sample composition. The cohort labels
+      distinguish the discovery and expansion groups.
+  agent_access: Use the publisher spreadsheet for Table S1 and read the third row as the header in Meta_table.
+    Check CASE_ID uniqueness and Cohort_label within each assay. Verified SHA-256 3407c020b559dda3c4006c39cbb61188062244c65c6b6c8f3cf94fcfbe9bee39.
+  caveats: This resource annotates overlapping PDC studies including PDC000128 and PDC000412. Its case count
+    differs from the number of matched tissues with a given assay. Purity measures are estimates. Respect publication
+    terms, withdrawal notices and participant privacy. File-specific reuse rights are unverified.
+- id: pxd021275-crc-nglycan-study
+  name: PXD021275 — Stage II colorectal cancer tissue N-glycan imaging
+  category: cancer-genomics
+  species:
+  - human
+  description: This PRIDE project supplies MALDI imaging files and related outputs from the Leiden stage II
+    colorectal cancer glycome study. Its companion tandem-MS study is PXD021682.
+  scale: 44 PRIDE file records, 15 csv, 15 ibd, 14 imzML
+  modalities: &id001
+  - mass-spectrometry
+  - glycosylation
+  - glycomics
+  formats:
+  - imzml
+  - ibd
+  - csv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD021275
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021275
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - 10.1074/mcp.RA120.002215
+  accessions:
+  - PXD021275
+  relevance:
+    programs:
+    - design
+    why: Trace the human stage II imaging evidence behind histology-specific N-glycan comparisons.
+  agent_access: Use the project API and append /files?page=0&pageSize=1000. Advance page numbers until an empty
+    list, deduplicating file accessions. The service returned at most 100 results per page.
+  caveats: Combined with PXD021682 in the same publication. The file count differs between image formats. Check
+    pairing and article metadata before assuming a complete mapping to participants. Only public metadata and
+    file manifests were checked.
+  size_bytes: 138583166198
+- id: pxd021682-crc-nglycan-study
+  name: PXD021682 — Tandem mass spectrometry accompanying stage II CRC tissue N-glycan imaging
+  category: cancer-genomics
+  species:
+  - human
+  description: The project contains associated tandem-MS data from the Leiden stage II colorectal glycome study.
+    The publication connects these data with the imaging archive PXD021275.
+  scale: 113 PRIDE file records, 56 FID, 57 xml
+  modalities: *id001
+  formats:
+  - fid
+  - xml
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD021682
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021682
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - 10.1074/mcp.RA120.002215
+  accessions:
+  - PXD021682
+  relevance:
+    programs:
+    - design
+    why: Distinguish companion tandem measurements from assignments by the mass list alone.
+  agent_access: Use the project API and append /files?page=0&pageSize=1000. Advance page numbers until an empty
+    list, deduplicating file accessions. The service returned at most 100 results per page.
+  caveats: The archive does not provide independent replication of PXD021275. Its existence does not establish
+    fragmentation support for a particular glycan. Only public metadata and file manifests were checked.
+  size_bytes: 30064558
+- id: pxd050012-crc-nglycan-study
+  name: PXD050012 — SW480 and SW620 colorectal cancer cell proteomics archive
+  category: cancer-genomics
+  species:
+  - human
+  description: This project accompanies the published proteomic and N-glycan analysis in human SW480 and SW620
+    cell models. The archive contains raw and processed files with experimental-design metadata.
+  scale: 23 PRIDE file records, 2 pdf, 7 raw, 1 tsv, 13 txt
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  formats:
+  - raw
+  - text
+  - tsv
+  - pdf
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD050012
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD050012
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - 10.1021/acs.jproteome.3c00833
+  accessions:
+  - PXD050012
+  relevance:
+    programs:
+    - design
+    why: Identify the archive associated with an external core-fucosylation control study and distinguish it
+      from the published normalized glycan tables.
+  agent_access: Use the project API and append /files?page=0&pageSize=1000. Advance page numbers until an empty
+    list, deduplicating file accessions. The service returned at most 100 results per page.
+  caveats: The separate normalized N-glycan workbook is in the article supplement. Do not assume the PRIDE
+    raw files contain the same glycan readout. These cell lines are related. Only public metadata and file
+    manifests were checked.
+  size_bytes: 2358082601
+- id: pdc-li-ccrcc-36563681-genomic-transcriptomic
+  name: CPTAC clear cell renal cancer — Li et al. processed genomic and transcriptomic series
+  category: cancer-genomics
+  species:
+  - human
+  description: The study archive covers both the combined cohort and intratumor heterogeneity subsets. Files
+    include expression, miRNA, methylation, copy number, structural and somatic variation, fusions and a single-nucleus
+    RNA package.
+  scale: 27 data members after excluding the README, directory and system entries
+  size_bytes: 3559532700
+  modalities:
+  - transcriptomics
+  - somatic-variation
+  - copy-number
+  - methylation
+  - single-nucleus-rna-seq
+  formats:
+  - zip
+  - gzip
+  - tsv
+  - csv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000412
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000412%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000412
+  - PDC000411
+  - PDC000413
+  - PDC000414
+  - PDC000415
+  - 6a74dfa9-26f4-4289-84b4-3397bbd04bb5
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:36563681
+    - 10.1016/j.ccell.2022.12.001
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Sample labels support alignment of renal tissue context and protein measurements within a study.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000412. Select Supplementary_Processed_Genomic_Transcriptomic_Data_for_PMID-36563681.zip.
+    File 6a74dfa9-26f4-4289-84b4-3397bbd04bb5 with MD5 539a98c5dc013325bb414fd1a0fef628. Request signedUrl
+    at runtime and verify the file size and MD5. Only the ZIP directory and README were checked. Use actual
+    ZIP member names because some README filenames differ from the directory.
+  caveats: The combined release spans multiple study phases. Different aliquots and repeated regional samples
+    do not represent new patients. Underlying reads can require controlled access even when processed files
+    are public. No file-specific reuse license was verified. Review PDC terms before reuse.
+- id: pdc-ccrcc-metabolome-training-workbooks
+  name: CPTAC clear cell renal cancer — training metabolomics analysis and sample manifest
+  category: cancer-genomics
+  species:
+  - human
+  description: PDC links a metabolomics analysis workbook with a sample manifest for the training arm of the
+    clear cell renal cancer study. The two files are separate from its processed protein matrices.
+  scale: Two XLSX workbooks
+  size_bytes: 920678
+  modalities:
+  - metabolomics
+  - specimen-metadata
+  formats:
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000534
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000534%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000534
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:36563681
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The manifest can help distinguish metabolic assays and tissue subsets when comparing renal cancer
+      references.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000534.
+    Select JHU_PCC_Manifest_ccRCC_Samples_for_Metabolomics-batch_1_data.xlsx, Metabolomics Data Analysis 1st
+    batch.xlsx. Request signedUrl at runtime and verify the file size and MD5. These workbooks are in Supplementary
+    Data. The separate Publication Supplementary Material category serves the proteomics ZIP through PDC000412.
+  caveats: The training files are linked to PDC000411 as well. Check specimen overlaps with the DIA study before
+    pairing. Workbook contents were not used as a source of phosphosites. No file-specific reuse license was
+    verified. Review PDC terms before reuse.
+- id: pdc-ccrcc-metabolome-validation-workbooks
+  name: CPTAC clear cell renal cancer — validation metabolomics analysis and sample manifest
+  category: cancer-genomics
+  species:
+  - human
+  description: PDC links a metabolomics analysis workbook with a sample manifest for the validation arm of
+    the clear cell renal cancer study. The two files are separate from its processed protein matrices.
+  scale: Two XLSX workbooks
+  size_bytes: 1099195
+  modalities:
+  - metabolomics
+  - specimen-metadata
+  formats:
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000535
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000535%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000535
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:36563681
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The manifest can help distinguish metabolic assays and tissue subsets when comparing renal cancer
+      references.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000535.
+    Select JHU PCC Manifest_Kidney Samples for Metabolomics_3.29.2022.xlsx, Metabolomics Data Analysis - ccRCC
+    Validation.xlsx. Request signedUrl at runtime and verify the file size and MD5. These workbooks are in
+    Supplementary Data. The separate Publication Supplementary Material category serves the proteomics ZIP
+    through PDC000412.
+  caveats: Do not assume a shared row order with the training files. Check specimen overlaps with the DIA study
+    before pairing. Workbook contents were not used as a source of phosphosites. No file-specific reuse license
+    was verified. Review PDC terms before reuse.
+- id: pdc-clark-ccrcc-31675502-processed-discovery
+  name: CPTAC renal discovery — Clark et al. TMT protein, phosphoprotein and genomic archives
+  category: cancer-genomics
+  species:
+  - human
+  description: Five study-specific archives cover TMT proteomics and phosphoproteomics, methylation, transcript
+    abundance and copy number from whole-genome sequencing. These are publication-level products for the human
+    renal discovery series.
+  scale: 5 publication files
+  size_bytes: 8437368877
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - transcriptomics
+  - methylation
+  - copy-number
+  formats:
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000128
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000128%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000128
+  - PDC000127
+  - PDC000200
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:31675502
+    - 10.1016/j.cell.2019.10.007
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: These files help distinguish earlier discovery profiles from the subsequent DIA confirmatory study.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000128. Select CPTAC_CCRCC_Methylation.tar.gz, CPTAC_CCRCC_Transcriptome_rpkm.tar.gz, CPTAC_CCRCC_WGS_CNV.tar.gz,
+    Supplementary_Data_Phosphoproteome_TMT.tar.gz, Supplementary_Data_Proteome_TMT.tar.gz. Request signedUrl
+    at runtime and verify the file size and MD5. '
+  caveats: The archived products are linked across PDC000127, PDC000128 and PDC000200. Overlap with later releases
+    must be checked by participant and sample type. File metadata alone cannot establish that a particular
+    residue was quantified. No file-specific reuse license was verified. Review PDC terms before reuse.
+- id: pdc-non-ccrcc-38703764-workbooks-phospho-reports
+  name: CPTAC non-clear cell renal cancers — integrated workbooks and TMT phosphoproteome reports
+  category: cancer-genomics
+  species:
+  - human
+  description: The publication pairs three renal cancer workbooks covering proteins, phosphorylation and glycosylation
+    with two study archives of phosphoproteome and combined phospho-glyco reports.
+  scale: Three ZIP archives. Three XLSX workbooks, 30 phosphoproteome TSV files and 36 phospho-glyco TSV files
+    plus text and checksums.
+  size_bytes: 1826480721
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - glycoproteomics
+  formats:
+  - zip
+  - xlsx
+  - tsv
+  - txt
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000465
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000465%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000465
+  - PDC000464
+  - PDC000466
+  - 6a680c4e-cc67-442f-973f-bd334c7bb857
+  - 833970c6-1bb0-4dfe-9368-54d412a08a42
+  - 470e2d63-9a2a-4b29-b993-0b47edc52b05
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:38703764
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare histology and processing effects when interpreting kidney references for protein modification
+      studies.
+  agent_access: Query filesPerStudy for Publication Supplementary Material under PDC000465. Select nonCCRCC_processed_data.zip,
+    TMT_I_Reports_Phosphoproteome.zip, TMT_I_Reports_Phospho-glyco.zip. Request a new signedUrl per file. Verify
+    the byte count and MD5 against PDC. The archive directories were checked by byte ranges.
+  caveats: This series is separate from the clear cell renal cancer confirmatory DIA study. No analyte values
+    or row definitions were inspected. Verify patient, tissue, treatment and label alignment before pooling.
+    No file-specific reuse license was verified. Review PDC terms before reuse. The processed workbook archive
+    also appears under PDC000464 and PDC000466. Deduplicate identical files.
+- id: pdc-non-ccrcc-38703764-tmti-proteome
+  name: CPTAC non-clear cell renal cancer — TMT-Integrator proteome reports
+  category: cancer-genomics
+  species:
+  - human
+  description: Original study report files for the human renal proteome acquisition. The deposit includes tab-delimited
+    tables, a text file and checksums.
+  scale: 18 TSV reports plus text and checksum members
+  size_bytes: 2512928684
+  modalities:
+  - proteomics
+  formats:
+  - zip
+  - tsv
+  - txt
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000464
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000464%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000464
+  - 0891e807-eca0-474d-89f3-ff61013b62f9
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:38703764
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Analysis reports provide alternate evidence for tissue and modification specificity and help verify
+      study workbook processing.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000464. Select TMT_I_Reports_Proteome.zip. File 0891e807-eca0-474d-89f3-ff61013b62f9 with
+    MD5 1d2a23ebf107a644a998a5fa20073c71. Request signedUrl at runtime and verify the file size and MD5. Only
+    the archive directory was checked. Retain original identifiers and normalization labels.
+  caveats: These reports and the non-clear cell workbooks reuse the same study materials. A site label is insufficient
+    to infer localization, completeness or biological replication. No file-specific reuse license was verified.
+    Review PDC terms before reuse.
+- id: pdc-non-ccrcc-38703764-glyco-and-study-supplements
+  name: CPTAC non-clear cell renal cancers — TMT glycoproteome, supporting tables and methylation
+  category: cancer-genomics
+  species:
+  - human
+  description: The glycoproteome report archive is accompanied by a supporting workbook collection and methylation
+    package. These deposits share study material with the other non-clear cell renal cancer tables.
+  scale: Three ZIP archives, including 36 glycoproteome TSV reports and ten supporting spreadsheets
+  size_bytes: 1250234971
+  modalities:
+  - glycoproteomics
+  - methylation
+  - study-metadata
+  formats:
+  - zip
+  - tsv
+  - txt
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000466
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000466%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000466
+  - 10dce013-022d-4200-8c9c-0bb1379ab196
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:38703764
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Assess renal modification patterns, tissue context and the overlap of glycosylation and phosphorylation
+      studies.
+  agent_access: Query filesPerStudy for Publication Supplementary Material under PDC000466. Select TMT_I_Reports_Glycoproteome.zip,
+    Methylation.zip, supplementary_tables.zip. Request a new signedUrl per file. Verify the byte count and
+    MD5 against PDC. The archive directories were checked by byte ranges.
+  caveats: PDC000464, PDC000465 and PDC000466 use different file identifiers for byte-identical copies according
+    to MD5. Count each checksum once. No file-specific reuse license was verified. Review PDC terms before
+    reuse.
+- id: pdc-prospective-colon-pnnl-phosphoproteome-archives
+  name: CPTAC prospective colon cancer — PNNL phosphoproteome search, localization and variant reports
+  category: cancer-genomics
+  species:
+  - human
+  description: PNNL deposited MS-GF+ and MASIC results alongside variant phosphopeptide identifications and
+    localization scores. The AScore archive contains a job map, best and second site assignments and site-ion
+    counts.
+  scale: Four archives. The AScore table contains 2,542,089 rows from 132 mapped jobs across 22 plexes.
+  size_bytes: 6388035675
+  modalities:
+  - phosphoproteomics
+  - peptide-spectrum-matches
+  - site-localization
+  - variant-peptides
+  formats:
+  - tar
+  - gzip
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000117
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000117%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000117
+  - 8e94b17f-5069-4c25-9efd-dc35867433e4
+  - cc267d67-f458-4966-931d-cd2f2ee912dd
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:31031003
+    - 10.1016/j.cell.2019.03.030
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare alternate site calls and reporter quantification on the same colorectal spectra.
+  agent_access: Query filesPerStudy for Publication Supplementary Material under PDC000117. Select Supplementary_Data_Phosphoproteome_Ascore.tar.gz,
+    CPTAC_COprospective_Phosphoproteome_PNNL_MASIC.tar.gz, CPTAC_COprospective_Phosphoproteome_PNNL_MSGFPlus.tar.gz,
+    Supplementary_Data_TMT_VariantPhosphopeptideID.tar.gz. Request a new signedUrl per file. Verify the byte
+    count and MD5 against PDC. The AScore archive and both member digests were checked. Read the headers of
+    Concatenated_msgfplus_syn_ascore.txt and JobToDatasetMap.txt before joining.
+  caveats: The job table uses 01 as the two-digit run prefix for all 132 entries while the CDAP filenames use
+    plex numbers 01 through 22. Join the remaining exact dataset stem and scan, check unique peptide agreement,
+    and handle repeated rows. Single-STY scores of 1000 reflect a forced assignment. These are the same spectra
+    and patients as the raw study. The study contains mixed microsatellite status. No file-specific reuse license
+    was verified. Review PDC terms before reuse.
+- id: pdc-prospective-colon-pnnl-proteome-archives
+  name: CPTAC prospective colon cancer — PNNL proteome search and variant reports
+  category: cancer-genomics
+  species:
+  - human
+  description: The original PNNL proteome deposit includes public MASIC and MS-GF+ reports and TMT variant
+    peptide identifications. Samples overlap the prospective colon phosphoproteome series.
+  scale: Three proteome report archives
+  size_bytes: 10506444226
+  modalities:
+  - proteomics
+  - peptide-spectrum-matches
+  - variant-peptides
+  formats:
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000116
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000116%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000116
+  - 0e91937a-e09e-4c60-b306-e8d3ae7469a4
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:31031003
+    - 10.1016/j.cell.2019.03.030
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check global protein measurements, peptide matches and variant alternatives for colorectal protein
+      modification analyses.
+  agent_access: Query filesPerStudy for Publication Supplementary Material under PDC000116. Select CPTAC_COprospective_Proteome_PNNL_MASIC.tar.gz,
+    CPTAC_COprospective_Proteome_PNNL_MSGFPlus.tar.gz, Supplementary_Data_TMT_VariantPeptideID.tar.gz. Request
+    a new signedUrl per file. Verify the byte count and MD5 against PDC.
+  caveats: These files share participants and channels with the companion PNNL layer. They do not constitute
+    independent confirmation. Reconcile job identifiers and verify scan, sequence and channel labels before
+    comparing measurements. No file-specific reuse license was verified. Review PDC terms before reuse.
+- id: pdc-prospective-colon-label-free-search-archives
+  name: CPTAC prospective colon cancer — label-free variant reports, custom sequences and sample searches
+  category: cancer-genomics
+  species:
+  - human
+  description: The publication deposit links label-free variant peptide identifications, a custom RefSeq archive
+    and two sample-specific protein identification archives labelled CPTAC and TCGA.
+  scale: Four archives covering variant peptide calls, custom sequences and sample-specific identifications
+  size_bytes: 22761160577
+  modalities:
+  - proteomics
+  - variant-peptides
+  - sequence-database
+  - protein-identification
+  formats:
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000109
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000109%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000109
+  - 9bce57df-1e97-4291-bf53-4b7018f49072
+  - PDC000116
+  - PDC000117
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:31031003
+    - 10.1016/j.cell.2019.03.030
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check whether alternate sequence databases or sample sources change peptide assignments.
+  agent_access: Query filesPerStudy for Publication Supplementary Material under PDC000109. Select Supplementary_Data_Label_Free_VariantPeptideID.tar.gz,
+    Supplementary_Data_CPTAC_Sample_ProteinID.tar.gz, Supplementary_Data_Custom_RefSeq_Protein_Database.tar.gz,
+    Supplementary_Data_TCGA_Sample_ProteinID.tar.gz. Request a new signedUrl per file. Verify the byte count
+    and MD5 against PDC.
+  caveats: The two sample groups use different source material. The three archives have identical file IDs
+    across PDC000109, PDC000116 and PDC000117. These references are specific to the colon study. No file-specific
+    reuse license was verified. Review PDC terms before reuse. A variant identification alone cannot establish
+    specificity or presentation.
+- id: pdc-tcga-colorectal-vanderbilt-search-archives
+  name: TCGA colorectal cancer — Vanderbilt search results, reference sequences and genomic mappings
+  category: cancer-genomics
+  species:
+  - human
+  description: Two publications share this colorectal mass spectrometry series. The authors provide standard
+    and custom searches, code, identification databases, a normal epithelial pepXML archive and a proBAM genome-mapping
+    archive.
+  scale: 14 publication files across two articles
+  size_bytes: 113482377377
+  modalities:
+  - proteomics
+  - peptide-spectrum-matches
+  - sequence-database
+  - genome-mapping
+  formats:
+  - zip
+  - idpdb
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000111
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000111%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000111
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:26110064
+    - PMID:25043054
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check the reference sequences, peptide assignments, and normal comparisons used in early colorectal
+      proteogenomics.
+  agent_access: Query filesPerStudy for Publication Supplementary Material under PDC000111. Select RefSeqDatabases.zip,
+    SDATA-14-00183_Software_and_Code.zip, TCGA_Custom_pepXML.zip, TCGA_colon_idpdatabasefiles.zip, TCGA_colon_searchfiles.zip,
+    VU_CompRef.idpDB, VU_N95_MM.idpDB, VU_N95_MSGF.idpDB, VU_N95_PP.idpDB, VU_Normal_Epithelium_pepXML.zip,
+    TCGA_Colorectal_Cancer_proBAM_PSM_genome_mapping_files.tar.gz, TCGA_VU_N95-Normal_VU_N60.idpDB, TCGA_VU_N95.idpDB,
+    TCGA_VU_N95_Custom.idpDB. Request a new signedUrl per file. Verify the byte count and MD5 against PDC.
+  caveats: The companion publication for PMID 25043054 reuses this study. The archive names do not establish
+    paired patients or phosphorylation status. Reconcile normal samples with PDC000278 before claiming independence.
+    No file-specific reuse license was verified. Review PDC terms before reuse. The N95 and N60 labels alone
+    do not establish paired observations.
+- id: pdc-lung-squamous-34358469-study-reports
+  name: CPTAC lung squamous cell carcinoma — Satpathy et al. study files and ubiquitylome
+  category: cancer-genomics
+  species:
+  - human
+  description: PDC links the lung squamous cell carcinoma discovery report archive and Spectrum Mill ubiquitylome
+    results to four assay arms. These are publication supplements to a human non-small cell lung tumor study.
+  scale: 2 publication files
+  size_bytes: 214505378
+  modalities:
+  - proteomics
+  - ubiquitylomics
+  formats:
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000232
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000232%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000232
+  - PDC000233
+  - PDC000234
+  - PDC000237
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:34358469
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Squamous lung cancer provides a histology comparator for evaluating lung tissue specificity.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000232. Select Satpathy_Supplementary_Data.tar.gz, SpectrumMill_Results_Ubiquitylome.tar.gz.
+    Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: LSCC denotes lung squamous cell carcinoma in this study. Avoid inferring small cell lung cancer
+    measurements from this abbreviation. The four study links reuse the same two archives. No file-specific
+    reuse license was verified. Review PDC terms before reuse.
+- id: pdc-alternate-ccrcc-dia-peptide-protein-reports
+  name: CPTAC clear cell renal cancer — confirmatory DIA peptide and protein reports
+  category: cancer-genomics
+  species:
+  - human
+  description: Two public 2020 DIA reports provide a distinct processing product of the clear cell renal cancer
+    confirmation acquisition. The peptide header includes PG.ProteinAccessions, PG.Genes and PEP.StrippedSequence.
+    The protein report includes EG.ModifiedSequence and EG.IntModifiedPeptide.
+  scale: 2 distinct reports or archives across 1 PDC study identifiers
+  size_bytes: 1559666713
+  modalities:
+  - proteomics
+  - peptide-identification
+  formats:
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000411
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000411%22%2Cdata_category%3A%22Alternate+Processing+Pipeline%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000411
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:36563681
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Sequence and accession fields provide a way to audit protein identity independently of later publication
+      rollups.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Study PDC000411. Deduplicate by file_id and retrieve signedUrl at runtime. Check file_size and md5sum before
+    use. Only first lines were inspected by byte range. The files are labelled 20200731_181609_ccRCC_confirmatory_DIA-20200727_Report-peptide.tsv
+    and 20200731_180825_ccRCC_confirmatory_DIA-20200727_Report-protein.tsv.
+  caveats: Headers have 602 and 1001 fields respectively. Repeated measures and descriptor fields cannot be
+    counted as patients. These reports do not supply the matching confirmatory DIA phosphosite matrix. Use
+    the separate publication ZIP for site and global DIA values. No file-specific reuse license was verified.
+    Check PDC terms.
+- id: pdc-alternate-ccrcc-ith-dia-reports
+  name: CPTAC clear cell renal cancer — intratumor heterogeneity DIA sequence reports
+  category: cancer-genomics
+  species:
+  - human
+  description: Two DIA reports provide peptide and protein information for the multiregion clear cell renal
+    tissue series. Headers contain stripped sequence or modified peptide fields with protein accession and
+    gene annotations.
+  scale: 2 distinct reports or archives across 1 PDC study identifiers
+  size_bytes: 698061314
+  modalities:
+  - proteomics
+  - peptide-identification
+  formats:
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000414
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000414%22%2Cdata_category%3A%22Alternate+Processing+Pipeline%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000414
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:36563681
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Multiregion report headers support reconciliation of repeated specimens before evaluating spatial
+      variation.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Study PDC000414. Deduplicate by file_id and retrieve signedUrl at runtime. Check file_size and md5sum before
+    use. Only headers were inspected. The 20200721 reports have 281 peptide report fields and 466 protein report
+    fields.
+  caveats: Tissue regions can share patients. Do not transfer sample ordering from the confirmatory primary
+    DIA study. These two files describe the global proteome. No file-specific reuse license was verified. Check
+    PDC terms.
+- id: pdc-alternate-ccrcc-discovery-glyco-report-pair
+  name: CPTAC renal discovery — TMT intact glycopeptide abundance tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Two text reports cover intact glycopeptide abundance in the human renal discovery study. One
+    carries a 50 percent quantification and imputation label. The other header includes stripped sequence and
+    glycosite fields.
+  scale: 2 distinct reports or archives across 1 PDC study identifiers
+  size_bytes: 85968817
+  modalities:
+  - proteomics
+  - glycoproteomics
+  formats:
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000471
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000471%22%2Cdata_category%3A%22Alternate+Processing+Pipeline%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000471
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:37074911
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: These complementary files support auditing of observed versus imputed site evidence.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Study PDC000471. Deduplicate by file_id and retrieve signedUrl at runtime. Check file_size and md5sum before
+    use. Header counts were 197 and 212 fields. Select the file with the appropriate missing-data treatment.
+  caveats: The reports share underlying acquisitions. Glycosylation, phosphorylation and HLA presentation must
+    be evaluated separately. Only first lines were inspected. No file-specific reuse license was verified.
+    Check PDC terms.
+- id: pdc-alternate-ovarian-ffpe-frozen-ptrc
+  name: PTRC high-grade serous ovarian cancer — paired assay files across FFPE and frozen series
+  category: cancer-genomics
+  species:
+  - human
+  description: Three matched assay pairs span FFPE discovery, FFPE validation and frozen validation. Each pair
+    has global protein abundance plus files named for single-site and multisite phosphoproteome measurements.
+  scale: 9 distinct reports or archives across 6 PDC study identifiers
+  size_bytes: 125319160
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  formats:
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000357
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28data_category%3A%22Alternate+Processing+Pipeline%22%29%7Bpdc_study_id+file_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000357
+  - PDC000358
+  - PDC000359
+  - PDC000360
+  - PDC000361
+  - PDC000362
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:37541199
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: These reports can test whether sample preservation and site grouping change apparent assay coverage.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Filter pdc_study_id to PDC000357, PDC000358, PDC000359, PDC000360, PDC000361, PDC000362. Deduplicate by
+    file_id and retrieve signedUrl at runtime. Check file_size and md5sum before use.
+  caveats: Validation labels alone do not establish patient independence. Preserve the FD, FP and FZ bridge
+    designs and check participant overlap. Only file metadata were inspected. No file-specific reuse license
+    was verified. Check PDC terms.
+- id: pdc-alternate-ucec-pnnl-original-search-reports
+  name: CPTAC endometrial cancer — MS-GF+, MASIC and accompanying report files
+  category: cancer-genomics
+  species:
+  - human
+  description: The discovery study provides three archives each for global proteome, phosphoproteome and acetylome
+    measurements. The alternate products include MS-GF+ identifications, MASIC and parameter files.
+  scale: 9 distinct reports or archives across 3 PDC study identifiers
+  size_bytes: 15512274843
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - acetylomics
+  formats:
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000125
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28data_category%3A%22Alternate+Processing+Pipeline%22%29%7Bpdc_study_id+file_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000125
+  - PDC000126
+  - PDC000226
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:32059776
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Separate pipeline products allow peptide identity and normalization audits in a second human epithelial
+      cancer type.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Filter pdc_study_id to PDC000125, PDC000126, PDC000226. Deduplicate by file_id and retrieve signedUrl at
+    runtime. Check file_size and md5sum before use.
+  caveats: Alternate processing and CDAP tables reuse acquisitions. Do not count them as separate clinical
+    validation cohorts. Only archive descriptors were inspected. No file-specific reuse license was verified.
+    Check PDC terms.
+- id: pdc-alternate-pediatric-brain-pilot-multiomics
+  name: Pediatric brain cancer pilot — matched proteome, phosphoproteome and supporting archives
+  category: cancer-genomics
+  species:
+  - human
+  description: The study links two distinct Michigan PSM archives with shared proteogenomic study analyses,
+    genomic data, TMT data and MRM data. Six unique files are linked from two human study arms.
+  scale: 6 distinct reports or archives across 2 PDC study identifiers
+  size_bytes: 643896723
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - peptide-spectrum-matches
+  - genomics
+  formats:
+  - tar
+  - gzip
+  - zip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000176
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28data_category%3A%22Alternate+Processing+Pipeline%22%29%7Bpdc_study_id+file_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000176
+  - PDC000180
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:33242424
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: These report files can benchmark concordance of alternate peptide identification and independent measurement
+      methods.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Filter pdc_study_id to PDC000176, PDC000180. Deduplicate by file_id and retrieve signedUrl at runtime.
+    Check file_size and md5sum before use.
+  caveats: Four file IDs recur under both study arms. Respect pediatric data-use restrictions. Underlying sequence
+    data may require authorization. Only metadata were inspected. No file-specific reuse license was verified.
+    Check PDC terms.
+- id: pdc-alternate-pdac-serum-proteins
+  name: CPTAC pancreatic ductal adenocarcinoma — paired serum protein and glycoprotein archives
+  category: cancer-genomics
+  species:
+  - human
+  description: Two alternate pipeline archives are labelled for global and glycoprotein serum measurements
+    in pancreatic ductal adenocarcinoma. Both are linked to the same publication.
+  scale: 2 distinct reports or archives across 2 PDC study identifiers
+  size_bytes: 1041931
+  modalities:
+  - proteomics
+  - glycoproteomics
+  - serum
+  formats:
+  - zip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000526
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28data_category%3A%22Alternate+Processing+Pipeline%22%29%7Bpdc_study_id+file_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000526
+  - PDC000527
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:38029961
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The study allows assay-level investigation of circulating protein and glycopeptide detectability.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Filter pdc_study_id to PDC000526, PDC000527. Deduplicate by file_id and retrieve signedUrl at runtime.
+    Check file_size and md5sum before use.
+  caveats: Serum does not determine tissue origin or membrane exposure. Match specimen types and actual patient
+    identifiers before pairing. Only archive metadata were inspected. No file-specific reuse license was verified.
+    Check PDC terms.
+- id: pdc-alternate-ptrc-melanoma-tmt-peptide-protein
+  name: PTRC melanoma — TMT peptide and protein reports for discovery and two validation arms
+  category: cancer-genomics
+  species:
+  - human
+  description: Each of the human melanoma discovery and two validation arms has four reports. The files distinguish
+    abundance and ratio products at peptide and protein levels.
+  scale: 12 distinct reports or archives across 3 PDC study identifiers
+  size_bytes: 2521689817
+  modalities:
+  - proteomics
+  - peptide-quantification
+  formats:
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000715
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28data_category%3A%22Alternate+Processing+Pipeline%22%29%7Bpdc_study_id+file_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000715
+  - PDC000716
+  - PDC000717
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:43043383
+    - PMID:43043388
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The discovery and validation labels help organize assay portability and tumor tissue specificity checks.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Filter pdc_study_id to PDC000715, PDC000716, PDC000717. Deduplicate by file_id and retrieve signedUrl at
+    runtime. Check file_size and md5sum before use.
+  caveats: Each arm reuses its spectra across report versions. Confirm actual participant independence, tissue
+    type and reporter design before external testing. Only metadata were inspected. No file-specific reuse
+    license was verified. Check PDC terms.
+- id: pdc-gbm-38981438-processed-reports
+  name: CPTAC high-grade glioma — processed proteomics publication archive
+  category: cancer-genomics
+  species:
+  - human
+  description: One ZIP linked across the high-grade glioma confirmation arms contains eight compressed data
+    files and a README. Two paths in the archive are labelled for phosphoproteome data.
+  scale: 1 distinct publication file
+  size_bytes: 215318942
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  formats:
+  - zip
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000446
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000446%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000446
+  - PDC000447
+  - PDC000448
+  - PDC000449
+  - PDC000450
+  - PDC000451
+  - PDC000454
+  - PDC000546
+  - PDC000547
+  - 3598aa2a-ac1a-437c-980b-0503317c3624
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:38981438
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Modification and protein series can be used for tissue-specificity and assay coverage comparisons.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000446. Select Supplementary_Processed_Proteomic_Data_for_PMID-38981438.zip. File 3598aa2a-ac1a-437c-980b-0503317c3624
+    with MD5 7535ef9e1d4fc84277b7a3c79ab4a624. Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: The nine study labels include multiple measurements and reference materials. They do not define
+    nine independent patient cohorts. Only archive metadata were inspected. No file-specific reuse license
+    was verified. Review PDC terms before reuse.
+- id: pdc-gbm-33577785-published-multiomics
+  name: CPTAC glioblastoma discovery — study analyses, metadata and molecular measurements
+  category: cancer-genomics
+  species:
+  - human
+  description: The publication links ten archives spanning proteomics, RNA, methylation, single-nucleus and
+    circular RNA labels, lipidomics, metabolomics and clinical subtype annotations. The files are associated
+    with multiple arms of the human glioblastoma study.
+  scale: 10 distinct publication files
+  size_bytes: 60226136076
+  modalities:
+  - proteomics
+  - transcriptomics
+  - metabolomics
+  - lipidomics
+  - methylation
+  formats:
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000204
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000204%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000204
+  - PDC000203
+  - PDC000205
+  - PDC000206
+  - PDC000245
+  - PDC000246
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:33577785
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The source reports support assay and tissue reconciliation for comparisons of tumor protein and RNA
+      signals.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000204. Select Circular_RNA.tar.gz, Clinical_Data_Subtypes.tar.gz, DNA_Methylation.tar.gz,
+    GBM_Metadata_CancerCell2021.tar.gz, Gene_Expression_RNA.tar.gz, Lipidome.tar.gz, Metabolome.tar.gz, Proteome.tar.gz,
+    miRNA.tar.gz, snRNA.tar.gz. Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: Use specimen and regional identifiers to distinguish repeated measures. Assay-specific sample counts
+    can differ. These files can overlap subsequent pan-cancer collections. No file-specific reuse license was
+    verified. Review PDC terms before reuse.
+- id: pdc-pdac-34534465-linkedomics-archive
+  name: CPTAC pancreatic ductal adenocarcinoma — publication LinkedOmics archive
+  category: cancer-genomics
+  species:
+  - human
+  description: The pancreatic ductal adenocarcinoma study supplies an article-level LinkedOmics data archive
+    in PDC. The same archive identifier recurs across its linked assay arms.
+  scale: 1 distinct publication file
+  size_bytes: 196042464
+  modalities:
+  - proteogenomics
+  formats:
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000270
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000270%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000270
+  - PDC000271
+  - PDC000272
+  - PDC000341
+  - 35087c43-b30e-40a4-9c15-af40a5053a0d
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:34534465
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The archive identifies a publication-specific distribution of pancreatic cancer measurements to compare
+      with later harmonization.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000270. Select PDAC_LinkedOmics_Data.tar.gz. File 35087c43-b30e-40a4-9c15-af40a5053a0d with
+    MD5 4be6e0a76498119a63b68f375c465c39. Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: Identify actual matrix units, site resolution and common cases before comparing measurements. The
+    file listing alone does not identify the completeness of a given analyte. No file-specific reuse license
+    was verified. Review PDC terms before reuse.
+- id: pdc-breast-33212010-gct-v54
+  name: CPTAC breast cancer — S060 publication GCT data freeze v5.4
+  category: cancer-genomics
+  species:
+  - human
+  description: The breast tumor study deposited a versioned archive of GCT files. This version of the study
+    data can be retrieved by file identifier across several PDC assay records.
+  scale: 1 distinct publication file
+  size_bytes: 34878978
+  modalities:
+  - proteogenomics
+  formats:
+  - tar
+  - gzip
+  - gct
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000120
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000120%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000120
+  - PDC000121
+  - PDC000239
+  - PDC000240
+  - PDC000242
+  - PDC000244
+  - 7e5f1909-9928-48a7-9bef-8541913830de
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:33212010
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: A versioned publication freeze can help reconstruct the analysis denominator and distinguish processing
+      changes from patient replication.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000120. Select S060_Breast_Cancer_data_freeze_GCTfiles_v5.4-public.tar.gz. File 7e5f1909-9928-48a7-9bef-8541913830de
+    with MD5 1f108a42725a0b107e6f34e3d4d60c43. Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: Read the embedded sample annotations and gene or site identifiers before comparing modalities. The
+    study labels share a single archive. No file-specific reuse license was verified. Review PDC terms before
+    reuse.
+- id: pdc-ovarian-27372738-idpicker
+  name: TCGA ovarian cancer — combined PNNL and JHU IDPicker workbook
+  category: cancer-genomics
+  species:
+  - human
+  description: The high-grade serous ovarian cancer study links a single IDPicker proteome workbook across
+    two PDC arms. The file name associates both PNNL and Johns Hopkins measurements.
+  scale: 1 distinct publication file
+  size_bytes: 41932399
+  modalities:
+  - proteomics
+  - protein-identification
+  formats:
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000113
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000113%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000113
+  - PDC000114
+  - 2e6cdebb-09db-49de-9f6d-67f5c6d35042
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:27372738
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The workbook offers an original identification source for checking consistency of peptide or protein
+      calls across sites.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000113. Select IDPicker_Proteome_PNNL_JHU.xlsx. File 2e6cdebb-09db-49de-9f6d-67f5c6d35042
+    with MD5 b9fead11c5ba47fb7f79698f3932dd9b. Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: Laboratory labels do not imply disjoint patients or platforms. Verify column definitions in the
+    primary workbook before using identification counts. No file-specific reuse license was verified. Review
+    PDC terms before reuse.
+- id: pdc-breast-27251275-original-reports
+  name: TCGA breast cancer — search, phosphoprotein and copy number study products
+  category: cancer-genomics
+  species:
+  - human
+  description: Six study archives include a P3 phosphoproteome release, copy number alterations, Spectrum Mill
+    peptide spectrum match results and TMT10 products with PI3K or TP53 labels. These files are publication-specific
+    products linked to the breast cancer study.
+  scale: 6 distinct publication files
+  size_bytes: 43300685860
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - copy-number
+  - protein-identification
+  formats:
+  - tar
+  - gzip
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000173
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000173%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000173
+  - PDC000174
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:27251275
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The search files can help distinguish original peptide and site calls from later reprocessed cancer
+      data.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000173. Select Supplementary_Data_Copy_Number_Alterations.tar.gz, Supplementary_Data_H20150303_FM-SF_TMT10_Xman_PI3K_pSTY.tar.gz,
+    Supplementary_Data_H20150303_FM-SF_TMT10_Xman_TP53_pSTY.tar.gz, Supplementary_Data_PI3K_TP53_TMT10_results.tar.gz,
+    Supplementary_Data_Phosphoproteome_P3.tar.gz, Supplementary_Data_Proteome_Peptide_Spectrum_Match_results_SpectrumMill.tar.gz.
+    Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: Separate clinical and experimental material before evaluating tissue prevalence. Verify study membership
+    and acquisition labels. The largest search archives are tens of gigabytes. No file-specific reuse license
+    was verified. Review PDC terms before reuse.
+- id: pdc-skcm-20260902-published-multiomics
+  name: CPTAC melanoma — processed multiomics archive dated 20260902
+  category: cancer-genomics
+  species:
+  - human
+  description: A single ZIP links 17 human melanoma assay arms including discovery HLA-I immunopeptidomics
+    and spatial proteomics. Its directory includes the Immunoproteomics total peptide workbook and nine phospho-labelled
+    entries. The scientific report metadata link two related melanoma papers.
+  scale: 1 distinct publication file
+  size_bytes: 1038219071
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - immunopeptidomics
+  - transcriptomics
+  formats:
+  - zip
+  - csv
+  - tsv
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000729
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000729%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000729
+  - PDC000730
+  - PDC000731
+  - PDC000732
+  - PDC000733
+  - PDC000734
+  - PDC000735
+  - PDC000736
+  - PDC000737
+  - PDC000738
+  - PDC000739
+  - PDC000740
+  - PDC000741
+  - PDC000742
+  - PDC000743
+  - PDC000749
+  - PDC000750
+  - d4659d00-ae1d-11f1-b328-0a200668d9ef
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:43043388
+    - PMID:43043383
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The directory supports locating the peptide workbook and matching processed tumor assays before requesting
+      raw spectra.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000729. Select CPTAC_Melanoma_MultiOmics_Processed_Data_20260902.zip. File d4659d00-ae1d-11f1-b328-0a200668d9ef
+    with MD5 f8df4feda46736130caab4001dd1c09c. Request signedUrl at runtime and verify the file size and MD5.
+    The ZIP directory was verified by small HTTP byte ranges. The workbook and matrix rows were not inspected.
+  caveats: The directory has 88 files excluding system metadata. Check the workbook contents, modification
+    search space, spectrum quality and sample linkage before making peptide or HLA claims. The PDC arms point
+    to the same archive. No file-specific reuse license was verified. Review PDC terms before reuse.
+- id: pdc-ptrc-melanoma-supplementary-archives
+  name: PTRC melanoma — publication tables and supporting annotations
+  category: cancer-genomics
+  species:
+  - human
+  description: A joint ZIP supplements discovery and two validation studies. Directory inspection identified
+    eight CSVs, two BED files, a TSV and a document.
+  scale: 1 distinct publication file
+  size_bytes: 43185914
+  modalities:
+  - proteogenomics
+  - genomic-annotation
+  formats:
+  - zip
+  - csv
+  - tsv
+  - bed
+  - docx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000715
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000715%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000715
+  - PDC000716
+  - PDC000717
+  - c7f38b4c-0e47-4008-841a-a9cb0d9b599e
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:43043383
+    - PMID:43043388
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The public files can help align study-level annotations and independently processed TMT products.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000715. Select PTRC_Melanoma_Supplementary_Files.zip. File c7f38b4c-0e47-4008-841a-a9cb0d9b599e
+    with MD5 e30ba7c9b5203cc6d775a95a8f06c93c. Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: Multiple study labels refer to the same supplementary file. Compare specimen identifiers and distinguish
+    validation arms before testing a signal. File contents were not used as measurements. No file-specific
+    reuse license was verified. Review PDC terms before reuse.
+- id: pdc-hope-aya-gbm-may2026-supplements
+  name: HOPE-AYA glioblastoma — public processed study package
+  category: cancer-genomics
+  species:
+  - human
+  description: The study arms link the same ZIP labelled updated 05032026. The public directory includes thirteen
+    tabular text products, a spreadsheet and study documentation associated with the glioblastoma project.
+  scale: 1 distinct publication file
+  size_bytes: 241823432
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - glycoproteomics
+  formats:
+  - zip
+  - tsv
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000495
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000495%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000495
+  - PDC000496
+  - PDC000497
+  - PDC000498
+  - PDC000499
+  - f3cb1a4c-4ea0-4069-a5e8-b5e6948c1146
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PDC000495
+    - PDC000496
+    - PDC000497
+    - PDC000498
+    - PDC000499
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: These products provide an assay and age-context comparator when evaluating whether a tissue protein
+      signal is widespread.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000495. Select HOPE_AYA_supplementary_files_updated_05032026.zip. File f3cb1a4c-4ea0-4069-a5e8-b5e6948c1146
+    with MD5 dca9897adfa9748c1c07676b16fc44aa. Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: Do not extrapolate clinical prevalence across age groups. Repeated acquisition and reference arms
+    reuse biological material. Study-level links lack a complete citation in the PDC publication response.
+    No file-specific reuse license was verified. Review PDC terms before reuse.
+- id: zenodo-8394329-cptac-python-processed-release
+  name: CPTAC Python package — versioned multi-cancer data deposit 8394329
+  category: cancer-genomics
+  species:
+  - human
+  description: A versioned public Zenodo record of 247 files for the cptac Python package. It includes center-specific
+    harmonizations and aliquot mappings. Kidney protein and phosphoprotein files include BCM tumor and normal
+    tables and Michigan reports.
+  scale: 247 files in the versioned deposit
+  size_bytes: 3179220885
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - proteogenomics
+  formats:
+  - gzip
+  - txt
+  - csv
+  - xlsx
+  landing_url: https://zenodo.org/records/8394329
+  api: https://zenodo.org/api/records/8394329
+  accessions:
+  - 10.5281/zenodo.8394329
+  - 10.5281/zenodo.7897498
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: CPTAC Python package data deposit on Zenodo
+    key_refs:
+    - 10.5281/zenodo.8394329
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Center-specific data versions permit checks of shared patients and alternate processing before claiming
+      confirmation.
+  agent_access: Use the files array, versioned content links and per-file checksums. On 2026-12-28 six renal
+    protein and phosphoprotein first lines and the aliquot mapping were examined. The concept DOI also has
+    later releases with a different file list.
+  caveats: The record is titled CPTAC - first test. Use precise version 8394329. The renal case headers examined
+    here overlap discovery and yielded zero new confirmatory pairs. No outcome values were inspected. Check
+    the underlying study terms separately from the Zenodo license.
+- id: pdc-pancancer-harmonized-multicenter-reports
+  name: PDC pan-cancer — multicenter processed reports and common metadata
+  category: cancer-genomics
+  species:
+  - human
+  description: The public PDC pan-cancer inventory lists 30 downloadable reports and archives. Four phosphoproteome
+    and four proteome products are distinguished by processing center or reference build. The series also links
+    RNA, methylation, genetic variation and other protein modification layers.
+  scale: 30 distinct file identifiers spanning 11 cohort labels in aggregate
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - acetylomics
+  - glycoproteomics
+  - genomics
+  - transcriptomics
+  formats:
+  - zip
+  - gzip
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/pancancer
+  api: https://pdc.cancer.gov/graphql?query=%7BgetAllUIPancancerFiles%7Bfile_id+file_name+data_category+description+downloadable+characterization+cohorts+related_publications+related_studies%7D%7D
+  accessions:
+  - PDC:0116b655-2b6a-4d18-a379-98d19be22f89
+  - PDC:06d29d79-6b87-41ab-9e7c-6e3da1ba9ca9
+  - PDC:08bb755a-23a1-4440-8b8e-2e448cfb33e2
+  - PDC:6ec28664-51e1-4342-8cef-5ae141da8927
+  - PDC:76378111-b53d-4435-9463-e5c416b9de5e
+  - PDC:efb76124-1695-4f86-8a47-075bd0bef9dd
+  - PDC:f0c1a635-fedc-4cf2-996e-da8d027b15ee
+  - PDC:fc771375-c1d2-4533-86c8-3a617f21d331
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and CPTAC
+    verified_on: '2026-12-28'
+    key_refs:
+    - PDC:0116b655-2b6a-4d18-a379-98d19be22f89
+    - PDC:06d29d79-6b87-41ab-9e7c-6e3da1ba9ca9
+    - PDC:08bb755a-23a1-4440-8b8e-2e448cfb33e2
+    - PDC:6ec28664-51e1-4342-8cef-5ae141da8927
+  relevance:
+    programs:
+    - presentation
+    why: The inventory identifies center-specific alternatives for comparing protein and modification measurements
+      across human cancers.
+  agent_access: The public getAllUIPancancerFiles query on 2026-12-28 named each product and listed its file
+    identifier, cohorts and downloadability. The four phosphoproteome reports include two Michigan products
+    plus Broad and BCM.
+  caveats: Repeated harmonizations of a cohort are technical reanalyses. Version, identifier, units, sample
+    overlap and site aggregation must be checked separately for each report. No file-specific reuse license
+    was verified. Review PDC terms.
+- id: pdc-supp-aml-metabolome
+  name: CPTAC acute myeloid leukemia — study metabolome table
+  category: cancer-genomics
+  species:
+  - human
+  description: The public PDC metabolome supplement contains a CSV table for the acute myeloid leukemia study.
+    It complements the lipid and protein arms linked to the same study.
+  scale: 1 distinct file
+  size_bytes: 3835468
+  modalities:
+  - metabolomics
+  formats:
+  - csv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000561
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000561%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000561
+  - 0286f9e2-69bc-11f1-b328-0a200668d9ef
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:42286338
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Metabolic assay metadata can aid tissue-context checks against hematopoietic samples.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000561.
+    Select cptac.metabo.table.csv. File 0286f9e2-69bc-11f1-b328-0a200668d9ef with MD5 3f51f1f144b3ec8672a65bd84c738ab9.
+    Request signedUrl at runtime and verify the file size and MD5. Only the original file labels, sizes, checksums
+    and public link availability were checked.
+  caveats: Reconcile sample labels before matching modalities. A metabolite measurement does not determine
+    protein abundance or peptide presentation. No file-specific reuse license was verified. Review PDC terms
+    before reuse.
+- id: pdc-supp-aml-lipidome
+  name: CPTAC acute myeloid leukemia — lipidomics table
+  category: cancer-genomics
+  species:
+  - human
+  description: The acute myeloid leukemia study deposited a CSV linked to its lipidomics arm. The PDC catalogue
+    distinguishes the lipidomics product from the metabolome table.
+  scale: 1 distinct file
+  size_bytes: 2329437
+  modalities:
+  - lipidomics
+  formats:
+  - csv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000562
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000562%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000562
+  - 028f16ad-69bc-11f1-b328-0a200668d9ef
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:42286338
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: This assay can contextualize RNA and protein observations in hematopoietic tumor samples.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000562.
+    Select cptac.lipidomics.table.csv. File 028f16ad-69bc-11f1-b328-0a200668d9ef with MD5 baae99c355f526150b2ebbcbc566775e.
+    Request signedUrl at runtime and verify the file size and MD5. Only the original file labels, sizes, checksums
+    and public link availability were checked.
+  caveats: Check normalization and sample overlap against the clinical and proteomic arms. The supplementary
+    table does not establish a peptide observation. No file-specific reuse license was verified. Review PDC
+    terms before reuse.
+- id: pdc-supp-skcm-spatial-proteome
+  name: CPTAC spatial melanoma proteome — PNNL peptide precursor and protein matrices
+  category: cancer-genomics
+  species:
+  - human
+  description: The melanoma spatial study links four workbooks containing a precursor matrix, protein matrix,
+    sample mapping file and dataset list. PNNL filenames identify a ten-case series.
+  scale: 4 distinct files
+  size_bytes: 122671145
+  modalities:
+  - spatial-proteomics
+  - peptide-quantification
+  formats:
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000750
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000750%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000750
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:43043383
+    - PMID:43043388
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The paired precursor and protein files support cross-checking whether regional tissue composition
+      can account for a bulk tumor protein difference.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000750.
+    Select SKCMSP_SP_10Cases_Dataset_List_PNNL_01292026.xlsx, SKCMSP_SP_10Cases_PeptidePrecursorsMatrix_PNNL_01292026.xlsx,
+    SKCMSP_SP_10Cases_ProteinMatrix_PNNL_01292026.xlsx, SKCM_Spatial_Sample_Mapping_File.xlsx. Request signedUrl
+    at runtime and verify the file size and MD5. Only the original file labels, sizes, checksums and public
+    link availability were checked.
+  caveats: A spatial region is not a new patient. Resolve subject and tissue block metadata before testing
+    differences or comparing with the larger melanoma release. No file-specific reuse license was verified.
+    Review PDC terms before reuse.
+- id: pdc-supp-stad-study-tables
+  name: CPTAC gastric cancer ecotypes — seven study tables and documentation
+  category: cancer-genomics
+  species:
+  - human
+  description: The study links Figure 1 through Figure 7 supporting workbooks and a README. The source article
+    describes fifteen molecular layers in gastric cancer.
+  scale: 8 distinct files
+  size_bytes: 74613845
+  modalities:
+  - proteogenomics
+  - study-metadata
+  formats:
+  - xlsx
+  - txt
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000614
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000614%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000614
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:42013851
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: These tables help identify gastric tumor context and tissue-composition covariates for gastrointestinal
+      assay comparisons.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000614.
+    Select Figure1_Table_S1.xlsx, Figure2_Table_S2.xlsx, Figure3_Table_S3.xlsx, Figure4_Table_S4.xlsx, Figure5_Table_S5.xlsx,
+    Figure6_Table_S6.xlsx, Figure7_Table_S7.xlsx, README.txt. Request signedUrl at runtime and verify the file
+    size and MD5. Only the original file labels, sizes, checksums and public link availability were checked.
+  caveats: Linkage to a proteomic study does not guarantee a sample-level site matrix. Read the file descriptions
+    and inferential units before comparing measurements. No file-specific reuse license was verified. Review
+    PDC terms before reuse.
+- id: pdc-supp-nf-pnet-clinical-table
+  name: Non-functional pancreatic neuroendocrine tumor validation — clinical annotations
+  category: cancer-genomics
+  species:
+  - human
+  description: The pancreatic neuroendocrine tumor validation arm links a separate tab-delimited clinical annotation
+    file. This supporting product is indexed alongside DIA measurements.
+  scale: 1 distinct file
+  size_bytes: 12006
+  modalities:
+  - clinical-metadata
+  formats:
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000592
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000592%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000592
+  - 3abfdbc2-a212-4d1e-bb97-2cc415cda67c
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:40185092
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The annotations provide a route to label the tumor lineage and clinical provenance of neuroendocrine
+      comparators.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000592.
+    Select Supplementary additional clinical data.tsv. File 3abfdbc2-a212-4d1e-bb97-2cc415cda67c with MD5 d94bf12d6311b444252017d0785414fd.
+    Request signedUrl at runtime and verify the file size and MD5. Only the original file labels, sizes, checksums
+    and public link availability were checked.
+  caveats: Pancreatic neuroendocrine tumors are distinct from small cell lung cancers. Confirm the study, clinical
+    category and sample identifiers before cohort comparisons. Do not redistribute patient-level data. No file-specific
+    reuse license was verified. Review PDC terms before reuse.
+- id: pdc-supp-pancreatic-ipmn-study-report
+  name: Pancreatic intraductal papillary neoplasm — combined search report and sample map
+  category: cancer-genomics
+  species:
+  - human
+  description: The microdissection study links a combined peptide search report and sample identifier workbook.
+    The public TSV name references both semi- and fully tryptic searches.
+  scale: 2 distinct files
+  size_bytes: 57468311
+  modalities:
+  - proteomics
+  - peptide-identification
+  formats:
+  - tsv
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000634
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000634%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000634
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:40882635
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The reference can help distinguish effects of tissue selection and search coverage in pancreatic precursor
+      and cancer studies.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000634.
+    Select IPMN_PDA_sample_ID.xlsx, IPMN_PDA_semi_full_trypitc_combine_library_Report.tsv. Request signedUrl
+    at runtime and verify the file size and MD5. Only the original file labels, sizes, checksums and public
+    link availability were checked.
+  caveats: Interpret the clinical sample groups from the workbook and control for repeated regions. Confirm
+    peptide specificity and processing before comparing tissues. No file-specific reuse license was verified.
+    Review PDC terms before reuse.
+- id: pdc-supp-calgb40601-sample-map
+  name: CALGB 40601 HER2-positive breast cancer — sample metadata workbook
+  category: cancer-genomics
+  species:
+  - human
+  description: A public sample table accompanies the breast cancer trial proteogenomics publication. It is
+    distributed as a separate supplementary workbook for the PDC study.
+  scale: 1 distinct file
+  size_bytes: 16083
+  modalities:
+  - clinical-metadata
+  formats:
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000582
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000582%22%2Cdata_category%3A%22Supplementary+Data%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000582
+  - e8abe3fc-2559-4679-bf05-16ee4d15b937
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:40480221
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Sample annotations support evaluation of repeated tumor samples and study context before comparing
+      published protein signals.
+  agent_access: On 2026-12-28 the public PDC filesPerStudy query returned Supplementary Data entries for PDC000582.
+    Select sample_table_CRMpaper.xlsx. File e8abe3fc-2559-4679-bf05-16ee4d15b937 with MD5 313c8db1bd6ba15dcaedb2dbe2b491e1.
+    Request signedUrl at runtime and verify the file size and MD5. Only the original file labels, sizes, checksums
+    and public link availability were checked.
+  caveats: Do not infer specific clinical outcomes from the filename. Check patient linkage and trial data-use
+    terms before aggregation. No file-specific reuse license was verified. Review PDC terms before reuse.
+- id: pmc5587710-oral-cancer-supplementary-data
+  name: Taiwanese oral squamous cell carcinoma — Chen et al. supplementary tables
+  category: cancer-genomics
+  species:
+  - human
+  description: The oral cancer paper supplies eight supplementary data workbooks and a separate supplementary
+    information PDF. PDC000262 links the PDF, while the public article distribution includes all eight spreadsheets.
+  scale: Eight XLSX data workbooks with one supporting PDF
+  size_bytes: 5241080
+  modalities:
+  - proteogenomics
+  - clinical-metadata
+  formats:
+  - xlsx
+  - pdf
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000262
+  api: https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC5587710
+  accessions:
+  - PDC000262
+  - PMC5587710
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Article authors and NCBI PubMed Central
+    key_refs:
+    - 10.1038/s41467-017-00493-9
+    - PMID:28878238
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Original oral cancer study tables can support tissue and mutation-context checks alongside the proteome
+      archive.
+  agent_access: Public NCBI S3 listing and article XML were verified on 2026-12-28. Use version PMC5587710.1
+    and the MOESM2 through MOESM9 workbook keys as Supplementary Data 1 through 8. MOESM1 is the supporting
+    PDF. Match the version to the paper before analysis.
+  caveats: Only filenames and article labels were checked. Examine workbook documentation for actual fields.
+    CC BY 4.0 applies to article materials except separately credited third-party content. File availability
+    does not establish raw patient data access.

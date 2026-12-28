@@ -13126,3 +13126,134 @@
     values reported as limits separate from numerical IC50 values. Do not pool repeated measurements across states.
   caveats: The GLC lineage overlaps other studies including Waters, Lawson and Rath. Other lines are separate comparators.
     These are model measurements, not matched patient response outcomes.
+
+- id: pdc-alternate-hcmi-organoids-phase-one
+  name: CPTAC–HCMI human organoids — matched protein and modification reports
+  category: functional-assay
+  species:
+  - human
+  description: Four assay layers provide an original text table, a LIMMA table and a 70 percent LIMMA table
+    for each of global proteins, phosphosites, acetylation and ubiquitylation. Exact matching of the four original
+    headers to PDC biospecimen IDs and the PDC000712 clinical site labels gives 68 common model case labels,
+    including 19 colon and one rectal case label.
+  scale: 12 distinct reports or archives across 4 PDC study identifiers
+  size_bytes: 168323636
+  modalities:
+  - organoid
+  - proteomics
+  - phosphoproteomics
+  - acetylomics
+  - ubiquitylomics
+  formats:
+  - txt
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000711
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28data_category%3A%22Alternate+Processing+Pipeline%22%29%7Bpdc_study_id+file_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000711
+  - PDC000712
+  - PDC000713
+  - PDC000714
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PDC000711
+    - PDC000712
+    - PDC000713
+    - PDC000714
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The phased human models provide a tumor cell context for asking whether a colorectal phosphopeptide
+      can be recovered outside intact tissue. These data cannot establish matched normal expression.
+  agent_access: 'Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Filter pdc_study_id to PDC000711, PDC000712, PDC000713, PDC000714. Deduplicate by file_id and retrieve
+    signedUrl at runtime. Check file_size and md5sum before use. Only metadata and header lines were inspected.
+    PDC000712 Phospho_all_original.txt contains fields named T: Index, T: Gene, T: ProteinID, T: Peptide and
+    T: SequenceWindow. Match case_submitter_id to the original headers. PDC000711 Global_all_original.txt is
+    the protein layer.'
+  caveats: There are repeated clinical and biospecimen entries, a duplicated pancreatic case header and unmapped
+    labels. Restrict to unique identifiers unless a separate reconciliation is available. The 20 colorectal
+    case labels are singletons in each original header. Case labels alone cannot establish donor independence,
+    MSS status or analyte coverage. The three versions per assay reuse the same models. No file-specific reuse
+    license was verified. Check PDC terms.
+- id: pdc-alternate-ccrcc-cell-line-phosphopeptide-reports
+  name: CPTAC kidney cancer cell lines — five DIA phosphopeptide report files
+  category: functional-assay
+  species:
+  - human
+  description: PDC provides one retrospective DIA phosphopeptide report for each of five human renal model
+    labels. The reports represent the cell line arm associated with the clear cell renal cancer publication.
+  scale: 5 distinct reports or archives across 1 PDC study identifiers
+  size_bytes: 35739304
+  modalities:
+  - phosphoproteomics
+  - cell-line
+  formats:
+  - tsv
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000415
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000415%22%2Cdata_category%3A%22Alternate+Processing+Pipeline%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000415
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:36563681
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: These model-specific measurements can contextualize discrepancies between tumor and cell line phosphosite
+      detection.
+  agent_access: Verified on 2026-12-28 with the public filesPerStudy category Alternate Processing Pipeline.
+    Study PDC000415. Deduplicate by file_id and retrieve signedUrl at runtime. Check file_size and md5sum before
+    use.
+  caveats: The models share a study and do not represent paired clinical samples. Verify source condition labels
+    and localization before comparing reports. Only file metadata were inspected. No file-specific reuse license
+    was verified. Check PDC terms.
+- id: pdc-whim-breast-28348404-search-export
+  name: WHIM breast cancer xenografts — iTRAQ metadata and Spectrum Mill PSM export
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: The study links an iTRAQ protein and phosphosite metadata workbook with a Spectrum Mill proteome
+    PSM export. The workbook also appears under the companion phosphoproteome arm.
+  scale: 2 distinct publication files
+  size_bytes: 443228881
+  modalities:
+  - proteomics
+  - peptide-spectrum-matches
+  - assay-metadata
+  formats:
+  - zip
+  - xlsx
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000303
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000303%22%2Cdata_category%3A%22Publication+Supplementary+Material%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  accessions:
+  - PDC000303
+  - PDC000304
+  license: unknown
+  license_url: https://pdc.cancer.gov/pdc/data-use-guidelines
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Proteomic Data Commons and study investigators
+    key_refs:
+    - PMID:28348404
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: The study materials support retrospective assignment and assay-label checks in mixed-species measurements.
+  agent_access: 'On 2026-12-28 the public PDC filesPerStudy query returned Publication Supplementary Material
+    entries for PDC000303. Select 20170123_Huang-et-al_WHIM_iTRAQ_prot_pSTY_Metadata.xlsx, Huang_Nat_Commun_proteome_v3.01011_SpectrumMill_PSMExport.zip.
+    Request signedUrl at runtime and verify the file size and MD5. '
+  caveats: The experiment concerns xenografts. Host contributions and mixed-species peptide matches require
+    separate attribution. Only original file descriptors were inspected. No file-specific reuse license was
+    verified. Review PDC terms before reuse.
