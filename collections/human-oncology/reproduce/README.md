@@ -1,6 +1,6 @@
-# Reproduce the expression and paired specimen checks
+# Reproduce the human oncology source checks
 
-Run these commands from the repository root. Use Python 3.11 or later with NumPy, h5py, openpyxl and defusedxml. Keep assertions enabled. Use a separate working directory for downloads and outputs. All matrix inputs are pinned to the bytes distributed by CZ CELLxGENE Discover. The scripts verify content before reading a file.
+Run these commands from the repository root. Use Python 3.11 or later with NumPy, h5py, openpyxl and defusedxml. Keep assertions enabled. Use a separate working directory for downloads and outputs. The expression inputs below are pinned to the bytes distributed by CZ CELLxGENE Discover. The scripts verify content before reading a file.
 
 ## Rebuild one SCLC study
 
@@ -50,6 +50,81 @@ The paired output stores one positive-count fraction for each feature averaged a
 
 The [atlas summary](crc_atlas_summary.json), [tumor and normal summary](paired_mss.json) and [liver summary](paired_liver.json) record selection totals and the source checksum. See [eligibility rules](../TABLES.md). Where permitted, use the Borràs workbook ending in MOESM2 and Qi workbook ending in MOESM7 from [the supplement manifest](../supplement-files.tsv) as the second and third arguments to `verify_atlas_sources.py`, following the atlas path. The [expected output](crc_atlas_sources.json) contains only aggregate checks.
 
-## Attribution
+## Expression attribution
 
 The expression sources are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) via [CZ CELLxGENE Discover](https://cellxgene.cziscience.com/). Each manifest gives the study citation, collection, dataset, version, original URL, terms and checksum. Retain those credits, the license and notice that the source data were filtered, grouped, summed and converted to detection summaries. The original investigators and distributor do not endorse these transformations. Other repositories and linked article supplements can have different conditions.
+
+## Rebuild a reference dataset
+
+The following examples use a common directory outside this checkout. The [reference downloader](acquire_reference.py) works with the Python 3.11 standard library. Use `--plan` for an estimate or `--check-only` for a local integrity check. Existing files must match the pinned bytes. If the provider updates a file, these checks stop. Review any replacement and keep a separate release manifest.
+
+```bash
+tools=collections/human-oncology/reproduce
+work=../oncology-rebuild
+mkdir -p "$work"
+```
+
+### Human Protein Atlas
+
+```bash
+python3 "$tools/acquire_reference.py" atlas "$work/hpa" --all
+python3 "$tools/atlas/load.py" --root "$work/hpa" --output "$work/hpa.sqlite"
+```
+
+This downloads the 17 [Human Protein Atlas](https://www.proteinatlas.org/) primary files in the 26.0 snapshot, including 11 label tables. The [manifest](atlas/source_files.tsv) lists file URLs, attribution and additional files subject to review. The loader checks the archive digests, widths and [coverage counts](atlas/validation.json) and derives the number scored for each cancer and gene. Use the Ensembl ID for joins. The ten external-source files are excluded from the downloader. Where reuse permits, the cell-line register named `rna_cell_lines.tsv.zip` can be supplied to `atlas/model_link.py` as shown below. Keep the [source credits](https://www.proteinatlas.org/about/licence) and study-specific citation with any derivatives.
+
+### DepMap models
+
+```bash
+python3 "$tools/acquire_reference.py" models "$work/raw-models" --all
+python3 "$tools/models/build_models.py" "$work/raw-models" "$work/models"
+python3 "$tools/models/verify_models.py" --root "$work/models" --raw "$work/raw-models"
+python3 "$tools/models/reconcile.py" --root "$work/models"
+python3 "$tools/models/query_models.py" MITD1 --cohort SCLC --release 24Q4 --root "$work/models"
+```
+
+The [23 inputs](models/files.tsv) require 3,313,919,722 bytes. Allow additional space for the 1.27 GB HDF5 output and at least 4 GB of free RAM for the release comparison. Run the reconciliation step before querying. It creates the identifier flags. The independent `--raw` check compares all 329,222,216 values with the original CSVs. All-gene expression uses default profiles unless `--all-profiles` is specified. A model without an assay and an absent feature have separate status values. Use `--matrix coding_rna` or `--matrix absolute_cn` to select the other views.
+
+Broad Institute, DepMap releases [24Q2](https://doi.org/10.25452/figshare.plus.25880521.v1) and [24Q4](https://doi.org/10.25452/figshare.plus.27993248.v1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The scripts select fields, reformat numeric tables, link profiles to laboratory models and compare labels, assays and release values. Cite the relevant release. Interpreting genetic signatures requires the provider's definitions. Neither the model roster nor the profile table estimates clinical prevalence.
+
+Optional comparison with the HPA register, after checking third-party terms and obtaining that file separately.
+
+```bash
+python3 "$tools/atlas/model_link.py" "$work/rna_cell_lines.tsv.zip" "$work/model-links.tsv" --registry "$work/models/model_registry.tsv"
+cmp "$work/model-links.tsv" "$tools/../hpa-model-links.tsv"
+```
+
+### Population summaries
+
+```bash
+python3 "$tools/acquire_reference.py" gwas "$work/gwas" --volume Structural-variation.zip
+python3 "$tools/gwas/verify_volumes.py" "$work/gwas" --volume Structural-variation.zip
+python3 "$tools/gwas/extract_region.py" "$work/gwas" GCST90925292 GRCh38 1 100005000 100005000
+```
+
+The example rebuilds one ZIP with eight [NHGRI-EBI GWAS Catalog](https://www.ebi.ac.uk/gwas/) files totaling 12,833,646 original bytes. See the [CC0 file manifest](gwas/verified-files.tsv) for volume names and cite the original studies. Select a single unmodified file with `--id GCST90297735`. For this source `--all` stores the 98 original files separately. Use `--volume` for ZIP input to the verifier, regional extractor and full scan. Do not request the other 34 studies from this screen through this tool. The [rights table](../gwas-review.tsv) explains the respective terms.
+
+The ZIP wrapper and timestamps can vary. The verifier matches each original byte count, provider MD5, SHA-256, header, row count and provenance. [Chromosome labels and ranges](gwas/chromosome_coverage.tsv) preserve the provider's notation. The extractor checks the requested assembly, uses literal chromosome labels and scans the entire original before returning matching lines. It includes intervals overlapping either endpoint and makes no coordinate conversion. For the complete [coordinate audit](../gwas-coordinates.tsv) use all volumes and a C++17 compiler with floating-point `from_chars` support.
+
+```bash
+for name in $(cut -f3 "$tools/gwas/verified-files.tsv" | tail -n +2 | sort -u)
+do
+    python3 "$tools/acquire_reference.py" gwas "$work/gwas" --volume "$name" || exit 1
+done
+g++ -O2 -std=c++17 "$tools/gwas/scan_columns.cpp" -o "$work/scan_columns"
+python3 "$tools/gwas/scan_volumes.py" "$work/gwas" "$work/scan_columns" "$work/coordinates"
+cmp "$work/coordinates/coordinate_checks.tsv" "$tools/../gwas-coordinates.tsv"
+cmp "$work/coordinates/chromosome_coverage.tsv" "$tools/gwas/chromosome_coverage.tsv"
+```
+
+### ClinicalTrials.gov aggregate results
+
+The [result manifest](clinical/manifest.json) covers 1,167 distinct study identifiers. The [broad interventional searches](clinical/registry_queries.json) record query parameters and page checks. ClinicalTrials.gov, U.S. National Library of Medicine. Retrieved 28 December 2026. Data are submitted by study sponsors and investigators. The scripts extract and reorganize public, group-level results and study metadata. Preserve the retrieval date, source and notice of changes under the [registry terms](https://clinicaltrials.gov/about-site/terms-conditions).
+
+```bash
+python3 "$tools/clinical/acquire.py" "$work/clinical-cache"
+python3 "$tools/clinical/acquire.py" "$work/clinical-cache" --check-only
+python3 "$tools/clinical/normalize.py" "$work/clinical-cache" "$work/clinical.sqlite"
+```
+
+This step can take several minutes. Reuse an existing cache whenever available. The 361 single-study snapshots have complete HTTP response digests. For 806 additional studies the scripts verify the entire batch before checking the canonical serialized record. An updated study or API response can prevent historical replay. The scripts decline to mix new data with the dated release. The database contains 9,164 outcome definitions, 61,159 outcome measurement rows and 42,221 denominators. Select the correct outcome and class before interpreting a group. Blank results are not evidence of zero events.

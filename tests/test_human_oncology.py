@@ -337,6 +337,45 @@ class HumanOncology(unittest.TestCase):
         self.assertEqual({r["requested_id"] for r in coverage},
                          {"ENSG00000158411","ENSG00000292360","ENSG00000289007"})
 
+    def test_replay_inputs(self):
+        area = COLLECTION / "reproduce"
+        for folder, file, parent in [
+            ("models", "files.tsv", "model-files.tsv"),
+            ("atlas", "source_files.tsv", "hpa-files.tsv"),
+        ]:
+            self.assertEqual((area / folder / file).read_bytes(), (COLLECTION / parent).read_bytes())
+        with (area / "gwas/verified-files.tsv").open(newline="", encoding="utf-8") as f:
+            data = list(csv.DictReader(f, delimiter="\t"))
+        checked = {r["accession"]: r for r in rows("gwas-checks")}
+        self.assertEqual(len(data), len(checked))
+        self.assertEqual(len({r["volume"] for r in data}), 13)
+        for r in data:
+            self.assertEqual(r["license"], "CC0 1.0")
+            for k in ("sha256", "provider_md5", "bytes", "catalog_id", "assembly", "rows_after_header"):
+                self.assertEqual(r[k], checked[r["accession"]][k])
+        counts = Counter()
+        with (area / "gwas/chromosome_coverage.tsv").open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                self.assertEqual(r["assembly"], checked[r["accession"]]["assembly"])
+                self.assertTrue(0 < int(r["min_start"]) <= int(r["max_end"]))
+                counts[r["accession"]] += int(r["coordinate_rows"])
+        self.assertEqual(counts, {k: int(t["rows_after_header"]) for k, t in checked.items()})
+        clinical = json.loads((area / "clinical/manifest.json").read_text(encoding="utf-8"))
+        studies = {s["nct"]: s for s in clinical["studies"]}
+        self.assertEqual(len(studies), len(clinical["studies"]))
+        self.assertEqual(len(studies), 1167)
+        self.assertEqual({n for n, r in studies.items() if r["hash_scope"] == "http_response"},
+                         {r["nct"] for r in rows("trial-screen")})
+        self.assertEqual({n: r["reviewed_id"] for n, r in studies.items() if r.get("reviewed_id")},
+                         {r["nct"]: r["catalog_id"] for r in rows("trial-review")})
+        self.assertEqual({r["batch_sha256"] for r in studies.values() if r.get("batch_sha256")},
+                         {r["sha256"] for r in clinical["result_batches"]})
+        for row in list(studies.values()) + clinical["result_batches"] + clinical["study_status_checks"]:
+            self.assertRegex(row["sha256"], "^[a-f0-9]{64}$")
+            url = urlsplit(row["url"])
+            self.assertEqual((url.scheme, url.netloc), ("https", "clinicaltrials.gov"))
+            self.assertTrue(url.path.startswith("/api/v2/studies"))
+
     def test_model_releases(self):
         files = rows("model-files")
         metadata = {r["file_id"]: r for r in files}
