@@ -224,3 +224,17 @@ The parent RAW name comes from mzXML. Across 568,777 second-stage scans (`ms2`),
 - `comet` counts V47 calls with the same scan, charge and exact sequence among the PRIDE Comet candidates, regardless of rank. Those agreements total 58,339 versus one under equal numbering (`same_comet`). `other_comet` gives the best other group for each file. Both searches use the same spectra.
 
 Run `python3 collections/g28/verify_neuron_fractions.py` for an offline table check. Add `--zip V47.zip --pride DIR --mzid` with the referenced files in place to verify hashes, recompute all 144 comparisons and check the assignments. The verifier uses only the Python 3.10+ standard library.
+
+### Colorectal model RNA and the C2L2 replicate map
+
+[model-runs.tsv](model-runs.tsv) connects 326 RNA runs from 272 GEO samples in ten public series to 544 ENA FASTQ paths. File sizes and MD5 values for FASTQ files come from ENA metadata. Each row's byte count is the sum for its paths. Join the exact experiment and BioSample. A project search alone will also return unrelated records for the ENCODE series. [model-files.tsv](model-files.tsv) lists all 14 GEO supplements, 851,775,158 bytes in total, with a SHA-256 for each complete file. [model-members.tsv](model-members.tsv) resolves all 95 regular files in the five tar archives, including each internal name, sample, size and SHA-256. Check rights at the source.
+
+- **GSE280041** covers 26 cell lines with two replicate labels each. [c2l2.tsv](c2l2.tsv) links each label to its short-read sample, run and TPM file, and to its long-read sample, two runs and two matrix columns. The run pair and column pair are sets. Their order does not identify a run with a particular column.
+- **GSE184566, GSE249656 and GSE275702** include COLO320-DM reference, derivative or time-course RNA. Keep the two strand tracks per GSE249656 sample together. The GEO series and library descriptions say total RNA. The inconsistent GRO-seq wording in a processing note deserves scrutiny.
+- **GSE216379, GSE216380 and GSE216381** cover the cell culture and two xenograft arms of a beta-catenin study. Retain vehicle, analogue, induction and cDNA groups separately. Check for host reads in xenografts.
+- **GSE308712 and GSE348203** provide HKDC1 and WEE1 contrasts. GSE348203 groups exonic reads by gene and supplies a separate intron definition file.
+- **GSE219418** links four Caco-2 runs to two ENCODE libraries, each with transcript models, abundances and a readme.
+
+For GSE280041 each of 100,965 processed transcript identifiers occurs in the 263,072-row technical matrix. Across all 5,250,180 processed values the maximum absolute difference from summing the two technical columns was below 8 × 10⁻¹². A subset of transcript rows changes a gene denominator. Check the identifiers in each TPM file independently before treating an absent transcript as zero. Replicate labels are not patients.
+
+Run `python3 collections/g28/verify_model_runs.py` to verify the tables offline. Add `--live` to reconstruct links from GEO and ENA, or `--files DIR` to verify local copies of all 14 supplements, match archive members to samples, rebuild the C2L2 map and repeat the matrix comparison. Python 3.10+ with the standard library suffices. Keep assertions enabled.
