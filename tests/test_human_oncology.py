@@ -154,6 +154,22 @@ class HumanOncology(unittest.TestCase):
                 self.assertEqual(int(r["gene_medians_matched"]), 54)
         self.assertEqual(x_junctions, {"ENSG00000289007.1": 11, "ENSG00000289007.3": 34})
 
+    def test_conjecture_reading_index(self):
+        first = {r["conjecture_id"]: r for r in rows("conjectures")}
+        topics = rows("conjecture-topics")
+        self.assertEqual(len(topics), 270)
+        self.assertEqual({r["conjecture_id"] for r in topics}, set(first))
+        self.assertEqual(len({r["title_sha256"] for r in topics}), 270)
+        self.assertEqual(sum(bool(r["reading_topic"]) for r in topics), 26)
+        self.assertEqual({int(r["conjecture_id"]) for r in topics if r["publisher_prefix"]}, {31,32,33,34})
+        for r in topics:
+            item = first[r["conjecture_id"]]
+            self.assertTrue(r["title_systems"] or r["title_themes"] or r["reading_topic"])
+            self.assertEqual(bool(r["reading_topic"]), item["review_scope"] != "outside_program_scope")
+            self.assertEqual(r["publisher_prefix"] == "Experimentally supported", item["title_check"] == "page_prefix")
+            if item["topic"]:
+                self.assertEqual(r["reading_topic"], item["topic"])
+
     def test_conjecture_links(self):
         pages = rows("conjectures")
         self.assertEqual(len(pages), len({p["conjecture_id"] for p in pages}))
@@ -962,6 +978,52 @@ class HumanOncology(unittest.TestCase):
         self.assertEqual(sum(v[0] for k, v in values.items() if k[1] == "mutation row"), 331423)
         self.assertEqual(sum(v[0] for k, v in values.items() if k[3] == "text with inequality"), 11361)
 
+
+    def test_image_headers_and_sizes(self):
+        data = rows("slide-images")
+        self.assertEqual(len(data), 2181)
+        self.assertEqual(len({r["file_id"] for r in data}), len(data))
+        self.assertEqual(sum(int(r["bytes"]) for r in data), 655714753718)
+        self.assertEqual(sum(int(r["checked_bytes"]) for r in data), 4501584)
+        self.assertEqual(sum(r["container"] == "BigTIFF" for r in data), 73)
+        self.assertEqual(sum(r["compression"] in ("33003", "33005") for r in data), 1001)
+        self.assertEqual(sum(r["tile_width"] == "240" for r in data), 550)
+        expected = Counter()
+        for r in rows("slide-coverage"):
+            if r["site_scope"] == "project":
+                expected[r["project"], r["strategy"]] += int(r["images"])
+        self.assertEqual(Counter((v["project"], v["strategy"]) for v in data), expected)
+        for r in data:
+            self.assertEqual(r["url"], "https://api.gdc.cancer.gov/data/" + r["file_id"])
+            self.assertRegex(r["provider_md5"], r"^[a-f0-9]{32}$")
+            self.assertEqual(r["byte_order"], "little")
+            self.assertIn(r["container"], {"TIFF", "BigTIFF"})
+            self.assertIn(r["compression"], {"7", "33003", "33005"})
+            self.assertIn(r["tile_width"], {"240", "256"})
+            self.assertEqual(r["tile_width"], r["tile_height"])
+            self.assertGreater(min(int(r["width"]), int(r["height"])), 0)
+            a, b = int(r["ifd_start"]), int(r["ifd_end"])
+            self.assertLess(b, int(r["bytes"]))
+            self.assertTrue(8 <= a < b)
+            self.assertEqual(17+b-a, int(r["checked_bytes"]))
+            self.assertLessEqual(17+b-a, 2064)
+            self.assertLessEqual(r["header_utc"], r["checked_utc"])
+
+    def test_tiff_directory_reader(self):
+        import runpy
+        import struct
+        code = runpy.run_path(str(COLLECTION / "reproduce/gdc/image_headers.py"))
+        for order, endian in ((b"II", "<"), (b"MM", ">")):
+            for big in (True, False):
+                prefix = struct.pack(endian+"HHHQ", 43, 8, 0, 9000) if big else struct.pack(endian+"HI", 42, 9000)
+                self.assertEqual(code["tiff_header"](order+prefix), (endian, big, 9000))
+                directory = struct.pack(endian+("Q" if big else "H"), 2)
+                directory += b"".join(struct.pack(endian+("HHQQ" if big else "HHII"),
+                        tag, 16 if big else 4, 1, val) for tag, val in [(256, 80000), (257, 72000)])
+                n, v = code["numeric_tags"](directory,endian,big)
+                self.assertEqual((n, v["width"], v["height"]), (2, 80000, 72000))
+                with self.assertRaises(ValueError):
+                    code["numeric_tags"](directory[:-1],endian,big)
 
     def test_tissue_section_linkage(self):
         sources = rows("slide-inputs")

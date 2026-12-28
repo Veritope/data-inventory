@@ -115,6 +115,22 @@ The 128 cases with three same-sample assays have separate RPPA portions. Keep th
 
 **Which links need extra care?** In the three projects, 35 slides have more than one portion link. Six [legacy section labels](slide-legacy.tsv) disagree with the current record. All six have multiple portion links. The section comparison excludes all slides with more than one portion. The [source list](slide-inputs.tsv) and [reproduction steps](reproduce/README.md) preserve the input checks and an independent SQL calculation.
 
+### How much storage and reader support do the slides require?
+
+The [image manifest](slide-images.tsv) covers 2,181 SVS files totaling 655,714,753,718 bytes. These counts cover the selected projects across specimen types and MSI groups. They are wider than the paired MSS analysis. The [OpenSlide format notes](https://openslide.org/formats/aperio/) describe the two JPEG 2000 codes found here.
+
+| Project | Slide type | Images | GB | BigTIFF | JPEG 2000 |
+|---|---|---:|---:|---:|---:|
+| HCMI-CMDC | Tissue Slide | 209 | 72.16 | 72 | 118 |
+| TCGA-COAD | Diagnostic Slide | 459 | 283.67 | 0 | 351 |
+| TCGA-COAD | Tissue Slide | 983 | 160.84 | 0 | 288 |
+| TCGA-READ | Diagnostic Slide | 166 | 79.48 | 1 | 132 |
+| TCGA-READ | Tissue Slide | 364 | 59.57 | 0 | 112 |
+
+550 images have 240-pixel square tiles. The other 1,631 have 256-pixel tiles. Read each tile size from the file. In 508 images the product of width and height reaches at least 2³². Use 64-bit arithmetic for pixel counts.
+
+Two bounded requests per image checked 4,501,584 bytes in total. The headers establish the dimensions and declared compression of the first image directory. Full-file checksums come from GDC. Image quality and pixel decoding remain untested.
+
 ## Matching specimens in the colorectal atlas
 
 The [integrated atlas](https://datasets.cellxgene.cziscience.com/4a8b9568-965e-46b8-a427-baab6bf018e5.h5ad) includes 3,790,266 observations from [45 studies](atlas-inputs.tsv). Of these, 844,673 are marked secondary. Another 78,954 primary cells have a log-normalized source matrix. Of the remaining 2,866,639 primary raw-count cells, 2,857,465 fall into groups of at least ten. The source label `MSS` occurs on 1,524,302 primary observations, including normal, tumor and other specimen types. Only 428,321 of them also carry an explicit `pMMR` label.
@@ -191,6 +207,8 @@ The [panel](prism-panel.tsv) includes 66 distinct laboratory models assigned to 
 ## From Claude Conjectures to data
 
 [Anthropic's announcement](https://www.anthropic.com/conjectures) describes candidate discoveries. The [public catalog](https://conjectures.claude.com/) linked to [Genome Gazing](https://conjectures.claude.com/genome-gazing) at review time. We checked every canonical page, reviewed the titles and descriptions, then [scanned the full text and links](conjecture-screen.tsv) for archive identifiers. Both passes returned the same HTML digest for every page. Numbering is sparse. The [screen](conjectures.tsv) contains 270 pages. Of these, 236 contained at least one candidate identifier in the checked formats. We selected 26 for closer reading. Ten yielded relevant source links. Other pages remain in the screening log without an inference about their validity.
+
+The [reading index](conjecture-topics.tsv) has a row for every page, including the 244 outside program scope. Search by broad title theme or organism group. We also wrote short descriptions for the 26 closer reads. In a fresh check of the official index the same 270 IDs and titles were present. On pages 31–34, Anthropic prefixes the page title with “Experimentally supported.” That label belongs to the publisher. None of those four pages is a source map for the two human cancer programs. Absence of a prefix carries no inference about the evidence.
 
 The [MassIVE file listings](massive-listings.tsv) show why a reference must retain its species and measurement type. Conjecture 25 cites both a developing mouse lung series and a rat brain imaging series. The mouse study lists 42 same-name, same-size pairs across two peak collections. Count biological specimens from the study design.
 

@@ -2,6 +2,16 @@
 
 Run these commands from the repository root. Use Python 3.11 or later with NumPy, h5py, openpyxl and defusedxml. Keep assertions enabled. Use a separate working directory for downloads and outputs. The expression inputs below are pinned to the bytes distributed by CZ CELLxGENE Discover. The scripts verify content before reading a file.
 
+## Rebuild the topic index
+
+Save the public [Genome Gazing index](https://conjectures.claude.com/genome-gazing) as original HTML. The checker verifies its digest, extracts the 270 navigation titles, assigns broad retrieval tags and checks the page IDs against the screen. It preserves the four separately verified title prefixes and the 26 curated topics. A different HTML edition requires review before comparison.
+
+~~~bash
+root=collections/human-oncology
+python3 "$root/reproduce/conjecture_index.py" ../genome-gazing.html "$root/conjectures.tsv" ../tags.tsv
+cmp "$root/conjecture-topics.tsv" ../tags.tsv
+~~~
+
 ## Reconcile the GSE60052 columns
 
 Use the two public GEO gzip files listed in [jiang-files.tsv](../jiang-files.tsv) with their original names. Confirm current provider terms. The script checks SHA-256 before parsing, requires unique matches, reconciles the two tissue fields and validates every numeric value. It writes column ordinals and tissue labels only.
@@ -230,6 +240,18 @@ python3 "$tools/gdc/verify_slides.py" "$work/gdc-cache" "$work/slides"
 ~~~
 
 Omit the fetch flag to work offline. The comparison requires no image pixels or assay downloads. The GDC image files are external and subject to the same access and attribution policies.
+
+### Verify the published slide sizes and formats
+
+The [image header check](gdc/image_headers.py) uses the cached slide manifests from the overlap check. For each file it requires a partial response with the exact requested offsets and full size. The first 16 bytes identify the container and first image directory. Up to 2,048 bytes at that offset provide numeric tags. Only fields and digests are retained. This run makes 4,362 requests before retries, spaced at least 1.02 seconds apart.
+
+~~~bash
+python3 "$tools/gdc/image_headers.py" "$work/gdc-cache" "$work/headers.tsv"
+python3 "$tools/gdc/image_headers.py" "$work/gdc-cache" "$work/replayed.tsv" --offline
+cmp "$work/headers.tsv" "$work/replayed.tsv"
+~~~
+
+The replay must match the local run exactly. When comparing a new acquisition with [the published manifest](../slide-images.tsv), allow the two timestamps to differ. The provider MD5 is a reference for checking a future full transfer.
 
 ### Check selected study tables
 
