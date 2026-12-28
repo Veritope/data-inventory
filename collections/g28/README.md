@@ -55,6 +55,26 @@ The column definitions above also apply here. The atlas adds category and techno
 
 The linked record is [fantom5-human-raw-atlas-1020](../../catalog/functional-assay.yaml). Use the UCSC track metadata to match a tag-count file by CNhs identifier and strand. File naming conventions and hg19 and hg38 coordinates differ. Check local coverage in duplicated regions before interpreting a zero. Follow the original source terms.
 
+## Four additional human differentiation courses
+
+[This run table](fantom5-lineage-runs.tsv) matches 132 human FANTOM5 libraries to GRCh38 start tracks. The catalog entry is fantom5-human-nonneural-differentiation-132. All rows use hCAGE. Match on cage_id and ontology together. The time_label field preserves source labels. The minutes column puts day and hour labels on the same scale within each series.
+
+| UCSC category | First and last samples | Times | Libraries | Sample codes |
+| --- | --- | ---: | ---: | ---: |
+| MSC_to_adipocyte_human | 0 minutes through day 14 | 15 | 38 | 38 |
+| Preadipocyte_to_adipocyte | Days 4 through 12 | 3 | 12 | 12 |
+| ES_to_cardiomyocyte | Days 0 through 12 | 13 | 38 | 38 |
+| Embryoid_body_to_melanocyte | Days 0 through 41 | 14 | 44 | 42 |
+
+Each time point has its own denominator. The preadipocyte course begins on day 4. Two day-12 melanocyte codes each have two public runs, for replicate labels 1 and 3. Retain both accessions but group those libraries before treating replicates as separate units. The rep_type field distinguishes donor and biol_rep labels. Never link the same number across courses.
+
+~~~bash
+python3 -B collections/g28/verify_lineages.py
+python3 -B collections/g28/verify_lineages.py --live
+~~~
+
+Together the three tables in this directory contain 1,200 distinct CNhs identifiers, experiments, archive runs and FASTQ checksums. They cover 1,190 ontology codes. ENA lists 37,400,616,294 reads, 1,026,262,281,506 bases and 622,628,648,014 compressed bytes. These metadata totals do not measure sequencing quality or participant counts.
+
 ## Human cell-line proteome annotations
 
 [Five projects and 400 native acquisitions](LIVER.md) include a reproducible check of missing sample rows and conflicting Cellosaurus identifiers. Preserve the original name and accession separately when linking studies.
