@@ -8869,3 +8869,48 @@
     patient SCLC cohort George et al. 2015 (`nature14664`, `PMC4861069`) supplements are NOT open/automatable
     (`nature.com` / `static-content.springer.com` / `media.springernature.com` returned HTTP 503; EuropePMC
     reports `PMC4861069 is not open access one`).'
+- id: ovarian-omental-long-short-rna-gse315136
+  name: Matched ovarian cancer, normal and omental metastasis RNA (GSE315136)
+  category: cancer-genomics
+  species:
+  - human
+  description: Long- and short-read transcriptomics of three patients with high-grade serous ovarian cancer.
+    Each has normal tissue, primary tumor and omental metastasis. GEO includes IsoQuant transcript models
+    and count tables as well as short-read gene and transcript counts.
+  scale: 3 people, 9 tissues, 18 GEO samples and 27 runs. 52,140,296 Revio reads and 206,390,703 DNBSEQ-T7
+    pairs.
+  modalities:
+  - long-read-rna-seq
+  - bulk-rna-seq
+  - alternative-splicing
+  - transcript-isoforms
+  formats:
+  - gtf
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE315136
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315136/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE315136&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE315136
+  - PRJNA1395038
+  - SRP658601
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE315136
+    - PRJNA1395038
+  relevance:
+    programs:
+    - presentation
+    why: G28 can check proposed cancer-restricted splice paths across human epithelial and omental tissues
+      and test the portability of model-level measurements.
+  agent_access: Verified 2026-12-28 against family SOFT, the five supplements and ENA. Use GSE315136_iso.gtf.gz
+    and GSE315136_iso.transcript_counts.tsv.gz for IsoQuant. The first count column is an unlabeled transcript
+    ID. The nine sample columns use N, P and M with patient numbers. Preserve fractional assignments and
+    group the two Revio runs per long-read sample.
+  caveats: An additional cancer context outside SCLC and MSS colorectal cancer. The omental metastases
+    are mixed tissues. Patient normal tissue is not an independent healthy cohort. Repeated technical
+    measurements must stay paired. Redistribution and commercial terms are unverified.
