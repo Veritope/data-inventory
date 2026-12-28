@@ -11572,9 +11572,9 @@
   category: cancer-genomics
   species:
   - human
-  description: The post hoc cetuximab and pembrolizumab analysis includes 18 baseline and ten post-treatment
-    colorectal tumor expression records. Metadata include disease status.
-  scale: 28 GEO sample records
+  description: The post hoc cetuximab and pembrolizumab analysis includes 18 baseline and ten post-treatment colorectal
+    tumor expression records. Metadata include disease status.
+  scale: 28 tumor RNA columns, 18 baseline stems and ten later records. The table contains 60,649 Ensembl rows.
   modalities:
   - bulk-rna-seq
   - treatment-response
@@ -11594,17 +11594,23 @@
     key_refs:
     - PMID:41793309
     - 10.1002/ijc.70434
+    - NCT02713373
+    - PMC13019156
     verified_on: '2026-12-28'
   relevance:
     programs:
     - presentation
     - design
-    why: EP-003 can examine response measurement and molecular selection against the companion DNA panel
-      GSE302918.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata.
-  caveats: Confirm MSS for each case and verify pairing. The submitter withholds original FASTQ under consent
-    and legal constraints. Scope is the released processed table. Dataset reuse terms unverified.
+    why: EP-003 can examine response measurement and molecular selection against the companion DNA panel GSE302918.
+  agent_access: The expression table headers map exactly to the Library name in Sample_description at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302917&targ=gsm&form=text&view=brief.
+    Remove only the terminal BLBX or POST-TX visit suffix to obtain 10 baseline and later stem matches. All ten
+    have concordant disease-status labels. The 18 baseline records include 4 progressive disease, 13 stable disease
+    and one partial regression.
+  caveats: The article describes an optional biopsy before cycle 4 and allows archival baseline tissue. Later
+    records cannot be assigned progression timing, organ or individual MSS from these labels alone. Pairing is
+    inferred from library stems. FASTQ was withheld under consent and legal constraints. Use only the permitted
+    processed data and verify reuse terms.
+
 - id: geo-gse302918-crc-ras-wt-trial-panel
   name: Processed DNA panel for the RAS wild-type colorectal treatment cohort (GEO GSE302918)
   category: cancer-genomics
@@ -51587,3 +51593,562 @@
   agent_access: Read the public gzipped GEO series matrix by sample accession.
   caveats: One model provides the conditions. Verify annotation by probe key and compare like treatment timepoints.
     Dataset reuse terms unverified.
+
+- id: geo-gse166212-crc-tumor-gland-methylation
+  name: DNA methylation in colorectal tumor gland preparations (GEO GSE166212)
+  description: Infinium methylation arrays with beta and signal summaries are available for colorectal tumor gland
+    preparations.
+  scale: 48 GEO sample records on GPL21145.
+  category: cancer-genomics
+  species:
+  - human
+  modalities:
+  - dna-methylation
+  - tissue
+  - heterogeneity
+  formats:
+  - soft
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166212&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166212/suppl/GSE166212_Normalized_Beta_values.xlsx
+  size_bytes: 663938876
+  license: unknown
+  access: open
+  accessions:
+  - GSE166212
+  - PRJNA699596
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34487148
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Context control for regional and specimen effects in colorectal epigenetic
+      scores.
+  agent_access: Read the series design and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166212&targ=gsm&form=text&view=brief.
+    The file address and size were verified. Check the actual matrix headers or archive members and processing scale
+    before use. Also checked https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166212/suppl/GSE166212_Unmethylated_and_methylated_signal_intensities.xlsx.
+  caveats: Gland preparations and participant counts are distinct quantities. Verify participant, sampling region,
+    tissue composition and treatment labels before inference. Verify original study and reuse terms.
+- id: geo-gse119526-early-crc-recurrence-methylation
+  name: Early colorectal cancer and adjacent-tissue methylation in a recurrence study (GEO GSE119526)
+  description: An EPIC array series supplies 48 colorectal tumor records and 48 adjacent normal tissue records.
+    There are 46 recurrence and 50 recurrence-free profile labels.
+  scale: 96 GEO sample records on GPL21145.
+  category: cancer-genomics
+  species:
+  - human
+  modalities:
+  - dna-methylation
+  - clinical-outcomes
+  - paired-tissue
+  formats:
+  - soft
+  - gzip
+  - csv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119526&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE119nnn/GSE119526/suppl/GSE119526_Matrix_signal_intensities.csv.gz
+  size_bytes: 439361539
+  license: unknown
+  access: open
+  accessions:
+  - GSE119526
+  - PRJNA489460
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36171645
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Context for regional epigenetic measurements and survival-label interpretation.
+  agent_access: Read the series design and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119526&targ=gsm&form=text&view=brief.
+    The file address and size were verified. Check the actual matrix headers or archive members and processing scale
+    before use.
+  caveats: The GEO design text gives 23 recurrent and 22 recurrence-free cases, which does not establish the denominator
+    of the 96 profiles. Match actual sample pairs and eligibility before analysis. The cohort was reused in PMID
+    39844296. Verify original study and reuse terms.
+- id: geo-gse68060-serrated-crc-methylation
+  name: Serrated and conventional colorectal carcinoma methylation profiles (GEO GSE68060)
+  category: cancer-genomics
+  species:
+  - human
+  description: Infinium 450K profiles include 82 tumor, 36 normal and two IVD tissue labels for a study of colorectal
+    serrated adenocarcinoma.
+  scale: 120 GEO records on GPL13534.
+  modalities:
+  - dna-methylation
+  - tissue
+  - histology
+  formats:
+  - soft
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE68060&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE68nnn/GSE68060/suppl/GSE68060_RAW.tar
+  size_bytes: 1224243200
+  license: unknown
+  access: open
+  accessions:
+  - GSE68060
+  - PRJNA281639
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:26388956
+    - 10.1186/s13148-015-0128-7
+    - PMID:36879816
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Comparator for histology and regional methylation effects in CRC.
+  agent_access: The linked BioProject, sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE68060&targ=gsm&form=text&view=brief
+    and archive address and size were verified. The article explicitly cites this accession in its availability
+    statement.
+  caveats: GEO does not supply the primary PubMed field. The citation was matched through the paper. The MSIMEP
+    study references a corresponding ArrayExpress import. Do not count those as independent cohorts. Confirm original
+    publication and reuse terms.
+- id: pmc-9984554-msimep-cohort-summary
+  name: MSIMEP microsatellite status and clinical characteristics by external study
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary Table S2 summarizes study-level clinical and microsatellite groups across colorectal
+    and other cancer cohorts. The GSE69550 external validation group has 79 primary colorectal tumors, 11 MSI and
+    68 MSS.
+  scale: One PDF with 12 figures and two tables. Table S2 has five cohort panels.
+  modalities:
+  - dna-methylation
+  - microsatellite-instability
+  - aggregate-statistics
+  formats:
+  - xml
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9984554.1/PMC9984554.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9984554.1/mmc1.pdf
+  size_bytes: 19724655
+  license: unknown
+  access: open
+  accessions:
+  - PMC9984554
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:36879816
+    - GEO:GSE69550
+    - GEO:GSE68060
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Independent published denominators for regional methylation and MSI composition
+      sensitivity.
+  agent_access: The Methods associate external cohort I with GSE69550 and describe three regions. Open the PDF and
+    locate Table S2B. Verified all 79 cases in that group by the reported totals.
+  caveats: Aggregate labels only. The authors obtained MSI information on request. No public row-level mapping or
+    assignment of microsatellite status to trial cases follows from this table. Existing studies are reused. Confirm
+    original publication and reuse terms.
+- id: pmc-11756021-meheg-regional-methylation
+  name: Regional methylation probes and enrichment summaries from a colorectal heterogeneity study
+  category: cancer-genomics
+  species:
+  - human
+  description: The public supplement accompanying the MeHEG study includes a functional enrichment table and a table
+    of region-specific methylation probes.
+  scale: One DOCX attachment, biological summary Tables S1 and S2.
+  modalities:
+  - dna-methylation
+  - aggregate-statistics
+  - tissue-regions
+  formats:
+  - xml
+  - docx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11756021.1/PMC11756021.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11756021.1/13578_2024_1337_MOESM1_ESM.docx
+  size_bytes: 992851
+  license: unknown
+  access: open
+  accessions:
+  - PMC11756021
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:39844296
+    - GEO:GSE69550
+    - GEO:GSE119526
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Prior regional heterogeneity analysis and localization of the two source cohorts.
+  agent_access: The article identifies the HGTP-BHVD and NEPDC methylation cohorts by GEO accession. Verified the
+    two supplementary table headings in the linked public document.
+  caveats: External clinical records require separate access. The two cohorts overlap with their original GEO deposits.
+    These summaries do not supply a patient bridge or an independent treatment cohort. Confirm original publication
+    and reuse terms.
+- id: zenodo-13766909-sclc-plasma-rna-matrices
+  name: Fialkoff et al. SCLC plasma promoter coverage and tumor RNA matrices
+  category: cancer-genomics
+  species:
+  - human
+  description: Normalized plasma chromatin counts and tissue RNA expression from a human SCLC and neuroendocrine
+    carcinoma study. The published reference panel includes additional cancer groups and healthy samples.
+  scale: GeneCounts.gz has 25,075 feature rows and 442 data columns. RNAcpm.gz has 20,961 feature rows and 74 data
+    columns. Both files were parsed in full.
+  modalities:
+  - clinical
+  - epigenomics
+  - bulk-rna-seq
+  formats:
+  - gz
+  - csv
+  - json
+  - html
+  landing_url: https://doi.org/10.5281/zenodo.13766909
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - doi:10.5281/zenodo.13766909
+  - zenodo:13766909
+  provenance:
+    maintainer: Gavriel Fialkoff and colleagues via Zenodo
+    key_refs:
+    - 10.5281/zenodo.13766909
+    - PMID:42820295
+    - 10.1172/JCI202151
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Test agreement of clinical plasma and tissue measurements using the explicit clinical supplement and
+      figure field definitions.
+  agent_access: The direct link is GeneCounts.gz. The same Zenodo record lists RNAcpm.gz (10,713,115 bytes). Both
+    files are gzipped CSV. Use exact sample keys and distinguish patient from sample.
+  caveats: Shares material with pmc-13626826-sclc-nucleosome-figure-data. For POU2F3 and ATOH1, the deposit matches
+    the supplementary promoter field while the main figure data match its separate gene-body field. Only 72 of 73
+    figure keys link directly to the RNA deposit. Column counts differ from the 441 plasma observations reported
+    in the paper. CC BY applies to this record. Use public aggregate information only. Do not redistribute individual
+    records.
+  download_url: https://zenodo.org/api/records/13766909/files/GeneCounts.gz/content
+  size_bytes: 67642293
+  api: https://zenodo.org/api/records/13766909
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: fialkoff-2026-sclc-plasma-metadata
+  name: Fialkoff et al. 2026 plasma and biopsy annotation tables for SCLC and related tumors
+  category: cancer-genomics
+  species:
+  - human
+  description: Clinical supplement to the SCLC plasma chromatin study. The workbook provides clinical cohort and
+    timing indicators, plasma and biopsy tables, a catalog of samples and a flag for temporal matching.
+  scale: Plasma table with 285 observations and 139 distinct participant keys across SCLC and other neuroendocrine
+    carcinomas. Separate biopsy table with 83 rows. The sample catalog contains 441 rows. Timing flags cover 73
+    plasma observations.
+  modalities:
+  - clinical
+  - biomarker-annotations
+  formats:
+  - xlsx
+  - xml
+  - json
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13626826.1/PMC13626826.1.xml
+  license: unknown
+  access: open
+  accessions:
+  - doi:10.1172/JCI202151
+  provenance:
+    maintainer: Fialkoff G et al. via PubMed Central
+    key_refs:
+    - PMID:42820295
+    - 10.1172/JCI202151
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check time labels, donor reuse, progression eligibility and protocol overlap before interpreting plasma
+      as longitudinal tumor evidence.
+  agent_access: Use the s212.xlsx clinical supplement with workbook links and active content disabled. The separate
+    s213.xls figure file is cataloged as pmc-13626826-sclc-nucleosome-figure-data. Link only on documented keys.
+  caveats: The two internal partitions share 23 participant keys in the 285-row table. The time-matching table lists
+    41 Yes, 13 Remote and 19 No. It has no direct tissue specimen key per plasma observation. Check supplement-specific
+    terms separately from the CC BY article. Use public aggregate information only. Do not redistribute individual
+    records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13626826.1/jci-136-202151-s212.xlsx
+  size_bytes: 200010
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42820295+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+- id: takahashi-2025-sclc-paired-cfdna-tissue
+  name: Takahashi et al. 2025 serial SCLC plasma and time-matched metastatic tumor study
+  category: cancer-genomics
+  species:
+  - human
+  description: Clinical study of recurrent small cell lung cancer with tissue expression and genomic assessments,
+    plasma circulating DNA, and transcription-factor occupancy summaries.
+  scale: 20 participants, 49 plasma collections and 29 tumor samples reported. The article describes 26 time-matched
+    comparisons. One published supplement includes sampling, copy number, fragment and serial measurements.
+  modalities:
+  - clinical
+  - wes
+  - wgs
+  - bulk-rna-seq
+  - epigenomics
+  formats:
+  - docx
+  - html
+  - xml
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11863907/
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC11863907
+  - doi:10.1186/s13073-025-01438-4
+  provenance:
+    maintainer: Takahashi N et al. via PubMed Central
+    key_refs:
+    - PMID:40001151
+    - 10.1186/s13073-025-01438-4
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Compare timepoint and person denominators for plasma versus tumor concordance and serial SCLC monitoring.
+  agent_access: The direct link is Additional file 1. Read as data without active content. Use the published article
+    for aggregate numbers and Figure 6 annotations.
+  caveats: Repeated collections from the same person are correlated. Figure 6K and narrative association labels
+    differ. Registry phs003689 and the paper report different subject counts. Protocol NCT02484404 also contributes
+    to Fialkoff et al. Underlying sequencing is controlled. Verify supplementary rights separately. Use public aggregate
+    information only. Do not redistribute individual records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11863907.1/13073_2025_1438_MOESM1_ESM.docx
+  size_bytes: 2287509
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40001151+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: dutta-2023-sclc-blood-tissue-immune
+  name: Dutta et al. 2023 paired SCLC tissue and blood immune measurements
+  category: cancer-genomics
+  species:
+  - human
+  description: Clinical study of immune marker expression in SCLC tissue and soluble markers measured in paired
+    blood. The public article includes clinical summary tables and assay-level group comparisons.
+  scale: 40 SCLC cases. Table 1 has 24 body rows of clinical summaries. Available specimen counts vary by marker,
+    including 34 serum samples for three cytokine measurements.
+  modalities:
+  - clinical
+  - immunohistochemistry
+  - biomarker-annotations
+  formats:
+  - xml
+  - html
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9988882/
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC9988882
+  - doi:10.1038/s41598-023-30841-3
+  provenance:
+    maintainer: Dutta R et al. via PubMed Central
+    key_refs:
+    - PMID:36879122
+    - 10.1038/s41598-023-30841-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Quantify missingness and distinguish same-time matched blood and tissue from serial comparisons under
+      therapy.
+  agent_access: Use the public article XML to inspect Table 1 and numerical group summaries. The individual source
+    data are available only on request.
+  caveats: Study-level aggregate data only. Marker-specific denominators differ and there is no matched pretreatment
+    versus progression measurement series in the article. Underlying individual records require separate permission.
+    Use public aggregate information only. Do not redistribute individual records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9988882.1/PMC9988882.1.xml
+  size_bytes: 71108
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36879122+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: egad50000002783-plasma-chromatin
+  name: EGA plasma chromatin profiles for SCLC, neuroendocrine carcinoma and NSCLC
+  category: cancer-genomics
+  species:
+  - human
+  description: Controlled source of the plasma measurements underlying the cancer cohort in the Fialkoff et al.
+    clinical study. The public EGA record lists its disease classes and access conditions.
+  scale: EGA dataset metadata list 299 samples and 598 files. The larger published panel includes additional CRC
+    and healthy controls.
+  modalities:
+  - epigenomics
+  - clinical
+  formats:
+  - ega
+  - html
+  landing_url: https://ega-archive.org/datasets/EGAD50000002783
+  license: unknown
+  access: controlled-access
+  accessions:
+  - EGAS50000001916
+  - EGAD50000002783
+  provenance:
+    maintainer: European Genome-phenome Archive
+    key_refs:
+    - PMID:42820295
+    - 10.1172/JCI202151
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Trace the provenance and permitted use of the public summary matrices and clinical annotation workbook.
+  agent_access: Inspect only public EGA dataset metadata and the linked parent study EGAS50000001916. Access to
+    primary files requires authorization by the relevant data access committee.
+  caveats: Explicit restriction to non-commercial, duplicate-prevention SCLC research approved by the data access
+    committee. Overlaps Zenodo 13766909 and the public figure tables. Sequencing files were not opened. Use public
+    aggregate information only. Do not redistribute individual records.
+- id: egad00001006811-plasma-chromatin
+  name: EGA cell-free nucleosome study with plasma from CRC and non-cancer groups
+  category: cancer-genomics
+  species:
+  - human
+  description: Earlier human plasma chromatin study including colorectal cancer, liver disease, acute myocardial
+    infarction and healthy controls. Fialkoff et al. identify it as the source for CRC and healthy comparison samples.
+  scale: EGA description gives 268 samples including 56 people with metastatic CRC. The dataset counter displays
+    271 samples and 914 files. Keep those quantities distinct.
+  modalities:
+  - epigenomics
+  - clinical
+  formats:
+  - ega
+  - html
+  landing_url: https://ega-archive.org/datasets/EGAD00001006811
+  license: unknown
+  access: controlled-access
+  accessions:
+  - EGAS00001004913
+  - EGAD00001006811
+  provenance:
+    maintainer: European Genome-phenome Archive
+    key_refs:
+    - PMID:33432199
+    - 10.1038/s41587-020-00775-6
+    - PMID:42820295
+    - 10.1172/JCI202151
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Identify source overlap when comparing cancer and non-cancer plasma marker summaries across publications.
+  agent_access: Inspect only public EGA dataset metadata and the linked parent study EGAS00001004913. Access to
+    primary files requires authorization by the relevant data access committee.
+  caveats: Only a subset contributes to the SCLC comparison. EGA terms limit use to approved non-commercial research.
+    No individual files or cross-study identities accessed. Use public aggregate information only. Do not redistribute
+    individual records.
+- id: phs003689-sclc
+  name: dbGaP recurrent SCLC plasma DNA and time-matched tumor analyses
+  category: cancer-genomics
+  species:
+  - human
+  description: Clinical sequencing metadata for the recurrent SCLC study comparing plasma and tumor measurements
+    during therapy. The linked article reports low-pass plasma genomic, tumor exome and RNA assessments.
+  scale: Study description gives 49 plasma samples from 20 participants. The dbGaP consented subject counter is
+    19.
+  modalities:
+  - clinical
+  - wes
+  - wgs
+  - bulk-rna-seq
+  formats:
+  - dbgap
+  - html
+  landing_url: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs003689.v1.p1
+  license: unknown
+  access: controlled-access
+  accessions:
+  - phs003689.v1.p1
+  provenance:
+    maintainer: NCBI dbGaP and US National Cancer Institute
+    key_refs:
+    - PMID:40001151
+    - 10.1186/s13073-025-01438-4
+    - PMID:31063862
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Retain both source denominators and keep all linked trial subsets together when checking longitudinal
+      comparisons.
+  agent_access: Public study description and consented-subject counts only. Individual-level files require dbGaP
+    authorization and a data-use agreement.
+  caveats: Same study as takahashi-2025-sclc-paired-cfdna-tissue. The cause of the consented-count difference is
+    unresolved. No controlled data examined. Use public aggregate information only. Do not redistribute individual
+    records.
+- id: phs003628-sclc
+  name: dbGaP NCI small cell cancer observational sequencing study
+  category: cancer-genomics
+  species:
+  - human
+  description: The NCI study links plasma collections to tumor and matched normal data. Fialkoff et al. list this
+    accession for the tissue RNA measurements in the public plasma study.
+  scale: 70 consented participants listed in the study record. The record states that sequence data for eight samples
+    are available under phs004200.
+  modalities:
+  - clinical
+  - bulk-rna-seq
+  formats:
+  - dbgap
+  - html
+  landing_url: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs003628.v1.p1
+  license: unknown
+  access: controlled-access
+  accessions:
+  - phs003628.v1.p1
+  provenance:
+    maintainer: NCBI dbGaP and US National Cancer Institute
+    key_refs:
+    - PMID:42820295
+    - 10.1172/JCI202151
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Identify donor and specimen overlap across plasma and tissue studies before treating them as external
+      confirmation.
+  agent_access: Public study description and consented-subject counts only. Individual-level files require dbGaP
+    authorization and a data-use agreement.
+  caveats: The dbGaP count is a study total and cannot be substituted for the public figure or matrix denominators.
+    Eight samples are linked to another accession. No controlled data examined. Use public aggregate information
+    only. Do not redistribute individual records.
+- id: phs004200-sclc
+  name: dbGaP pretreatment SCLC tumor transcriptomics in a bintrafusp alfa trial
+  category: cancer-genomics
+  species:
+  - human
+  description: Bulk transcriptome study of clinical pretreatment SCLC tumor biopsies. The associated dbGaP record
+    phs003628 points here for a subset of its sequencing.
+  scale: 18 consented participants reported in this dbGaP record. The other study references eight samples without
+    guaranteeing eight unique people.
+  modalities:
+  - clinical
+  - bulk-rna-seq
+  formats:
+  - dbgap
+  - html
+  landing_url: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs004200.v1.p1
+  license: unknown
+  access: controlled-access
+  accessions:
+  - phs004200.v1.p1
+  provenance:
+    maintainer: NCBI dbGaP and US National Cancer Institute
+    key_refs:
+    - phs004200.v1.p1
+    - phs003628.v1.p1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Keep related tumor transcriptome deposits out of any independent replication count unless disjointness
+      is established.
+  agent_access: Public study description and consented-subject counts only. Individual-level files require dbGaP
+    authorization and a data-use agreement.
+  caveats: Pretreatment tissue only in the linked description. Cross-study overlap is documented at the file provenance
+    level. Do not infer person identities, serial pairs or benefit. No controlled data examined. Use public aggregate
+    information only. Do not redistribute individual records.
