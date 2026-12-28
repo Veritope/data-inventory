@@ -12336,7 +12336,8 @@
     match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
     RAW.tar is a GEO bundle and does not guarantee sequencing reads.
   caveats: Only one post-treatment record carries a complete-response label. Avoid including later specimens
-    in a pretreatment model and verify MSI before restriction. Dataset reuse terms unverified.
+    in a pretreatment model and verify MSI before restriction. Treat GSE156281 as an overlapping source when counting
+    rectal biopsies and resections. Check for duplicated data before pooling. Dataset reuse terms unverified.
 - id: geo-gse136872-rectal-multiregion-cna
   name: Multiregion rectal copy number before and after treatment (GEO GSE136872)
   category: cancer-genomics
@@ -38052,8 +38053,8 @@
     why: G31. Provides a clinical comparison of treatment-associated expression and tissue composition.
   agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE156281_RAW.tar
     and passed a byte-range content check. Check standalone data terms before reuse.
-  caveats: Confirm donor correspondence before pairing. GSE190826 has a closely related design, and cohort
-    overlap needs to be checked. GEO materials do not state a separate license in the study metadata.
+  caveats: Confirm donor correspondence before pairing. Treat GSE190826 as an overlapping source when counting
+    rectal biopsies and resections. Check for duplicated data before pooling. GEO materials do not state a separate license in the study metadata.
 - id: geo-gse165252-esophageal-perfect-serial-biopsy
   name: Serial esophageal adenocarcinoma expression in the PERFECT trial (GSE165252)
   category: cancer-genomics
@@ -39348,3 +39349,686 @@
     from RNA titles gives candidate keys matching all 50 tumor RNA flags. One candidate key matches two titles and
     28 titles remain unassigned. These associations require confirmation. Cross-sectional exposure only. No response
     or matched relapse field.
+
+- id: geo-gse261294-crc-c10-aurora-expression
+  name: Colorectal cancer C10 expression under Aurora A inhibition (GSE261294)
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA sequencing counts from C10 colorectal cancer cells in a study of Aurora A signaling and
+    response to EGFR inhibitors.
+  scale: 12 GEO records. One cell line under multiple treatment conditions.
+  modalities:
+  - rna-seq
+  - cell-line
+  - drug-response
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261294&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261294/suppl/GSE261294_rawcounts_C10.tsv.gz
+  license: unknown
+  size_bytes: 810923
+  access: open
+  accessions:
+  - GSE261294
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:40917509
+    - PRJNA1086439
+  relevance:
+    programs:
+    - design
+    why: G31. Provides an alternative pathway comparison for colorectal tumor response signatures.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE261294_rawcounts_C10.tsv.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: Check the condition fields for exposure and combination effects. Replicates share a founder. GEO
+    materials do not state a separate license in the study metadata.
+- id: geo-gse82236-crc-hca7-cetuximab-paired
+  name: HCA7-derived colorectal cancer sublines with different cetuximab responses (GSE82236)
+  category: cancer-genomics
+  species:
+  - human
+  description: Gene and small RNA profiles from the related CC and CC-CR colorectal cancer models.
+  scale: 12 GEO records. Six bulk mRNA and six miRNA libraries from one line family.
+  modalities:
+  - rna-seq
+  - mirna-seq
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE82236&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE82nnn/GSE82236/suppl/GSE82236_RNAseq_counts.txt.gz
+  license: unknown
+  size_bytes: 450499
+  access: open
+  accessions:
+  - GSE82236
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:29035371
+    - PRJNA324412
+  relevance:
+    programs:
+    - design
+    why: G31. Enables comparisons between resistant and sensitive colorectal cancer sublines.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE82236_RNAseq_counts.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: The direct link contains mRNA counts. The other GEO matrix covers small RNA. Keep both assays grouped
+    by the original founder. GEO materials do not state a separate license in the study metadata.
+- id: geo-gse63916-hn-oecm1-cetuximab-array
+  name: Head and neck carcinoma OECM-1 and cetuximab-resistant derivative (GSE63916)
+  category: cancer-genomics
+  species:
+  - human
+  description: Array expression profiles from a parental oral cancer line and its cetuximab-resistant counterpart.
+  scale: 2 GEO records. One profile in each state.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63916&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63916/matrix/GSE63916_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 559032
+  access: open
+  accessions:
+  - GSE63916
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PRJNA269491
+  relevance:
+    programs:
+    - design
+    why: G31. Provides a matched model of anti-EGFR response.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE63916_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: GSE261770 and GSE264007 contain the same founder line. These archives cannot be counted as separate
+    founders. GEO materials do not state a separate license in the study metadata.
+- id: geo-gse71210-crc-difi-cetuximab-array
+  name: Cetuximab response in the DiFi colorectal cancer line family (GSE71210)
+  category: cancer-genomics
+  species:
+  - human
+  description: Array comparison of DiFi colorectal cancer cells and the related DiFi5 model.
+  scale: 2 GEO records. Two profiles from one line family.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71210&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71210/matrix/GSE71210_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 171259
+  access: open
+  accessions:
+  - GSE71210
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PRJNA290584
+  relevance:
+    programs:
+    - design
+    why: G31. Provides a within-line comparison for acquired resistance to anti-EGFR therapy.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE71210_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: Check the distinct study conditions and derivatives in GSE262796 before combining results. GEO materials
+    do not state a separate license in the study metadata.
+- id: geo-gse264007-hn-oecm1-passage-rna
+  name: Serial OECM-1 expression in a cetuximab resistance study (GSE264007)
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA sequencing of a human oral cancer model at successive passages, with an FPKM table at GEO.
+  scale: 21 GEO records. Repeated profiles from one line.
+  modalities:
+  - rna-seq
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264007&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE264nnn/GSE264007/suppl/GSE264007_GA1072_FPKM.txt.gz
+  license: unknown
+  size_bytes: 1702264
+  access: open
+  accessions:
+  - GSE264007
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41205596
+    - PRJNA1100541
+  relevance:
+    programs:
+    - design
+    why: G31. Helps distinguish early and persistent expression shifts.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE264007_GA1072_FPKM.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: Passage and treatment history may coincide. The study shares a line and a publication with GSE261770.
+    GEO materials do not state a separate license in the study metadata.
+- id: geo-gse261770-hn-oecm1-cal27-cetuximab
+  name: OECM-1 and CAL-27 expression across cetuximab response states (GSE261770)
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA sequencing of two head and neck cancer lines and related resistant derivatives.
+  scale: 4 GEO records. Four records represent two line families.
+  modalities:
+  - rna-seq
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261770&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261770/suppl/GSE261770_GA928_FPKM.txt.gz
+  license: unknown
+  size_bytes: 799844
+  access: open
+  accessions:
+  - GSE261770
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41205596
+    - PRJNA1088830
+  relevance:
+    programs:
+    - design
+    why: G31. Provides a within-line comparison across acquired treatment states.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE261770_GA928_FPKM.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: The FPKM matrix includes one measurement per condition. GSE264007 expands one model into a passage
+    series. GEO materials do not state a separate license in the study metadata.
+- id: geo-gse235417-hn-pdx-cetuximab-control
+  name: Oral cavity xenograft expression in a cetuximab response study (GSE235417)
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA sequencing of the UCLHN04 human head and neck cancer xenograft, with author-defined control
+    and resistant labels.
+  scale: 6 GEO records. Three profiles per group from a single model.
+  modalities:
+  - rna-seq
+  - xenograft
+  - drug-response
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE235417&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE235nnn/GSE235417/suppl/GSE235417_counts.csv.gz
+  license: unknown
+  size_bytes: 474171
+  access: open
+  accessions:
+  - GSE235417
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PRJNA986024
+  relevance:
+    programs:
+    - design
+    why: G31. Provides an archived resistant tumor comparison under anti-EGFR exposure.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE235417_counts.csv.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: Treatment may differ with response state. Check possible model reuse with HNC004 in GSE307896 and
+    GSE303798 before counting founders. GEO materials do not state a separate license in the study metadata.
+- id: geo-gse245159-hn-cal27-cetuximab-microarray
+  name: CAL27 expression profiles in a miR-451a and cetuximab study (GSE245159)
+  category: cancer-genomics
+  species:
+  - human
+  description: Expression arrays from oral cancer samples with differing cetuximab histories and miRNA conditions.
+  scale: 4 GEO records. Four array measurements from the CAL27 family.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245159&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE245nnn/GSE245159/matrix/GSE245159_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 1503497
+  access: open
+  accessions:
+  - GSE245159
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:38943031
+    - PRJNA1027276
+  relevance:
+    programs:
+    - design
+    why: G31. Provides a model-level comparison for anti-EGFR response markers.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE245159_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: Check treatment labels before identifying the parental contrast. The study also deposited ChIRP
+    data separately. GEO materials do not state a separate license in the study metadata.
+- id: geo-gse245153-hn-cal27-mir451-chromatin
+  name: Chromatin association data in a CAL27 cetuximab study (GSE245153)
+  category: cancer-genomics
+  species:
+  - human
+  description: DNA-associated measurements in a miR-451a study of human oral cancer with ChIRP sequencing.
+  scale: 4 GEO records. Four deposited genomic DNA records.
+  modalities:
+  - chirp-seq
+  - cell-line
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245153&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE245nnn/GSE245153/suppl/GSE245153_RAW.tar
+  license: unknown
+  size_bytes: 4505600
+  access: open
+  accessions:
+  - GSE245153
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:38943031
+    - PRJNA1027257
+  relevance:
+    programs:
+    - design
+    why: G31. Links the expression study to an orthogonal chromatin association assay.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE245153_RAW.tar
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: GEO labels the library strategy as OTHER. Refer to the series description to interpret the assay
+    and check source labels against GSE245159. GEO materials do not state a separate license in the study metadata.
+- id: geo-gse171920-breast-epha2-genomic-screen
+  name: Genomic array measurements in a breast cancer antibody study (GSE171920)
+  category: cancer-genomics
+  species:
+  - human
+  description: Genomic DNA microarrays from MDA-MB-231 breast cancer models in a study of antibody treatment
+    and resistance.
+  scale: 6 GEO records. Six measurements with antibody and time labels.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171920&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171920/matrix/GSE171920_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 2742641
+  access: open
+  accessions:
+  - GSE171920
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36976175
+    - PRJNA721399
+  relevance:
+    programs:
+    - design
+    why: G31. Provides an additional readout for a study that also addressed anti-EGFR responses.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE171920_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: The GEO assay describes an anti-EphA2 comparison. Use the sample conditions to interpret the series
+    and keep genomic abundance separate from expression. GEO materials do not state a separate license in the
+    study metadata.
+- id: geo-gse214146-hn-sjg-drug-single-cell
+  name: Single-cell drug response in two head and neck carcinoma models (GSE214146)
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA and antibody-derived measurements from patient-derived SJG17 and SJG26 head and neck cancer
+    models in a pharmacology study.
+  scale: 93 GEO records. Repeated measurements in two founder models.
+  modalities:
+  - single-cell-rna-seq
+  - cell-line
+  - drug-response
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214146&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214146/suppl/GSE214146_SJG17_ADT_filtered_NTDMSO_NTAG_AGDMSO_AGAG.csv.gz
+  license: unknown
+  size_bytes: 228792
+  access: open
+  accessions:
+  - GSE214146
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PRJNA884118
+  relevance:
+    programs:
+    - design
+    why: G31. Provides model-specific variation across cells and drug conditions.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE214146_SJG17_ADT_filtered_NTDMSO_NTAG_AGDMSO_AGAG.csv.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: The link points to a filtered SJG17 antibody-derived table. GEO lists additional files for the other
+    model and data types. Plates and cells share a founder. GEO materials do not state a separate license in
+    the study metadata.
+- id: geo-gse137524-hn-scc-cetuximab-single-cell
+  name: Single-cell RNA profiles of early cetuximab response (GSE137524)
+  category: cancer-genomics
+  species:
+  - human
+  description: Single-cell transcriptional measurements from human SCC1, SCC6 and SCC25 head and neck cancer
+    cell lines.
+  scale: 12 GEO records. Four GEO records per founder line.
+  modalities:
+  - single-cell-rna-seq
+  - cell-line
+  - drug-response
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137524&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137524/suppl/GSE137524_exprsSCC1Matrix.csv.gz
+  license: unknown
+  size_bytes: 30164368
+  access: open
+  accessions:
+  - GSE137524
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:32362655
+    - PRJNA565769
+  relevance:
+    programs:
+    - design
+    why: G31. Helps compare early cellular heterogeneity with shifts in bulk expression.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE137524_exprsSCC1Matrix.csv.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: The link gives the SCC1 matrix. See the separate SCC6 and SCC25 matrices. GSE114446 and GSE135604
+    cover related models. GEO materials do not state a separate license in the study metadata.
+- id: geo-gse135604-hn-scc-cetuximab-accessibility
+  name: Chromatin accessibility in a cetuximab response study (GSE135604)
+  category: cancer-genomics
+  species:
+  - human
+  description: ATAC sequencing of the SCC1, SCC6 and SCC25 head and neck squamous cell carcinoma lines.
+  scale: 18 GEO records. Six GEO records per line.
+  modalities:
+  - atac-seq
+  - cell-line
+  - drug-response
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135604&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135604/suppl/GSE135604_ATACpeakset.csv.gz
+  license: unknown
+  size_bytes: 10196690
+  access: open
+  accessions:
+  - GSE135604
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:32362655
+    - PRJNA559403
+  relevance:
+    programs:
+    - design
+    why: G31. Provides a chromatin reference alongside transcript measurements in related treatment groups.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE135604_ATACpeakset.csv.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: The processed link gives the peak set. Samples share founders with GSE114446 and GSE137524. GEO
+    materials do not state a separate license in the study metadata.
+- id: geo-gse114446-hn-scc-early-cetuximab-bulk
+  name: Early bulk expression time course under cetuximab (GSE114446)
+  category: cancer-genomics
+  species:
+  - human
+  description: Bulk RNA sequencing of SCC1, SCC6 and SCC25 head and neck cancer cells under cetuximab or vehicle.
+  scale: 33 GEO records. Eleven measurements per line, with time labels and baseline controls.
+  modalities:
+  - rna-seq
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE114446&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE114nnn/GSE114446/suppl/GSE114446_STCCountsCG.txt.gz
+  license: unknown
+  size_bytes: 3802045
+  access: open
+  accessions:
+  - GSE114446
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:32362655
+    - PRJNA471358
+  relevance:
+    programs:
+    - design
+    why: G31. Assesses how much of a late expression change is already present soon after exposure.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE114446_STCCountsCG.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: GSE137524 and GSE135604 include related assays. SCC25 also appears in GSE98812. GEO materials do
+    not state a separate license in the study metadata.
+- id: geo-gse131108-hn-fadu-cetuximab-array
+  name: Array expression of parental and resistant FaDu cells (GSE131108)
+  category: cancer-genomics
+  species:
+  - human
+  description: Head and neck cancer microarrays from the FaDu line family in two cetuximab response states.
+  scale: 2 GEO records. One measurement per state.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131108&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131108/matrix/GSE131108_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 438812
+  access: open
+  accessions:
+  - GSE131108
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PRJNA542666
+  relevance:
+    programs:
+    - design
+    why: G31. Provides a within-founder comparison with other cetuximab exposure studies.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE131108_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: GSE306480 includes FaDu. Verify cell labels and exposure timing when comparing archives. GEO materials
+    do not state a separate license in the study metadata.
+- id: geo-gse114928-oral-cetuximab-three-founder
+  name: Cetuximab resistance in three oral carcinoma models (GSE114928)
+  category: cancer-genomics
+  species:
+  - human
+  description: Expression arrays from control and resistant Sa3, SAS and HSC3 oral squamous cell carcinoma
+    lines.
+  scale: 6 GEO records. One paired contrast in each of three line families.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE114928&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE114nnn/GSE114928/matrix/GSE114928_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 1737135
+  access: open
+  accessions:
+  - GSE114928
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PRJNA473145
+  relevance:
+    programs:
+    - design
+    why: G31. Evaluates consistency of acquired treatment-state expression across human cancer models.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE114928_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: A single profile per condition limits within-line uncertainty estimates. GEO materials do not state
+    a separate license in the study metadata.
+- id: geo-gse61495-hn-cetuximab-early-array
+  name: Early cetuximab response in four head and neck cancer lines (GSE61495)
+  category: cancer-genomics
+  species:
+  - human
+  description: Microarray measurements in CAL27, SC263, LICR HN1 and LICR HN2 cells with vehicle and cetuximab
+    arms.
+  scale: 24 GEO records. Six records in each line family.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE61495&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE61nnn/GSE61495/matrix/GSE61495_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 6109359
+  access: open
+  accessions:
+  - GSE61495
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:25192874
+    - PRJNA261312
+  relevance:
+    programs:
+    - design
+    why: G31. Helps distinguish early response from changes associated with acquired resistance.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE61495_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: Baseline sensitivity may differ by line. CAL27 occurs in several related series. GEO materials do
+    not state a separate license in the study metadata.
+- id: geo-gse30255-lung-hcc827-cetuximab-array
+  name: Cetuximab-resistant lung cancer subclones and parental HCC827 (GSE30255)
+  category: cancer-genomics
+  species:
+  - human
+  description: Microarray profiles of the HCC827 lung cancer model in a study of ERBB2 signaling.
+  scale: 5 GEO records. One parental sample and four resistant clones.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30255&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE30nnn/GSE30255/matrix/GSE30255_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 4710551
+  access: open
+  accessions:
+  - GSE30255
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:21900593
+    - PRJNA143749
+  relevance:
+    programs:
+    - design
+    why: G31. Provides a tissue comparison for acquired cetuximab response markers.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE30255_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: The clones share a parental line, which limits the independent sample size. GEO materials do not
+    state a separate license in the study metadata.
+- id: geo-gse21483-hn-scc1-cetuximab-array
+  name: Expression in SCC1 and the 1Cc8 head and neck cancer derivative (GSE21483)
+  category: cancer-genomics
+  species:
+  - human
+  description: Microarray comparison of related cetuximab-sensitive and resistant head and neck cancer cells.
+  scale: 6 GEO records. Three records in each of two response groups.
+  modalities:
+  - microarray
+  - cell-line
+  - drug-response
+  formats:
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE21483&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE21nnn/GSE21483/matrix/GSE21483_series_matrix.txt.gz
+  license: unknown
+  size_bytes: 1621062
+  access: open
+  accessions:
+  - GSE21483
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:20856931
+    - PMID:27650546
+    - PRJNA126035
+  relevance:
+    programs:
+    - design
+    why: G31. Provides a late response comparison for a model represented in acute response studies.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE21483_series_matrix.txt.gz
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: Two publications are linked. SCC1 also appears in GSE114446 and related data. GEO materials do not
+    state a separate license in the study metadata.
+- id: geo-gse121805-crc-oncoalvo-somatic-assay
+  name: Somatic mutation assay study in colorectal cancer (GSE121805)
+  category: cancer-genomics
+  species:
+  - human
+  description: Targeted genotyping of colorectal specimens at selected positions in six genes in an anti-EGFR
+    study.
+  scale: 553 GEO records. The series describes 457 colorectal samples and 96 normal references.
+  modalities:
+  - somatic-variants
+  - clinical
+  formats:
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121805&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE121nnn/GSE121805/suppl/GSE121805_Processed_Results_OncoAlvo.xlsx
+  license: unknown
+  size_bytes: 17384
+  access: open
+  accessions:
+  - GSE121805
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PRJNA498496
+  relevance:
+    programs:
+    - design
+    why: G31. Helps identify the scope of mutation testing in an anti-EGFR biomarker study.
+  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE121805_Processed_Results_OncoAlvo.xlsx
+    and passed a byte-range content check. Check standalone data terms before reuse.
+  caveats: The link gives a processed workbook. Verify end points before assuming therapy response labels are
+    available. Follow the data terms for human molecular data. GEO materials do not state a separate license
+    in the study metadata.
