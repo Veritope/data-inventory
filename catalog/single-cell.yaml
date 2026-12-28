@@ -4793,3 +4793,49 @@
   caveats: Treatment and mismatch-repair status need explicit stratification. GEO directs raw sequence access
     to GSA. Check restrictions there. This row covers only public GEO material. Verify permission for commercial
     reuse.
+- id: zenodo-13901180-stage-iii-crc-imc
+  name: Stage III colorectal cancer imaging mass cytometry and cell coordinates (Zenodo 13901180)
+  category: single-cell
+  species:
+  - human
+  description: The coordinate file contains 903,125 cells, ten phenotype labels and 52 distinct tissue identifiers.
+    Pairing batch with ImageNumber gives 170 images, 163 in Cancer and seven in Control. Companion data
+    include annotated H5AD and R objects and an image archive.
+  scale: 903,125 cells, 170 image keys, 4 release files
+  modalities:
+  - imaging-mass-cytometry
+  - spatial-proteomics
+  - cell-phenotypes
+  formats:
+  - csv
+  - h5ad
+  - rds
+  - tar
+  - gzip
+  landing_url: https://zenodo.org/records/13901180
+  download_url: https://zenodo.org/api/records/13901180/files/single_cell_phenotypes_and_coordinates.csv/content
+  api: https://zenodo.org/api/records/13901180
+  size_bytes: 7457852025
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.5281/zenodo.13901180
+  provenance:
+    maintainer: Lee, HoJoon et al. via Zenodo
+    key_refs:
+    - 10.5281/zenodo.13901180
+    - PMID:40189697
+    - 10.1038/s41698-025-00853-5
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 protein-level spatial context for early disease, with cell labels and coordinates for image-specific
+      composition checks.
+  agent_access: The direct link is the cell-coordinate CSV. Use the pinned API file list for the H5AD, Seurat
+    and raw image objects and verify MD5 values. Retain batch, ImageNumber and ObjectNumber within the coordinate
+    table.
+  caveats: Image numbers repeat across batches. Both control tissue identifiers also occur in Cancer. Labels
+    are nested within tissue. Confirm MSI from independent annotations before any MSS subgroup use.
