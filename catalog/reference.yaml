@@ -5738,3 +5738,74 @@
   caveats: UniProtKB entries and RefSeq isoforms overlap and should not be added as independent observations.
     P36269 and NP_004112.2 have the same amino acid sequence. XP and XM records are computational predictions.
     Check underlying resource terms before redistribution.
+
+- id: pxd052447-dqglyco-reference
+  name: PXD052447 — DQGlyco quantitative glycoproteomics reference (Potel et al., 2025)
+  category: reference
+  species:
+  - human
+  - mouse
+  description: Human and mouse mass spectrometry benchmark with quantitative glycosylation data and search
+    outputs. Includes multiple biological contexts. Zenodo 14443693 archives the accompanying analysis code.
+  scale: 18 TSV tables in a mixed-species deposit. PRIDE lists 468 raw files among 540 files
+  modalities:
+  - glycoproteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - byonic
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD052447
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD052447
+  size_bytes: 987585477372
+  accessions:
+  - PXD052447
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1038/s41594-025-01485-w
+    - PMID:39930009
+  relevance:
+    programs:
+    - design
+    why: Evaluate measurement reproducibility and enrichment effects before comparing human tissue glycopeptides.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Filter metadata to the appropriate species and biological source. This study does not validate a
+    human cancer association. CC0 applies to the PRIDE deposit. Check related resources separately.
+- id: cysdbase-human-cysteine-ptms
+  name: CysDBase — Human cysteine modifications and protein structure annotations
+  category: reference
+  species:
+  - human
+  description: A cross-species reference of seven cysteine modification classes, including metal binding and
+    disulfide bonds. The human subset links sites to sequence context, structures, cellular location and references
+    where available.
+  scale: Seven classes with optional structure descriptors. Restrict G32 lookups to human proteins.
+  modalities:
+  - post-translational-modifications
+  - protein-structure
+  formats:
+  - html
+  landing_url: https://cysdbase.bits-hyderabad.ac.in/
+  accessions:
+  - PMID:42117294
+  license: unknown
+  access: open
+  provenance:
+    maintainer: BITS Pilani Hyderabad Campus / CysDBase
+    key_refs:
+    - 10.1093/database/baag021
+    - PMID:42117294
+  relevance:
+    programs:
+    - design
+    why: Helps determine whether an apparent human site is involved in a structural metal-binding or disulfide
+      interaction, a common source of misinterpretation in retrospective analyses.
+  agent_access: The public database provides a search interface. The companion query client is documented at
+    https://github.com/devhimd19/CysDBase.
+  caveats: CysDBase is a distinct resource from CysDB. Secondary annotations may overlap UniProt and PDB. A
+    public query client does not establish rights for bulk redistribution. No dataset reuse license was identified.

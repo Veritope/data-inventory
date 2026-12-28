@@ -4462,3 +4462,511 @@
   caveats: The paired data are plotted only. Initial H-scores average two replicates and follow-up uses one. The
     full cohort has mixed MSI status. These observations cannot establish treatment-specific escape. The landing
     page is the NLM full article XML.
+
+- id: pxd051909-lim2405-glyco
+  name: PXD051909 — LIM2405 CRC model glycoproteome (Kawahara et al., 2025)
+  category: functional-assay
+  species:
+  - human
+  description: Proteome and glycoproteome of a patient-derived caecal adenocarcinoma cell line. PRIDE describes
+    the model as LIM2405, CVCL_4437. Associated GlycoPOST accession GPST000425.
+  scale: One cell-line model. PRIDE lists 13 raw files among 25 files
+  modalities:
+  - glycoproteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - byonic
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD051909
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD051909
+  size_bytes: 27310038494
+  accessions:
+  - PXD051909
+  - GPST000425
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.mcpro.2025.100927
+    - PMID:39947398
+  relevance:
+    programs:
+    - design
+    why: Distinguish model-cell glycoforms from patterns measured in mixed clinical tissue.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Verify model identity against PRIDE and the study before joining files with divergent line labels.
+    Replicates of one line cannot establish patient replication. CC0 applies to the PRIDE deposit. Check related
+    resources separately.
+- id: pxd047840-drugmap-pan-cancer
+  name: DrugMap — Pan-cancer cysteine ligandability atlas (Bar-Peled laboratory, Cell 2024)
+  category: functional-assay
+  species:
+  - human
+  description: Primary TMT mass spectrometry, peptide search tables and reporter ion measurements across 416
+    cancer models from 25 lineages. The authors reported 78,523 quantified cysteines and 5,957 meeting their
+    ligandability definition.
+  scale: 1,206 ProteomeXchange files including 409 RAW files and 388 MS2 search tables. Models and assay replicates
+    share multiplexes.
+  modalities:
+  - chemoproteomics
+  - proteomics
+  - tmt
+  - abpp
+  formats:
+  - thermo-raw
+  - txt
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD047840
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD047840
+  accessions:
+  - PXD047840
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.cell.2024.03.027
+    - PMID:38653237
+    - PRIDE:PXD047840
+  relevance:
+    programs:
+    - design
+    why: Provides independent human cancer models for checking whether apparent G32 cysteine signals resolve
+      a single site, a doubly modified peptide or a missing measurement.
+  agent_access: PRIDE metadata at the project API. Author tables were verified against the pinned tree https://github.com/bplab-compbio/DrugMap/tree/aa373ab15866775f02f1dd470347a9ad9fbb7d41/Data
+    and the model map at https://drugmap.net/download.php?file=batch.map.txt. Use the common batch identifier.
+    See GSE256467 for the separate transcriptional study.
+  caveats: Multiple reporter channels share one precursor. Treat batches and donor aliases as groups. PSM false
+    discovery rates do not determine site localization confidence. PRIDE CC0 does not automatically cover GitHub
+    or portal content. The study does not directly replicate the Kuljanin compound panel.
+- id: pxd038232-cancer-dependency-cysteines
+  name: Cysteine function in cancer dependency proteins — Three matched proteomics deposits
+  category: functional-assay
+  species:
+  - human
+  description: Human proteomics supporting an analysis of cysteine function in cancer dependency genes. The
+    publication combines residue-level phenotypes with measurements in native and denatured protein samples.
+  scale: Three experiments with 127, 73 and 38 RAW files respectively, plus tabular results and sample annotations.
+  modalities:
+  - chemoproteomics
+  - proteomics
+  - functional-genomics
+  formats:
+  - thermo-raw
+  - txt
+  - tsv
+  - xlsx
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD038232
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/09/PXD038232/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD038232
+  accessions:
+  - PXD038232
+  - PXD038239
+  - PXD041314
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1038/s41589-023-01428-w
+    - PMID:37783940
+    - PRIDE:PXD038232
+    - PRIDE:PXD038239
+    - PRIDE:PXD041314
+  relevance:
+    programs:
+    - design
+    why: Tests whether a cysteine detection has independent evidence of functional relevance or depends on
+      protein conformation. The sequencing companion is PRJNA905477.
+  agent_access: Public PRIDE project JSON and archive file listing. For multiple accessions substitute each
+    accession in the project URL and read the matching files with the published sample map.
+  caveats: All three accessions belong to one study. Distinguish protein abundance, modification, accessibility
+    and cellular phenotype. CC0 covers the PRIDE files only.
+- id: pxd043879-variant-cysteinome
+  name: Chemoproteogenomic analysis of the missense variant cysteinome
+  category: functional-assay
+  species:
+  - human
+  description: Sample-matched human proteomics, individualized sequence databases and search outputs from a
+    study of cysteines gained or lost through missense variation. The matching transcript and exome data are
+    in PRJNA997729.
+  scale: 110 RAW and 108 pepXML files, 25 FASTA or FA files and a TSV sample map.
+  modalities:
+  - chemoproteomics
+  - proteogenomics
+  - mass-spectrometry
+  formats:
+  - thermo-raw
+  - pepxml
+  - fasta
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD043879
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/10/PXD043879/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD043879
+  accessions:
+  - PXD043879
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1038/s41467-024-53520-x
+    - PMID:39468056
+    - PRIDE:PXD043879
+  relevance:
+    programs:
+    - design
+    why: Tests reference peptide uniqueness and numbering across alleles, including polymorphic class I sequences,
+      before attributing a signal to one human protein.
+  agent_access: Public PRIDE project JSON and archive file listing. For multiple accessions substitute each
+    accession in the project URL and read the matching files with the published sample map.
+  caveats: The companion study reanalyzes PXD023059 and PXD029500. Do not count overlaps as independent evidence.
+    A variant sequence match requires quality assessment before clinical interpretation.
+- id: pxd023059-sp3-faims-human-cysteinome
+  name: SP3-FAIMS human cysteinome reference (Yan et al., 2021)
+  category: functional-assay
+  species:
+  - human
+  description: Human cysteine chemoproteomics across cell lines, proteases and fractionation settings. Corresponding
+    search results help separate missing measurements from biological differences.
+  scale: 22 Thermo RAW files, 20 pepXML search outputs and sample annotations.
+  modalities:
+  - chemoproteomics
+  - proteomics
+  - faims
+  formats:
+  - thermo-raw
+  - pepxml
+  - xml
+  - tsv
+  - txt
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD023059
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD023059/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD023059
+  accessions:
+  - PXD023059
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1002/cbic.202000870
+    - PMID:33442901
+    - PRIDE:PXD023059
+  relevance:
+    programs:
+    - design
+    why: A coverage control for retrospective G32 peptide mapping across acquisition conditions.
+  agent_access: Public PRIDE project JSON and archive file listing. For multiple accessions substitute each
+    accession in the project URL and read the matching files with the published sample map.
+  caveats: Used again in the PXD043879 publication. Coverage depends on the experiment. A peptide absent from
+    this deposit cannot establish absence of a protein.
+- id: pxd029500-sp3-rox-redox
+  name: SP3-ROx — Cell-state-dependent redox-sensitive cysteine measurements
+  category: functional-assay
+  species:
+  - human
+  description: Human cysteine redox profiling with mass spectra and search results. Includes a comparison between
+    resting and activated T cells.
+  scale: 42 Thermo RAW files and 42 pepXML search outputs with a FASTA and workflow files.
+  modalities:
+  - redox-proteomics
+  - chemoproteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - pepxml
+  - fasta
+  - txt
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD029500
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/03/PXD029500/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD029500
+  accessions:
+  - PXD029500
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.mcpro.2022.100218
+    - PMID:35219905
+    - PRIDE:PXD029500
+  relevance:
+    programs:
+    - design
+    why: Identifies cell-state dependence that could confound a residue-level tumor selectivity or normal immune-cell
+      safety claim.
+  agent_access: Public PRIDE project JSON and archive file listing. For multiple accessions substitute each
+    accession in the project URL and read the matching files with the published sample map.
+  caveats: Reanalyzed in the PXD043879 publication. Redox sensitivity and chemical competition reflect different
+    measurements. No patient outcomes.
+- id: pxd044402-plate-cysteine-competition
+  name: Plate-based cysteine profiling in human cells (Cell Chemical Biology, 2024)
+  category: functional-assay
+  species:
+  - human
+  description: Independent plate-format assessment of reactive cysteines across three human cell lines. The
+    deposit contains paired raw spectra and peptide-spectrum match files.
+  scale: 38 Thermo RAW files with 38 mzIdentML files and a text file.
+  modalities:
+  - chemoproteomics
+  - proteomics
+  - tmt
+  - abpp
+  formats:
+  - thermo-raw
+  - mzidentml
+  - txt
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD044402
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/12/PXD044402/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD044402
+  accessions:
+  - PXD044402
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.chembiol.2023.11.015
+    - PMID:38118439
+    - PRIDE:PXD044402
+  relevance:
+    programs:
+    - design
+    why: Tests whether specific peptide assignments from PXD022511 recur in a separate plate-format study.
+  agent_access: Public PRIDE project JSON and archive file listing. For multiple accessions substitute each
+    accession in the project URL and read the matching files with the published sample map.
+  caveats: Shares aspects of the original SLC-ABPP analytical workflow. Check cell-line overlap, modified peptide
+    assignment and channel layouts before interpreting replication.
+- id: pxd042403-cell-surface-cysteinome
+  name: Cell surface cysteinome — Human enrichment and redox profiling
+  category: functional-assay
+  species:
+  - human
+  description: Human cell surface cysteine mass spectrometry with enrichment, redox and compound profiling
+    experiments. Paired raw and peptide search files are available.
+  scale: 25 Thermo RAW files and 25 pepXML files.
+  modalities:
+  - chemoproteomics
+  - surface-proteomics
+  - redox-proteomics
+  formats:
+  - thermo-raw
+  - pepxml
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD042403
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD042403/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042403
+  accessions:
+  - PXD042403
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1021/jacsau.3c00707
+    - PMID:38155636
+    - PRIDE:PXD042403
+  relevance:
+    programs:
+    - design
+    why: G32 can use this map as an independent compartment check for proposed extracellular sites and evaluate
+      intracellular contamination.
+  agent_access: Public PRIDE project JSON and archive file listing. For multiple accessions substitute each
+    accession in the project URL and read the matching files with the published sample map.
+  caveats: Enrichment alone does not prove extracellular orientation, accessibility to a binding partner or
+    a safe normal tissue window.
+- id: pxd054043-cysp3-96-cysteinome
+  name: CySP3-96 — Human cysteine profiling across preparation and acquisition conditions
+  category: functional-assay
+  species:
+  - human
+  description: Human mass spectrometry measurements from a plate-based cysteine profiling study. Search outputs
+    and the open article supplements provide peptide-level comparisons across assay conditions.
+  scale: 208 ProteomeXchange files including 106 RAW and 102 XML files.
+  modalities:
+  - chemoproteomics
+  - proteomics
+  - faims
+  formats:
+  - thermo-raw
+  - pepxml
+  - json
+  - xml
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD054043
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD054043
+  accessions:
+  - PXD054043
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.mcpro.2024.100898
+    - PMID:39706478
+    - PRIDE:PXD054043
+  relevance:
+    programs:
+    - design
+    why: Assesses how robustly a site can be detected across preparation, loading and acquisition conditions
+      before comparing human paralogs.
+  agent_access: Public PRIDE JSON. Resolve matching file names and URLs in the ProteomeXchange XML at https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD054043&outputMode=XML.
+  caveats: Method benchmarking replicates share samples and laboratory protocols. Compare independent cell
+    models separately. Article supplements may have their own license.
+- id: pxd076162-lysis-confounding-cysteines
+  name: Human cysteine profiling controls for oxidation during sample extraction
+  category: functional-assay
+  species:
+  - human
+  description: Matched human proteomics data in a study of oxidation artifacts during sample extraction, including
+    PANC-1 measurements and a protein-specific follow-up. The MassIVE portion is MSV000102508.
+  scale: 16 files for PXD076162 and 42 for PXD081578 in ProteomeXchange.
+  modalities:
+  - chemoproteomics
+  - redox-proteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - zip
+  - txt
+  - tsv
+  - xlsx
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD076162
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD076162
+  accessions:
+  - PXD076162
+  - PXD081578
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.chembiol.2026.08.005
+    - PMID:42673962
+    - PRIDE:PXD076162
+    - PRIDE:PXD081578
+  relevance:
+    programs:
+    - design
+    why: Provides a control dataset for distinguishing extraction-related measurement artifacts from in-cell
+      target engagement.
+  agent_access: Public PRIDE metadata. See file manifests https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD076162&outputMode=XML
+    and https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD081578&outputMode=XML.
+  caveats: The two PRIDE accessions and MSV000102508 are linked parts of one paper. Extrapolation to other
+    preparation protocols requires independent evidence.
+- id: pxd044946-iprox-human-drug-cysteinome
+  name: Human proteome-wide assessment of 70 drugs — iProX IPX0003832000
+  category: functional-assay
+  species:
+  - human
+  description: The authors report a comparative map of more than 24,000 human cysteines across 70 drugs. Spectra
+    and search results accompany processed quantitative tables in the article supplements.
+  scale: 428 files listed in ProteomeXchange comprising 253 RAW, 174 TAB and one XLSX file.
+  modalities:
+  - chemoproteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - tab
+  - xlsx
+  - xml
+  landing_url: https://www.iprox.org/page/project.html?id=IPX0003832000
+  api: https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD044946&outputMode=XML
+  accessions:
+  - PXD044946
+  - IPX0003832000
+  license: unknown
+  access: open
+  provenance:
+    maintainer: iProX / ProteomeXchange
+    key_refs:
+    - 10.1038/s41467-025-60068-x
+    - PMID:40419519
+    - ProteomeXchange:PXD044946
+  relevance:
+    programs:
+    - design
+    why: A separate platform for evaluating the reproducibility of human drug-associated cysteine signals and
+      nonspecific effects.
+  agent_access: The project identifier and file names are available in the ProteomeXchange XML API. This is
+    an iProX deposit. The PRIDE project endpoint does not host this accession.
+  caveats: The XML manifest does not state a reuse license. Check iProX terms before redistributing data. Most
+    measurements were made in cell lysates. Interpret compound concentration and protein abundance separately.
+- id: msv000096674-astral-tmt-chemoproteomics
+  name: TMT multiplexed proteomics and chemoproteomics — Astral, Eclipse and Ascend benchmark
+  category: functional-assay
+  species:
+  - human
+  description: Human TMT acquisition comparison across three mass spectrometers. Includes protein and cysteine
+    measurements with supplementary quantitative tables.
+  scale: 237 MassIVE files across Orbitrap Astral, Eclipse and Ascend.
+  modalities:
+  - chemoproteomics
+  - proteomics
+  - tmt
+  formats:
+  - thermo-raw
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000096674
+  accessions:
+  - MSV000096674
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: MassIVE / UC San Diego
+    key_refs:
+    - 10.25345/C5HD7P48W
+    - 10.1016/j.mcpro.2025.100968
+    - PMID:40210101
+  relevance:
+    programs:
+    - design
+    why: Checks for acquisition-dependent missingness and reporter-ion biases in apparent G32 selectivity.
+  agent_access: Use the accession landing page and its Browse Dataset Files link. The deposit license is shown
+    explicitly in the record.
+  caveats: Different instruments applied to shared material are technical comparisons. Keep multiplex and biological
+    sample identifiers distinct.
+- id: msv000102508-extraction-oxidation-controls
+  name: MassIVE component of the human extraction-related oxidation study
+  category: functional-assay
+  species:
+  - human
+  description: A human mass spectrometry dataset from a study of lysis-derived oxidation. Companion PRIDE projects
+    are PXD076162 and PXD081578.
+  scale: 24 MassIVE files on an Orbitrap Fusion.
+  modalities:
+  - proteomics
+  - chemoproteomics
+  - redox-proteomics
+  formats:
+  - thermo-raw
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000102508
+  accessions:
+  - MSV000102508
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: MassIVE / UC San Diego
+    key_refs:
+    - 10.25345/C53F4M28N
+    - 10.1016/j.chembiol.2026.08.005
+    - PMID:42673962
+    - 10.5281/zenodo.21287567
+  relevance:
+    programs:
+    - design
+    why: Checks whether an apparent cysteine change could reflect sample handling.
+  agent_access: Use the accession landing page and its Browse Dataset Files link. The deposit license is shown
+    explicitly in the record.
+  caveats: This is the same study as PXD076162 and PXD081578. The Zenodo DOI identifies the analysis code,
+    which is licensed CC BY 4.0 separately from MassIVE.

@@ -15010,3 +15010,663 @@
   caveats: The selected extreme time windows exclude intermediate outcomes. This series cannot estimate
     the unselected recurrence rate. Confirm MSS at specimen level before using a restricted cohort. Probe-level
     signal has limited isoform resolution. Dataset reuse terms unverified.
+
+- id: pxd055957-crc-paired-n-glyco
+  name: PXD055957 — Paired colorectal N-glycopeptides (Liu et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Colorectal tumors and adjacent mucosa from 45 people. Gly_Sites.xlsx reports site and composition
+    intensities with H, N, A and F counts. The publication adds clinical metadata and the matching global proteome
+    is PXD055935.
+  scale: 45 pairs, 7,125 reported glycopeptide rows. PRIDE lists 90 raw files among 91 files
+  modalities:
+  - glycoproteomics
+  - n-glycosylation
+  - mass-spectrometry
+  formats:
+  - mzxml
+  - xlsx
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD055957
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD055957
+  size_bytes: 20028659321
+  accessions:
+  - PXD055957
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1002/advs.202415645
+    - PMID:40285620
+  relevance:
+    programs:
+    - design
+    why: Compare glycoform ratios at the same amino acid while tracking donor and total protein.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: MSI status is unavailable in Table S1. Check ambiguous assignments, match between runs and tissue-dependent
+    acquisition dates. The deposited Gly_C_12.mzXML matches the archive checksum but ends inside a spectrum.
+    Do not treat it as a complete raw run. CC0 applies to the PRIDE deposit. Check related resources separately.
+- id: pxd055935-crc-paired-total-proteome
+  name: PXD055935 — Paired colorectal global proteome (Liu et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Global protein quantification in the same 45 colorectal tumor and adjacent mucosa pairs as PXD055957.
+    Pro_proteinGroups.xlsx provides protein groups with LFQ and unnormalized intensities.
+  scale: 45 pairs, 7,567 protein-group rows in the companion table. PRIDE lists 90 raw files among 91 files
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - label-free-quantification
+  formats:
+  - mzxml
+  - xlsx
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD055935
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD055935
+  size_bytes: 43663175870
+  accessions:
+  - PXD055935
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1002/advs.202415645
+    - PMID:40285620
+  relevance:
+    programs:
+    - design
+    why: Control for parent abundance in the paired N-glycopeptide experiment.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Overlaps PXD055957 at the patient level. Filter group ambiguity and nonpositive intensities and
+    verify specimen identifiers before joining. CC0 applies to the PRIDE deposit. Check related resources separately.
+- id: pxd051882-crc-frozen-tissue-glyco
+  name: PXD051882 — Colorectal snap-frozen tissue glycoproteome (Kawahara et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Proteome and intact glycopeptide measurements in stage I through IV human colorectal cancer.
+    The annotated tables contain seven tumors per stage and eight adjacent-tissue specimens. GlycoPOST GPST000423
+    is a companion deposit.
+  scale: 28 tumor and 8 adjacent tissue columns. PRIDE lists 32 raw files among 68 files
+  modalities:
+  - glycoproteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - byonic
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD051882
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD051882
+  size_bytes: 92961608220
+  accessions:
+  - PXD051882
+  - GPST000423
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.mcpro.2025.100927
+    - PMID:39947398
+  relevance:
+    programs:
+    - design
+    why: Challenge CRC glycosite and composition signals with a separate cohort and TMT workflow.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: The adjacent samples come from early disease, and the table does not represent 36 patient pairs.
+    Verify channel, pooled reference and missing-value handling. Count the companion deposit once. CC0 applies
+    to the PRIDE deposit. Check related resources separately.
+- id: pxd051907-crc-pbmc-glyco
+  name: PXD051907 — Peripheral blood glycoproteome in CRC (Kawahara et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Peripheral blood mononuclear cell glycoproteomics and proteomics from the companion CRC study.
+    Healthy volunteers supply the controls. Associated GlycoPOST accession GPST000424.
+  scale: Study design includes 28 patients and 8 healthy controls. PRIDE lists 32 raw files among 68 files
+  modalities:
+  - glycoproteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - byonic
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD051907
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD051907
+  size_bytes: 76333060130
+  accessions:
+  - PXD051907
+  - GPST000424
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.mcpro.2025.100927
+    - PMID:39947398
+  relevance:
+    programs:
+    - design
+    why: Check whether leukocyte signal could explain candidate tumor-associated glycosylation.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Blood and tumor specimens overlap by patient with PXD051882. The healthy blood samples and adjacent
+    mucosa have different sources. CC0 applies to the PRIDE deposit. Check related resources separately.
+- id: pxd059755-crc-ffpe-regions-glyco
+  name: PXD059755 — FFPE colorectal and adjacent tissue glycoproteomics (Kawahara et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Mass spectrometry measurements from fixed CRC tissue and adjacent mucosa, with Byonic outputs.
+    Associated GlycoPOST accession GPST000540 and companion frozen series PXD051882.
+  scale: FFPE sub-study with five Byonic result files. PRIDE lists 10 raw files among 28 files
+  modalities:
+  - glycoproteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - byonic
+  - csv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD059755
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD059755
+  size_bytes: 22999573748
+  accessions:
+  - PXD059755
+  - GPST000540
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.mcpro.2025.100927
+    - PMID:39947398
+  relevance:
+    programs:
+    - design
+    why: Test how tissue processing and sampling affect glycopeptide detection.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Distinguish tissue regions and technical runs from unique people. Verify pairing and recruitment
+    overlap before any independent test. CC0 applies to the PRIDE deposit. Check related resources separately.
+- id: pxd055865-muc2-tissue-imaging
+  name: PXD055865 — Spatial MUC2 glycopeptide mapping (Lowery et al., 2026)
+  category: cancer-genomics
+  species:
+  - human
+  description: Mass spectrometry imaging and complementary tissue glycopeptide identifications for MUC2 in
+    mucinous tumors. Includes tissue image files, spreadsheet results and sequence references.
+  scale: 4 MS image files and 32 workbooks. PRIDE lists 48 raw files among 93 files
+  modalities:
+  - glycoproteomics
+  - o-glycosylation
+  - mass-spectrometry-imaging
+  formats:
+  - thermo-raw
+  - xlsx
+  - fasta
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD055865
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD055865
+  size_bytes: 224774144569
+  accessions:
+  - PXD055865
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1038/s41467-026-72853-3
+    - PMID:42098121
+  relevance:
+    programs:
+    - design
+    why: Distinguish mucin-rich tissue geography from membrane protein abundance in colorectal studies.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Mass spectrometry imaging and microsatellite instability share an acronym. Check tissue origin,
+    glycan class and section before interpretation. CC0 applies to the PRIDE deposit. Check related resources
+    separately.
+- id: pxd054727-crc-selectin-enrichment
+  name: PXD054727 — E-selectin affinity proteomics in metastatic CRC (Cotton et al., 2024)
+  category: cancer-genomics
+  species:
+  - human
+  description: Affinity enrichment and mass spectrometry of metastatic colorectal cancer FFPE specimens. Deposited
+    outputs include protein-level results and an experimental design.
+  scale: Three metastatic tissue specimens in the discovery workflow. PRIDE lists 10 raw files among 13 files
+  modalities:
+  - glycoproteomics
+  - proteomics
+  formats:
+  - thermo-raw
+  - txt
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD054727
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD054727
+  size_bytes: 11051568920
+  accessions:
+  - PXD054727
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1002/1878-0261.13733
+    - PMID:39508360
+  relevance:
+    programs:
+    - design
+    why: Compare enrichment of proposed CRC glycoproteins under an independent affinity readout.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Affinity selection specifies a binding class. It cannot independently localize an exact glycan composition
+    to a particular residue. CC0 applies to the PRIDE deposit. Check related resources separately.
+- id: pxd034575-crc-metastatic-cohort1
+  name: PXD034575 — Metastatic CRC tissue proteome, cohort 1 (Tanaka et al., 2024)
+  category: cancer-genomics
+  species:
+  - human
+  description: FFPE colorectal cancer tissue proteomes across anatomic sites, with protein-group results and
+    an experimental design. This first series includes matched primary and metastatic material.
+  scale: 16 patients in cohort 1. PRIDE lists 57 raw files among 61 files
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  formats:
+  - thermo-raw
+  - txt
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD034575
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD034575
+  size_bytes: 138197468994
+  accessions:
+  - PXD034575
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.celrep.2024.113810
+    - PMID:38377004
+  relevance:
+    programs:
+    - design
+    why: Check primary, metastatic and normal tissue protein abundance across sites.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Use patient and tissue labels in the design. Do not count LC runs as independent patients. Separate
+    sequencing uses controlled access. CC0 applies to the PRIDE deposit. Check related resources separately.
+- id: pxd031705-crc-metastatic-cohort2
+  name: PXD031705 — Metastatic CRC tissue proteome, cohort 2 (Tanaka et al., 2024)
+  category: cancer-genomics
+  species:
+  - human
+  description: Frozen tissue proteomes from a larger CRC cohort, including 126 metastases, 138 primary tumors,
+    62 normal colon and 14 normal liver specimens in the study. The archive supplies protein groups and sample
+    metadata.
+  scale: 340 study specimens. PRIDE lists 376 raw files among 380 files
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  formats:
+  - thermo-raw
+  - txt
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD031705
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD031705
+  size_bytes: 765287790120
+  accessions:
+  - PXD031705
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1016/j.celrep.2024.113810
+    - PMID:38377004
+  relevance:
+    programs:
+    - design
+    why: Check primary to metastasis retention with colon and liver backgrounds.
+  agent_access: Open PRIDE v2 project JSON. Append /files?pageSize=100&page=0 and paginate from zero. Use publicFileLocations
+    for bulk transfer. Check the archive file sizes and checksums.
+  caveats: Patients can contribute several specimens. Use patient-level splits, account for site of origin
+    and keep the cohort distinct from PXD034575. Separate sequencing uses controlled access. CC0 applies to
+    the PRIDE deposit. Check related resources separately.
+- id: zhao-crlm-s2-ipx0007391001
+  name: CRC trios with proteomic and phosphosite tables (Zhao et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Table S2 contains mutation, proteome and phosphoproteome worksheets for colorectal cancer and
+    liver metastasis. The paired analysis can link primary, metastatic and adjacent colorectal tissues. The
+    authors also report iProX IPX0007391001 and BioProject PRJCA020890.
+  scale: 33 complete phosphosite trios with 16,300 site rows and a separate 8,093-row protein table
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - mutation-calls
+  formats:
+  - xlsb
+  - xls
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12822478/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12822478.1/ADVS-13-e11744-s009.xls
+  accessions:
+  - IPX0007391001
+  - PMC12822478
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Advanced Science / PubMed Central Open Access
+    key_refs:
+    - 10.1002/advs.202511744
+    - PMID:41195591
+  relevance:
+    programs:
+    - design
+    why: Compare within-protein site shifts between primary CRC and matched liver metastasis with a common
+      normal comparator.
+  agent_access: Public PMC Open Data S2 download. Read S2B and S2C with an XLSB reader and retain the full
+    donor and tissue keys.
+  caveats: The .xls suffix of S2 hides an XLSB file. S2C has sample-wise standardized values. They are unsuitable
+    for absolute occupancy or direct subtraction of unscaled protein values. CC BY applies to the public article
+    tables only. Verify raw archive and sequence permissions separately.
+- id: prjca020890-crc-liver-metastasis
+  name: PRJCA020890 — High-grade colorectal cancer multi-omics project
+  category: cancer-genomics
+  species:
+  - human
+  description: China National Center for Bioinformation project for an integrated human colorectal cancer study
+    of liver metastasis. The record lists exome, transcriptome, proteome and phosphoproteome components and
+    the companion article supplies public result tables.
+  scale: One study project, overlapping the Zhao colorectal series
+  modalities:
+  - exome-sequencing
+  - bulk-rna-seq
+  - proteomics
+  - phosphoproteomics
+  formats:
+  - html
+  landing_url: https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA020890
+  accessions:
+  - PRJCA020890
+  license: unknown
+  access: controlled-access
+  provenance:
+    maintainer: CNCB-NGDC BioProject
+    key_refs:
+    - 10.1002/advs.202511744
+    - PMID:41195591
+  relevance:
+    programs:
+    - design
+    why: Trace sequencing context and cohort overlap for the CRC phosphosite discovery series.
+  agent_access: Open BioProject summary. Request any restricted human sequence data through the repository
+    and its access committee.
+  caveats: Public project metadata does not grant data-level rights. Check access and consent for each component.
+    The S2 entry and this record share participants.
+- id: linkedomics-cptac-coad-bcm-matched
+  name: LinkedOmics CPTAC-COAD — matched BCM protein, site and clinical matrices
+  category: cancer-genomics
+  species:
+  - human
+  description: Processed PNNL TMT site and protein matrices with paired log2 tumor-to-normal differences and
+    clinical annotation. Explicit mutation phenotype labels enable MSS-stratified testing. This is a processed
+    view of CPTAC colon data.
+  scale: 96 shared tumor-normal columns, 73 labeled MSS in the paired analysis
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  - clinical
+  - mutation-calls
+  formats:
+  - tsv
+  - cct
+  - tsi
+  - gzip
+  landing_url: https://www.linkedomics.org/data_download/CPTAC-COAD/
+  download_url: https://linkedomics.org/cptac-colon/Human__CPTAC_COAD__PNNL__Phosphoproteome__TMT__03_01_2017__BCM__Site__Tumor_Normal_log2FC.cct.gz
+  accessions:
+  - CPTAC-COAD
+  - PDC000116
+  - PDC000117
+  license: unknown
+  access: open
+  provenance:
+    maintainer: LinkedOmics / CPTAC
+    key_refs:
+    - 10.1016/j.cell.2019.03.030
+    - PMID:31031003
+  relevance:
+    programs:
+    - design
+    why: Replicate matched site and within-protein differences using explicit MSS phenotype labels.
+  agent_access: Direct public processed site-matrix download. Use the portal for the paired protein, clinical
+    and single-tissue files.
+  caveats: Do not sum donors with underlying PDC studies. Site matrices omit the row-name header, unlike the
+    gene table. Check exact residue and accession plus sample order and use missing-aware statistics. Verify
+    reuse terms before redistribution.
+- id: pxd052391-crc-trace-stage
+  name: PXD052391 — CRC progression across microdissected histopathological stages (Li et al., 2024)
+  category: cancer-genomics
+  species:
+  - human
+  description: iProX deposit of stage-resolved human colorectal tissue proteomics. Pathological dissection
+    separates ten major histopathological stages and 29 substages.
+  scale: 435 tissue samples from 148 cases, 609 raw file references
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - histology
+  formats:
+  - xml
+  - raw
+  landing_url: https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD052391
+  api: https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD052391&outputMode=XML
+  accessions:
+  - PXD052391
+  - IPX0002188000
+  license: unknown
+  access: open
+  provenance:
+    maintainer: iProX / ProteomeXchange
+    key_refs:
+    - 10.1158/0008-5472.CAN-23-1878
+    - PMID:38861363
+  relevance:
+    programs:
+    - design
+    why: Determine which protein changes precede invasive or metastatic colorectal disease.
+  agent_access: Use public ProteomeCentral XML for accession, study scope and file references. Confirm eligibility
+    with iProX before bulk retrieval.
+  caveats: Repeated tissue samples share patients. The linked genomic arm has separate controls. Verify archive
+    terms before use.
+- id: gpst000642-glyffpe-hepatic-differential
+  name: GPST000642 — GlyFFPE comparison of colorectal liver metastasis with primary liver cancer
+  category: cancer-genomics
+  species:
+  - human
+  description: Published GlycoPOST identifier for an FFPE tissue glycoproteomics study of hepatic tumors. The
+    study compares colorectal liver metastasis and primary liver malignancy across discovery and validation
+    cohorts.
+  scale: 104 patients across both published cohorts
+  modalities:
+  - glycoproteomics
+  - n-glycosylation
+  - histology
+  formats:
+  - mass-spectrometry
+  landing_url: https://glycopost.glycosmos.org/entry/GPST000642
+  accessions:
+  - GPST000642
+  license: unknown
+  access: open
+  provenance:
+    maintainer: GlycoPOST
+    key_refs:
+    - 10.1186/s12967-026-08747-1
+    - PMID:42958405
+  relevance:
+    programs:
+    - design
+    why: Compare metastatic CRC glycoforms against a different tumor originating in the host organ.
+  agent_access: Published public accession resolves to the GlycoPOST application. Verify the release version
+    and archive terms in the interactive record before bulk use.
+  caveats: The paper is CC BY-NC-ND. Archive reuse terms remain unverified. Primary liver tumors are inappropriate
+    as healthy controls.
+- id: gse50760-crc-liver-trios
+  name: GSE50760 — Paired CRC, liver metastasis and colon RNA profiles
+  category: cancer-genomics
+  species:
+  - human
+  description: Bulk transcriptomes of normal colorectal mucosa, primary CRC and liver metastasis. Each of the
+    18 patients contributes three tissue samples.
+  scale: 54 series samples, 18 people
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - soft
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50760
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50760&targ=self&form=text&view=full
+  accessions:
+  - GSE50760
+  - PRJNA218851
+  - SRP029880
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1016/j.molonc.2014.06.016
+    - PMID:25049118
+  relevance:
+    programs:
+    - design
+    why: Assess broad tissue and lineage effects in metastatic CRC comparisons.
+  agent_access: Use the GEO series text endpoint for structured metadata and public supplementary links. Preserve
+    repeated donor IDs.
+  caveats: RNA does not establish a protein modification. Distinguish the liver microenvironment from metastatic
+    tumor cells. Verify permission for commercial reuse.
+- id: prjna905477-cancer-dependency-cysteine-phenotypes
+  name: Sequencing companion to the cancer dependency cysteine study
+  category: cancer-genomics
+  species:
+  - human
+  description: Sequencing readouts supporting the publication on cysteine functionality in human cancer dependency
+    proteins. The related proteomics are in PXD038232, PXD038239 and PXD041314.
+  scale: 217 human amplicon runs in the ENA manifest.
+  modalities:
+  - functional-genomics
+  - amplicon-sequencing
+  formats:
+  - tsv
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA905477
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA905477&result=read_run&fields=run_accession,study_accession,scientific_name,library_strategy,study_title,read_count&format=tsv
+  accessions:
+  - PRJNA905477
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI BioProject / SRA and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/s41589-023-01428-w
+    - PMID:37783940
+  relevance:
+    programs:
+    - design
+    why: Cross-checks published residue phenotypes against their source counts when adjudicating the functional
+      relevance of a proteomic site.
+  agent_access: The ENA TSV endpoint returns a run-level manifest for this BioProject. Resolve specific run
+    accessions through SRA or ENA.
+  caveats: All three proteomics accessions and the sequencing study share one publication. Technical counts
+    and cell lines cannot be counted as independent clinical outcomes. Verify reuse terms before redistribution.
+    The run manifest does not state a dataset license.
+- id: prjna997729-cysteinome-exomes-rna
+  name: Exome and transcriptome companion to the missense variant cysteinome
+  category: cancer-genomics
+  species:
+  - human
+  description: Matched human sequencing data used in the multi-omic analysis of variant cysteine sites. The
+    associated proteomics are deposited as PXD043879.
+  scale: 11 whole-exome sequencing and 12 RNA sequencing runs in ENA.
+  modalities:
+  - whole-exome-sequencing
+  - rna-seq
+  - proteogenomics
+  formats:
+  - tsv
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA997729
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA997729&result=read_run&fields=run_accession,study_accession,scientific_name,library_strategy,study_title,read_count&format=tsv
+  accessions:
+  - PRJNA997729
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI BioProject / SRA and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/s41467-024-53520-x
+    - PMID:39468056
+  relevance:
+    programs:
+    - design
+    why: Supports checking whether an apparent noncanonical site follows from a sample-specific sequence or
+      an isoform alignment error.
+  agent_access: The ENA TSV endpoint returns a run-level manifest for this BioProject. Resolve specific run
+    accessions through SRA or ENA.
+  caveats: Study membership and sample identities must be checked before linking sequencing runs with PXD043879.
+    No clinical outcome labels are implied. Verify reuse terms before redistribution. The run manifest does
+    not state a dataset license.
+- id: gse256467-drugmap-sox10
+  name: GSE256467 — DrugMap companion RNA and chromatin measurements
+  category: cancer-genomics
+  species:
+  - human
+  description: The human GEO SuperSeries includes RNA sequencing and chromatin immunoprecipitation sequencing
+    in the DrugMap SOX10 analysis. It accompanies the pan-cancer proteomics project PXD047840.
+  scale: 71 GEO samples across GSE256464 and GSE256466, with 77 sequencing runs in the linked ENA manifest.
+  modalities:
+  - rna-seq
+  - chip-seq
+  formats:
+  - soft
+  - tsv
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256467
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256467&targ=self&form=text&view=full
+  accessions:
+  - GSE256467
+  - GSE256464
+  - GSE256466
+  - PRJNA1079738
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO / SRA
+    key_refs:
+    - 10.1016/j.cell.2024.03.027
+    - PMID:38653237
+  relevance:
+    programs:
+    - design
+    why: Connects published transcriptional effects to a human cancer proteomics study while keeping expression
+      and cysteine engagement separate.
+  agent_access: Use the GEO text endpoint for SuperSeries metadata and sample links. The run manifest is https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1079738&result=read_run&fields=run_accession,study_accession,scientific_name,library_strategy,study_title,read_count&format=tsv.
+  caveats: Only a subset of biological questions and models from DrugMap are represented. GEO does not specify
+    a dataset-level license in the series record. The PRIDE license does not automatically apply.
