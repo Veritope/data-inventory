@@ -45657,3 +45657,896 @@
   caveats: This is another annotation of GSE5851, never an independent cohort. The sheet caption describes
     liver metastases, but the source GEO tissue field includes other sites. The caption uses UDT for
     undetermined outcomes and the data rows use UTD. Disease control includes stable disease.
+- id: yuan-2025-five-cancer-lines-hla
+  name: Haplotype-resolved MHC calls in five human cancer cell lines
+  category: cancer-genomics
+  species:
+  - human
+  description: Table S2 lists two haplotypes with per-locus edit distance in A549, HepG2, K562 and U2OS and a
+    single haplotype in HeLa.
+  scale: Five cell lines
+  modalities:
+  - hla-typing
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12212132/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12212132.1/mmc2.xlsx
+  license: CC-BY-4.0
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12212132/
+  access: open
+  accessions:
+  - PMC12212132
+  provenance:
+    maintainer: Yuan et al. via PubMed Central
+    key_refs:
+    - 10.1016/j.gendis.2025.101603
+    - PMID:40600064
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Resolves HepG2 class I background for challenge studies of HLA-enriched peptides and provides a check
+      on previously reported class II labels.
+  agent_access: Use Table S2. Read calls as strings and inspect adjacent edit-distance fields.
+  caveats: Stocks and methods may differ. DRB1 values are imperfect matches and disagree with some narrative statements
+    in the article. CC BY 4.0 covers the article. Check third-party items separately.
+- id: wongworawat-2024-ctnnb1-liver-case
+  name: CTNNB1 deletion and exon-aware NanoString panel in one hepatic neoplasm
+  category: cancer-genomics
+  species:
+  - human
+  description: Published targeted variant call, probe designs and normalized log2 counts for two components of
+    a single hepatic neoplasm and four non-tumor liver samples.
+  scale: One lesion with two components plus four non-tumor reference measurements
+  modalities:
+  - targeted-panel
+  - mutation-calls
+  - gene-expression
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11015706/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11015706.1/sj-xlsx-3-pdp-10.1177_10935266231204788.xlsx
+  license: CC-BY-4.0
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11015706/
+  access: open
+  accessions:
+  - PMC11015706
+  provenance:
+    maintainer: Chen Wongworawat et al. via PubMed Central
+    key_refs:
+    - 10.1177/10935266231204788
+    - PMID:37903123
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Human reference for the p.A5_A80del nomenclature and exon-specific imbalance. This supplies no direct
+      HLA measurement.
+  agent_access: Read the S2 probe design with S3 expression data. Retain sample categories only when reporting
+    aggregate contrasts.
+  caveats: No probe spans the exon 2 to 4 junction. Do not infer independent patients from multiple components
+    or attempt re-identification. CC BY 4.0 covers the article. Check third-party items separately.
+- id: ena-err14129437-lim2551-wgs
+  name: LIM2551 colorectal cell line whole genome (ENA)
+  category: cancer-genomics
+  species:
+  - human
+  description: Public coordinate-sorted GRCh38 BAM and BAI for the LIM2551 model. The index permits range-based
+    checks of CTNNB1 exon 3 and both splice sites.
+  scale: One model, 56,055,024,816 byte BAM plus BAI
+  modalities:
+  - whole-genome-sequencing
+  formats:
+  - bam
+  - bai
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERR14129437&result=read_run&fields=run_accession%2Cstudy_accession%2Cstudy_title%2Cexperiment_title%2Csample_title%2Clibrary_strategy%2Csubmitted_format%2Csubmitted_bytes%2Csubmitted_ftp%2Clibrary_layout%2Cbase_count%2Cread_count%2Cfastq_ftp%2Cfastq_bytes&format=tsv
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERR14129437&result=read_run&fields=run_accession%2Cstudy_accession%2Cstudy_title%2Cexperiment_title%2Csample_title%2Clibrary_strategy%2Csubmitted_format%2Csubmitted_bytes%2Csubmitted_ftp%2Clibrary_layout%2Cbase_count%2Cread_count%2Cfastq_ftp%2Cfastq_bytes&format=tsv
+  accessions:
+  - PRJEB61897
+  - ERR14129437
+  license: unknown
+  access: open
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs:
+    - 10.1093/bib/bbae249
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Independent DNA check of structural variants in one colorectal model linked by name to GSE90830 and GSE114597.
+      Use for mechanism, outside the MSS population.
+  agent_access: Read the submitted FTP fields and associate BAM with BAI by basename. Read the BAM header and
+    BAI before using coordinates. The verified model is a colorectal cancer cell line.
+  caveats: Only the named public cell line run was evaluated. MSI model. ENA lists SINGLE while FASTQ and BAM
+    indicate paired records. No matched germline reference or release-specific reuse license verified.
+- id: massive-msv000080374-colorectal-lines
+  name: Colorectal cell line proteogenomics (MassIVE)
+  category: cancer-genomics
+  species:
+  - human
+  description: Q Exactive mass spectra and converted mzML from colorectal cell lines, linked to GSE90830. The
+    primary paper reports same-time collection of separate proteomic and RNA pellets.
+  scale: 44 lines, 660 RAW, 659 mzML filenames
+  modalities:
+  - proteomics
+  formats:
+  - raw
+  - mzml
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000080374
+  api: https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?accession=MSV000080374
+  accessions:
+  - MSV000080374
+  - PXD005483
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: MassIVE
+    key_refs:
+    - 10.1053/j.gastro.2017.06.008
+    - PMID:28625833
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Tests model or primary-tissue evidence and confounders for a CTNNB1 junction before pursuing HLA presentation.
+  agent_access: Inspect the dataset files table. The LIM2551 label has 15 RAW and 15 ccms_peak mzML files totaling
+    3,884,706,205 bytes for the converted series. Match to the parallel RNA label in GSE90830.
+  caveats: The converted LIM2551 download endpoint returned HTTP 429 during the check. C70 lacks one converted
+    fraction. General proteomics does not establish HLA presentation.
+  license_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000080374
+- id: pride-pxd032201-hcc-cell-proteomes
+  name: Human hepatocellular carcinoma MHCC97H proteome
+  category: cancer-genomics
+  species:
+  - human
+  description: The study covers 16 MHCC97H fractions linked to GSE198624 ribosome profiling and ribosome-associated
+    RNA. PRIDE lists Orbitrap Fusion Lumos measurements with partial submission status.
+  scale: 16 MHCC97H RAW files totaling 5,821,612,247 bytes and two pFind protein reports
+  modalities:
+  - proteomics
+  formats:
+  - raw
+  - json
+  - pfind
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD032201
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD032201/files?pageSize=100&page=0
+  accessions:
+  - PXD032201
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE
+    key_refs:
+    - 10.3389/fmolb.2022.895746
+    - PMID:35720116
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Independent assay context for tumor RNA and protein concordance. General proteomics can support translation
+      but cannot establish peptide display.
+  agent_access: Page through PRIDE project files at 100 records per request. Use publicFileLocations, fileSizeBytes
+    and the checksum where present. Select 20200102_LSH_97H_1.raw through 20200102_LSH_97H_16.raw. GSE198624 has
+    the related RNA and footprint data.
+  caveats: The same lineage recurs across studies. Technical replicates and fractions share material. Verify treatment,
+    stock and any file-specific terms. The published pFind search omits N-terminal acetylation. Check modification
+    settings before inferring absence.
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD032201
+- id: pride-pxd036643-hcc-cell-proteomes
+  name: Proteome of Human hepatocellular carcinoma cell lines
+  category: cancer-genomics
+  species:
+  - human
+  description: The study covers nine hepatocellular carcinoma lines including MHCC97H, HCCLM3 and HCCLM6 with
+    three runs of six fractions per line. PRIDE lists Q Exactive HF measurements with partial submission status.
+  scale: Nine cell lines, 162 RAW files, including 18 MHCC97H acquisitions
+  modalities:
+  - proteomics
+  formats:
+  - raw
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD036643
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD036643/files?pageSize=100&page=0
+  accessions:
+  - PXD036643
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: PRIDE
+    key_refs:
+    - 10.1038/s41597-022-01845-x
+    - PMID:36446815
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Independent assay context for tumor RNA and protein concordance. General proteomics can support translation
+      but cannot establish peptide display.
+  agent_access: Page through PRIDE project files at 100 records per request. Use publicFileLocations, fileSizeBytes
+    and the checksum where present. Retain line, replicate and fraction from file labels. Use the study design
+    table for interpretation.
+  caveats: The same lineage recurs across studies. Technical replicates and fractions share material. Verify treatment,
+    stock and any file-specific terms.
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD036643
+- id: pride-pxd002453-hcc-cell-proteomes
+  name: Finding missing proteins from the epigenetically manipulated human cell with stringent quality criteria
+  category: cancer-genomics
+  species:
+  - human
+  description: The study covers perturbation-study MHCC97H, A549 and HCT116 material, ten WIFF and scan pairs
+    per line. PRIDE lists TripleTOF 5600 measurements with partial submission status.
+  scale: Three cell lines, 30 WIFF and scan pairs, three Mascot DAT files
+  modalities:
+  - proteomics
+  formats:
+  - wiff
+  - scan
+  - json
+  - dat
+  landing_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002453
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002453/files?pageSize=100&page=0
+  accessions:
+  - PXD002453
+  license: unknown
+  access: open
+  provenance:
+    maintainer: PRIDE
+    key_refs:
+    - 10.1021/acs.jproteome.5b00480
+    - PMID:26202631
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Independent assay context for tumor RNA and protein concordance. General proteomics can support translation
+      but cannot establish peptide display.
+  agent_access: Page through PRIDE project files at 100 records per request. Use publicFileLocations, fileSizeBytes
+    and the checksum where present. The 440,304,368-byte 20150125_WQ_97H_F001593.dat contains 235,661 query sections
+    across ten WIFF parts. Local SHA-256 6acf6201d3eef74185504280b48f573be4332d36a3763a1ec692ba6523d025c7. Pair
+    each query with the part and instrument locus. Parse the spectrum sections only.
+  caveats: The same lineage recurs across studies. Technical replicates and fractions share material. Verify treatment,
+    stock and any file-specific terms. The release lists EBI terms of use. No upstream digest was listed for this
+    Mascot file. The query index differs from the acquisition number. Urea exposure is relevant to modification
+    analysis. Avoid redistributing the search file or its header.
+- id: pride-pxd000529-hcc-cell-proteomes
+  name: CHPP chr 1,8,20 proteome dataset using the HCC cell lines of MHCC97H and HCCLM3, instrument is Q Exactive,
+    part 1 of 3
+  category: cancer-genomics
+  species:
+  - human
+  description: The study covers MHCC97H and HCCLM3, 24 fractions in two technical replicates. PRIDE lists Q Exactive
+    measurements with complete submission status.
+  scale: 96 acquisitions with RAW data and 96 converted PRIDE MGF files
+  modalities:
+  - proteomics
+  formats:
+  - raw
+  - json
+  - mgf
+  - xml
+  - gzip
+  landing_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000529
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000529/files?pageSize=100&page=0
+  accessions:
+  - PXD000529
+  license: unknown
+  access: open
+  provenance:
+    maintainer: PRIDE
+    key_refs:
+    - 10.1021/pr400902u
+    - PMID:24328083
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Independent assay context for tumor RNA and protein concordance. General proteomics can support translation
+      but cannot establish peptide display.
+  agent_access: Page through PRIDE project files at 100 records per request. Use publicFileLocations, fileSizeBytes
+    and the checksum where present. Inspect community SDRF and XML sample mapping. Name fragments alone can be
+    ambiguous.
+  caveats: The same lineage recurs across studies. Technical replicates and fractions share material. Verify treatment,
+    stock and any file-specific terms. The release lists EBI terms of use. PXD000529, PXD000533 and PXD000535
+    are parts of one series. Verify the injected sample before assigning a spectrum.
+- id: pride-pxd000533-hcc-cell-proteomes
+  name: CHPP chr 1,8,20 proteome dataset using the HCC cell lines of Hep3B and MHCC97H, instrument is Q Exactive,
+    part 2 of 3
+  category: cancer-genomics
+  species:
+  - human
+  description: The study covers MHCC97H and Hep3B, 24 fractions in two technical replicates. PRIDE lists Q Exactive
+    measurements with complete submission status.
+  scale: 96 acquisitions with RAW data and 96 converted PRIDE MGF files
+  modalities:
+  - proteomics
+  formats:
+  - raw
+  - json
+  - mgf
+  - xml
+  - gzip
+  landing_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000533
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000533/files?pageSize=100&page=0
+  accessions:
+  - PXD000533
+  license: unknown
+  access: open
+  provenance:
+    maintainer: PRIDE
+    key_refs:
+    - 10.1021/pr400902u
+    - PMID:24328083
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Independent assay context for tumor RNA and protein concordance. General proteomics can support translation
+      but cannot establish peptide display.
+  agent_access: Page through PRIDE project files at 100 records per request. Use publicFileLocations, fileSizeBytes
+    and the checksum where present. Inspect community SDRF and XML sample mapping. Name fragments alone can be
+    ambiguous.
+  caveats: The same lineage recurs across studies. Technical replicates and fractions share material. Verify treatment,
+    stock and any file-specific terms. The release lists EBI terms of use. PXD000529, PXD000533 and PXD000535
+    are parts of one series. Verify the injected sample before assigning a spectrum.
+- id: pride-pxd000535-hcc-cell-proteomes
+  name: CHPP chr 1,8,20 proteome dataset using the HCC cell lines of Hep3B and MHCC97H, instrument is AB5600,
+    part 3 of 3
+  category: cancer-genomics
+  species:
+  - human
+  description: The study covers MHCC97H and Hep3B, 24 fractions in two technical replicates. PRIDE lists TripleTOF
+    5600 measurements with complete submission status.
+  scale: 96 acquisitions with paired WIFF and scan files and 96 converted PRIDE MGF files
+  modalities:
+  - proteomics
+  formats:
+  - wiff
+  - scan
+  - json
+  - mgf
+  - xml
+  - gzip
+  landing_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000535
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000535/files?pageSize=100&page=0
+  accessions:
+  - PXD000535
+  license: unknown
+  access: open
+  provenance:
+    maintainer: PRIDE
+    key_refs:
+    - 10.1021/pr400902u
+    - PMID:24328083
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Independent assay context for tumor RNA and protein concordance. General proteomics can support translation
+      but cannot establish peptide display.
+  agent_access: Page through PRIDE project files at 100 records per request. Use publicFileLocations, fileSizeBytes
+    and the checksum where present. Inspect community SDRF and XML sample mapping. Name fragments alone can be
+    ambiguous.
+  caveats: The same lineage recurs across studies. Technical replicates and fractions share material. Verify treatment,
+    stock and any file-specific terms. The release lists EBI terms of use. PXD000529, PXD000533 and PXD000535
+    are parts of one series. Verify the injected sample before assigning a spectrum.
+- id: geo-gse90830-human-rna
+  name: Integrative proteogenomic characterization of colorectal cancer cell lines and primary tumors
+  category: cancer-genomics
+  species:
+  - human
+  description: Bulk colorectal cell line RNA collected alongside the proteomes in MSV000080374. One label links
+    to the MSI model LIM2551.
+  scale: 44 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90830&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/94/SRP094494/sra.sra.SRP094494.MD.gz
+  accessions:
+  - GSE90830
+  - PRJNA356065
+  - SRP094494
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1053/j.gastro.2017.06.008
+    - PMID:28625833
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Reconcile RNA splice measurements in colorectal cell lines. The LIM2551 samples in two studies refer
+      to the same named MSI model.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse114597-human-rna
+  name: TRPS1 is a lineage-specific transcriptional dependency in breast cancer [Seq]
+  category: cancer-genomics
+  species:
+  - human
+  description: A mixed model collection includes human colorectal cell line RNA within a larger TRPS1 study. LIM2551
+    has a second public RNA library here.
+  scale: 81 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE114597&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/63/SRP148163/sra.sra.SRP148163.MD.gz
+  accessions:
+  - GSE114597
+  - PRJNA471883
+  - SRP148163
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1016/j.celrep.2018.10.023
+    - PMID:30380416
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Reconcile RNA splice measurements in colorectal cell lines. The LIM2551 samples in two studies refer
+      to the same named MSI model.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse198624-human-rna
+  name: Efficient detection of alternative spliced human proteome using translatome sequencing
+  category: cancer-genomics
+  species:
+  - human
+  description: MHCC97H ribosome profiling, short-read ribosome-associated RNA, and direct Nanopore RNA of nascent-chain
+    complexes. The investigators also deposited proteome metadata as PXD032201.
+  scale: 3 public human RNA runs in the evaluated subset
+  modalities:
+  - ribosome-profiling
+  - rna-seq
+  - nanopore
+  formats:
+  - tsv
+  - bed
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198624&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA816171&result=read_run&fields=run_accession,read_count,base_count,fastq_ftp,fastq_bytes,fastq_md5,sample_title,library_layout&format=tsv
+  accessions:
+  - GSE198624
+  - PRJNA816171
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.3389/fmolb.2022.895746
+    - PMID:35720116
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Distinguishes shared-lineage RNA junctions, ribosome association and perturbation effects in liver models.
+      Check assay type for each library.
+  agent_access: Use ENA run_accession, sample_title and FASTQ counts. Distinguish the Nanopore, ribosome profile
+    and short RNA assays.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse49994-human-rna
+  name: mRNA and RNC-mRNA deep sequencing of three hepatocellular carcinoma cell lines
+  category: cancer-genomics
+  species:
+  - human
+  description: Liver cell line bulk and ribosome-associated RNA for Hep3B, MHCC97H and HCCLM3. Proteomics is linked
+    in the associated publications.
+  scale: 6 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE49994&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/02/SRP028902/sra.sra.SRP028902.MD.gz
+  accessions:
+  - GSE49994
+  - PRJNA215765
+  - SRP028902
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1021/pr400902u
+    - PMID:24328083
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Distinguishes shared-lineage RNA junctions, ribosome association and perturbation effects in liver models.
+      Check assay type for each library.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse69420-human-rna
+  name: Finding missing proteins from epigenetically manipulated human cells
+  category: cancer-genomics
+  species:
+  - human
+  description: MHCC97H, HCT116 and A549 RNA under epigenetic perturbations and baseline conditions. The related
+    protein study is PXD002453.
+  scale: 12 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE69420&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/16/SRP058916/sra.sra.SRP058916.MD.gz
+  accessions:
+  - GSE69420
+  - PRJNA285466
+  - SRP058916
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1021/acs.jproteome.5b00480
+    - PMID:26202631
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Distinguishes shared-lineage RNA junctions, ribosome association and perturbation effects in liver models.
+      Check assay type for each library.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse112623-human-rna
+  name: Optimal settings of mass spectrometry open search strategy for higher confidence
+  category: cancer-genomics
+  species:
+  - human
+  description: MHCC97H and HCCLM3 ribosome-associated RNA. Used to assess both CTNNB1 ends within a shared lineage.
+  scale: 2 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112623&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/96/SRP136996/sra.sra.SRP136996.MD.gz
+  accessions:
+  - GSE112623
+  - PRJNA448556
+  - SRP136996
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Distinguishes shared-lineage RNA junctions, ribosome association and perturbation effects in liver models.
+      Check assay type for each library.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse121013-human-rna
+  name: 'De novo assembled individual genome does not show advantage against standard reference genome: a demonstration
+    of Chinese Han Population'
+  category: cancer-genomics
+  species:
+  - human
+  description: MHCC97H and related liver cell lines, including HCCLM6 ribosome-associated RNA. The transcriptomic
+    arm can test concordance of distant junctions.
+  scale: 4 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121013&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/31/SRP164731/sra.sra.SRP164731.MD.gz
+  accessions:
+  - GSE121013
+  - PRJNA495351
+  - SRP164731
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Distinguishes shared-lineage RNA junctions, ribosome association and perturbation effects in liver models.
+      Check assay type for each library.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse73398-human-rna
+  name: Fixed tissue ChIP-Seq (FiT-Seq) of archived clinical samples reveals chromatin dynamics and tumor-specific
+    enhancer profiles
+  category: cancer-genomics
+  species:
+  - human
+  description: Primary colorectal tumor and mucosal RNA libraries within a fixed-tissue study. Only the human
+    RNA subset was evaluated.
+  scale: 8 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73398&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/65/SRP064165/sra.sra.SRP064165.MD.gz
+  accessions:
+  - GSE73398
+  - PRJNA296916
+  - SRP064165
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1038/nm.4085
+    - PMID:27111282
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Additional human colorectal splice data. Verify disease state, patient overlap, library preparation,
+      junction depth and microsatellite status before interpreting prevalence.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse101588-human-rna
+  name: 'A Low-cost Multiplex Biomarker Assay Stratifies Colorectal Cancer Patient Samples into Clinically-relevant
+    Subtypes: Singapore Cohort RNA-seq'
+  category: cancer-genomics
+  species:
+  - human
+  description: Bulk colorectal RNA libraries for a biomarker study, including primary tumors. RNA junction labels
+    alone do not establish genotype or MSI status.
+  scale: 17 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE101588&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/51/SRP112751/sra.sra.SRP112751.MD.gz
+  accessions:
+  - GSE101588
+  - PRJNA394898
+  - SRP112751
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs: []
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Additional human colorectal splice data. Verify disease state, patient overlap, library preparation,
+      junction depth and microsatellite status before interpreting prevalence.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse86562-human-rna
+  name: Adaptation of a RAS pathway activation signature from FF to FFPE tissues in colorectal cancer (FFPE RNA-Seq
+    I)
+  category: cancer-genomics
+  species:
+  - human
+  description: Colorectal RNA profiled using Access. Public sample labels overlap GSE86564, allowing technical
+    concordance checks.
+  scale: 70 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86562&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/76/SRP087576/sra.sra.SRP087576.MD.gz
+  accessions:
+  - GSE86562
+  - PRJNA342185
+  - SRP087576
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1186/s12920-016-0225-2
+    - PMID:27756306
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Additional human colorectal splice data. Verify disease state, patient overlap, library preparation,
+      junction depth and microsatellite status before interpreting prevalence.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display. The GSE86562 and GSE86564 sample labels overlap. Compare within label before aggregation.
+- id: geo-gse86564-human-rna
+  name: Adaptation of a RAS pathway activation signature from FF to FFPE tissues in colorectal cancer (FFPE RNA-Seq
+    III)
+  category: cancer-genomics
+  species:
+  - human
+  description: FFPE colorectal RNA including rRNA-depletion libraries. Public sample labels overlap GSE86562.
+  scale: 56 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86564&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/79/SRP087579/sra.sra.SRP087579.MD.gz
+  accessions:
+  - GSE86564
+  - PRJNA342194
+  - SRP087579
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1186/s12920-016-0225-2
+    - PMID:27756306
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Additional human colorectal splice data. Verify disease state, patient overlap, library preparation,
+      junction depth and microsatellite status before interpreting prevalence.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display. The GSE86562 and GSE86564 sample labels overlap. Compare within label before aggregation.
+- id: geo-gse81928-human-rna
+  name: Hepatic transcriptome of pediatric hepatoblastoma.
+  category: cancer-genomics
+  species:
+  - human
+  description: Pediatric liver RNA across hepatoblastoma, background liver and control liver. Uneven read coverage
+    and tumor-like expression in a background sample complicate negative controls.
+  scale: 31 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE81928&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/59/SRP075759/sra.sra.SRP075759.MD.gz
+  accessions:
+  - GSE81928
+  - PRJNA323460
+  - SRP075759
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1038/s42003-018-0077-8
+    - PMID:30271949
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Human disease control for exon-loss RNA and background liver expression. Labels for tissue near a lesion
+      are insufficient for a normal safety claim.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse104766-human-rna
+  name: New insights into diagnosis and therapeutic options for proliferative hepatoblastoma
+  category: cancer-genomics
+  species:
+  - human
+  description: Hepatoblastoma and normal-labeled liver RNA alongside other material. The adjacent tissue labels
+    require independent purity assessment.
+  scale: 62 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104766&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/76/SRP119676/sra.sra.SRP119676.MD.gz
+  accessions:
+  - GSE104766
+  - PRJNA413799
+  - SRP119676
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1002/hep.29672
+    - PMID:29152775
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Human disease control for exon-loss RNA and background liver expression. Labels for tissue near a lesion
+      are insufficient for a normal safety claim.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.
+- id: geo-gse89775-human-rna
+  name: Loss of EGFR-DDEF1 signaling in metastatic and unresectable hepatoblastoma
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA from hepatoblastoma and normal liver. Only deposited RNA alignments were assessed for the exon-loss
+    route.
+  scale: 13 public human RNA runs in the evaluated subset
+  modalities:
+  - rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE89775&targ=self&form=text&view=full
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/59/SRP093259/sra.sra.SRP093259.MD.gz
+  accessions:
+  - GSE89775
+  - PRJNA353132
+  - SRP093259
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - 10.1038/srep38347
+    - PMID:27910913
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Human disease control for exon-loss RNA and background liver expression. Labels for tissue near a lesion
+      are insufficient for a normal safety claim.
+  agent_access: The API link serves a compressed recount3 run table. Match run and rail_id to the study junction
+    matrices. The GEO text entry describes the full series. Retain preparation type and sample labels for deduplication.
+  caveats: Public access to the indicated subset only. Check the original terms before redistribution. Technical
+    replicates and runs can share source material. Ribosome association and splice support do not establish peptide
+    display.

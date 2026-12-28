@@ -3545,10 +3545,10 @@
   category: presentation
   species:
   - human
-  description: Human SCLC cell line HLA class I peptide assignments and Bruker timsTOF data. The deposit
-    contains sample annotations, database search calls, de novo calls and homology-based assignments.
-  scale: 13 data files listed by PROXI. Among the workbook results, ten cell line tables contain 137,318
-    reported rows, including 8,859 for NCI-H889.
+  description: Human SCLC cell line HLA class I peptide assignments and Bruker timsTOF data. The deposit contains
+    sample annotations, database search calls, de novo calls and homology-based assignments.
+  scale: 13 data files listed by PROXI. Among the workbook results, ten cell line tables contain 137,318 reported
+    rows, including 8,859 for NCI-H889.
   modalities:
   - immunopeptidomics
   - peptide-spectrum-matches
@@ -3580,17 +3580,20 @@
     programs:
     - presentation
     - design
-    why: Permits direct HLA ligand and spectrum checks in genotyped human SCLC models, including NCI-H526
-      and NCI-H889.
-  agent_access: Resolve the public dataFiles via PROXI. Inspect the sample sheet in MatchResult.zip and
-    retain the assignment method, workbook and sample number. The Bruker archives contain analysis.tdf
-    and analysis.tdf_bin. Read the high-resolution HLA genotypes from Supplementary Table 3 of https://pmc-oa-opendata.s3.amazonaws.com/PMC11782892.1/mmc1.docx
-    and match by the named cell line. H526 has A*03:01, A*24:02, B*07:02 and C*07:02, with B and C each
-    reported twice.
-  caveats: Workbook rows are not unique ligands. Sample numbers may be shared by related injections. Verify
-    retention time and precursor concordance before attributing a raw scan. Confirm cell line histology
-    and file reuse terms separately. The article license applies to the article. These genotypes do not
-    establish allele dosage, stock identity across studies or binding restriction for individual ligands.
+    why: Permits direct HLA ligand and spectrum checks in genotyped human SCLC models, including NCI-H526 and
+      NCI-H889.
+  agent_access: Resolve the public dataFiles via PROXI. Inspect the sample sheet in MatchResult.zip and retain
+    the assignment method, workbook and sample number. The Bruker archives contain analysis.tdf and analysis.tdf_bin.
+    Read the high-resolution HLA genotypes from Supplementary Table 3 of https://pmc-oa-opendata.s3.amazonaws.com/PMC11782892.1/mmc1.docx
+    and match by the named cell line. H526 has A*03:01, A*24:02, B*07:02 and C*07:02, with B and C each reported
+    twice. For the H446 workbook label W_N159, cross-check the Bruker acquisition at https://download.iprox.org/IPX0010347000/IPX0010347001/NEO_WN_159_HLA-I_B1_60min_1102_HM1114_tims_Slot2-6_1_6034.d.zip
+  caveats: Workbook rows are not unique ligands. Sample numbers may be shared by related injections. Verify retention
+    time and precursor concordance before attributing a raw scan. Confirm cell line histology and file reuse terms
+    separately. The article license applies to the article. These genotypes do not establish allele dosage, stock
+    identity across studies or binding restriction for individual ligands. Directly joining 8,812 W_N159 database
+    search rows by raw ID, charge, precursor within 20 ppm and retention time within 0.20 min yielded no joint
+    matches. Remap spectra independently before transferring identifications. This concerns the identifier mapping
+    and does not imply absence of a ligand.
 - id: hirama-2021-crc-a24-jpst001211
   name: HLA-A24 ligandomes and personalized mutation databases of primary colorectal tumors (Hirama et al.,
     2021)
@@ -4869,3 +4872,116 @@
   agent_access: Use the project record and verify source cell line and perturbation before interpreting any spectrum.
   caveats: PRIDE cites EBI terms of use. Confirm terms for the intended use. ERAP2 status and cell culture affect
     presentation. A batch-level association cannot by itself assign a restricting allele.
+- id: wang-2024-hepg2-hla-ipx0007010000
+  name: HepG2 HLA-I immunopeptidome, W6/32 (Wang et al., PXD045203)
+  category: presentation
+  species:
+  - human
+  description: Cell-line HLA-I affinity enrichment analyzed on Orbitrap Exploris 480. Published supplementary
+    file 2 covers three runs. File 7 compares reference, whole-exome and COSMIC-based searches over the same material.
+  scale: One cell line, three raw files totaling 1,181,577,851 bytes and 17,651 published PSM rows
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  - peptide-spectrum-matches
+  formats:
+  - raw-ms
+  - tsv
+  - xlsx
+  landing_url: https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD045203
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10858511.1/12967_2023_4821_MOESM2_ESM.xlsx
+  api: https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD045203&outputMode=XML
+  license: unknown
+  access: open
+  accessions:
+  - PXD045203
+  - IPX0007010000
+  provenance:
+    maintainer: Wang et al. via iProX and ProteomeXchange
+    key_refs:
+    - 10.1186/s12967-023-04821-0
+    - PMID:38336780
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Comparator for recovered acetylated protein N termini after HLA-I enrichment. HepG2 retains the usual
+      CTNNB1 start across a different internal deletion.
+  agent_access: Resolve the associated raw URIs in ProteomeXchange XML over HTTPS. Match S1 to S3 by file and
+    scan number. Include charge and compensation voltage. The workbook uses HepG2-1 to HepG2-3 labels.
+  caveats: The article has CC BY 4.0 terms. The repository XML does not establish the raw file license. Allotypes
+    are mixed and nested peptides may co-purify. A project metadata tag about PTMs disagrees with the published
+    PSM workbook.
+- id: eggebo-2025-ctnnb1-s37f
+  name: Targeted HLA-I quantification of β-catenin S37F in human cell lines (PXD054276)
+  category: presentation
+  species:
+  - human
+  description: Targeted measurement with heavy peptide standards. Q Exactive HF. Use human Mel888 and Hutu80 cell-line
+    results for comparison.
+  scale: Two human cell lines in Figure 1e with HLA-A2 and A24
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  formats:
+  - raw-ms
+  - xlsx
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD054276
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12479353.1/41590_2025_2252_MOESM4_ESM.xlsx
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD054276
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD054276
+  access: open
+  accessions:
+  - PXD054276
+  provenance:
+    maintainer: Eggebø et al. via PRIDE
+    key_refs:
+    - 10.1038/s41590-025-02252-1
+    - PMID:40866620
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Quantified human mutant HLA positive controls for a distinct driver event.
+  agent_access: Verify cell background in supplementary table 2 and assay targets in supplementary table 1. Source
+    data Figure 1e are in MOESM4.
+  caveats: Repository metadata declare CC0. The publisher article carries CC BY-NC-ND 4.0. One HLA allotype per
+    line is introduced. Do not count the technical measurements as independent donors or apply S37F evidence to
+    whole-exon loss. Check rights for supplementary files independently of the PRIDE deposit.
+- id: mei-2020-c1r-ptm
+  name: C1R HLA-A immunopeptidomics and post-translational modifications (PXD014754)
+  category: presentation
+  species:
+  - human
+  description: TripleTOF 6600 analysis of C1R cells expressing HLA-A*01:01, A*02:01 or A*24:02, with additional
+    reanalysis of prior public records.
+  scale: One cell-line background with three HLA-A transfectants
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  formats:
+  - raw-ms
+  - csv
+  - mgf
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD014754
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD014754/files?pageSize=500&page=0
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD014754
+  access: open
+  accessions:
+  - PXD014754
+  provenance:
+    maintainer: Mei et al. via PRIDE
+    key_refs:
+    - 10.1074/mcp.RA119.001846
+    - PMID:32357974
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Comparator for N-terminal modification labels in HLA-enriched material.
+  agent_access: Paginate via the PRIDE endpoint and audit which study produced each table. The first page is capped
+    at 100 records even with a larger requested size.
+  caveats: Separate the reprocessed datasets. C1R retains endogenous class I molecules. The allele field alone
+    is insufficient to assign each eluted peptide.
