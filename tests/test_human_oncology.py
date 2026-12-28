@@ -1,0 +1,167 @@
+"""Check the reviewed human-oncology collection against the live local index."""
+import csv
+from collections import Counter, defaultdict
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+COLLECTION = ROOT / "collections" / "human-oncology"
+INDEX = {r["id"]: r for r in json.loads((ROOT / "index.json").read_text(encoding="utf-8"))}
+CANONICAL = ("landing_url", "download_url", "api", "license_url")
+
+
+def rows(name):
+    with (COLLECTION / (name + ".tsv")).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+class HumanOncology(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.added = {r["catalog_id"] for r in rows("datasets")}
+
+    def test_catalog_links_and_unique_rows(self):
+        self.assertEqual(len(self.added), len(rows("datasets")))
+        for path in COLLECTION.glob("*.tsv"):
+            data = rows(path.stem)
+            self.assertTrue(data, path.name)
+            self.assertEqual(len(data), len({tuple(r.values()) for r in data}), path.name)
+            for r in data:
+                self.assertNotIn(None, r)
+                self.assertNotIn(None, r.values())
+                for k in ("catalog_id", "left_id", "right_id"):
+                    if r.get(k):
+                        self.assertIn(r[k], INDEX, path.name)
+                for name, val in r.items():
+                    if name.endswith("sha256") and val:
+                        self.assertRegex(val, r"^[a-f0-9]{64}$")
+                    if name.endswith("url") and val:
+                        link = urlsplit(val)
+                        self.assertEqual(link.scheme, "https")
+                        self.assertTrue(link.hostname and not link.username)
+        for r in rows("datasets"):
+            source = INDEX[r["catalog_id"]]
+            self.assertEqual(r["category"], source["category"])
+            self.assertIn(r["commercial_flag"], ["permissive", "restricted", "review"])
+            self.assertEqual(r["commercial_flag"] == "permissive",
+                             r["source_license"] in {"CC0 1.0", "CC BY 4.0"})
+
+    def test_endpoint_receipts(self):
+        endpoints = rows("endpoint-checks")
+        keys = [(r["catalog_id"], r["field"]) for r in endpoints]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(set(keys), {(i, f) for i in self.added for f in CANONICAL if INDEX[i].get(f)})
+        for r in endpoints + rows("supporting-checks"):
+            self.assertIn(r["catalog_id"], self.added)
+            if r["field"] != "supporting":
+                url = INDEX[r["catalog_id"]][r["field"]]
+                self.assertEqual(r["url_sha256"], hashlib.sha256(url.encode()).hexdigest(),
+                                 (r["catalog_id"], r["field"]))
+            datetime.strptime(r["checked_utc"], "%Y-%m-%dT%H:%M:%SZ")
+            self.assertGreater(int(r["checked_bytes"]), 0)
+            if r["http_status"] == "206":
+                match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", r["content_range"])
+                self.assertIsNotNone(match)
+                start, stop, total = map(int, match.groups())
+                self.assertLess(stop, total)
+                self.assertEqual(stop - start + 1, int(r["checked_bytes"]))
+            else:
+                self.assertEqual(r["http_status"], "200")
+                self.assertFalse(r["content_range"])
+
+    def test_conjecture_links(self):
+        pages = rows("conjectures")
+        self.assertEqual(len(pages), len({p["conjecture_id"] for p in pages}))
+        self.assertEqual(len(pages), 270)
+        cites = defaultdict(set)
+        pairs = set()
+        for r in rows("conjecture-sources"):
+            i, k = r["conjecture_id"], r["catalog_id"]
+            self.assertNotIn((i, k), pairs)
+            pairs.add((i, k))
+            kind = r["relationship"]
+            self.assertIn(kind, {"cited_accession", "cited_reference", "independent_context",
+                                 "same_study_companion", "model_context"})
+            self.assertEqual(kind.startswith("cited_"), bool(r["citation_key"]))
+            if kind == "cited_accession":
+                self.assertIn(r["citation_key"], INDEX[k]["accessions"])
+                cites[i].add(k)
+        linked = {p["conjecture_id"] for p in pages if p["review_scope"] == "source_linked"}
+        self.assertEqual(set(cites), linked)
+        self.assertEqual({v for v, _ in pairs}, linked)
+        self.assertTrue(all(p["topic"] for p in pages if p["conjecture_id"] in linked))
+
+    def test_duplicates_and_source_coverage(self):
+        for r in rows("geo-review"):
+            self.assertEqual(r["metadata_columns"], r["sample_records"])
+            self.assertIn(r["accession"], INDEX[r["catalog_id"]]["accessions"])
+        for r in rows("matrix-checks"):
+            self.assertEqual(r["header_aligned"], "yes")
+            self.assertEqual(int(r["matrix_entries"]), int(r["sample_columns"]) * int(r["feature_rows"]))
+        refs = Counter()
+        for r in rows("shared-publications"):
+            refs[r["pmid"]] += 1
+            known = INDEX[r["catalog_id"]]["provenance"]["key_refs"]
+            self.assertIn("pmid:" + r["pmid"], [s.lower().replace(" ", "") for s in known])
+        self.assertGreaterEqual(min(refs.values()), 2)
+        for r in rows("study-links"):
+            self.assertNotEqual(r["left_id"], r["right_id"])
+            self.assertEqual(bool(r["matched"]), bool(r["unit"]))
+        versions = set()
+        for r in rows("single-cell-files"):
+            self.assertNotIn(r["version"], versions)
+            versions.add(r["version"])
+            self.assertTrue(r["url"].endswith("/" + r["version"] + ".h5ad"))
+            self.assertLessEqual(int(r["primary_observations"]), int(r["observations"]))
+            self.assertLess(int(r["checked_prefix_bytes"]), int(r["asset_bytes"]))
+        for r in rows("supplement-files"):
+            self.assertEqual(urlsplit(r["url"]).hostname, "pmc-oa-opendata.s3.amazonaws.com")
+            self.assertTrue(r["url"].endswith("/" + r["object_name"]))
+            self.assertGreater(int(r["bytes"]), 0)
+
+    def test_clinical_counts(self):
+        broad = rows("registry-coverage")
+        focused = rows("trial-screen")
+        reviewed = rows("trial-review")
+        self.assertEqual(sum(int(t["studies"]) for t in broad), 8417)
+        self.assertEqual(sum(int(t["has_results"]) for t in broad), 1164)
+        self.assertEqual(sum(int(t["reviewed"]) for t in broad), len(reviewed))
+        ncts = {t["nct"]: t for t in focused}
+        self.assertEqual(len(ncts), len(focused))
+        self.assertEqual({t["nct"] for t in reviewed}, {t["nct"] for t in focused if t["catalog_id"]})
+        for t in focused:
+            self.assertEqual(int(t["outcomes"]), sum(int(t[k]) for k in ["posted", "not_posted", "unmarked"]))
+        for t in reviewed:
+            self.assertIn(t["nct"], INDEX[t["catalog_id"]]["accessions"])
+            for k in ("posted", "not_posted", "status", "enrollment_type", "catalog_id"):
+                self.assertEqual(t[k], ncts[t["nct"]][k])
+            self.assertEqual(t["enrollment_count"], ncts[t["nct"]]["enrolled"])
+
+    def test_gwas_terms(self):
+        seen = set()
+        for r in rows("gwas-review"):
+            k = r["accession"]
+            self.assertNotIn(k, seen)
+            seen.add(k)
+            self.assertTrue(r["study_url"].endswith("/studies/" + k))
+            if r["catalog_id"]:
+                self.assertIn(k, INDEX[r["catalog_id"]]["accessions"])
+            if r["terms"] == "cc0":
+                self.assertEqual(r["terms_url"], "https://creativecommons.org/publicdomain/zero/1.0/")
+                self.assertRegex(r["provider_md5"], r"^[a-f0-9]{32}$")
+                self.assertEqual(urlsplit(r["original_url"]).hostname, "ftp.ebi.ac.uk")
+                self.assertIn("/" + k + "/", r["original_url"])
+                self.assertEqual(INDEX[r["catalog_id"]]["commercial_use"], True)
+                self.assertTrue(r["assembly"])
+            else:
+                self.assertFalse(r["original_url"] or r["original_bytes"] or r["provider_md5"])
+                self.assertIn(r["terms"], {"review_ebi_terms", "review_study_terms", "excluded_for_profit"})
+
+
+if __name__ == "__main__":
+    unittest.main()

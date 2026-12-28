@@ -1,0 +1,79 @@
+# How to use the review tables
+
+All tables are UTF-8 TSV files. Empty cells mean unreported, unchecked or inapplicable. Preserve empty values when importing. Identifiers such as a GEO series, an NCT record and a file version describe different units. The catalog's [schema](../../SCHEMA.md) governs the main dataset records.
+
+## Finding a source
+
+Run this example at the repository root to look up the records behind the MC38 conjecture and see their relationship to the claim.
+
+```python
+import csv
+import json
+from pathlib import Path
+
+index = {r["id"]: r for r in json.loads(Path("index.json").read_text())}
+root = Path("collections/human-oncology")
+with (root / "conjecture-sources.tsv").open(encoding="utf-8", newline="") as f:
+    for link in csv.DictReader(f, delimiter="\t"):
+        if link["conjecture_id"] != "290":
+            continue
+        r = index[link["catalog_id"]]
+        print(link["relationship"], r["name"], r["landing_url"])
+        print(r["license"], r["caveats"])
+```
+
+| Table | Unit and interpretation |
+|---|---|
+| [datasets.tsv](datasets.tsv) | One row per reviewed addition. Group describes the route of review, which can include several kinds of evidence. This is a dated snapshot. Consult the live catalog for later corrections. |
+| [conjectures.tsv](conjectures.tsv) | One row per official public page at screening. Append the ID to `https://conjectures.claude.com/genome-gazing/`. SHA-256 covers the page HTML. Four page titles had an extra status prefix. The other 266 agreed exactly after trimming surrounding whitespace. |
+| [conjecture-sources.tsv](conjecture-sources.tsv) | One row per page and catalog record. `cited_accession` means a literal identifier, including the DOI and cell line identifier. `cited_reference` identifies a named resource. `same_study_companion`, `independent_context` and `model_context` are additional review links. An empty citation key means the link was supplied by this review. |
+| [study-links.tsv](study-links.tsv) | Selected relationships with evidence and the matching unit. `shared_accession` is an exact identifier intersection. `external_label` uses a cross-reference supplied by the study. A partial label match needs adjudication. A companion or shared population flags possible reuse without asserting one-to-one matching. |
+| [shared-publications.tsv](shared-publications.tsv) | Catalog ID and PubMed ID pairs where the same PMID appears in two or more records and at least one was added here. Includes pre-existing entries. A shared publication is a screening clue. Different publications may also share patients. |
+
+The 270-page screen includes 244 outside this review's scope, 16 closer reads retained as context and ten linked to selected sources. Priorities were human tissue and clinical data, anomalous RNA or protein evidence, population references and model identity. Screening did not attempt to reproduce each analysis or collect every cited experiment.
+
+## Verification and rights
+
+The 458 records include 76 marked CC0 1.0, 43 marked CC BY 4.0, nine carrying EBI terms and 330 with unresolved dataset reuse terms. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
+
+| Table | What was checked |
+|---|---|
+| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,201 field checks across 1,012 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
+| [supporting-checks.tsv](supporting-checks.tsv) | Additional checks such as manifests, releases, design files and different ranges in one archive. URL digests avoid repeating long requests. Match to the field or source-specific file tables where available. |
+| [geo-review.tsv](geo-review.tsv) | 207 GEO series with 15,387 sample records. Sample metadata widths agree with the series records. A sample can represent an array, a library or a specimen. |
+| [matrix-checks.tsv](matrix-checks.tsv) | 31 series matrices from 28 GEO records. Four have metadata headers only. The other 27 contain 171,215,327 feature-by-column positions. Alignment checks concern structure and identifiers. Missing values may occur within those positions. |
+| [portal-review.tsv](portal-review.tsv) | 19 cBioPortal studies. Preserve sample endpoint, default sample list, linked patient and sequencing counts separately. |
+| [single-cell-files.tsv](single-cell-files.tsv) | 194 versioned H5AD assets from 39 public CELLxGENE collections, covering 147,395,229,703 bytes as listed. File prefixes and release sizes were checked. The 12,304,242 source observations include 8,759,801 primary rows. These totals mix cells, nuclei and spatial spots and may overlap across studies. |
+| [proteomics-review.tsv](proteomics-review.tsv) | 53 PRIDE projects, 4,392 manifest file entries including 3,477 RAW entries. Thirty-two design audits cover 2,544 design rows. A repeated raw file label can occur for different fractions or channels. A deposit marked COMPLETE is a provider classification. |
+| [supplement-files.tsv](supplement-files.tsv) | 121 selected objects in 35 articles, 381,548,325 bytes. Complete object hashes, versioned PMC Open Data URLs, DOI and PMID. For ZIP files the digest covers the outer file. Check the rights of each table before reuse. |
+
+The endpoint ledger has 976 HTTP 200 and 225 HTTP 206 responses. `response_sha256` covers exactly the bytes checked. For HTTP 206, `content_range` gives the inclusive byte span and total object size. A prefix digest will differ from the complete file digest. A complete HTML or JSON response generally describes an object or a study. These tables contain metadata and verification results. They do not redistribute patient-level records or third-party source matrices.
+
+## Clinical evidence
+
+| Table | Definition |
+|---|---|
+| [registry-coverage.tsv](registry-coverage.tsv) | Counts of candidate interventional records by condition or title mention, MMR wording and overall status. Each NCT ID contributes once. |
+| [trial-screen.tsv](trial-screen.tsv) | The original focused result screen of 361 studies, including three observational studies. It overlaps the broader interventional search at 358 NCT IDs. Only records with `catalog_id` were individually cataloged. |
+| [trial-review.tsv](trial-review.tsv) | 62 individually reviewed trial records. Enrollment retains its reported type. Primary, posted and unposted counts are outcome definitions. Measurement rows and event groups have different units. |
+
+Source is the [ClinicalTrials.gov v2 API](https://clinicaltrials.gov/data-api/api) as retrieved on 28 December 2026. The reported data timestamp was 22 December 2026. We used the study-type filter for interventional records and OR searches of the condition field. Lung terms covered small cell lung cancer, small cell lung carcinoma, SCLC and anatomical wording variants. Colorectal terms covered colorectal, colon and rectal cancers, carcinomas and adenocarcinomas, mCRC and locally advanced rectal disease.
+
+The first search returned 8,358 lung records and the second 7,598 colorectal records. Their union held 15,433 NCT IDs. We screened condition and title text for explicit lung small-cell or colorectal malignancy mentions after removing common non-small-cell terms. We left infection-related and microbiome studies outside this screen. The resulting 8,417 are text matches. They include basket trials and mixed populations. MSS or pMMR wording does not confirm that every participant was eligible for an MSS-specific analysis. Absence of results in the registry says nothing about publication elsewhere or a reporting obligation.
+
+Of the 8,417 possible matches, 1,164 had registry results. Adding the three observational records gives 1,167 result records. Among 9,164 outcome definitions, 8,657 were marked posted, 487 were marked unposted, and 20 lacked a reporting status. Of those marked posted, 750 had no measurement rows. Use the denominator for the stated group, timepoint and outcome. Distinct outcome, event and participant-flow group IDs have local meanings. Values, missingness and qualifiers should be preserved as submitted.
+
+## Population data
+
+[gwas-review.tsv](gwas-review.tsv) covers 132 studies in 27 publications with summary statistics, selected from the [NHGRI-EBI GWAS Catalog](https://www.ebi.ac.uk/gwas/docs/file-downloads). We checked the v2 study record, the corresponding directory, and the prefix of the original summary file for each study. Where a directory also lists a reformatted or alternate file, the check applies to the selected original. The table distinguishes four rights states.
+
+* `cc0` identifies 98 provider-designated CC0 study files. The original URL, assembly, expected byte length and provider MD5 are supplied. The provider's MD5 is a transfer integrity check.
+* `review_ebi_terms` applies to 25 records. Preserve the EBI terms and check study-specific conditions.
+* `excluded_for_profit` applies to eight records whose README expressly bars for-profit use.
+* `review_study_terms` applies to one study referring to a UK Biobank subset without a confirmed reuse grant in its README.
+
+File URLs are supplied only for the first group. A blank catalog ID means the record remains in the screen. Multiple accessions can map to one catalog entry, including the two COIN series. Never sum association rows as unique participants, independent tests or distinct variants. Keep the original assembly, trait definition, population, effect allele, model and scale with each estimate. External validation requires an overlap check.
+
+## Rechecking this collection
+
+Run `python3 -B tests/test_human_oncology.py` from the repository root. The offline tests check catalog IDs, URL digests, partial byte ranges, citation keys, study relationships, counts and the GWAS file-use boundaries. They make no external requests. If a canonical catalog URL changes, recheck the replacement with the source before refreshing the dated receipt. Adding unrelated catalog records does not change the snapshot totals.

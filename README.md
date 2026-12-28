@@ -1,15 +1,20 @@
 # Veritope data inventory
 
-An open, versioned catalog of the public datasets relevant to Veritope's work:
-tumor-antigen **presentation**, T-cell **recognition**, protein **design**, and
-**comparative oncology** serving both active Eradication Programs
-(**`EP-001-HUMAN-SCLC`** human SCLC and **`EP-002-DOG-MCT`** canine MCT) and
-shared Research Objectives (`G1`–`G21+`).
+The catalog covers public data for tumor-antigen presentation, T-cell recognition,
+protein design and comparative oncology. The active human programs study small cell
+lung cancer (**`EP-001-HUMAN-SCLC`**) and microsatellite-stable colorectal cancer
+(**`EP-003-HUMAN-MSS-CRC`**). Canine mast cell tumor (**`EP-002-DOG-MCT`**) remains
+an archived comparative program.
 
-## Start with the synthesis
-[`OVERVIEW.md`](OVERVIEW.md) reads the catalog: what we have, what to use first for
-each program, the licensing picture, and the confirmed gaps. For automated agents
-(including adding newly verified cohorts directly to `main`), start with [`AGENTS.md`](AGENTS.md).
+## Start with the evidence
+
+The [human oncology review](collections/human-oncology/README.md) maps Claude
+Conjectures to study accessions and connects clinical outcomes, supplementary
+tables and tissue data. Its [study links](collections/human-oncology/study-links.tsv)
+flag sample reuse and related cohorts.
+
+Use [OVERVIEW.md](OVERVIEW.md) for program-specific sources, licensing considerations
+and known gaps. For automated access and catalog updates, see [AGENTS.md](AGENTS.md).
 
 [Tumor-to-HLA evidence watch](collections/tumor-to-hla/README.md) tracks the source collection, weekly candidate search and review history for the living article.
 

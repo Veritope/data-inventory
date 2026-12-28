@@ -1,0 +1,25 @@
+left_id	right_id	relationship	matched	unit	evidence
+crc-hta8-htan-2024	moorman-2024-mss-crc-metastasis-plasticity	matched_label	80	specimen	H5AD_SAMPLE_ID matches Sample ID in 80 of 83 portal specimens. The matrix omits one primary and two metastatic specimens.
+geo-gse10179-crc-liver-matched-dna	geo-gse14297-crc-liver-matched-expression	possible_overlap			Liver DNA and expression cohorts share PMID 20479215. Only link verified individual keys.
+geo-gse121454-crc-organoid-bulk-companion	geo-gse120065-crc-organoid-single-cell	shared_parent			Both are arms of GSE121455. Keep bulk and single-cell units separate.
+geo-gse171680-crc-primary-organoid-pairs	geo-gse171681-crc-organoid-primary-pairs	paired_design			Primary and organoid study. Use study-specific person keys across the two release arms.
+geo-gse195985-crc-hla-biopsy-rna	cleyle-2022-crc-paired-nat-hla	companion			Biopsy RNA and the HLA study share PMID 35367648. Tumor and adjacent sample counts do not prove pairs.
+geo-gse209746-rectal-msk-rna	rectal-msk-2022	reported_subset			RNA subset of the MSK study. A clinical endpoint belongs to a person and requires eligibility confirmation.
+geo-gse217663-intestinal-organoid-bulk	geo-gse218623-intestinal-organoid-single-cell	companion			Bulk and single-cell material from the same publication. Confirm individual donor correspondence.
+geo-gse24551-crc-paired-exon-gene	geo-gse30378-crc-test-prognosis	shared_accession	83	GSM	Exact GEO sample accession intersection. Hold these together in train and validation splits.
+geo-gse281523-sclc-chromatin	geo-gse281740-sclc-multisite	possible_overlap			Check patient and specimen membership before merging chromatin and multisite expression records.
+geo-gse281525-sclc-metastatic-bulk	geo-gse281740-sclc-multisite	possible_overlap			Shared publication and multisite sampling. The sample counts alone do not establish pairs.
+geo-gse289582-mss-crc-rin-blood	geo-gse289583-mss-crc-rin-tumor	partial_label	5	patient label	Only five tumor labels occur verbatim in the serial blood data. Verify visit timing before matching.
+geo-gse312236-crc-hla-rna	courcelles-2026-crc-mss-msi-hla	matched_label	26	specimen	GEO labels and the original run-title mapping link to 52 raw file names, two per label. The publication provides the bridge.
+geo-gse75315-crc-stage-iii-overlap	geo-gse63624-mss-proximal-colon	external_label	52	GSM	GSE75315 other GEO code values cover all 52 accessions in GSE63624. Treat as reuse pending source adjudication.
+gwas-coin-crc-toxicity-2021	gwas-coin-crc-toxicity-2022	shared_population			COIN and COIN-B are used in both articles. Grouping by treatment and outcome differs.
+gwas-coin-crc-toxicity-2021	gwas-gcst90244553	shared_population			Shared COIN trial source. The survival study applies additional eligibility criteria.
+gwas-coin-crc-toxicity-2022	gwas-gcst90244553	shared_population			Shared COIN trial source. The survival study applies additional eligibility criteria.
+gwas-gcst90301397	gwas-gcst90301398	shared_population			Receptor abundance and clonality are different measurements from the same source study.
+gwas-gcst90616200	gwas-gcst90607828	companion			Separate population summary records from one publication. Keep ancestry labels attached.
+pmc-10030996-mc38-source-comparison	ena-mc38-two-sources	companion			The six article tables and the two-stock read archive share PMID 36969213.
+pmc-10972747-sclc-evolution	sclc-uc-2024	companion			The evolution supplement and the longitudinal clinical series share PMID 38480884.
+pmc-11973205-crc-imc-clinical	zenodo-13901180-stage-iii-crc-imc	matched_label	52	cancer specimen	Table 2 patient labels match the cancer batch. All 520 cell fraction comparisons agree within 1e-12. Exclude control rows.
+pmc-13254395-crc-rna-protein-join	courcelles-2026-crc-mss-msi-hla	matched_label	26	specimen	The clinical and assay workbooks link the 26 labels. Count the three resources as a single study.
+pmc-13254395-crc-rna-protein-join	geo-gse312236-crc-hla-rna	matched_label	26	specimen	Workbook labels match the deposited RNA design. Twenty MSS and six MSI-H labels. Check the two flagged MSS diagnoses.
+pmc-13571741-sclc-tumorminer-clinical	zenodo-18343141-sclc-tumorminer	companion			Clinical workbooks and the deposited expression archive describe one study. Preserve the four contributing sources and repeated specimens.
