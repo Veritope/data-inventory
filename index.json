@@ -750,6 +750,60 @@
     "commercial_use": null
   },
   {
+    "id": "cbio-coad-cptac-2019",
+    "name": "CPTAC prospective colon cancer MSI and assay annotations (Vasaikar et al.)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Clinical and molecular profiles from the 2019 CPTAC-2 colon study. Among 110 samples from 110 patient keys, MSI_STATUS reports 81 MSS and 24 MSI-H. Five have no value. Portal study metadata report 106 sequenced and 97 mass spectrometry samples.",
+    "scale": "110 samples, 105 explicit MSI labels.",
+    "modalities": [
+      "clinical",
+      "mutation-calls",
+      "copy-number",
+      "gene-expression",
+      "protein-expression"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://www.cbioportal.org/study/summary?id=coad_cptac_2019",
+    "api": "https://www.cbioportal.org/api/studies/coad_cptac_2019",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "coad_cptac_2019"
+    ],
+    "provenance": {
+      "maintainer": "cBioPortal for Cancer Genomics",
+      "key_refs": [
+        "10.1016/j.cell.2019.03.030",
+        "PMID:31031003"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G25 and G29. Check MSI status and assay coverage for the prospective CPTAC-2 RNA and protein comparison."
+    },
+    "agent_access": "Retrieve the study metadata then request clinical-data with clinicalDataType=SAMPLE. Use MSI_STATUS and match the default sample list before comparing patient IDs to GDC case submitter IDs.",
+    "caveats": "The portal uses hg19. Cohort overlap with GDC and PDC is expected. The portal patient key can match a GDC case without identifying an exact aliquot. Confirm version-specific redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.cbioportal.org/api/studies/coad_cptac_2019",
+    "commercial_use": null
+  },
+  {
     "id": "cbtn-pbta",
     "name": "Pediatric Brain Tumor Atlas (PBTA) — Children's Brain Tumor Network / PNOC",
     "category": "cancer-genomics",
@@ -5969,6 +6023,114 @@
     "commercial_use": null
   },
   {
+    "id": "gdc-cptac2-colorectal-star",
+    "name": "CPTAC prospective colorectal tumor RNA (GDC release 46)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The open GDC files include one primary tumor RNA measurement per case in a 106-case colorectal subset. The primary sites are colon in 105 cases and rectum in one. Case IDs match 106 of the 110 cBioPortal records for Vasaikar et al., including 81 labeled MSS and 24 labeled MSI-H.",
+    "scale": "106 RNA files.",
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression"
+    ],
+    "formats": [
+      "tsv",
+      "json",
+      "api"
+    ],
+    "landing_url": "https://portal.gdc.cancer.gov/projects/CPTAC-2",
+    "api": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22CPTAC-2%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.primary_site%22%2C%22value%22%3A%5B%22Colon%22%2C%22Rectum%22%2C%22Rectosigmoid+junction%22%5D%7D%7D%5D%7D",
+    "size_bytes": 444789380,
+    "license": "unknown",
+    "license_url": "https://gdc.cancer.gov/access-data/data-access-policies",
+    "access": "open",
+    "accessions": [
+      "CPTAC-2",
+      "phs000892"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute Genomic Data Commons",
+      "key_refs": [
+        "10.1016/j.cell.2019.03.030",
+        "PMID:31031003"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G25 and G29. Provide an RNA comparison for prospectively collected tumors where the explicit MSS annotation can be checked."
+    },
+    "agent_access": "Request the filtered files endpoint and compare the returned total, file IDs and MD5 values with the release. Fetch open TSV files at https://api.gdc.cancer.gov/data/{file_id}. Keep the STAR count and TPM columns distinct.",
+    "caveats": "The portal and prospective PDC colon studies reuse this cohort. Match cases before matching specimens. RNA counts do not establish proteomics coverage. One matched case lacks MSI_STATUS. Observe NIH GDS policy, acknowledge the source project and repository, and do not attempt participant identification. This record covers open processed data only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22CPTAC-2%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.primary_site%22%2C%22value%22%3A%5B%22Colon%22%2C%22Rectum%22%2C%22Rectosigmoid+junction%22%5D%7D%7D%5D%7D",
+    "commercial_use": null
+  },
+  {
+    "id": "gdc-exceptional-responders-colorectal-star",
+    "name": "Exceptional Responders colorectal RNA subset (NCI GDC release 46)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Among 17 colorectal cases in the GDC project, 14 have open RNA measurements. The 19 samples include ten primary tumors, five metastases, three solid tissue normal samples and one FFPE scroll. Two cases have both primary and normal RNA.",
+    "scale": "19 RNA files.",
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression"
+    ],
+    "formats": [
+      "tsv",
+      "json",
+      "api"
+    ],
+    "landing_url": "https://portal.gdc.cancer.gov/projects/EXCEPTIONAL_RESPONDERS-ER",
+    "api": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22EXCEPTIONAL_RESPONDERS-ER%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.primary_site%22%2C%22value%22%3A%5B%22Colon%22%2C%22Rectum%22%2C%22Rectosigmoid+junction%22%5D%7D%7D%5D%7D",
+    "size_bytes": 79837535,
+    "license": "unknown",
+    "license_url": "https://gdc.cancer.gov/access-data/data-access-policies",
+    "access": "open",
+    "accessions": [
+      "EXCEPTIONAL_RESPONDERS-ER"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute Genomic Data Commons",
+      "key_refs": [
+        "https://api.gdc.cancer.gov/projects/EXCEPTIONAL_RESPONDERS-ER"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G29 and G31. Identify which archived RNA specimens could be used to check observations from selected clinical responders."
+    },
+    "agent_access": "Request the filtered files endpoint and compare the returned total, file IDs and MD5 values with the release. Fetch open TSV files at https://api.gdc.cancer.gov/data/{file_id}. Keep the STAR count and TPM columns distinct.",
+    "caveats": "Selection for unusual responses precludes estimating a response rate. Files include repeated observations. Confirm treatment, collection date, histology and MSI separately before subgroup analysis. Observe NIH GDS policy, acknowledge the source project and repository, and do not attempt participant identification. This record covers open processed data only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22EXCEPTIONAL_RESPONDERS-ER%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.primary_site%22%2C%22value%22%3A%5B%22Colon%22%2C%22Rectum%22%2C%22Rectosigmoid+junction%22%5D%7D%7D%5D%7D",
+    "commercial_use": null
+  },
+  {
     "id": "gdc-hcmi-cmdc-case-sample-map",
     "name": "HCMI–CMDC human cancer model and primary tissue sample registry",
     "category": "cancer-genomics",
@@ -6073,6 +6235,116 @@
     "commercial_use": null
   },
   {
+    "id": "gdc-pecgs-copecc-colorectal-star",
+    "name": "PE-CGS COPECC colorectal tumor RNA (GDC release 46)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The USC Optimizing Engagement of Hispanic Colorectal Cancer Patients in Cancer Genomic Characterization Studies project has 67 open STAR count files from 67 cases. The sites include 42 colon, 20 rectal and five rectosigmoid junction records.",
+    "scale": "67 RNA files.",
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression"
+    ],
+    "formats": [
+      "tsv",
+      "json",
+      "api"
+    ],
+    "landing_url": "https://portal.gdc.cancer.gov/projects/PECGS-COPECC",
+    "api": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22PECGS-COPECC%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.primary_site%22%2C%22value%22%3A%5B%22Colon%22%2C%22Rectum%22%2C%22Rectosigmoid+junction%22%5D%7D%7D%5D%7D",
+    "size_bytes": 283912164,
+    "license": "unknown",
+    "license_url": "https://gdc.cancer.gov/access-data/data-access-policies",
+    "access": "open",
+    "accessions": [
+      "PECGS-COPECC",
+      "phs003985"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute Genomic Data Commons",
+      "key_refs": [
+        "https://api.gdc.cancer.gov/projects/PECGS-COPECC"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G25 and G29. Evaluate whether bulk colorectal RNA observations generalize beyond the TCGA series and flag gaps in case annotation."
+    },
+    "agent_access": "Request the filtered files endpoint and compare the returned total, file IDs and MD5 values with the release. Fetch open TSV files at https://api.gdc.cancer.gov/data/{file_id}. Keep the STAR count and TPM columns distinct.",
+    "caveats": "The sample_type field is absent. All samples carry tissue_type Tumor and tumor_descriptor Primary. The program name alone cannot identify individual ancestry or MSI status. Check enrollment, stage and site before comparing cohorts. Observe NIH GDS policy, acknowledge the source project and repository, and do not attempt participant identification. This record covers open processed data only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22PECGS-COPECC%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.primary_site%22%2C%22value%22%3A%5B%22Colon%22%2C%22Rectum%22%2C%22Rectosigmoid+junction%22%5D%7D%7D%5D%7D",
+    "commercial_use": null
+  },
+  {
+    "id": "gdc-tcga-coad-star-rppa",
+    "name": "TCGA colon primary, normal and paired RNA with RPPA (GDC release 46)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "GDC publishes 524 STAR profiles across 514 sample keys and 363 protein arrays in this project. Exactly 361 sample keys carry both assays. Of 458 cases with primary tumor RNA, 123 match an explicit MSS label from the 2012 cBioPortal series and 78 of those have both assays on the same primary sample.",
+    "scale": "524 RNA files, 363 RPPA files.",
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression",
+      "rppa",
+      "protein-expression"
+    ],
+    "formats": [
+      "tsv",
+      "json",
+      "api"
+    ],
+    "landing_url": "https://portal.gdc.cancer.gov/projects/TCGA-COAD",
+    "api": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TCGA-COAD%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%2C%22Protein+Expression+Quantification%22%5D%7D%7D%5D%7D",
+    "size_bytes": 2220576067,
+    "license": "unknown",
+    "license_url": "https://gdc.cancer.gov/access-data/data-access-policies",
+    "access": "open",
+    "accessions": [
+      "TCGA-COAD"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute Genomic Data Commons",
+      "key_refs": [
+        "10.1038/nature11252",
+        "PMID:22810696"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G25 and G29. Check case-matched normal tissue and ask how many MSS tumors have both modalities."
+    },
+    "agent_access": "Request the filtered files endpoint and compare the returned total, file IDs and MD5 values with the release. Fetch open TSV files at https://api.gdc.cancer.gov/data/{file_id}. Keep the STAR count and TPM columns distinct.",
+    "caveats": "41 cases have primary and solid-tissue normal RNA, including ten with the external MSS label. Keep each case together and account for multiple files per sample before estimating a mean. These assays overlap other TCGA releases. Labels are case matches to coadread_tcga_pub. Antibody coverage varies by array set. Observe NIH GDS policy, acknowledge the source project and repository, and do not attempt participant identification. This record covers open processed data only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TCGA-COAD%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%2C%22Protein+Expression+Quantification%22%5D%7D%7D%5D%7D",
+    "commercial_use": null
+  },
+  {
     "id": "gdc-tcga-diagnostic-slides",
     "name": "GDC / TCGA diagnostic & tissue whole-slide images",
     "category": "cancer-genomics",
@@ -6119,6 +6391,62 @@
       3
     ],
     "ingest_endpoint": "https://api.gdc.cancer.gov/",
+    "commercial_use": null
+  },
+  {
+    "id": "gdc-tcga-read-star-rppa",
+    "name": "TCGA rectal project RNA, normal tissue and protein arrays (GDC release 46)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The project lists 177 RNA profiles and 132 protein arrays with 129 shared sample keys. Within colorectal primary sites, 163 cases have primary tumor RNA. Of these, 66 match an explicit MSS case label in the 2012 portal study and 50 also have same-sample protein data.",
+    "scale": "177 RNA files, 132 RPPA files.",
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression",
+      "rppa",
+      "protein-expression"
+    ],
+    "formats": [
+      "tsv",
+      "json",
+      "api"
+    ],
+    "landing_url": "https://portal.gdc.cancer.gov/projects/TCGA-READ",
+    "api": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TCGA-READ%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%2C%22Protein+Expression+Quantification%22%5D%7D%7D%5D%7D",
+    "size_bytes": 750427448,
+    "license": "unknown",
+    "license_url": "https://gdc.cancer.gov/access-data/data-access-policies",
+    "access": "open",
+    "accessions": [
+      "TCGA-READ"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute Genomic Data Commons",
+      "key_refs": [
+        "10.1038/nature11252",
+        "PMID:22810696"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G25 and G29. Check whether colon evidence is supported in the rectal project after accounting for site and sample type."
+    },
+    "agent_access": "Request the filtered files endpoint and compare the returned total, file IDs and MD5 values with the release. Fetch open TSV files at https://api.gdc.cancer.gov/data/{file_id}. Keep the STAR count and TPM columns distinct.",
+    "caveats": "Three project cases have another or unknown primary site. Nine cases have matched primary and normal RNA. Only three of these nine carry the MSS label. Keep rectum, colon and rectosigmoid junction distinct. These assays overlap other TCGA releases. Labels are case matches to coadread_tcga_pub. Antibody coverage varies by array set. Observe NIH GDS policy, acknowledge the source project and repository, and do not attempt participant identification. This record covers open processed data only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=1000&sort=file_id%3Aasc&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TCGA-READ%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%2C%22Protein+Expression+Quantification%22%5D%7D%7D%5D%7D",
     "commercial_use": null
   },
   {
