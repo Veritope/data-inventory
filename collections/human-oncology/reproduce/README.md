@@ -184,3 +184,14 @@ python3 "$tools/gdc/query.py" AGID00001 --root "$work/gdc" --msi MSS --assay rpp
 The build uses RNA tpm_unstranded and the reported RPPA protein_expression. First average available files per sample, then samples of the same role per case. A paired result is a within-case difference between the two role means. A same-sample comparison requires both assays on that sample. The clinical scope uses the three colorectal sites. The PE-CGS project has tumor tissue and primary descriptors without a sample type. It has its own unspecified group.
 
 Means, medians and linearly interpolated quartiles weight contributing cases equally. Positive counts mean values above zero on the reported scale, or positive differences for paired results. RPPA zero has no universal biological threshold. For fewer than ten contributors, stored continuous summaries are NaN, the positive count is a placeholder zero and the query omits those statistics. The threshold is an analysis choice. It provides no guarantee of power. The independent numeric check reads every original file and recomputes all six statistics on all 1,643,364 reported feature and group combinations. Comparisons are descriptive. No adjustment for case mix, tissue composition or batch is implied.
+
+### Check selected study tables
+
+Use [workbook-inputs.tsv](../workbook-inputs.tsv) to place authorized public source files in a private cache, preserving the indicated relative paths. You need Python 3.11 or later and openpyxl. The plasma row points to the article. Its named supplementary workbook includes sensitive clinical fields. The checker reads cached objects, refuses content changes, performs no downloads and exports aggregate counts only. Keep the original files private.
+
+~~~bash
+python3 "$tools/clinical/check_workbooks.py" "$work/workbook-cache" "$work/workbook-checks.tsv"
+cmp "$work/workbook-checks.tsv" "$tools/../workbook-checks.tsv"
+~~~
+
+For the Dana-Farber cohort, the case prefix is shared by both specimen types. The clinicopathological individual ID matches the suffix of the cBioPortal patient ID after removing the literal study prefix. The script checks each pair, all three MSI categories including missing status and each mutation row. For the plasma cohort, train and validation refer to the literal sample-sheet labels. No reassignment or model fitting is performed.

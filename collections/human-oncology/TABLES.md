@@ -37,11 +37,11 @@ The 270-page screen includes 244 outside this review's scope, 16 closer reads re
 
 ## Verification and rights
 
-The 534 records include 76 marked CC0 1.0, 49 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 378 with unresolved dataset reuse terms. Of these 534 records, 532 have public programmatic endpoints. The Broad colon study requires registration for downloads. The dbGaP trial has a public metadata endpoint and controlled participant data. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
+The 548 records include 76 marked CC0 1.0, 49 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 392 with unresolved dataset reuse terms. Of these 548 records, 546 have public programmatic endpoints. The Broad colon study requires registration for downloads. The dbGaP trial has a public metadata endpoint and controlled participant data. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
 
 | Table | What was checked |
 |---|---|
-| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,414 field checks across 1,184 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
+| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,442 field checks across 1,212 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
 | [supporting-checks.tsv](supporting-checks.tsv) | Additional checks such as manifests, releases, design files and different ranges in one archive. URL digests avoid repeating long requests. Match to the field or source-specific file tables where available. |
 | [geo-review.tsv](geo-review.tsv) | 234 GEO series with 17,282 sample records. Sample metadata widths agree with the series records. A sample can represent an array, a library or a specimen. |
 | [geo-table-checks.tsv](geo-table-checks.tsv) | Complete compressed-file digests for ten supplements from seven GEO series. The 9,951,614 numeric positions exclude gene annotations. The first and last measurement columns use one-based inclusive positions. Repeated first-field values count excess occurrences. Decoder records the successful reader choice. Recheck the original encoding and units for each file. |
@@ -50,7 +50,7 @@ The 534 records include 76 marked CC0 1.0, 49 marked CC BY 4.0, nine carrying EB
 | [portal-review.tsv](portal-review.tsv) | 20 cBioPortal studies. Preserve sample endpoint, default sample list, linked patient and sequencing counts separately. |
 | [single-cell-files.tsv](single-cell-files.tsv) | 194 versioned H5AD assets from 39 public CELLxGENE collections, covering 147,395,229,703 bytes as listed. File prefixes and release sizes were checked. The 12,304,242 source observations include 8,759,801 primary rows. These totals mix cells, nuclei and spatial spots and may overlap across studies. |
 | [proteomics-review.tsv](proteomics-review.tsv) | 53 PRIDE projects, 4,392 manifest file entries including 3,477 RAW entries. Thirty-two design audits cover 2,544 design rows. A repeated raw file label can occur for different fractions or channels. A deposit marked COMPLETE is a provider classification. |
-| [supplement-files.tsv](supplement-files.tsv) | 129 selected objects in 37 articles, 425,368,826 bytes. Complete object hashes, versioned PMC Open Data URLs, DOI and PMID. For ZIP files the digest covers the outer file. Check the rights of each table before reuse. |
+| [supplement-files.tsv](supplement-files.tsv) | 157 selected objects in 51 articles, 474,394,864 bytes. Complete object hashes, versioned PMC Open Data URLs, DOI and PMID. For ZIP files the digest covers the outer file. Check the rights of each table before reuse. |
 
 The [dbGaP study phs003178](https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs003178) requires authorized access. Its parent project PRJNA923099 and child PRJNA923100 refer to one trial. The 103 RNA runs and 56 exome runs in the child report have no public FASTQ links and are excluded from the 126 sampled project manifests. The trial supplements have a separate catalog entry.
 
@@ -121,6 +121,18 @@ For 20Q2 secondary data, 1,120 metadata rows give 879 distinct cell-line keys. O
 | [gdc-groups.tsv](gdc-groups.tsv) | One row per summary group. Row numbers start at zero within each assay. The 27 RNA and 12 RPPA groups overlap. All includes cases without an MSI label. Paired differences subtract the reference from the target within each case. See the [reproduction guide](reproduce/README.md) for weighting. |
 
 The colorectal query covers colon, rectum and rectosigmoid junction, plus the full TCGA-COAD and TCGA-READ projects. It returns 3,249 case IDs across 24 projects with 20,550 open files (704,071,344,811 bytes). A primary site alone does not establish histology. The separate lung screen uses Bronchus and lung plus recorded morphology codes 8041/3 through 8045/3. The lung search yields 126 open files. We retain its coverage checks separately and exclude them from the group summaries.
+
+## Registry-linked publications and reuse
+
+| Table | Definition |
+|---|---|
+| [registry-articles.tsv](registry-articles.tsv) | One row per versioned PMC XML file in a targeted screen of 661 registry-cited open-access articles with PMCID and DOI. We included 55 linked to individually reviewed trials and 606 additional papers flagged for supplements, linked as RESULT or DERIVED, with SCLC or colorectal title wording. The set is a discovery screen, including some tangential matches. |
+| [workbook-checks.tsv](workbook-checks.tsv) | Forty-three aggregate checks. The matched field is a count in the stated unit relative to the stated denominator. Overlapping subsets and checks on the same entries cannot be summed. PERMAD uses numbered rows and the 102 named analyte columns per workbook. |
+| [workbook-inputs.tsv](workbook-inputs.tsv) | File hash, byte count, retrieval date and path expected by the checker. In the plasma row the URL points to the parent article and the hash covers the named private working copy of the supplementary workbook. Never publish the working copy. |
+| [correction-checks.tsv](correction-checks.tsv) | The PMC notices for the VELO and Dana-Farber studies and the digest of the publisher's Dana-Farber workbook. The identical PMC copy appears in [supplement-files.tsv](supplement-files.tsv). |
+| [plasma-access.tsv](plasma-access.tsv) | Public metadata for the EGA studies, datasets and access policies plus dbGaP study records. An exclusion is a use decision for this review. The older EGA dataset reports 271 samples in its count field and 268 in its description. Check the release before using either figure. |
+
+The article screen recorded the first matching Creative Commons string in the XML license section. Where this indicated CC BY 4.0 or 3.0, the scan checked for links ending in common workbook, delimited table, text or archive extensions. Of 360 XML files screened for such links, 45 had at least one, with 94 candidate file names in total. Empty candidate counts indicate no scan. The file count excludes PDF and word-processing supplements and can include files with no usable data. The rights of each data object still require separate verification.
 
 ## Clinical evidence
 

@@ -718,6 +718,45 @@ class HumanOncology(unittest.TestCase):
             self.assertGreaterEqual(int(r["target_samples"]), int(r["cases"]))
             self.assertGreaterEqual(int(r["target_files"]), int(r["target_samples"]))
 
+    def test_registry_articles_and_access(self):
+        pubs = {r["pmid"]: r for r in rows("registry-publications")}
+        articles = rows("registry-articles")
+        self.assertEqual(len({r["pmcid"] for r in articles}), 661)
+        self.assertEqual(sum(int(r["supplement_scan"]) for r in articles), 360)
+        self.assertEqual(sum(int(r["candidate_files"] or 0) for r in articles), 94)
+        for r in articles:
+            self.assertEqual(r["pmcid"], pubs[r["pmid"]]["pmcid"])
+            self.assertEqual(pubs[r["pmid"]]["oa_flag"], "Y")
+            self.assertEqual(bool(r["candidate_files"]), r["supplement_scan"] == "1")
+            self.assertTrue(r["source_url"].endswith(r["pmcid"] + ".1.xml"))
+        self.assertEqual(Counter(r["decision"] for r in rows("plasma-access")),
+                         {"exclude_noncommercial": 6, "controlled_review": 2})
+        files = rows("supplement-files")
+        self.assertEqual((len(files), len({r["pmid"] for r in files})), (157, 51))
+        self.assertEqual(sum(int(r["bytes"]) for r in files), 474394864)
+        by_study = {(r["catalog_id"], r["sha256"]) for r in files}
+        for r in rows("correction-checks"):
+            if r["source_role"] == "Publisher workbook":
+                self.assertIn((r["catalog_id"], r["sha256"]), by_study)
+
+    def test_workbook_cases_and_denominators(self):
+        self.assertEqual(len(rows("workbook-inputs")), 7)
+        checks = rows("workbook-checks")
+        self.assertEqual(len(checks), 43)
+        values = {}
+        for r in checks:
+            key = (r["catalog_id"].split("-")[1], r["unit"], r["subset"], r["measure"])
+            self.assertNotIn(key, values)
+            a, b = int(r["matched"]), int(r["denominator"])
+            self.assertTrue(0 <= a <= b)
+            values[key] = (a, b)
+        self.assertEqual(values["13626826", "patient label", "combined", "both partitions"], (23, 139))
+        self.assertEqual(values["13626826", "validation sample", "SCLC", "patient also in training"], (33, 76))
+        self.assertEqual(values["10196928", "patient label", "paired progression", "arm agrees"], (23, 24))
+        self.assertEqual(values["11405281", "patient label", "all", "RNA inclusion marked Yes"], (40, 101))
+        self.assertEqual(sum(v[0] for k, v in values.items() if k[1] == "mutation row"), 331423)
+        self.assertEqual(sum(v[0] for k, v in values.items() if k[3] == "text with inequality"), 11361)
+
 
 if __name__ == "__main__":
     unittest.main()

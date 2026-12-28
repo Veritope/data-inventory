@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 534 reviewed records include 533 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 548 reviewed records include 547 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -47,6 +47,20 @@ Two examples show why the [protocol and analysis plan index](registry-documents.
 * [NCT05740566, analysis plan, page 1](https://cdn.clinicaltrials.gov/large-docs/66/NCT05740566/SAP_001.pdf#page=1) describes a combined safety analysis for three protocols. Check the study-specific survival analysis separately. The registry labels the [phase III results article](https://pubmed.ncbi.nlm.nih.gov/40454646/) BACKGROUND.
 
 The [sharing statements](registry-sharing.tsv) include 800 studies reporting plans to share individual data. Of these, 453 list access criteria, 272 include a URL and 171 have both. Obtain current terms and any required approval from the study before using individual data. No individual participant data were acquired from these plans.
+
+## Which publication tables can support a new comparison?
+
+The [workbook checks](workbook-checks.tsv) count sample and case labels separately. They describe the distributed tables and identify constraints on reuse. They do not assess whether the original authors handled a particular issue in their analyses.
+
+| Question | Observation | How to use it |
+|---|---|---|
+| Are the plasma study's partitions independent by patient? | In [Fialkoff et al.](https://doi.org/10.1172/JCI202151), 17 of 93 SCLC patient labels occur in both train and validation. Of 76 SCLC validation samples, 33 are from patients also represented in training. In neuroendocrine carcinoma, six of 46 patient labels occur in both. | For an independent evaluation, split by patient before using repeat samples. Do not count the 441 plasma profiles as 441 people. Of 69 biopsy patient labels, one has no match on the patient sheet. |
+| Does the MSS trial RNA subgroup reflect the response population? | [Bullock et al.](https://doi.org/10.1038/s41591-024-03083-7) report 148 treated and 101 response-evaluable patients. RNA inclusion is marked for 21 of 61 without a history of liver metastasis, 13 of 24 with active disease and six of 16 with treated disease. | Compare these denominators before generalizing from the 40 marked rows. A blank flag does not explain why RNA is unavailable. |
+| Can the trial arms be joined without review? | [VELO](https://doi.org/10.1001/jamaoncol.2023.0655) has 24 paired entries among 46 baseline IDs. Baseline text agrees for all 24. One arm differs. The [correction](https://pubmed.ncbi.nlm.nih.gov/38386352/) addresses affiliations. | Resolve the arm before comparing groups. Keep the discrepancy visible in sensitivity analyses. |
+| Does the mutation barcode identify the sample? | For [Giannakis et al.](https://doi.org/10.1016/j.celrep.2016.03.075), all 619 mutation barcodes match prefixes shared by tumor and normal sample IDs. The [correction](https://pubmed.ncbi.nlm.nih.gov/27760322/) updates Table S3. The publisher and PMC files have identical hashes and 331,423 mutation rows. | Use the prefix for case linkage. For specimen identity use the full sample key and the sample type. The portal agrees on all 438 MSS, 91 MSI-high and 90 missing statuses. |
+| Are serial analyte readings exact? | Across two [PERMAD](https://doi.org/10.1371/journal.pone.0304324) tables, 11,361 of 79,152 analyte cells carry inequalities. Both first columns restart at one. | Retain limits and qualifiers. Resolve sample timing before counting people. |
+
+The SCLC plasma [access review](plasma-access.tsv) links the two EGA policies to their controlled datasets. Both restrict use to noncommercial research. We excluded these sequence files. [dbGaP phs003628](https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs003628) directs users to [phs004200](https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs004200) for eight samples. Do not add the two consented-subject counts as if they were independent. No controlled files were acquired.
 
 ## Which MSS cases support a matched analysis?
 
