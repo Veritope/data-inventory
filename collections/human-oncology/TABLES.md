@@ -94,6 +94,20 @@ Across the 149 expression files, 10,642,859 input observations contain 9,324,160
 
 The [HPA license](https://www.proteinatlas.org/about/licence) calls for attribution including the specific original URL and publication. HPA primary tissue RNA excludes the combined GTEx reference. Preserve source reliability for staining. The normal tissue table has 177,697 calls marked Uncertain. Cancer category counts can refer to overlapping patients across markers. Region, localization, RNA abundance and staining measure different properties. HPA file URLs can change content between releases. Check the digest before reuse.
 
+## PRISM assay coverage
+
+The two [PRISM Repurposing releases](https://doi.org/10.1038/s43018-019-0018-6) were already cataloged. Their checks and derivatives extend the model comparison without increasing the reviewed dataset total.
+
+| Table | Method and unit |
+|---|---|
+| [prism-files.tsv](prism-files.tsv) | All 33 versioned inputs, 2,195,696,241 bytes. File size, provider MD5 and SHA-256 were verified. The Figshare version API had empty license fields. Both version-specific DataCite records specify CC BY 4.0. Keep attribution to Broad DepMap, Steven Corsello, Mustafa Kocak and Todd Golub. |
+| [prism-matrices.tsv](prism-matrices.tsv) | Twelve matrices cover 182,109,090 positions. Of these, 134,758,378 contain finite values, 47,350,710 are NA and two contain negative infinity. The latter occur at the same technical replicate key in the two primary screens. Raw intensity, replicate and collapsed measurements are related observations. |
+| [prism-panel.tsv](prism-panel.tsv) | One row per selected appearance in a replicate-collapsed matrix. Require an exact source row-name match, a uniquely assigned model ID and a passed short tandem repeat (STR) identity check. Include a model when either DepMap release classifies it in one of the target groups. Matrix and panel row indices are zero-based within each release and screen. |
+| [prism-releases.tsv](prism-releases.tsv) | Matching primary rows use the complete row name. For the earlier secondary release, prepend PR500_ to the original row name and require the same accepted model ID. Do not equate PR300_ and PR500_ records. Match the full treatment key. The all-model rows include the two disease subgroups. |
+| [prism-curve-checks.tsv](prism-curve-checks.tsv) | 1,454,782 original fitted curve rows. Require the same row key and passed identity as the corresponding matrix. Keep the reported treatment and screen, curve limits and missing estimates. A missing IC50 cannot be substituted with zero. The provider README mentions convergence but the two checked CSV headers omit that field. |
+
+For 20Q2 secondary data, 1,120 metadata rows give 879 distinct cell-line keys. Of 770 replicate-collapsed matrix rows, two lack a roster key, eight have conflicting identity fields and eight fail STR. The 752 accepted rows map to 727 distinct model IDs. Separately, 15,014 treatment records give 13,377 keys, nine absent from the 13,368 matrix columns. Repeated keys differ in compound plate. The comparison retains one measurement for each actual matrix column. In the 19Q4 secondary matrix, one of 481 accepted rows has no finite values.
+
 ## Clinical evidence
 
 | Table | Definition |

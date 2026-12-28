@@ -94,6 +94,22 @@ python3 "$tools/atlas/model_link.py" "$work/rna_cell_lines.tsv.zip" "$work/model
 cmp "$work/model-links.tsv" "$tools/../hpa-model-links.tsv"
 ```
 
+### PRISM response panels
+
+The Broad DepMap team, Steven Corsello, Mustafa Kocak and Todd Golub released [19Q4](https://doi.org/10.6084/m9.figshare.9393293.v4) and [20Q2](https://doi.org/10.6084/m9.figshare.20564034.v1) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [manifest](response/files.tsv) links the rights and files for each release. This derivative filters laboratory models, links DepMap labels, compares repeated measurements and preserves the published viability and curve values. The original matrices include failed identity checks and technical controls. Use the filtered panel and read [the exceptions](../TABLES.md) before comparison.
+
+After the model build above, run the following commands. The raw inputs need 2.20 GB. The ZIP needs about 755 MB. The HDF5 panel uses the original treatment and model order within each selected matrix.
+
+```bash
+python3 "$tools/acquire_reference.py" prism "$work/prism-raw" --all
+python3 "$tools/response/pack.py" "$work/prism-raw" "$work/prism.zip"
+python3 "$tools/response/screen.py" "$work/panel" --archive "$work/prism.zip" --registry "$work/models/model_registry.tsv"
+python3 "$tools/response/verify.py" --root "$work/panel" --archive "$work/prism.zip"
+python3 "$tools/response/query_response.py" cisplatin --release 20Q2 --screen secondary --cohort SCLC --root "$work/panel"
+```
+
+The independent CSV reader rechecks 1,746,024 panel positions and 101,141 selected curve records. The query returns original replicate-collapsed log₂ fold changes. It includes missing positions, laboratory identifiers and historical group labels. Use `--observed-only` to omit missing positions. An assay concentration is not a clinical dose.
+
 ### Population summaries
 
 ```bash

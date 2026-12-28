@@ -1,4 +1,4 @@
-"""Fetch pinned HPA, Broad DepMap and GWAS files from the public sources.
+"""Fetch pinned HPA, Broad DepMap, PRISM and GWAS files from the public sources.
 
 The default is to require an explicit selection. --plan makes no requests or
 changes. Existing data are verified in place. A changed file stops the import.
@@ -129,6 +129,18 @@ def primary_files(kind):
             require(key.isdigit() and key not in items and r["url"] == FIG + key, "Unexpected Figshare file")
             items[key] = (Path(r["release"]) / name, r)
         require(len(items) == 23, "Expected the 23 pinned DepMap files")
+    elif kind == "prism":
+        for r in read_tsv(ROOT / "response" / "files.tsv"):
+            valid(r)
+            name = r["object_name"]
+            key = r["file_id"]
+            require(r["license"] == "CC BY 4.0" and r["license_url"] == ATTRIBUTION, "Unexpected PRISM license")
+            require(r["rights_url"] == "https://api.datacite.org/dois/" + r["doi"], "Missing rights source")
+            require(re.fullmatch(r"[a-z0-9.-]+", name) and name not in (".","..")
+                    and r["release"] in {"19Q4", "20Q2"}, "Unexpected PRISM object")
+            require(key.isdigit() and key not in items and r["url"] == FIG + key, "Unexpected PRISM file")
+            items[key] = (Path(r["release"]) / name, r)
+        require(len(items) == 33, "Expected the 33 PRISM files")
     elif kind == "gwas":
         for group in gwas_files().values():
             for name, r in group.items():
@@ -208,7 +220,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", choices=["atlas", "models", "gwas"])
+    parser.add_argument("source", choices=["atlas", "models", "prism", "gwas"])
     parser.add_argument("directory", type=Path)
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--all", action="store_true", help="All original files as separate objects")

@@ -376,6 +376,58 @@ class HumanOncology(unittest.TestCase):
             self.assertEqual((url.scheme, url.netloc), ("https", "clinicaltrials.gov"))
             self.assertTrue(url.path.startswith("/api/v2/studies"))
 
+    def test_prism_source_identity_and_counts(self):
+        files = rows("prism-files")
+        self.assertEqual(len(files), 33)
+        self.assertEqual(len({r["file_id"] for r in files}), 33)
+        self.assertEqual(sum(int(r["bytes"]) for r in files), 2195696241)
+        self.assertEqual((COLLECTION / "prism-files.tsv").read_bytes(),
+                         (COLLECTION / "reproduce/response/files.tsv").read_bytes())
+        source = {r["file_id"]: r for r in files}
+        for r in files:
+            self.assertIn(r["doi"], INDEX[r["catalog_id"]]["accessions"])
+            self.assertEqual(r["license"], "CC BY 4.0")
+            self.assertEqual(r["url"], "https://ndownloader.figshare.com/files/" + r["file_id"])
+            self.assertEqual(r["rights_url"], "https://api.datacite.org/dois/" + r["doi"])
+        matrices = rows("prism-matrices")
+        self.assertEqual(len(matrices), 12)
+        self.assertEqual(sum(int(r["numeric_positions"]) for r in matrices), 134758378)
+        self.assertEqual(sum(int(r["nonfinite_positions"]) for r in matrices), 2)
+        for r in matrices:
+            origin = source[r["file_id"]]
+            self.assertEqual(r["matrix"], origin["data_kind"])
+            for key in ("release", "screen", "catalog_id"):
+                self.assertEqual(r[key], origin[key])
+            size = int(r["matrix_rows"]) * int(r["matrix_columns"])
+            self.assertEqual(size, int(r["total_positions"]))
+            self.assertEqual(size, sum(int(r[k]) for k in
+                             ("numeric_positions", "missing_positions", "nonfinite_positions")))
+            self.assertEqual(int(r["matrix_rows"]), sum(int(r[k]) for k in
+                ("missing_row_keys", "ambiguous_rows", "failed_str_rows", "unconfirmed_rows",
+                 "control_rows", "accepted_rows")))
+            self.assertEqual(int(r["matrix_columns"]) + int(r["unused_column_keys"]),
+                             int(r["column_metadata_keys"]))
+        panel = rows("prism-panel")
+        models = {r["model_id"]: r for r in rows("model-labels")}
+        self.assertEqual(len(panel), 188)
+        self.assertEqual(len({r["model_id"] for r in panel}), 66)
+        self.assertEqual(sum(int(r["numeric_positions"]) for r in panel), 1286648)
+        for r in panel:
+            self.assertEqual(r["link_status"], "accepted")
+            for q in ["24q2", "24q4"]:
+                self.assertEqual(r["group_" + q], models[r["model_id"]]["cohort_" + q])
+        overlap = [r for r in rows("prism-releases") if r["group_24q4"] == "all"]
+        self.assertEqual(sum(int(r["both_numeric"]) for r in overlap), 7809862)
+        for r in overlap:
+            self.assertEqual(r["both_numeric"], r["exact_positions"])
+            self.assertEqual(int(r["both_numeric"]) + int(r["both_missing"]),
+                             int(r["matched_models"]) * int(r["matched_columns"]))
+        curves = rows("prism-curve-checks")
+        self.assertEqual(sum(int(r["panel_curves"]) for r in curves), 101141)
+        for r in curves:
+            self.assertEqual(int(r["curve_rows"]), sum(int(r[k]) for k in
+                ("missing_matrix_key", "excluded_str", "excluded_identity", "accepted_curves")))
+
     def test_model_releases(self):
         files = rows("model-files")
         metadata = {r["file_id"]: r for r in files}

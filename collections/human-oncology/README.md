@@ -75,6 +75,21 @@ Among 57 SCLC lines in the HPA register, [Cellosaurus IDs](hpa-model-links.tsv) 
 
 Cite the relevant DepMap release, [Human Protein Atlas study](https://doi.org/10.1126/science.1260419), [cancer atlas study](https://doi.org/10.1126/science.aan2507) and the respective [file URLs and publications](hpa-files.tsv). These tables summarize source data and provide new comparisons. See [HPA terms](https://www.proteinatlas.org/about/licence) for third-party exceptions.
 
+## Can the two viability screens validate one another?
+
+The Broad Institute's [PRISM Repurposing 19Q4](https://doi.org/10.6084/m9.figshare.9393293.v4) and [20Q2](https://doi.org/10.6084/m9.figshare.20564034.v1) datasets share many measurements. After exact model and treatment matching, [the release comparison](prism-releases.tsv) found **7,809,862 identical numeric measurements**. Missingness also agreed at every compared position. The later release cannot serve as an independent test set for these measurements.
+
+| PRISM release and screen | Matched models with data | SCLC in DepMap 24Q4 | Colorectal adenocarcinoma in DepMap 24Q4 |
+|---|---:|---:|---:|
+| 19Q4 primary | 568 | 7 | 35 |
+| 20Q2 primary | 568 | 7 | 35 |
+| 19Q4 secondary | 480 | 5 | 27 |
+| 20Q2 secondary | 727 | 22 | 38 |
+
+The [panel](prism-panel.tsv) includes 66 distinct laboratory models assigned to either group in DepMap 24Q2 or 24Q4. Five of these models changed classification. The 188 rows in this panel count screen and release appearances. Keep all rows from each model together. PRISM is a pooled viability assay. The source tables do not establish treatment history, acquired resistance or patient benefit. A clinical MSS label cannot be inferred from the model name.
+
+[Source files and attribution](prism-files.tsv) · [Assay checks](prism-matrices.tsv) · [Fitted curves](prism-curve-checks.tsv) · [Rebuild the panel](reproduce/README.md)
+
 ## From Claude Conjectures to data
 
 [Anthropic's announcement](https://www.anthropic.com/conjectures) describes candidate discoveries. The [public catalog](https://conjectures.claude.com/) linked to [Genome Gazing](https://conjectures.claude.com/genome-gazing) at review time. We checked every canonical page, reviewed the titles and descriptions, then [scanned the full text and links](conjecture-screen.tsv) for archive identifiers. Both passes returned the same HTML digest for every page. Numbering is sparse. The [screen](conjectures.tsv) contains 270 pages. Of these, 236 contained at least one candidate identifier in the checked formats. We selected 26 for closer reading. Ten yielded relevant source links. Other pages remain in the screening log without an inference about their validity.
