@@ -4275,7 +4275,8 @@
   - human
   description: The single-cell biopsy subset contains six patient labels with baseline and early on-treatment
     samples at liver metastases. The study evaluated pembrolizumab, capecitabine and bevacizumab.
-  scale: 6 paired biopsy labels, 12 libraries
+  scale: Six liver-metastasis source pairs, 12 processed sparse matrices with 33,538 common features, 36,638
+    barcodes and 6,868,587 nonzero entries.
   modalities:
   - single-cell-rna-seq
   formats:
@@ -4299,11 +4300,15 @@
     - presentation
     - design
     why: EP-003 paired metastatic-site comparison to the rectal treatment series GSE339362.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
-  caveats: The 12 libraries represent a subset of the clinical study. Distinguish eligibility by MMR versus
-    direct MSI testing and preserve the sampling window. Dataset reuse terms unverified.
+  agent_access: All 36 archive members match the GEO supplementary file names. Validate the numerical title
+    stem with zero padding removed against the library name and member stem. Use all three components per library.
+    No duplicate feature and barcode coordinates were found. Matrix entries are unsorted.
+  caveats: The samples are a subset of the trial. The titles denote pembrolizumab plus capecitabine, with the
+    second sample before cycle two. Confirm timing of other agents separately. MSS or pMMR eligibility does
+    not establish a direct assay for each donor. Cell recovery varies widely, from 784 to 12,476 barcodes.
+    Confirm reuse conditions.
+
+
 - id: geo-gse326101-mss-crc-maya-visium
   name: MAYA spatial profiles in metastatic MSS colorectal cancer (GEO GSE326101)
   category: single-cell
@@ -4459,9 +4464,10 @@
   species:
   - human
   description: The study reports 26 patients, 44 blood and 48 tissue samples across three treatment strategies.
-    The expression matrix has 619,635 barcode columns. Companion files include single-cell annotations,
-    receptor tables and bulk RNA metadata.
-  scale: 92 GEO sample records
+    The expression matrix has 619,635 barcode columns. Companion files include single-cell annotations, receptor
+    tables and bulk RNA metadata.
+  scale: 92 records across 26 study labels. The public single-cell RNA matrix has 33,538 features, 619,635
+    barcodes and 1,225,433,375 positive entries.
   modalities:
   - single-cell-rna-seq
   - tcr-seq
@@ -4489,10 +4495,14 @@
     - presentation
     - recognition
     why: EP-003 within-patient and compartment-aware evaluation before and after neoadjuvant therapy.
-  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects scRNA_matrix.mtx.gz.
-    Use !Series_supplementary_file for all 7 file links.
-  caveats: Use the study metadata to distinguish specimen origin, treatment strategy and baseline. Confirm
-    MSS individually. Barcode counts do not establish cohort size. Dataset reuse terms unverified.
+  agent_access: Verified the complete processed expression matrix, barcode order, feature dimensions and sample-to-cell
+    annotation. Forty-eight rectal tumor and 44 blood samples are indicated. Seventeen patient labels have
+    baseline and at least one later visit in both tissues, giving 20 fully matched visit comparisons.
+  caveats: Some labels contribute more than one later visit. Preserve the visit strategy and cluster by study
+    label. The separate bulk table does not describe these same dimensions. Verify individual MMR or MSI status
+    separately. Controlled raw data have different access terms.
+  size_bytes: 4329411285
+
 
 - id: mishra-2026-sclc-dll3-ctc-tarlatamab
   name: SCLC circulating tumor cell DLL3 and biopsy co-detection tables (Mishra et al. 2026)
@@ -10331,3 +10341,133 @@
     slot is processed and can contain nonintegers. The two COLO320 derivatives occupy separate column
     ranges on one plate. Cells are technical units within models. Do not infer unmeasured genotypes from
     regional coverage. Commercial and redistribution terms are unverified.
+
+- id: luo-2025-sclc-central-peripheral-response
+  name: Luo et al. central and peripheral extensive-stage SCLC outcomes and single-cell profiles
+  category: single-cell
+  species:
+  - human
+  description: Clinical response comparison of central and peripheral SCLC with untreated tumor single-cell
+    profiles. The study names OMIX006823.
+  scale: 265 clinical cases and nine treatment-naive single-cell samples. The paper separately discusses a
+    30-person comparison series.
+  modalities:
+  - clinical
+  - drug-response
+  - scrna-seq
+  formats:
+  - html
+  - xml
+  - json
+  - csv
+  - docx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11836348/
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC11836348
+  - doi:10.1002/mco2.70112
+  provenance:
+    maintainer: Luo et al. via PubMed Central
+    key_refs:
+    - PMID:39974662
+    - 10.1002/mco2.70112
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check anatomic and pretreatment sampling differences before interpreting response-associated
+      expression.
+  agent_access: Read the paper and supplement. Check data access at the cited repository separately before
+    seeking molecular files.
+  caveats: The verified material is the publication and linked metadata. Cohort-wide and single-cell sample
+    counts are different. No post-progression pair is inferred. Check third-party and supplement reuse terms.
+    Use public aggregate information only. Do not redistribute individual records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11836348.1/PMC11836348.1.xml
+  size_bytes: 142558
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39974662+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: li-2025-sclc-recurrence-spatial-protein
+  name: Li et al. early SCLC spatial proteomics and later recurrence status
+  category: single-cell
+  species:
+  - human
+  description: Single-cell spatial protein study of surgical specimens with clinical follow-up. Patients were
+    grouped by subsequent disease status.
+  scale: Ten early-stage SCLC surgical cases in the abstract.
+  modalities:
+  - clinical
+  - spatial-proteomics
+  - single-cell
+  formats:
+  - html
+  - xml
+  - json
+  - docx
+  landing_url: https://europepmc.org/article/MED/40526293
+  license: CC-BY-NC-ND-4.0
+  access: open
+  accessions:
+  - PMC12174242
+  - doi:10.1007/s10565-025-10056-0
+  provenance:
+    maintainer: Li et al. via PubMed Central
+    key_refs:
+    - PMID:40526293
+    - 10.1007/s10565-025-10056-0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check temporal direction when comparing baseline tumor protein measurements with later recurrence.
+  agent_access: Read the open publication and referenced supplements. The original tissue is a surgical sample.
+  caveats: Outcome follow-up does not establish paired recurrence tissue measurements. Avoid inferring longitudinal
+    expression changes. Check third-party and supplement reuse terms. Noncommercial terms apply. No commercial
+    reuse without separate permission. Use public aggregate information only. Do not redistribute individual
+    records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12174242.1/PMC12174242.1.xml
+  size_bytes: 119993
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40526293+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+- id: sun-2025-sclc-spatial-immunotherapy-response
+  name: Sun et al. 2025 SCLC baseline spatial transcriptomics by later immunotherapy response
+  category: single-cell
+  species:
+  - human
+  description: Pretreatment spatial profiles and subsequent clinical response labels for extensive-stage SCLC.
+    The article names project PRJCA036290.
+  scale: 18 people, including ten with partial response and eight with progressive disease.
+  modalities:
+  - clinical
+  - treatment-response
+  - spatial-transcriptomics
+  formats:
+  - html
+  - xml
+  - json
+  landing_url: https://europepmc.org/article/MED/40702109
+  license: CC-BY-NC-ND-4.0
+  access: open
+  accessions:
+  - PMC12287412
+  - doi:10.1038/s41698-025-01005-5
+  provenance:
+    maintainer: Sun et al. via PubMed Central
+    key_refs:
+    - PMID:40702109
+    - 10.1038/s41698-025-01005-5
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check the number of independent people behind spatial response comparisons.
+  agent_access: Use the public article and availability statement. Verify separate repository permissions before
+    seeking project files.
+  caveats: Sampling precedes therapy. The eight progression labels do not establish a set of eight progression
+    biopsies. No claim of open raw-file access. Check third-party and supplement reuse terms. Noncommercial
+    terms apply. No commercial reuse without separate permission. Use public aggregate information only. Do
+    not redistribute individual records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12287412.1/PMC12287412.1.xml
+  size_bytes: 115182
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40702109+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/

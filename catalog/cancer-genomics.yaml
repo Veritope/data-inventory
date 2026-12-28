@@ -11700,7 +11700,8 @@
   description: The 54 metastatic tumor RNA records split into 32 MSS colorectal and 22 pancreatic. Colorectal
     records include 13 pretreatment, 13 pre-radiation and six post-radiation libraries. Raw and normalized
     counts are separate.
-  scale: 54 GEO sample records
+  scale: 54 records across MSS colorectal cancer and pancreatic cancer. The raw-count matrix has 76,827 rows,
+    ten annotation fields and 54 profile columns.
   modalities:
   - bulk-rna-seq
   - longitudinal
@@ -11725,10 +11726,15 @@
     - presentation
     - design
     why: EP-003 within-disease treatment-window comparison for advanced CRC.
-  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects RawCountsForAllSamples.txt.gz.
-    Use !Series_supplementary_file for all 2 file links.
-  caveats: Keep pancreatic records separate. Check which serial biopsies match and whether sequencing run
-    aligns with visit. Dataset reuse terms unverified.
+  agent_access: Join matrix columns to GEO titles after the recorded R-style leading X and punctuation normalization.
+    This matches 53 of 54 columns. Six unambiguous MSS CRC source labels have pretreatment, pre-radiation and
+    post-radiation profiles.
+  caveats: One pre-radiation MSS CRC title does not match the raw-count headers. One numerical title stem occurs
+    across both cancer types. Exclude unresolved records from paired analyses. Never join by row order or numerical
+    stem alone. Check sequencing run and visit. Confirm reuse terms.
+  size_bytes: 4732526
+
+
 - id: geo-gse195985-crc-hla-biopsy-rna
   name: RNA companion to colorectal tumor and adjacent-tissue immunopeptidomics (GEO GSE195985)
   category: cancer-genomics
@@ -12273,18 +12279,23 @@
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
-    - GSE216616
+    - PMID:36662520
+    - 10.1001/jamanetworkopen.2022.52140
+    - PMC9860531
     verified_on: '2026-12-28'
   relevance:
     programs:
     - presentation
     - design
     why: EP-003 larger assay-specific baseline comparator for neoadjuvant response studies.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
-  caveats: The source withholds raw files for patient privacy. Link response and MMR from independent study
-    annotations before subgroup use. Dataset reuse terms unverified.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match
+    its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction. RAW.tar
+    is a GEO bundle and does not guarantee sequencing reads.
+  caveats: The publication explicitly links GSE216616. The public brief sample fields lack individual response
+    and MMR status. Avoid extrapolating from group summaries. The source withholds raw sequence data for participant
+    privacy. Confirm reuse conditions.
+
+
 - id: geo-gse209746-rectal-msk-rna
   name: MSK pretreatment rectal biopsies with MSI and response annotations (GEO GSE209746)
   category: cancer-genomics
@@ -12330,7 +12341,8 @@
   description: The series includes 105 FFPE pretreatment biopsies and 12 FFPE surgical samples. Within baseline
     records, 26 have pathologic complete response labels and 79 do not. Disease-free survival event metadata
     accompany the study.
-  scale: 117 GEO sample records
+  scale: 117 processed count profiles. All 105 pre-CRT labels are distinct and 12 recur at surgery. Among baseline
+    records 26 carry pCR and 79 non-pCR.
   modalities:
   - bulk-rna-seq
   - treatment-response
@@ -12349,18 +12361,23 @@
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - GSE190826
+    - PMID:35120600
+    - 10.1016/j.ccell.2022.01.004
     verified_on: '2026-12-28'
   relevance:
     programs:
     - presentation
     - design
     why: EP-003 baseline prediction and sampling-time sensitivity checks.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  agent_access: Verified the archive, the accession and title components of all 117 members, and the common
+    ordered list of 57,500 gene rows. Use source_name_ch1 within this release to check timing and treatment
+    concordance.
   caveats: Only one post-treatment record carries a complete-response label. Avoid including later specimens
-    in a pretreatment model and verify MSI before restriction. Treat GSE156281 as an overlapping source when counting
-    rectal biopsies and resections. Check for duplicated data before pooling. Dataset reuse terms unverified.
+    in a pretreatment model and verify MSI before restriction. Treat GSE156281 as an overlapping source when
+    counting rectal biopsies and resections. Check for duplicated data before pooling. Dataset reuse terms
+    unverified.
+
+
 - id: geo-gse136872-rectal-multiregion-cna
   name: Multiregion rectal copy number before and after treatment (GEO GSE136872)
   category: cancer-genomics
@@ -13894,7 +13911,8 @@
   - human
   description: The gene-count table covers 36 profiles labeled epithelial and 36 labeled fibroblast. Sample
     titles repeat three patient prefixes across conditions and technical replicates.
-  scale: 72 GEO sample records
+  scale: 72 records from three source prefixes, split into 36 epithelial and 36 fibroblast profiles. There
+    are 58,302 rows in the gene expression file with separate expected-count and TPM columns.
   modalities:
   - bulk-rna-seq
   - organoid
@@ -13921,8 +13939,12 @@
     why: EP-003 can distinguish stromal contributions from epithelial model expression.
   agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects rsem_gene_counts.tsv.gz.
     Use !Series_supplementary_file for all 2 file links.
-  caveats: The number of independent donors is far smaller than 72. Confirm pairing within each patient
-    and origin of normal versus tumor-associated fibroblasts. Dataset reuse terms unverified.
+  caveats: The normalized title mapping matches all 36 epithelial and 34 of 36 fibroblast profiles. Two normal-source
+    fibroblast co-culture titles disagree with processed column donor prefixes. Do not resolve these by position.
+    Replicates within source and role cannot count as independent patients. Confirm reuse terms.
+  size_bytes: 6348541
+
+
 - id: geo-gse121454-crc-organoid-bulk-companion
   name: Bulk organoid RNA in the colorectal single-cell comparison study (GEO GSE121454)
   category: cancer-genomics
@@ -34402,7 +34424,8 @@
   - human
   description: The study separated tumor from stroma at pretreatment biopsy and surgery. The Affymetrix arrays
     were processed in one batch.
-  scale: 42 GEO sample records
+  scale: 42 microdissected records. Thirteen pretreatment and nine later epithelial samples, 14 pretreatment
+    and six later stromal samples.
   modalities:
   - expression-array
   formats:
@@ -34427,8 +34450,12 @@
     - design
     why: G31. Can contrast treatment-associated expression shifts in tumor and stromal compartments.
   agent_access: Read the public gzipped GEO series matrix by sample accession.
-  caveats: Biopsy and resection differ in sampling and processing. Use the participant as the unit of inference.
-    Dataset reuse terms unverified.
+  caveats: The two numeric title suffixes are respectively unique across all 42 records and constant across
+    all records. Neither provides a verified longitudinal key. Restrict to descriptive groups unless a donor
+    linkage is available. Biopsy and resection differ in preparation and timing. Confirm reuse terms.
+  size_bytes: 7195648
+
+
 - id: geo-gse101792-crc-xenosphere-pdx
   name: Colorectal xenospheres and matched xenografts (GSE101792)
   category: cancer-genomics
@@ -36048,7 +36075,7 @@
   - human
   description: The study pairs pretreatment tumor biopsies with post-treatment surgical tissue after neoadjuvant
     chemoradiation in locally advanced rectal cancer.
-  scale: 22 GEO records. Eleven matched clinical pairs
+  scale: 22 tumor profiles with 11 pre-CRT and 11 post-CRT labels and 25,525 matrix rows.
   modalities:
   - rna-seq
   - clinical
@@ -36069,15 +36096,21 @@
     - PMID:37558778
     - PMID:39811542
     - PRJNA976474
+    - 10.1016/j.ctro.2024.100906
+    - 10.1038/s41598-023-39488-6
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - design
     why: G31. A non-EGFR treatment comparison for distinguishing a broad exposure signal from a drug-specific
       one.
-  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE233517_raw_counts.txt.gz
-    and passed a byte-range content check. Check standalone data terms before reuse.
-  caveats: Pretreatment biopsy and resection differ in timing and tissue composition. Two publications use
-    this series. GEO materials do not state a separate license in the study metadata.
+  agent_access: All 22 matrix column names match GEO titles. The 11 title stems recur at both time points.
+    The second publication has supplementary figures at https://pmc-oa-opendata.s3.amazonaws.com/PMC11732604.1/mmc1.docx.
+  caveats: Pretreatment biopsy and later resection differ in treatment timing and composition. The two publications
+    reuse this series. The 8 fresh frozen and 4 FFPE pairs in Tables S6 and S7 of PMID 37558778 cannot reliably
+    label these 11 pairs. Confirm reuse terms.
+
+
 - id: geo-gse159141-hnscc-untreated-biopsy-resection
   name: Untreated head and neck tumors sampled at biopsy and resection (GSE159141)
   category: cancer-genomics
@@ -38043,7 +38076,8 @@
   - human
   description: Human expression arrays from fixed rectal tumors with collection center, response classification
     and patient code in GEO.
-  scale: 72 GEO records. 58 pretreatment specimens and 14 surgical specimens.
+  scale: 72 GEO records. The 58 pretreatment records span 52 patient codes. The 14 surgical records span 11
+    codes also present at baseline.
   modalities:
   - microarray
   - clinical
@@ -38061,6 +38095,7 @@
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - PRJNA244334
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - design
@@ -38068,8 +38103,11 @@
       cancer.
   agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE56699_series_matrix.txt.gz
     and passed a byte-range content check. Check standalone data terms before reuse.
-  caveats: The records include repeated specimens. Check patient codes against center and timing before computing
-    paired contrasts. GEO materials do not state a separate license in the study metadata.
+  caveats: Patient-code matching is provisional. Check tissue, timing, center and repeated records before pairing.
+    Response 3 classes does not coincide with the Mandard grade 1 definition. Pretreatment and surgical profiles
+    can differ in recorded grade. GEO metadata lack separate reuse terms.
+
+
 - id: geo-gse156281-rectal-neoadjuvant-stromal-rna
   name: Rectal tissue RNA in a study of treatment-related fibroblast senescence (GSE156281)
   category: cancer-genomics
@@ -38110,7 +38148,8 @@
   - human
   description: Baseline, on-treatment and surgical RNA profiles in a neoadjuvant chemoradiotherapy and atezolizumab
     study.
-  scale: 77 GEO records. 35 baseline biopsies, 31 on-treatment biopsies and 11 resections.
+  scale: 77 profiles across 40 title stems. Thirty-five baseline, 31 week-three and 11 resection specimens.
+    Twenty-six baseline to week-three pairs and eight complete three-visit stems.
   modalities:
   - rna-seq
   - clinical
@@ -38130,14 +38169,18 @@
     key_refs:
     - PMID:33504550
     - PRJNA694637
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - design
     why: G31. Distinguishes early biopsy changes from later surgical changes in a digestive tract cancer.
-  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE165252_norm.cnt_PERFECT.txt.gz
-    and passed a byte-range content check. Check standalone data terms before reuse.
-  caveats: Therapy combines several agents with radiotherapy. Follow-up specimens are missing for some cases.
-    The direct link gives normalized counts. GEO materials do not state a separate license in the study metadata.
+  agent_access: The normalized count matrix contains 62,300 Ensembl rows. All 77 headers match GEO descriptions.
+    Match visits by exact patient stem in the GEO title.
+  caveats: The series states that resection specimens were selected when poor response was suspected. One title
+    stem has both a missing and a recorded response across visits. No stem carries two different nonmissing
+    responses. Composite exposure includes atezolizumab and chemoradiation. Confirm reuse terms.
+
+
 - id: geo-gse103340-crc-pdx-patient-matched-growth
   name: Human colorectal tumors and related xenograft expression profiles (GSE103340)
   category: cancer-genomics
@@ -38233,15 +38276,18 @@
     key_refs:
     - PMID:36238279
     - PRJNA880566
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - design
     why: G31. Compares immune and treatment-related changes in a cohort with tissue obtained at distinct clinical
       stages.
-  agent_access: Verified the public GEO SOFT metadata and sample count. The link points to GSE213331_fpkm_matrix.txt.gz
-    and passed a byte-range content check. Check standalone data terms before reuse.
-  caveats: Confirm whether any case is paired before longitudinal use. The linked file is FPKM. GEO also hosts
-    read counts. GEO materials do not state a separate license in the study metadata.
+  agent_access: The direct link is FPKM. The separate count file at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213331/suppl/GSE213331_readcount_matrix.txt.gz
+    has 55,765 rows and 28 columns after the gene field. Exactly 27 columns match GEO titles.
+  caveats: Exclude the unmatched count column unless a crosswalk is supplied. Do not infer donor linkage by
+    row order or matched group sizes. Confirm reuse terms.
+
+
 - id: geo-gse208310-crc-ht29-metastasis-expression
   name: HT-29 colorectal xenograft expression in a metastasis study (GSE208310)
   category: cancer-genomics
@@ -42878,8 +42924,8 @@
   - human
   description: PrimeView expression arrays cover rectal tumors and normal mucosa before and during treatment
     in the AXEBeam trial. Response descriptions are included.
-  scale: 50 GEO records. 36 pre-treatment and 14 early timepoint records, with both tumor and mucosal profiles
-    and some replicates.
+  scale: 50 GEO records. Three technical duplicates leave 47 patient, tissue and visit combinations. There
+    are 16 baseline tumor labels and 13 early tumor labels with 10 exact tumor pairs.
   modalities:
   - microarray
   - treatment-response
@@ -42903,14 +42949,16 @@
     programs:
     - design
     why: EP-003-HUMAN-MSS-CRC / G31. Early nonhepatic treatment exposure control for clinical expression changes.
-  agent_access: Check sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE60331&targ=gsm&form=text&view=brief
-    and the study SOFT for the complete file list. Direct file and size confirmed by HEAD. Review the header
-    before analysis.
+  agent_access: The processed matrix is at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE60nnn/GSE60331/matrix/GSE60331_series_matrix.txt.gz.
+    Use the patient, tissue and timepoint fields together. Verify duplicate arrays within each triplet. The
+    early tumor samples follow bevacizumab and precede chemoradiation.
   caveats: Technical replicates and short sample tags require careful adjudication. Use aggregate results and
     do not redistribute sample labels. Early on-treatment sampling does not establish acquired resistance.
     Check study consent and reuse conditions. Do not infer MSI status from diagnosis.
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE60nnn/GSE60331/suppl/GSE60331_RAW.tar
   size_bytes: 102481920
+
+
 - id: geo-gse200129-crc-liver-resection-rna
   name: Human colorectal liver metastasis gene counts from San Raffaele
   category: cancer-genomics
@@ -59403,7 +59451,8 @@
   - human
   description: The study compares multiple delays and RNA preservation conditions using portions of eleven
     breast cancer specimens. GEO lists 86 profiles.
-  scale: 86 GEO sample records
+  scale: 86 labeled breast tissue portions from 11 donor codes. The series matrix has 22,283 probe rows. Eighty-two
+    profiles passed the deposited quality flag.
   modalities:
   - gene-expression
   - microarray
@@ -59430,9 +59479,13 @@
     programs:
     - design
     why: G31. Test preanalytical delay as a source of apparent differences between archived tumor measurements.
-  agent_access: Read the public gzipped GEO series matrix by sample accession.
-  caveats: Times and stabilization methods have different coverage. Condition on donor and quality status.
-    Repeated portions from the same specimen share a source. Dataset reuse terms unverified.
+  agent_access: The 66 RNAlater profiles cover six nominal delay levels, and 20 FlashFrozen records cover two.
+    The zero and longest nominal delay are both quality-passing for 11 and eight donors respectively.
+  caveats: The nominal zero is already subject to measured cold ischemia. Separate nominal from actual time
+    and retain the preservation class and quality status. Repeated portions share donors. Confirm reuse terms.
+  size_bytes: 10569301
+
+
 - id: geo-gse41160-liver-lung-rna-delay
   name: Regional liver and lung cancer expression during preservation delay (GSE41160)
   category: cancer-genomics
@@ -61151,3 +61204,1048 @@
     listed by Figshare.
   caveats: These files accompany PXD064167. The figures and S3 spreadsheet add no independent patients and
     cannot establish a cell-surface change. The journal article has its own terms.
+
+- id: geo-gse3493-rectal-radiotherapy-expression
+  name: Rectal tumor gene expression in a preoperative radiotherapy study (GEO GSE3493)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series describes 35 training and 11 test samples in a study of response to rectal radiotherapy.
+  scale: 46 GEO records on GPL8300.
+  modalities:
+  - gene-expression
+  - microarray
+  - treatment-response
+  formats:
+  - soft
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE3493&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE3nnn/GSE3493/matrix/GSE3493_series_matrix.txt.gz
+  size_bytes: 1279744
+  accessions:
+  - GSE3493
+  - PRJNA93317
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE3493&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: The brief sample fields identify rectal tumor tissue but lack a dedicated clinical response field.
+    Do not derive outcomes from the title or from training membership. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:16585155
+    - 10.1158/0008-5472.can-05-3834
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: geo-gse53781-rectal-mandard-response
+  name: Rectal tumor arrays linked to tumor regression grade (GEO GSE53781)
+  category: cancer-genomics
+  species:
+  - human
+  description: CodeLink profiles with 10 response and 16 nonresponse records. The paired clinical fields describe
+    tumor regression grade, treatment and surgery.
+  scale: 26 GEO records on GPL18134.
+  modalities:
+  - gene-expression
+  - microarray
+  - clinical-metadata
+  - treatment-response
+  formats:
+  - soft
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE53781&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE53nnn/GSE53781/matrix/GSE53781_series_matrix.txt.gz
+  size_bytes: 5311293
+  accessions:
+  - GSE53781
+  - PRJNA232927
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE53781&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: The source initially enrolled 35 people. Twenty-six profiles are public. The probe annotation uses
+    GenBank accessions and requires a reviewed crosswalk. Do not assume that unmapped genes are biologically
+    absent. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:25380052
+    - 10.1371/journal.pone.0112189
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: geo-gse68204-rectal-pretreatment-gene-mirna
+  name: Rectal biopsy gene expression and microRNA before chemoradiation (GEO GSE68204)
+  category: cancer-genomics
+  species:
+  - human
+  description: The gene-expression platform contains 38 exploration and 21 validation tumor records, plus 21
+    normal profiles. A separate platform contains 45 microRNA records.
+  scale: 125 GEO records on GPL6480, GPL10850.
+  modalities:
+  - gene-expression
+  - microarray
+  - mirna
+  - treatment-response
+  formats:
+  - soft
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE68204&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE68nnn/GSE68204/matrix/GSE68204-GPL6480_series_matrix.txt.gz
+  size_bytes: 12345489
+  accessions:
+  - GSE68204
+  - PRJNA282020
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE68204&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: The direct file covers the gene-expression platform. The tumor labels are embedded in the titles.
+    Do not combine tumor and normal, count platforms as people, or assume all tumor cases have both assays.
+    Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:27225591
+    - 10.1002/jcp.25441
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: geo-gse105777-poetic-breast-paired-sampling
+  name: Paired treated and untreated breast samples in the POETIC sampling study (GEO GSE105777)
+  category: cancer-genomics
+  species:
+  - human
+  description: The sample fields link 157 baseline and surgery pairs in a presurgical aromatase inhibitor group
+    and 56 diagnosis and surgery pairs in the untreated group.
+  scale: 426 GEO records on GPL10558.
+  modalities:
+  - gene-expression
+  - microarray
+  - paired-biopsy
+  - treatment-response
+  formats:
+  - soft
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE105777&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE105nnn/GSE105777/matrix/GSE105777_series_matrix.txt.gz
+  size_bytes: 82367587
+  accessions:
+  - GSE105777
+  - PRJNA415551
+  access: open
+  license: unknown
+  agent_access: Verified the processed file and matched 426 unique columns to GEO labels. The 47,323 platform
+    rows include 10,930 rows blank across all profiles. The two additional series files cover non-normalized
+    values.
+  caveats: The series description gives 112 for the untreated group. There are 112 untreated records and 56
+    paired title stems. These records carry reanalysis labels. Processing, specimen timing and treatment differences
+    need separate verification. GSE126870 reuses profiles. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:31360844
+    - 10.1093/jncics/pky005
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. A no-treatment comparison for distinguishing biopsy-to-surgery shifts from acquired drug effects.
+- id: geo-gse126870-poetic-breast-aromatase-baseline
+  name: Baseline profiles in a presurgical endocrine response study (GEO GSE126870)
+  category: cancer-genomics
+  species:
+  - human
+  description: The GEO series combines new and previously released baseline breast tumor profiles in an aromatase
+    inhibitor study using Ki67 changes as a response measure.
+  scale: 178 GEO records on GPL10558.
+  modalities:
+  - gene-expression
+  - microarray
+  - clinical-metadata
+  - treatment-response
+  formats:
+  - soft
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126870&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126870/matrix/GSE126870_series_matrix.txt.gz
+  size_bytes: 32803133
+  accessions:
+  - GSE126870
+  - PRJNA523580
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126870&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: Of 178 baseline titles, 137 carry a reanalysis label. The study explicitly cites reuse from GSE105777.
+    These accessions cannot establish independent confirmation. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:31892336
+    - 10.1186/s13058-019-1223-z
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Checks assay processing, response annotation and sample overlap across presurgical RNA studies.
+- id: geo-gse159067-hnscc-pre-icb-panel
+  name: Pretreatment head and neck specimens in immunotherapy trials (GEO GSE159067)
+  category: cancer-genomics
+  species:
+  - human
+  description: Targeted FFPE RNA profiles in advanced head and neck squamous cell carcinoma before PD-1 or
+    PD-L1 treatment.
+  scale: 102 GEO records on GPL18573.
+  modalities:
+  - gene-expression
+  - targeted-rna-seq
+  - clinical-metadata
+  formats:
+  - soft
+  - gzip
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159067&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159067/suppl/GSE159067_IHN_log2cpm_data.txt.gz
+  size_bytes: 2087402
+  accessions:
+  - GSE159067
+  - PRJNA667509
+  - SRP286445
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159067&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: The cohort spans biopsies and surgical specimens from clinical studies. The data cannot establish
+    within-person changes during treatment. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36111282
+    - 10.1016/j.dib.2022.108556
+    - PMID:36038492
+    - 10.1016/j.ejca.2022.06.034
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assay-specific reference for interpreting targeted expression coverage and surgical sampling
+      in GSE159141.
+- id: geo-gse161537-nsclc-nivobio-panel
+  name: Baseline NSCLC panel profiles before second-line immunotherapy (GEO GSE161537)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series describes a targeted transcript panel on archival or biopsy material in advanced
+    non-small cell lung cancer with immunotherapy outcomes.
+  scale: 82 GEO records on GPL18573.
+  modalities:
+  - gene-expression
+  - targeted-rna-seq
+  - clinical-metadata
+  formats:
+  - soft
+  - gzip
+  - csv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161537&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE161nnn/GSE161537/suppl/GSE161537_nivobio_log2cpm.csv.gz
+  size_bytes: 1630436
+  accessions:
+  - GSE161537
+  - PRJNA678660
+  - SRP292707
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161537&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: Use the pretreatment setting and disease stage. Verify archival tissue source before relating baseline
+    expression to second-line outcomes. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36111282
+    - 10.1016/j.dib.2022.108556
+    - PMID:36038492
+    - 10.1016/j.ejca.2022.06.034
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assay-specific reference for interpreting targeted expression coverage and surgical sampling
+      in GSE159141.
+- id: geo-gse162519-oral-squamous-lbcc1-panel
+  name: HPV-negative oral squamous cell cancer tissue immune panel (GEO GSE162519)
+  category: cancer-genomics
+  species:
+  - human
+  description: Archival or pretreatment RNA profiling of HPV-negative oral squamous cell cancer. GEO includes
+    tumor immune, pathology and survival fields.
+  scale: 40 GEO records on GPL18573.
+  modalities:
+  - gene-expression
+  - targeted-rna-seq
+  - clinical-metadata
+  formats:
+  - soft
+  - gzip
+  - csv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162519&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE162nnn/GSE162519/suppl/GSE162519_GEO_data_LBCC1_log2CPM.csv.gz
+  size_bytes: 189943
+  accessions:
+  - GSE162519
+  - PRJNA682133
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162519&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: The source says that raw files were unavailable. The deposited values are processed panel data.
+    Immunotherapy benefit cannot be inferred from the study title. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36038492
+    - 10.1016/j.ejca.2022.06.034
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assay-specific reference for interpreting targeted expression coverage and surgical sampling
+      in GSE159141.
+- id: geo-gse162520-nsclc-tumador-panel
+  name: Targeted expression in surgical non-small cell lung cancer (GEO GSE162520)
+  category: cancer-genomics
+  species:
+  - human
+  description: Surgically treated lung cancer tissue in the TUMADOR collection. The study uses the HTG EdgeSeq
+    Oncology Biomarker Panel.
+  scale: 92 GEO records on GPL18573.
+  modalities:
+  - gene-expression
+  - targeted-rna-seq
+  - clinical-metadata
+  formats:
+  - soft
+  - gzip
+  - csv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162520&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE162nnn/GSE162520/suppl/GSE162520_GEO_data_TUMADOR_log2cpm.csv.gz
+  size_bytes: 416282
+  accessions:
+  - GSE162520
+  - PRJNA682139
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162520&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: The study design identifies surgical treatment despite the broader immunotherapy wording in the
+    GEO title. The source says that raw files were unavailable. Do not infer checkpoint treatment from the
+    title. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36111282
+    - 10.1016/j.dib.2022.108556
+    - PMID:36038492
+    - 10.1016/j.ejca.2022.06.034
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assay-specific reference for interpreting targeted expression coverage and surgical sampling
+      in GSE159141.
+- id: pmc-6649758-poetic-surgical-sampling
+  name: Paired sampling and treatment comparisons from the POETIC breast cancer study
+  category: cancer-genomics
+  species:
+  - human
+  description: The archive includes an article figure and tables of participant characteristics, paired expression
+    comparisons for presurgical aromatase inhibitor and untreated groups, and comparison genes from FAIMoS.
+  scale: One workbook with four sheets. Tables S2 and S3 describe 3,269 and 110 reported expression changes
+    filtered by significance.
+  modalities:
+  - gene-expression
+  - microarray
+  - paired-biopsy
+  - treatment-response
+  formats:
+  - zip
+  - xlsx
+  - pptx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6649758.1/PMC6649758.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6649758.1/pky005_supp.zip
+  size_bytes: 456973
+  license: unknown
+  access: open
+  accessions:
+  - PMC6649758:Tables-S1-S4
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:31360844
+    - 10.1093/jncics/pky005
+    - GEO:GSE105777
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Untreated surgical sampling controls for interpreting changes after treatment.
+  agent_access: Verified the article XML, archived workbook and sheets. Table S2 contains the MCL1 probe ILMN_1803988.
+    Use the processed GEO release for individual paired analysis.
+  caveats: These tables select features by statistical criteria. Absence from a list does not establish no
+    change. They describe the same clinical study as GSE105777. Confirm original publication and reuse terms.
+- id: pmc-8467397-rectal-validation-response-definitions
+  name: Neoadjuvant rectal chemoradiation biomarker validation supplementary tables
+  category: cancer-genomics
+  species:
+  - human
+  description: The archive provides supplementary data for a comparison of expression signatures and tumor
+    response classifications across published rectal cancer studies.
+  scale: A supplementary PDF inside a ZIP archive. Includes GSE46862 and GSE94104 response group counts.
+  modalities:
+  - gene-expression
+  - treatment-response
+  - clinical-metadata
+  formats:
+  - zip
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8467397.1/PMC8467397.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8467397.1/cancers-13-04642-s001.zip
+  size_bytes: 1243414
+  license: unknown
+  access: open
+  accessions:
+  - PMC8467397:Supplement-S1
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:34572869
+    - 10.3390/cancers13184642
+    - GEO:GSE46862
+    - GEO:GSE94104
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Clinical response grades and grouping choices vary by source and should
+      not be harmonized by label alone.
+  agent_access: Verified the article XML, archive and text of the PDF. The published grouping has 41 and 28
+    observations for GSE46862 and 29 and 11 for GSE94104.
+  caveats: This secondary comparison reuses earlier studies. Verify the original response scale and direction
+    before any recoding. Read each grouping in the context of its source study. Confirm original publication
+    and reuse terms.
+- id: geo-gse30611-illumina-human-body-map
+  name: Illumina Human Body Map 2.0 reference tissue profiles (GEO GSE30611)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series is the Illumina Human Body Map 2.0 release E-MTAB-513. It describes RNA sequencing
+    across tissues and library preparations.
+  scale: 48 GEO records on GPL11154.
+  modalities:
+  - rna-seq
+  - tissue
+  - reference-expression
+  formats:
+  - soft
+  - pdf
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30611&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE30nnn/GSE30611/suppl/GSE30611_HiSeq_2000_Human_Tissue_Data_v1.pdf.gz
+  size_bytes: 2120956
+  accessions:
+  - GSE30611
+  - PRJNA144517
+  - ERP000546
+  - E-MTAB-513
+  access: open
+  license: unknown
+  agent_access: Verified the GEO records and the 16-page supplementary report. The GEO record points to study
+    ERP000546 and BioProject PRJNA144517. Do not count libraries as separate people.
+  caveats: The linked supplementary file is a technical report. It is not a quantitative expression matrix.
+    Check library preparation, specimen identity and study permissions before reuse. Confirm study-specific
+    reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - ArrayExpress:E-MTAB-513
+    - PMID:37558778
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Reference study cited in a comparison of RNA normalization choices for colorectal cancer material.
+- id: pmc-6938628-poetic-expression-endpoints
+  name: POETIC gene expression and antiproliferative response tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Additional files 2 and 8 give presurgical study endpoints, Ki67, HER2 and expression signatures,
+    plus tables of rank correlations.
+  scale: Tables S1 to S17 in the linked workbook and S18 to S20 in a separate workbook. Both contain an index
+    sheet.
+  modalities:
+  - gene-expression
+  - treatment-response
+  - clinical-metadata
+  formats:
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6938628.1/PMC6938628.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6938628.1/13058_2019_1223_MOESM2_ESM.xlsx
+  size_bytes: 712807
+  license: unknown
+  access: open
+  accessions:
+  - PMC6938628:Tables-S1-S20
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:31892336
+    - 10.1186/s13058-019-1223-z
+    - GEO:GSE105777
+    - GEO:GSE126870
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Source definitions for early sampling, endocrine therapy, proliferation
+      and baseline expression.
+  agent_access: Verified the downloadable workbooks and the table names. The second workbook is at https://pmc-oa-opendata.s3.amazonaws.com/PMC6938628.1/13058_2019_1223_MOESM8_ESM.xlsx.
+    Read the original response definitions before joining.
+  caveats: This study shares POETIC material with other accessions. The workbooks and GEO records are not independent
+    replications. Do not assume that row numbers link samples. Confirm original publication and reuse terms.
+- id: pmc-8809884-mss-crc-pdac-radiation-source
+  name: MSS colorectal and pancreatic cancer immunotherapy and radiation study tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary Tables 1 to 12 describe the original study, participants who came off study before
+    radiation, clinical measurements and adverse events. The source workbooks include the published figure
+    data.
+  scale: One 51-page supplementary PDF and seven figure workbooks with 12 worksheets in total for Figures 2
+    to 6 and Extended Data Figures 1 and 2.
+  modalities:
+  - clinical-metadata
+  - treatment-response
+  - radiation
+  - gene-expression
+  formats:
+  - pdf
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8809884.1/PMC8809884.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8809884.1/NIHMS1740920-supplement-Supplementary_Tables.pdf
+  size_bytes: 653635
+  license: unknown
+  access: open
+  accessions:
+  - PMC8809884:Tables-1-12-and-Source-Data
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:35122060
+    - 10.1038/s43018-021-00269-7
+    - GEO:GSE179351
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Treat pretreatment, immunotherapy-only and later radiation-associated
+      samples separately. Check which cases contribute to each published comparison.
+  agent_access: Verified all eight files. Follow supplementary-material links in the article XML. Figure 5
+    data are at https://pmc-oa-opendata.s3.amazonaws.com/PMC8809884.1/NIHMS1740920-supplement-Source_Data_Fig_5.xlsx
+    and Figure 6 data are at https://pmc-oa-opendata.s3.amazonaws.com/PMC8809884.1/NIHMS1740920-supplement-Source_Data_Fig_6.xlsx.
+  caveats: Multiple diagnoses and repeated times occur. The figure sample counts differ by endpoint. Do not
+    infer a one-to-one linkage to the public GEO RNA series by row order. The related controlled data have
+    separate access terms. Confirm original publication and reuse terms.
+- id: pmc-10412564-rectal-normalization-tissue-quality
+  name: Paired colorectal cancer tissue RNA quality and reference gene study tables
+  category: cancer-genomics
+  species:
+  - human
+  description: The supplementary PDF describes reference-gene evaluations and clinical material from patients
+    with rectal cancer undergoing chemoradiation. Tables S6 and S7 provide RNA quality measurements in fresh
+    frozen and FFPE samples.
+  scale: A 17-page PDF. The authors describe eight paired fresh frozen cases and four paired FFPE cases.
+  modalities:
+  - gene-expression
+  - clinical-metadata
+  - rna-quality
+  formats:
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10412564.1/PMC10412564.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10412564.1/41598_2023_39488_MOESM1_ESM.pdf
+  size_bytes: 1338797
+  license: unknown
+  access: open
+  accessions:
+  - PMC10412564:Tables-S5-S7
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:37558778
+    - 10.1038/s41598-023-39488-6
+    - GEO:GSE233517
+    - PMID:39811542
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Context for YWHAZ and TBP normalization checks and assay-specific specimen
+      quality.
+  agent_access: Verified the article XML, PDF and table headings. Use Tables S6 and S7 for the original tissue
+    quality and condition fields.
+  caveats: The tissue counts in these quality tables differ from the 11 paired RNA-seq profiles in GSE233517.
+    Avoid carrying over treatment response, DV200 or MSI labels to the GEO expression records without a verified
+    crosswalk. Confirm original publication and reuse terms.
+- id: geo-gse187285
+  name: GSE187285 — Gene expression profiling upon treatment with NTX-301 in MV4-11
+  category: cancer-genomics
+  species:
+  - human
+  description: Human MV4-11 leukemia cell model expression arrays. The GEO matrix and SOFT record identify
+    21 samples and platform GPL16686.
+  scale: 21 public sample accessions. GPL16686.
+  modalities:
+  - gene-expression
+  - microarray
+  formats:
+  - soft
+  - txt
+  - gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187285&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE187285
+  - PRJNA777427
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:35410412
+    - PMID:36980623
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Verify the provenance of a single-cell tumor accession cited in PMID 41487593. The original study
+      used leukemia cell models.
+  agent_access: Read the verified GEO SOFT metadata, check membership through the series relation field and
+    use sample annotations before importing numeric data.
+  caveats: This is a leukemia array dataset. Exclude it from all human SCLC patient and single-cell tumor counts.
+    It is a component of GSE187293. Check the original article and linked GEO reuse terms. Use public aggregate
+    information only. Do not redistribute individual records.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE187nnn/GSE187285/matrix/GSE187285_series_matrix.txt.gz
+  size_bytes: 3456172
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187285&targ=self&form=text&view=brief
+- id: geo-gse187291
+  name: GSE187291 — DNA methylation profiling upon treatment with NTX-301 or decitabine in AML cells
+  category: cancer-genomics
+  species:
+  - human
+  description: Human acute myeloid leukemia cell methylation profiles. This is the methylation part of the
+    GSE187293 family.
+  scale: 18 public sample accessions. GPL21145.
+  modalities:
+  - epigenomics
+  - dna-methylation
+  - microarray
+  formats:
+  - soft
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187291&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE187291
+  - PRJNA777433
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36980623
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Trace the sibling dataset to disambiguate an SCLC review accession across assay types.
+  agent_access: Read the verified GEO SOFT metadata, check membership through the series relation field and
+    use sample annotations before importing numeric data.
+  caveats: These methylation samples are distinct from the GSE187285 expression arrays. Exclude the complete
+    family from SCLC clinical comparisons. Check the original article and linked GEO reuse terms. Use public
+    aggregate information only. Do not redistribute individual records.
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187291&targ=self&form=text&view=brief
+- id: geo-gse187293
+  name: GSE187293 — Gene expression profiling and DNA methylation profiling
+  category: cancer-genomics
+  species:
+  - human
+  description: GEO umbrella for GSE187285 and GSE187291. The child series document expression and methylation
+    arrays from human leukemia cell models.
+  scale: 39 public sample accessions. GPL16686 and GPL21145.
+  modalities:
+  - gene-expression
+  - epigenomics
+  - microarray
+  formats:
+  - soft
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187293&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE187293
+  - PRJNA777428
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:35410412
+    - PMID:36980623
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Audit a reported single-cell SCLC reference by checking the complete original GEO family.
+  agent_access: Read the verified GEO SOFT metadata, check membership through the series relation field and
+    use sample annotations before importing numeric data.
+  caveats: The 39 accessions are exactly the union of the two child series. Prefer the child assay annotations
+    to the generic parent description. Do not count these samples twice. Check the original article and linked
+    GEO reuse terms. Use public aggregate information only. Do not redistribute individual records.
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187293&targ=self&form=text&view=brief
+- id: geo-gse193851
+  name: GSE193851 — RNA-seq of small cell lung cancer [circRNA-Seq]
+  category: cancer-genomics
+  species:
+  - human
+  description: Circular RNA expression profile in H446 and SHP77 human SCLC cell lines. One accession per line.
+  scale: 2 public sample accessions. GPL20795.
+  modalities:
+  - rna-seq
+  - cell-lines
+  - circrna
+  formats:
+  - soft
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193851&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE193851
+  - PRJNA798093
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:37639013
+    - 10.1007/s00432-023-05317-6
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check whether the molecular starting point for a human serum biomarker study measures the clinical
+      cohort.
+  agent_access: Read the verified GEO SOFT metadata, check membership through the series relation field and
+    use sample annotations before importing numeric data.
+  caveats: These are distinct cell lines. No matched progression, treatment time course or patient serum measurements
+    are present. Child of GSE193854. Check the original article and linked GEO reuse terms. Use public aggregate
+    information only. Do not redistribute individual records.
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193851&targ=self&form=text&view=brief
+- id: geo-gse193852
+  name: GSE193852 — RNA-seq of small cell lung cancer [PolyA RNA-Seq]
+  category: cancer-genomics
+  species:
+  - human
+  description: Polyadenylated RNA expression profiles in H446 and SHP77 human SCLC cell lines. One accession
+    per line.
+  scale: 2 public sample accessions. GPL20795.
+  modalities:
+  - rna-seq
+  - cell-lines
+  - gene-expression
+  formats:
+  - soft
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193852&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE193852
+  - PRJNA798092
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:37639013
+    - 10.1007/s00432-023-05317-6
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Identify overlapping cell line expression data behind clinical SCLC marker studies.
+  agent_access: Read the verified GEO SOFT metadata, check membership through the series relation field and
+    use sample annotations before importing numeric data.
+  caveats: The same two line names occur in both RNA sibling datasets. No longitudinal patient measurements.
+    Child of GSE193854. Check the original article and linked GEO reuse terms. Use public aggregate information
+    only. Do not redistribute individual records.
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193852&targ=self&form=text&view=brief
+- id: geo-gse193853
+  name: GSE193853 — RNA-seq of small cell lung cancer [Small RNA-Seq]
+  category: cancer-genomics
+  species:
+  - human
+  description: Small RNA profiles in H446 and SHP77 human SCLC cell lines. One accession per line.
+  scale: 2 public sample accessions. GPL16791.
+  modalities:
+  - rna-seq
+  - cell-lines
+  - small-rna
+  formats:
+  - soft
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193853&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE193853
+  - PRJNA798099
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:37639013
+    - 10.1007/s00432-023-05317-6
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Distinguish a related cell-line RNA assay from prospective human biomarker sampling.
+  agent_access: Read the verified GEO SOFT metadata, check membership through the series relation field and
+    use sample annotations before importing numeric data.
+  caveats: The two lines also appear in GSE193851 and GSE193852. Do not pool assays as independent biological
+    units. Child of GSE193854. Check the original article and linked GEO reuse terms. Use public aggregate
+    information only. Do not redistribute individual records.
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193853&targ=self&form=text&view=brief
+- id: geo-gse193854
+  name: GSE193854 — RNA-seq of small cell lung cancer
+  category: cancer-genomics
+  species:
+  - human
+  description: SCLC RNA expression SuperSeries containing three assays across two human cell lines. Its six
+    sample accessions are the exact union of GSE193851, GSE193852 and GSE193853.
+  scale: 6 public sample accessions. GPL16791 and GPL20795.
+  modalities:
+  - rna-seq
+  - cell-lines
+  - gene-expression
+  - circrna
+  - small-rna
+  formats:
+  - soft
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193854&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE193854
+  - PRJNA798095
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:37639013
+    - 10.1007/s00432-023-05317-6
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Verify what the accession in the Zhang et al. clinical serum progression study actually provides.
+  agent_access: Read the verified GEO SOFT metadata, check membership through the series relation field and
+    use sample annotations before importing numeric data.
+  caveats: H446 and SHP77 occur in each contributing series. Do not count six people or infer a parental and
+    resistant pair. Clinical stable and progressive serum data are separate. Check the original article and
+    linked GEO reuse terms. Use public aggregate information only. Do not redistribute individual records.
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193854&targ=self&form=text&view=brief
+- id: gao-2026-sclc-taf1-clinical-reanalysis
+  name: Gao et al. 2026 SCLC TAF1 expression and treatment outcome reanalysis
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: Secondary cohort analyses of TAF1, immune features and clinical outcomes. The paper includes
+    separate experimental material.
+  scale: Reported source cohorts include 20 and 39 single-cell tumors, 271 IMpower133 transcriptomes and a
+    TU-SCLC proteomic cohort of 112.
+  modalities:
+  - clinical
+  - gene-expression
+  - scrna-seq
+  - proteomics
+  formats:
+  - html
+  - xml
+  - json
+  - zip
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13203750/
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC13203750
+  - doi:10.3390/biomedicines14050973
+  provenance:
+    maintainer: Gao et al. via PubMed Central
+    key_refs:
+    - PMID:42193300
+    - 10.3390/biomedicines14050973
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Separate reused clinical cohorts from independent longitudinal evidence in SCLC.
+  agent_access: Use the article data sources and study supplement to locate the primary reports. Preserve treatment-arm
+    labels.
+  caveats: IMpower133 and other source cohorts overlap prior publications. Clinical outcomes and model experiments
+    are separate. No paired progression count is inferred. Check third-party and supplement reuse terms. Use
+    public aggregate information only. Do not redistribute individual records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13203750.1/PMC13203750.1.xml
+  size_bytes: 110870
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42193300+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: cui-2025-sclc-ifitm3-outcomes
+  name: Cui et al. 2025 SCLC IFITM3 and checkpoint therapy outcome summaries
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: Clinical outcome and tumor marker comparisons with single-cell and bulk transcriptomic reanalysis.
+    The paper also contains model experiments.
+  scale: The paper describes 42 clinical SCLC specimens and separate cohorts including IMpower133, Rochester
+    and phase II data.
+  modalities:
+  - clinical
+  - drug-response
+  - immunohistochemistry
+  - scrna-seq
+  - gene-expression
+  formats:
+  - html
+  - xml
+  - json
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12225533/
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC12225533
+  - doi:10.1186/s12943-025-02383-x
+  provenance:
+    maintainer: Cui et al. via PubMed Central
+    key_refs:
+    - PMID:40611157
+    - 10.1186/s12943-025-02383-x
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Track the relationship between pretreatment immune markers and treatment outcomes independently
+      of serial tumor change.
+  agent_access: Use human clinical figure captions, cohort definitions and supplementary tables. Retrieve GEO
+    inputs separately through their original records.
+  caveats: Several reused cohorts and experimental systems are present. The clinical subgroups do not by themselves
+    establish paired before and after sampling. Check third-party and supplement reuse terms. Use public aggregate
+    information only. Do not redistribute individual records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12225533.1/PMC12225533.1.xml
+  size_bytes: 162815
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40611157+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: murciano-goroff-2024-sclc-ctdna-kinetics
+  name: Murciano-Goroff et al. 2024 early plasma DNA kinetics in SCLC
+  category: cancer-genomics
+  species:
+  - human
+  description: Serial clinical blood sampling during platinum-containing treatment. The paper reports early
+    DNA shedding dynamics and response comparisons.
+  scale: 122 samples from 21 people in the abstract.
+  modalities:
+  - clinical
+  - longitudinal
+  - ctdna
+  formats:
+  - html
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11376985/
+  license: unknown
+  access: open
+  accessions:
+  - PMID:39231375
+  - PMC11376985
+  - doi:10.1200/po.24.00216
+  provenance:
+    maintainer: Europe PMC and the cited investigators
+    key_refs:
+    - PMID:39231375
+    - 10.1200/po.24.00216
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Distinguish a very early plasma change from evidence of progression after platinum.
+  agent_access: Use the article and linked publication metadata for aggregate time and cohort definitions.
+  caveats: Do not treat serial draws as independent cases. Avoid all individual mutation and sample level outputs.
+    Check all publication and raw data redistribution rights before reuse. Use bibliographic and aggregate
+    evidence only. Use public aggregate information only. Do not redistribute individual records.
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39231375+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+- id: almodovar-2018-sclc-serial-cfdna
+  name: Almodovar et al. 2018 longitudinal SCLC cell-free DNA and treatment observations
+  category: cancer-genomics
+  species:
+  - human
+  description: Published serial plasma analysis during treatment and follow-up of SCLC. The paper includes
+    a subset with repeated measurements.
+  scale: 140 samples from 27 people overall. The text describes serial measurements in 25.
+  modalities:
+  - clinical
+  - longitudinal
+  - ctdna
+  formats:
+  - html
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5827950/
+  license: CC-BY-NC-ND-4.0
+  access: open
+  accessions:
+  - PMID:28951314
+  - PMC5827950
+  - doi:10.1016/j.jtho.2017.09.1951
+  provenance:
+    maintainer: Europe PMC and the cited investigators
+    key_refs:
+    - PMID:28951314
+    - 10.1016/j.jtho.2017.09.1951
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Compare early plasma kinetics and later progression surveillance with explicit sample and donor
+      counts.
+  agent_access: Use the article and linked publication metadata for aggregate time and cohort definitions.
+  caveats: The metadata list noncommercial no-derivatives terms. Do not redistribute figures or molecular records.
+    Use the public aggregate report as a reference only. Check all publication and raw data redistribution
+    rights before reuse. Use bibliographic and aggregate evidence only. Use public aggregate information only.
+    Do not redistribute individual records.
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28951314+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
