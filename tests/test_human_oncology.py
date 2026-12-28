@@ -182,7 +182,17 @@ class HumanOncology(unittest.TestCase):
             self.assertTrue(0 < int(r["runs_with_fastq"]) <= int(r["runs"]))
             self.assertLessEqual(int(r["runs_with_fastq"]), int(r["fastq_objects"]))
             self.assertTrue(0 < int(r["sampled_bytes"]) < int(r["listed_bytes"]))
-        self.assertEqual(len(projects), 105)
+        self.assertEqual(len(projects), 116)
+
+    def test_atlas_controlled_study(self):
+        study = INDEX["dbgap-braf-crc-phase-two"]
+        self.assertEqual(study["access"], "controlled-access")
+        self.assertFalse(study["agent_automatable"])
+        self.assertFalse(study["open_access"])
+        self.assertIsNone(study["commercial_use"])
+        self.assertTrue({"phs003178.v1.p1", "PRJNA923099", "PRJNA923100",
+                         "SRP477277", "NCT03668431"} <= set(study["accessions"]))
+        self.assertNotIn("PRJNA923100", {r["project"] for r in rows("ena-manifests")})
 
     def test_clinical_counts(self):
         broad = rows("registry-coverage")

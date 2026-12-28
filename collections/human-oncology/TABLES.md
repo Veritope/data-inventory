@@ -34,23 +34,25 @@ The 270-page screen includes 244 outside this review's scope, 16 closer reads re
 
 ## Verification and rights
 
-The 482 records include 76 marked CC0 1.0, 43 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 332 with unresolved dataset reuse terms. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
+The 501 records include 76 marked CC0 1.0, 43 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 351 with unresolved dataset reuse terms. Of these 501 additions, 500 have public data endpoints and one is a controlled study with a public metadata endpoint. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
 
 | Table | What was checked |
 |---|---|
-| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,273 field checks across 1,061 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
+| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,322 field checks across 1,108 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
 | [supporting-checks.tsv](supporting-checks.tsv) | Additional checks such as manifests, releases, design files and different ranges in one archive. URL digests avoid repeating long requests. Match to the field or source-specific file tables where available. |
-| [geo-review.tsv](geo-review.tsv) | 207 GEO series with 15,387 sample records. Sample metadata widths agree with the series records. A sample can represent an array, a library or a specimen. |
+| [geo-review.tsv](geo-review.tsv) | 223 GEO series with 16,991 sample records. Sample metadata widths agree with the series records. A sample can represent an array, a library or a specimen. |
 | [matrix-checks.tsv](matrix-checks.tsv) | 31 series matrices from 28 GEO records. Four have metadata headers only. The other 27 contain 171,215,327 feature-by-column positions. Alignment checks concern structure and identifiers. Missing values may occur within those positions. |
-| [ena-manifests.tsv](ena-manifests.tsv) | 105 ENA projects with 5,132 unique runs. The listings include 8,005 FASTQ objects totaling 18,267,245,190,339 bytes. Thirty runs list no FASTQ. Project and secondary study accessions were reconciled with the archive XML. One gzip prefix per project matched the advertised size on the successful check. |
+| [ena-manifests.tsv](ena-manifests.tsv) | 116 ENA projects with 6,597 unique runs. The listings include 10,864 FASTQ objects totaling 24,786,183,935,620 bytes. Thirty runs list no FASTQ. Project and secondary study accessions were reconciled with the archive XML. One gzip prefix per project matched the advertised size on the successful check. |
 | [portal-review.tsv](portal-review.tsv) | 19 cBioPortal studies. Preserve sample endpoint, default sample list, linked patient and sequencing counts separately. |
 | [single-cell-files.tsv](single-cell-files.tsv) | 194 versioned H5AD assets from 39 public CELLxGENE collections, covering 147,395,229,703 bytes as listed. File prefixes and release sizes were checked. The 12,304,242 source observations include 8,759,801 primary rows. These totals mix cells, nuclei and spatial spots and may overlap across studies. |
 | [proteomics-review.tsv](proteomics-review.tsv) | 53 PRIDE projects, 4,392 manifest file entries including 3,477 RAW entries. Thirty-two design audits cover 2,544 design rows. A repeated raw file label can occur for different fractions or channels. A deposit marked COMPLETE is a provider classification. |
 | [supplement-files.tsv](supplement-files.tsv) | 121 selected objects in 35 articles, 381,548,325 bytes. Complete object hashes, versioned PMC Open Data URLs, DOI and PMID. For ZIP files the digest covers the outer file. Check the rights of each table before reuse. |
 
+The [dbGaP study phs003178](https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs003178) requires authorized access. Its parent project PRJNA923099 and child PRJNA923100 refer to one trial. The 103 RNA runs and 56 exome runs in the child report have no public FASTQ links and are excluded from the 116 sampled project manifests. The trial supplements have a separate catalog entry.
+
 ENA verification is limited to the manifest, study metadata and a sample object from each project. GSE204785 lists FASTQ for 39 of 66 runs and GSE310962 for five of eight. An initial response for SRR17863691 returned an HTML directory index despite HTTP 206. A fresh request returned a gzip prefix with the expected total of 1,829,490,060 bytes. Check the type, range and checksum again at acquisition.
 
-The endpoint ledger has 1,030 HTTP 200 and 243 HTTP 206 responses. `response_sha256` covers exactly the bytes checked. For HTTP 206, `content_range` gives the inclusive byte span and total object size. A prefix digest will differ from the complete file digest. A complete HTML or JSON response generally describes an object or a study. These tables contain metadata and verification results. They do not redistribute patient-level records or third-party source matrices.
+The endpoint ledger has 1,063 HTTP 200 and 259 HTTP 206 responses. `response_sha256` covers exactly the bytes checked. For HTTP 206, `content_range` gives the inclusive byte span and total object size. A prefix digest will differ from the complete file digest. A complete HTML or JSON response generally describes an object or a study. These tables contain metadata and verification results. They do not redistribute patient-level records or third-party source matrices.
 
 ## GTEx source checks
 

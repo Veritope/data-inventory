@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 482 catalog records added in this review include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 501 catalog records added in this review include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -19,6 +19,7 @@ Start with the question that changes how a dataset should be used.
 ## Where the source data change the interpretation
 
 * **Specimen preparation in SCLC.** In the TumorMiner annotation, all 150 specimens with no prior treatment recorded as `None` are frozen. Among 81 with prior treatment, 73 are FFPE and eight are frozen. Four have unknown treatment history. Source and treatment are confounded even before preservation is considered.
+* **Original atlas studies.** [GSE81861](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE81861) lists 590 primary tissue and 630 cell-line records. [GSE206301](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE206301) uses a common colon biopsy field even for 23 entries marked PBMC. Read each attribute by its name because the position of the patient ID varies across the sample columns.
 * **Early colorectal disease.** [GSE337193](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE337193) describes 24 patients and 26 tumors. Its archive contains 17 specimens, 14 labeled pMMR and three dMMR. The 17 CSV headers use two layouts with 12 differences involving CD20 and CD206-MRC1. Match fields by name after resolving the panel definitions.
 * **Survival metadata.** [GSE24551](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24551) has 333 assay records across gene and exon measurements. Its event field contains time-like values and its years field is binary. Resolve the source definitions before fitting a survival model. The series shares 83 sample accessions with GSE30378.
 * **Clinical reporting.** [NCT04625803](https://clinicaltrials.gov/study/NCT04625803) enrolls 64 participants. The MSS/pMMR primary outcome reports seven of eight analyzed participants. [NCT04068103](https://clinicaltrials.gov/study/NCT04068103) has a posted phase III recurrence endpoint with zero analyzed participants in both groups and no measurement. A missing value cannot be scored as a zero event rate.
