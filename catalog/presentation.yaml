@@ -3870,3 +3870,96 @@
   caveats: Source-specific confidence and mapping flags need independent calibration. Some spectra can recur in
     the database search in Table S1. HCT116 is an MSI model. Neither line is a healthy control. The source license
     limits commercial use.
+- id: lung-fibrosis-iprox-ipx0010835001
+  name: Human fibrotic and tumor-distant lung HLA class I immunopeptidomes (IPX0010835001)
+  category: presentation
+  species:
+  - human
+  description: Human lung HLA class I eluates from four tumor-distant histologically normal distal lung specimens
+    and eight idiopathic pulmonary fibrosis explants. The human subproject contains PEAKS peptide assignments
+    and Bruker timsTOF acquisitions.
+  scale: Twelve peptide CSVs report 428,230 rows, including 162,328 from controls and 265,902 from fibrotic foci.
+    Twelve raw zip files, one sample workbook and one XML metadata file complete the 26-file human inventory.
+  modalities:
+  - immunopeptidomics
+  - peptide-spectrum-matches
+  - mass-spec
+  formats:
+  - csv
+  - xlsx
+  - xml
+  - raw-ms
+  - zip
+  landing_url: https://www.iprox.org/page/project.html?id=IPX0010835000
+  download_url: https://download.iprox.org/IPX0010835000/IPX0010835001/IPX0010835001.xml
+  api: https://www.iprox.cn/projectFileList/fileList.jsonp?subProjectId=IPX0010835001
+  license: unknown
+  access: open
+  accessions:
+  - IPX0010835000
+  - IPX0010835001
+  - PMC13132728
+  provenance:
+    maintainer: iProX
+    key_refs:
+    - 10.1038/s41590-026-02501-x
+    - PMID:42010059
+    - https://www.iedb.org/reference/1049018
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports direct testing of candidate tumor ligands against human distal lung and fibrotic tissue with
+      database, DeepNovo and homology-based sequence reports.
+  agent_access: Use only subproject IPX0010835001. Resolve exact fileName values from the public API below https://download.iprox.org/IPX0010835000/IPX0010835001/
+    and percent-encode spaces. Verify sample list2.xlsx and match each peptide CSV by the numeric sample identifier.
+    Preserve Found By, CAA (%), MS2 Correlation, Delta RT, PTM, Scan, Source File and Precursor Id. The metadata
+    XML has a blank ProteomeXchange accession. The IEDB human MHC records refer to the same material.
+  caveats: The PF7_sample34 CSV corresponds to PF8 in both the sample workbook and raw filename. The deposit includes
+    candidates preceding the final article filters. The controls were collected away from tumors. Keep the IPF
+    specimens separate. Confirm data reuse terms with the repository.
+- id: gurung-shared-neoepitopes-msv000090323
+  name: Gurung et al. shared neoepitope HLA discovery and targeted MS
+  category: presentation
+  species:
+  - human
+  description: Human HLA-I ligand discovery and targeted mass spectrometry for recurrent cancer mutations. The
+    study includes engineered monoallelic systems and separate native cell-line KRAS measurements.
+  scale: 47 shared cancer neoantigens screened in 15 HLA contexts. Supplementary Table 3 has 212,198 untargeted
+    data rows.
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  - mass-spectrometry
+  formats:
+  - raw
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000090323
+  download_url: ftp://massive-ftp.ucsd.edu/v04/MSV000090323/
+  api: https://api.datacite.org/dois/10.25345/C5NS0M28J
+  accessions:
+  - MSV000090323
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: Gurung et al. via MassIVE
+    key_refs:
+    - 10.25345/C5NS0M28J
+    - 10.1038/s41587-023-01945-y
+    - PMID:37857725
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Native KRAS G12D presentation in SNU601 provides an assay control. Check which peptides were assayed
+      in each model before interpreting nondetections.
+  agent_access: Consult PMC11251992 Fig. 5c and the public study metadata. The separate publication supplement
+    is available at https://pmc-oa-opendata.s3.amazonaws.com/PMC11251992.1/41587_2023_1945_MOESM5_ESM.xlsx and
+    includes Untargeted_Data_All, Targeted_Data and Junction_Peptides. Distinguish the monoallelic screen from
+    named native sample assays.
+  caveats: Dataset license is from the MassIVE landing page. Article and supplement terms are separate. Verified
+    the deposit page, DOI, publication and workbook. The FTP address is as listed by MassIVE. No raw acquisition
+    was opened. The workbook does not identify native SNU601 rows. A targeted negative for an unassayed antigen
+    cannot be inferred.

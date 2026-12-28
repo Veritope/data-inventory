@@ -4538,6 +4538,59 @@
     "commercial_use": true
   },
   {
+    "id": "depmap-ccle-aws-dna-alignments",
+    "name": "DepMap CCLE public human cancer model WGS and WES alignments",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Indexed whole-genome and exome sequence alignments in the Broad Institute public CCLE collection. Read-level structural variant evidence can resolve breakpoints absent from model mutation call tables.",
+    "scale": "936 WGS inventory rows (589 CRAM and 347 BAM) and 488 WES BAM rows in the verified hg38 snapshot",
+    "modalities": [
+      "whole-genome-sequencing",
+      "whole-exome-sequencing",
+      "sequence-alignments"
+    ],
+    "formats": [
+      "csv",
+      "bam",
+      "cram",
+      "bai",
+      "crai"
+    ],
+    "landing_url": "https://registry.opendata.aws/depmap-omics-ccle/",
+    "download_url": "https://depmap-omics-ccle.s3.amazonaws.com/metadata/inventory.csv",
+    "license": "unknown",
+    "license_url": "https://depmap.org/portal/terms/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Broad Institute DepMap via Registry of Open Data on AWS",
+      "key_refs": [
+        "10.1038/s41586-019-1186-3",
+        "PMID:31068700"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Resolve DNA breakpoints in human cell models and compare independent DNA and RNA assays for EP-003 and EP-001. Check lineage and identity before transferring results to a disease cohort."
+    },
+    "agent_access": "Filter inventory by datatype wgs or wes and reference_genome hg38. Resolve public cram_bam_url and crai_bai_url using https://depmap-omics-ccle.s3.amazonaws.com/ for the bucket prefix. Verify coordinate sorting, byte ranges, reference match and model ID. A CRAM slice requires the correct reference. Use local caches.",
+    "caveats": "Overlaps depmap-ccle and depmap-ccle-aws-rna-alignments. Multiple assays and stocks of a line do not add independent patients. ACH-000467 is labeled COAD in the inventory but Cellosaurus CVCL_2917 identifies an HSC-57 derivative. Do not count it as authenticated CRC.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://depmap-omics-ccle.s3.amazonaws.com/metadata/inventory.csv",
+    "commercial_use": null
+  },
+  {
     "id": "depmap-ccle-aws-rna-alignments",
     "name": "DepMap CCLE public RNA alignments and sample inventory on AWS",
     "category": "cancer-genomics",
@@ -35027,6 +35080,56 @@
     ],
     "ingest_endpoint": "https://api.datacite.org/dois/10.7910/DVN/RDIPUV",
     "commercial_use": true
+  },
+  {
+    "id": "recount3-tcga-crc-unique-junctions",
+    "name": "recount3 TCGA colon and rectal adenocarcinoma unique-read splice junction matrices",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Human GRCh38 RNA junction counts for TCGA-COAD and TCGA-READ, including tumor and adjacent tissue libraries, a junction coordinate table and a library key per project.",
+    "scale": "COAD has 2,794,316 rows by 546 libraries with 102,152,905 stored coordinates. READ has 1,589,633 rows by 177 libraries with 34,020,080 stored coordinates. Explicit zeros can occur.",
+    "modalities": [
+      "bulk-rna-seq",
+      "rna-splicing",
+      "exon-junction-counts"
+    ],
+    "formats": [
+      "matrix-market",
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/junctions/AD/COAD/tcga.junctions.COAD.UNIQUE.MM.gz",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "recount3 via Registry of Open Data on AWS",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supports exact junction evaluation and matched exon inclusion denominators in the human MSS colorectal program. Add an external microsatellite status table for sample selection."
+    },
+    "agent_access": "Use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/junctions/AD/PROJECT/tcga.junctions.PROJECT.UNIQUE.PART.gz for PROJECT in COAD and READ and PART in MM, ID and RR. MM uses one-based Matrix Market row and column indices in RR and ID order, respectively. Join rail_id to https://snaptron.cs.jhu.edu/data/tcgav2/samples.tsv and retain the library and sample type. Coordinates are one-based closed intron intervals.",
+    "caveats": "Project-specific files of snaptron-recount3-exon-junctions. The same patients recur in TCGA clinical, mutation and expression releases. Snaptron sample counts can differ slightly from UNIQUE values. Library counts include repeated patients. Matrix sparsity does not establish specificity. Observe TCGA data terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/junctions/AD/COAD/tcga.junctions.COAD.UNIQUE.MM.gz",
+    "commercial_use": null
   },
   {
     "id": "rectal-msk-2019",
@@ -69830,6 +69933,61 @@
     "commercial_use": null
   },
   {
+    "id": "gurung-shared-neoepitopes-msv000090323",
+    "name": "Gurung et al. shared neoepitope HLA discovery and targeted MS",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Human HLA-I ligand discovery and targeted mass spectrometry for recurrent cancer mutations. The study includes engineered monoallelic systems and separate native cell-line KRAS measurements.",
+    "scale": "47 shared cancer neoantigens screened in 15 HLA contexts. Supplementary Table 3 has 212,198 untargeted data rows.",
+    "modalities": [
+      "immunopeptidomics",
+      "mhc-ligand-elution",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "raw"
+    ],
+    "landing_url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000090323",
+    "download_url": "ftp://massive-ftp.ucsd.edu/v04/MSV000090323/",
+    "api": "https://api.datacite.org/dois/10.25345/C5NS0M28J",
+    "accessions": [
+      "MSV000090323"
+    ],
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Gurung et al. via MassIVE",
+      "key_refs": [
+        "10.25345/C5NS0M28J",
+        "10.1038/s41587-023-01945-y",
+        "PMID:37857725"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Native KRAS G12D presentation in SNU601 provides an assay control. Check which peptides were assayed in each model before interpreting nondetections."
+    },
+    "agent_access": "Consult PMC11251992 Fig. 5c and the public study metadata. The separate publication supplement is available at https://pmc-oa-opendata.s3.amazonaws.com/PMC11251992.1/41587_2023_1945_MOESM5_ESM.xlsx and includes Untargeted_Data_All, Targeted_Data and Junction_Peptides. Distinguish the monoallelic screen from named native sample assays.",
+    "caveats": "Dataset license is from the MassIVE landing page. Article and supplement terms are separate. Verified the deposit page, DOI, publication and workbook. The FTP address is as listed by MassIVE. No raw acquisition was opened. The workbook does not identify native SNU601 rows. A targeted negative for an unassayed antigen cannot be inferred.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.datacite.org/dois/10.25345/C5NS0M28J",
+    "commercial_use": true
+  },
+  {
     "id": "h1299-lrcage-immunopeptidome-pxd040265",
     "name": "H1299 HLA class I ligands with long-read CAGE transcript annotation (PXD040265)",
     "category": "presentation",
@@ -70848,6 +71006,66 @@
       3
     ],
     "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2019/12/PXD015947/",
+    "commercial_use": null
+  },
+  {
+    "id": "lung-fibrosis-iprox-ipx0010835001",
+    "name": "Human fibrotic and tumor-distant lung HLA class I immunopeptidomes (IPX0010835001)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Human lung HLA class I eluates from four tumor-distant histologically normal distal lung specimens and eight idiopathic pulmonary fibrosis explants. The human subproject contains PEAKS peptide assignments and Bruker timsTOF acquisitions.",
+    "scale": "Twelve peptide CSVs report 428,230 rows, including 162,328 from controls and 265,902 from fibrotic foci. Twelve raw zip files, one sample workbook and one XML metadata file complete the 26-file human inventory.",
+    "modalities": [
+      "immunopeptidomics",
+      "peptide-spectrum-matches",
+      "mass-spec"
+    ],
+    "formats": [
+      "csv",
+      "xlsx",
+      "xml",
+      "raw-ms",
+      "zip"
+    ],
+    "landing_url": "https://www.iprox.org/page/project.html?id=IPX0010835000",
+    "download_url": "https://download.iprox.org/IPX0010835000/IPX0010835001/IPX0010835001.xml",
+    "api": "https://www.iprox.cn/projectFileList/fileList.jsonp?subProjectId=IPX0010835001",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "IPX0010835000",
+      "IPX0010835001",
+      "PMC13132728"
+    ],
+    "provenance": {
+      "maintainer": "iProX",
+      "key_refs": [
+        "10.1038/s41590-026-02501-x",
+        "PMID:42010059",
+        "https://www.iedb.org/reference/1049018"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supports direct testing of candidate tumor ligands against human distal lung and fibrotic tissue with database, DeepNovo and homology-based sequence reports."
+    },
+    "agent_access": "Use only subproject IPX0010835001. Resolve exact fileName values from the public API below https://download.iprox.org/IPX0010835000/IPX0010835001/ and percent-encode spaces. Verify sample list2.xlsx and match each peptide CSV by the numeric sample identifier. Preserve Found By, CAA (%), MS2 Correlation, Delta RT, PTM, Scan, Source File and Precursor Id. The metadata XML has a blank ProteomeXchange accession. The IEDB human MHC records refer to the same material.",
+    "caveats": "The PF7_sample34 CSV corresponds to PF8 in both the sample workbook and raw filename. The deposit includes candidates preceding the final article filters. The controls were collected away from tumors. Keep the IPF specimens separate. Confirm data reuse terms with the repository.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.iprox.cn/projectFileList/fileList.jsonp?subProjectId=IPX0010835001",
     "commercial_use": null
   },
   {

@@ -28998,3 +28998,85 @@
     for the underlying sequence data.
   caveats: Controlled access. The parent and child project point to the same study. Count the runs once.
     BRAF status does not specify microsatellite status. Confirm study-specific use restrictions.
+- id: depmap-ccle-aws-dna-alignments
+  name: DepMap CCLE public human cancer model WGS and WES alignments
+  category: cancer-genomics
+  species:
+  - human
+  description: Indexed whole-genome and exome sequence alignments in the Broad Institute public CCLE collection.
+    Read-level structural variant evidence can resolve breakpoints absent from model mutation call tables.
+  scale: 936 WGS inventory rows (589 CRAM and 347 BAM) and 488 WES BAM rows in the verified hg38 snapshot
+  modalities:
+  - whole-genome-sequencing
+  - whole-exome-sequencing
+  - sequence-alignments
+  formats:
+  - csv
+  - bam
+  - cram
+  - bai
+  - crai
+  landing_url: https://registry.opendata.aws/depmap-omics-ccle/
+  download_url: https://depmap-omics-ccle.s3.amazonaws.com/metadata/inventory.csv
+  license: unknown
+  license_url: https://depmap.org/portal/terms/
+  access: open
+  provenance:
+    maintainer: Broad Institute DepMap via Registry of Open Data on AWS
+    key_refs:
+    - 10.1038/s41586-019-1186-3
+    - PMID:31068700
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Resolve DNA breakpoints in human cell models and compare independent DNA and RNA assays for EP-003 and
+      EP-001. Check lineage and identity before transferring results to a disease cohort.
+  agent_access: Filter inventory by datatype wgs or wes and reference_genome hg38. Resolve public cram_bam_url
+    and crai_bai_url using https://depmap-omics-ccle.s3.amazonaws.com/ for the bucket prefix. Verify coordinate
+    sorting, byte ranges, reference match and model ID. A CRAM slice requires the correct reference. Use local
+    caches.
+  caveats: Overlaps depmap-ccle and depmap-ccle-aws-rna-alignments. Multiple assays and stocks of a line do not
+    add independent patients. ACH-000467 is labeled COAD in the inventory but Cellosaurus CVCL_2917 identifies
+    an HSC-57 derivative. Do not count it as authenticated CRC.
+- id: recount3-tcga-crc-unique-junctions
+  name: recount3 TCGA colon and rectal adenocarcinoma unique-read splice junction matrices
+  category: cancer-genomics
+  species:
+  - human
+  description: Human GRCh38 RNA junction counts for TCGA-COAD and TCGA-READ, including tumor and adjacent tissue
+    libraries, a junction coordinate table and a library key per project.
+  scale: COAD has 2,794,316 rows by 546 libraries with 102,152,905 stored coordinates. READ has 1,589,633 rows
+    by 177 libraries with 34,020,080 stored coordinates. Explicit zeros can occur.
+  modalities:
+  - bulk-rna-seq
+  - rna-splicing
+  - exon-junction-counts
+  formats:
+  - matrix-market
+  - tsv
+  - gzip
+  landing_url: https://rna.recount.bio/
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/junctions/AD/COAD/tcga.junctions.COAD.UNIQUE.MM.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: recount3 via Registry of Open Data on AWS
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports exact junction evaluation and matched exon inclusion denominators in the human MSS colorectal
+      program. Add an external microsatellite status table for sample selection.
+  agent_access: Use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/junctions/AD/PROJECT/tcga.junctions.PROJECT.UNIQUE.PART.gz
+    for PROJECT in COAD and READ and PART in MM, ID and RR. MM uses one-based Matrix Market row and column indices
+    in RR and ID order, respectively. Join rail_id to https://snaptron.cs.jhu.edu/data/tcgav2/samples.tsv and
+    retain the library and sample type. Coordinates are one-based closed intron intervals.
+  caveats: Project-specific files of snaptron-recount3-exon-junctions. The same patients recur in TCGA clinical,
+    mutation and expression releases. Snaptron sample counts can differ slightly from UNIQUE values. Library counts
+    include repeated patients. Matrix sparsity does not establish specificity. Observe TCGA data terms.
