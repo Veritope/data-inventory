@@ -12702,3 +12702,947 @@
   - PMC8486672
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8486672.1/41436_2021_1211_MOESM2_ESM.xlsx
   license_url: https://creativecommons.org/licenses/by/4.0/
+
+- id: pxd012174-human-phosphoproteome-map
+  name: MaxQuant human phosphoproteome map from 112 PRIDE projects (PXD012174)
+  category: reference
+  species:
+  - human
+  description: Ochoa et al. jointly reanalyzed previously deposited human phosphoproteomic studies. PRIDE contains
+    101 raw archive files, three search outputs, two FASTAs, two other files and an experimental design file.
+    The txt-001PTM archive includes 121,896 site-table records before the publication filters.
+  scale: 109 PRIDE files. The 43.52 GB txt-001PTM ZIP contains a 96,852,107-byte compressed phosphosite table.
+  size_bytes: 6790200375425
+  modalities:
+  - mass-spectrometry
+  - phosphosite-localization
+  - proteome-reference
+  formats:
+  - raw
+  - zip
+  - tsv
+  - fasta
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD012174
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD012174
+  accessions:
+  - PXD012174
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and Ochoa et al.
+    key_refs:
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check site identity, precursor evidence provenance, parent specificity, localization and sample overlap
+      across annotated human phosphosites.
+  agent_access: Use /files under the PRIDE project endpoint and follow the public archive location. Byte ranges
+    can retrieve ZIP central directories and selected compressed members. The Phospho (STY)Sites.txt length
+    and CRC and both FASTA SHA-1 values were verified.
+  caveats: The FASTA file labeled 71567 actually contains 20,201 reviewed canonical entries, 21,996 reviewed
+    alternatives and 51,366 unreviewed entries. The project reuses older studies. Technical maxima may come
+    from different spectra. The publisher tables have separate terms.
+- id: ochoa-human-phosphosite-annotations-s1-s3
+  name: Ochoa human phosphosite annotations, source inventory and functional scores (Tables S1–S3)
+  category: reference
+  species:
+  - human
+  description: The publication workbooks link 112 PRIDE project IDs and 6,883 raw file inventory rows to site
+    annotations and model scores. Tables S2 and S3 each contain 116,258 site records. S2 provides the MaxQuant
+    site ID, spectral counts, biological sample groups and best localization probability.
+  scale: Three workbooks, 116,258 scored sites
+  size_bytes: 58212895
+  modalities:
+  - phosphosite-localization
+  - annotation
+  - functional-score
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7100915/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7100915.1/EMS84831-supplement-Table_S2.xlsx
+  accessions:
+  - PMC7100915
+  license: Nature author manuscript terms for academic research
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7100915/
+  access: open
+  provenance:
+    maintainer: Ochoa et al. and PubMed Central
+    key_refs:
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+    accessions:
+    - PXD012174
+  relevance:
+    programs:
+    - presentation
+    why: Distinguish positions with broad technical MS support from source-specific or weak assignments and
+      identify reused spectra.
+  agent_access: Read EMS84831-supplement-Table_S1.xlsx, Table_S2.xlsx and Table_S3.xlsx in the same PMC7100915.1
+    prefix. Verified file integrity and table headers. Join S2 and S3 on UniProt accession plus position.
+  caveats: Reference metadata and best values are pooled across acquisitions. Sample groups are not participants.
+    The functional score uses annotations, literature and MS features. The manuscript permits academic research
+    under publisher conditions. A separate third-party annotation sheet carries its own use notice. Do not
+    assume redistribution or model-training rights.
+- id: pxd000497-human-phosphoproteomics
+  name: Melanoma proteomes and phosphoproteomes by BRAF status (PXD000497)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Proteomics and phosphoproteomics analysis of melanoma BRAF”.
+    Its partial submission lists LTQ Orbitrap Elite, LTQ Orbitrap Velos, Q Exactive. Ochoa et al. matched technical
+    phosphosite evidence to Primary-Melanoma source files in this deposit.
+  scale: PRIDE publication date 2014-12-19, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD000497
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD000497
+  accessions:
+  - PXD000497
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.15252/msb.20145450
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for SAFB2 S613 (MQ 47774, best localization) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd000612-human-phosphoproteomics
+  name: Deep human Tyr and Ser/Thr phosphoproteome (PXD000612)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Ultra-deep human phosphoproteome reveals different regulatory
+    nature of Tyr and Ser/Thr-based signaling”. Its partial submission lists Q Exactive. Ochoa et al. matched
+    technical phosphosite evidence to HeLa source files in this deposit.
+  scale: PRIDE publication date 2014-08-06, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD000612
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD000612
+  accessions:
+  - PXD000612
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1016/j.celrep.2014.07.036
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC2 T211 (MQ 98061, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd000680-human-phosphoproteomics
+  name: Isotope-labeled phosphoproteins for phosphorylation rate estimates (PXD000680)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Stable isotope labeling of phosphoproteins for large-scale
+    phosphorylation rate determination”. Its complete submission lists LTQ Orbitrap Elite, LTQ Orbitrap, Q
+    Exactive. Ochoa et al. matched technical phosphosite evidence to HeLa source files in this deposit.
+  scale: PRIDE publication date 2014-04-15, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD000680
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD000680
+  accessions:
+  - PXD000680
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1074/mcp.O113.036145
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for SAFB S601 (MQ 49792, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd001428-human-phosphoproteomics
+  name: Human phosphopeptide atlas with multiple proteases (PXD001428)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Multiple protease based human phosphopeptide atlas”. Its
+    complete submission lists LTQ Orbitrap Elite, Orbitrap Fusion. Ochoa et al. matched technical phosphosite
+    evidence to Jurkat source files in this deposit.
+  scale: PRIDE publication date 2015-05-28, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD001428
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD001428
+  accessions:
+  - PXD001428
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1016/j.celrep.2015.05.029
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGK1 S203 (MQ 31966, best localization) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd001543-human-phosphoproteomics
+  name: Exercise-associated human skeletal muscle phosphoproteome (PXD001543)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “The exercise-regulated skeletal muscle phosphoproteome”.
+    Its partial submission lists Q Exactive. Ochoa et al. matched technical phosphosite evidence to Muscle
+    source files in this deposit.
+  scale: PRIDE publication date 2016-06-29, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD001543
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD001543
+  accessions:
+  - PXD001543
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1016/j.cmet.2015.09.001
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PLEC S1732 (MQ 49556, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd001560-human-phosphoproteomics
+  name: BRAF and MEK inhibitor phosphoproteomics in melanoma cells, part 1 (PXD001560)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “A phosphoproteomic comparison of B-RAFV600E and MKK1/2
+    inhibitors in melanoma cells, part 1”. Its partial submission lists LTQ Orbitrap Velos. Ochoa et al. matched
+    technical phosphosite evidence to WM239A source files in this deposit.
+  scale: PRIDE publication date 2016-02-25, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD001560
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD001560
+  accessions:
+  - PXD001560
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1074/mcp.M114.047233
+    - 10.1074/mcp.ra117.000335
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC2 S90 (MQ 26343, best localization), PLEC T4030 (MQ 105207, best localization)
+      in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd002072-human-phosphoproteomics
+  name: Tandem mass tag labeling benchmark for peptide identification (PXD002072)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Low pH Solid Phase Amino-Labeling of Complex Peptide Digests
+    with TMTs Improves Peptide Identification Rates for Multiplexed Global Phosphopeptide Analysis”. Its partial
+    submission lists LTQ Orbitrap. Ochoa et al. matched technical phosphosite evidence to MCF7 source files
+    in this deposit.
+  scale: PRIDE publication date 2015-04-21, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD002072
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD002072
+  accessions:
+  - PXD002072
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC2 S104 (MQ 26341, best localization), PGK1 S203 (MQ 31966, best posterior
+      error probability) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd002127-human-phosphoproteomics
+  name: PINK1 phosphoproteomics in human HEK293 cells (PXD002127)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Phosphoproteome of PINK1 in HEK293 cells”. Its partial
+    submission lists LTQ Orbitrap Velos. Ochoa et al. matched technical phosphosite evidence to HEK293 source
+    files in this deposit.
+  scale: PRIDE publication date 2015-09-16, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD002127
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD002127
+  accessions:
+  - PXD002127
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.15252/embj.201591593
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC1 S57 (MQ 24657, best localization) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd002135-human-phosphoproteomics
+  name: Human cellular phosphoproteomic response to replication stress (PXD002135)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “ATR inhibition rewires cellular signaling networks in response
+    to pathologic replication stress”. Its partial submission lists Q Exactive. Ochoa et al. matched technical
+    phosphosite evidence to U2OS source files in this deposit.
+  scale: PRIDE publication date 2015-11-24, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD002135
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD002135
+  accessions:
+  - PXD002135
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1002/pmic.201500172
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC1 S181 (MQ 24654, best localization), PGRMC2 S90 (MQ 26343, best posterior
+      error probability), PLEC S1435 (MQ 49511, best localization), PLEC S1435 (MQ 49511, best posterior error
+      probability) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd002765-human-phosphoproteomics
+  name: Ewing sarcoma model proteomics study (PXD002765)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Proteomics analysis of synergistic drug combination of
+    midostaurin and BMS-754807 in Ewing sarcoma ASP14 cell line”. Its partial submission lists Q Exactive.
+    Ochoa et al. matched technical phosphosite evidence to A673 source files in this deposit.
+  scale: PRIDE publication date 2017-04-19, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD002765
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD002765
+  accessions:
+  - PXD002765
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1158/1535-7163.MCT-16-0235
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PLEC S1721 (MQ 49514, best localization), PLEC S1721 (MQ 49514, best posterior
+      error probability) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd002839-human-phosphoproteomics
+  name: Nuclear phosphoproteomics in human T lymphocytes (PXD002839)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Nuclear phosphoproteomics analysis of resting and IL-2-stimulated
+    T lymphocytes”. Its partial submission lists Q Exactive. Ochoa et al. matched technical phosphosite evidence
+    to Kit255 source files in this deposit.
+  scale: PRIDE publication date 2016-04-18, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD002839
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD002839
+  accessions:
+  - PXD002839
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - PMID 27067055
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for SAFB2 S613 (MQ 47774, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd003115-human-phosphoproteomics
+  name: Gastric tissue cancer proteome study (PXD003115)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “PGRC Cancer Proteome Study of Gastric Tissue”. Its partial
+    submission lists Q Exactive. Ochoa et al. matched technical phosphosite evidence to Primary-Gastro source
+    files in this deposit.
+  scale: PRIDE publication date 2016-03-18, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD003115
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003115
+  accessions:
+  - PXD003115
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1038/srep18189
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC1 T74 (MQ 97612, best localization) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd003492-human-phosphoproteomics
+  name: B-cell receptor signaling in Burkitt lymphoma models (PXD003492)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Elucidation of tonic and activated B cell receptor signaling
+    in Burkitt’s lymphoma provides insights into regulation of cell survival”. Its partial submission lists
+    LTQ Orbitrap Velos, Q Exactive. Ochoa et al. matched technical phosphosite evidence to Daudi source files
+    in this deposit.
+  scale: PRIDE publication date 2016-05-09, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD003492
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003492
+  accessions:
+  - PXD003492
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - PMID 27155012
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC1 S181 (MQ 24654, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd003529-human-phosphoproteomics
+  name: ETAA1 and ATR signaling proteomics (PXD003529)
+  category: reference
+  species:
+  - human
+  - Xenopus laevis
+  description: The original PRIDE record is titled “Activation of the ATR kinase by the RPA-binding protein
+    ETAA1”. Its partial submission lists Q Exactive. Ochoa et al. matched technical phosphosite evidence to
+    U2OS source files in this deposit.
+  scale: PRIDE publication date 2016-09-30, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD003529
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003529
+  accessions:
+  - PXD003529
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1038/ncb3422
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC2 T211 (MQ 98061, best localization) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform. This project also contains Xenopus laevis. Restrict the human reference check to human
+    assignments.
+- id: pxd003531-human-phosphoproteomics
+  name: Primary ovarian cancer cell proteomics (PXD003531)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Proteomics of Primary cells derived from Ovarian Cancer”.
+    Its partial submission lists Q Exactive. Ochoa et al. matched technical phosphosite evidence to Primary-Ovarian
+    source files in this deposit.
+  scale: PRIDE publication date 2017-04-03, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD003531
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003531
+  accessions:
+  - PXD003531
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1016/j.celrep.2017.03.015
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC1 S57 (MQ 24657, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd004415-human-phosphoproteomics
+  name: Jurkat cell quantitative phosphoproteomics (PXD004415)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Quantitative phosphoproteome analysis of cisplatin-induced
+    apoptosis in Jurkat T cells”. Its complete submission lists Q Exactive. Ochoa et al. matched technical
+    phosphosite evidence to Jurkat source files in this deposit.
+  scale: PRIDE publication date 2017-05-11, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD004415
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004415
+  accessions:
+  - PXD004415
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1002/pmic.201600470
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PGRMC2 S104 (MQ 26341, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd004452-human-phosphoproteomics
+  name: Deep HeLa proteome reference (PXD004452)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “HeLa proteome of 12,250 protein-coding genes”. Its partial
+    submission lists Q Exactive. Ochoa et al. matched technical phosphosite evidence to HeLa source files in
+    this deposit.
+  scale: PRIDE publication date 2017-06-12, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD004452
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004452
+  accessions:
+  - PXD004452
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1016/j.cels.2017.05.009
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PLEC S1732 (MQ 49556, best localization) in the pooled human reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd004940-human-phosphoproteomics
+  name: Orbitrap Fusion Lumos human proteomics benchmark (PXD004940)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Performance of the Orbitrap Fusion Lumos Tribrid in single-shot
+    analyses of human samples”. Its partial submission lists LTQ Orbitrap. Ochoa et al. matched technical phosphosite
+    evidence to HeLa source files in this deposit.
+  scale: PRIDE publication date 2017-03-09, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD004940
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004940
+  accessions:
+  - PXD004940
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - 10.1002/pmic.201600416
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for PLEC T4030 (MQ 105207, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: pxd004945-human-phosphoproteomics
+  name: Quantitative glioma proteome (PXD004945)
+  category: reference
+  species:
+  - human
+  description: The original PRIDE record is titled “Glioma proteome - Quantitative proteomics reveals fundamental
+    regulatory differences in oncogenic HRAS and IDH1 driven astrocytoma”. Its partial submission lists Orbitrap
+    Fusion, LTQ Orbitrap Velos. Ochoa et al. matched technical phosphosite evidence to Primary-Glioblastoma
+    source files in this deposit.
+  scale: PRIDE publication date 2016-12-23, 1 implicated sample group in this targeted lookup
+  modalities:
+  - mass-spectrometry
+  - phosphoproteomics
+  formats:
+  - json
+  - api
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD004945
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004945
+  accessions:
+  - PXD004945
+  license: EBI terms of use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE and submitting investigators
+    key_refs:
+    - PMID 27834733
+    - 10.1038/s41587-019-0344-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Trace source spectra for SAFB S604 (MQ 49793, best posterior error probability) in the pooled human
+      reference.
+  agent_access: GET the public PRIDE project metadata and append /files for paginated file records. Cross-reference
+    the raw file basename against Ochoa Supplementary Table 1. Metadata and linked study IDs verified. No authentication
+    required.
+  caveats: PXD012174 pools these acquisitions with other projects. Reanalysis of the same spectrum does not
+    create an independent observation. A winning site annotation may span more than one phosphorylation or
+    protein isoform.
+- id: psi-mod-protein-modifications
+  name: PSI-MOD protein modification ontology
+  category: reference
+  species:
+  - human
+  - mouse
+  - other
+  description: The HUPO Proteomics Standards Initiative vocabulary for protein modifications records residue-specific
+    terms, synonyms and links to other identifiers. The OBO edition distinguishes phosphorylation of serine,
+    threonine and tyrosine.
+  scale: 2,128 OBO term blocks in release 1.41.0.
+  modalities:
+  - ontology
+  - controlled-vocabulary
+  formats:
+  - obo
+  - json
+  landing_url: https://obofoundry.org/ontology/mod.html
+  download_url: https://purl.obolibrary.org/obo/mod.obo
+  api: https://www.ebi.ac.uk/ols4/api/ontologies/mod
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: HUPO Proteomics Standards Initiative
+    verified_on: '2026-12-28'
+    key_refs:
+    - OBO:mod
+    - HUPO-PSI MOD 1.41.0
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Resolve PSI-MOD identifiers in archived peptide tables before comparing modifications to current human
+      residue numbering.
+  agent_access: Download the OBO text and preserve data-version. The EBI Ontology Lookup Service API supplies
+    separate ontology metadata. Attribute HUPO-PSI.
+  caveats: Ontology entries classify modifications. Site localization and evidence quality must come from the
+    experiment. Term counts include obsolete entries. The OLS build may lag the OBO release.
+  size_bytes: 1826516
+- id: psi-ms-controlled-vocabulary
+  name: PSI-MS mass spectrometry controlled vocabulary
+  category: reference
+  species:
+  - human
+  - mouse
+  - other
+  description: The HUPO Proteomics Standards Initiative vocabulary for mass spectrometry describes acquisition,
+    data representation, analysis and quality fields used in mzML, mzIdentML and related data formats.
+  scale: 6,138 OBO term blocks in release 4.2.24.
+  modalities:
+  - ontology
+  - controlled-vocabulary
+  formats:
+  - obo
+  - json
+  landing_url: https://obofoundry.org/ontology/ms.html
+  download_url: https://purl.obolibrary.org/obo/ms.obo
+  api: https://www.ebi.ac.uk/ols4/api/ontologies/ms
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: HUPO Proteomics Standards Initiative
+    verified_on: '2026-12-28'
+    key_refs:
+    - OBO:ms
+    - HUPO-PSI MS 4.2.24
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Read instrument, precursor, fragment and score fields consistently in G32 public mass spectrometry
+      archives.
+  agent_access: Download the OBO text and preserve data-version. The EBI Ontology Lookup Service API supplies
+    separate ontology metadata. Attribute HUPO-PSI.
+  caveats: The downloaded OBO header specifies CC BY 4.0. The OBO Foundry registry page still displays CC BY
+    3.0. Confirm the particular file and imported term sources before redistribution. Counts include obsolete
+    and imported terms.
+  size_bytes: 1897287
+- id: unimod-protein-modifications
+  name: Unimod protein modifications for mass spectrometry
+  category: reference
+  species:
+  - human
+  - mouse
+  - other
+  description: Unimod assigns stable identifiers and mass changes to modifications used in protein mass spectrometry.
+    Its XML distribution includes composition, specificity, neutral losses and references.
+  scale: 1,560 distinct modification records in the checked XML.
+  modalities:
+  - controlled-vocabulary
+  - mass-spectrometry
+  formats:
+  - xml
+  landing_url: https://www.unimod.org/downloads.html
+  download_url: https://www.unimod.org/xml/unimod.xml
+  license: Design Science License
+  license_url: https://www.unimod.org/dsl.txt
+  access: open
+  provenance:
+    maintainer: Unimod
+    verified_on: '2026-12-28'
+    key_refs:
+    - Unimod XML
+    - Unimod Design Science License
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Separate phospho and oxidation labels from other modifications in G32 human cellular DIA precursor
+      reports and spectral libraries.
+  agent_access: Parse the namespaced XML mod elements by record_id. Record a content digest for reproducibility
+    and preserve the licence notices.
+  caveats: The distribution is copyleft under the Design Science License. Review copying, modifications and
+    source availability obligations before redistribution. A mass label alone does not establish modification
+    localization.
+  size_bytes: 2506678
