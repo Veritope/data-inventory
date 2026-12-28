@@ -1407,6 +1407,64 @@
     "commercial_use": null
   },
   {
+    "id": "depmap-24q4-sclc-segmented-cna",
+    "name": "DepMap 24Q4 Public — Pinned Segmented & Absolute Copy-Number Profiles (80 Human SCLC Cell Lines)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Version-pinned Broad DepMap 24Q4 Public Figshare release (DOI 10.25452/figshare.plus.27993248.v1) providing hg38 WES/WGS segmented relative (`OmicsCNSegmentsProfile.csv`) and absolute (`OmicsAbsoluteCNSegmentsProfile.csv`) copy-number profiles across 2,828 omics profiles, joined to cell-line lineage via `OmicsProfiles.csv` and `Model.csv`. Contains 81 strict `OncotreeCode == SCLC` models, of which 80 carry segmented copy-number profiles (79 WES + 57 WGS; 136 profiles covering `chr17`), directly enabling arm-level CNA calling (e.g., `chr17p`, `chr3p`, `chr13q`) that is absent from cBioPortal `sclc_ucologne_2015` and `sclc_uc_2024`.",
+    "scale": "2,828 CN segment profiles; 80/81 strict OncotreeCode==SCLC models (79 WES, 57 WGS; 136 chr17 profiles); ~75 MB segmented CN CSVs",
+    "size_bytes": 75003552,
+    "modalities": [
+      "copy-number",
+      "wxs",
+      "wgs"
+    ],
+    "formats": [
+      "csv",
+      "json",
+      "api"
+    ],
+    "landing_url": "https://plus.figshare.com/articles/dataset/DepMap_24Q4_Public/27993248",
+    "download_url": "https://ndownloader.figshare.com/files/51065333",
+    "api": "https://api.figshare.com/v2/articles/27993248",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.25452/figshare.plus.27993248.v1"
+    ],
+    "provenance": {
+      "maintainer": "Broad Institute (DepMap Consortium) via Figshare+",
+      "key_refs": [
+        "10.25452/figshare.plus.27993248.v1",
+        "10.1038/s41586-019-1186-3",
+        "PMID:26168399"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2024-12-10",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Closes the EP-001-HUMAN-SCLC arm-level and segmented CNA gap left by cBioPortal `sclc_ucologne_2015` and `sclc_uc_2024` (both return `CNA=[]` via REST API) and `asclc_msk_2024` (gene-level discrete only, n=31). Enables reproducible hg38 `chr17p`/`chr3p`/`chr13q` dosage, hemizygous-loss, and CYCLOPS collateral-vulnerability benchmarking across 80 SCLC cell lines."
+    },
+    "agent_access": "Fetch release metadata with GET (not HEAD; returns 400) from `https://api.figshare.com/v2/articles/27993248` (HTTP 200 JSON, 2026-12-28). Direct GET/Range downloads via `ndownloader.figshare.com` 302-redirect to presigned S3 (`X-Amz-Expires=10`, retry on transient 403; HTTP 206 verified): `OmicsCNSegmentsProfile.csv` (file 51065333, 41,098,979 B), `OmicsAbsoluteCNSegmentsProfile.csv` (file 51065321, 33,904,573 B), `Model.csv` (file 51065297, 645,696 B), and `OmicsProfiles.csv` (file 51065723, 254,733 B). Join `ProfileID` -> `ModelID` via `OmicsProfiles.csv` and filter `OncotreeCode == \"SCLC\"` in `Model.csv` (avoid substring matching \"small cell lung\" which catches NSCLC).",
+    "caveats": "Figshare+ metadata declares `CC BY 4.0` (commercial_use=true); also review DepMap portal attribution terms (`depmap.org/portal/terms/`). Cell-line models lack TME and matched germline context; overlaps with `depmap-ccle` (this entry pins release `24Q4` Figshare v1 specifically for reproducible segmented CNA). `plus.figshare.com` HTML landing page may return HTTP 202 bot challenge; use `api.figshare.com` and `ndownloader.figshare.com` directly. Companion check (2026-12-28): primary patient SCLC cohort George et al. 2015 (`nature14664`, `PMC4861069`) supplements are NOT open/automatable (`nature.com` / `static-content.springer.com` / `media.springernature.com` returned HTTP 503; EuropePMC reports `PMC4861069 is not open access one`).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/27993248",
+    "commercial_use": true
+  },
+  {
     "id": "depmap-ccle",
     "name": "DepMap / CCLE (Cancer Cell Line Encyclopedia + Dependency Map)",
     "category": "cancer-genomics",
@@ -18095,6 +18153,64 @@
     "commercial_use": true
   },
   {
+    "id": "gse127825-gse127826-human-mtec-rnaseq",
+    "name": "Human Medullary Thymic Epithelial Cell (mTEC/TEC) Paired-End RNA-seq Reference (Laumont 2018 & Larouche 2020)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Primary human sorted medullary thymic epithelial cell (mTEC) and thymic epithelial cell (TEC) deep paired-end bulk RNA-seq cohorts deposited across GSE127825 (6 biological samples; 24 ENA paired-end runs, PRJNA525590; Laumont et al., Sci Transl Med 2018) and GSE127826 (2 deep-sequenced mTEC samples S15 and S16; 8 ENA paired-end runs, PRJNA525591; Larouche et al., Genome Med 2020). Serves as the benchmark central-tolerance transcriptome reference for auditing ectopic gene and endogenous retroelement (ERE) expression.",
+    "scale": "8 human mTEC/TEC samples (32 public paired-end ENA runs across PRJNA525590 & PRJNA525591)",
+    "modalities": [
+      "bulk-rna-seq",
+      "splicing",
+      "non-canonical-orf"
+    ],
+    "formats": [
+      "fastq",
+      "sra",
+      "tar"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE127825",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127825/suppl/GSE127825_RAW.tar",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA525590&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE127825",
+      "GSE127826",
+      "PRJNA525590",
+      "PRJNA525591"
+    ],
+    "provenance": {
+      "maintainer": "Claude Perreault Lab (IRIC, Universite de Montreal) via NCBI GEO / ENA",
+      "key_refs": [
+        "10.1126/scitranslmed.aau5516",
+        "10.1186/s13073-020-00740-7",
+        "PMID:30518613",
+        "PMID:32345368"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Closes GTEx v8's missing thymus/mTEC blind spot for Planet X G28 dark-target and cryptic-splice audits (EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC). Direct paired-end junction and k-mer/ERE quantification against sorted human mTECs screens out central-tolerance-expressed self-antigens."
+    },
+    "agent_access": "All endpoints verified HTTP 200 (2026-12-28): GEO series GSE127825 (landing/matrix/suppl `GSE127825_RAW.tar`) and companion GSE127826 (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127826/suppl/GSE127826_RAW.tar`); direct unauthenticated paired-end FASTQ retrieval via ENA portal API for PRJNA525590 (24 runs) and PRJNA525591 (8 runs, `https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA525591&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv`).",
+    "caveats": "GEO/ENA deposits carry no machine-readable SPDX dataset license (marked `unknown` conservatively). Small donor count (multiple technical/lane runs per donor, e.g., S5/S15/S16) — collapse runs to donor level before statistical testing to avoid pseudoreplication. Pair with `gse261700-human-thymic-mimetic-mtec-rnaseq` for mimetic mTEC coverage.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA525590&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "gse163577-yang-2022-vine-seq-human-bbb-vascular",
     "name": "VINE-seq Adult Human Brain Vasculature, Endothelial & Pericyte Single-Nucleus Atlas (Yang et al. 2022 / GSE163577)",
     "category": "healthy-baseline",
@@ -18208,6 +18324,174 @@
       2
     ],
     "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&term=GSE201654[Accession]+OR+GSE168243[Accession]&retmode=json",
+    "commercial_use": null
+  },
+  {
+    "id": "gse233478-human-hspc-developmental-rnaseq",
+    "name": "Human CD34+/HSPC & Adult Bone Marrow Sorted Progenitor RNA-seq Atlas (Aguade-Gorgorio et al. 2024, Nature)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Deep paired-end bulk RNA-seq atlas of FACS-sorted healthy human hematopoietic stem and progenitor cell (HSPC) populations spanning embryonic emergence to adult bone marrow (n=106 unique samples, 402 public paired-end ENA runs; Aguade-Gorgorio et al., Nature 2024). Includes 25 unique sorted adult bone marrow (`ABM01`, `ABM02`, `ABM04`; 134 paired-end runs) HSPC subsets (HSC, LMPP, CMP, GMP, MEP, CLP1, CLP2, CDP, MoP) alongside cord blood (CB), fetal liver (FL), placenta (FPL), AGM, and yolk sac (YS).",
+    "scale": "106 sorted HSPC samples (402 paired-end ENA runs; 25 adult BM samples / 134 runs from 3 donors)",
+    "modalities": [
+      "bulk-rna-seq",
+      "splicing"
+    ],
+    "formats": [
+      "csv",
+      "gzip",
+      "fastq",
+      "sra"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233478",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE233nnn/GSE233478/suppl/GSE233478_FPKM_table.csv.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA976325&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE233478",
+      "PRJNA976325"
+    ],
+    "provenance": {
+      "maintainer": "Hanna Mikkola Lab (UCLA) via NCBI GEO / ENA",
+      "key_refs": [
+        "10.1038/s41586-024-07478-x",
+        "PMID:38839950"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2024-04-24",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Closes GTEx v8's missing primary adult bone marrow CD34+/HSPC blind spot for Planet X G28 cryptic-splice/dark-target hematologic toxicity auditing and HPA myelosuppression risk checks (EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC). Fetal/embryonic arms also flag oncofetal reactivation."
+    },
+    "agent_access": "All endpoints verified HTTP 200 (2026-12-28): GEO processed FPKM matrix (`GSE233478_FPKM_table.csv.gz`) plus direct unauthenticated paired-end FASTQ downloads via ENA portal API (PRJNA976325, 402 runs). Filter `sample_title` prefix `ABM*` to isolate healthy adult bone marrow progenitors (134 runs / 25 sorted populations across 3 donors) from fetal/cord-blood subsets.",
+    "caveats": "GEO/ENA deposit carries no machine-readable SPDX dataset license (marked `unknown` conservatively). Multiple technical runs per sorted sample (402 runs / 106 samples) and only 3 adult bone marrow donors (`ABM01`, `ABM02`, `ABM04`) — collapse runs by donor/compartment before inference and keep adult BM strictly separated from fetal (`FL`/`AGM`/`YS`/`FPL`) and cord-blood (`CB`) arms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA976325&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "gse261700-human-thymic-mimetic-mtec-rnaseq",
+    "name": "Human Thymic Mimetic mTEC Bulk RNA-seq (Huisman et al. 2025, Immunity / GSE261700)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Paired-end bulk RNA-seq of FACS-purified human pediatric thymic epithelial cell compartments across 5 donors (n=11 samples/runs: `mTEChi` from Donors A–E, plus `DP.mTEClo` and `DN.mTEClo` mimetic-enriched subsets from Donors A, B, and E; Huisman et al., Immunity 2025). Captures central-tolerance transcription including neuroendocrine and muscle mimetic mTEC programs absent from GTEx v8.",
+    "scale": "11 paired-end bulk RNA-seq samples across 5 human donors (mTEChi, DP/DN mTEClo)",
+    "modalities": [
+      "bulk-rna-seq",
+      "splicing"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "fastq",
+      "sra"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261700",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261700/suppl/GSE261700_Genes_count_table.tsv.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA1088446&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE261700",
+      "PRJNA1088446",
+      "GSE201719"
+    ],
+    "provenance": {
+      "maintainer": "Benoist / Mathis Lab (Harvard Medical School) via NCBI GEO / ENA",
+      "key_refs": [
+        "10.1016/j.immuni.2024.11.025",
+        "PMID:39731911",
+        "10.1038/s41467-022-31750-1",
+        "PMID:35918316"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2024-12-13",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Directly audits human thymic mimetic-cell transcription (including neuroendocrine-like mTECs) for Planet X G28 dark-target and EP-001-HUMAN-SCLC lineage-mimicry/tolerance safety checks where bulk GTEx v8 lacks thymus entirely."
+    },
+    "agent_access": "All endpoints verified HTTP 200 (2026-12-28): GEO processed gene counts (`GSE261700_Genes_count_table.tsv.gz`) and unauthenticated ENA paired-end FASTQ API for PRJNA1088446 (11 runs). Companion independent immature/mature human mTEC cohort GSE201719 (Carter et al., Nat Commun 2022, n=6 paired runs, PRJNA832751, `GSE201719_rnaseq_abundance_diffexp.csv.gz`) also verified HTTP 200.",
+    "caveats": "No machine-readable SPDX dataset license verified on GEO/ENA (marked `unknown` conservatively). Pediatric thymus donors — adult thymic involution may alter peripheral tolerance dynamics. Companion scRNA-seq is in GSE262749 (separate accession).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA1088446&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "gse95132-human-colon-crypt-rnaseq",
+    "name": "Human Normal Colon Crypt, Aberrant Crypt Foci & CRC Coding/Noncoding RNA-seq (Hanley et al. 2017, Oncogene)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Coding and noncoding RNA-seq profiling primary human colonic crypts and matched lesions (n=31 samples/runs, PRJNA376161; Hanley et al., Oncogene 2017): 5 matching normal colon crypts from healthy individuals, 10 adjacent normal colon mucosa, 6 KRAS-mutated aberrant crypt foci (ACF), and 10 KRAS-mutated colorectal tumors. Directly samples normal colon crypt epithelium rather than bulk whole-wall mucosa.",
+    "scale": "31 single-end RNA-seq samples (5 healthy normal crypts, 10 adjacent normal, 6 ACF, 10 CRC)",
+    "modalities": [
+      "bulk-rna-seq",
+      "splicing"
+    ],
+    "formats": [
+      "txt",
+      "gzip",
+      "fastq",
+      "sra"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95132",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95132/suppl/GSE95132_RNAseq_read_counts.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA376161&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE95132",
+      "PRJNA376161"
+    ],
+    "provenance": {
+      "maintainer": "Daniel W. Rosenberg Lab (UConn Health) via NCBI GEO / ENA",
+      "key_refs": [
+        "10.1038/onc.2017.130",
+        "PMID:28459462"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2018-01-23",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Closes GTEx v8's whole-mucosa dilution of colonic crypt stem/progenitor compartments for EP-003-HUMAN-MSS-CRC GI-toxicity vetting and Planet X G28 cryptic-junction subtraction. Includes both healthy-donor normal crypts and pre-malignant ACF alongside matched CRC."
+    },
+    "agent_access": "All endpoints verified HTTP 200 (2026-12-28): GEO raw read counts matrix (`GSE95132_RNAseq_read_counts.txt.gz`) and unauthenticated single-end FASTQ retrieval via ENA portal API (PRJNA376161, 31 runs). Filter `sample_title` to isolate healthy-donor normal crypts (n=5) from tumor-adjacent normal mucosa (n=10), ACF (n=6), and CRC (n=10).",
+    "caveats": "GEO/ENA deposit carries no machine-readable SPDX dataset license (marked `unknown` conservatively). Single-end sequencing (less splice-junction phasing power than long paired-end reads) and small healthy-donor crypt subset (n=5) — complement with paired-end normal colon crypt organoid controls (e.g., GSE150027, 34 CTL runs; GSE230067, 15 normal organoid stem-cell runs) when junction power is limiting.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA376161&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv",
     "commercial_use": null
   },
   {
@@ -28545,6 +28829,7 @@
     ],
     "landing_url": "https://gwips.ucc.ie/",
     "download_url": "https://gwips.ucc.ie/downloads/index.html",
+    "api": "https://gwips.ucc.ie/downloads/getGroup.php?p1=hg38&p2=",
     "license": "unknown",
     "license_url": "https://gwips.ucc.ie/",
     "access": "open",
@@ -28555,7 +28840,8 @@
         "10.1093/nar/gkt1035",
         "PMID:28977460",
         "PMID:24185699"
-      ]
+      ],
+      "verified_on": "2026-12-28"
     },
     "last_updated": "2025",
     "relevance": {
@@ -28565,14 +28851,14 @@
       ],
       "why": "Supplies direct nucleotide-resolution ribosome footprinting (`bigWig`) ground truth for Planet X G28 (proving active 3-nt periodic translation of driver-trapped uORFs, altORFs, frameshifts, and TE-chimeric transcripts while vetoing cryptic translation present in normal human primary cells and Spec 0034 v12.0 Wall 15 normal barrier-organ translation audits)."
     },
-    "agent_access": "Direct unauthenticated HTTPS bulk download of per-study and global aggregated human `hg38` elongating/initiating Ribo-seq `bigWig` tracks via `https://gwips.ucc.ie/downloads/index.html` (live HTTP 200; preferred over `rpfdb.org`, which is DNS-unreachable as of Dec 2026).",
-    "caveats": "GWIPS-viz posts no machine-readable SPDX dataset redistribution license on its downloads page (marked `unknown` conservatively; NAR papers are open access). Many Ribo-seq tracks derive from immortalized cell lines (HEK293, HeLa, K562, HCT116) alongside primary human tissues — stratify malignant vs non-malignant biosamples strictly and keep `hg38` vs legacy `hg19` tracks separated.",
+    "agent_access": "Direct unauthenticated HTTPS bigWig downloads via `https://gwips.ucc.ie/downloads/download.php?tableName=<TABLE>&assemblyName=hg38` after enumerating tracks via `getGroup.php?p1=hg38&p2=`, `getTrack.php?p1=<GROUP>&p2=hg38`, and `getTable.php?p1=<TRACK>&p2=hg38` (preferred over `rpfdb.org`, DNS-unreachable Dec 2026). Verified live HTTP 200 with valid bigWig magic (`0x888FFC26`, 2026-12-28): `Fijalkowska17_control_HCT116_cells_lactimidomycin_RiboProInit` (27,217,622 B), `Ji15_ERSrcTAM00hr_harr_RiboProInit` (1,446,148 B), `Haas20_RPF_control_RiboProElong` (24,271,245 B), `Chen20_Cardiomyocyte_harr_RiboProInit` (14,980,035 B), `Chen20_iPSC_harr_RiboProInit` (31,887,159 B), `Reid15_lympho_directExtract_RiboProElong` (17,631,015 B), and `Tirosh15_footprints_uninfected_fibroblasts_ribopro` (17,984,725 B). **IMPORTANT:** `download.php` ignores HTTP `Range` headers (returns full `HTTP 200` with no `Accept-Ranges`/`Content-Range`), so fetch full tracks to disk once rather than issuing remote byte-range bigWig reads.",
+    "caveats": "GWIPS-viz posts no machine-readable SPDX dataset redistribution license on its downloads page (marked `unknown` conservatively; NAR papers are open access). Many Ribo-seq tracks derive from immortalized cell lines (HEK293, HeLa, K562, HCT116) alongside non-transformed/primary human cells (e.g., `Reid15` lymphocytes, `Tirosh15` fibroblasts, `Chen20` cardiomyocytes/iPSCs, `Ji15` BJ/MCF10A, `Haas20` hTERT-RPE-1) — stratify malignant vs non-malignant biosamples strictly and keep `hg38` vs legacy `hg19` tracks separated.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
       0
     ],
-    "ingest_endpoint": "https://gwips.ucc.ie/downloads/index.html",
+    "ingest_endpoint": "https://gwips.ucc.ie/downloads/getGroup.php?p1=hg38&p2=",
     "commercial_use": null
   },
   {
@@ -30392,7 +30678,7 @@
       ],
       "why": "Expands human non-canonical dark-ORF and stress-uORF reference coverage beyond static nuORFdb for Planet X G28 dark-genome subtraction and Spec 0034 Phase IV (v12.0) Wall 15 normal barrier-organ uORF/altORF mimicry auditing."
     },
-    "agent_access": "Web portal at openprot.org provides per-species FASTA, TSV, and BED libraries; during the Dec 2026 OpenProt 3.0 portal rollout, interactive search/download endpoints intermittently display a maintenance banner — fall back to versioned OpenProt FASTA mirrors or direct 3-frame GRCh38 enumeration in `engine.planet_x.dark_genome` when automated bulk pulls are needed.",
+    "agent_access": "Web portal at openprot.org provides per-species FASTA, TSV, and BED libraries; live check 2026-12-28 confirms `https://www.openprot.org/` 301-redirects to `https://openprot.org/` (HTTP 200, GitHub Pages client-side SPA pointing at `openprot_api_host = \"https://api.openprot.org\"`), while `https://api.openprot.org/` fails to connect / times out on port 443. Treat as SPA-only / API-unreachable for automated pulls until `api.openprot.org` recovers; fall back to direct 3-frame GRCh38 enumeration in `engine.planet_x.dark_genome` or verified `gwips-viz-ribosome-profiling` bigWig tracks.",
     "caveats": "No machine-readable SPDX license string verified on openprot.org (marked unknown conservatively). Under Planet X Spec 0035/0038 anti-self-fooling rules, never present static OpenProt lookup hits as novel target discoveries — use strictly as a prior-art and normal-translation subtraction catalog alongside raw tumor/normal MS/MS and Ribo-seq evidence.",
     "agent_automatable": false,
     "open_access": true,

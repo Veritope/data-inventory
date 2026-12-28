@@ -8806,3 +8806,66 @@
   caveats: Model samples are not independent patient tumors or healthy human tissues. Potential mouse
     host contribution and short reads limit assignments. One 50-base read cannot phase both short CD47
     exons. Dataset redistribution and commercial terms are unverified.
+
+- id: depmap-24q4-sclc-segmented-cna
+  name: DepMap 24Q4 Public — Pinned Segmented & Absolute Copy-Number Profiles (80 Human SCLC Cell Lines)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Version-pinned Broad DepMap 24Q4 Public Figshare release (DOI 10.25452/figshare.plus.27993248.v1)
+    providing hg38 WES/WGS segmented relative (`OmicsCNSegmentsProfile.csv`) and absolute
+    (`OmicsAbsoluteCNSegmentsProfile.csv`) copy-number profiles across 2,828 omics profiles, joined to
+    cell-line lineage via `OmicsProfiles.csv` and `Model.csv`. Contains 81 strict `OncotreeCode == SCLC`
+    models, of which 80 carry segmented copy-number profiles (79 WES + 57 WGS; 136 profiles covering
+    `chr17`), directly enabling arm-level CNA calling (e.g., `chr17p`, `chr3p`, `chr13q`) that is absent
+    from cBioPortal `sclc_ucologne_2015` and `sclc_uc_2024`.'
+  scale: '2,828 CN segment profiles; 80/81 strict OncotreeCode==SCLC models (79 WES, 57 WGS; 136 chr17 profiles); ~75 MB segmented CN CSVs'
+  size_bytes: 75003552
+  modalities:
+  - copy-number
+  - wxs
+  - wgs
+  formats:
+  - csv
+  - json
+  - api
+  landing_url: https://plus.figshare.com/articles/dataset/DepMap_24Q4_Public/27993248
+  download_url: https://ndownloader.figshare.com/files/51065333
+  api: https://api.figshare.com/v2/articles/27993248
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.25452/figshare.plus.27993248.v1
+  provenance:
+    maintainer: Broad Institute (DepMap Consortium) via Figshare+
+    key_refs:
+    - 10.25452/figshare.plus.27993248.v1
+    - 10.1038/s41586-019-1186-3
+    - PMID:26168399
+    verified_on: '2026-12-28'
+  last_updated: '2024-12-10'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Closes the EP-001-HUMAN-SCLC arm-level and segmented CNA gap left by cBioPortal `sclc_ucologne_2015`
+      and `sclc_uc_2024` (both return `CNA=[]` via REST API) and `asclc_msk_2024` (gene-level discrete only,
+      n=31). Enables reproducible hg38 `chr17p`/`chr3p`/`chr13q` dosage, hemizygous-loss, and CYCLOPS
+      collateral-vulnerability benchmarking across 80 SCLC cell lines.'
+  agent_access: 'Fetch release metadata with GET (not HEAD; returns 400) from
+    `https://api.figshare.com/v2/articles/27993248` (HTTP 200 JSON, 2026-12-28). Direct GET/Range downloads
+    via `ndownloader.figshare.com` 302-redirect to presigned S3 (`X-Amz-Expires=10`, retry on transient
+    403; HTTP 206 verified): `OmicsCNSegmentsProfile.csv` (file 51065333, 41,098,979 B),
+    `OmicsAbsoluteCNSegmentsProfile.csv` (file 51065321, 33,904,573 B), `Model.csv` (file 51065297,
+    645,696 B), and `OmicsProfiles.csv` (file 51065723, 254,733 B). Join `ProfileID` -> `ModelID` via
+    `OmicsProfiles.csv` and filter `OncotreeCode == "SCLC"` in `Model.csv` (avoid substring matching
+    "small cell lung" which catches NSCLC).'
+  caveats: 'Figshare+ metadata declares `CC BY 4.0` (commercial_use=true); also review DepMap portal
+    attribution terms (`depmap.org/portal/terms/`). Cell-line models lack TME and matched germline
+    context; overlaps with `depmap-ccle` (this entry pins release `24Q4` Figshare v1 specifically for
+    reproducible segmented CNA). `plus.figshare.com` HTML landing page may return HTTP 202 bot challenge;
+    use `api.figshare.com` and `ndownloader.figshare.com` directly. Companion check (2026-12-28): primary
+    patient SCLC cohort George et al. 2015 (`nature14664`, `PMC4861069`) supplements are NOT open/automatable
+    (`nature.com` / `static-content.springer.com` / `media.springernature.com` returned HTTP 503; EuropePMC
+    reports `PMC4861069 is not open access one`).'

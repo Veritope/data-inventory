@@ -2536,3 +2536,212 @@
     counts differ from its caption. Report the parsing rule. Absence
     cannot exclude rare transcription in normal cells or HLA display.
     This source covers published supplements only.
+
+- id: gse127825-gse127826-human-mtec-rnaseq
+  name: Human Medullary Thymic Epithelial Cell (mTEC/TEC) Paired-End RNA-seq Reference (Laumont 2018 & Larouche 2020)
+  category: healthy-baseline
+  species:
+  - human
+  description: 'Primary human sorted medullary thymic epithelial cell (mTEC) and thymic epithelial cell
+    (TEC) deep paired-end bulk RNA-seq cohorts deposited across GSE127825 (6 biological samples; 24 ENA
+    paired-end runs, PRJNA525590; Laumont et al., Sci Transl Med 2018) and GSE127826 (2 deep-sequenced
+    mTEC samples S15 and S16; 8 ENA paired-end runs, PRJNA525591; Larouche et al., Genome Med 2020).
+    Serves as the benchmark central-tolerance transcriptome reference for auditing ectopic gene and
+    endogenous retroelement (ERE) expression.'
+  scale: '8 human mTEC/TEC samples (32 public paired-end ENA runs across PRJNA525590 & PRJNA525591)'
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  - non-canonical-orf
+  formats:
+  - fastq
+  - sra
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE127825
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127825/suppl/GSE127825_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA525590&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE127825
+  - GSE127826
+  - PRJNA525590
+  - PRJNA525591
+  provenance:
+    maintainer: Claude Perreault Lab (IRIC, Universite de Montreal) via NCBI GEO / ENA
+    key_refs:
+    - 10.1126/scitranslmed.aau5516
+    - 10.1186/s13073-020-00740-7
+    - PMID:30518613
+    - PMID:32345368
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Closes GTEx v8''s missing thymus/mTEC blind spot for Planet X G28 dark-target and cryptic-splice
+      audits (EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC). Direct paired-end junction and k-mer/ERE
+      quantification against sorted human mTECs screens out central-tolerance-expressed self-antigens.'
+  agent_access: 'All endpoints verified HTTP 200 (2026-12-28): GEO series GSE127825 (landing/matrix/suppl
+    `GSE127825_RAW.tar`) and companion GSE127826 (`https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127826/suppl/GSE127826_RAW.tar`);
+    direct unauthenticated paired-end FASTQ retrieval via ENA portal API for PRJNA525590 (24 runs) and
+    PRJNA525591 (8 runs, `https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA525591&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv`).'
+  caveats: 'GEO/ENA deposits carry no machine-readable SPDX dataset license (marked `unknown` conservatively).
+    Small donor count (multiple technical/lane runs per donor, e.g., S5/S15/S16) — collapse runs to donor
+    level before statistical testing to avoid pseudoreplication. Pair with `gse261700-human-thymic-mimetic-mtec-rnaseq`
+    for mimetic mTEC coverage.'
+
+- id: gse261700-human-thymic-mimetic-mtec-rnaseq
+  name: Human Thymic Mimetic mTEC Bulk RNA-seq (Huisman et al. 2025, Immunity / GSE261700)
+  category: healthy-baseline
+  species:
+  - human
+  description: 'Paired-end bulk RNA-seq of FACS-purified human pediatric thymic epithelial cell
+    compartments across 5 donors (n=11 samples/runs: `mTEChi` from Donors A–E, plus `DP.mTEClo` and
+    `DN.mTEClo` mimetic-enriched subsets from Donors A, B, and E; Huisman et al., Immunity 2025). Captures
+    central-tolerance transcription including neuroendocrine and muscle mimetic mTEC programs absent from
+    GTEx v8.'
+  scale: '11 paired-end bulk RNA-seq samples across 5 human donors (mTEChi, DP/DN mTEClo)'
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261700
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261700/suppl/GSE261700_Genes_count_table.tsv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA1088446&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE261700
+  - PRJNA1088446
+  - GSE201719
+  provenance:
+    maintainer: Benoist / Mathis Lab (Harvard Medical School) via NCBI GEO / ENA
+    key_refs:
+    - 10.1016/j.immuni.2024.11.025
+    - PMID:39731911
+    - 10.1038/s41467-022-31750-1
+    - PMID:35918316
+    verified_on: '2026-12-28'
+  last_updated: '2024-12-13'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Directly audits human thymic mimetic-cell transcription (including neuroendocrine-like mTECs)
+      for Planet X G28 dark-target and EP-001-HUMAN-SCLC lineage-mimicry/tolerance safety checks where
+      bulk GTEx v8 lacks thymus entirely.'
+  agent_access: 'All endpoints verified HTTP 200 (2026-12-28): GEO processed gene counts
+    (`GSE261700_Genes_count_table.tsv.gz`) and unauthenticated ENA paired-end FASTQ API for PRJNA1088446
+    (11 runs). Companion independent immature/mature human mTEC cohort GSE201719 (Carter et al., Nat
+    Commun 2022, n=6 paired runs, PRJNA832751, `GSE201719_rnaseq_abundance_diffexp.csv.gz`) also
+    verified HTTP 200.'
+  caveats: 'No machine-readable SPDX dataset license verified on GEO/ENA (marked `unknown` conservatively).
+    Pediatric thymus donors — adult thymic involution may alter peripheral tolerance dynamics. Companion
+    scRNA-seq is in GSE262749 (separate accession).'
+
+- id: gse233478-human-hspc-developmental-rnaseq
+  name: Human CD34+/HSPC & Adult Bone Marrow Sorted Progenitor RNA-seq Atlas (Aguade-Gorgorio et al. 2024, Nature)
+  category: healthy-baseline
+  species:
+  - human
+  description: 'Deep paired-end bulk RNA-seq atlas of FACS-sorted healthy human hematopoietic stem and
+    progenitor cell (HSPC) populations spanning embryonic emergence to adult bone marrow (n=106 unique
+    samples, 402 public paired-end ENA runs; Aguade-Gorgorio et al., Nature 2024). Includes 25 unique
+    sorted adult bone marrow (`ABM01`, `ABM02`, `ABM04`; 134 paired-end runs) HSPC subsets (HSC, LMPP,
+    CMP, GMP, MEP, CLP1, CLP2, CDP, MoP) alongside cord blood (CB), fetal liver (FL), placenta (FPL),
+    AGM, and yolk sac (YS).'
+  scale: '106 sorted HSPC samples (402 paired-end ENA runs; 25 adult BM samples / 134 runs from 3 donors)'
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - csv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233478
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE233nnn/GSE233478/suppl/GSE233478_FPKM_table.csv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA976325&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE233478
+  - PRJNA976325
+  provenance:
+    maintainer: Hanna Mikkola Lab (UCLA) via NCBI GEO / ENA
+    key_refs:
+    - 10.1038/s41586-024-07478-x
+    - PMID:38839950
+    verified_on: '2026-12-28'
+  last_updated: '2024-04-24'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Closes GTEx v8''s missing primary adult bone marrow CD34+/HSPC blind spot for Planet X G28
+      cryptic-splice/dark-target hematologic toxicity auditing and HPA myelosuppression risk checks
+      (EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC). Fetal/embryonic arms also flag oncofetal reactivation.'
+  agent_access: 'All endpoints verified HTTP 200 (2026-12-28): GEO processed FPKM matrix
+    (`GSE233478_FPKM_table.csv.gz`) plus direct unauthenticated paired-end FASTQ downloads via ENA portal
+    API (PRJNA976325, 402 runs). Filter `sample_title` prefix `ABM*` to isolate healthy adult bone marrow
+    progenitors (134 runs / 25 sorted populations across 3 donors) from fetal/cord-blood subsets.'
+  caveats: 'GEO/ENA deposit carries no machine-readable SPDX dataset license (marked `unknown`
+    conservatively). Multiple technical runs per sorted sample (402 runs / 106 samples) and only 3 adult
+    bone marrow donors (`ABM01`, `ABM02`, `ABM04`) — collapse runs by donor/compartment before inference
+    and keep adult BM strictly separated from fetal (`FL`/`AGM`/`YS`/`FPL`) and cord-blood (`CB`) arms.'
+
+- id: gse95132-human-colon-crypt-rnaseq
+  name: Human Normal Colon Crypt, Aberrant Crypt Foci & CRC Coding/Noncoding RNA-seq (Hanley et al. 2017, Oncogene)
+  category: healthy-baseline
+  species:
+  - human
+  description: 'Coding and noncoding RNA-seq profiling primary human colonic crypts and matched lesions
+    (n=31 samples/runs, PRJNA376161; Hanley et al., Oncogene 2017): 5 matching normal colon crypts from
+    healthy individuals, 10 adjacent normal colon mucosa, 6 KRAS-mutated aberrant crypt foci (ACF), and
+    10 KRAS-mutated colorectal tumors. Directly samples normal colon crypt epithelium rather than bulk
+    whole-wall mucosa.'
+  scale: '31 single-end RNA-seq samples (5 healthy normal crypts, 10 adjacent normal, 6 ACF, 10 CRC)'
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - txt
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95132
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95132/suppl/GSE95132_RNAseq_read_counts.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA376161&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE95132
+  - PRJNA376161
+  provenance:
+    maintainer: Daniel W. Rosenberg Lab (UConn Health) via NCBI GEO / ENA
+    key_refs:
+    - 10.1038/onc.2017.130
+    - PMID:28459462
+    verified_on: '2026-12-28'
+  last_updated: '2018-01-23'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Closes GTEx v8''s whole-mucosa dilution of colonic crypt stem/progenitor compartments for
+      EP-003-HUMAN-MSS-CRC GI-toxicity vetting and Planet X G28 cryptic-junction subtraction. Includes
+      both healthy-donor normal crypts and pre-malignant ACF alongside matched CRC.'
+  agent_access: 'All endpoints verified HTTP 200 (2026-12-28): GEO raw read counts matrix
+    (`GSE95132_RNAseq_read_counts.txt.gz`) and unauthenticated single-end FASTQ retrieval via ENA portal
+    API (PRJNA376161, 31 runs). Filter `sample_title` to isolate healthy-donor normal crypts (n=5) from
+    tumor-adjacent normal mucosa (n=10), ACF (n=6), and CRC (n=10).'
+  caveats: 'GEO/ENA deposit carries no machine-readable SPDX dataset license (marked `unknown`
+    conservatively). Single-end sequencing (less splice-junction phasing power than long paired-end reads)
+    and small healthy-donor crypt subset (n=5) — complement with paired-end normal colon crypt organoid
+    controls (e.g., GSE150027, 34 CTL runs; GSE230067, 15 normal organoid stem-cell runs) when junction
+    power is limiting.'

@@ -4169,10 +4169,12 @@
     why: 'Expands human non-canonical dark-ORF and stress-uORF reference coverage beyond static nuORFdb
       for Planet X G28 dark-genome subtraction and Spec 0034 Phase IV (v12.0) Wall 15 normal barrier-organ
       uORF/altORF mimicry auditing.'
-  agent_access: 'Web portal at openprot.org provides per-species FASTA, TSV, and BED libraries; during
-    the Dec 2026 OpenProt 3.0 portal rollout, interactive search/download endpoints intermittently display
-    a maintenance banner — fall back to versioned OpenProt FASTA mirrors or direct 3-frame GRCh38
-    enumeration in `engine.planet_x.dark_genome` when automated bulk pulls are needed.'
+  agent_access: 'Web portal at openprot.org provides per-species FASTA, TSV, and BED libraries; live check
+    2026-12-28 confirms `https://www.openprot.org/` 301-redirects to `https://openprot.org/` (HTTP 200,
+    GitHub Pages client-side SPA pointing at `openprot_api_host = "https://api.openprot.org"`), while
+    `https://api.openprot.org/` fails to connect / times out on port 443. Treat as SPA-only / API-unreachable
+    for automated pulls until `api.openprot.org` recovers; fall back to direct 3-frame GRCh38 enumeration
+    in `engine.planet_x.dark_genome` or verified `gwips-viz-ribosome-profiling` bigWig tracks.'
   caveats: 'No machine-readable SPDX license string verified on openprot.org (marked unknown conservatively).
     Under Planet X Spec 0035/0038 anti-self-fooling rules, never present static OpenProt lookup hits as
     novel target discoveries — use strictly as a prior-art and normal-translation subtraction catalog
@@ -4254,6 +4256,7 @@
   - bedgraph
   landing_url: https://gwips.ucc.ie/
   download_url: https://gwips.ucc.ie/downloads/index.html
+  api: https://gwips.ucc.ie/downloads/getGroup.php?p1=hg38&p2=
   license: unknown
   license_url: https://gwips.ucc.ie/
   access: open
@@ -4264,6 +4267,7 @@
     - 10.1093/nar/gkt1035
     - PMID:28977460
     - PMID:24185699
+    verified_on: '2026-12-28'
   last_updated: '2025'
   relevance:
     programs:
@@ -4273,13 +4277,27 @@
       G28 (proving active 3-nt periodic translation of driver-trapped uORFs, altORFs, frameshifts, and
       TE-chimeric transcripts while vetoing cryptic translation present in normal human primary cells and
       Spec 0034 v12.0 Wall 15 normal barrier-organ translation audits).'
-  agent_access: 'Direct unauthenticated HTTPS bulk download of per-study and global aggregated human `hg38`
-    elongating/initiating Ribo-seq `bigWig` tracks via `https://gwips.ucc.ie/downloads/index.html`
-    (live HTTP 200; preferred over `rpfdb.org`, which is DNS-unreachable as of Dec 2026).'
+  agent_access: 'Direct unauthenticated HTTPS bigWig downloads via
+    `https://gwips.ucc.ie/downloads/download.php?tableName=<TABLE>&assemblyName=hg38` after enumerating
+    tracks via `getGroup.php?p1=hg38&p2=`, `getTrack.php?p1=<GROUP>&p2=hg38`, and
+    `getTable.php?p1=<TRACK>&p2=hg38` (preferred over `rpfdb.org`, DNS-unreachable Dec 2026). Verified live
+    HTTP 200 with valid bigWig magic (`0x888FFC26`, 2026-12-28):
+    `Fijalkowska17_control_HCT116_cells_lactimidomycin_RiboProInit` (27,217,622 B),
+    `Ji15_ERSrcTAM00hr_harr_RiboProInit` (1,446,148 B),
+    `Haas20_RPF_control_RiboProElong` (24,271,245 B),
+    `Chen20_Cardiomyocyte_harr_RiboProInit` (14,980,035 B),
+    `Chen20_iPSC_harr_RiboProInit` (31,887,159 B),
+    `Reid15_lympho_directExtract_RiboProElong` (17,631,015 B), and
+    `Tirosh15_footprints_uninfected_fibroblasts_ribopro` (17,984,725 B).
+    **IMPORTANT:** `download.php` ignores HTTP `Range` headers (returns full `HTTP 200` with no
+    `Accept-Ranges`/`Content-Range`), so fetch full tracks to disk once rather than issuing remote byte-range
+    bigWig reads.'
   caveats: 'GWIPS-viz posts no machine-readable SPDX dataset redistribution license on its downloads page
     (marked `unknown` conservatively; NAR papers are open access). Many Ribo-seq tracks derive from
-    immortalized cell lines (HEK293, HeLa, K562, HCT116) alongside primary human tissues — stratify
-    malignant vs non-malignant biosamples strictly and keep `hg38` vs legacy `hg19` tracks separated.'
+    immortalized cell lines (HEK293, HeLa, K562, HCT116) alongside non-transformed/primary human cells
+    (e.g., `Reid15` lymphocytes, `Tirosh15` fibroblasts, `Chen20` cardiomyocytes/iPSCs, `Ji15` BJ/MCF10A,
+    `Haas20` hTERT-RPE-1) — stratify malignant vs non-malignant biosamples strictly and keep `hg38` vs
+    legacy `hg19` tracks separated.'
 
 - id: nih-metabolomics-workbench
   name: NIH Metabolomics Workbench / National Metabolomics Data Repository (NMDR & RefMet)
