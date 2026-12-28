@@ -94,6 +94,22 @@ python3 "$tools/atlas/model_link.py" "$work/rna_cell_lines.tsv.zip" "$work/model
 cmp "$work/model-links.tsv" "$tools/../hpa-model-links.tsv"
 ```
 
+### NCI, GEO and model identity
+
+Review [the source terms and filtering discrepancy](../TABLES.md#nci-lung-cancer-panel) first. Use the model registry from the DepMap step above. The NCI audit needs a private local cache with about 665 MB of input files. The optional fetch includes older editions used to verify historical labels. The archive reader never extracts provider paths.
+
+~~~bash
+python3 "$tools/nci/acquire.py" "$work/nci-raw" --fetch
+python3 "$tools/nci/acquire.py" "$work/nci-raw"
+python3 "$tools/nci/audit.py" "$work/nci-raw" "$work/nci-results" --registry "$work/models/model_registry.tsv"
+for table in response epic labels depmap matrices mirna
+do
+    cmp "$work/nci-results/nci-$table.tsv" "$tools/../nci-$table.tsv"
+done
+~~~
+
+The API hashes pin the actual Cellosaurus responses, including additional search results. If a later release changes a response, use a new review directory and check the new associations. Matching a molecular profile to a second copy of itself is a provenance check.
+
 ### PRISM response panels
 
 The Broad DepMap team, Steven Corsello, Mustafa Kocak and Todd Golub released [19Q4](https://doi.org/10.6084/m9.figshare.9393293.v4) and [20Q2](https://doi.org/10.6084/m9.figshare.20564034.v1) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [manifest](response/files.tsv) links the rights and files for each release. This derivative filters laboratory models, links DepMap labels, compares repeated measurements and preserves the published viability and curve values. The original matrices include failed identity checks and technical controls. Use the filtered panel and read [the exceptions](../TABLES.md) before comparison.

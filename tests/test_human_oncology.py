@@ -484,6 +484,69 @@ class HumanOncology(unittest.TestCase):
             self.assertEqual(int(r["curve_rows"]), sum(int(r[k]) for k in
                 ("missing_matrix_key", "excluded_str", "excluded_identity", "accepted_curves")))
 
+    def test_nci_panel_identity(self):
+        models = rows("nci-labels")
+        panel = {r["nci_label"]: r for r in models}
+        self.assertEqual((len(models), len(panel), len({r["cellosaurus"] for r in models})), (73, 73, 73))
+        lookups = rows("nci-cellosaurus")
+        self.assertEqual({r["nci_label"] for r in lookups}, set(panel))
+        self.assertEqual(len({r["url"] for r in lookups}), 73)
+        self.assertTrue(all(r["cellosaurus_version"] == "57.0" for r in lookups))
+        assayed = {n for n, r in panel.items() if r["has_response"] == "1"}
+        sclc = {n for n in assayed if panel[n]["panel"] == "Small Cell Lung Cancer"}
+        match = {n for n in sclc if panel[n]["ncit_disease"] == "Lung small cell carcinoma"}
+        self.assertEqual((len(assayed), len(sclc), len(match)), (70, 67, 59))
+        self.assertEqual({r["nci_label"] for r in rows("nci-response")}, assayed)
+        self.assertEqual([n for n, r in panel.items() if r["previous_panel"] != r["panel"]], ["LXFS 650L"])
+        self.assertEqual(panel["NCI-H1876"]["shared_origin_in_panel"], panel["NCI-H1882"]["cellosaurus"])
+        self.assertEqual(panel["NCI-H1882"]["shared_origin_in_panel"], panel["NCI-H1876"]["cellosaurus"])
+        self.assertEqual(sum(r["parent_in_panel"] == panel["NCI-H69"]["cellosaurus"] for r in models), 4)
+        links = rows("nci-depmap")
+        self.assertEqual(Counter(r["release"] for r in links), {"24Q2": 53, "24Q4": 54})
+        self.assertEqual(len({(r["release"], r["model_id"]) for r in links}), len(links))
+        for r in links:
+            self.assertEqual(r["cellosaurus"], panel[r["nci_label"]]["cellosaurus"])
+            self.assertIn(r["nci_label"], assayed)
+        agreed = {r["nci_label"] for r in links if r["nci_label"] in match
+                  and r["release"] == "24Q4" and r["model_cohort"] == "SCLC"}
+        self.assertEqual(len(agreed), 42)
+        self.assertEqual({n for n in agreed if panel[n]["epic_column"] == "0"}, {"COR L88"})
+
+    def test_nci_files_and_curves(self):
+        files = rows("nci-files")
+        self.assertEqual((len(files), len({r["sha256"] for r in files})), (17, 17))
+        self.assertEqual(sum(int(r["bytes"]) for r in files), 663194851)
+        self.assertTrue(all(urlsplit(r["url"]).hostname in {"sclccelllines.cancer.gov", "ftp.ncbi.nlm.nih.gov"}
+                            for r in files))
+        ep = {(r["catalog_id"], r["response_sha256"]) for r in rows("endpoint-checks")}
+        for k in {r["catalog_id"] for r in rows("datasets") if r["review_group"] == "NCI SCLC molecular panel"}:
+            current = [r for r in files if r["catalog_id"] == k and not r["source_role"].startswith("obsolete")]
+            self.assertEqual(sum(int(r["bytes"]) for r in current), INDEX[k]["size_bytes"])
+            self.assertEqual(INDEX[k]["download_url"], current[0]["url"])
+            self.assertIn((k, current[0]["sha256"]), ep)
+        profile = rows("nci-epic")
+        self.assertEqual((len(profile), len({r["nci_column"] for r in profile}),
+                          len({r["geo_column"] for r in profile})), (66, 66, 66))
+        self.assertEqual(sum(int(r["both_missing"]) for r in profile), 567)
+        self.assertEqual(sum(int(r["normalized_name_match"]) for r in profile), 62)
+        for r in profile:
+            self.assertEqual(int(r["matched_numeric"]) + int(r["both_missing"]), 866091)
+            self.assertEqual(int(r["shared_probes"]) + int(r["larger_only"]), 866091)
+        curves = rows("nci-response")
+        for r in curves:
+            n = int(r["experiments"])
+            self.assertEqual(n, sum(int(r[k]) for k in ("upper_bounds", "exact_calls", "lower_bounds")))
+            self.assertEqual(9*n, sum(int(r["replicate_" + k]) for k in ("zero", "one", "two", "three")))
+            self.assertLessEqual(int(r["changed_labels"]), int(r["unique_fits"]))
+        for field, count in (("experiments", 43304), ("assayed_pairs", 36789), ("multiple_experiments", 1932),
+                             ("unique_fits", 43056), ("changed_labels", 1114), ("exact_calls", 18732),
+                             ("lower_bounds", 24061), ("upper_bounds", 511), ("replicate_zero", 226),
+                             ("legacy_log_matches", 35912), ("legacy_linear_matches", 36485)):
+            self.assertEqual(sum(int(r[field]) for r in curves), count)
+        self.assertEqual(len(rows("nci-mirna")), 75)
+        for r in rows("nci-matrices"):
+            self.assertEqual(int(r["feature_count"]) * int(r["profile_count"]), int(r["matrix_entries"]))
+
     def test_model_releases(self):
         files = rows("model-files")
         metadata = {r["file_id"]: r for r in files}

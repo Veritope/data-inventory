@@ -40283,6 +40283,228 @@
     "commercial_use": null
   },
   {
+    "id": "nci-sclc-corrected-microrna",
+    "name": "NCI lung cancer cell lines, corrected NanoString microRNA expression",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The corrected long table contains 800 measured features across 75 cell-line and control labels. A companion batch-adjusted matrix covers 67 labels and a separate annotation file identifies the features.",
+    "scale": "60,000 measurements, 53,600 in the overlapping adjusted release",
+    "modalities": [
+      "mirna-expression",
+      "nanostring"
+    ],
+    "formats": [
+      "tsv",
+      "csv"
+    ],
+    "landing_url": "https://sclccelllines.cancer.gov/sclc/downloads.xhtml",
+    "download_url": "https://sclccelllines.cancer.gov/sclc/files/miRNAOnlyDESeqAdjustedCountLog2Plus1_March24_2015.FIXED_LINE_NAMES.tsv",
+    "size_bytes": 3166563,
+    "license": "unknown",
+    "license_url": "https://www.cancer.gov/policies/copyright-reuse",
+    "access": "open",
+    "accessions": [
+      "miRNAOnlyDESeqAdjustedCountLog2Plus1_March24_2015.FIXED_LINE_NAMES.tsv",
+      "SCLC miRNA expression adjusted for batch effects.csv",
+      "AnnotatedmiRNA_March24_2015.tsv"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute, Small Cell Lung Cancer Project",
+      "key_refs": [
+        "PMID:27247353",
+        "10.1093/jnci/djw122",
+        "PMID:33086069",
+        "10.1016/j.celrep.2020.108296"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition"
+      ],
+      "why": "Check the microRNA panel and its control labels against matched SCLC datasets before combining historical and current profiles."
+    },
+    "agent_access": "The download link selects the first current file. See collections/human-oncology/nci-files.tsv for all companion URLs, byte counts, SHA-256 digests and release roles. Stream any ZIP member in memory. Use the model registry before filtering by histology.",
+    "caveats": "NCI documents a historical label switch for SW-1271 and NCI-H2066. GSE73161 is related. The unadjusted and adjusted tables differ in the case of one feature label. Keep the raw names. The NCI text reuse policy does not establish separate terms for these research tables. Check before commercial use or redistribution.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://sclccelllines.cancer.gov/sclc/files/miRNAOnlyDESeqAdjustedCountLog2Plus1_March24_2015.FIXED_LINE_NAMES.tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "nci-sclc-corrected-transcript-clusters",
+    "name": "NCI lung cancer cell lines, corrected exon array transcript clusters",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The corrected Affymetrix table contains 18,690 transcript clusters and 76 profiles plus 12 annotation fields. The 67-column batch-adjusted table contains the same cluster IDs.",
+    "scale": "18,690 clusters, 76 profiles, 1,420,440 measurements before batch adjustment",
+    "modalities": [
+      "bulk-expression",
+      "microarray"
+    ],
+    "formats": [
+      "csv"
+    ],
+    "landing_url": "https://sclccelllines.cancer.gov/sclc/downloads.xhtml",
+    "download_url": "https://sclccelllines.cancer.gov/sclc/files/AromaTrExAnnotate_March24_2015.FIXED_LINE_NAMES.csv",
+    "size_bytes": 47761115,
+    "license": "unknown",
+    "license_url": "https://www.cancer.gov/policies/copyright-reuse",
+    "access": "open",
+    "accessions": [
+      "AromaTrExAnnotate_March24_2015.FIXED_LINE_NAMES.csv",
+      "SCLC transcript expression adjusted for batch effects.csv"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute, Small Cell Lung Cancer Project",
+      "key_refs": [
+        "PMID:27247353",
+        "10.1093/jnci/djw122",
+        "PMID:33086069",
+        "10.1016/j.celrep.2020.108296"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition"
+      ],
+      "why": "Separate transcript-cluster annotation, preparation and model identity when assessing expression differences in small cell lung cancer (SCLC)."
+    },
+    "agent_access": "The download link selects the first current file. See collections/human-oncology/nci-files.tsv for all companion URLs, byte counts, SHA-256 digests and release roles. Stream any ZIP member in memory. Use the model registry before filtering by histology.",
+    "caveats": "Use the fixed-name edition. Only two column labels differ from the obsolete transcript table. Its data values are unchanged. GSE73160 reports 284,258 different feature IDs. Use a platform annotation before comparing feature tables. The NCI text reuse policy does not establish separate terms for these research tables. Check before commercial use or redistribution.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://sclccelllines.cancer.gov/sclc/files/AromaTrExAnnotate_March24_2015.FIXED_LINE_NAMES.csv",
+    "commercial_use": null
+  },
+  {
+    "id": "nci-sclc-epic-probe-pair",
+    "name": "NCI SCLC methylation probe matrices with conflicting filtering labels",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Two EPIC archives cover the same 66 cell lines. The archive named after filtering contains 866,091 probe rows. The archive named prior to filtering contains 760,637. All 760,637 smaller-table probe IDs have matching value rows in the larger table.",
+    "scale": "866,091 and 760,637 probe rows, 66 profiles per matrix",
+    "modalities": [
+      "dna-methylation",
+      "microarray"
+    ],
+    "formats": [
+      "csv",
+      "zip"
+    ],
+    "landing_url": "https://sclccelllines.cancer.gov/sclc/downloads.xhtml",
+    "download_url": "https://sclccelllines.cancer.gov/sclc/files/SCLC%20methylation%20beta%20values%20of%20individual%20probes%20after%20QC%20and%20filtering%20out%20SNVs.csv.zip",
+    "size_bytes": 190317238,
+    "license": "unknown",
+    "license_url": "https://www.cancer.gov/policies/copyright-reuse",
+    "access": "open",
+    "accessions": [
+      "SCLC methylation beta values of individual probes after QC and filtering out SNVs.csv.zip",
+      "SCLC methylation beta values of individual probes after QC prior to filtering out SNVs.csv.zip"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute, Small Cell Lung Cancer Project",
+      "key_refs": [
+        "PMID:32586373",
+        "10.1186/s13148-020-00876-8",
+        "PMID:33086069",
+        "10.1016/j.celrep.2020.108296"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition"
+      ],
+      "why": "Check methylation panel identity and probe coverage in SCLC models. These archives overlap and cannot provide independent replication."
+    },
+    "agent_access": "The download link selects the first current file. See collections/human-oncology/nci-files.tsv for all companion URLs, byte counts, SHA-256 digests and release roles. Stream any ZIP member in memory. Use the model registry before filtering by histology.",
+    "caveats": "The row counts contradict the download-page descriptions. Filtering status needs confirmation. Both ZIPs include parent-directory components in the member name. Read members as streams without extracting paths. All 66 larger-table profiles match GSE145156 measurements. The NCI text reuse policy does not establish separate terms for these research tables. Check before commercial use or redistribution.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://sclccelllines.cancer.gov/sclc/files/SCLC%20methylation%20beta%20values%20of%20individual%20probes%20after%20QC%20and%20filtering%20out%20SNVs.csv.zip",
+    "commercial_use": null
+  },
+  {
+    "id": "nci-sclc-epic-regions",
+    "name": "NCI SCLC methylation summaries by annotated gene region",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The regional matrix reports average beta values for 66 model profiles. Its 108,795 distinct gene and region pairs include a probe-count field and 32 missing measurement entries.",
+    "scale": "108,795 regions by 66 profiles, 7,180,470 positions",
+    "modalities": [
+      "dna-methylation",
+      "microarray"
+    ],
+    "formats": [
+      "csv"
+    ],
+    "landing_url": "https://sclccelllines.cancer.gov/sclc/downloads.xhtml",
+    "download_url": "https://sclccelllines.cancer.gov/sclc/files/SCLC%20region%20methylation%20beta%20values.csv",
+    "size_bytes": 96055385,
+    "license": "unknown",
+    "license_url": "https://www.cancer.gov/policies/copyright-reuse",
+    "access": "open",
+    "accessions": [
+      "SCLC region methylation beta values.csv"
+    ],
+    "provenance": {
+      "maintainer": "National Cancer Institute, Small Cell Lung Cancer Project",
+      "key_refs": [
+        "PMID:32586373",
+        "10.1186/s13148-020-00876-8",
+        "PMID:33086069",
+        "10.1016/j.celrep.2020.108296"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "recognition"
+      ],
+      "why": "Compare the unit of measurement in gene-region and probe-level SCLC methylation studies without treating the two summaries as independent samples."
+    },
+    "agent_access": "The download link selects the first current file. See collections/human-oncology/nci-files.tsv for all companion URLs, byte counts, SHA-256 digests and release roles. Stream any ZIP member in memory. Use the model registry before filtering by histology.",
+    "caveats": "Regions and individual probe measurements represent the same study. Preserve both region and gene keys. Probe counts differ by region. Keep the unconfirmed filtering labels of the related probe files separate. The NCI text reuse policy does not establish separate terms for these research tables. Check before commercial use or redistribution.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://sclccelllines.cancer.gov/sclc/files/SCLC%20region%20methylation%20beta%20values.csv",
+    "commercial_use": null
+  },
+  {
     "id": "nci-tp53-r21-human-tumor-variants",
     "name": "NCI TP53 Database release 21 human tumor variants and study references",
     "category": "cancer-genomics",

@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 568 reviewed records include 567 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 572 reviewed records include 571 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -161,6 +161,16 @@ A numeric model MSI score alone cannot establish a clinical MSS diagnosis. Use [
 Among 57 SCLC lines in the HPA register, [Cellosaurus IDs](hpa-model-links.tsv) link 55 to DepMap 24Q4. Only 50 retain the same disease group, including 45 with a default RNA profile. Of 63 HPA colorectal lines, 58 match the colorectal group and 57 also have RNA. The current file contains 1,206 lines. The [method description](https://www.proteinatlas.org/humanproteome/cell+line/method) describes a smaller combined collection. Use the file-specific register for this comparison.
 
 Cite the relevant DepMap release, [Human Protein Atlas study](https://doi.org/10.1126/science.1260419), [cancer atlas study](https://doi.org/10.1126/science.aan2507) and the respective [file URLs and publications](hpa-files.tsv). These tables summarize source data and provide new comparisons. See [HPA terms](https://www.proteinatlas.org/about/licence) for third-party exceptions.
+
+## Are the SCLC model measurements independent?
+
+The [NCI Small Cell Lung Cancer Project](https://sclccelllines.cancer.gov/sclc/downloads.xhtml) publishes current and obsolete files side by side. Use the [manifest](nci-files.tsv) to identify the checked bytes. The project describes the current edition as December 2019. Its response archive is named 22 December 2021.
+
+* **Model identity.** Of 76 dictionary entries, 70 appear in the response table and 67 of those carry the NCI SCLC label. [Cellosaurus 57.0](nci-labels.tsv) lists lung small cell carcinoma for 59 of the 67. Of the 67, 51 have an RRID match in [DepMap 24Q4](nci-depmap.tsv), and 42 have matching SCLC labels across the three sources. This is a concordance screen. Check lineage and histology before use. NCI-H1876 and NCI-H1882 have the same origin, and COR L88 has no column in the NCI probe archives.
+* **Historical labels.** The fixed-name transcript table changes the SW 1271 and NCI-H2066 headers and preserves all 18,690 data rows. The [microRNA comparison](nci-mirna.tsv) finds 800 changed labels in each direction. For these two labels, GSE73161 values are closer to the obsolete NCI edition. The GEO matrix and its own annotation supplement agree in all 60,000 positions. Preserve the version of each file and avoid applying the correction a second time.
+* **Response limits.** Of [43,304 fitted curves](nci-response.tsv), 24,061 give a lower bound and 511 give an upper bound. There are 36,789 measured line–compound pairs, including 1,932 with repeat experiments. The NCI releases use different experiment IDs. Matching the compound and all six fit fields identifies 43,056 unique pairs of records. Of these, 557 changed labels in each direction between SW 1271 and NCI-H2066.
+* **Probe selection.** The archive linked as *after filtering* has 866,091 unique probes. The link labeled *prior to filtering* has 760,637. These are the reverse of the two counts stated on the NCI download page. The smaller file is an exact subset by probe key and value fields. Verify the intended filtering with the data provider before using that distinction. Read both ZIPs as streams. The member paths include parent-directory components.
+* **Replicated files.** All 66 larger-table NCI profiles match [GSE145156](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145156) on 57,161,439 numbers and 567 jointly missing entries. The [column comparison](nci-epic.tsv) identifies four matches with names that differ even after removing punctuation and ignoring letter case. These include DMS 273 versus DMS 237. Content agreement cannot authenticate the biological source.
 
 ## Can the two viability screens validate one another?
 
