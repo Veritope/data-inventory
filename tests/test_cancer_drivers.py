@@ -155,6 +155,20 @@ class DriverEvidence(unittest.TestCase):
             self.assertIn("cxraw/" + name, records)
             self.assertIn("cxcontext/" + name, records)
 
+    def test_context_sensitivity(self):
+        self.assertEqual(len(reader.search(["KRAS"], roles=["paired_unshared_ms"])), 16)
+        self.assertEqual(len(reader.search(["TP53"], roles=["paired_unshared_ms"])), 13)
+        self.assertEqual(len(reader.search(["APC"], roles=["paired_unshared_ms"])), 14)
+        all_roles = {r["role"] for r in reader.search(["TP53"], providers=["PanCan"])}
+        self.assertTrue({"stage_mc3", "stage_purity_mc3"} <= all_roles)
+        for gene in ("TP53", "APC", "TEAD3"):
+            self.assertEqual(len(reader.search([gene], roles=["immune_study_tpm"])), 3)
+        for gene, roles in [("KRAS", {"location_if_uncertain"}), ("APC", {"location_if"}),
+                            ("TEAD3", set())]:
+            hits = reader.search([gene], layers=["reference"], providers=["HPA"])
+            self.assertEqual({x["role"] for x in hits if x["accession"] == "subcellular_location"},
+                             roles)
+
     def test_source_safety(self):
         for item in reader.records("resources"):
             for field in ("title", "context", "accession", "overlap_hint"):
