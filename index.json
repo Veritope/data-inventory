@@ -65617,7 +65617,7 @@
       "human"
     ],
     "description": "DIA proteomes of human cancer cell lines with public run mappings, including NCI-H1963 and NCI-H1092.",
-    "scale": "949 human cancer cell lines.",
+    "scale": "949 human cancer cell lines. The processed Figshare tables contain 6,864 runs including 5,800 model-linked records, with 8,498-protein and stricter 6,692-protein summaries.",
     "modalities": [
       "proteomics",
       "mass-spec"
@@ -65641,7 +65641,8 @@
       "maintainer": "PRIDE and the depositing study authors",
       "key_refs": [
         "10.1016/j.ccell.2022.06.010",
-        "PMID:35839778"
+        "PMID:35839778",
+        "10.6084/m9.figshare.19345397.v1"
       ],
       "verified_on": "2026-12-28"
     },
@@ -65652,8 +65653,8 @@
       ],
       "why": "Supports protein and target-origin checks in human cell models. This assay does not directly measure HLA presentation."
     },
-    "agent_access": "Use the Figshare 19345397 run map and file 34411148 for protein-level counts. Page the PRIDE file listing for underlying MS data. Run map at https://ndownloader.figshare.com/files/34411136 Use https://ndownloader.figshare.com/files/34411172 for 8,498 protein measurements averaged by model. Map Project_Identifier to the Cell line level sample info sheet at https://pmc-oa-opendata.s3.amazonaws.com/PMC9387775.1/mmc2.xlsx.",
-    "caveats": "CC0 refers to the PRIDE deposit. The linked Figshare record has no explicit license. Protein counts do not give splice or fusion junction assignments. Of 57 SCLC-labeled models, four are SMARCA4-deficient undifferentiated tumors in DepMap v24Q4. The NCI-H748 Broad model ID differs between these two releases. Check model identity before analyses.",
+    "agent_access": "Use the Figshare 19345397 run map and file 34411148 for protein-level counts. Page the PRIDE file listing for underlying MS data. Run map at https://ndownloader.figshare.com/files/34411136 and use https://ndownloader.figshare.com/files/34411172 for 8,498 protein measurements averaged by model. Map Project_Identifier to the Cell line level sample info sheet at https://pmc-oa-opendata.s3.amazonaws.com/PMC9387775.1/mmc2.xlsx. Figshare file https://ndownloader.figshare.com/files/34411235 gives per-run values. Join to peptide counts on run label. Compare the stricter model averages in https://ndownloader.figshare.com/files/34411151",
+    "caveats": "CC0 refers to the PRIDE deposit. The Figshare API license field is blank, but its versioned DataCite DOI record states CC BY 4.0 at https://api.datacite.org/dois/10.6084/m9.figshare.19345397.v1 . Check third-party terms separately. The broader processed matrix includes measurements supported by a single peptide in a single run. Missing values do not demonstrate protein loss. Protein counts do not give splice or fusion junction assignments. Of 57 SCLC-labeled models, four are SMARCA4-deficient undifferentiated tumors in DepMap v24Q4. The NCI-H748 Broad model ID differs between these two releases. Check model identity before analyses.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -69569,6 +69570,63 @@
     "commercial_use": false
   },
   {
+    "id": "shi-2025-human-54-cell-line-proteomes",
+    "name": "Shi et al. 2025 total protein intensities for 54 human cancer cell lines",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The public Table S2 workbook provides replicate-level mass spectrometry intensities and tissue markers. Table S1 supplies human cell line identities and accession-to-gene links. These processed tables complement the PRIDE raw file deposit.",
+    "scale": "10,125 source accession rows by 161 measurement columns in 54 cell lines. Table S1 lists 51 ModelID codes. This is a mixed cancer panel with one DepMap-labelled SCLC line.",
+    "modalities": [
+      "proteomics",
+      "mass-spec",
+      "protein-expression"
+    ],
+    "formats": [
+      "xlsx",
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12483590/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41035678+AND+SRC%3AMED&format=json&pageSize=2&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12483590.1/mmc2.xlsx",
+    "size_bytes": 8946716,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC12483590",
+      "PXD056716"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / iScience",
+      "key_refs": [
+        "10.1016/j.isci.2025.113514",
+        "PMID:41035678"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Measure how often apparent target values recur in replicate channels, and compare independently measured protein ranks between studies on the same human models."
+    },
+    "agent_access": "Use the Total proteins sheet and the separate Table S1 workbook at https://pmc-oa-opendata.s3.amazonaws.com/PMC12483590.1/mmc1.xlsx . Join on a unique accession and full normalized line label. Aggregate technical measurements before testing. Some model names share a donor.",
+    "caveats": "Zero entries can signal lack of measurement. The paper describes imputation for statistical analysis. Raw archive intensities, imputed values and protein loss require separate interpretation. This panel alone cannot validate SCLC biology or treatment response.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41035678+AND+SRC%3AMED&format=json&pageSize=2&resultType=core",
+    "commercial_use": true
+  },
+  {
     "id": "skempi2",
     "name": "SKEMPI 2.0 (cross-reference — already catalogued)",
     "category": "functional-assay",
@@ -70673,6 +70731,122 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13534007.1/CNR2-9-e70668-s002.tif",
+    "commercial_use": true
+  },
+  {
+    "id": "upadhya-ryan-2022-protein-reproducibility",
+    "name": "Upadhya and Ryan 2022 matched measurement and protein reproducibility summaries",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Public supplementary workbooks report gene-level mRNA versus protein correlations, repeat protein correlations and aggregate reproducibility ranks across human cancer studies. Included studies cover tumor tissue and model systems.",
+    "scale": "Table S1 has 12,607 transcript and protein correlation rows. Table S2 has 9,437 protein correlation rows and 7,776 aggregate reproducibility rank rows.",
+    "modalities": [
+      "proteomics",
+      "transcriptomics",
+      "mass-spec",
+      "protein-expression"
+    ],
+    "formats": [
+      "xlsx",
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499981/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36160043+AND+SRC%3AMED&format=json&pageSize=2&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9499981.1/mmc3.xlsx",
+    "size_bytes": 706989,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC9499981"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Cell reports methods",
+      "key_refs": [
+        "10.1016/j.crmeth.2022.100288",
+        "PMID:36160043"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Separate protein assay repeatability from target biology when comparing transcript and protein associations across studies."
+    },
+    "agent_access": "Table S2 sheet A is the protein correlation panel. Sheet B provides linked reproducibility ranks. Table S1 is at https://pmc-oa-opendata.s3.amazonaws.com/PMC9499981.1/mmc2.xlsx . Use its study details sheet for the source cohorts.",
+    "caveats": "These are derived aggregate results, with potential cohort overlap across CCLE and tumor resources. A per-gene reproducibility rank is not direct paired evidence in SCLC. Different assays can return different protein estimates.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36160043+AND+SRC%3AMED&format=json&pageSize=2&resultType=core",
+    "commercial_use": true
+  },
+  {
+    "id": "upadhya-ryan-2023-rppa-antibody-reliability",
+    "name": "Upadhya and Ryan 2023 RPPA reliability annotations and cross-assay correlations",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Public human cancer antibody annotations, exclusion lists and figure tables compare antibody-based protein measurements against mRNA and mass spectrometry, including human cancer model and tissue analyses.",
+    "scale": "Table S1 lists 114 antibody entries used in the analysis. Table S2 lists 73 excluded entries. Five additional figure source files contain 106, 103, 114, 124 and 12 data lines, respectively.",
+    "modalities": [
+      "proteomics",
+      "transcriptomics",
+      "protein-expression",
+      "mass-spec",
+      "reverse-phase-protein-array"
+    ],
+    "formats": [
+      "xlsx",
+      "html",
+      "xml",
+      "json",
+      "csv"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176110/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37169592+AND+SRC%3AMED&format=json&pageSize=2&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10176110.1/LSA-2022-01885_TableS1.xlsx",
+    "size_bytes": 13763,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC10176110"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Life science alliance",
+      "key_refs": [
+        "10.26508/lsa.202201885",
+        "PMID:37169592"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Assess assay-dependent target concordance and recognize when apparent expression disagreement may reflect antibody performance."
+    },
+    "agent_access": "Join antibody labels only within the study definition. SdataF4.csv reports the three readouts with validation status. The other four data tables and the excluded-antibody workbook are linked on the article landing page.",
+    "caveats": "Antibody-level correlations are derived evidence from existing surveys, with reused models and cohorts. RPPA validity does not establish clinical tissue staining, target accessibility or treatment response.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37169592+AND+SRC%3AMED&format=json&pageSize=2&resultType=core",
     "commercial_use": true
   },
   {
