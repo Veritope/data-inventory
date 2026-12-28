@@ -10282,3 +10282,52 @@
   caveats: This entry covers the public GEO release. The submitter flags three raw datasets for controlled
     dbGaP submission. Verify current availability and keep the mouse and human records separate. Dataset reuse
     terms unverified.
+- id: resolveome-amplification-plates-gse354912
+  name: ResolveOME RNA and DNA coverage in six amplified cancer cell lines (GSE354912)
+  category: single-cell
+  species:
+  - human
+  description: Plate-resolved RNA sequencing of COLO320DM, COLO320HSR, NCI-H2170, SNU16, KATOIII and SKGT2.
+    Eight R objects pair processed RNA with selected genomic coverage and copy estimates where available.
+    The GEO workbook links each well to two submitted read filenames.
+  scale: 26 experiments, 1,367 paired RNA runs, 251,057,198 spots, 1,042 processed RNA columns including
+    1,002 with mean DNA coverage
+  modalities:
+  - scRNA-seq
+  - copy-number
+  - ecDNA
+  - cell-lines
+  formats:
+  - soft
+  - tsv
+  - gzip
+  - sra
+  - fastq
+  - rds
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE354912
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE354nnn/GSE354912/suppl/GSE354912_GEO_Supplemental_File_Brunk_Cell_Lines_MAND4183_20261113.xlsx
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1563310&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE354912
+  - PRJNA1563310
+  - SRP756848
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - SRP756848
+  relevance:
+    programs:
+    - presentation
+    why: G28 can count splice junctions directly in unsorted COLO320 derivatives and compare them with
+      gene expression and chromosome 8 coverage in the same cells.
+  agent_access: Verified 2026-12-28. Start with collections/g28/resolveome-runs.tsv. Join resolveome-columns.tsv
+    by run. Use sra_https and sra_md5 for the normalized archive, especially where ena_spots is zero.
+    Verify the join with verify_resolveome.py. The ENA report alone omits FASTQ links for 315 RNA runs
+    with positive SRA counts.
+  caveats: Only RNA runs are in this map. A workbook RDS label does not imply a retained cell. The count
+    slot is processed and can contain nonintegers. The two COLO320 derivatives occupy separate column
+    ranges on one plate. Cells are technical units within models. Do not infer unmeasured genotypes from
+    regional coverage. Commercial and redistribution terms are unverified.

@@ -238,3 +238,15 @@ Run `python3 collections/g28/verify_neuron_fractions.py` for an offline table ch
 For GSE280041 each of 100,965 processed transcript identifiers occurs in the 263,072-row technical matrix. Across all 5,250,180 processed values the maximum absolute difference from summing the two technical columns was below 8 × 10⁻¹². A subset of transcript rows changes a gene denominator. Check the identifiers in each TPM file independently before treating an absent transcript as zero. Replicate labels are not patients.
 
 Run `python3 collections/g28/verify_model_runs.py` to verify the tables offline. Add `--live` to reconstruct links from GEO and ENA, or `--files DIR` to verify local copies of all 14 supplements, match archive members to samples, rebuild the C2L2 map and repeat the matrix comparison. Python 3.10+ with the standard library suffices. Keep assertions enabled.
+
+### ResolveOME plate wells and processed RNA
+
+[GSE354912](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE354912) describes paired DNA and RNA profiling. The 26 public experiments linked here are RNA. Regional DNA coverage appears in the processed objects.
+
+* [resolveome-runs.tsv](resolveome-runs.tsv) maps 1,367 RNA runs to the original R1 and R2 names in the GEO workbook. Join on both filenames or on the public run accession. Well IDs and cell IDs repeat across batches. The two COLO320 derivatives occupy different halves of one plate.
+* [resolveome-experiments.tsv](resolveome-experiments.tsv) records the NCBI XML routes and snapshot digests. [resolveome-files.tsv](resolveome-files.tsv) records direct links, sizes and SHA-256 for all eight processed objects and the workbook.
+* [resolveome-columns.tsv](resolveome-columns.tsv) gives the one-based RNA assay column and original barcode for 1,042 retained cells. Among these, 1,002 have a mean DNA coverage value. Left join to the run table on `run`. The other 325 libraries include 128 SKGT2 wells without a workbook RDS label and 197 with a file label but no matching RNA column. Missing rows do not encode zero expression. Treat the noninteger assay as processed.
+
+On 2026-12-28 the [ENA project report](https://www.ebi.ac.uk/ena/browser/view/PRJNA1563310) returned zero reads and no FASTQ paths for 315 runs across all six models. NCBI reported 57,584,225 spots across those runs, including 224 runs with processed RNA. Keep the SRA counts. Use `sra_https` and compare the downloaded body with `sra_bytes` and `sra_md5` for the normalized SRA object. Original FASTQ, ENA FASTQ and SRA checksums refer to different objects. The table reports archive metadata. It makes no claim about local read retrieval. Check the live services for subsequent changes.
+
+Run `python3 collections/g28/verify_resolveome.py` for offline checks. Add `--live` to repeat the metadata join and `--files DIR` to verify the nine GEO downloads. With local files, `--rds` also rebuilds the barcode and column map using Python rdata 1.1.0, pandas and NumPy. The verifier replaces workbook hyphens with periods and allows one terminal period only for batch AAG7YVWM5. Each normalized barcode must match one well in the specified file.
