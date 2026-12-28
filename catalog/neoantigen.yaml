@@ -1562,3 +1562,89 @@
     describes Phase 2, while the 2026 Nature study (PMID 42092140) assesses Phase 1
     peptide evidence. Check the actual start codon as well as the translated FASTA
     initiator and possible initiator methionine removal. Human GRCh38 only.
+- id: neoomni-atlas-2026
+  name: NeoOmni Atlas — Pan-Cancer Proteogenomic Non-Canonical & PTM Neoantigen Compendium (2026)
+  category: neoantigen
+  species:
+  - human
+  description: Pan-cancer proteogenomic immunopeptidomics database (Zheng et al., bioRxiv Oct 2026)
+    re-analyzing ~511M raw MS/MS spectra across 2,431 human samples from PRIDE, jPOST, MassIVE, iProX,
+    and PeptideAtlas to catalog 61,231 tumor-specific epitopes (TSEs) spanning 18 non-canonical event
+    classes (TE fusions, out-of-frame ORFs, uORFs, dORFs, pseudogenes, lncRNAs, somatic mutations)
+    and 23 post-translational modifications (PTMs) across 29+ cancer types.
+  scale: ~511M MS/MS spectra, 2,431 human samples, 61,231 candidate TSEs across 18 non-canonical classes & 23 PTMs
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  - non-canonical-orf
+  formats:
+  - zip
+  - xlsx
+  - tsv
+  landing_url: http://modinfor.com/NeoOmni-Atlas/
+  download_url: http://modinfor.com/NeoOmni-Atlas/Download.php
+  license: unknown
+  license_url: https://www.biorxiv.org/content/10.64898/2026.10.09.757967v1
+  access: open
+  provenance:
+    maintainer: ModInfor / NeoOmni Atlas Authors (Zheng et al.; GitHub zhaonan0301/Neoomni)
+    key_refs:
+    - 10.64898/2026.10.09.757967
+    verified_on: '2026-12-28'
+  last_updated: '2026-10'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Large-scale cross-repository (PRIDE/jPOST/MassIVE/iProX/PeptideAtlas) triage index for
+      non-canonical and PTM HLA-I/II candidates in lung cancer, colorectal cancer, and neuroendocrine
+      tumors for G28 dark-genome mining.
+  agent_access: Open HTTP downloads at http://modinfor.com/NeoOmni-Atlas/Download.php (use http://
+    as port-443 SSL cert mismatches modinfor.com) for 23 PTM ZIPs and per-HLA allele ZIPs; bioRxiv
+    Supplementary Tables S1-S7 (media-8..14.xlsx) accessible via bioRxiv HTTPS with polite rate spacing;
+    code at https://github.com/zhaonan0301/Neoomni.
+  caveats: Preprint carries bioRxiv cc_no (all rights reserved; marked license unknown — do not
+    redistribute commercially without permission). Static database calls require independent
+    42,545-isoform Swiss-Prot + PXD019643 benign HLA + GTEx/HPA/Snaptron subtraction and raw MS2
+    re-verification before treating any TSE as tumor-exclusive. Human only.
+- id: peptideatlas-2026-human-ncorfs-microproteins
+  name: PeptideAtlas Human Non-HLA & HLA Microproteins and Peptideins Build (Deutsch et al., Nature 2026)
+  category: neoantigen
+  species:
+  - human
+  description: Community MS/MS evidence synthesis (Deutsch et al., Nature Jun 2026, PMID:42092140,
+    PMC13275300) evaluating all 7,264 GENCODE Phase I Ribo-seq non-canonical ORFs across both the
+    PeptideAtlas Human Non-HLA and Human HLA immunopeptidomics builds (THISP tiers), distinguishing
+    proteome-supported microproteins from HLA-only peptideins with strict decoy/variant FDR control.
+  scale: 7,264 GENCODE Phase I ncORFs evaluated across Human Non-HLA and Human HLA PeptideAtlas MS/MS builds
+  modalities:
+  - proteomics
+  - immunopeptidomics
+  - non-canonical-orf
+  formats:
+  - tsv
+  - fasta
+  landing_url: https://peptideatlas.org/builds/human/#ncORFs
+  download_url: https://peptideatlas.org/builds/human/non-hla/
+  license: unknown
+  license_url: https://peptideatlas.org/
+  access: open
+  provenance:
+    maintainer: Institute for Systems Biology (ISB; Deutsch / Moritz / GENCODE Ribo-seq consortium)
+    key_refs:
+    - PMID:42092140
+    - PMC13275300
+    verified_on: '2026-12-28'
+  last_updated: '2026-06'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Authoritative MS/MS-level separation of genuine translated microproteins vs HLA-only
+      peptideins across 7,264 ncORFs, directly informing G28 dark-genome prior-art, false-positive
+      pruning, and non-HLA vs HLA observability floors in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.
+  agent_access: Open HTTPS access at https://peptideatlas.org/builds/human/#ncORFs,
+    https://peptideatlas.org/builds/human/non-hla/, and https://peptideatlas.org/builds/human/hla/.
+  caveats: PeptideAtlas builds carry ISB/CC BY-NC terms on several hosted artifacts (marked unknown
+    conservatively; verify commercial reuse terms with ISB before commercial training/redistribution).
+    Companion coordinate/FASTA catalog is gencode-riboseq-orfs-phase1-2. Human only.

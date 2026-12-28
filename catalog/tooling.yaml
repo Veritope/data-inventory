@@ -3131,3 +3131,47 @@
   caveats: Separate repository revisions and original data terms. No additional patients. Check separate terms
     for third-party material.
   api: https://api.github.com/repos/Jasonmbg/TCGAPanCan-CRC
+- id: casanovo-denovo-ms2
+  name: Casanovo — Open Transformer De Novo Tandem Mass Spectrometry Peptide Sequencer
+  category: tooling
+  species:
+  - human
+  description: Open-source PyTorch transformer model (Noble Lab, University of Washington; Yilmaz et al.,
+    Nat Commun 2024; PyPI v5.2.2) for database-free de novo peptide sequencing directly from tandem
+    mass spectra (MGF/mzML/mzXML), supporting non-tryptic HLA class I/II immunopeptidomics and
+    unbiased dark-genome / spliced / PTM peptide discovery without pre-built FASTA tunnel vision.
+  scale: PyPI v5.2.2 (Apache-2.0) with pretrained tryptic & non-enzymatic/immunopeptidome checkpoints
+  modalities:
+  - analysis-software
+  - immunopeptidomics
+  formats:
+  - source
+  - json
+  landing_url: https://github.com/Noble-Lab/casanovo
+  download_url: https://pypi.org/project/casanovo/
+  api: https://api.github.com/repos/Noble-Lab/casanovo
+  license: Apache-2.0
+  license_url: https://github.com/Noble-Lab/casanovo/blob/main/LICENSE
+  access: open
+  provenance:
+    maintainer: Noble Lab, University of Washington (GitHub Noble-Lab/casanovo)
+    key_refs:
+    - 10.1038/s41467-024-49731-x
+    - PMID:39080256
+    - 10.1021/acs.jproteome.5c00706
+    - PMID:41468557
+    verified_on: '2026-12-28'
+  last_updated: '2026-12'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: TIER_0 commercial-safe (Apache-2.0) unbiased de novo MS2 sequencer enabling G28 discovery on
+      unmapped high-intensity MS2 scans from PXD058303 (SCLC), PXD057687 (paired CRC), and PXD071022
+      outside static FASTA catalogs.
+  agent_access: Install via pip install casanovo (requires Python >=3.10 and PyTorch); best run on
+    GPU (e.g. Colab GPU worker) for >10k scans, or bounded CPU inference on pre-filtered unmapped
+    high-intensity MS2 MGF slices.
+  caveats: De novo peptide calls require downstream target-decoy / synthetic-spectrum MS2 confirmation,
+    I<->L disambiguation, 42,545-isoform Swiss-Prot + PXD019643 benign HLA subtraction, and GRCh38
+    genomic/transcriptomic origin proof before claiming a dark-genome target.

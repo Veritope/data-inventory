@@ -192279,6 +192279,57 @@
     "commercial_use": true
   },
   {
+    "id": "neoomni-atlas-2026",
+    "name": "NeoOmni Atlas — Pan-Cancer Proteogenomic Non-Canonical & PTM Neoantigen Compendium (2026)",
+    "category": "neoantigen",
+    "species": [
+      "human"
+    ],
+    "description": "Pan-cancer proteogenomic immunopeptidomics database (Zheng et al., bioRxiv Oct 2026) re-analyzing ~511M raw MS/MS spectra across 2,431 human samples from PRIDE, jPOST, MassIVE, iProX, and PeptideAtlas to catalog 61,231 tumor-specific epitopes (TSEs) spanning 18 non-canonical event classes (TE fusions, out-of-frame ORFs, uORFs, dORFs, pseudogenes, lncRNAs, somatic mutations) and 23 post-translational modifications (PTMs) across 29+ cancer types.",
+    "scale": "~511M MS/MS spectra, 2,431 human samples, 61,231 candidate TSEs across 18 non-canonical classes & 23 PTMs",
+    "modalities": [
+      "immunopeptidomics",
+      "mhc-ligand-elution",
+      "non-canonical-orf"
+    ],
+    "formats": [
+      "zip",
+      "xlsx",
+      "tsv"
+    ],
+    "landing_url": "http://modinfor.com/NeoOmni-Atlas/",
+    "download_url": "http://modinfor.com/NeoOmni-Atlas/Download.php",
+    "license": "unknown",
+    "license_url": "https://www.biorxiv.org/content/10.64898/2026.10.09.757967v1",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ModInfor / NeoOmni Atlas Authors (Zheng et al.; GitHub zhaonan0301/Neoomni)",
+      "key_refs": [
+        "10.64898/2026.10.09.757967"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2026-10",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Large-scale cross-repository (PRIDE/jPOST/MassIVE/iProX/PeptideAtlas) triage index for non-canonical and PTM HLA-I/II candidates in lung cancer, colorectal cancer, and neuroendocrine tumors for G28 dark-genome mining."
+    },
+    "agent_access": "Open HTTP downloads at http://modinfor.com/NeoOmni-Atlas/Download.php (use http:// as port-443 SSL cert mismatches modinfor.com) for 23 PTM ZIPs and per-HLA allele ZIPs; bioRxiv Supplementary Tables S1-S7 (media-8..14.xlsx) accessible via bioRxiv HTTPS with polite rate spacing; code at https://github.com/zhaonan0301/Neoomni.",
+    "caveats": "Preprint carries bioRxiv cc_no (all rights reserved; marked license unknown — do not redistribute commercially without permission). Static database calls require independent 42,545-isoform Swiss-Prot + PXD019643 benign HLA + GTEx/HPA/Snaptron subtraction and raw MS2 re-verification before treating any TSE as tumor-exclusive. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      4
+    ],
+    "ingest_endpoint": "http://modinfor.com/NeoOmni-Atlas/Download.php",
+    "commercial_use": null
+  },
+  {
     "id": "neopeptide",
     "name": "NeoPeptide (immunoinformatic database of T-cell-defined neoantigens)",
     "category": "neoantigen",
@@ -192481,6 +192532,57 @@
       4
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143263&targ=self&form=text&view=full",
+    "commercial_use": null
+  },
+  {
+    "id": "peptideatlas-2026-human-ncorfs-microproteins",
+    "name": "PeptideAtlas Human Non-HLA & HLA Microproteins and Peptideins Build (Deutsch et al., Nature 2026)",
+    "category": "neoantigen",
+    "species": [
+      "human"
+    ],
+    "description": "Community MS/MS evidence synthesis (Deutsch et al., Nature Jun 2026, PMID:42092140, PMC13275300) evaluating all 7,264 GENCODE Phase I Ribo-seq non-canonical ORFs across both the PeptideAtlas Human Non-HLA and Human HLA immunopeptidomics builds (THISP tiers), distinguishing proteome-supported microproteins from HLA-only peptideins with strict decoy/variant FDR control.",
+    "scale": "7,264 GENCODE Phase I ncORFs evaluated across Human Non-HLA and Human HLA PeptideAtlas MS/MS builds",
+    "modalities": [
+      "proteomics",
+      "immunopeptidomics",
+      "non-canonical-orf"
+    ],
+    "formats": [
+      "tsv",
+      "fasta"
+    ],
+    "landing_url": "https://peptideatlas.org/builds/human/#ncORFs",
+    "download_url": "https://peptideatlas.org/builds/human/non-hla/",
+    "license": "unknown",
+    "license_url": "https://peptideatlas.org/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Institute for Systems Biology (ISB; Deutsch / Moritz / GENCODE Ribo-seq consortium)",
+      "key_refs": [
+        "PMID:42092140",
+        "PMC13275300"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2026-06",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Authoritative MS/MS-level separation of genuine translated microproteins vs HLA-only peptideins across 7,264 ncORFs, directly informing G28 dark-genome prior-art, false-positive pruning, and non-HLA vs HLA observability floors in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC."
+    },
+    "agent_access": "Open HTTPS access at https://peptideatlas.org/builds/human/#ncORFs, https://peptideatlas.org/builds/human/non-hla/, and https://peptideatlas.org/builds/human/hla/.",
+    "caveats": "PeptideAtlas builds carry ISB/CC BY-NC terms on several hosted artifacts (marked unknown conservatively; verify commercial reuse terms with ISB before commercial training/redistribution). Companion coordinate/FASTA catalog is gencode-riboseq-orfs-phase1-2. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      4
+    ],
+    "ingest_endpoint": "https://peptideatlas.org/builds/human/non-hla/",
     "commercial_use": null
   },
   {
@@ -193240,6 +193342,63 @@
     ],
     "ingest_endpoint": "ftp://massive.ucsd.edu/MSV000083991/",
     "commercial_use": true
+  },
+  {
+    "id": "abelin-2023-deepscale-multiomic-hla-msv000090437",
+    "name": "Broad/Carr Deep-Scale Serial HLA-I/II Immunopeptidome, Proteome & PTMome of Human Lung Tissues (MSV000090437)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Serial multi-omic LC-MS/MS workflow (Abelin, Carr et al., Nat Commun 2023, PMID:37012232) enabling deep-scale HLA class I and class II immunopeptidome, global proteome, ubiquitylome, phosphoproteome, and acetylome profiling from the same sample-limited human lung tumor and matched normal lung tissue specimens.",
+    "scale": "Matched multi-omic human lung tumor & normal specimens (HLA-I, HLA-II, proteome, PTMomes)",
+    "modalities": [
+      "immunopeptidomics",
+      "mhc-ligand-elution",
+      "proteomics",
+      "phosphoproteomics"
+    ],
+    "formats": [
+      "raw-ms",
+      "tsv"
+    ],
+    "landing_url": "https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000090437",
+    "download_url": "ftp://massive-ftp.ucsd.edu/v04/MSV000090437/",
+    "api": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000090437",
+    "license": "unknown",
+    "license_url": "https://massive.ucsd.edu/ProteoSAFe/static/massive.jsp",
+    "access": "open",
+    "accessions": [
+      "MassIVE: MSV000090437"
+    ],
+    "provenance": {
+      "maintainer": "Broad Institute of MIT and Harvard / Carr Lab (MassIVE)",
+      "key_refs": [
+        "10.1038/s41467-023-37547-0",
+        "PMID:37012232"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2023-04",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Directly pairs HLA-I/II immunopeptidomes with matched global proteome, ubiquitylome, and phosphoproteome from identical human lung specimens, enabling mechanistic linkage of protein turnover/ubiquitylation to HLA presentation for EP-001-HUMAN-SCLC and G28/G32 modeling."
+    },
+    "agent_access": "Metadata via MassIVE PROXI API (https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000090437); bulk files on ftp://massive-ftp.ucsd.edu/v04/MSV000090437/ (note FTP port-21 egress or MassIVE HTTP 429 rate-limits may require an unrestricted egress host or Aspera/Globus).",
+    "caveats": "MassIVE assigns no explicit SPDX license on this deposition (marked unknown). Verify donor overlap against CPTAC LUAD/LSCC cohorts before pooling for N_eff. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000090437",
+    "commercial_use": null
   },
   {
     "id": "allergenonline",
@@ -198632,6 +198791,62 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD076608",
     "commercial_use": true
+  },
+  {
+    "id": "qi-2021-lncrna-ptm-hla-pxd022949",
+    "name": "Human Melanoma & EGFR-Mutant Lung Adenocarcinoma lncRNA & PTM HLA-I Immunopeptidome (PXD022949)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Proteogenomic and de novo W6/32 HLA class I immunopeptidomics study (Qi et al., Mol Cell Proteomics 2021, PMID:34391887, PMC8724932; 231 PRIDE files) profiling melanoma and EGFR-mutant lung adenocarcinoma (H1975 +/- treatment, etc.) to identify 44 non-canonical lncRNA-derived HLA-I peptides and 58 post-translationally modified (PTM) HLA-I ligands alongside matched proteomes.",
+    "scale": "231 PRIDE files covering melanoma & EGFR-mutant lung adenocarcinoma HLA-I + proteome (44 lncRNA peptides, 58 PTMs)",
+    "modalities": [
+      "immunopeptidomics",
+      "mhc-ligand-elution",
+      "proteomics"
+    ],
+    "formats": [
+      "raw-ms",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD022949",
+    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD022949/",
+    "license": "unknown",
+    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "access": "open",
+    "accessions": [
+      "PRIDE: PXD022949"
+    ],
+    "provenance": {
+      "maintainer": "Qi et al. / Mol Cell Proteomics (PRIDE)",
+      "key_refs": [
+        "10.1016/j.mcpro.2021.100136",
+        "PMID:34391887",
+        "PMC8724932"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2021-08",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Direct raw MS/MS benchmark for de novo sequencing, lncRNA-derived non-canonical HLA-I peptides, and PTM-modified HLA-I ligands in human lung cancer and melanoma (indexed in NeoOmni Atlas Table S1) for G28/G32 verification."
+    },
+    "agent_access": "Direct open HTTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD022949/ with no auth (prefer http:// to avoid EBI port-443 resets).",
+    "caveats": "PRIDE assigns no SPDX license (marked unknown). Includes lung adenocarcinoma (H1975) and melanoma cell lines rather than primary SCLC; re-audit reported lncRNA/PTM calls against 42,545-isoform Swiss-Prot + PXD019643 benign HLA + GTEx/HPA before clinical extrapolation. Human only.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD022949/",
+    "commercial_use": null
   },
   {
     "id": "racle-2019-hla2-deconvolution",
@@ -264848,6 +265063,57 @@
     ],
     "ingest_endpoint": "https://www.bio-rad-antibodies.com/canine-cd-marker-antibodies.html",
     "commercial_use": null
+  },
+  {
+    "id": "casanovo-denovo-ms2",
+    "name": "Casanovo — Open Transformer De Novo Tandem Mass Spectrometry Peptide Sequencer",
+    "category": "tooling",
+    "species": [
+      "human"
+    ],
+    "description": "Open-source PyTorch transformer model (Noble Lab, University of Washington; Yilmaz et al., Nat Commun 2024; PyPI v5.2.2) for database-free de novo peptide sequencing directly from tandem mass spectra (MGF/mzML/mzXML), supporting non-tryptic HLA class I/II immunopeptidomics and unbiased dark-genome / spliced / PTM peptide discovery without pre-built FASTA tunnel vision.",
+    "scale": "PyPI v5.2.2 (Apache-2.0) with pretrained tryptic & non-enzymatic/immunopeptidome checkpoints",
+    "modalities": [
+      "analysis-software",
+      "immunopeptidomics"
+    ],
+    "formats": [
+      "source",
+      "json"
+    ],
+    "landing_url": "https://github.com/Noble-Lab/casanovo",
+    "download_url": "https://pypi.org/project/casanovo/",
+    "api": "https://api.github.com/repos/Noble-Lab/casanovo",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Noble-Lab/casanovo/blob/main/LICENSE",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Noble Lab, University of Washington (GitHub Noble-Lab/casanovo)",
+      "key_refs": [
+        "10.1038/s41467-024-49731-x",
+        "PMID:39080256",
+        "10.1021/acs.jproteome.5c00706",
+        "PMID:41468557"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2026-12",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "TIER_0 commercial-safe (Apache-2.0) unbiased de novo MS2 sequencer enabling G28 discovery on unmapped high-intensity MS2 scans from PXD058303 (SCLC), PXD057687 (paired CRC), and PXD071022 outside static FASTA catalogs."
+    },
+    "agent_access": "Install via pip install casanovo (requires Python >=3.10 and PyTorch); best run on GPU (e.g. Colab GPU worker) for >10k scans, or bounded CPU inference on pre-filtered unmapped high-intensity MS2 MGF slices.",
+    "caveats": "De novo peptide calls require downstream target-decoy / synthetic-spectrum MS2 confirmation, I<->L disambiguation, 42,545-isoform Swiss-Prot + PXD019643 benign HLA subtraction, and GRCh38 genomic/transcriptomic origin proof before claiming a dark-genome target.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://api.github.com/repos/Noble-Lab/casanovo",
+    "commercial_use": true
   },
   {
     "id": "cbioportal",
