@@ -4944,3 +4944,42 @@
     the jPOST record.
   caveats: PXD035279 and PXD035280 are complementary arms of one study. Serum O-glycosylation does not independently
     verify tissue N-glycosylation. Archive terms require verification.
+- id: geo-gse146436-lung-perfusion-timing
+  name: Human lung tissue expression across ex vivo perfusion (GEO GSE146436)
+  category: healthy-baseline
+  species:
+  - human
+  description: There are 13 baseline and 13 final profiles. The tissue groups include ten emphysema, six
+    pulmonary fibrosis, six normal and four pulmonary arterial hypertension records.
+  scale: 26 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE146436&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE146nnn/GSE146436/suppl/GSE146436_normalized_counts.csv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA610580&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 5057864
+  license: unknown
+  access: open
+  accessions:
+  - GSE146436
+  - PRJNA610580
+  - SRP251715
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33436736
+    - 10.1038/s41598-020-79434-4
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 and conjecture 144 share a need for lung handling and stress references.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. The separate ENA TSV lists 26 runs. Check
+    availability, file sizes and MD5 individually.
+  caveats: The perfusion comparison includes diseased lung and repeated time points. The normalized summary
+    alone cannot verify a novel RNA junction. Dataset reuse terms unverified.

@@ -6174,3 +6174,42 @@
     RAW.tar is a GEO bundle and does not guarantee sequencing reads.
   caveats: Study companion to GSE218623. Check donor overlap and avoid counting these as independent replications.
     Dataset reuse terms unverified.
+- id: geo-gse298810-liver-cell-line-format
+  name: Liver tumor cell line expression across two- and three-dimensional formats (GEO GSE298810)
+  category: functional-assay
+  species:
+  - human
+  description: Twelve RNA-seq libraries span two liver cancer cell lines with six records each. Both gene
+    count and FPKM matrices are available.
+  scale: 12 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - cell-lines
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE298810&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE298nnn/GSE298810/suppl/GSE298810_gene_count_Huh7_HLF_2D_Inject_Embed.csv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1271336&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE298810
+  - PRJNA1271336
+  - SRP589515
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41792756
+    - 10.1186/s12935-026-04250-1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G33 and conjecture 322 benefit from a tumor-line comparator across model formats.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects gene_count_Huh7_HLF_2D_Inject_Embed.csv.gz.
+    Use !Series_supplementary_file for all 2 file links. The separate ENA TSV lists 12 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: These are liver cell models. A gene count does not establish a genomic deletion or transcript
+    excision. Dataset reuse terms unverified.
