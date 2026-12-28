@@ -2,9 +2,9 @@
 
 **28 December 2026** · [Gene crosswalk](genes.tsv) · [Evidence types](roles.tsv) · [Offline reader](query.py) · [Checksums](SHA256SUMS)
 
-Find the accession, assay and supporting source for a human cancer gene or event. The snapshot links **41 genes** and five additional search keys to **14,888 resources** through **70,912 links**. A resource can be a whole study, an assay-specific subset, a project, a registration or a reference table. Totals across sources overcount independent cohorts.
+Find the accession, assay and supporting source for a human cancer gene or event. The snapshot links **41 genes** and five additional search keys to **14,906 resources** through **80,372 links**. A resource can be a whole study, an assay-specific subset, a project, a registration or a reference table. Totals across sources overcount independent cohorts.
 
-The processed feature inventory covers 256 human CELLxGENE datasets. In this release 161 of the 166 datasets with canonical observations have count checks. Unchecked releases contribute only feature evidence.
+The processed feature inventory covers 256 human CELLxGENE datasets. In this release 164 of the 166 datasets with canonical observations have count checks. Unchecked releases contribute only feature evidence.
 
 ## Use the reader
 
@@ -38,12 +38,17 @@ The default returns reported measurements or calls and hides known model-only, m
 | registry | Marker × registration | A result label or numeric field contains the marker. Check detection method, group, time frame and endpoint. |
 | lead | Marker × study or registration | A title or description points to a possible source. Confirm the underlying assay and identity. |
 
-Resolve `evidence.tsv` through `resources.tsv` on `resource` and [the 68 role definitions](roles.tsv) on `role`. The summary counts unique resources within each marker, role, provider and scope. Pipe-separated `catalog_ids` point into [the catalog](../../index.json). A blank ID means no matching catalog entry was assigned. The inventory is a dated search across selected release families. Missing links can reflect query limits, unpublished results, unavailable tissue, assay coverage or unresolved identifiers. Short labels such as APC, AR and KIT can have unrelated meanings.
+Resolve `evidence.tsv` through `resources.tsv` on `resource` and [the 86 role definitions](roles.tsv) on `role`. The summary counts unique resources within each marker, role, provider and scope. Pipe-separated `catalog_ids` point into [the catalog](../../index.json). A blank ID means no matching catalog entry was assigned. The inventory is a dated search across selected release families. Missing links can reflect query limits, unpublished results, unavailable tissue, assay coverage or unresolved identifiers. Short labels such as APC, AR and KIT can have unrelated meanings.
 
 ## Measurement boundaries
 
+**CPTAC and other release families overlap.** The local CPTAC keys are project, site, GDC disease type and specimen-role strata. The denominator for a link depends on the assay. Compare individual primary specimens only when the case and sample labels agree. A case with several same-role files or an assay with several possible specimen labels is excluded. The public GDC input manifests cover all open bulk STAR, masked somatic exome and AscatNGS gene files in the named projects, including files excluded from the analysis. The index omits participant labels. Use the official source metadata for new joins.
+
+
 - **cBioPortal and GDC.** cBioPortal single-gene links require positive counts and aligned panel counts. Joint links require positive filtered profiles and consistency checks. Second-partner filters cover ALK, ROS1, RET, NTRK1, NTRK2 and NTRK3. A positive structural record does not prove an expressed fusion. A GDC occurrence can recur in a case. Controlled files are outside the reader.
 - **PanCan and Gao.** TCGA RNA uses a single quality-checked primary record per eligible case. Solid normal comparisons use the same case and platform. MC3 groups use mapped, passing coding or splice calls and a separate no-row group. The [Pan-Cancer Atlas](https://gdc.cancer.gov/about-data/publications/pancanatlas), [RNA fusion supplement](https://doi.org/10.1016/j.celrep.2018.03.050), GDC, HPA, IntOGen and cBioPortal can reuse TCGA.
+- **TCGA copy measurements.** The segment roles use a single segment covering all protein-coding transcript spans of the gene in [GENCODE v19](https://www.gencodegenes.org/human/release_19.html) on hg19. QC, clinical inclusion, called ABSOLUTE arrays and exact vial labels restrict the joins. The ABSOLUTE deletion flag and zero total modal copies can disagree. Joint losses require coherent zero allele and total modes and the deletion flag at both loci. Positive-copy loss of heterozygosity and a coding call can occur in the same sample without showing which allele carries the call. The SNP 6.0 array and the ABSOLUTE estimates share input material.
+- **CPTAC.** Somatic groups require a nonempty public masked file, unflagged coding or splice records and concordant gene identifiers. No row remains a distinct observation. Absolute copy estimates include minimum and maximum bounds. A joint complete-range zero requires all three values to be zero for each gene. Four-modality links require RNA and protein values, a numerical copy estimate and an eligible masked file on the same specimen. The masked file may have no call for that gene.
 - **PDC.** The provider `PDC` reports study-wide spectral counts. `PDC-Protein` restricts quantitative assemblies to explicitly typed tissue specimens with unique sample and case-role matches. It uses reported log ratios or normalized DIA intensities. Named numerator and denominator channels must have the same reference for paired comparisons. Whole-study and subset entries refer to the same PDC accession. Clinical material may occur in multiple experiments. The PDC overlap hint groups releases linked by identical paired case and sample labels or matching case labels in the same program. It uses the smallest accession in the group. Check all source materials again for unrecognized reuse.
 - **CELLxGENE.** Feature presence comes from the processed H5AD gene index. Detection uses the raw count layer when present, otherwise the count matrix, with a verified Ensembl match. Use nonempty canonical records, in-tissue where provided, with tissue sample type and an oncology-related disease label. That label can include nonmalignant disease and normal cells in a cancer sample. Canonical records (`is_primary_data`) indicate dataset provenance. Cells, nuclei, spots and beads are different units from patients. References are the [CZ CELLxGENE Discover collections](https://cellxgene.cziscience.com/collections) and linked publications.
 - **Tissue and model references.** GTEx medians were checked against public v10 expression matrices. GTEx and HPA include overlapping reference sources. Compare like units and strata only. Group related lines when comparing DepMap, CCLE or ProCan. See [DepMap 24Q4](https://doi.org/10.25452/figshare.plus.27993248.v1), [CCLE](https://doi.org/10.1016/j.cell.2019.12.023) and [ProCan](https://doi.org/10.6084/m9.figshare.19345397.v1).
@@ -56,6 +61,7 @@ Resolve `evidence.tsv` through `resources.tsv` on `resource` and [the 68 role de
 
 ```sh
 python3 -B query.py --objects PanCan --provider GDC
+python3 -B query.py --objects CPTAC-3 --assay cn --limit 0 --format csv
 python3 -B query.py --objects PDC000771 --assay dia --scope all
 python3 -B query.py --objects all --provider CELLxGENE --format csv --limit 0
 python3 -B query.py --verify-file pa/source-rna.json ./local-rna-matrix.tsv
@@ -73,6 +79,7 @@ Each resource has a `record_check`. The evidence column `checks` lists supportin
 | post | Response bytes. The exact JSON query and its separate digest are in `post-bodies.tsv`. |
 | assembled | Complete file reassembled from ranges and checked against the provider digest. |
 | ranges | SHA-256 of compact JSON arrays of ordered inclusive start, end and range SHA-256 values. See `byte-ranges.tsv`. Repeated reads count toward the transferred bytes. |
+| gdc_object | Full open GDC object bytes matched to the workflow manifest, size and provider MD5. |
 | pdc_object | File bytes matched to PDC size and MD5. The source key contains the study and file UUID. The URL is the stable public manifest for locating that file. |
 
 The offline verifier checks the release digests, request hashes, range ledgers, joins and reference integrity. It does not refetch provider data. This directory contains metadata and source references. Consult underlying records for measurements and attribution. Access, reuse and redistribution vary by file. An open link confers no automatic commercial rights. Credit the TCGA Research Network, CPTAC, NIH Genomic and Proteomic Data Commons, GTEx Consortium, [Human Protein Atlas](https://www.proteinatlas.org/), HGNC, CZ CELLxGENE contributors and applicable original studies. ChEMBL-derived metadata is attributed to [EMBL-EBI ChEMBL](https://www.ebi.ac.uk/chembl/) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Apply the provider terms to reused content. No participant-level profiles are redistributed. Use this inventory for research only.

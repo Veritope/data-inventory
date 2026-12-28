@@ -84,13 +84,34 @@ class DriverEvidence(unittest.TestCase):
         records = reader.objects("PDC000771", assays=["dia"], scopes=["all"])
         self.assertEqual(len(records), 2)
         self.assertEqual({r["level"] for r in records}, {"file"})
-        self.assertEqual(len(reader.objects("PanCan", providers=["GDC"])), 6)
+        self.assertEqual(len(reader.objects("PanCan", providers=["GDC"])), 8)
         self.assertEqual(len(reader.objects("all", providers=["CELLxGENE"])), 256)
         self.assertEqual(len(reader.objects("all", providers=["DepMap"])), 0)
         with self.assertRaisesRegex(ValueError, "size mismatch"):
             reader.file_check("pa/source-mc3.json", HERE / "README.md")
         with self.assertRaises(ValueError):
             reader.objects("missing_accession")
+
+    def test_release_checks(self):
+        files = reader.objects("CPTAC-2", providers=["GDC"]) + reader.objects("CPTAC-3", providers=["GDC"])
+        self.assertEqual(len({r["file_id"] for r in files}), 7657)
+        self.assertEqual(sum(int(r["bytes"]) for r in files), 20763495402)
+        self.assertEqual({r["level"] for r in files}, {"file"})
+        self.assertEqual({r["assay"] for r in files}, {"cn", "rna", "maf"})
+        self.assertTrue(all(r["receipt"] == "cptobj/" + r["file_id"] + ".json" for r in files))
+
+    def test_modality_boundaries(self):
+        triplets = reader.search(["TP53+KRAS+APC"], providers=["cBioPortal"])
+        self.assertEqual(len(triplets), 123)
+        star = reader.search(["APC"], providers=["CPTAC"], roles=["paired_solid_tpm"])
+        self.assertEqual(len(star), 6)
+        loss = reader.search(["CDKN2A+MTAP"], providers=["PanCan"], roles=["joint_modal_zero"])
+        self.assertEqual(len(loss), 24)
+        self.assertFalse(reader.search(["AR"], providers=["PanCan"], roles=["absolute_span"]))
+        self.assertTrue(reader.search(["AR"], providers=["PanCan"], roles=["snp6_span"]))
+        self.assertTrue(reader.search(["TP53"], providers=["PanCan"], roles=["call_with_loh"]))
+        linked = reader.search(["APC"], providers=["PDC-Protein"], roles=["four_modalities"])
+        self.assertTrue(linked)
 
     def test_source_safety(self):
         for item in reader.records("resources"):
