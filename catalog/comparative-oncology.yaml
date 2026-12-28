@@ -1876,3 +1876,226 @@
     Use !Series_supplementary_file for all 2 file links.
   caveats: Only three records have graft tissue labels. These are mouse observations. Do not pool with GSE324733
     or GSE324849. Dataset reuse terms unverified.
+- id: ena-mc38-two-sources
+  name: Two-source MC38 exome and transcriptome comparison (ENA PRJEB56522)
+  category: comparative-oncology
+  species:
+  - mouse
+  description: The study compares MC38 from Kerafast and Leiden with a mouse reference. The public manifest
+    includes six exome and four RNA runs across five sample accessions.
+  scale: 10 public runs, 5 BioSample records, 20 FASTQ objects
+  modalities:
+  - whole-exome-sequencing
+  - bulk-rna-seq
+  - cell-line
+  formats:
+  - tsv
+  - fastq
+  - gzip
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJEB56522
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB56522&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 178528589782
+  license: unknown
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  accessions:
+  - PRJEB56522
+  - ERP141472
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs:
+    - PMID:36969213
+    - PMC10030996
+    - 10.3389/fimmu.2023.1102282
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    why: Independent published evidence on model identity for comparative colorectal studies. Use the supplied
+      source names together with the MC-38 Cellosaurus identifier.
+  agent_access: Use the unauthenticated ENA read-run report. Split paired paths, byte counts and MD5 fields
+    together. Verify each file against the manifest. Retain library type and run-to-sample relationships.
+  caveats: This comparison concerns two named stocks. It cannot establish the number of independent tumors
+    underlying all public MC38 records. Runs repeat source material. Public release does not establish a
+    study-specific reuse license.
+- id: cellosaurus-mc38-cvcl-b288
+  name: MC-38 identity, aliases and derivatives (Cellosaurus CVCL_B288)
+  category: comparative-oncology
+  species:
+  - mouse
+  description: The curated mouse line record links MC-38 to 12 name entries, 71 child records and publication
+    references at verification. It distinguishes a parent line from named derivatives.
+  scale: 1 curated cell-line record, 71 child links
+  modalities:
+  - cell-line-metadata
+  - provenance
+  formats:
+  - json
+  - api
+  landing_url: https://www.cellosaurus.org/CVCL_B288
+  api: https://api.cellosaurus.org/cell-line/CVCL_B288?format=json
+  license: CC BY 4.0
+  license_url: https://www.cellosaurus.org/description.html
+  access: open
+  accessions:
+  - CVCL_B288
+  provenance:
+    maintainer: SIB Swiss Institute of Bioinformatics, Cellosaurus
+    key_refs:
+    - CVCL_B288
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    why: Reference for spelling and parentage of mouse colorectal models across ENA, GEO and PRIDE.
+  agent_access: Retrieve the single accession as JSON. Read the accession, name, species and child lists.
+    Preserve attribution and the retrieval date.
+  caveats: A shared name or accession does not authenticate a particular stock. Preserve supplier, source
+    publication and derivative lineage independently.
+- id: geo-gse165889-mc38-tumor-rna
+  name: Mouse MC38 tumor expression across three groups (GEO GSE165889)
+  category: comparative-oncology
+  species:
+  - mouse
+  description: Nine mouse tumor RNA libraries are split into three groups of three. The GEO series links
+    to PRJNA698537 and the public run report SRP304099.
+  scale: 9 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165889&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165889/suppl/GSE165889_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP304099&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 4577280
+  license: unknown
+  access: open
+  accessions:
+  - GSE165889
+  - PRJNA698537
+  - SRP304099
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE165889
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    why: Comparative provenance study cited in conjecture 290. A useful check on whether studies with the
+      MC38 label represent the same source material.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads. The separate ENA TSV lists 9 runs.
+    Check availability, file sizes and MD5 individually.
+  caveats: This is a tumor-bearing mouse study with shared model lineage. Verify provenance against PRJEB56522
+    and preserve study boundaries. No lineage reassignment is established. Dataset reuse terms unverified.
+- id: geo-gse313112-mc38-blood-tumor
+  name: Mouse MC38 tumor and blood RNA series (GEO GSE313112)
+  category: comparative-oncology
+  species:
+  - mouse
+  description: Of 69 mouse RNA libraries, 35 are labeled MC38 tumor and 34 blood. The deposit links to PRJNA1378553
+    and SRP653953.
+  scale: 69 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE313112&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE313nnn/GSE313112/suppl/GSE313112_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP653953&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 17606563840
+  license: unknown
+  access: open
+  accessions:
+  - GSE313112
+  - PRJNA1378553
+  - SRP653953
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE313112
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    why: Comparative model-identity check for the second sequencing study discussed by conjecture 290.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads. The separate ENA TSV lists 69 runs.
+    Check availability, file sizes and MD5 individually.
+  caveats: Do not pool blood and tumor records. Host RNA is a competing source of apparent relatedness.
+    A shared model name does not verify stock identity. Dataset reuse terms unverified.
+- id: geo-gse203597-mc38-arrays
+  name: MC38 tumor microarrays in two mouse host backgrounds (GEO GSE203597)
+  category: comparative-oncology
+  species:
+  - mouse
+  description: The study describes eight MC38 tumor arrays with four records per host group. Matrix metadata
+    give the organism at genus level and the design specifies mice.
+  scale: 8 GEO sample records
+  modalities:
+  - expression-array
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE203597&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE203nnn/GSE203597/suppl/GSE203597_RAW.tar
+  size_bytes: 38041600
+  license: unknown
+  access: open
+  accessions:
+  - GSE203597
+  - PRJNA841566
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE203597
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    why: Array comparator for the MC38 stock-identity question in conjecture 290.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Expression resemblance cannot establish genetic lineage. Stromal composition and host background
+    can change the array profile. Probe-level signal has limited isoform resolution. Dataset reuse terms
+    unverified.
+- id: geo-gse25192-colon-38-legacy
+  name: Historical Colon 38 tumor, spleen and liver arrays (GEO GSE25192)
+  category: comparative-oncology
+  species:
+  - mouse
+  description: The mouse study has 38 tumor, 38 spleen and 35 liver arrays. A pooled reference from normal
+    mouse tissues was used for hybridization.
+  scale: 111 GEO sample records
+  modalities:
+  - expression-array
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE25192&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE25nnn/GSE25192/suppl/GSE25192_RAW.tar
+  size_bytes: 412559360
+  license: unknown
+  access: open
+  accessions:
+  - GSE25192
+  - PRJNA134297
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:21569348
+    - 10.1186/1755-8794-4-38
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    why: Historical expression comparator for the Colon 38 naming and provenance question in conjecture
+      290.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Review assay channel orientation and tissue labels. Only the tumor subset measures the tumor
+    specimens. The stock name does not prove equivalence to current MC38 material. Probe-level signal has
+    limited isoform resolution. Dataset reuse terms unverified.

@@ -15670,3 +15670,116 @@
   agent_access: Use the GEO text endpoint for SuperSeries metadata and sample links. The run manifest is https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1079738&result=read_run&fields=run_accession,study_accession,scientific_name,library_strategy,study_title,read_count&format=tsv.
   caveats: Only a subset of biological questions and models from DrugMap are represented. GEO does not specify
     a dataset-level license in the series record. The PRIDE license does not automatically apply.
+- id: ena-t24-mitd1-rna
+  name: T24 bladder cell RNA comparison (ENA SRP278535)
+  category: cancer-genomics
+  species:
+  - human
+  description: Five T24 RNA-seq runs include three distinct MITD1-labeled samples, a negative control and
+    a blank. The public study has one run per sample.
+  scale: 5 public runs, 5 BioSample records, 10 FASTQ objects
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - fastq
+  - gzip
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJNA658813
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP278535&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 14799846763
+  license: unknown
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  accessions:
+  - PRJNA658813
+  - SRP278535
+  provenance:
+    maintainer: European Nucleotide Archive
+    key_refs:
+    - SRP278535
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Human cancer-cell dataset cited in conjecture 322. Can help assess how much independent support
+      exists for an unusual RNA processing observation.
+  agent_access: Use the unauthenticated ENA read-run report. Split paired paths, byte counts and MD5 fields
+    together. Verify each file against the manifest. Retain library type and run-to-sample relationships.
+  caveats: One T24 study with distinct conditions provides no independent laboratory replication. RNA alignments
+    alone do not establish mechanism, translation or relevance to SCLC or CRC. Public release does not establish
+    a study-specific reuse license.
+- id: geo-gse335237-hct116-stress-rna
+  name: HCT116-labeled stress RNA and coverage (GEO GSE335237)
+  category: cancer-genomics
+  species:
+  - human
+  description: All six source-name fields identify HCT116. The HCT116 file names include strand-specific
+    coverage. GEO lists three groups of two and the run report has six entries.
+  scale: 6 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE335237&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE335nnn/GSE335237/suppl/GSE335237_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP708976&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE335237
+  - PRJNA1477640
+  - SRP708976
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE335237
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Colorectal cell-line counterpart to the HEK series cited in conjecture 144.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects RAW.tar.
+    Use !Series_supplementary_file for all 8 file links. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads. The separate ENA TSV lists 6 runs.
+    Check availability, file sizes and MD5 individually.
+  caveats: The overall design refers to HEK293 despite HCT116 sample and file labels. Resolve this conflict
+    before use. Related to GSE310049 and unsuitable as independent confirmation. Dataset reuse terms unverified.
+- id: geo-gse198630-crc-two-lines-stress
+  name: HCT116 and SW620 colorectal line RNA comparisons (GEO GSE198630)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series has six RNA libraries per line. Four processed differential-expression files have
+    gene, locus and sample comparison fields. ENA lists 12 runs.
+  scale: 12 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198630&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE198nnn/GSE198630/suppl/GSE198630_HCT_Gene_Exp_Cela_2uM.diff.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP364049&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE198630
+  - PRJNA816185
+  - SRP364049
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36732502
+    - 10.1038/s41392-022-01231-4
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Colorectal comparator cited in conjecture 144 for a stress-associated transcript observation.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects HCT_Gene_Exp_Cela_2uM.diff.gz.
+    Use !Series_supplementary_file for all 4 file links. The separate ENA TSV lists 12 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: The direct table covers one HCT116 comparison. A processed gene test does not identify a chimeric
+    molecule. Dataset reuse terms unverified.
