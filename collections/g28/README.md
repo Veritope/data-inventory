@@ -370,3 +370,11 @@ The offline check uses Python 3.11+ and the standard library. The optional workb
 | GSE128956 | 2 | 0 | MET overexpression in both libraries. The FPKM worksheet uses an older genome annotation and one sample per construct. |
 
 The GSE181673 BioProject includes [six genomic amplicon runs](lung-model-excluded.tsv) that are absent from its RNA sample list. Do not include them in the RNA total. Use `python3 -B collections/g28/verify_lung_model_runs.py` to check the tables locally. Add `--live` to rejoin the GEO families and ENA reports or `--files DIRECTORY` to check all seven downloads, the archive membership and the compressed table hashes. No raw sequencing data are distributed here. Check original commercial and reuse terms.
+
+### GSE283955 archive depth
+
+The [library audit](lung-model-depth.tsv) matches each of the 12 deposited Salmon tables to a paired SRA run. The sum of NumReads ranges from 89.36 to 103.25 times the number of archived spots in the corresponding run. This remains a large discrepancy if both reads in each pair are counted. The sample protocols describe an average of 35 million reads per library after filtering. The 12 public runs contain 4,797,152 spots in total. Their original archive MD5 values, locally measured SHA256 values, read counts and base counts agree with the run metadata.
+
+The archive alone cannot reproduce the deposited expression estimates at their reported depth. The reason for the difference is unresolved. Avoid pooling Salmon counts with counts obtained by directly searching these archived reads. A zero in the latter has limited sensitivity. When comparing splice fractions or per-million values, use the measured run depth and consider selection of the archived subset.
+
+Run `python3 -B collections/g28/verify_lung_depth.py` to check the table and joins. Supply `--files DIR` for the GEO tarball to recompute the sums with decimal arithmetic, `--archives DIR` for the twelve original RUN.sra files to check both hashes, or `--live` to recheck current NCBI file sizes and MD5s. A regenerated archive may change its digest. Preserve the version used in downstream work.
