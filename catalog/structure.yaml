@@ -2948,3 +2948,143 @@
   caveats: 'Implicit-solvent (GB99dms / GBNeck2) REMD breadth-first sampling (not every 20-mer dimer reaches
     full equilibrium convergence; check round-trip and dual-force-field overlap subsets when benchmarking
     Boltzmann generators or explicit-solvent OpenMM RBFE/PMF).'
+
+- id: rascore-ras-structure-annotations
+  name: Rascore RAS structures, switch states, pockets and interfaces (Parker et al.)
+  category: structure
+  species:
+  - human
+  description: The deposited tables annotate human KRAS, HRAS and NRAS chains with nucleotide state, mutations,
+    conformer labels, protein contacts and crystallographic metadata. Companion tables describe interfaces
+    and pockets.
+  scale: 767 entries from 442 PDB IDs, 161 interface rows and 2,620 pocket rows at commit 8f77dc201cf9
+  modalities:
+  - protein-structures
+  - structural-biology
+  formats:
+  - tsv
+  - json
+  landing_url: https://dunbrack.fccc.edu/rascore/
+  download_url: https://raw.githubusercontent.com/mitch-parker/rascore/8f77dc201cf9b1eb838d8e0d4d15bc0397dc3769/src/rascore/util/data/entry.tsv
+  api: https://api.github.com/repos/mitch-parker/rascore/git/trees/main?recursive=1
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Parker, Meyer, Golemis and Dunbrack
+    key_refs:
+    - 10.1158/0008-5472.CAN-22-0804
+    - PMID:35536216
+  accessions:
+  - P01116
+  - P01112
+  - P01111
+  relevance:
+    programs:
+    - design
+    why: Compare KRAS conformer, partner and pocket assignments with independent geometry calculations in G32.
+  agent_access: Fetch the pinned entry.tsv. Replace its filename with interface.tsv or pocket.tsv for companion
+    tables. Use the GitHub tree to inspect newer versions.
+  caveats: Derived from the PDB. Multiple chains, repeated crystals and related studies must be grouped. The
+    repository has an Apache 2.0 license, but separate table redistribution terms were not established.
+- id: leini-kras-tip3p-zenodo7341954
+  name: KRAS switch-II pocket hydration and Thr58, TIP3P (Leini and Pantsar)
+  category: structure
+  species:
+  - human
+  description: The archive holds Desmond molecular dynamics trajectories and CMS files for the TIP3P water
+    model. The authors studied the conserved water associated with Thr58 in human KRAS complexes.
+  scale: 60 deposited files
+  modalities:
+  - molecular-dynamics
+  - structural-biology
+  formats:
+  - zip
+  landing_url: https://zenodo.org/records/7341954
+  api: https://zenodo.org/api/records/7341954
+  license: CC BY 4.0
+  access: open
+  provenance:
+    maintainer: Leini and Pantsar via Zenodo
+    key_refs:
+    - 10.5281/zenodo.7341954
+    - 10.1021/acs.jcim.2c01479
+    - PMID:36854010
+  accessions:
+  - 10.5281/zenodo.7341954
+  relevance:
+    programs:
+    - design
+    why: Assess solvent-model dependence when evaluating apparent KRAS switch-II selectivity in G32.
+  agent_access: Inspect files[].key, size and checksum before selective downloads via files[].links.self. The
+    full collection is multi-gigabyte.
+  caveats: Simulation output from one study across Zenodo 7341954, 7342311 and 7656467. Shared starting structures
+    and model assumptions preclude biological replication. Separate software licensing may apply.
+  size_bytes: 25020651992
+- id: leini-kras-tip4p-zenodo7342311
+  name: KRAS switch-II pocket hydration and Thr58, TIP4P (Leini and Pantsar)
+  category: structure
+  species:
+  - human
+  description: The archive holds Desmond molecular dynamics trajectories and CMS files for the TIP4P water
+    model. The authors studied the conserved water associated with Thr58 in human KRAS complexes.
+  scale: 60 deposited files
+  modalities:
+  - molecular-dynamics
+  - structural-biology
+  formats:
+  - zip
+  landing_url: https://zenodo.org/records/7342311
+  api: https://zenodo.org/api/records/7342311
+  license: CC BY 4.0
+  access: open
+  provenance:
+    maintainer: Leini and Pantsar via Zenodo
+    key_refs:
+    - 10.5281/zenodo.7342311
+    - 10.1021/acs.jcim.2c01479
+    - PMID:36854010
+  accessions:
+  - 10.5281/zenodo.7342311
+  relevance:
+    programs:
+    - design
+    why: Assess solvent-model dependence when evaluating apparent KRAS switch-II selectivity in G32.
+  agent_access: Inspect files[].key, size and checksum before selective downloads via files[].links.self. The
+    full collection is multi-gigabyte.
+  caveats: Simulation output from one study across Zenodo 7341954, 7342311 and 7656467. Shared starting structures
+    and model assumptions preclude biological replication. Separate software licensing may apply.
+  size_bytes: 32595574588
+- id: leini-kras-watermap-zenodo7656467
+  name: KRAS switch-II pocket hydration and Thr58, WaterMap (Leini and Pantsar)
+  category: structure
+  species:
+  - human
+  description: The archive holds WaterMap hydration calculations for KRAS switch-II pocket structures. The
+    authors studied the conserved water associated with Thr58 in human KRAS complexes.
+  scale: 68 deposited files
+  modalities:
+  - molecular-dynamics
+  - structural-biology
+  formats:
+  - zip
+  landing_url: https://zenodo.org/records/7656467
+  api: https://zenodo.org/api/records/7656467
+  license: CC BY 4.0
+  access: open
+  provenance:
+    maintainer: Leini and Pantsar via Zenodo
+    key_refs:
+    - 10.5281/zenodo.7656467
+    - 10.1021/acs.jcim.2c01479
+    - PMID:36854010
+  accessions:
+  - 10.5281/zenodo.7656467
+  relevance:
+    programs:
+    - design
+    why: Assess solvent-model dependence when evaluating apparent KRAS switch-II selectivity in G32.
+  agent_access: Inspect files[].key, size and checksum before selective downloads via files[].links.self. The
+    full collection is multi-gigabyte.
+  caveats: Simulation output from one study across Zenodo 7341954, 7342311 and 7656467. Shared starting structures
+    and model assumptions preclude biological replication. Separate software licensing may apply.
+  size_bytes: 3770994909
