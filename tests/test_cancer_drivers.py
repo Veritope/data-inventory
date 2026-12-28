@@ -74,6 +74,24 @@ class DriverEvidence(unittest.TestCase):
         self.assertTrue(reader.search(["EGFR"], layers=["reference"],
                                       roles=["several_documents_kd"]))
 
+    def test_second_partner_filters(self):
+        rows = reader.search(["ALK", "RET", "ROS1", "NTRK1", "NTRK2", "NTRK3"],
+                             providers=["cBioPortal"], roles=["sv_second_partner"])
+        self.assertEqual({r["marker"] for r in rows},
+                         {"ALK", "RET", "ROS1", "NTRK1", "NTRK2", "NTRK3"})
+
+    def test_file_inventory(self):
+        records = reader.objects("PDC000771", assays=["dia"], scopes=["all"])
+        self.assertEqual(len(records), 2)
+        self.assertEqual({r["level"] for r in records}, {"file"})
+        self.assertEqual(len(reader.objects("PanCan", providers=["GDC"])), 6)
+        self.assertEqual(len(reader.objects("all", providers=["CELLxGENE"])), 256)
+        self.assertEqual(len(reader.objects("all", providers=["DepMap"])), 0)
+        with self.assertRaisesRegex(ValueError, "size mismatch"):
+            reader.file_check("pa/source-mc3.json", HERE / "README.md")
+        with self.assertRaises(ValueError):
+            reader.objects("missing_accession")
+
     def test_source_safety(self):
         for item in reader.records("resources"):
             for field in ("title", "context", "accession", "overlap_hint"):

@@ -2,9 +2,9 @@
 
 **28 December 2026** · [Gene crosswalk](genes.tsv) · [Evidence types](roles.tsv) · [Offline reader](query.py) · [Checksums](SHA256SUMS)
 
-Find the accession, assay and supporting source for a human cancer gene or event. The snapshot links **41 genes** and five additional search keys to **14,888 resources** through **70,645 links**. A resource can be a whole study, an assay-specific subset, a project, a registration or a reference table. Totals across sources overcount independent cohorts.
+Find the accession, assay and supporting source for a human cancer gene or event. The snapshot links **41 genes** and five additional search keys to **14,888 resources** through **70,912 links**. A resource can be a whole study, an assay-specific subset, a project, a registration or a reference table. Totals across sources overcount independent cohorts.
 
-The processed feature inventory covers 256 human CELLxGENE datasets. In this release 158 of the 166 datasets with canonical observations have count checks. Unchecked releases contribute only feature evidence.
+The processed feature inventory covers 256 human CELLxGENE datasets. In this release 161 of the 166 datasets with canonical observations have count checks. Unchecked releases contribute only feature evidence.
 
 ## Use the reader
 
@@ -42,13 +42,26 @@ Resolve `evidence.tsv` through `resources.tsv` on `resource` and [the 68 role de
 
 ## Measurement boundaries
 
-- **cBioPortal and GDC.** cBioPortal single-gene links require positive counts and aligned panel counts. Joint links require positive filtered profiles and consistency checks. A GDC occurrence can recur in a case. Controlled files are outside the reader.
+- **cBioPortal and GDC.** cBioPortal single-gene links require positive counts and aligned panel counts. Joint links require positive filtered profiles and consistency checks. Second-partner filters cover ALK, ROS1, RET, NTRK1, NTRK2 and NTRK3. A positive structural record does not prove an expressed fusion. A GDC occurrence can recur in a case. Controlled files are outside the reader.
 - **PanCan and Gao.** TCGA RNA uses a single quality-checked primary record per eligible case. Solid normal comparisons use the same case and platform. MC3 groups use mapped, passing coding or splice calls and a separate no-row group. The [Pan-Cancer Atlas](https://gdc.cancer.gov/about-data/publications/pancanatlas), [RNA fusion supplement](https://doi.org/10.1016/j.celrep.2018.03.050), GDC, HPA, IntOGen and cBioPortal can reuse TCGA.
 - **PDC.** The provider `PDC` reports study-wide spectral counts. `PDC-Protein` restricts quantitative assemblies to explicitly typed tissue specimens with unique sample and case-role matches. It uses reported log ratios or normalized DIA intensities. Named numerator and denominator channels must have the same reference for paired comparisons. Whole-study and subset entries refer to the same PDC accession. Clinical material may occur in multiple experiments. The PDC overlap hint groups releases linked by identical paired case and sample labels or matching case labels in the same program. It uses the smallest accession in the group. Check all source materials again for unrecognized reuse.
 - **CELLxGENE.** Feature presence comes from the processed H5AD gene index. Detection uses the raw count layer when present, otherwise the count matrix, with a verified Ensembl match. Use nonempty canonical records, in-tissue where provided, with tissue sample type and an oncology-related disease label. That label can include nonmalignant disease and normal cells in a cancer sample. Canonical records (`is_primary_data`) indicate dataset provenance. Cells, nuclei, spots and beads are different units from patients. References are the [CZ CELLxGENE Discover collections](https://cellxgene.cziscience.com/collections) and linked publications.
 - **Tissue and model references.** GTEx medians were checked against public v10 expression matrices. GTEx and HPA include overlapping reference sources. Compare like units and strata only. Group related lines when comparing DepMap, CCLE or ProCan. See [DepMap 24Q4](https://doi.org/10.25452/figshare.plus.27993248.v1), [CCLE](https://doi.org/10.1016/j.cell.2019.12.023) and [ProCan](https://doi.org/10.6084/m9.figshare.19345397.v1).
 - **Clinical and literature leads.** ClinicalTrials.gov records are provided by sponsors and investigators. Titles, study arms, baseline categories and reported outcomes have distinct roles. A denominator is checked only for the explicit denominator role. Inspect the registration and any amendments. GEO, ArrayExpress, Expression Atlas and PRIDE references can overlap.
 - **Structural and curated sources.** HGNC, reviewed UniProt proteins and PDBe mappings anchor identity. ClinVar, ClinGen, CIViC and IntOGen require source review. The ChEMBL 37 index filters for positive, exact, nM binding records with duplicate and validity flags cleared. The direct human roles also require a matching source document, relationship D, confidence score 9 and human assay taxon 9606. The several-document roles require the same compound identifier, endpoint and assay format across two or more documents after removing linked variant records. Missing variant links leave the construct uncertain. Multiple documents can reuse measurements. A human target ID alone cannot establish a human assay, construct, selectivity, efficacy or calibrated affinity model.
+
+## Locate files
+
+[The file index](objects.tsv) names public objects, their accession, assay, byte size and verification level. Select a source using the gene lookup, then inspect its whole file manifest. A file belongs to a release. Its presence does not establish that it contains a measurement for a particular marker. The explicit file scopes can include references or mixed material.
+
+```sh
+python3 -B query.py --objects PanCan --provider GDC
+python3 -B query.py --objects PDC000771 --assay dia --scope all
+python3 -B query.py --objects all --provider CELLxGENE --format csv --limit 0
+python3 -B query.py --verify-file pa/source-rna.json ./local-rna-matrix.tsv
+```
+
+The verifier accepts a file ID or receipt and a local file. Use the original provider bytes without changing compression or line endings. The `file` level compares the entire file against the retrieval SHA-256. The `ranges` level checks only the recorded byte spans and total file length. The `listing` level uses provider size and MD5 and does not claim an independent download. MD5 is a compatibility check supplied by the source. Use the provider landing page and stable file ID to locate PDC downloads. Temporary links are never stored. Apply the source terms before obtaining any data.
 
 ## Recheck sources
 

@@ -20,6 +20,8 @@ ORDER = ("PanCan", "PDC-Protein", "Gao", "GDC", "PDC", "cBioPortal", "CELLxGENE"
 FIELDS = ("marker", "resource", "layer", "role", "provider", "accession", "scope",
           "title", "context", "overlap_hint", "catalog_ids", "url", "checks")
 COUNTS = ("marker", "layer", "provider", "role", "scope", "resources")
+OBJECT_FIELDS = ("provider", "accession", "assay", "file_type", "file_id", "level", "scope",
+                 "bytes", "md5", "receipt", "manifest", "url")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -88,7 +90,7 @@ def verify(folder=ROOT, catalog=None):
               f"Checksum mismatch for {name}")
         manifest[name] = digest
     expected = {"genes.tsv", "resources.tsv", "roles.tsv", "evidence.tsv", "checks.tsv",
-                "post-bodies.tsv", "byte-ranges.tsv", "query.py", "README.md"}
+                "post-bodies.tsv", "byte-ranges.tsv", "objects.tsv", "query.py", "README.md"}
     check(set(manifest) == expected, "Incomplete manifest")
     genes = index("genes", "symbol", folder)
     check(len(genes) == 41 and len({x["ensembl_gene"] for x in genes.values()}) == 41,
@@ -123,6 +125,28 @@ def verify(folder=ROOT, catalog=None):
         check(sources[key]["sha256"] == digest and
               sum(b - a + 1 for a, b, _ in segments) == int(sources[key]["bytes"]),
               f"Range receipt mismatch for {key}")
+    files = set()
+    for row in records("objects", folder):
+        tag = row["provider"], row["accession"], row["file_id"]
+        mode = row["level"]
+        check(tag not in files and all(tag) and mode in ("file", "ranges", "listing") and
+              row["url"].startswith("https://") and int(row["bytes"]) > 0 and
+              (not row["md5"] or re.fullmatch("[a-f0-9]{32}", row["md5"])), "Invalid file entry")
+        files.add(tag)
+        if row["manifest"]:
+            refs.add(row["manifest"])
+        src = row["receipt"]
+        if mode == "listing":
+            check(row["manifest"] and not src and row["md5"], "Missing manifest")
+            continue
+        refs.add(src)
+        check(src in sources, "Missing object receipt")
+        if mode == "file":
+            check(sources[src]["mode"] != "ranges" and row["bytes"] == sources[src]["bytes"],
+                  "Full object size mismatch")
+        else:
+            check(src in chunks and max(b for _, b, _ in chunks[src]) < int(row["bytes"]),
+                  "Range exceeds object length")
     for key, row in resources.items():
         check(key == row["provider"] + "/" + row["accession"], f"Invalid ID {key}")
         check(row["url"].startswith("https://") and row["record_check"] in sources,
@@ -147,7 +171,59 @@ def verify(folder=ROOT, catalog=None):
     check(seen == resources.keys(), "Unlinked resource")
     check(used_roles == roles.keys(), "Unlinked role")
     return dict(symbols=len(genes), resources=len(resources), links=len(links),
-                checks=len(sources), roles=len(used_roles))
+                checks=len(sources), roles=len(used_roles), files=len(files))
+
+
+def objects(accession, providers=(), assays=(), scopes=(), folder=ROOT):
+    data = list(records("objects", folder))
+    def choose(values):
+        return {value.casefold() for value in values}
+
+    providers = choose(providers)
+    assays = choose(assays)
+    scopes = choose(scopes)
+    for key, options in (("provider", providers), ("assay", assays), ("scope", scopes - {"all"})):
+        check(options <= {r[key].casefold() for r in data}, "Unknown file " + key)
+    check(accession.casefold() in {"all"} | {r["accession"].casefold() for r in data},
+          "Unknown accession in file inventory")
+    return [r for r in data if accession.casefold() in ("all", r["accession"].casefold())
+            and (not providers or r["provider"].casefold() in providers)
+            and (not assays or r["assay"].casefold() in assays)
+            and ((not scopes and r["scope"] not in SCOPES_HIDDEN)
+                 or "all" in scopes or r["scope"] in scopes)]
+
+
+def file_check(key, path, folder=ROOT):
+    """Check a local object in the scope supported by its receipt."""
+    matches = [r for r in records("objects", folder)
+               if key and key in (r["file_id"], r["receipt"])]
+    check(len(matches) == 1, "Expected one exact file ID or receipt key")
+    row = matches[0]
+    check(path.is_file() and path.stat().st_size == int(row["bytes"]), "File size mismatch")
+    src = row["receipt"]
+    result = {"file_id": row["file_id"], "level": row["level"], "bytes": int(row["bytes"])}
+    with path.open("rb") as stream:
+        if row["level"] == "ranges":
+            spans = [x for x in records("byte-ranges", folder) if x["source"] == src]
+            check(spans, "Missing range ledger")
+            for part in spans:
+                a, b = int(part["start"]), int(part["end_inclusive"])
+                stream.seek(a)
+                check(sha(stream.read(b - a + 1)) == part["range_sha256"], "Range mismatch")
+            return dict(result, verified="listed ranges only", ranges=len(spans))
+        digest = hashlib.sha256()
+        original = hashlib.md5(usedforsecurity=False)
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+            original.update(block)
+        if row["md5"]:
+            check(row["md5"] == original.hexdigest(), "Provider MD5 mismatch")
+        if row["level"] == "listing":
+            check(row["md5"], "No provider digest")
+            return dict(result, verified="provider size and MD5 only")
+        check(index("checks", "source", folder)[src]["sha256"] == digest.hexdigest(),
+              "File SHA-256 mismatch")
+        return dict(result, verified="whole file", sha256=digest.hexdigest())
 
 
 def search(values=(), *, layers=("reported",), providers=(), roles=(), scopes=(),
@@ -220,6 +296,7 @@ def main(argv=None):
     parser.add_argument("--scope", action="append", help="Repeat a scope or use all to include models and mixed studies")
     parser.add_argument("--role", action="append", help="Repeat to include more than one role")
     parser.add_argument("--provider", action="append", help="Source name, case insensitive")
+    parser.add_argument("--assay", action="append", help="Filter --objects by assay")
     parser.add_argument("--text", default="", help="Literal title, accession, context or overlap search")
     parser.add_argument("--shared", action="store_true", help="Require all markers at resource level")
     parser.add_argument("--summary", action="store_true", help="Return resource counts by source, role and scope")
@@ -229,7 +306,14 @@ def main(argv=None):
     options.add_argument("--list", action="store_true", help="Show symbols, events, roles and scopes")
     options.add_argument("--verify", action="store_true", help="Verify files and cross-references offline")
     options.add_argument("--check", metavar="SOURCE", help="Print a receipt and any associated POST body")
+    options.add_argument("--objects", metavar="ACCESSION", help="File inventory for an accession or all")
+    options.add_argument("--verify-file", nargs=2, metavar=("FILE_ID", "PATH"),
+                         help="Check a local file against an exact ID or receipt")
     args = parser.parse_args(argv)
+    if args.assay and not args.objects:
+        parser.error("--assay requires --objects")
+    if args.objects and (args.markers or args.layer or args.role or args.shared or args.summary or args.text):
+        parser.error("File queries support accession, provider, assay, scope, format and limit")
     if args.limit < 0:
         parser.error("Use a nonnegative limit")
     try:
@@ -239,6 +323,16 @@ def main(argv=None):
             print(json.dumps(dict(symbols=sorted(index("genes", "symbol", ROOT)), events=SPECIAL,
                                   roles=list(records("roles")),
                                   scopes=sorted({r["scope"] for r in records("resources")})), indent=2))
+        elif args.objects:
+            rows = objects(args.objects, args.provider or (), args.assay or (), args.scope or ())
+            if args.limit and len(rows) > args.limit:
+                print(f"Showing {args.limit} of {len(rows)} rows. Use --limit 0 for all.", file=sys.stderr)
+                rows = rows[:args.limit]
+            if not rows and not args.scope:
+                print("No files in the default scopes. Use --scope all to inspect mixed material.", file=sys.stderr)
+            display(rows, OBJECT_FIELDS, args.format)
+        elif args.verify_file:
+            print(json.dumps(file_check(args.verify_file[0], Path(args.verify_file[1])), indent=2))
         elif args.check:
             source = index("checks", "source", ROOT).get(args.check)
             if not source:
