@@ -7958,3 +7958,48 @@
   caveats: Only two of the 20 run records sharing these BioSamples match the specified SRA experiments
     in the ENA project report. Both are from one source. Keep assemblies separate. Verify reuse rights
     before redistribution or commercial use.
+
+- id: gtex-adult-median-junction-transcript-api
+  name: GTEx adult tissue junction and transcript medians, v11 and v8
+  category: healthy-baseline
+  species:
+  - human
+  description: Aggregated public median-junction read counts and transcript TPM endpoints. Both return versioned
+    identifiers for tissue-level checks without retrieving per-sample quantities.
+  scale: Verified the two expression endpoints in four adult tissues for two genes across v11 and v8. The checks
+    returned 1,052 aggregate records.
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  - transcript-tpm
+  formats:
+  - api
+  - json
+  landing_url: https://gtexportal.org/home/api
+  api: https://gtexportal.org/api/v2/expression/medianTranscriptExpression?datasetId=gtex_v11&gencodeId=ENSG00000143850.17&gencodeId=ENSG00000137497.19&tissueSiteDetailId=Kidney_Cortex&tissueSiteDetailId=Colon_Transverse&tissueSiteDetailId=Colon_Sigmoid&tissueSiteDetailId=Lung&itemsPerPage=20000
+  download_url: https://gtexportal.org/api/v2/expression/medianJunctionExpression?datasetId=gtex_v11&gencodeId=ENSG00000143850.17&gencodeId=ENSG00000137497.19&tissueSiteDetailId=Kidney_Cortex&tissueSiteDetailId=Colon_Transverse&tissueSiteDetailId=Colon_Sigmoid&tissueSiteDetailId=Lung&itemsPerPage=20000
+  accessions:
+  - GTEx-v11
+  - GTEx-v8
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  provenance:
+    maintainer: GTEx Consortium and Broad Institute
+    key_refs:
+    - 10.1126/science.aaz1776
+    - https://gtexportal.org/api/v2/metadata/dataset
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Review normal tissue junction support and guard against merging mismatched transcript versions when
+      studying peptide context.
+  agent_access: Use reference/gene to resolve GENCODE v47 for release 11 and v26 for release 8 on hg38. Query
+    medianJunctionExpression and medianTranscriptExpression separately with repeated tissueSiteDetailId parameters.
+    Check the paging_info field.
+  caveats: Summary layers of GTEx expression data already in the inventory. Different releases reuse samples
+    and may reallocate reads among changing transcript catalogs. Distant junction medians do not phase a single
+    molecule. A sum of medians does not equal median total expression. The portal and study overview load through
+    JavaScript. Verify current public-use conditions at GTEx and do not infer release equivalence from shared
+    endpoints.
