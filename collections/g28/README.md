@@ -133,3 +133,13 @@ python3 -B collections/g28/verify_start_files.py --live
 ~~~
 
 The default verifies the manifest, run joins and totals. The live option retrieves four family SOFT files and the 55 selected products, checks file membership, hashes, lengths and basic formats. Use `--cache DIR` instead to check a flat local copy containing the original GEO filenames.
+
+## Matched colorectal RNA
+
+[colorectal-pairs.tsv](colorectal-pairs.tsv) maps 43 paired resections to 86 public runs. Read the pair column as a string. Each pair has one tumor row and one adjacent row. There are 21 early-onset pairs in [GSE196006](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE196006) and 22 later-onset pairs in [GSE251845](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251845). The [comparative paper](https://europepmc.org/articles/PMC11047122) identifies which archive contains each cohort. The [earlier study](https://pubmed.ncbi.nlm.nih.gov/36139061/) reappears in that comparison.
+
+GEO titles determine the within-series pairs. The verifier checks the early Normal and Tumor suffixes against the tissue fields. The later C rows all carry a stage and every N row has NA. Each row agrees on experiment and BioSample accessions, GEO identifier and sample title between GEO and ENA. Only series-local pair numbers appear in the table. Compare the bulk tissue arms within pairs and keep cohorts separate. Adjacent tissue is a limited control, and the two series do not establish MSS status for every sample.
+
+Choose one archive per run. The two ENA mates and one NCBI SRA object represent the same library. The 2,647,866,326 spots count pairs once. The checksums and compressed file sizes are archive metadata checked 2026-12-28. Verify the corresponding bytes after transfer. The table includes no participant sequences. Follow the original data terms and verify any commercial use.
+
+Run `python3 -B collections/g28/verify_colorectal_pairs.py` for local checks. Add `--live` to compare every field against GEO SOFT, ENA and NCBI metadata using Python 3.10 or later.
