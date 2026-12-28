@@ -5103,6 +5103,8 @@
     - 10.1038/s41588-021-00924-w
     - PMID:32913098
     - PMID:23755361
+    - PMID:37721944
+    - 10.5281/zenodo.3366280
   relevance:
     programs:
     - presentation
@@ -5116,6 +5118,14 @@
   caveats: GTEx versions and multiple methods share donors. Count each underlying cohort once. A credible
     set is conditional on the association model. Its absence is inconclusive. The same variant can appear
     under more than one rsID. Attribute the original studies and the Catalogue and identify modifications.
+    Local QC on 2026-12-28 found 29 of 145 LeafCutter datasets with less than 90 percent agreement between
+    the cluster strand suffix and the GRCh38 GT-AG direction in at least one of two products. Count distinct
+    chromosome, flanking endpoints and strand within each file, requiring at least 100 informative intervals.
+    Of 290 credible-set and permutation files, 43 were below 5 percent and 15 were between 5 and 95 percent.
+    GENCODE v30 exon adjacency reproduced these 58 classifications. Examples include FUSION QTD000089
+    and MAGE QTD000768. Check each interval and retain original labels and betas. Opposite labels can
+    occur at the same coordinates. Do not invert effect estimates or treat these labels as independent
+    replication.
   license_url: https://www.ebi.ac.uk/eqtl/License/
 - id: human-srp077998-rna
   name: Adult primary epicardial cells and hPSC-derived comparators (SRP077998)
@@ -5677,3 +5687,94 @@
     to HPA consensus. Tissue medians do not sum to one million in every column and
     omit within-tissue variation. Some labels denote cell lines. Respect GTEx
     terms and attribution. Individual-level material has separate access controls.
+- id: eqtl-catalogue-r7-human-legacy-summary-statistics
+  name: eQTL Catalogue release 7 archived association and fine-mapping tables
+  category: healthy-baseline
+  species:
+  - human
+  description: Earlier human molecular QTL results in compressed text tables. The release-specific manifest
+    distinguishes expression, exon and transcript measures, splice clusters, microarrays and aptamer data.
+    The linked directory exposes per-study permutation and association products.
+  scale: 758 dataset IDs in 42 study IDs, including 113 LeafCutter datasets. Eight files checked across
+    FUSION, GENCORD and GTEx.
+  modalities:
+  - eqtl
+  - sqtl
+  - fine-mapping
+  - summary-statistics
+  formats:
+  - tsv
+  - tsv.gz
+  landing_url: https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/
+  download_url: https://raw.githubusercontent.com/eQTL-Catalogue/eQTL-Catalogue-resources/master/data_tables/dataset_metadata_r7.tsv
+  api: https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/susie/
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - eQTL-Catalogue-r7
+  - QTD000089
+  - QTD000094
+  - QTD000104
+  - QTD000135
+  provenance:
+    maintainer: eQTL Catalogue consortium at EMBL-EBI and University of Tartu
+    key_refs:
+    - PMID:34493866
+    - PMID:37721944
+  relevance:
+    programs:
+    - presentation
+    why: Check reproducibility of human splice annotations, identifiers and signal selection between releases.
+      Older GTEx results enable version comparisons at G28 loci.
+  agent_access: Verified 2026-12-28. Match study_id and dataset_id in dataset_metadata_r7.tsv. Under sumstats/
+    or susie/ open study_id/dataset_id/dataset_id.permuted.tsv.gz or dataset_id.credible_sets.tsv.gz as
+    appropriate. Both gzip products were decoded for all four listed datasets.
+  caveats: Overlaps release 8. The same dataset ID may describe a different sample size or GTEx release.
+    Join on genomic coordinates and alleles after checking the reference build. In QTD000089 and QTD000094
+    many cluster labels oppose independent GRCh38 splice motifs in both releases. Do not invert effect
+    estimates. Attribute the Catalogue, source cohorts and modifications.
+  license_url: https://www.ebi.ac.uk/eqtl/License/
+- id: eqtl-catalogue-processed-rna-counts-library-metadata
+  name: eQTL Catalogue public RNA count matrices and sequencing protocols
+  category: healthy-baseline
+  species:
+  - human
+  description: Public processed RNA sequencing counts and accompanying protocol tables from human studies.
+    Metadata include tissue or cell group, paired and stranded flags, read length and QC fields. BLUEPRINT
+    has separate single-end and paired-end files.
+  scale: 16 count matrices and 16 metadata files across 15 study labels, including GTEx v8, FUSION, GENCORD,
+    HipSci and BLUEPRINT.
+  modalities:
+  - bulk-rna-seq
+  - gene-counts
+  - library-metadata
+  formats:
+  - tsv
+  - tsv.gz
+  landing_url: https://zenodo.org/records/4678936
+  download_url: https://zenodo.org/api/records/4678936/files/FUSION.tsv/content
+  api: https://zenodo.org/api/records/4678936
+  size_bytes: 1041058871
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - Zenodo:4678936
+  - 10.5281/zenodo.4678936
+  provenance:
+    maintainer: Alasoo, Kaur and Kerimov, Nurlan via Zenodo
+    key_refs:
+    - PMID:34493866
+    - PMID:37721944
+    - 10.5281/zenodo.4678936
+  relevance:
+    programs:
+    - presentation
+    why: Check whether sequencing design predicts human splice label discrepancies and whether a normal
+      reference covers the appropriate source. Choose comparisons by cell group.
+  agent_access: Verified 2026-12-28. Use the Zenodo API file manifest and published MD5 hashes. Read all
+    16 plain TSV protocol files, verify the matching matrix suffix and preserve one-to-many group membership.
+    FUSION.tsv is a small example. Aggregate protocol fields without joining people across studies.
+  caveats: Historical metadata do not establish the software settings applied in a later release. GTEx
+    v8 differs from v10. Overlaps the association summaries. Preserve sample privacy and original study
+    conditions. Cite the creators, record version and changes under CC BY 4.0.
+  license_url: https://creativecommons.org/licenses/by/4.0/

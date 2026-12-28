@@ -50374,6 +50374,116 @@
     "commercial_use": null
   },
   {
+    "id": "eqtl-catalogue-processed-rna-counts-library-metadata",
+    "name": "eQTL Catalogue public RNA count matrices and sequencing protocols",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Public processed RNA sequencing counts and accompanying protocol tables from human studies. Metadata include tissue or cell group, paired and stranded flags, read length and QC fields. BLUEPRINT has separate single-end and paired-end files.",
+    "scale": "16 count matrices and 16 metadata files across 15 study labels, including GTEx v8, FUSION, GENCORD, HipSci and BLUEPRINT.",
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-counts",
+      "library-metadata"
+    ],
+    "formats": [
+      "tsv",
+      "tsv.gz"
+    ],
+    "landing_url": "https://zenodo.org/records/4678936",
+    "download_url": "https://zenodo.org/api/records/4678936/files/FUSION.tsv/content",
+    "api": "https://zenodo.org/api/records/4678936",
+    "size_bytes": 1041058871,
+    "license": "CC BY 4.0",
+    "access": "open",
+    "accessions": [
+      "Zenodo:4678936",
+      "10.5281/zenodo.4678936"
+    ],
+    "provenance": {
+      "maintainer": "Alasoo, Kaur and Kerimov, Nurlan via Zenodo",
+      "key_refs": [
+        "PMID:34493866",
+        "PMID:37721944",
+        "10.5281/zenodo.4678936"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check whether sequencing design predicts human splice label discrepancies and whether a normal reference covers the appropriate source. Choose comparisons by cell group."
+    },
+    "agent_access": "Verified 2026-12-28. Use the Zenodo API file manifest and published MD5 hashes. Read all 16 plain TSV protocol files, verify the matching matrix suffix and preserve one-to-many group membership. FUSION.tsv is a small example. Aggregate protocol fields without joining people across studies.",
+    "caveats": "Historical metadata do not establish the software settings applied in a later release. GTEx v8 differs from v10. Overlaps the association summaries. Preserve sample privacy and original study conditions. Cite the creators, record version and changes under CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/4678936",
+    "commercial_use": true
+  },
+  {
+    "id": "eqtl-catalogue-r7-human-legacy-summary-statistics",
+    "name": "eQTL Catalogue release 7 archived association and fine-mapping tables",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Earlier human molecular QTL results in compressed text tables. The release-specific manifest distinguishes expression, exon and transcript measures, splice clusters, microarrays and aptamer data. The linked directory exposes per-study permutation and association products.",
+    "scale": "758 dataset IDs in 42 study IDs, including 113 LeafCutter datasets. Eight files checked across FUSION, GENCORD and GTEx.",
+    "modalities": [
+      "eqtl",
+      "sqtl",
+      "fine-mapping",
+      "summary-statistics"
+    ],
+    "formats": [
+      "tsv",
+      "tsv.gz"
+    ],
+    "landing_url": "https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/",
+    "download_url": "https://raw.githubusercontent.com/eQTL-Catalogue/eQTL-Catalogue-resources/master/data_tables/dataset_metadata_r7.tsv",
+    "api": "https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/susie/",
+    "license": "CC BY 4.0",
+    "access": "open",
+    "accessions": [
+      "eQTL-Catalogue-r7",
+      "QTD000089",
+      "QTD000094",
+      "QTD000104",
+      "QTD000135"
+    ],
+    "provenance": {
+      "maintainer": "eQTL Catalogue consortium at EMBL-EBI and University of Tartu",
+      "key_refs": [
+        "PMID:34493866",
+        "PMID:37721944"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check reproducibility of human splice annotations, identifiers and signal selection between releases. Older GTEx results enable version comparisons at G28 loci."
+    },
+    "agent_access": "Verified 2026-12-28. Match study_id and dataset_id in dataset_metadata_r7.tsv. Under sumstats/ or susie/ open study_id/dataset_id/dataset_id.permuted.tsv.gz or dataset_id.credible_sets.tsv.gz as appropriate. Both gzip products were decoded for all four listed datasets.",
+    "caveats": "Overlaps release 8. The same dataset ID may describe a different sample size or GTEx release. Join on genomic coordinates and alleles after checking the reference build. In QTD000089 and QTD000094 many cluster labels oppose independent GRCh38 splice motifs in both releases. Do not invert effect estimates. Attribute the Catalogue, source cohorts and modifications.",
+    "license_url": "https://www.ebi.ac.uk/eqtl/License/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/susie/",
+    "commercial_use": true
+  },
+  {
     "id": "eqtl-catalogue-r8-human-qtl-fine-mapping",
     "name": "eQTL Catalogue release 8 human expression and splicing association summaries",
     "category": "healthy-baseline",
@@ -50409,7 +50519,9 @@
       "key_refs": [
         "10.1038/s41588-021-00924-w",
         "PMID:32913098",
-        "PMID:23755361"
+        "PMID:23755361",
+        "PMID:37721944",
+        "10.5281/zenodo.3366280"
       ]
     },
     "relevance": {
@@ -50419,7 +50531,7 @@
       "why": "Assess G28 splice alternatives against normal human regulatory variation. Compare exact exon boundaries across quantification methods and inspect signals at sites that also overlap proposed peptide sequences."
     },
     "agent_access": "Verified 2026-12-28. Read dataset_metadata_r8.tsv, then use study_id and dataset_id in the linked Parquet path. For permutation summaries change susie to sumstats and credible_sets to permuted. The cc.parquet nominal files cover traits having credible sets. Use the data access guide for release-specific columns.",
-    "caveats": "GTEx versions and multiple methods share donors. Count each underlying cohort once. A credible set is conditional on the association model. Its absence is inconclusive. The same variant can appear under more than one rsID. Attribute the original studies and the Catalogue and identify modifications.",
+    "caveats": "GTEx versions and multiple methods share donors. Count each underlying cohort once. A credible set is conditional on the association model. Its absence is inconclusive. The same variant can appear under more than one rsID. Attribute the original studies and the Catalogue and identify modifications. Local QC on 2026-12-28 found 29 of 145 LeafCutter datasets with less than 90 percent agreement between the cluster strand suffix and the GRCh38 GT-AG direction in at least one of two products. Count distinct chromosome, flanking endpoints and strand within each file, requiring at least 100 informative intervals. Of 290 credible-set and permutation files, 43 were below 5 percent and 15 were between 5 and 95 percent. GENCODE v30 exon adjacency reproduced these 58 classifications. Examples include FUSION QTD000089 and MAGE QTD000768. Check each interval and retain original labels and betas. Opposite labels can occur at the same coordinates. Do not invert effect estimates or treat these labels as independent replication.",
     "license_url": "https://www.ebi.ac.uk/eqtl/License/",
     "agent_automatable": true,
     "open_access": true,
@@ -63621,6 +63733,114 @@
     "commercial_use": null
   },
   {
+    "id": "eqtl-catalogue-ensembl105-phenotype-reference",
+    "name": "eQTL Catalogue gene, exon and transcript phenotype dictionaries",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Identifiers and genomic contexts linking quantified traits to annotated human genes, exons, transcripts and txrevise events. Array and protein dictionaries in this record use an older annotation.",
+    "scale": "Seven files. Ensembl 105 tables contain 61,487 gene, 564,264 exon and 243,577 transcript rows.",
+    "modalities": [
+      "gene-annotation",
+      "transcript-reference",
+      "molecular-trait-metadata"
+    ],
+    "formats": [
+      "tsv.gz"
+    ],
+    "landing_url": "https://zenodo.org/records/7808390",
+    "download_url": "https://zenodo.org/api/records/7808390/files/exon_counts_Ensembl_105_phenotype_metadata.tsv.gz/content",
+    "api": "https://zenodo.org/api/records/7808390",
+    "size_bytes": 24194001,
+    "license": "CC BY 4.0",
+    "access": "open",
+    "accessions": [
+      "Zenodo:7808390",
+      "10.5281/zenodo.7808390"
+    ],
+    "provenance": {
+      "maintainer": "Alasoo, Kaur via Zenodo",
+      "key_refs": [
+        "PMID:34493866",
+        "PMID:37721944",
+        "10.5281/zenodo.7808390"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Trace a QTL row to the intended human splice unit and distinguish measured events from parent genes before prioritizing a candidate."
+    },
+    "agent_access": "Verified 2026-12-28. Use the Zenodo API file manifest and published MD5 hashes. Downloaded and checked Ensembl 105 gene, exon and transcript tables. Use phenotype_id, quant_id, group_id and gene_id at the correct level. The download points to the exon table.",
+    "caveats": "Record 4715946 is another version of the same resource. Deduplicate by concept DOI. Check release and quantification method before joining. These dictionaries are not association results. Cite the creators, record version and changes under CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/7808390",
+    "commercial_use": true
+  },
+  {
+    "id": "eqtl-catalogue-grch38-v30-introns-reference",
+    "name": "eQTL Catalogue reference annotations with GENCODE v30 introns",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "GRCh38 annotations including a strand-specific human intron table with transcript and gene identifiers, GENCODE 30 transcripts and annotation, Ensembl 96 gene models and associated metadata.",
+    "scale": "Six files. The intron table resolves to 364,408 distinct chromosome and endpoint combinations.",
+    "modalities": [
+      "splice-junctions",
+      "gene-annotation",
+      "transcript-reference"
+    ],
+    "formats": [
+      "bed.gz",
+      "gtf.gz",
+      "fasta.gz",
+      "tsv.gz",
+      "tar.gz"
+    ],
+    "landing_url": "https://zenodo.org/records/3366280",
+    "download_url": "https://zenodo.org/api/records/3366280/files/gencode_v30_all_introns.bed.gz/content",
+    "api": "https://zenodo.org/api/records/3366280",
+    "size_bytes": 214802399,
+    "license": "CC BY 4.0",
+    "access": "open",
+    "accessions": [
+      "Zenodo:3366280",
+      "10.5281/zenodo.3366280"
+    ],
+    "provenance": {
+      "maintainer": "Alasoo, Kaur via Zenodo",
+      "key_refs": [
+        "PMID:34493866",
+        "PMID:37721944",
+        "10.5281/zenodo.3366280"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Audit strand and coordinate conventions in G28 human splicing QTL and junction results against an independent annotation release."
+    },
+    "agent_access": "Verified 2026-12-28. Use the Zenodo API file manifest and published MD5 hashes. The linked intron table was downloaded, verified and parsed. For LeafCutter matches, fields 2 and 3 already match the flanking exonic coordinates. Field 6 gives the strand. Keep multiple transcript rows distinct until summarization.",
+    "caveats": "Check coordinate semantics explicitly despite the BED filename. Absence from this older annotation is inconclusive. Original upstream reference terms may apply. Cite the creators, record version and changes under CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/3366280",
+    "commercial_use": true
+  },
+  {
     "id": "flshclust-repeat-associated-clusters",
     "name": "FLSHclust — Deep Terascale Repeat-Associated Protein Clusters & Genomic Loci (Altae-Tran et al. 2023)",
     "category": "reference",
@@ -72732,6 +72952,58 @@
     ],
     "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT06784947?fields=NCTId%2CBriefTitle%2COfficialTitle%2COrganization%2CLeadSponsor%2CCondition%2COverallStatus%2CStudyType%2CDesignInfo%2CPhase%2CEnrollmentInfo%2CStartDate%2CCompletionDate%2CLastUpdatePostDate%2CResultsFirstPostDate%2CResultsSection%2CHasResults&format=json",
     "commercial_use": null
+  },
+  {
+    "id": "txrevise-human-transcription-event-maps",
+    "name": "txrevise human transcription event definitions",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Versioned alternative initiation, internal exon and transcript end event reference files for human transcript quantification. Archives span GRCh37 and GRCh38 annotation releases.",
+    "scale": "Six tar archives including the 41,704,198-byte GRCh38 Ensembl 105 CAGE25 release.",
+    "modalities": [
+      "gene-annotation",
+      "alternative-splicing",
+      "transcript-reference"
+    ],
+    "formats": [
+      "tar.gz"
+    ],
+    "landing_url": "https://zenodo.org/records/6499127",
+    "download_url": "https://zenodo.org/api/records/6499127/files/Homo_sapiens.GRCh38.105.txrevise.CAGE25.tar.gz/content",
+    "api": "https://zenodo.org/api/records/6499127",
+    "size_bytes": 205653019,
+    "license": "CC BY 4.0",
+    "access": "open",
+    "accessions": [
+      "Zenodo:6499127",
+      "10.5281/zenodo.6499127"
+    ],
+    "provenance": {
+      "maintainer": "Alasoo, Kaur via Zenodo",
+      "key_refs": [
+        "10.7554/eLife.41673",
+        "PMID:37721944",
+        "10.5281/zenodo.6499127"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Separate promoter and terminal processing changes from internal splice alternatives when testing the source of a proposed human peptide."
+    },
+    "agent_access": "Verified 2026-12-28. Use the Zenodo API file manifest and published MD5 hashes. Select the GRCh38.105 CAGE25 archive for the corresponding event annotation. Inspect member names and use the same event version as the quantified trait definitions.",
+    "caveats": "These are event definitions. Expression requires a separate sample measurement. Keep genome assembly, annotation and raw versus processed event types distinct. Cite the creators, record version and changes under CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/6499127",
+    "commercial_use": true
   },
   {
     "id": "ucsc-gencode-human-comprehensive-archives",

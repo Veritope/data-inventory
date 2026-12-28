@@ -10528,3 +10528,131 @@
     symbols and keep ambiguous matches separate. HGNC permits use by anyone and
     requests credit to the committee and https://www.genenames.org/ where possible.
     External linked databases have separate terms.
+- id: eqtl-catalogue-grch38-v30-introns-reference
+  name: eQTL Catalogue reference annotations with GENCODE v30 introns
+  category: reference
+  species:
+  - human
+  description: GRCh38 annotations including a strand-specific human intron table with transcript and gene
+    identifiers, GENCODE 30 transcripts and annotation, Ensembl 96 gene models and associated metadata.
+  scale: Six files. The intron table resolves to 364,408 distinct chromosome and endpoint combinations.
+  modalities:
+  - splice-junctions
+  - gene-annotation
+  - transcript-reference
+  formats:
+  - bed.gz
+  - gtf.gz
+  - fasta.gz
+  - tsv.gz
+  - tar.gz
+  landing_url: https://zenodo.org/records/3366280
+  download_url: https://zenodo.org/api/records/3366280/files/gencode_v30_all_introns.bed.gz/content
+  api: https://zenodo.org/api/records/3366280
+  size_bytes: 214802399
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - Zenodo:3366280
+  - 10.5281/zenodo.3366280
+  provenance:
+    maintainer: Alasoo, Kaur via Zenodo
+    key_refs:
+    - PMID:34493866
+    - PMID:37721944
+    - 10.5281/zenodo.3366280
+  relevance:
+    programs:
+    - presentation
+    why: Audit strand and coordinate conventions in G28 human splicing QTL and junction results against
+      an independent annotation release.
+  agent_access: Verified 2026-12-28. Use the Zenodo API file manifest and published MD5 hashes. The linked
+    intron table was downloaded, verified and parsed. For LeafCutter matches, fields 2 and 3 already match
+    the flanking exonic coordinates. Field 6 gives the strand. Keep multiple transcript rows distinct
+    until summarization.
+  caveats: Check coordinate semantics explicitly despite the BED filename. Absence from this older annotation
+    is inconclusive. Original upstream reference terms may apply. Cite the creators, record version and
+    changes under CC BY 4.0.
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: eqtl-catalogue-ensembl105-phenotype-reference
+  name: eQTL Catalogue gene, exon and transcript phenotype dictionaries
+  category: reference
+  species:
+  - human
+  description: Identifiers and genomic contexts linking quantified traits to annotated human genes, exons,
+    transcripts and txrevise events. Array and protein dictionaries in this record use an older annotation.
+  scale: Seven files. Ensembl 105 tables contain 61,487 gene, 564,264 exon and 243,577 transcript rows.
+  modalities:
+  - gene-annotation
+  - transcript-reference
+  - molecular-trait-metadata
+  formats:
+  - tsv.gz
+  landing_url: https://zenodo.org/records/7808390
+  download_url: https://zenodo.org/api/records/7808390/files/exon_counts_Ensembl_105_phenotype_metadata.tsv.gz/content
+  api: https://zenodo.org/api/records/7808390
+  size_bytes: 24194001
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - Zenodo:7808390
+  - 10.5281/zenodo.7808390
+  provenance:
+    maintainer: Alasoo, Kaur via Zenodo
+    key_refs:
+    - PMID:34493866
+    - PMID:37721944
+    - 10.5281/zenodo.7808390
+  relevance:
+    programs:
+    - presentation
+    why: Trace a QTL row to the intended human splice unit and distinguish measured events from parent
+      genes before prioritizing a candidate.
+  agent_access: Verified 2026-12-28. Use the Zenodo API file manifest and published MD5 hashes. Downloaded
+    and checked Ensembl 105 gene, exon and transcript tables. Use phenotype_id, quant_id, group_id and
+    gene_id at the correct level. The download points to the exon table.
+  caveats: Record 4715946 is another version of the same resource. Deduplicate by concept DOI. Check release
+    and quantification method before joining. These dictionaries are not association results. Cite the
+    creators, record version and changes under CC BY 4.0.
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: txrevise-human-transcription-event-maps
+  name: txrevise human transcription event definitions
+  category: reference
+  species:
+  - human
+  description: Versioned alternative initiation, internal exon and transcript end event reference files
+    for human transcript quantification. Archives span GRCh37 and GRCh38 annotation releases.
+  scale: Six tar archives including the 41,704,198-byte GRCh38 Ensembl 105 CAGE25 release.
+  modalities:
+  - gene-annotation
+  - alternative-splicing
+  - transcript-reference
+  formats:
+  - tar.gz
+  landing_url: https://zenodo.org/records/6499127
+  download_url: https://zenodo.org/api/records/6499127/files/Homo_sapiens.GRCh38.105.txrevise.CAGE25.tar.gz/content
+  api: https://zenodo.org/api/records/6499127
+  size_bytes: 205653019
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - Zenodo:6499127
+  - 10.5281/zenodo.6499127
+  provenance:
+    maintainer: Alasoo, Kaur via Zenodo
+    key_refs:
+    - 10.7554/eLife.41673
+    - PMID:37721944
+    - 10.5281/zenodo.6499127
+  relevance:
+    programs:
+    - presentation
+    why: Separate promoter and terminal processing changes from internal splice alternatives when testing
+      the source of a proposed human peptide.
+  agent_access: Verified 2026-12-28. Use the Zenodo API file manifest and published MD5 hashes. Select
+    the GRCh38.105 CAGE25 archive for the corresponding event annotation. Inspect member names and use
+    the same event version as the quantified trait definitions.
+  caveats: These are event definitions. Expression requires a separate sample measurement. Keep genome
+    assembly, annotation and raw versus processed event types distinct. Cite the creators, record version
+    and changes under CC BY 4.0.
+  license_url: https://creativecommons.org/licenses/by/4.0/
