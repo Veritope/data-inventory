@@ -182,7 +182,40 @@ class HumanOncology(unittest.TestCase):
             self.assertTrue(0 < int(r["runs_with_fastq"]) <= int(r["runs"]))
             self.assertLessEqual(int(r["runs_with_fastq"]), int(r["fastq_objects"]))
             self.assertTrue(0 < int(r["sampled_bytes"]) < int(r["listed_bytes"]))
-        self.assertEqual(len(projects), 116)
+        self.assertEqual(len(projects), 126)
+
+    def test_full_screen_receipts(self):
+        first = {t["conjecture_id"]: t for t in rows("conjectures")}
+        second = rows("conjecture-screen")
+        self.assertEqual(len(first), len(second))
+        self.assertEqual(set(first), {r["conjecture_id"] for r in second})
+        for r in second:
+            number = r["conjecture_id"]
+            self.assertEqual(r["html_sha256"], first[number]["html_sha256"])
+            self.assertEqual(r["url"], "https://conjectures.claude.com/genome-gazing/" + number)
+            expected = sum(int(r[k]) for k in ("run_ids", "study_ids", "project_ids",
+                           "geo_series_ids", "proteomics_ids", "gwas_ids", "dbgap_ids"))
+            self.assertEqual(int(r["candidate_ids"]), expected)
+        self.assertEqual(sum(int(r["candidate_ids"]) for r in second), 8706)
+        self.assertEqual(sum(int(r["candidate_ids"]) > 0 for r in second), 236)
+
+    def test_expression_supplements(self):
+        checks = rows("geo-table-checks")
+        self.assertEqual(len(checks), 10)
+        self.assertEqual(sum(int(t["measurement_positions"]) for t in checks), 9951614)
+        receipts = {(r["catalog_id"], r["url_sha256"], r["response_sha256"])
+                    for r in rows("endpoint-checks") + rows("supporting-checks") if r["http_status"] == "200"}
+        for r in checks:
+            self.assertIn(r["accession"], INDEX[r["catalog_id"]]["accessions"])
+            self.assertIn((r["catalog_id"], hashlib.sha256(r["url"].encode()).hexdigest(), r["sha256"]), receipts)
+            self.assertEqual(int(r["feature_rows"]), int(r["distinct_first_field"]) + int(r["repeated_first_field"]))
+            width = int(r["last_measurement"]) - int(r["first_measurement"]) + 1
+            self.assertEqual(width, int(r["sample_columns"]))
+            self.assertEqual(width * int(r["feature_rows"]), int(r["measurement_positions"]))
+            self.assertLessEqual(int(r["last_measurement"]), int(r["column_count"]))
+            self.assertTrue(0 <= int(r["noninteger_values"]) <= int(r["measurement_positions"]))
+        crc = next(t for t in checks if t["accession"] == "GSE283029")
+        self.assertEqual(crc["noninteger_values"], "126369")
 
     def test_atlas_controlled_study(self):
         study = INDEX["dbgap-braf-crc-phase-two"]
