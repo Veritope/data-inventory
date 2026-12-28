@@ -74,6 +74,12 @@ The endpoint ledger has 1,253 HTTP 200 and 263 HTTP 206 responses. `response_sha
 
 Across the 149 expression files, 10,642,859 input observations contain 9,324,160 primary rows. After applying assay, annotation and spatial filters and retaining groups with at least ten observations, there are 7,092,477 cells, 1,753,069 nuclei and 137,572 spatial spots in 11,838 groups. An independent raw-count check recomputed one group from each file. Of 11,280 non-spatial groups, 2,978 contain at least three donor labels with at least ten observations each. See [methods and credits](reproduce/README.md) for the grouping rules, donor weighting and additional overlapping summaries. These counts describe file coverage. Do not use them as independent sample sizes.
 
+### GSE60052 sample order
+
+The [four inputs](jiang-files.tsv) and [column crosswalk](jiang-columns.tsv) extend checks on an existing catalog record outside the reviewed addition count. The matrix holds 51,131 distinct feature labels, 2,243,098 zeros and 2,154,168 fractional values. GEO reports DESeq normalization. Use the supplied scale and review the transformation before any analysis. The article's CC BY terms do not identify a license for the deposited GEO matrix. Its catalog use flag is unknown.
+
+Both column positions are one-based, including the first field. `matrix_column` addresses the supplementary measurement TSV and `series_column` addresses the GEO series matrix. `tissue` comes from the matched GEO sample title. `positional_tissue` is the label a positional join would produce. `trimmed` marks headers with surrounding whitespace. `normal_suffix` marks a terminal `.normal`. The two match flags compare the sample and tissue, respectively, at the original column position. They test join behavior, not donor identity.
+
 ## GTEx source checks
 
 * [gtex-files.tsv](gtex-files.tsv) lists 36 versioned objects in 22 catalog records, including alternative file formats and supporting analyses. The provider lists 99,662,669,770 bytes. Five GCT files passed complete size, provider MD5 and row-width checks. The other 31 have checked prefixes. The checked SHA-256 covers exactly `checked_bytes`. Provider CRC32C and optional MD5 use lowercase hex for the original object. Several v10 archives with a .tar suffix have gzip framing.

@@ -74,6 +74,38 @@ class HumanOncology(unittest.TestCase):
                 self.assertEqual(r["http_status"], "200")
                 self.assertFalse(r["content_range"])
 
+    def test_jiang_manifest_and_label_permutation(self):
+        import runpy
+        program = runpy.run_path(str(COLLECTION / "reproduce/gse60052.py"))
+        files = {v["object_name"]: v for v in rows("jiang-files")}
+        self.assertEqual(len(files), 4)
+        item = INDEX[program["RECORD"]]
+        self.assertIsNone(item["commercial_use"])
+        self.assertEqual(item["download_url"], files[program["MATRIX"]]["url"])
+        self.assertEqual(item["size_bytes"], int(files[program["MATRIX"]]["bytes"]))
+        for name, digest in program["SHA"].items():
+            self.assertEqual(files[name]["sha256"], digest)
+        cols = rows("jiang-columns")
+        self.assertEqual(len(cols), 86)
+        for key in ("series_column", "matrix_column"):
+            self.assertEqual({int(row[key]) for row in cols}, set(range(2, 88)))
+        ordered = {r["series_column"]: r["tissue"] for r in cols}
+        for r in cols:
+            self.assertEqual(r["positional_tissue"], ordered[r["matrix_column"]])
+            self.assertEqual(r["normal_suffix"] == "1", r["tissue"] == "normal")
+            self.assertEqual(r["position_matches"] == "1", r["series_column"] == r["matrix_column"])
+            self.assertEqual(r["tissue_matches_by_position"] == "1", r["tissue"] == r["positional_tissue"])
+        self.assertEqual(Counter((r["tissue"], r["positional_tissue"]) for r in cols),
+                         {("tumor", "tumor"): 72, ("normal", "tumor"): 7, ("tumor", "normal"): 7})
+        self.assertEqual(sum(int(r["position_matches"]) for r in cols), 5)
+        self.assertEqual(sum(int(r["trimmed"]) for r in cols), 85)
+        link = program["link"]
+        good = link([" b.normal", "a"], ["a", "b"], ["tumor", "normal"])
+        self.assertEqual([r["series_column"] for r in good], [3, 2])
+        for bad in [["b.normal", "b "], ["a", "b"], ["a", "z.normal"]]:
+            with self.assertRaises(ValueError):
+                link(bad, ["a", "b"], ["tumor", "normal"])
+
     def test_gtex_release_files(self):
         items = rows("gtex-files")
         self.assertEqual(len(items), 36)

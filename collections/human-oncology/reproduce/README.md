@@ -2,6 +2,16 @@
 
 Run these commands from the repository root. Use Python 3.11 or later with NumPy, h5py, openpyxl and defusedxml. Keep assertions enabled. Use a separate working directory for downloads and outputs. The expression inputs below are pinned to the bytes distributed by CZ CELLxGENE Discover. The scripts verify content before reading a file.
 
+## Reconcile the GSE60052 columns
+
+Use the two public GEO gzip files listed in [jiang-files.tsv](../jiang-files.tsv) with their original names. Confirm current provider terms. The script checks SHA-256 before parsing, requires unique matches, reconciles the two tissue fields and validates every numeric value. It writes column ordinals and tissue labels only.
+
+```bash
+root=collections/human-oncology
+python3 "$root/reproduce/gse60052.py" ../geo-files ../jiang-columns.tsv
+cmp "$root/jiang-columns.tsv" ../jiang-columns.tsv
+```
+
 ## Rebuild one SCLC study
 
 This example requests two files totaling 20,419,308 bytes. The first file contains blood cells and the second includes cells from a thoracic lymph node. The two versions map to one catalog record.
