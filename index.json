@@ -83061,7 +83061,7 @@
       "why": "Check subtype differences in primary SCLC tissue and distinguish the archived peptide assignments from a selected protein summary."
     },
     "agent_access": "Read Figshare version 1, file 67229763, and filter empty rows. The workbook reports 8176 rows including formatting and only 143 populated rows including the header. Figshare 33151836 is the companion image for the same table. Verify the downloaded MD5 against 3eead39f24884c5248a401efd0f6651b. Replace the article number in the API path with each companion ID for the other images. The size includes all ten files listed by Figshare.",
-    "caveats": "These files accompany PXD064167. The figures and S3 spreadsheet add no independent patients and cannot establish a cell-surface change. The journal article has its own terms.",
+    "caveats": "These files accompany PXD064167. The figures and S3 spreadsheet add no independent patients and cannot establish a cell-surface change. Check identifiers marked CON__ or REV__ in the S3 protein groups. Separate groups consisting solely of flagged entries from those that also contain unflagged accessions. A database flag alone cannot establish specimen species. The journal article has its own terms.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -103158,6 +103158,63 @@
     "commercial_use": null
   },
   {
+    "id": "heck-2023-crc-cell-phosphopeptide-tables",
+    "name": "Whole-cell protein and phosphopeptide reports for three colorectal lines (Heck et al. 2023)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The article supplement contains a whole-cell protein report in Table S1 and a whole-cell phosphopeptide report in Table S6. HT-29, SW620 and HCT116 each have three labeled replicates. The archive also contains separate extracellular vesicle and pathway material.",
+    "modalities": [
+      "proteomics",
+      "phosphoproteomics"
+    ],
+    "formats": [
+      "zip",
+      "xlsx",
+      "pdf",
+      "xml"
+    ],
+    "scale": "Eight tables and three figures. S1 lists 6,890 protein records. S6 has 6,056 populated rows corresponding to 5,953 distinct archived phosphopeptide groups.",
+    "size_bytes": 7583753,
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844407/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9844407/fullTextXML",
+    "access": "open",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "accessions": [
+      "PMC9844407"
+    ],
+    "provenance": {
+      "maintainer": "Heck et al. via PubMed Central",
+      "key_refs": [
+        "10.3390/proteomes11010003",
+        "PMID:36648961",
+        "PXD037651"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2023-01-11",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Verify protein and phosphopeptide labels and peptide-region abundance in existing colorectal cell models."
+    },
+    "agent_access": "The supplementary ZIP is at https://pmc-oa-opendata.s3.amazonaws.com/PMC9844407.1/proteomes-11-00003-s001.zip. Check the Table S1.xlsx and Table S6.xlsx headers separately. The archive was range-checked and both table members passed CRC32 checks.",
+    "caveats": "The same study is deposited in PRIDE as PXD037651. Count these experiments once. Repeated peptide groups, peak-only flags and scaled abundances require separate checks. Table S1 repeats some HT29_R1 labels among counts and Found in Sample flags. Use the archive study file IDs to resolve metadata.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9844407.1/proteomes-11-00003-s001.zip",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9844407/fullTextXML",
+    "commercial_use": true
+  },
+  {
     "id": "hek-polysome-direct-rna-gse145744",
     "name": "Human direct RNA across four ribosome loading fractions (GSE145744)",
     "category": "functional-assay",
@@ -115514,6 +115571,58 @@
     "commercial_use": true
   },
   {
+    "id": "pmc10362359-spatial-proteomics-tables",
+    "name": "Human mitochondrial contact-site protein tables (PMC10362359)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Four public workbooks for mitochondria–ER and mitochondria–lipid droplet contact proteomes.",
+    "scale": "4 published workbooks",
+    "size_bytes": 4009431,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "protein-localization"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "accessions": [
+      "PMC10362359"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10362359/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10362359.1/mmc2.xlsx",
+    "license": "CC-BY-NC-ND-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PubMed Central open-access article archive",
+      "key_refs": [
+        "10.1016/j.isci.2023.107159",
+        "PMID:37485370"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Distinguish compartment-specific controls and published localization assignments across model systems."
+    },
+    "agent_access": "Use mmc2.xlsx for Table S1 and the three subsequent workbooks for Tables S2–S4. Match protein accessions to arm-specific project identifiers.",
+    "caveats": "The contact-site lists and background protein tables differ in scope. The two primary PRIDE studies and these summaries overlap. Check file-specific reuse terms and third-party material. Check shared experiments with PXD035801, PXD035813 before pooling. Article license shown. Verify separate rights for any credited third-party material. Noncommercial use only. Do not distribute adaptations under this license.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10362359.1/mmc2.xlsx",
+    "commercial_use": false
+  },
+  {
     "id": "pmc10424144-assay-supplements",
     "name": "Urinary chondroitin sulfate glycopeptide assignments",
     "category": "functional-assay",
@@ -115612,6 +115721,111 @@
     "commercial_use": true
   },
   {
+    "id": "pmc11024108-spatial-proteomics-tables",
+    "name": "Cross-linked organelle protein pairs and compartment assignments (PMC11024108)",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "CLASP protein-pair tables, replicate assignments, organelle models and source data. These correspond to the human mitochondrial studies and separate mouse synaptic-vesicle data.",
+    "scale": "2 published workbooks",
+    "size_bytes": 9596019,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "protein-localization"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "accessions": [
+      "PMC11024108"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11024108/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11024108.1/41467_2024_47569_MOESM4_ESM.xlsx",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PubMed Central open-access article archive",
+      "key_refs": [
+        "10.1038/s41467-024-47569-x",
+        "PMID:38632225"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Distinguish compartment-specific controls and published localization assignments across model systems."
+    },
+    "agent_access": "Read MOESM4, Supplementary Data 1–11. Use Supplementary Data 1–4 for human DSSO pairs and Data 9 for DSBSO. MOESM6 contains figure data.",
+    "caveats": "The two link-list columns can include additional neighbors. Restrict to the exact pair and consult repository residue-level files. Score fields can be much smaller than 1e-10. Check file-specific reuse terms and third-party material. Check shared experiments with PXD032132, PXD046382 before pooling. Article license shown. Verify separate rights for any credited third-party material.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11024108.1/41467_2024_47569_MOESM4_ESM.xlsx",
+    "commercial_use": true
+  },
+  {
+    "id": "pmc11082246-spatial-proteomics-tables",
+    "name": "Direct biotinylation site tables from human proximity labeling (PMC11082246)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Six published supplementary workbooks covering biotinylated peptides, sites, proteins and comparison data. The tab Matrix_IMS_site_final reports site-level compartment classifications.",
+    "scale": "6 published workbooks",
+    "size_bytes": 2465883,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "protein-localization"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "accessions": [
+      "PMC11082246"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11082246/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11082246.1/42003_2024_6112_MOESM4_ESM.xlsx",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PubMed Central open-access article archive",
+      "key_refs": [
+        "10.1038/s42003-024-06112-w",
+        "PMID:38724559"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Distinguish compartment-specific controls and published localization assignments across model systems."
+    },
+    "agent_access": "Start with MOESM7, Supplementary Data 4, then inspect MOESM4–MOESM9. Use the project DBP sites file for direct MS/MS and transferred assignments.",
+    "caveats": "A mitochondrial direction can reflect relative signal across the two assays. It does not establish visibility in intact cells or a unique membrane compartment. Check file-specific reuse terms and third-party material. Check shared experiments with PXD047979 before pooling. Article license shown. Verify separate rights for any credited third-party material.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11082246.1/42003_2024_6112_MOESM4_ESM.xlsx",
+    "commercial_use": true
+  },
+  {
     "id": "pmc11831497-assay-supplements",
     "name": "Colorectal primary and liver metastasis glycopeptide tables",
     "category": "functional-assay",
@@ -115658,6 +115872,58 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11831497/fullTextXML",
+    "commercial_use": true
+  },
+  {
+    "id": "pmc12199003-spatial-proteomics-tables",
+    "name": "Direct biotinylation reanalysis of mouse secretome data (PMC12199003)",
+    "category": "functional-assay",
+    "species": [
+      "mouse"
+    ],
+    "description": "Protein and peptide results from a published reanalysis of mouse secretome study PXD021602.",
+    "scale": "2 published workbooks",
+    "size_bytes": 2563629,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "protein-localization"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "accessions": [
+      "PMC12199003"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199003/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12199003.1/ao5c03099_si_001.xlsx",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PubMed Central open-access article archive",
+      "key_refs": [
+        "10.1021/acsomega.5c03099",
+        "PMID:40584372"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Distinguish compartment-specific controls and published localization assignments across model systems."
+    },
+    "agent_access": "Use the two supplementary XLSX files, ao5c03099_si_001 and ao5c03099_si_002. Check peptide-level biotinylation before assigning a protein.",
+    "caveats": "Metadata and file headers verified. This reuses the mouse dataset in PMID 33199915 and supplies no independent human sample. Check file-specific reuse terms and third-party material. Check shared experiments with PXD021602 before pooling. Article license shown. Verify separate rights for any credited third-party material.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12199003.1/ao5c03099_si_001.xlsx",
     "commercial_use": true
   },
   {
@@ -115716,6 +115982,58 @@
     "commercial_use": false
   },
   {
+    "id": "pmc12695898-spatial-proteomics-tables",
+    "name": "Supplementary tables comparing APEX2 and TurboID proteomes (PMC12695898)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Human cell proximity labeling workbooks in a comparative study of APEX2 and TurboID.",
+    "scale": "2 published workbooks",
+    "size_bytes": 24110738,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "protein-localization"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "accessions": [
+      "PMC12695898"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695898/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695898.1/41598_2025_27545_MOESM1_ESM.xlsx",
+    "license": "CC-BY-NC-ND-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PubMed Central open-access article archive",
+      "key_refs": [
+        "10.1038/s41598-025-27545-1",
+        "PMID:41372295"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Distinguish compartment-specific controls and published localization assignments across model systems."
+    },
+    "agent_access": "Use the XLSX links for Supplementary Material 1 and 3 on the article page. Match assay labels with the PXD068036 project.",
+    "caveats": "The publication and spreadsheet links, header bytes and file lengths were checked. No residue-level identity or protein values were verified from these two files. Check file-specific reuse terms and third-party material. Check shared experiments with PXD068036 before pooling. Article license shown. Verify separate rights for any credited third-party material. Noncommercial use only. Do not distribute adaptations under this license.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695898.1/41598_2025_27545_MOESM1_ESM.xlsx",
+    "commercial_use": false
+  },
+  {
     "id": "pmc12780112-hela-arginylation-workbooks",
     "name": "Published HeLa N-arginylation spectra and filtering tables",
     "category": "functional-assay",
@@ -115768,6 +116086,59 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12780112.1/41467_2025_66883_MOESM3_ESM.xlsx",
     "commercial_use": false
+  },
+  {
+    "id": "pmc12973532-spatial-proteomics-tables",
+    "name": "PGRMC1 affinity purification and heme trafficking (PMC12973532)",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Human HEK and HepG2 and mouse erythroleukemia protein lists from PGRMC1 affinity purification. The workbooks include filtered interactor tables and functional enrichment summaries.",
+    "scale": "4 published workbooks",
+    "size_bytes": 327702,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "protein-localization"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "accessions": [
+      "PMC12973532"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12973532/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12973532.1/NIHMS2137147-supplement-Table_S1__Affinity_Purification_Raw_Data.xlsx",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PubMed Central open-access article archive",
+      "key_refs": [
+        "10.1016/j.jinorgbio.2025.113093",
+        "PMID:41129951"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Distinguish compartment-specific controls and published localization assignments across model systems."
+    },
+    "agent_access": "Use the two Table S1 files for the affinity purification and CRAPome data. Tables S3 and S4 give enrichment and abbreviations.",
+    "caveats": "The first column can repeat the bait. Compare prey accessions and species, then distinguish assigned peptide counts from enrichment and the shared list. Check file-specific reuse terms and third-party material. Article license shown. Verify separate rights for any credited third-party material.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12973532.1/NIHMS2137147-supplement-Table_S1__Affinity_Purification_Raw_Data.xlsx",
+    "commercial_use": true
   },
   {
     "id": "pmc13043105-assay-supplements",
@@ -115974,6 +116345,114 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13750796/fullTextXML",
+    "commercial_use": true
+  },
+  {
+    "id": "pmc5099568-spatial-proteomics-tables",
+    "name": "Human mast-cell extracellular vesicle topology tables (PMC5099568)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Three workbooks from the HMC-1 extracellular vesicle study with a vesicle proteome, marker lists, putative membrane orientations and unresolved calls.",
+    "scale": "3 published workbooks",
+    "size_bytes": 368640,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "protein-localization"
+    ],
+    "formats": [
+      "xls"
+    ],
+    "accessions": [
+      "PMC5099568"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5099568/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5099568.1/srep36338-s1.xls",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PubMed Central open-access article archive",
+      "key_refs": [
+        "10.1038/srep36338",
+        "PMID:27821849"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Distinguish compartment-specific controls and published localization assignments across model systems."
+    },
+    "agent_access": "Read srep36338-s1.xls, srep36338-s2.xls and srep36338-s3.xls. Check the named assay columns and reported accessions.",
+    "caveats": "An inside-out assignment can depend on the reference orientation. A vesicle position does not transfer to intact source cells or establish a precise labeled residue. Check file-specific reuse terms and third-party material. Article license shown. Verify separate rights for any credited third-party material.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5099568.1/srep36338-s1.xls",
+    "commercial_use": true
+  },
+  {
+    "id": "pmc5404927-spatial-proteomics-tables",
+    "name": "Human ER and outer mitochondrial membrane proteomes (PMC5404927)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Published protein lists, assay specificity controls, SYNJ2BP affinity capture and source measurements from human-cell proximity mapping.",
+    "scale": "4 published workbooks",
+    "size_bytes": 3735070,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "protein-localization"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "accessions": [
+      "PMC5404927"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5404927/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5404927.1/elife-24463-supp1.xlsx",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PubMed Central open-access article archive",
+      "key_refs": [
+        "10.7554/elife.24463",
+        "PMID:28441135",
+        "10.7554/eLife.24463.011",
+        "10.7554/eLife.24463.013",
+        "10.7554/eLife.24463.014",
+        "10.7554/eLife.24463.015"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Distinguish compartment-specific controls and published localization assignments across model systems."
+    },
+    "agent_access": "Start with elife-24463-supp1.xlsx. Tabs 1a and 1b give enriched proteins and 1h and 1i the broader measurements. Supplementary file 2 gives localization controls and file 3 the SYNJ2BP experiment.",
+    "caveats": "Cytosol-facing enzyme localization gives context for recovered proteins. Protein groups and envelope contacts do not uniquely identify the labeled residue. Check file-specific reuse terms and third-party material. Article license shown. Verify separate rights for any credited third-party material.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5404927.1/elife-24463-supp1.xlsx",
     "commercial_use": true
   },
   {
@@ -124801,6 +125280,62 @@
     "commercial_use": true
   },
   {
+    "id": "pxd021602-spatial-proteomics",
+    "name": "Mouse cell-type-selective secretome (PXD021602)",
+    "category": "functional-assay",
+    "species": [
+      "mouse"
+    ],
+    "description": "Mouse proteomics submission containing instrument files and four workbooks. The study subsequently underwent a direct biotinylation reanalysis.",
+    "scale": "46 PRIDE files including 42 raw acquisitions",
+    "size_bytes": 21140881630,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "proximity-labeling"
+    ],
+    "formats": [
+      "raw",
+      "xlsx"
+    ],
+    "accessions": [
+      "PXD021602"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD021602",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021602",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE and ProteomeXchange",
+      "key_refs": [
+        "10.1038/s41589-020-00698-y",
+        "PMID:33199915",
+        "10.1021/acsomega.5c03099",
+        "PMID:40584372"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check localization evidence and distinguish protein groups from directly assigned residue or peptide measurements."
+    },
+    "agent_access": "Use the PRIDE project and its /files?pageSize=100&page=0 endpoint. Check all pages and retain the sample labels and proteoform assignments before linking the published tables.",
+    "caveats": "The PRIDE record has no citation. The link to Wei et al. is based on the exact title and the explicitly stated data source of the published reanalysis. This is a mouse reference only. No human evidence is implied. The project has no linked publication in its PRIDE record. The later reanalysis in PMC12199003 supplies the study attribution.",
+    "last_updated": "2020-12-07",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021602",
+    "commercial_use": true
+  },
+  {
     "id": "pxd022329-braf-glioma-phosphoproteomics",
     "name": "PXD022329 — MEK and mTOR response in BRAF V600E glioma models",
     "category": "functional-assay",
@@ -125026,6 +125561,63 @@
     "commercial_use": true
   },
   {
+    "id": "pxd032132-spatial-proteomics",
+    "name": "DSSO mitochondrial cross-links and vesicle proteomics (PXD032132)",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Human mitochondrial cross-links and a distinct mouse synaptic-vesicle arm from the CLASP study. Processed data include SS_unique_crosslink_cmb.csv and a separate SynVes file.",
+    "scale": "184 PRIDE files including 178 raw acquisitions",
+    "size_bytes": 338916533759,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "xl-ms"
+    ],
+    "formats": [
+      "csv",
+      "raw",
+      "tsv",
+      "txt"
+    ],
+    "accessions": [
+      "PXD032132"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD032132",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD032132",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE and ProteomeXchange",
+      "key_refs": [
+        "10.1038/s41467-024-47569-x",
+        "PMID:38632225"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check localization evidence and distinguish protein groups from directly assigned residue or peptide measurements."
+    },
+    "agent_access": "Use the PRIDE project and its /files?pageSize=100&page=0 endpoint. Check all pages and retain the sample labels and proteoform assignments before linking the published tables.",
+    "caveats": "Separate human and mouse assignments. The combined cross-link file includes ambiguous protein groups and decoy assignments. Apply the publication’s linked-pair filters before interpretation.",
+    "last_updated": "2024-02-21",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD032132",
+    "commercial_use": true
+  },
+  {
     "id": "pxd034128-human-signaling",
     "name": "HeLa EGF phosphoproteomics by dia-PASEF (PXD034128)",
     "category": "functional-assay",
@@ -125082,6 +125674,116 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD034128",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd035801-spatial-proteomics",
+    "name": "Proteomic analysis of organelle contacts (PXD035801)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Human proximity labeling study of inter-organelle contacts, with a Proteome Discoverer MSF file in the project.",
+    "scale": "14 PRIDE files including 12 raw acquisitions",
+    "size_bytes": 20740792885,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "proximity-labeling"
+    ],
+    "formats": [
+      "msf",
+      "raw",
+      "tsv"
+    ],
+    "accessions": [
+      "PXD035801"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD035801",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD035801",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE and ProteomeXchange",
+      "key_refs": [
+        "10.1016/j.isci.2023.107159",
+        "PMID:37485370"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check localization evidence and distinguish protein groups from directly assigned residue or peptide measurements."
+    },
+    "agent_access": "Use the PRIDE project and its /files?pageSize=100&page=0 endpoint. Check all pages and retain the sample labels and proteoform assignments before linking the published tables.",
+    "caveats": "PXD035813 is from the same publication. Acquisition and analysis differ by arm. A protein-level association does not assign a membrane side.",
+    "last_updated": "2023-10-24",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD035801",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd035813-spatial-proteomics",
+    "name": "Mitochondria and lipid-droplet contact proteomes (PXD035813)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Human proximity labeling data for mitochondria and lipid-droplet contacts. The repository includes peptides.txt and proteinGroups.txt.",
+    "scale": "15 PRIDE files including 12 raw acquisitions",
+    "size_bytes": 7348394719,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "proximity-labeling"
+    ],
+    "formats": [
+      "raw",
+      "tsv",
+      "txt"
+    ],
+    "accessions": [
+      "PXD035813"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD035813",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD035813",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE and ProteomeXchange",
+      "key_refs": [
+        "10.1016/j.isci.2023.107159",
+        "PMID:37485370"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check localization evidence and distinguish protein groups from directly assigned residue or peptide measurements."
+    },
+    "agent_access": "Use the PRIDE project and its /files?pageSize=100&page=0 endpoint. Check all pages and retain the sample labels and proteoform assignments before linking the published tables.",
+    "caveats": "PXD035801 is from the same publication. Do not pool the contact proteomes or treat the workbooks as independent experiments.",
+    "last_updated": "2023-10-24",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD035813",
     "commercial_use": true
   },
   {
@@ -125523,6 +126225,62 @@
     "commercial_use": true
   },
   {
+    "id": "pxd046382-spatial-proteomics",
+    "name": "DSBSO mitochondrial cross-link assignments (PXD046382)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Human DSBSO links from the follow-up CLASP preparation, including a target FASTA and unique Lys-pair tables.",
+    "scale": "48 PRIDE files including 42 raw acquisitions",
+    "size_bytes": 37706611815,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "xl-ms"
+    ],
+    "formats": [
+      "csv",
+      "fasta",
+      "raw",
+      "tsv"
+    ],
+    "accessions": [
+      "PXD046382"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD046382",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD046382",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE and ProteomeXchange",
+      "key_refs": [
+        "10.1038/s41467-024-47569-x",
+        "PMID:38632225"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check localization evidence and distinguish protein groups from directly assigned residue or peptide measurements."
+    },
+    "agent_access": "Use the PRIDE project and its /files?pageSize=100&page=0 endpoint. Check all pages and retain the sample labels and proteoform assignments before linking the published tables.",
+    "caveats": "The filtered residue-pair list is reported at 2% false discovery rate separately for intermolecular and intramolecular links. Do not equate an enriched mitochondrial fraction with pure mitochondria. A representative scan does not count every observation.",
+    "last_updated": "2024-02-21",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD046382",
+    "commercial_use": true
+  },
+  {
     "id": "pxd047840-drugmap-pan-cancer",
     "name": "DrugMap — Pan-cancer cysteine ligandability atlas (Bar-Peled laboratory, Cell 2024)",
     "category": "functional-assay",
@@ -125574,6 +126332,61 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD047840",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd047979-spatial-proteomics",
+    "name": "Direct proximity labeling site measurements (PXD047979)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Human mass spectrometry project with DBP site and modified peptide tables for mitochondrial subcompartments, proximity labeling comparisons and other assays.",
+    "scale": "72 PRIDE files including 60 raw acquisitions",
+    "size_bytes": 107123275709,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "proximity-labeling"
+    ],
+    "formats": [
+      "raw",
+      "tsv",
+      "txt"
+    ],
+    "accessions": [
+      "PXD047979"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD047979",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD047979",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE and ProteomeXchange",
+      "key_refs": [
+        "10.1038/s42003-024-06112-w",
+        "PMID:38724559"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check localization evidence and distinguish protein groups from directly assigned residue or peptide measurements."
+    },
+    "agent_access": "Use the PRIDE project and its /files?pageSize=100&page=0 endpoint. Check all pages and retain the sample labels and proteoform assignments before linking the published tables.",
+    "caveats": "A transfer by matching and a direct MS/MS identification are distinct. Localization probability of a residue does not validate compartment specificity or native membrane orientation.",
+    "last_updated": "2024-05-22",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD047979",
     "commercial_use": true
   },
   {
@@ -126071,6 +126884,63 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064784",
+    "commercial_use": true
+  },
+  {
+    "id": "pxd068036-spatial-proteomics",
+    "name": "Comparison of human APEX2 and TurboID proteomes (PXD068036)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Human proximity labeling study comparing APEX2 and TurboID. The project includes a human sequence FASTA, search settings and MaxQuant output archives.",
+    "scale": "55 PRIDE files including 50 raw acquisitions",
+    "size_bytes": 76990899414,
+    "modalities": [
+      "mass-spectrometry",
+      "spatial-proteomics",
+      "proximity-labeling"
+    ],
+    "formats": [
+      "fasta",
+      "raw",
+      "tsv",
+      "xml",
+      "zip"
+    ],
+    "accessions": [
+      "PXD068036"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD068036",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD068036",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE and ProteomeXchange",
+      "key_refs": [
+        "10.1038/s41598-025-27545-1",
+        "PMID:41372295"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check localization evidence and distinguish protein groups from directly assigned residue or peptide measurements."
+    },
+    "agent_access": "Use the PRIDE project and its /files?pageSize=100&page=0 endpoint. Check all pages and retain the sample labels and proteoform assignments before linking the published tables.",
+    "caveats": "The two methods use different labeling chemistry and time windows. Group-level enrichment is insufficient to determine membrane orientation. Metadata and file list checked. Individual spectra were not inspected.",
+    "last_updated": "2025-12-15",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD068036",
     "commercial_use": true
   },
   {
@@ -172826,6 +173696,53 @@
     "commercial_use": true
   },
   {
+    "id": "pxd046382-human-mito-target-fasta",
+    "name": "Human target sequences for the CLASP DSBSO study (PXD046382)",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Study-deposited human mitochondrial target sequence database. The file supports peptide-to-accession cross-checks in the PXD046382 cross-link tables.",
+    "scale": "4,152 FASTA headers covering 4,119 distinct accession strings in the 2,843,047-byte file",
+    "modalities": [
+      "protein-sequences",
+      "xl-ms"
+    ],
+    "formats": [
+      "fasta"
+    ],
+    "accessions": [
+      "PXD046382/human_mito_yz_1_2_3_Carta_target.fasta"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD046382",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/02/PXD046382/human_mito_yz_1_2_3_Carta_target.fasta",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "PRIDE and ProteomeXchange",
+      "key_refs": [
+        "10.1038/s41467-024-47569-x",
+        "PMID:38632225"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Compare deposited residue positions with current and historical peptide alternatives."
+    },
+    "agent_access": "Use human_mito_yz_1_2_3_Carta_target.fasta and verify SHA256 c95d00157f9b38f6185fc0f231f77f1922fac4303220e45c575bbf4296fe8bbf.",
+    "caveats": "This is a selected protein list from the same project. Repeated accessions and absent human alternatives make the FASTA alone insufficient for peptide uniqueness. Size included in PXD046382. The parent archive is marked CC0. Retain credit and check UniProt CC BY terms separately for sequence reuse.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/02/PXD046382/human_mito_yz_1_2_3_Carta_target.fasta",
+    "commercial_use": null
+  },
+  {
     "id": "pxd048031-jpost-human-pyrophosphoproteomics",
     "name": "HCT116 human pyrophosphoproteomics comparison (PXD048031)",
     "category": "reference",
@@ -181763,6 +182680,57 @@
       0
     ],
     "ingest_endpoint": "https://rest.uniprot.org/uniprotkb/P43115.json",
+    "commercial_use": true
+  },
+  {
+    "id": "uniprot-reviewed-bovine-ffpe-contaminant-flags",
+    "name": "Bovine collagen III and alpha-S1-casein reference proteins for SCLC table quality checks",
+    "category": "reference",
+    "species": [
+      "bovine"
+    ],
+    "description": "The reviewed Bos taurus UniProtKB records P04258 and P02662 match the two Swiss-Prot accessions appearing alone with a potential-contaminant prefix in Shields Supplementary Table S3. The same identifiers are explicitly flagged in separate human lung proteome archives.",
+    "scale": "Two reviewed reference proteins, UniProt release 2026_04",
+    "size_bytes": 1459,
+    "modalities": [
+      "protein-sequence"
+    ],
+    "formats": [
+      "fasta"
+    ],
+    "landing_url": "https://www.uniprot.org/uniprotkb/P04258/entry",
+    "api": "https://rest.uniprot.org/uniprotkb/stream?format=fasta&query=%28accession%3AP02662+OR+accession%3AP04258%29+AND+%28organism_id%3A9913%29+AND+%28reviewed%3Atrue%29",
+    "download_url": "https://rest.uniprot.org/uniprotkb/stream?format=fasta&query=%28accession%3AP02662+OR+accession%3AP04258%29+AND+%28organism_id%3A9913%29+AND+%28reviewed%3Atrue%29",
+    "license": "CC-BY-4.0",
+    "license_url": "https://www.uniprot.org/help/license",
+    "access": "open",
+    "provenance": {
+      "maintainer": "UniProt Consortium",
+      "key_refs": [
+        "https://www.uniprot.org/uniprotkb/P02662/entry",
+        "https://www.uniprot.org/uniprotkb/P04258/entry",
+        "10.1158/1535-7163.33151863"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "accessions": [
+      "P04258",
+      "P02662"
+    ],
+    "relevance": {
+      "programs": [
+        "comparative"
+      ],
+      "why": "Verify species and accession handling when interpreting MaxQuant-style database flags in human cancer proteomics."
+    },
+    "agent_access": "Use the UniProt REST query and check both reviewed proteins have taxonomy 9913. The two-record FASTA SHA-256 was 002f34ef2cb9c774ddf768ffb699cb812929558b24d1bf368dba67b525f7fb93 in release 2026_04.",
+    "caveats": "Two accession records form a reference subset. An identifier flag cannot determine the source species of a specimen. Human and bovine orthologs can share measured sequences. Check assignments independently in each archive.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://rest.uniprot.org/uniprotkb/stream?format=fasta&query=%28accession%3AP02662+OR+accession%3AP04258%29+AND+%28organism_id%3A9913%29+AND+%28reviewed%3Atrue%29",
     "commercial_use": true
   },
   {
@@ -203243,6 +204211,113 @@
     "commercial_use": true
   },
   {
+    "id": "pdb-6s7o-human-rpn1",
+    "name": "Human oligosaccharyltransferase A and B complexes (PDB 6S7O, 6S7T)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Human OST-A and OST-B cryo-EM structures provide context for the luminal domain, single transmembrane segment and cytoplasmic extension of RPN1.",
+    "scale": "2 deposited coordinate models",
+    "modalities": [
+      "structural-biology",
+      "cryo-em"
+    ],
+    "formats": [
+      "mmcif",
+      "xml"
+    ],
+    "accessions": [
+      "6S7O",
+      "6S7T"
+    ],
+    "landing_url": "https://www.rcsb.org/structure/6S7O",
+    "license": "CC0-1.0",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "access": "open",
+    "provenance": {
+      "maintainer": "wwPDB, RCSB PDB and PDBe",
+      "key_refs": [
+        "10.1126/science.aaz3505",
+        "PMID:31831667",
+        "10.2210/pdb6S7O/pdb",
+        "10.2210/pdb6S7T/pdb"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Evaluate which sites have direct structural support and independent membrane landmarks."
+    },
+    "agent_access": "Use RCSB PDB for coordinates and wwPDB validation. Check each PDBe best_structures chain mapping against actual polymer_coverage observed intervals. First coordinate SHA256 c242ab4331bc47955ecdcd477e123f46f76963fd64e2c79ac1a46c9bae2b8e50.",
+    "caveats": "The Lys488 region is modeled in 6S7O and lacks observed coverage in 6S7T. Lys488 has low local confidence in 6S7O.",
+    "download_url": "https://files.rcsb.org/download/6S7O.cif.gz",
+    "api": "https://data.rcsb.org/rest/v1/core/entry/6S7O",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://data.rcsb.org/rest/v1/core/entry/6S7O",
+    "commercial_use": true
+  },
+  {
+    "id": "pdb-6tqr-human-vapa",
+    "name": "Human VAP-A MSP domain with a phospho-FFAT motif (PDB 6TQR)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Crystal structure of the human VAP-A MSP domain in a recognition complex. Human VAPA mapping extends to residue 212.",
+    "scale": "1 deposited coordinate model",
+    "modalities": [
+      "structural-biology",
+      "x-ray-crystallography"
+    ],
+    "formats": [
+      "mmcif",
+      "xml"
+    ],
+    "accessions": [
+      "6TQR"
+    ],
+    "landing_url": "https://www.rcsb.org/structure/6TQR",
+    "license": "CC0-1.0",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "access": "open",
+    "provenance": {
+      "maintainer": "wwPDB, RCSB PDB and PDBe",
+      "key_refs": [
+        "10.15252/embj.2019104369",
+        "PMID:33124732",
+        "10.2210/pdb6TQR/pdb"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Evaluate which sites have direct structural support and independent membrane landmarks."
+    },
+    "agent_access": "Use RCSB PDB for coordinates and wwPDB validation. Check each PDBe best_structures chain mapping against actual polymer_coverage observed intervals.",
+    "caveats": "All four nominal VAPA Lys205 assignments lack observed residue coverage. This structure does not provide membrane-side evidence for that position.",
+    "api": "https://data.rcsb.org/rest/v1/core/entry/6TQR",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://data.rcsb.org/rest/v1/core/entry/6TQR",
+    "commercial_use": true
+  },
+  {
     "id": "pdb-6ulm-human-cdh17",
     "name": "6ULM — Human cadherin-17 EC1–2 independent crystal",
     "category": "structure",
@@ -203507,6 +204582,59 @@
       5
     ],
     "ingest_endpoint": "https://data.rcsb.org/rest/v1/core/entry/7AR4",
+    "commercial_use": true
+  },
+  {
+    "id": "pdb-7cc7-human-rmdn3",
+    "name": "Human PTPIP51 tetratricopeptide repeat domain (PDB 7CC7)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Crystal structure of the human PTPIP51 protein region containing RMDN3 Lys385 in the study of lipid transfer at membrane contact sites.",
+    "scale": "1 deposited coordinate model",
+    "modalities": [
+      "structural-biology",
+      "x-ray-crystallography"
+    ],
+    "formats": [
+      "mmcif",
+      "xml"
+    ],
+    "accessions": [
+      "7CC7"
+    ],
+    "landing_url": "https://www.rcsb.org/structure/7CC7",
+    "license": "CC0-1.0",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "access": "open",
+    "provenance": {
+      "maintainer": "wwPDB, RCSB PDB and PDBe",
+      "key_refs": [
+        "10.15252/embr.202051323",
+        "PMID:33938112",
+        "10.2210/pdb7CC7/pdb"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Evaluate which sites have direct structural support and independent membrane landmarks."
+    },
+    "agent_access": "Use RCSB PDB for coordinates and wwPDB validation. Check each PDBe best_structures chain mapping against actual polymer_coverage observed intervals. First coordinate SHA256 b56186f8ed84a27068149e53457116840c61b78e7f857b9a964e4a4325c951d7.",
+    "caveats": "The crystallized fragment does not anchor an intact membrane. Coordinates of Lys385 do not establish its orientation in full-length protein.",
+    "download_url": "https://files.rcsb.org/download/7CC7.cif.gz",
+    "api": "https://data.rcsb.org/rest/v1/core/entry/7CC7",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://data.rcsb.org/rest/v1/core/entry/7CC7",
     "commercial_use": true
   },
   {
@@ -204152,6 +205280,58 @@
     "commercial_use": true
   },
   {
+    "id": "pdb-8b6l-human-rpn1",
+    "name": "Human Sec61, TRAP and OST-A translocon subtomogram average (PDB 8B6L)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Deposited human translocon model provides ribosome-associated context for the C-terminal domain of RPN1.",
+    "scale": "1 deposited coordinate model",
+    "modalities": [
+      "structural-biology",
+      "cryo-em"
+    ],
+    "formats": [
+      "mmcif",
+      "xml"
+    ],
+    "accessions": [
+      "8B6L"
+    ],
+    "landing_url": "https://www.rcsb.org/structure/8B6L",
+    "license": "CC0-1.0",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "access": "open",
+    "provenance": {
+      "maintainer": "wwPDB, RCSB PDB and PDBe",
+      "key_refs": [
+        "10.1038/s41586-022-05638-5",
+        "PMID:36697828",
+        "10.2210/pdb8B6L/pdb"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Evaluate which sites have direct structural support and independent membrane landmarks."
+    },
+    "agent_access": "Use RCSB PDB for coordinates and wwPDB validation. Check each PDBe best_structures chain mapping against actual polymer_coverage observed intervals.",
+    "caveats": "Low-resolution subtomogram average. The PDBe residue-coverage interval does not demonstrate side-chain density. Only metadata and coverage were checked.",
+    "api": "https://data.rcsb.org/rest/v1/core/entry/8B6L",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://data.rcsb.org/rest/v1/core/entry/8B6L",
+    "commercial_use": true
+  },
+  {
     "id": "pdb-8cvt-human-proteasome",
     "name": "PDB 8CVT — Structural insights into the human PA28-20S proteasome enabled by efficient tagging and purification of endogenous proteins",
     "category": "structure",
@@ -204649,6 +205829,58 @@
       5
     ],
     "ingest_endpoint": "https://files.rcsb.org/download/8PA0.cif.gz",
+    "commercial_use": true
+  },
+  {
+    "id": "pdb-8pn9-human-rpn1",
+    "name": "Human oligosaccharyltransferase OST-A bound to NGI-1 (PDB 8PN9)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Human OST-A cryo-EM complex with coverage of the C-terminal RPN1 domain.",
+    "scale": "1 deposited coordinate model",
+    "modalities": [
+      "structural-biology",
+      "cryo-em"
+    ],
+    "formats": [
+      "mmcif",
+      "xml"
+    ],
+    "accessions": [
+      "8PN9"
+    ],
+    "landing_url": "https://www.rcsb.org/structure/8PN9",
+    "license": "CC0-1.0",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "access": "open",
+    "provenance": {
+      "maintainer": "wwPDB, RCSB PDB and PDBe",
+      "key_refs": [
+        "10.1016/j.cell.2024.03.022",
+        "PMID:38670073",
+        "10.2210/pdb8PN9/pdb"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Evaluate which sites have direct structural support and independent membrane landmarks."
+    },
+    "agent_access": "Use RCSB PDB for coordinates and wwPDB validation. Check each PDBe best_structures chain mapping against actual polymer_coverage observed intervals.",
+    "caveats": "Ligand-bound structure. PDBe coverage and human identity were checked without an atom-level analysis.",
+    "api": "https://data.rcsb.org/rest/v1/core/entry/8PN9",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://data.rcsb.org/rest/v1/core/entry/8PN9",
     "commercial_use": true
   },
   {
@@ -206246,6 +207478,61 @@
       5
     ],
     "ingest_endpoint": "https://data.rcsb.org/rest/v1/core/entry/9N0X",
+    "commercial_use": true
+  },
+  {
+    "id": "pdb-9n9j-human-rpn1",
+    "name": "Human secretory translocon with a GRP94 intermediate (PDB 9N9J, 9YGY)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Human ribosome-associated secretory translocon models place the RPN1 C terminus relative to ribosomal RNA and the translocating substrate.",
+    "scale": "2 deposited coordinate models",
+    "modalities": [
+      "structural-biology",
+      "cryo-em"
+    ],
+    "formats": [
+      "mmcif",
+      "xml"
+    ],
+    "accessions": [
+      "9N9J",
+      "9YGY"
+    ],
+    "landing_url": "https://www.rcsb.org/structure/9N9J",
+    "license": "CC0-1.0",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "access": "open",
+    "provenance": {
+      "maintainer": "wwPDB, RCSB PDB and PDBe",
+      "key_refs": [
+        "10.1038/s41586-025-09756-8",
+        "PMID:41261126",
+        "10.2210/pdb9N9J/pdb",
+        "10.2210/pdb9YGY/pdb"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Evaluate which sites have direct structural support and independent membrane landmarks."
+    },
+    "agent_access": "Use RCSB PDB for coordinates and wwPDB validation. Check each PDBe best_structures chain mapping against actual polymer_coverage observed intervals. First coordinate SHA256 c0be9e577d8931330cbb10769f0e8ad8257c62577f750e418e271924e46acf60.",
+    "caveats": "RPN1 Lys488 was inspected directly in 9N9J. It has a low EM validation Q score. The second entry has a related experimental context. Avoid atom-level binding inferences.",
+    "download_url": "https://files.rcsb.org/download/9N9J.cif.gz",
+    "api": "https://data.rcsb.org/rest/v1/core/entry/9N9J",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://data.rcsb.org/rest/v1/core/entry/9N9J",
     "commercial_use": true
   },
   {
@@ -214178,6 +215465,59 @@
       0
     ],
     "ingest_endpoint": "https://zenodo.org/api/records/10053446",
+    "commercial_use": true
+  },
+  {
+    "id": "zenodo-10824759-clasp-protein-location",
+    "name": "Protein location prediction by cross-linking mass spectrometry (Zenodo 10824759)",
+    "category": "tooling",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Archived v1.0.0 software release linked from the CLASP publication for protein location prediction from cross-linking mass spectrometry.",
+    "scale": "One versioned Zenodo ZIP",
+    "size_bytes": 63612,
+    "modalities": [
+      "analysis-software",
+      "xl-ms"
+    ],
+    "formats": [
+      "zip"
+    ],
+    "accessions": [
+      "10.5281/zenodo.10824759"
+    ],
+    "landing_url": "https://zenodo.org/records/10824759",
+    "api": "https://zenodo.org/api/records/10824759",
+    "download_url": "https://zenodo.org/api/records/10824759/files/theliulab/protein_location_prediction-v1.0.0.zip/content",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Zenodo and the publishing authors",
+      "key_refs": [
+        "10.5281/zenodo.10824759",
+        "10.1038/s41467-024-47569-x",
+        "PMID:38632225",
+        "https://github.com/theliulab/protein_location_prediction/tree/v1.0.0"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check computational provenance of localization assignments."
+    },
+    "agent_access": "Use the record or archived file, verify md5:7cc4c4a6a282464fcae5f281a92edcaa and consult the linked release.",
+    "caveats": "Software archive checksum verified. No execution, independent validation or examination of dependencies. Species refer to the associated study.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/10824759",
     "commercial_use": true
   },
   {

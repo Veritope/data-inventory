@@ -23751,3 +23751,77 @@
     flag before using any aggregate table.
   caveats: The linked reports and registry describe overlapping evidence. Check dates, follow-up, cohort labels
     and access terms for each source independently.
+
+- id: pxd046382-human-mito-target-fasta
+  name: Human target sequences for the CLASP DSBSO study (PXD046382)
+  category: reference
+  species:
+  - human
+  description: Study-deposited human mitochondrial target sequence database. The file supports peptide-to-accession
+    cross-checks in the PXD046382 cross-link tables.
+  scale: 4,152 FASTA headers covering 4,119 distinct accession strings in the 2,843,047-byte file
+  modalities:
+  - protein-sequences
+  - xl-ms
+  formats:
+  - fasta
+  accessions:
+  - PXD046382/human_mito_yz_1_2_3_Carta_target.fasta
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD046382
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/02/PXD046382/human_mito_yz_1_2_3_Carta_target.fasta
+  license: unknown
+  access: open
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - 10.1038/s41467-024-47569-x
+    - PMID:38632225
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare deposited residue positions with current and historical peptide alternatives.
+  agent_access: Use human_mito_yz_1_2_3_Carta_target.fasta and verify SHA256 c95d00157f9b38f6185fc0f231f77f1922fac4303220e45c575bbf4296fe8bbf.
+  caveats: This is a selected protein list from the same project. Repeated accessions and absent human alternatives
+    make the FASTA alone insufficient for peptide uniqueness. Size included in PXD046382. The parent archive
+    is marked CC0. Retain credit and check UniProt CC BY terms separately for sequence reuse.
+- id: uniprot-reviewed-bovine-ffpe-contaminant-flags
+  name: Bovine collagen III and alpha-S1-casein reference proteins for SCLC table quality checks
+  category: reference
+  species:
+  - bovine
+  description: The reviewed Bos taurus UniProtKB records P04258 and P02662 match the two Swiss-Prot accessions
+    appearing alone with a potential-contaminant prefix in Shields Supplementary Table S3. The same identifiers
+    are explicitly flagged in separate human lung proteome archives.
+  scale: Two reviewed reference proteins, UniProt release 2026_04
+  size_bytes: 1459
+  modalities:
+  - protein-sequence
+  formats:
+  - fasta
+  landing_url: https://www.uniprot.org/uniprotkb/P04258/entry
+  api: https://rest.uniprot.org/uniprotkb/stream?format=fasta&query=%28accession%3AP02662+OR+accession%3AP04258%29+AND+%28organism_id%3A9913%29+AND+%28reviewed%3Atrue%29
+  download_url: https://rest.uniprot.org/uniprotkb/stream?format=fasta&query=%28accession%3AP02662+OR+accession%3AP04258%29+AND+%28organism_id%3A9913%29+AND+%28reviewed%3Atrue%29
+  license: CC-BY-4.0
+  license_url: https://www.uniprot.org/help/license
+  access: open
+  provenance:
+    maintainer: UniProt Consortium
+    key_refs:
+    - https://www.uniprot.org/uniprotkb/P02662/entry
+    - https://www.uniprot.org/uniprotkb/P04258/entry
+    - 10.1158/1535-7163.33151863
+    verified_on: '2026-12-28'
+  accessions:
+  - P04258
+  - P02662
+  relevance:
+    programs:
+    - comparative
+    why: Verify species and accession handling when interpreting MaxQuant-style database flags in human cancer
+      proteomics.
+  agent_access: Use the UniProt REST query and check both reviewed proteins have taxonomy 9913. The two-record
+    FASTA SHA-256 was 002f34ef2cb9c774ddf768ffb699cb812929558b24d1bf368dba67b525f7fb93 in release 2026_04.
+  caveats: Two accession records form a reference subset. An identifier flag cannot determine the source species
+    of a specimen. Human and bovine orthologs can share measured sequences. Check assignments independently
+    in each archive.
