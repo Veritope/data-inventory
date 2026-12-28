@@ -1171,6 +1171,58 @@ class HumanOncology(unittest.TestCase):
         self.assertTrue(all("1" in (t["in_gse13067"],t["in_gse14333"]) for t in b))
         self.assertEqual(sum(int(t["records"]) for t in b if t["in_gse13067"]==t["in_gse14333"]=="1"),43)
 
+    def test_geo_join_checks(self):
+        inputs = rows("geo-join-inputs")
+        self.assertEqual(len(inputs),27)
+        self.assertEqual(len({r["catalog_id"] for r in inputs}),9)
+        self.assertEqual(sum(int(r["checked_bytes"]) for r in inputs),729689930)
+        files = {r["object_name"]:r for r in inputs}
+        self.assertEqual(len(files),len(inputs))
+        for name,r in files.items():
+            self.assertIn(r["catalog_id"], self.added)
+            self.assertIn(r["gse"], INDEX[r["catalog_id"]]["accessions"])
+            self.assertEqual(r["source_url"].split("/")[-1],name)
+            self.assertTrue(r["source_url"].startswith("https://ftp.ncbi.nlm.nih.gov/geo/series/"))
+            if name=="GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz":
+                self.assertEqual((r["verification"],r["checked_bytes"]),("header prefix","2097152"))
+            else:
+                self.assertEqual(r["verification"],"full")
+                self.assertEqual(r["object_bytes"],r["checked_bytes"])
+        matrices = rows("geo-join-matrices")
+        self.assertEqual(len(matrices),16)
+        for r in matrices:
+            self.assertEqual(files[r["object_name"]]["catalog_id"],r["catalog_id"])
+            n=int(r["matrix_entries"])
+            self.assertEqual(n,int(r["feature_rows"])*int(r["sample_columns"]))
+            self.assertGreaterEqual(n,sum(int(r[k]) for k in ("missing_values","zero_values","noninteger_values")))
+        self.assertEqual(sum(int(r["matrix_entries"]) for r in matrices),6178866804+46311041)
+        raw=[r for r in matrices if r["quantity"]=="raw label"]
+        self.assertEqual(sum(int(r["sample_columns"]) for r in raw),65)
+        self.assertEqual(sum(int(r["noninteger_values"]) for r in raw),692307)
+        self.assertEqual(sum(int(r["missing_values"]) for r in matrices),45)
+        self.assertEqual(sum(int(r["date_like_labels"] or 0) for r in matrices),169)
+        self.assertEqual(sum(int(r["zero_values"]) for r in matrices),5847006538+5413141)
+        values=rows("geo-join-comparisons")
+        for r in values:
+            self.assertEqual(r["equal_values"],r["compared_values"])
+            self.assertEqual(int(r["linked_columns"])*int(r["shared_features"]),int(r["compared_values"]))
+            self.assertEqual(files[r["first_file"]]["gse"],files[r["second_file"]]["gse"])
+        self.assertEqual(sum(int(r["equal_values"]) for r in values),19405915)
+        checks={(r["gse"],r["measure"]):r for r in rows("geo-join-checks")}
+        self.assertEqual(len(checks),len(rows("geo-join-checks")))
+        for code,measure,total in (("GSE261004","accession-linked count files",39),
+                                   ("GSE261004","accession-linked combined columns",38),
+                                   ("GSE131907","composite keys linked",208506),
+                                   ("GSE131907","sample errors by position",204654),
+                                   ("GSE131907","tissue origin errors by position",174396),
+                                   ("GSE131907","rows sharing a barcode",50879),
+                                   ("GSE131907","cell keys aligned by position",1),
+                                   ("GSE131907","UMI total",1395051237),
+                                   ("GSE131907","largest UMI entry",34777),
+                                   ("GSE146009","DS raw label pairs",15),
+                                   ("GSE146009","SB raw label pairs",17)):
+            self.assertEqual(int(checks[code,measure]["matched"]),total)
+
     def test_pride_protein_files(self):
         projects={r["pxd"]:r for r in rows("protein-projects")}
         self.assertEqual(len(projects),17)

@@ -15,6 +15,20 @@ for file in "$work"/arrays/array-*.tsv; do cmp "$file" "$root/$(basename "$file"
 
 The first command downloads 518,226,787 compressed bytes and checks all 21 processed matrices. The second streams 9,534,453,760 TAR bytes, validates their hashes and compares the CELs without extracting files to disk. Omit `--fetch` with local originals under `cache/GSE.../` including `GSE..._RAW.tar` for each of the five archives. File access is public at review time. GEO dataset reuse terms remain unverified.
 
+## Reconcile supplementary GEO tables
+
+Use the following in Bash. The [manifest](../geo-join-inputs.tsv) specifies 729,689,930 input bytes including a single compressed header prefix. The 6.18 billion raw UMI entries are read row by row. Allow several minutes for the scan. The assay records stay in the private working directory. Only aggregate checks are saved as review tables.
+
+```bash
+set -e
+root=collections/human-oncology
+work=$(mktemp -d)
+python3 -B "$root/reproduce/geo_joins.py" --cache "$work/cache" --out "$work/joins" --fetch
+for file in "$work"/joins/geo-join-*.tsv; do cmp "$file" "$root/$(basename "$file")"; done
+```
+
+The script verifies each listed digest before use. To reuse the cache, omit `--fetch`. The normalized GSE131907 server must support HTTP byte ranges for a fresh download. See [table definitions](../TABLES.md#linking-supplemental-measurements-to-geo-records) for label rules.
+
 ## Rebuild the protein panels
 
 ```bash

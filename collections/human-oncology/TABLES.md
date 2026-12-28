@@ -72,6 +72,14 @@ The endpoint ledger has 1,319 HTTP 200 and 288 HTTP 206 responses. `response_sha
 * The last 43 pair comparisons, between GSE13067 and GSE14333 using GSE75316 as the bridge, close triangles already counted above. They add no further duplicates. Other overlaps could remain.
 * [array-reuse.tsv](array-reuse.tsv) counts the two platforms of GSE75317 by submitted microsatellite category, patient label recurrence on the other platform and external GSM references. Counts sum to 270 assay records and 258 different patient labels. Keep unknown status separate. Never infer that a shared patient label across platforms implies a shared CEL file.
 
+## Linking supplemental measurements to GEO records
+
+The [27 input receipts](geo-join-inputs.tsv) cover nine series. SHA-256 covers the bytes checked. All 26 full files passed their size and digest checks. Only the first 2,097,152 compressed bytes of the normalized GSE131907 table were checked. They contain all 208,506 column IDs. The raw and normalized headers match positionally. The annotated cells require a separate key join.
+
+* [Measurement tables](geo-join-matrices.tsv) count source positions, including repeated views. Raw UMI feature IDs were checked for uniqueness. The raw UMI date screen is blank. The other tables flag feature labels that resemble a day and an English month abbreviation, in either order. These are possible import artifacts. Retain the original spelling and do not infer replacements. Each non-normalized array object provides two quantities. Missing values are excluded from zeros and fractional counts.
+* [Checks](geo-join-checks.tsv) specify the unit and comparison. DS and SB denote the two file families in GSE146009. The script strips a terminal underscore, S and digits from column names before comparing lowercase letters and digits against the isolate field. Counts use distinct individual labels within each family, including incomplete pairs in the denominator. For GSE131907, positional errors describe a hypothetical join against annotation file order.
+* [Overlapping values](geo-join-comparisons.tsv) compare exact numeric equality on shared labels only. For GSE261004, the per-sample tables have different feature sets. The comparison restricts each file to the combined header and feature list. The script reads TAR entries in memory and writes no individual-level profiles.
+
 ## Protein measurement checks
 
 The [proteomics guide](PROTEOMICS.md) defines units, missing values, file matching, cohort overlap and the [conjecture screen](protein-conjectures.tsv). [protein-coverage.tsv](protein-coverage.tsv) counts design rows and distinct file stems. [protein-checks.tsv](protein-checks.tsv) preserves the denominators. The [input receipts](protein-inputs.tsv) include the archive URL, member, byte count and verification scope. Rebuild instructions are in [reproduce](reproduce/README.md#rebuild-the-protein-panels).
