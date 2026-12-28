@@ -4537,3 +4537,131 @@
   caveats: Enteroid cell states, genotype and culture can alter glycosylation. Use the human protein identifications
     only as model-system evidence. GSE150918 is a separate transcriptomic series. CC0 applies to the PRIDE
     deposit. Check related resources separately.
+- id: primary-cells-proteome-cellmap-pxd062642
+  name: Primary human cell type proteome map with fractionated mass spectra
+  category: healthy-baseline
+  species:
+  - human
+  description: Proteomic measurements from the primary human cell map, with 28 cell types including human
+    umbilical vein, aortic and lung microvascular endothelial cells. The deposit includes fractionated
+    mass spectra, search outputs, sequence databases and a community sample annotation table. RNA measurements
+    are in GSE190615.
+  scale: 509 files, including 504 vendor RAW files, two search archives, two database files and one sample
+    annotation table
+  modalities:
+  - proteomics-ms
+  - mass-spectrometry
+  formats:
+  - raw
+  - zip
+  - 7z
+  - fasta
+  - tsv
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD062642
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD062642/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD062642
+  size_bytes: 985724184614
+  license: CC0-1.0
+  access: open
+  accessions:
+  - PXD062642
+  provenance:
+    maintainer: PRIDE and ProteomeXchange
+    key_refs:
+    - PMID:41533574
+    - 10.1093/nar/gkaf1498
+  relevance:
+    programs:
+    - presentation
+    why: Check G28 candidate protein fragments in nonmalignant cell types. The three endothelial sources
+      help separate an exon-specific signal from ordinary protein expression.
+  agent_access: Checked on 2026-12-28. Fetch project JSON and append /files?pageSize=100&page=0 through
+    page=5 for the file manifest. Match names against the archive and keep the cell code, replicate and
+    fraction. The project explicitly reports CC0.
+  caveats: Fractions and replicate injections are dependent. A coding isoform absent from a search database
+    can be missed. Bulk proteome measurements do not measure HLA presentation. RNA and protein data share
+    a study.
+- id: primary-cells-rna-cellmap-gse190615
+  name: Primary human cell type RNA map with individual sequencing lanes
+  category: healthy-baseline
+  species:
+  - human
+  description: Paired RNA sequencing for the primary human cell map. The archive supplies gene counts
+    and unmerged lane records for cells of endothelial, epithelial and mesenchymal origin. The related
+    proteome is in PXD062642.
+  scale: 28 cell types, 224 paired runs with eight sequencing lanes per cell code, 3,543,969,322 read
+    pairs, 64,985 feature rows in the merged count matrix
+  modalities:
+  - bulk-rna-seq
+  - gene-counts
+  formats:
+  - tsv
+  - gzip
+  - tar
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190615
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190615/suppl/GSE190615_cmap28_merged_gene_counts.tsv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA787705&result=read_run&fields=run_accession%2Cexperiment_accession%2Cstudy_accession%2Clibrary_layout%2Clibrary_strategy%2Clibrary_selection%2Csample_accession%2Csecondary_study_accession%2Cread_count%2Cbase_count%2Cfastq_bytes%2Cfastq_md5%2Cfastq_ftp%2Cinstrument_model&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE190615
+  - PRJNA787705
+  - SRP350156
+  provenance:
+    maintainer: NCBI GEO and European Nucleotide Archive
+    key_refs:
+    - PMID:41533574
+    - 10.1093/nar/gkaf1498
+  relevance:
+    programs:
+    - presentation
+    why: Check G28 gene coverage and splice support in primary human cells with a second measurement modality.
+      Includes three endothelial cell types, intestinal epithelium and kidney cell cultures.
+  agent_access: Verified 2026-12-28 against GEO sample and ENA run accessions. Join SRX accession to the
+    family SOFT file. Collapse the eight lane labels to each JH number. The processed matrix has one column
+    per cell code with seven annotation columns.
+  caveats: Sequencing lanes are technical units. Cell culture and intact tissue can differ. Gene counts
+    do not identify a splice path. Reuse rights require review.
+- id: gtex-v8-public-single-tissue-qtl-associations
+  name: GTEx v8 aggregate single-tissue splicing and expression associations
+  category: healthy-baseline
+  species:
+  - human
+  description: Public GTEx Portal v2 association results for a versioned GENCODE gene. Single-tissue records
+    provide the variant, tissue, P value and normalized effect. Splicing records include a junction phenotype
+    and cluster identifier. This is the aggregate API product within the existing GTEx resource.
+  scale: Verification panel of 10 genes with 18,457 splicing association rows across 47 tissue labels
+    and 10,393 expression rows across 41 labels. The attached example is GGT5.
+  modalities:
+  - sqtl
+  - eqtl
+  - summary-statistics
+  formats:
+  - json
+  - api
+  landing_url: https://gtexportal.org/home/api
+  download_url: https://gtexportal.org/api/v2/association/singleTissueSqtl?gencodeId=ENSG00000099998.17&datasetId=gtex_v8&itemsPerPage=20000
+  api: https://gtexportal.org/api/v2/association/singleTissueEqtl?gencodeId=ENSG00000099998.17&datasetId=gtex_v8&itemsPerPage=20000
+  license: unknown
+  access: open
+  accessions:
+  - GTEx-v8
+  - ENSG00000099998.17
+  provenance:
+    maintainer: GTEx Consortium and Broad Institute
+    key_refs:
+    - GTEx-v8
+    - PMID:32913098
+  relevance:
+    programs:
+    - presentation
+    why: Check whether G28 splice events match reported donor-associated variability and separate splice
+      effects from gene-level changes. The worked example concerns the precise GGT5 cassette skip.
+  agent_access: Checked 2026-12-28. Use singleTissueSqtl or singleTissueEqtl with datasetId=gtex_v8 and
+    the GENCODE v26 gene ID including its version. Replace the example gene and follow paging_info. Match
+    both phenotype endpoints to exon boundaries before joining to inclusive intron coordinates.
+  caveats: These are selected associations in the same GTEx cohort, with correlated variants and tissues.
+    A missing row is inconclusive. No individual-level genotype access is included. Check GTEx terms before
+    reuse.
