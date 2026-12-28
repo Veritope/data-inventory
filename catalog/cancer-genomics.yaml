@@ -5354,7 +5354,6 @@
   - tsv
   - web-portal
   landing_url: https://tcia.at/
-  download_url: https://tcia.at/
   license: unknown (portal terms not stated; data derived from TCGA)
   license_url: https://tcia.at
   access: open
@@ -5372,16 +5371,12 @@
       — fast substrate for target triage and immune-context modeling without running the pipeline.
 
       '
-  agent_access: 'Normally a web portal with downloadable per-tumor tables (no auth). As of 2026 the portal
-    is paused for redesign; urgent dataset/validation-file requests go to icbi@i-med.ac.at. Supplementary
-    data also distributed with the Cell Reports paper.
-
-    '
-  caveats: 'Portal currently offline — availability intermittent; cannot be relied on for an automated
-    pipeline until restored. License/terms not explicitly stated (mark unknown). Predictions are tool-dependent;
-    re-derive with current callers for production use.
-
-    '
+  agent_access: >-
+    Portal showed an offline maintenance notice on 2026-12-28.
+    No working bulk download was verified. See the publication for supplementary data.
+  caveats: >-
+    Access describes historical public availability. Confirm restoration and reuse terms
+    before use. The portal provides predictions and has no verified programmatic endpoint.
   cross_listed: true
 - id: thorsson-immune-landscape
   name: Thorsson et al. 2018 — The Immune Landscape of Cancer (TCGA PanImmune)
@@ -5423,14 +5418,13 @@
       modeling.
 
       '
-  agent_access: 'The per-sample immune feature matrix is an open download (GDC PanImmune page) and is
-    mirrored/queryable via CRI iAtlas; no auth. Automatable.
-
-    '
-  caveats: 'Features are derived (deconvolution/signature estimates), not direct measurements — document
-    the methods. Raw inputs remain under TCGA access tiers.
-
-    '
+  agent_access: >-
+    Select the open immune feature files on the GDC PanImmune page.
+    As checked on 2026-12-28, GDC marks both OptiTypeCallsHLA_20171207.tsv
+    and OptiTypeCallsHLA_bams_20170323.tsv as Controlled Access.
+  caveats: >-
+    Open access here covers released immune feature tables only. Individual HLA calls
+    require the corresponding GDC authorization. Deconvolution and signature scores are estimates.
 - id: tupac16
   name: TUPAC16 — Tumor Proliferation Assessment Challenge (breast WSIs)
   category: cancer-genomics
@@ -8652,3 +8646,40 @@
   caveats: GSE116631 and GSE149370 share the GSE149371 parent study and cell lineage. The linked processed
     table cannot quantify splice junctions. Data redistribution and commercial terms unverified.
   size_bytes: 900684
+- id: sclc-pongor-2023-rlf-mycl-fusions
+  name: SCLC CCLE RNA fusions and RLF–MYCL qPCR, Pongor et al. Table S4
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    Human small cell lung cancer cell line RNA fusion calls, exon-level
+    expression and targeted junction qPCR. STAR_fusion supplies hg19
+    breakpoint and orientation, split-read and spanning-fragment evidence.
+    The article documents ecDNA rearrangements and western blots.
+  scale: 1,781 STAR-Fusion records, 50 RLF exon expression profiles and six qPCR assays across three human SCLC models
+  modalities: [bulk-rna-seq, fusions, qpcr]
+  formats: [xlsx]
+  landing_url: https://aacr.figshare.com/articles/dataset/Table_S4_from_Extrachromosomal_DNA_Amplification_Contributes_to_Small_Cell_Lung_Cancer_Heterogeneity_and_Is_Associated_with_Worse_Outcomes/30859088
+  download_url: https://ndownloader.figshare.com/files/60290480
+  api: https://api.figshare.com/v2/articles/30859088
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions: [PMC10073312]
+  provenance:
+    maintainer: Pongor et al. via AACR Figshare
+    key_refs: ['10.1158/2159-8290.30859088', '10.1158/2159-8290.CD-22-0796', 'PMID:36715552']
+    verified_on: '2026-12-28'
+  relevance:
+    programs: [presentation, design]
+    why: >-
+      Discriminates competing coding and premature-stop transcripts from
+      the same RLF donor. Supports sequence-level checks of putative
+      recurrent fusion peptides in human SCLC models.
+  agent_access: >-
+    Download the XLSX and filter STAR_fusion on X.FusionName RLF--MYCL.
+    Read LeftBreakpoint and RightBreakpoint with strand. The final sheet
+    reports qPCR replicate and RLF-normalized values.
+  caveats: >-
+    Same models as CCLE. Repeated Figshare deposits are not independent
+    cohorts. The exon 3 acceptor requires its own phase calculation.
+    Split counts do not establish translation, HLA display or dependence.
