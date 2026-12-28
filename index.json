@@ -67880,6 +67880,61 @@
     "commercial_use": true
   },
   {
+    "id": "encode4-human-pro-cap-six-contexts",
+    "name": "ENCODE phase 4 human PRO-cap transcription start signal in six cell contexts",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Stranded measured nascent initiation tracks for A673, Caco-2, Calu3, HUVEC, K562 and MCF10A. The UCSC directory contains a positive and negative strand file per context.",
+    "scale": "6 human ENCODE experiment accessions and 12 measured hg38 bigWigs.",
+    "modalities": [
+      "pro-cap",
+      "tss-expression"
+    ],
+    "formats": [
+      "bigwig",
+      "json"
+    ],
+    "landing_url": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/encode4ProCap/",
+    "download_url": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/encode4ProCap/Caco-2.ENCSR100LIJ.neg.bw",
+    "api": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=encode4ProCap_Caco-2_procap_neg;chrom=chrX;start=2550000;end=2630000",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "ENCSR046BCI",
+      "ENCSR100LIJ",
+      "ENCSR935RNW",
+      "ENCSR098LLB",
+      "ENCSR261KBX",
+      "ENCSR799DGV"
+    ],
+    "provenance": {
+      "maintainer": "ENCODE and UCSC Genome Browser",
+      "key_refs": [
+        "PMID:43228885",
+        "10.1038/s41588-026-02863-w"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Test promoter alternatives and opposing transcription in colorectal, lung, endothelial and other human cell contexts. Compare with cap-selected steady-state RNA at the same coordinates."
+    },
+    "agent_access": "Verified 2026-12-28. The directory names identify an ENCSR accession and strand. The direct file and API are negative-strand Caco-2 examples. Both Caco-2 strand files agreed with the 0-based UCSC chrX interval queries. Track names use encode4ProCap. Keep negative signal orientation when converting values to counts.",
+    "caveats": "Exclude model predictions and contribution tracks from evidence for measured transcription. Cell contexts differ from primary tumors. The article describes a modeling application. These datasets overlap ENCODE. File redistribution and commercial terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=encode4ProCap_Caco-2_procap_neg;chrom=chrX;start=2550000;end=2630000",
+    "commercial_use": null
+  },
+  {
     "id": "erkan-colorectal-patient-derived-organoid-subtypes",
     "name": "Epithelial molecular classes in colorectal cancer organoids with drug testing (Erkan et al.)",
     "category": "functional-assay",
@@ -67978,6 +68033,121 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12972718.1/mmc2.xlsx",
     "commercial_use": false
+  },
+  {
+    "id": "fantom5-human-raw-atlas-1020",
+    "name": "FANTOM5 human tissue and cell atlas, raw CAGE to processed library crosswalk",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The 188 tissue, 563 primary-cell and 269 cell-line libraries in the UCSC hg38 FANTOM5 atlas categories each match one public Helicos run. Both CNhs ID and ontology code must match. Separate from the 48-run neuron time course and overlapping the parent FANTOM5 processed resources.",
+    "scale": "1,020 single-end libraries. 33,266,361,517 reads and 903,608,799,358 bases. ENA lists 552,031,618,759 compressed FASTQ bytes.",
+    "modalities": [
+      "cage",
+      "tss-expression"
+    ],
+    "formats": [
+      "fastq",
+      "gzip",
+      "tsv",
+      "xml"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJDB1099",
+    "download_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=DRA002747&result=read_run&fields=run_accession,experiment_accession,study_accession,secondary_study_accession,submission_accession,sample_accession,scientific_name,library_strategy,library_source,library_layout,experiment_title,sample_title,instrument_model,read_count,base_count,fastq_md5,fastq_bytes,fastq_ftp,sra_bytes,sra_md5&format=tsv",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=DRA000991&result=read_run&fields=run_accession,experiment_accession,study_accession,secondary_study_accession,submission_accession,sample_accession,scientific_name,library_strategy,library_source,library_layout,experiment_title,sample_title,instrument_model,read_count,base_count,fastq_md5,fastq_bytes,fastq_ftp,sra_bytes,sra_md5&format=tsv",
+    "size_bytes": 552031618759,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PRJDB1099",
+      "DRP001031",
+      "DRA000991",
+      "DRA001026",
+      "DRA001027",
+      "DRA002747"
+    ],
+    "provenance": {
+      "maintainer": "FANTOM Consortium, DDBJ and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:24670764",
+        "PMID:28850105"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Audit regional mapping losses when evaluating a putative tumor-restricted promoter. Compare the raw start sites with the human GRCh38 CTSS tracks before inferring normal absence."
+    },
+    "agent_access": "Verified 2026-12-28. Use collections/g28/fantom5-atlas-runs.tsv for the human selection and verify_atlas.py for a reproducible join. The linked ENA reports cover 944 and 68 selected runs respectively. The same report with DRA001026 or DRA001027 supplies 4 each. Validate each file against its ENA byte count and MD5.",
+    "caveats": "These categories mix natural tissues, pools, cultured primary cells and cell lines including cancers. Eight ontology codes occur twice. A library is not an independent donor. Keep hCAGE and LQhCAGE distinct. Reprocessing and read filtering affect regional signal. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=DRA000991&result=read_run&fields=run_accession,experiment_accession,study_accession,secondary_study_accession,submission_accession,sample_accession,scientific_name,library_strategy,library_source,library_layout,experiment_title,sample_title,instrument_model,read_count,base_count,fastq_md5,fastq_bytes,fastq_ftp,sra_bytes,sra_md5&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "fantom5-neuron-induction-raw-48",
+    "name": "Human iPS to neuron induction, raw CAGE series across two DDBJ submissions",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Human Helicos cap analysis of gene expression course from FANTOM5. Four line labels, days 0, 6, 12 and 18, three replicate labels per line and stage. The project and both archive submissions include additional material outside this selection.",
+    "scale": "48 single-end runs, 1,128,682,629 tags and 33,689,647,417 bases. DRA002747 contains 45 selected runs. Three more day-zero runs are in DRA000991.",
+    "modalities": [
+      "cage",
+      "tss-expression",
+      "time-course"
+    ],
+    "formats": [
+      "fastq",
+      "gzip",
+      "tsv",
+      "xml"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/view/DRA002747",
+    "download_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=DRA000991&result=read_run&fields=run_accession,experiment_accession,study_accession,secondary_study_accession,submission_accession,sample_accession,scientific_name,library_strategy,library_source,library_layout,experiment_title,sample_title,instrument_model,read_count,base_count,fastq_md5,fastq_bytes,fastq_ftp,sra_bytes,sra_md5&format=tsv",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=DRA002747&result=read_run&fields=run_accession,experiment_accession,study_accession,secondary_study_accession,submission_accession,sample_accession,scientific_name,library_strategy,library_source,library_layout,experiment_title,sample_title,instrument_model,read_count,base_count,fastq_md5,fastq_bytes,fastq_ftp,sra_bytes,sra_md5&format=tsv",
+    "size_bytes": 19174009166,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PRJDB1099",
+      "DRP001031",
+      "DRA000991",
+      "DRA002747"
+    ],
+    "provenance": {
+      "maintainer": "FANTOM Consortium, DDBJ and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:25678556",
+        "PMID:28850105"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Directly test whether the apparent lack of a transcription start in the published browser track survives raw-read counting. The time course can help distinguish normal lineage-associated promoters from tumor-specific RNA."
+    },
+    "agent_access": "Checked 2026-12-28. Join by CNhs library ID and ontology code in experiment_title. DRA000991 uses an underscore between the two fields and DRA002747 uses a period. Both TSVs are complete submission reports. Use collections/g28/fantom5-neuron-runs.tsv for the 48-run selection and FASTQ MD5 values. Verify each archive file separately.",
+    "caveats": "Restrict the reports to the listed human samples. Matched processed tracks are in fantom5-human-grch38-reprocessed7. These are dependent measurements of cultures. Library selection and alignment can dominate regional counts. Keep human outputs aggregate and respect source usage restrictions. Redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=DRA002747&result=read_run&fields=run_accession,experiment_accession,study_accession,secondary_study_accession,submission_accession,sample_accession,scientific_name,library_strategy,library_source,library_layout,experiment_title,sample_title,instrument_model,read_count,base_count,fastq_md5,fastq_bytes,fastq_ftp,sra_bytes,sra_md5&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "fenton-2026-tarlatamab-ctdna-response",
@@ -89266,6 +89436,58 @@
     "commercial_use": true
   },
   {
+    "id": "fantom5-human-grch38-reprocessed7",
+    "name": "FANTOM5 human promoter peaks and single-base start tracks on GRCh38",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Human FANTOM5 CAGE data reprocessed on hg38, provided as stranded per-library transcription start tracks and robust promoter clusters. These tracks overlap the parent fantom5 resource. The alignment version and file-level coordinates matter for comparisons to modern transcript models.",
+    "scale": "1,826 human reverse-strand CTSS bigWigs and corresponding forward, normalized and summary tracks. The browser directory contains 7,308 bigWigs and one human peak bigBed.",
+    "modalities": [
+      "cage",
+      "tss-expression"
+    ],
+    "formats": [
+      "bigwig",
+      "bigbed",
+      "json"
+    ],
+    "landing_url": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/fantom5/",
+    "download_url": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/fantom5/iPS%2520differentiation%2520to%2520neuron%252c%2520control%2520donor%2520C32-CRL1502%252c%2520day12%252c%2520rep1.CNhs13828.13435-144E6.hg38.ctss.rev.bw",
+    "api": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=robustPeaks;chrom=chrX;start=2550000;end=2630000",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "FANTOM5-reprocessed7",
+      "CNhs13828"
+    ],
+    "provenance": {
+      "maintainer": "FANTOM Consortium, RIKEN and UCSC Genome Browser",
+      "key_refs": [
+        "PMID:28850105",
+        "10.1038/sdata.2017.107",
+        "PMID:24670764"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Compare observed start sites with the first coding base of an alternative open reading frame. Test the effect of different 5-prime ends before counting a shared splice as coding evidence."
+    },
+    "agent_access": "Checked 2026-12-28. The directory lists per-library CTSS and TPM files. Retain the URL encoding in its links. The sample download is reverse CTSS for CNhs13828. The example hg38 API query returns robustPeaks on chrX. Adjust track, chrom, start and end as needed. Use 0-based half-open coordinates.",
+    "caveats": "These are projections of FANTOM5 data. Count each library once across formats. Coverage of pseudoautosomal intervals can be absent despite reads in adjacent nonduplicated intervals. Check coverage and chromosome availability. No commercial or redistribution license is inferred for the mirror.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=robustPeaks;chrom=chrX;start=2550000;end=2630000",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse146436-lung-perfusion-timing",
     "name": "Human lung tissue expression across ex vivo perfusion (GEO GSE146436)",
     "category": "healthy-baseline",
@@ -107215,6 +107437,54 @@
       0
     ],
     "ingest_endpoint": "https://rest.ensembl.org/vep/human/id/rs7935564?content-type=application/json",
+    "commercial_use": null
+  },
+  {
+    "id": "epdnew-human-promoters-v006",
+    "name": "EPDnew curated human promoters, release 006 on GRCh38",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Promoter locations for human genes assembled from multiple experimental start-site resources, with GENCODE v28 gene annotation. The coding promoter set has its own version and is separate from the noncoding promoter track.",
+    "scale": "29,598 unique promoter feature names on 24 chromosomes in the verified bigBed. The source reports 16,455 genes.",
+    "modalities": [
+      "tss-expression",
+      "promoter-annotation"
+    ],
+    "formats": [
+      "bigbed",
+      "json"
+    ],
+    "landing_url": "https://epd.expasy.org/epd/human/human_database.php",
+    "download_url": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/bbi/epdNewHuman006.hg38.bb",
+    "api": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=epdNewPromoter;chrom=chrX;start=2550000;end=2630000",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "EPDnew-Hs-006"
+    ],
+    "provenance": {
+      "maintainer": "Eukaryotic Promoter Database, SIB and UCSC Genome Browser",
+      "key_refs": [
+        "PMID:25378343",
+        "10.1093/nar/gku1111"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Identify nearby and opposite-strand promoters when evaluating candidate alternative first exons in human cancer data."
+    },
+    "agent_access": "Verified 2026-12-28. Retrieve the hg38 release 006 bigBed from UCSC and inspect with a bigBed reader. The example API interval returned the same feature as the full file. Confirm transcript strand and current annotation before transferring a name to another assembly or release.",
+    "caveats": "Catalog construction incorporates RIKEN and ENCODE CAGE, FANTOM5 and RAMPAGE. Overlap with these sources is expected. Assignment or absence of a promoter does not establish which transcript is present in a specimen. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=epdNewPromoter;chrom=chrX;start=2550000;end=2630000",
     "commercial_use": null
   },
   {

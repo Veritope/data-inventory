@@ -7512,3 +7512,45 @@
   license_url: https://www.proteinatlas.org/about/licence
   download_url: https://www.proteinatlas.org/download/tsv/transcript_rna_immunecells.tsv.zip
   size_bytes: 107180166
+- id: fantom5-human-grch38-reprocessed7
+  name: FANTOM5 human promoter peaks and single-base start tracks on GRCh38
+  category: healthy-baseline
+  species:
+  - human
+  description: Human FANTOM5 CAGE data reprocessed on hg38, provided as stranded per-library transcription
+    start tracks and robust promoter clusters. These tracks overlap the parent fantom5 resource. The alignment
+    version and file-level coordinates matter for comparisons to modern transcript models.
+  scale: 1,826 human reverse-strand CTSS bigWigs and corresponding forward, normalized and summary tracks.
+    The browser directory contains 7,308 bigWigs and one human peak bigBed.
+  modalities:
+  - cage
+  - tss-expression
+  formats:
+  - bigwig
+  - bigbed
+  - json
+  landing_url: https://hgdownload.soe.ucsc.edu/gbdb/hg38/fantom5/
+  download_url: https://hgdownload.soe.ucsc.edu/gbdb/hg38/fantom5/iPS%2520differentiation%2520to%2520neuron%252c%2520control%2520donor%2520C32-CRL1502%252c%2520day12%252c%2520rep1.CNhs13828.13435-144E6.hg38.ctss.rev.bw
+  api: https://api.genome.ucsc.edu/getData/track?genome=hg38;track=robustPeaks;chrom=chrX;start=2550000;end=2630000
+  license: unknown
+  access: open
+  accessions:
+  - FANTOM5-reprocessed7
+  - CNhs13828
+  provenance:
+    maintainer: FANTOM Consortium, RIKEN and UCSC Genome Browser
+    key_refs:
+    - PMID:28850105
+    - 10.1038/sdata.2017.107
+    - PMID:24670764
+  relevance:
+    programs:
+    - presentation
+    why: Compare observed start sites with the first coding base of an alternative open reading frame.
+      Test the effect of different 5-prime ends before counting a shared splice as coding evidence.
+  agent_access: Checked 2026-12-28. The directory lists per-library CTSS and TPM files. Retain the URL
+    encoding in its links. The sample download is reverse CTSS for CNhs13828. The example hg38 API query
+    returns robustPeaks on chrX. Adjust track, chrom, start and end as needed. Use 0-based half-open coordinates.
+  caveats: These are projections of FANTOM5 data. Count each library once across formats. Coverage of
+    pseudoautosomal intervals can be absent despite reads in adjacent nonduplicated intervals. Check coverage
+    and chromosome availability. No commercial or redistribution license is inferred for the mirror.
