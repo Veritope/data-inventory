@@ -54356,3 +54356,81 @@
     consult the original paper for source definitions and reuse conditions.
   caveats: This is a transcriptome study in mucinous adenocarcinoma. It cannot establish a small-cell or other
     cancer phosphosite event. Linked biosamples may be reused across publications.
+
+- id: geo-gse281305-pamix-dna
+  name: PaMIX pancreatic tumor mixtures and pure sources on EPIC (GSE281305)
+  category: cancer-genomics
+  species:
+  - human
+  description: The EPIC release covers nine pure cell sources and 30 mixtures. The public beta matrix contains
+    824,678 distinct probes and 39 columns despite 40 GEO records.
+  scale: 40 GEO sample records
+  modalities:
+  - dna-methylation
+  - epic
+  - cell-mixtures
+  formats:
+  - tsv
+  - gzip
+  - tar
+  - rds
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281305&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE281nnn/GSE281305/suppl/GSE281305_beta_value.rds.gz
+  accessions:
+  - GSE281305
+  - GPL21145
+  - PRJNA1183346
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41408313
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Benchmark methylation measures of tumor composition against nominal proportions.
+  agent_access: Read the public gzipped GEO series matrix by sample accession. Use GSE281305_beta_value.rds.gz
+    in the supplementary directory. Decompress the outer gzip before reading the RDS. All 30 mixture column
+    names map directly to the sample_id field and PaMIX_Amat.rds in Zenodo record 15835454.
+  caveats: One mixture label occurs twice in GEO and once in the beta file. The public matrix alone does not
+    say how that duplicate was resolved. The RNA companion GSE281204 measures the same mixture design. Dataset
+    reuse terms unverified.
+- id: geo-gse281204-pamix-rna
+  name: PaMIX pancreatic tumor mixtures and pure sources by RNA sequencing (GSE281204)
+  category: cancer-genomics
+  species:
+  - human
+  description: The RNA sequencing arm covers nine pure cell sources and 30 pancreatic tumor mixtures. GEO provides
+    a filtered gene count table.
+  scale: 39 GEO sample records
+  modalities:
+  - rna-seq
+  - gene-counts
+  - cell-mixtures
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281204&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE281nnn/GSE281204/suppl/GSE281204_gene_counts_filtered.txt.gz
+  accessions:
+  - GSE281204
+  - GPL24676
+  - PRJNA1182720
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41408313
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check how bulk expression reflects mixture composition against a known design.
+  agent_access: Read the public gzipped GEO series matrix by sample accession. Use the supplementary files
+    for quantitative measurements where the matrix holds only metadata. Use GSE281204_gene_counts_filtered.txt.gz
+    from the supplementary directory and verify mixture labels against PaMIX_Amat.rds in Zenodo record 15835454.
+  caveats: The methylation companion GSE281305 shares this mixture design. Counts reflect transcription per
+    cell as well as cell number. Dataset reuse terms unverified.
