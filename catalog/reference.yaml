@@ -13646,3 +13646,161 @@
     source availability obligations before redistribution. A mass label alone does not establish modification
     localization.
   size_bytes: 2506678
+
+- id: uniprot-reviewed-human-modified-residues
+  name: Reviewed human modified-residue features from UniProtKB
+  category: reference
+  access: open
+  species:
+  - human
+  description: Live Swiss-Prot export of canonical accessions, primary gene symbols and the Modified residue
+    feature field. Entries may list residue positions, modification descriptions, evidence codes and publication
+    links.
+  scale: 20,429 reviewed human entries in release 2026_04. Of these, 9,495 have a modified-residue field and
+    8,073 mention phosphorylation on serine, threonine or tyrosine.
+  modalities:
+  - post-translational-modifications
+  - protein-annotation
+  formats:
+  - tsv
+  landing_url: https://www.uniprot.org/help/mod_res
+  download_url: https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Cft_mod_res
+  api: https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Cft_mod_res
+  license: CC BY 4.0
+  license_url: https://www.uniprot.org/help/license
+  provenance:
+    maintainer: UniProt Consortium via UniProtKB
+    key_refs:
+    - 10.1093/nar/gkae1010
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Check the annotation history and evidence type of a measured protein position before describing a
+      phosphorylation finding as new.
+  agent_access: Stream accession, gene_primary and ft_mod_res. Record the release and checksum. Validate the
+    position on the exact chain and consult the reviewed entry JSON for citation dates and evidence qualifiers.
+  caveats: A field export of the indexed UniProtKB resource. It can reuse the same source experiments. Evidence
+    codes include experimental, computational and similarity assignments. Missing annotation or a publication
+    date cannot establish novelty. Separate isoform-specific and uncertain coordinates.
+  size_bytes: 5637156
+- id: eco-evidence-and-conclusion-ontology
+  name: Evidence and Conclusion Ontology
+  category: reference
+  access: open
+  species:
+  - human
+  - mouse
+  - other
+  description: Evidence and Conclusion Ontology terms distinguish evidence types and assertion methods. For
+    example, manually asserted experimental evidence and evidence combining experiments with computation have
+    separate identifiers.
+  scale: 2,254 OBO term blocks in the 2026-12-15 release.
+  modalities:
+  - ontology
+  - controlled-vocabulary
+  formats:
+  - obo
+  - json
+  landing_url: https://obofoundry.org/ontology/eco.html
+  download_url: https://purl.obolibrary.org/obo/eco.obo
+  api: https://www.ebi.ac.uk/ols4/api/ontologies/eco
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  provenance:
+    maintainer: Evidence and Conclusion Ontology project
+    verified_on: '2026-12-28'
+    key_refs:
+    - OBO:ECO releases/2026-12-15
+    - https://purl.obolibrary.org/obo/eco.obo
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Distinguish evidence supporting modified residues in UniProtKB and related human annotation sources.
+  agent_access: Download the OBO file and preserve data-version. Resolve a cited ECO identifier to its current
+    term and definition. The Ontology Lookup Service API provides separate metadata.
+  caveats: A classification system. Evidence codes alone do not establish that a modification was localized
+    or that a paper is independent. The term count includes obsolete blocks and the OLS build can lag the primary
+    release.
+  size_bytes: 1371253
+- id: dbptm-experimental-phosphorylation
+  name: dbPTM experimental phosphorylation export
+  category: reference
+  species:
+  - human
+  - other
+  description: The dbPTM project integrates prior annotation databases and curates experimental modifications
+    from the literature. This download is the experimental phosphorylation table. It covers multiple organisms
+    and includes human evidence.
+  scale: The download page lists 1,615,054 sites and 44,986 literature records. The separate statistics page
+    lists 1,615,150 experimental phosphorylation sites.
+  modalities:
+  - post-translational-modifications
+  - protein-annotation
+  formats:
+  - gz
+  - zip
+  landing_url: https://biomics.lab.nycu.edu.tw/dbPTM/download.php
+  download_url: https://biomics.lab.nycu.edu.tw/dbPTM/download/experiment/Phosphorylation.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: BiOmics Laboratory, National Yang Ming Chiao Tung University
+    key_refs:
+    - 10.1093/nar/gkae1005
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Identify earlier literature associated with a proposed human phosphosite and check how its residue
+      coordinates map to the current chain.
+  agent_access: Use the download table for experimental phosphorylation. A HEAD request verified the gzip URL,
+    length and 2021-09-11 Last-Modified date. The payload has not been audited. Check species, evidence and
+    reference sequence before use.
+  caveats: The two public pages disagree on scale. The landing page carries an institutional copyright notice.
+    An explicit dataset reuse license was not found on the landing, statistics or download pages. Check upstream
+    restrictions before use. The sources may overlap other annotations or mass-spectrometry archives.
+  size_bytes: 33259736
+- id: ebi-proteins-api-ptmexchange-human
+  name: EMBL-EBI Proteins API human PTMExchange peptide annotations
+  category: reference
+  species:
+  - human
+  description: Human modified-peptide feature records are linked to canonical protein intervals, modification
+    labels, peptide-relative positions and source references. The PTMExchange filter is distinct from the non-PTM
+    mapping endpoint.
+  scale: The verified HSPB1 example returns 33 modified-peptide feature records.
+  modalities:
+  - post-translational-modifications
+  - protein-annotation
+  - mass-spectrometry
+  formats:
+  - json
+  landing_url: https://www.ebi.ac.uk/proteins/api/proteomics-ptm?taxid=9606&datasource=PTMExchange&accession=P04792&size=100
+  api: https://www.ebi.ac.uk/proteins/api/proteomics-ptm?taxid=9606&datasource=PTMExchange&accession=P04792&size=100
+  download_url: https://www.ebi.ac.uk/proteins/api/proteomics-ptm?taxid=9606&datasource=PTMExchange&accession=P04792&size=100
+  accessions:
+  - P04792
+  access: open
+  license: unknown
+  provenance:
+    maintainer: EMBL-EBI Proteins API
+    key_refs:
+    - 10.1093/nar/gkx237
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: Check the type and positional scope of a public PTM annotation before comparing it with a phosphorylation
+      observation in a human cancer model.
+  agent_access: Request application/json with taxid 9606 and datasource PTMExchange. Keep the complete protein
+    sequence and compare each begin/end interval and peptide-relative modification offset before joining. Read
+    each specific modification type. General documentation at https://www.ebi.ac.uk/proteins/api/doc/.
+  caveats: The example includes other modifications and lacks a phosphorylation assignment. Missing types cannot
+    establish a biological negative. Multiple studies can share upstream spectra. The OpenAPI license refers
+    to software. A distinct reuse license for contributed PTM records was not verified.
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
