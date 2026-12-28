@@ -15432,9 +15432,9 @@
   category: cancer-genomics
   species:
   - human
-  description: Processed PNNL TMT site and protein matrices with paired log2 tumor-to-normal differences and
-    clinical annotation. Explicit mutation phenotype labels enable MSS-stratified testing. This is a processed
-    view of CPTAC colon data.
+  description: Processed PNNL TMT site and protein matrices with paired log2 tumor-to-normal differences and clinical
+    annotation. Explicit mutation phenotype labels enable MSS-stratified testing. This is a processed view of
+    CPTAC colon data.
   scale: 96 shared tumor-normal columns, 73 labeled MSS in the paired analysis
   modalities:
   - proteomics
@@ -15446,6 +15446,7 @@
   - cct
   - tsi
   - gzip
+  - cbt
   landing_url: https://www.linkedomics.org/data_download/CPTAC-COAD/
   download_url: https://linkedomics.org/cptac-colon/Human__CPTAC_COAD__PNNL__Phosphoproteome__TMT__03_01_2017__BCM__Site__Tumor_Normal_log2FC.cct.gz
   accessions:
@@ -15459,15 +15460,19 @@
     key_refs:
     - 10.1016/j.cell.2019.03.030
     - PMID:31031003
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - design
     why: Replicate matched site and within-protein differences using explicit MSS phenotype labels.
   agent_access: Direct public processed site-matrix download. Use the portal for the paired protein, clinical
-    and single-tissue files.
-  caveats: Do not sum donors with underlying PDC studies. Site matrices omit the row-name header, unlike the
-    gene table. Check exact residue and accession plus sample order and use missing-aware statistics. Verify
-    reuse terms before redistribution.
+    and single-tissue files. The related WUSM 2017 binary GATK site matrix has 106 sample columns, a nonempty
+    first header field and 86,026 site rows. Download from https://linkedomics.org/cptac-colon/Human__CPTAC_COAD__WUSM__Mutation__GAIIx__03_01_2017__BCM__Site__GATK_Pipeline.cbt
+  caveats: Do not sum donors with underlying PDC studies. Site matrices omit the row-name header, unlike the gene
+    table. Check exact residue and accession plus sample order and use missing-aware statistics. Verify reuse
+    terms before redistribution. The 106 genomic sample columns have different coverage from the 96 paired proteome
+    columns. Alternative transcript labels can repeat a variant. The binary matrix omits read counts and coordinates
+    and may use a frameshift length that excludes the stop. Reconcile with GDC and the portal before pooling.
 - id: pxd052391-crc-trace-stage
   name: PXD052391 — CRC progression across microdissected histopathological stages (Li et al., 2024)
   category: cancer-genomics
@@ -44099,3 +44104,133 @@
   caveats: Autopsy lesions are clustered within people. Archival pretreatment samples are few. The expression matrix
     includes external Wagner, Rudin, Weiss and Fagerberg cohorts. Different workbooks have different sample formats.
     Published CC BY-NC-ND terms and third-party rights limit reuse. No redistribution or adaptation of original tables.
+- id: tcga-phlat-driver-mutations-yarmarkovich-2020
+  name: TCGA driver variants and PHLAT class I calls, Yarmarkovich et al. Table S4
+  category: cancer-genomics
+  species:
+  - human
+  description: Public supplementary Table S4 links driver variant entries to six HLA class I calls inferred by
+    PHLAT. The released workbook contains one consistent set of reported calls per donor in this snapshot. The
+    article describes the validation of a separate cell line panel.
+  scale: 27,748 driver entries in 7,300 TCGA participants. 468 of 624 primary COAD or READ participants in our
+    RNA cohort have a matching entry.
+  size_bytes: 1971975
+  modalities:
+  - hla-typing
+  - mutation-calls
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7092187/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7092187.1/Table_4.XLSX
+  license: unknown
+  access: open
+  accessions:
+  - PMC7092187
+  - PMID:32256484
+  provenance:
+    maintainer: Yarmarkovich et al. via Frontiers in Immunology and PubMed Central
+    key_refs:
+    - 10.3389/fimmu.2020.00069
+    - PMID:32256484
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Context for driver-associated antigen selection and HLA loss analysis. Tumor RNA, proteome and allele
+      calls from the same person must be reconciled.
+  agent_access: Read the public XLSX labeled Table S4, check one consistent HLAA1 through HLAC2 tuple per donor
+    and reconcile unpunctuated allele strings against IPD-IMGT/HLA. SHA256 ed138c570772222ef37d7d1625136dd0a0a657de8b8b3714b3f0a9b92bfedaf6.
+    Keep patient identifiers and full genotypes local.
+  caveats: The article has a CC BY notice. The workbook contains no separate rights statement. The source is enriched
+    for participants with driver calls. Duplicate entries are not independent. Inferred calls do not measure tumor
+    retention, phase, allele-specific expression or ligand presentation. Separate TCGA read-level data and PanImmune
+    calls have their own access conditions.
+- id: tcga-gdc-ascat2-3-comparator-copy-segments
+  name: GDC TCGA SNP6 ASCAT2 and ASCAT3 allele-specific segments across six cancers
+  category: cancer-genomics
+  species:
+  - human
+  description: Open allele-specific copy-number segments on GRCh38. The ASCAT2 subset covers colorectal, liver,
+    stomach and esophageal projects. The ASCAT3 subset adds endometrial cancer.
+  scale: 1,674 ASCAT2 file records across five projects and 2,071 ASCAT3 files across six. Snapshots refer to
+    file records before deduplication.
+  modalities:
+  - snp-array
+  - allele-specific-copy-number
+  formats:
+  - json
+  - tsv
+  landing_url: https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/CNV_Pipeline/
+  api: https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TCGA-COAD%22%2C%22TCGA-READ%22%2C%22TCGA-ESCA%22%2C%22TCGA-STAD%22%2C%22TCGA-LIHC%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22files.access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22files.data_type%22%2C%22value%22%3A%5B%22Allele-specific+Copy+Number+Segment%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22files.analysis.workflow_type%22%2C%22value%22%3A%5B%22ASCAT2%22%5D%7D%7D%5D%7D&size=10000&fields=file_id%2Cfile_name%2Cfile_size%2Caccess%2Cmd5sum%2Cdata_type%2Canalysis.workflow_type%2Cexperimental_strategy%2Ccases.project.project_id%2Ccases.samples.submitter_id%2Cassociated_entities.entity_submitter_id
+  license: unknown
+  access: open
+  accessions:
+  - TCGA-COAD
+  - TCGA-READ
+  - TCGA-LIHC
+  - TCGA-STAD
+  - TCGA-ESCA
+  - TCGA-UCEC
+  provenance:
+    maintainer: NCI Genomic Data Commons / The Cancer Genome Atlas
+    key_refs:
+    - 10.1073/pnas.1009843107
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Allele-specific dosage and regional HLA loss in colorectal and other human tumors. This spans additional
+      cancers and an additional pipeline beyond tcga-coad-read-ascat3-snp6-gdc.
+  agent_access: Use the attached public GDC files query for ASCAT2. Switch the workflow to ASCAT3 and include
+    TCGA-UCEC for the expanded comparison. Use open file records only. Join tumor entities separately from matched
+    normal metadata, check MD5 on each segment table and test repeated files for consistency.
+  caveats: The ASCAT3 CRC subset overlaps tcga-coad-read-ascat3-snp6-gdc. Both methods may use the same underlying
+    SNP6 assay as PanCanAtlas ABSOLUTE. Concordance across methods does not count as independent patients. Copy-neutral
+    loss and allelic gain can occur without loss of total DNA. Segment boundaries are estimates.
+- id: gdc-cptac2-colorectal-masked-somatic
+  name: CPTAC-2 prospective colorectal masked somatic variants (GDC)
+  category: cancer-genomics
+  species:
+  - human
+  description: GDC distributes a GRCh38 masked somatic MAF for each of 105 colorectal cases from CPTAC-2. These
+    files give reference alleles, coding annotations, masked tumor read counts and case links to the separate
+    open STAR gene counts. The files use the aliquot consensus workflow for merging and masking.
+  scale: 105 released MAF files for 105 cases
+  size_bytes: 22423390
+  modalities:
+  - mutation-calls
+  - whole-exome-sequencing
+  formats:
+  - maf
+  - gzip
+  - json
+  - api
+  landing_url: https://portal.gdc.cancer.gov/projects/CPTAC-2
+  api: https://api.gdc.cancer.gov/files?fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Canalysis.workflow_type%2Cstate&size=500&filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22CPTAC-2%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.primary_site%22%2C%22value%22%3A%5B%22Colon%22%2C%22Rectum%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Masked+Somatic+Mutation%22%5D%7D%7D%5D%7D
+  accessions:
+  - CPTAC-2
+  - phs000892
+  license: unknown
+  license_url: https://gdc.cancer.gov/access-data/data-access-policies
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Genomic Data Commons
+    key_refs:
+    - 10.1016/j.cell.2019.03.030
+    - PMID:31031003
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can link public MSS colorectal mutations to the prospective label-free and TMT colon case metadata
+      and challenge cross-release variant discrepancies.
+  agent_access: Request the filtered metadata endpoint and verify access, file size and MD5 before use. Retrieve
+    only open MAF files from https://api.gdc.cancer.gov/data/{file_id}. The case identifiers are available as
+    cases.submitter_id through the same API. Comply with NIH data use and acknowledgment requirements.
+  caveats: Overlaps the CPTAC-2 STAR counts and PDC000109, PDC000116 and PDC000117. Overlaps the Vasaikar CPTAC
+    colon study, the STAR expression set and PDC000109, PDC000116 and PDC000117. Distinguish case-level links
+    from sample identity. Missing public calls can reflect masking or pipeline differences, particularly for long
+    indels. Empty normal fields do not mean zero reads. No controlled alignments are included.

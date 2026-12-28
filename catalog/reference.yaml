@@ -14565,3 +14565,35 @@
   caveats: Human refers to use with human cell panels. This resource describes substances and is independent
     of species. NSC identifiers need not represent unique compounds and can refer to mixtures or alternate
     forms. Check missing mappings and file-specific reuse terms.
+- id: ucsc-hg19-to-hg38-chain
+  name: UCSC hg19 to hg38 human genome assembly liftOver chain
+  category: reference
+  species:
+  - human
+  description: Compressed chain alignment for remapping genome coordinates between human reference assemblies.
+  scale: One genome-wide coordinate mapping chain archive
+  size_bytes: 225277
+  modalities:
+  - genome-annotation
+  formats:
+  - chain
+  - gzip
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz
+  license: unknown
+  access: open
+  accessions:
+  - hg19ToHg38.over.chain.gz
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs:
+    - hg19ToHg38.over.chain.gz
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Tests whether chromosome 3p dosage disagreements in G28 reflect changes in reference coordinates.
+  agent_access: Download the gzip archive and require unambiguous aligned bases for coordinate-critical intervals.
+    Verify the zero-based chain boundaries against the source and target reference. SHA256 3830230bea2d5850e61b088edb25ec667eeb08df555a53ec3ac25c2a3542302d.
+  caveats: Unmapped bases, repeated blocks and rearrangements limit coordinate-only comparisons. Check UCSC reuse
+    terms, especially in commercial work.

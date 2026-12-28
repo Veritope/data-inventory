@@ -4697,3 +4697,175 @@
     are separate from peptide identifications. Distinguish imputed values, repeated precursor forms, acquisition
     runs and independent samples. Cite Venafra et al. and identify transformations.
   size_bytes: 10389611
+- id: peptideatlas-human-hla-2023-11
+  name: Human HLA PeptideAtlas November 2023, archived build 568
+  category: presentation
+  species:
+  - human
+  description: Uniformly reprocessed human HLA immunopeptidomes. This release supports retrospective checks on
+    the specimen context of published peptide observations by linking sequence accessions to experiment counts.
+  scale: Build summary lists 118 datasets, 592 experiments, 10,095 MS runs and 240,296,325 spectra searched.
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  formats:
+  - fasta
+  - mysql
+  landing_url: https://peptideatlas.org/builds/human/hla/index_2023-11.php
+  download_url: https://peptideatlas.org/builds/human/hla/202311/atlas_build_568.mysql.gz
+  accessions:
+  - atlas_build_id=568
+  license: unknown
+  access: open
+  provenance:
+    maintainer: PeptideAtlas
+    key_refs:
+    - 10.1038/s41586-026-10459-x
+    - PMID:42092140
+    - https://peptideatlas.org/builds/human/hla/202311/APD_Hs_all.fasta
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Resolve prior human elution reports by experiment. Use for falsification and attribution, deduplicating
+      against constituent projects.
+  agent_access: Pin build 568. Verify the 118-project allowlist and current exclusions before analysis. Join peptide
+    to peptide_instance and peptide_instance_search_batch, then atlas_search_batch. Treat each data_location as
+    an experiment. Verify exact accession and experiment tag against Table S8.
+  caveats: A historic release that overlaps later HLA builds and the underlying studies. Do not add repeated acquisitions
+    across versions. No guarantee of individual allele or donor attribution. The SQL and paper run counts differ.
+    Global best probability cannot be assigned to a single observation. Check reuse terms before redistribution.
+    Later builds require separate eligibility checks.
+- id: olsson-2018-t-cell-hla-pxd007860
+  name: Human conventional and regulatory T-cell immunopeptidomes, PXD007860
+  category: presentation
+  species:
+  - human
+  description: HLA-I ligands from human conventional and regulatory T-cell preparations, including single-donor
+    and pooled material.
+  scale: PRIDE metadata specifies five single-donor and two pooled preparations, alongside additional experimental
+    material.
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  formats:
+  - raw-ms
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD007860
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007860
+  accessions:
+  - PXD007860
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Olsson et al. via PRIDE
+    key_refs:
+    - 10.1002/pmic.201700410
+    - PMID:29493099
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Mature T-cell comparator for investigating immune-compartment expression of apparent tumor peptides.
+  agent_access: Use the public PRIDE project record. Separate activated and conventional cells from Treg, distinguish
+    instruments and verify pooling before any donor count.
+  caveats: PRIDE cites EBI terms of use. Confirm terms for the intended use. Purification and activation can alter
+    presentation. This project contributes to Human HLA PeptideAtlas 2023-11.
+- id: nelde-2022-uorf-hla-pxd025716
+  name: Human leukemia and benign hematology HLA-I ligands with upstream ORF analysis, PXD025716
+  category: presentation
+  species:
+  - human
+  description: Immunoaffinity purification from human primary leukemia and benign hematological samples. Use arm-specific
+    comparisons for normal compartment checks.
+  scale: CLL and AML samples alongside hematological comparators. Human HLA build 568 identifies bone marrow,
+    PBMC and progenitor experiment labels.
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  formats:
+  - raw-ms
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD025716
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025716
+  accessions:
+  - PXD025716
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: Nelde et al. via PRIDE
+    key_refs:
+    - 10.1007/s00018-022-04145-0
+    - PMID:35239002
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Identifies whether prior dark-peptide observations occur in a leukemia experiment or a comparator.
+  agent_access: Use the PRIDE project record and distinguish bone marrow mononuclear cells from CLL, primary leukemia
+    material, progenitors and benign PBMC. Keep sample groups distinct.
+  caveats: Leukemia marrow contains mixed cells. Treat this as one study when using later atlas reanalyses.
+- id: bernhardt-2022-human-pbmc-pxd034017
+  name: Human PBMC arm of the C18 and restricted access material HLA comparison, PXD034017
+  category: presentation
+  species:
+  - human
+  description: The human PBMC subset compares ligand recovery across two purification chemistries. Restrict the
+    source to the PBMC arms.
+  scale: Two human PBMC experiment labels with 12 rows each in Table S8 of PMID 42092140.
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  formats:
+  - raw-ms
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD034017
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD034017
+  accessions:
+  - PXD034017
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  provenance:
+    maintainer: Bernhardt et al. via PRIDE
+    key_refs:
+    - 10.1021/acs.analchem.2c02198
+    - PMID:36194871
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Check immune-cell ligands across two preparation methods while keeping the biological denominator fixed.
+  agent_access: Mixed-species parent. Restrict to verified human PBMCs_c18_HLA and PBMCs_RAM_HLA batches. Exclude
+    all other arms.
+  caveats: The PRIDE parent lists both human and mouse. Never merge species. Methods and injections cannot count
+    as independent donors. This project contributes to build 568.
+- id: sanz-bravo-2018-a2902-pxd007679
+  name: Human A*29:02 cell-line ligand comparison by ERAP2 status, PXD007679
+  category: presentation
+  species:
+  - human
+  description: Cell-line A*29:02 peptidome comparisons associated with ERAP2 status.
+  scale: One LCL_HLA-2902 experiment tag and 15 run rows in the 2023-11 HLA archive mapping.
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  formats:
+  - raw-ms
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD007679
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007679
+  accessions:
+  - PXD007679
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Sanz-Bravo et al. via PRIDE
+    key_refs:
+    - 10.1074/mcp.ra118.000778
+    - PMID:29769354
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Distinguish historical cell-line observations from evidence in healthy human specimens.
+  agent_access: Use the project record and verify source cell line and perturbation before interpreting any spectrum.
+  caveats: PRIDE cites EBI terms of use. Confirm terms for the intended use. ERAP2 status and cell culture affect
+    presentation. A batch-level association cannot by itself assign a restricting allele.
