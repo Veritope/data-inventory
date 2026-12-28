@@ -60,6 +60,22 @@ ENA verification is limited to the manifest, study metadata and a sample object 
 
 The endpoint ledger has 1,319 HTTP 200 and 288 HTTP 206 responses. `response_sha256` covers exactly the bytes checked. For HTTP 206, `content_range` gives the inclusive byte span and total object size. A prefix digest will differ from the complete file digest. A complete HTML or JSON response generally describes an object or a study. These tables contain metadata and verification results. They do not redistribute patient-level records or third-party source matrices.
 
+## Colorectal array reuse
+
+[array-inputs.tsv](array-inputs.tsv) pins 21 full GEO matrices from 19 series. [array-coverage.tsv](array-coverage.tsv) checks all 104,096,123 numeric positions, including 72,271 literal zeros. The sample header must match the matrix columns in order. The set includes parent series, child series and earlier reference arrays. Some files also appear in the earlier matrix checks. Use file identity before adding coverage counts.
+
+[array-comparisons.tsv](array-comparisons.tsv) compares exact floating-point values after parsing and checking probe IDs in order. All 14,649,846 positions matched for four component-to-parent comparisons. The other four comparisons used supplied external sample references. No values were exactly equal among their 9,072,447 positions.
+
+[array-archives.tsv](array-archives.tsv) gives the full TAR hashes for 9,534,453,760 bytes streamed from GEO. Each of the 686 gzip members passed decompression, including its CRC. Together the uncompressed CELs contain 31,164,815,392 bytes. [array-duplicates.tsv](array-duplicates.tsv) compares gzip hashes and uncompressed CEL hashes only for the supplied cross-references. We publish aggregate results without individual sample keys or digests.
+
+* Within each compared series pair, each referenced GSM must be present and matched only once. There were 52 matching CELs between GSE75315 and GSE63624, 51 between GSE75316 and GSE13067 and 51 between GSE75316 and GSE14333. Together these links account for 154 repeated records.
+* The last 43 pair comparisons, between GSE13067 and GSE14333 using GSE75316 as the bridge, close triangles already counted above. They add no further duplicates. Other overlaps could remain.
+* [array-reuse.tsv](array-reuse.tsv) counts the two platforms of GSE75317 by submitted microsatellite category, patient label recurrence on the other platform and external GSM references. Counts sum to 270 assay records and 258 different patient labels. Keep unknown status separate. Never infer that a shared patient label across platforms implies a shared CEL file.
+
+## Protein measurement checks
+
+The [proteomics guide](PROTEOMICS.md) defines units, missing values, file matching, cohort overlap and the [conjecture screen](protein-conjectures.tsv). [protein-coverage.tsv](protein-coverage.tsv) counts design rows and distinct file stems. [protein-checks.tsv](protein-checks.tsv) preserves the denominators. The [input receipts](protein-inputs.tsv) include the archive URL, member, byte count and verification scope. Rebuild instructions are in [reproduce](reproduce/README.md#rebuild-the-protein-panels).
+
 ## Verified expression files and study overlap
 
 | Table | Reading the evidence |

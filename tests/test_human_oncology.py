@@ -1128,5 +1128,129 @@ class HumanOncology(unittest.TestCase):
                     if papers.get("MED-"+v["pmid"],{}).get("screen")=="discovery"}
         self.assertEqual(registry,{(v["publication"],v["nct"],v["registry_roles"]) for v in records if v["registry_roles"]})
 
+    def test_colorectal_array_archives(self):
+        inputs = {r["object_name"]:r for r in rows("array-inputs")}
+        self.assertEqual((len(inputs),sum(int(r["bytes"]) for r in inputs.values())),(21,518226787))
+        cov = rows("array-coverage")
+        self.assertEqual({r["object_name"] for r in cov}, set(inputs))
+        self.assertEqual(sum(int(r["numeric_values"]) for r in cov),104096123)
+        self.assertEqual(sum(int(r["zero_values"]) for r in cov),72271)
+        for r in cov:
+            self.assertEqual(int(r["sample_columns"])*int(r["feature_rows"]),int(r["matrix_entries"]))
+            self.assertEqual(r["matrix_entries"],r["numeric_values"])
+            self.assertEqual(r["header_aligned"],"yes")
+        archives = rows("array-archives")
+        self.assertEqual(tuple(sum(int(r[f]) for r in archives) for f in ("bytes","cel_files","cel_bytes")),
+                         (9534453760,686,31164815392))
+        counts = {r["gse"]:r["cel_files"] for r in archives}
+        self.assertEqual(len(counts),5)
+        for r in cov:
+            if r["gse"] in counts:
+                self.assertEqual(r["sample_columns"],counts[r["gse"]])
+        direct,external = [],{}
+        for t in rows("array-comparisons"):
+            self.assertEqual(int(t["linked_columns"])*int(t["shared_features"]),int(t["compared_values"]))
+            if t["match_rule"]=="same GSM":
+                direct.append(t)
+                self.assertEqual(t["equal_values"],t["compared_values"])
+                self.assertEqual(t["equal_profiles"],t["linked_columns"])
+            else:
+                external[t["left_matrix"],t["right_matrix"]]=t["linked_columns"]
+                self.assertEqual(t["equal_values"],"0")
+        self.assertEqual(sum(int(t["equal_values"]) for t in direct),14649846)
+        for t in rows("array-duplicates"):
+            self.assertEqual(t["linked_columns"],external.pop((t["left_gse"],t["right_gse"])))
+            self.assertEqual(t["equal_gzip"],"0")
+            self.assertEqual(t["equal_cel"],t["linked_columns"])
+            self.assertEqual(t["equal_cel_size"],t["equal_cel"])
+        self.assertFalse(external)
+        reuse=rows("array-reuse")
+        self.assertEqual(sum(int(t["records"]) for t in reuse),270)
+        self.assertEqual(sum(int(t["records"])*int(t["other_platform_label"]) for t in reuse),24)
+        b=[t for t in reuse if t["gse"]=="GSE75316"]
+        self.assertTrue(all("1" in (t["in_gse13067"],t["in_gse14333"]) for t in b))
+        self.assertEqual(sum(int(t["records"]) for t in b if t["in_gse13067"]==t["in_gse14333"]=="1"),43)
+
+    def test_pride_protein_files(self):
+        projects={r["pxd"]:r for r in rows("protein-projects")}
+        self.assertEqual(len(projects),17)
+        evidence=rows("protein-inputs")
+        self.assertEqual(len({(r["pxd"],r["local_file"]) for r in evidence}),69)
+        self.assertEqual(sum(int(r["bytes"]) for r in evidence),2007272310)
+        self.assertEqual(Counter(r["verification"] for r in evidence),{"full":57,"member":12})
+        self.assertEqual(len({r["api_file_id"] for r in evidence if r["member"]}),5)
+        self.assertEqual(sum(bool(r["provider_sha1"]) and not r["member"] for r in evidence),16)
+        raw=rows("protein-raw")
+        self.assertEqual(len(raw),1443)
+        self.assertEqual(sum(int(r["bytes"]) for r in raw),4173599134686)
+        self.assertEqual(len({r["api_file_id"] for r in raw}),len(raw))
+        stems=defaultdict(set)
+        for t in raw:
+            stems[t["pxd"]].add(t["stem_sha256"])
+        for p,r in projects.items():
+            self.assertEqual(len(stems[p]),int(r["raw_objects"]))
+            self.assertIn(p,[v.removeprefix("PRIDE: ") for v in INDEX[r["catalog_id"]]["accessions"]])
+            self.assertIs(INDEX[r["catalog_id"]]["commercial_use"],True)
+            self.assertEqual(r["license"],"CC0 1.0")
+        for r in evidence:
+            self.assertEqual(projects[r["pxd"]]["catalog_id"],r["catalog_id"])
+            self.assertRegex(r["api_file_id"],"^[a-f0-9]{64}$")
+            self.assertEqual(urlsplit(r["url"]).hostname,"ftp.pride.ebi.ac.uk")
+            self.assertEqual(bool(r["member"]),r["verification"]=="member")
+            if r["member"]:
+                self.assertRegex(r["crc32"],"^[0-9a-f]{8}$")
+            else:
+                self.assertEqual(r["bytes"],r["object_bytes"])
+
+    def test_pride_design_and_processing(self):
+        x=rows("protein-panel")
+        self.assertEqual((len(x),sum(int(t["dda_files"]) for t in x),sum(int(t["dia_files"]) for t in x)),(58,112,107))
+        self.assertEqual(len(set(r["cellosaurus"] for r in x if r["cellosaurus"])),28)
+        self.assertEqual(sum(int(r["subtype_needs_review"]) for r in x),8)
+        self.assertEqual(Counter(t["label_check"] for t in rows("protein-h69")),
+                         {"match":13,"conflict":5,"control":3})
+        self.assertEqual(sum(int(r["design_rows"]) for r in rows("protein-multiplex")),1152)
+        self.assertEqual(sum(int(t["selected"]) for t in rows("protein-rectal")),114)
+        bad=rows("protein-hct116")
+        self.assertEqual(tuple(sum(int(t[k]) for t in bad) for k in
+            ("measurement_columns","direct_raw","prefix_raw","unmatched_raw","malformed_values")),(56,20,15,21,18955))
+        coverage=rows("protein-coverage")
+        self.assertEqual(sum(int(t["inspected_bytes"]) for t in coverage),2007272310)
+        for t in rows("protein-reuse"):
+            n=int(t["common_features"])*int(t["common_columns"])
+            self.assertEqual(int(t["paired_positions"]),n)
+            self.assertEqual(sum(int(t[k]) for k in ("both_numeric","both_missing","one_missing")),n)
+            self.assertLessEqual(int(t["equal_numeric"]),int(t["both_numeric"]))
+
+    def test_pride_panels_and_sensitivity(self):
+        meta = {r["matrix"]:r for r in rows("protein-matrices")}
+        self.assertEqual(len({r["pxd"] for r in meta.values()}),11)
+        self.assertEqual(Counter(r["output_type"] for r in meta.values()),{"source columns":23,"quartiles":8})
+        self.assertEqual(tuple(sum(int(t[k]) for t in meta.values()) for k in
+                       ("feature_rows","source_positions","numeric_positions","missing_positions","zero_positions")),
+                       (212772,10778365,9190347,1588018,3422680))
+        channels=defaultdict(list)
+        for t in rows("protein-channels"):
+            channels[t["matrix"]].append(int(t["output_column"]))
+        self.assertEqual(set(channels),set(meta))
+        for name,m in meta.items():
+            self.assertEqual(channels[name],list(range(int(m["output_columns"]))))
+            cells=int(m["feature_rows"])*int(m["source_columns"])
+            self.assertEqual(cells,int(m["source_positions"]))
+            self.assertEqual(int(m["numeric_positions"])+int(m["missing_positions"]),cells)
+        hit=rows("protein-conjectures")
+        self.assertEqual(len(hit),2*len(meta))
+        self.assertEqual({r["query_symbol"] for r in hit if int(r["matched_rows"])},{"MITD1"})
+        keys={r["catalog_id"] for r in hit if int(r["matched_rows"])}
+        self.assertEqual(len(keys),8)
+        self.assertTrue(keys<={r["catalog_id"] for r in rows("conjecture-sources") if r["conjecture_id"]=="322"
+                              and r["relationship"]=="independent_context"})
+        for r in rows("protein-lfq"):
+            self.assertEqual(int(r["positive_positions"])+int(r["zero_positions"]),int(r["total_positions"]))
+            self.assertTrue(0<int(r["unflagged_positive_medians"])<=int(r["positive_medians"])<=int(r["feature_rows"]))
+        eligible=[v for v in rows("protein-detection") if v["matrix"]=="PXD031705_specimen"]
+        self.assertEqual(tuple(sum(int(t[k]) for t in eligible) for k in
+                         ("measured_units","zero_units","numeric_outputs","positive_only_medians")),(340,339,4,0))
+
 if __name__ == "__main__":
     unittest.main()

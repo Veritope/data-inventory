@@ -2,6 +2,45 @@
 
 Run these commands from the repository root. Use Python 3.11 or later with NumPy, h5py, openpyxl and defusedxml. Keep assertions enabled. Use a separate working directory for downloads and outputs. The expression inputs below are pinned to the bytes distributed by CZ CELLxGENE Discover. The scripts verify content before reading a file.
 
+## Check GEO arrays and repeated measurements
+
+```bash
+set -e
+root=collections/human-oncology
+work=$(mktemp -d)
+python3 -B "$root/reproduce/arrays.py" "$root/array-inputs.tsv" "$work/cache" "$work/arrays" --fetch
+python3 -B "$root/reproduce/raw_arrays.py" "$root" "$work/cache" "$work/arrays" --fetch
+for file in "$work"/arrays/array-*.tsv; do cmp "$file" "$root/$(basename "$file")"; done
+```
+
+The first command downloads 518,226,787 compressed bytes and checks all 21 processed matrices. The second streams 9,534,453,760 TAR bytes, validates their hashes and compares the CELs without extracting files to disk. Omit `--fetch` with local originals under `cache/GSE.../` including `GSE..._RAW.tar` for each of the five archives. File access is public at review time. GEO dataset reuse terms remain unverified.
+
+## Rebuild the protein panels
+
+```bash
+set -e
+root=collections/human-oncology
+tools="$root/reproduce/proteomics"
+work=$(mktemp -d)
+mkdir "$work/output"
+cp "$root"/protein-{raw,inputs,projects}.tsv "$work/output/"
+python3 -B "$tools/acquire.py" "$work/cache" --sources "$root" --plan
+python3 -B "$tools/acquire.py" "$work/cache" --sources "$root" --all
+for task in design checks quantify; do
+    python3 -B "$tools/$task.py" "$work/cache" "$work/output" --sources "$root"
+done
+python3 -B "$tools/verify.py" --root "$work/output" --report "$work/output" --originals "$work/cache"
+python3 -B "$tools/lfq.py" --root "$work/output" --build-from "$work/cache"
+for file in "$root"/protein-*.tsv; do cmp "$file" "$work/output/$(basename "$file")"; done
+python3 -B "$tools/query.py" --root "$work/output" --positive-only MITD1
+```
+
+Use Bash. The 69 selected files and archive members occupy 2,007,272,310 bytes before building. PRIDE download servers must support byte ranges for the five archives. Transfer volume includes compressed member ranges, ZIP directory reads, overhead and retries. A provider digest at archive level is metadata only. The script verifies selected member sizes, CRC and SHA-256. Complete downloads also require a matching SHA-1 when available. Keep the cache private. To replay from existing inputs, replace `--all` with `--offline`.
+
+Read [the guide](../PROTEOMICS.md) for expected results and caveats. Two-dimensional arrays in `protein.h5` use matrix names as keys. The gzipped feature table contains zero-based HDF5 row indices and one-based source rows. The channel table indexes the columns. `verify.py` checks canonical little-endian float64 digests and independently recalculates the eight grouped panels. `lfq.py` creates and checks a parallel positive-only summary with the same row order. Leave out `--build-from` to check an existing summary.
+
+The query uses exact case-sensitive labels and semicolon-delimited members. It also recognizes accession fields in sp or tr pipe-delimited identifiers. Use `--all` to include repeated measurements, initial processing passes and QC, `--include-flags` to include flagged feature rows, or `--matrix` to request one specific matrix. Default LFQ results preserve zeros. `--positive-only` applies only to LFQ data.
+
 ## Replay the literature screen
 
 ```bash

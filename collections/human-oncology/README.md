@@ -211,6 +211,20 @@ The [NCI Small Cell Lung Cancer Project](https://sclccelllines.cancer.gov/sclc/d
 * **Probe selection.** The archive linked as *after filtering* has 866,091 unique probes. The link labeled *prior to filtering* has 760,637. These are the reverse of the two counts stated on the NCI download page. The smaller file is an exact subset by probe key and value fields. Verify the intended filtering with the data provider before using that distinction. Read both ZIPs as streams. The member paths include parent-directory components.
 * **Replicated files.** All 66 larger-table NCI profiles match [GSE145156](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145156) on 57,161,439 numbers and 567 jointly missing entries. The [column comparison](nci-epic.tsv) identifies four matches with names that differ even after removing punctuation and ignoring letter case. These include DMS 273 versus DMS 237. Content agreement cannot authenticate the biological source.
 
+## Is the validation set independent?
+
+A repeated array can have a different accession, a different compressed-file hash and a different expression vector. Across [five colorectal archives](array-archives.tsv), we checked 686 raw array files. All 197 comparisons based on published sample references had the same uncompressed CEL digest. None had the same gzip digest. These include 43 comparisons within groups of three, so the links account for **at least 154 repeated files**. See the [comparison counts](array-duplicates.tsv) and [counting rules](TABLES.md#colorectal-array-reuse).
+
+* [GSE75316](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75316) has 59 profiles including 48 MSS. All 59 occur in GSE13067 or GSE14333 and 43 occur in both. Of those 43, 35 have an MSS label in GSE75316.
+* [GSE75315](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75315) includes all 52 arrays referenced from GSE63624. Twelve patient labels recur in GSE75316 on a different platform. All 12 agree on microsatellite category. These are label matches across platforms.
+* [GSE72970](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72970) combines GSE72968 and GSE72969. All 6,779,700 processed entries matched their components exactly.
+
+## Which protein measurements are usable?
+
+The [proteomics review](PROTEOMICS.md) covers 17 projects, including [31 quantitative tables](protein-matrices.tsv) from 11. The review checks file and model labels, tissue and patient denominators, repeated measurements and [differences between processing versions](protein-reuse.tsv).
+
+For [conjecture 322](https://conjectures.claude.com/genome-gazing/322), eight projects contain an MITD1 gene label. In PXD031705 only one of 340 linked specimens has a positive value for that protein group. In PXD030422 none of the linked individual-level ratios are finite. Check [detection](protein-detection.tsv) and [sensitivity to zeros](protein-lfq.tsv) before interpreting an apparent absence. Protein-group measurements cannot identify the proposed RNA excision.
+
 ## Can the two viability screens validate one another?
 
 The Broad Institute's [PRISM Repurposing 19Q4](https://doi.org/10.6084/m9.figshare.9393293.v4) and [20Q2](https://doi.org/10.6084/m9.figshare.20564034.v1) datasets share many measurements. After exact model and treatment matching, [the release comparison](prism-releases.tsv) found **7,809,862 identical numeric measurements**. Missingness also agreed at every compared position. The later release cannot serve as an independent test set for these measurements.
@@ -234,7 +248,7 @@ The [reading index](conjecture-topics.tsv) has a row for every page, including t
 
 The [MassIVE file listings](massive-listings.tsv) show why a reference must retain its species and measurement type. Conjecture 25 cites both a developing mouse lung series and a rat brain imaging series. The mouse study lists 42 same-name, same-size pairs across two peak collections. Count biological specimens from the study design.
 
-The [104 links](conjecture-sources.tsv) cover 97 distinct catalog IDs. There are 76 direct identifier links, seven references to named resources and 21 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
+The [112 links](conjecture-sources.tsv) cover 105 distinct catalog IDs. There are 76 direct identifier links, seven references to named resources and 29 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
 
 | Page | Why the source is useful | Limit on inference |
 |---|---|---|
