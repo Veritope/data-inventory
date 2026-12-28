@@ -334,3 +334,26 @@ python3 verify_procan_pairs.py --check-pair '190629_8851_00552_00EAE_M01_S_1.wif
 ```
 
 Use `--zip all` for all ZIP directory tails. The last example retrieves about 433 MB, checks decompressed lengths and CRC32 and prints the SHA256 for each member without saving spectra. The original filenames and model assignments refer to a single study. Agreement across metadata representations does not create an independent sample or a peptide identification.
+
+## CCLE proteomes by acquisition and reporter channel
+
+Use the [Gygi sample key and peptide table](https://gygi.hms.harvard.edu/publications/ccle.html) with the [PXD044389 reanalysis](https://www.ebi.ac.uk/pride/archive/projects/PXD044389). The [original paper](https://doi.org/10.1016/j.cell.2019.12.023) describes the common reference signal. Pooled MS2 sequence assignments require separate analysis of the MS3 reporters before attributing a peptide to a cell line. These are whole-proteome experiments. They do not assay HLA presentation.
+
+| Join | Check |
+|---|---|
+| [ccle-channels.tsv](ccle-channels.tsv) | Match the Table S1 CCLE code, TenPx label and channel to the normalized CSV column and reporter signal. Field and row numbers start at one. The 378 rows represent 375 codes. CAL120, HCT15 and SW948 each have two rows. Exclude the ten bridge components under plex 0 from the model count. Channel 131 is the common bridge. |
+| [ccle-raw.tsv](ccle-raw.tsv) | Use the full acquisition basename. All 504 names in the author peptide table match RAW filenames after changing the extension. There are 4,836,292 peptide-table rows and 48 additional runs marked R2 or R3 for plexes 01 and 02. Blank author counts mean absent from this table. |
+| [ccle-processed.tsv](ccle-processed.tsv) | One merged mzML and one reanalysis mzTab.gz per plex. The PRIDE files.tsv list drops the .gz suffix on all 42 mzTab objects. The API, directory and checksum file use .gz. Do not assume merged spectrum numbers are the original scan IDs. |
+| [ccle-sources.tsv](ccle-sources.tsv) | Input metadata and SHA256 fingerprints, including the complete author peptide and protein tables. The 14 API pages and directory have 1,400 objects. The file-level indexes select 636 objects with archive-supplied SHA1 values. |
+
+**Fraction labels can collide.** In TenPx08, f05422_Prot_08_F04.raw and f05423_Prot_08_F04.raw have different SHA1 values. Their corresponding author entries have 12,714 and 12,329 rows. Neither source labels a fraction 07. Preserve both filenames. A join by fraction would combine them or double count rows.
+
+For H2170 select `NCIH2170_LUNG`, TenPx12, 128c. COLO320_LARGE_INTESTINE is TenPx14, 127n. Avoid inferring the COLO320 derivative from that code. The RAW access route above is PRIDE. Transfer conditions for MassIVE and usage terms on author tables are separate. The database entries describe related analyses of the same acquisitions.
+
+```sh
+python3 verify_ccle_runs.py
+python3 verify_ccle_runs.py --live
+python3 verify_ccle_runs.py --workbook Table_S1_Sample_Information.xlsx --files /path/to/downloads
+```
+
+The offline check uses Python 3.11+ and the standard library. The optional workbook check needs openpyxl. The local file check processes whatever listed filenames are present and reports how many. It requires at least one file. Remote sizes and SHA1 from a public manifest are metadata checks. Local hashing is separate.

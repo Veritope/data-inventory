@@ -8,6 +8,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 import hashlib
+from http.client import IncompleteRead
 import io
 import json
 from pathlib import Path
@@ -40,7 +41,7 @@ def fetch(url, size=None, start=None, stop=None):
     for attempt in range(9):
         try:
             return request_data(url, size, start, stop)
-        except OSError as error:
+        except (OSError, IncompleteRead) as error:
             if attempt == 8 or getattr(error, "code", 503) not in (408, 429, 500, 502, 503, 504):
                 raise
             pause = int((getattr(error, "headers", None) or {}).get("Retry-After", 0))
@@ -60,11 +61,14 @@ def request_data(url, size=None, start=None, stop=None):
             assert response.status == 206
             assert response.headers["Content-Range"] == f"bytes {start}-{stop-1}/{size}"
             data = response.read(stop-start+1)
-            assert len(data) == stop-start
+            if len(data) != stop-start:
+                raise OSError("short PRIDE byte range")
             return data
         assert response.status == 200
         data = response.read(8000001)
         assert len(data) <= 8000000
+        if response.headers.get("Content-Length") and len(data) != int(response.headers["Content-Length"]):
+            raise OSError("short metadata response")
         return data
 
 
