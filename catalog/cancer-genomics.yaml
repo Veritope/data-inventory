@@ -49956,3 +49956,824 @@
   agent_access: Read the public gzipped GEO series matrix by sample accession.
   caveats: Tissue and model contrasts answer different questions. Preserve tissue pairing and verify which
     samples shared normalization. Dataset reuse terms unverified.
+
+- id: breast-shi-2018-replicate-wes-validation
+  name: Shi et al. 2018 breast tumor technical and regional replicate WES with validation
+  category: cancer-genomics
+  species:
+  - human
+  description: Matched exome calls and orthogonal measurements from repeated analyses of the same clinical tumor
+    DNA and from distinct regions in each tumor. Published tables retain call status, read counts and validation
+    classifications.
+  scale: Six tumors. Table S3 has 1,202 observations from 12 technical profiles. Table S4 has 3,792 observations
+    from 18 regional profiles of the same six tumors.
+  modalities:
+  - wes
+  - mutation-calls
+  - orthogonal-validation
+  formats:
+  - xlsx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6261536/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30404001+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6261536.1/NIHMS1512150-supplement-4.xlsx
+  size_bytes: 472406
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1016/j.celrep.2018.10.046
+  - PMC6261536
+  provenance:
+    maintainer: Shi W et al. / Cell reports
+    key_refs:
+    - PMID:30404001
+    - 10.1016/j.celrep.2018.10.046
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Direct control for apparent molecular differences without elapsed biological time. Distinguish confirmation
+      of a mutation from replication of a change in its measured fraction.
+  agent_access: The direct workbook is Table S3. Replace supplement-4.xlsx with supplement-5.xlsx for S4. S1 and
+    S2 use supplement-2.xlsx and supplement-3.xlsx. Restrict joins to the explicit case and specimen fields, and
+    distinguish the matched-normal reporting flag from the validation label. Use only aggregate public research
+    outcomes. Do not redistribute sample-level records.
+  caveats: Selected clinical calls assessed in a second assay. Measurement rows include unreported or low-depth
+    observations. Preserve false, absent, germline and low-depth states. The study already analyzes technical discordance.
+    Regional and technical comparisons share donors and cannot count as separate replications. CC BY applies to
+    the article. Verify supplement, third-party and clinical data terms separately.
+- id: quy-2022-solid-tumor-panel-concordance
+  name: Quy et al. 2022 same-input tumor-only and tumor-normal panel comparisons
+  category: cancer-genomics
+  species:
+  - human
+  description: Study of overlapping targeted panels applied to the same clinical DNA. The short-variant list reports
+    assay flags, fractions, coverage and explicit joint panel coverage.
+  scale: 30 people, 20 fixed and 10 frozen specimens. Supplementary Table S2 has 249 data rows, 181 marked covered
+    in both panels and 51 reported by both.
+  modalities:
+  - clinical
+  - targeted-sequencing
+  - mutation-calls
+  formats:
+  - doc
+  - docx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9013031/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35428255+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9013031.1/12920_2022_1230_MOESM2_ESM.doc
+  size_bytes: 486912
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1186/s12920-022-01230-y
+  - PMC9013031
+  provenance:
+    maintainer: Quy PN et al. / BMC medical genomics
+    key_refs:
+    - PMID:35428255
+    - 10.1186/s12920-022-01230-y
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check whether same-input reports from different clinical assays agree and quantify effects of off-panel
+      entries and one-sided reporting.
+  agent_access: Use Supplementary Table S2 at the download link. It is a legacy Word document. Tables S1 and S4–S9
+    include coverage, sample and concordance summaries. Keep the two original panel flags and the shared-coverage
+    indicator separate. Use only aggregate public research outcomes. Do not redistribute sample-level records.
+  caveats: Selected patients and short variants. Different panel definitions, analysis rules and germline filtering
+    can induce discordance. Nucleotide single substitutions cannot be resolved from every short-variant row. No
+    longitudinal tissue comparison. CC BY applies to the article. Verify supplement, third-party and clinical data
+    terms separately.
+- id: hirsch-2018-dktk-multicenter-panel-controls
+  name: Hirsch et al. 2018 DKTK multicenter clinical tumor panel comparisons
+  category: cancer-genomics
+  species:
+  - human
+  description: Displayed supplementary tables give measured fractions at precharacterized tumor alterations across
+    multiple sequencing sites. The study includes central and locally processed material.
+  scale: 15 clinical cases across breast, lung and colorectal carcinomas. Five sequencing site columns in Table
+    S2 and seven in S3. Each has 13 central specimen rows with measurements across every listed site.
+  modalities:
+  - clinical
+  - targeted-sequencing
+  - mutation-calls
+  formats:
+  - docx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5924673/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29374318+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5924673.1/428_2017_2288_MOESM3_ESM.docx
+  size_bytes: 273031
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1007/s00428-017-2288-7
+  - PMC5924673
+  provenance:
+    maintainer: Hirsch B et al. / Virchows Archiv
+    key_refs:
+    - PMID:29374318
+    - 10.1007/s00428-017-2288-7
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Technical control for threshold disagreements when different sites measure the same clinical material.
+      Evaluate numeric coverage separately from missing values.
+  agent_access: Read the displayed central rows of Supplementary Tables S3 and S2. The direct document is S3. Use
+    rendered tables only. Preserve WT and other nonnumeric labels rather than converting to measured zeros. Use
+    only aggregate public research outcomes. Do not redistribute sample-level records.
+  caveats: Preselected events. Labels repeat across tumor types. Central and local rows refer to overlapping cases
+    and cases can recur in both tables. Separate nonclinical materials from patient measurements. Ignore document
+    embeddings and retain no identifying records. CC BY applies to the article. Verify supplement, third-party and
+    clinical data terms separately.
+- id: crc-gao-2020-paired-fixed-frozen-panel
+  name: Gao et al. 2020 colorectal cancer matched frozen and fixed tumor panel
+  category: cancer-genomics
+  species:
+  - human
+  description: Colorectal cancer tumor specimens compared across two preservation conditions. The reported table
+    includes mutation calls, percentages, read counts and a case field.
+  scale: 118 people in the study, 117 with reported variants. Table 1 supplement contains 288 rows with 221 fresh
+    and 226 fixed-tissue entries. Exact single substitutions were reported in 115 people.
+  modalities:
+  - clinical
+  - targeted-sequencing
+  - mutation-calls
+  formats:
+  - xlsx
+  - docx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7083147/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32232001+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7083147.1/Table_1.XLSX
+  size_bytes: 124121
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.3389/fonc.2020.00310
+  - PMC7083147
+  provenance:
+    maintainer: Gao XH et al. / Frontiers in oncology
+    key_refs:
+    - PMID:32232001
+    - 10.3389/fonc.2020.00310
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check how specimen preservation and report alignment affect apparent differences in matched clinical
+      material.
+  agent_access: Use Table_1.XLSX and the companion Table_2.docx in the same article. Read both case-label formats
+    as printed strings. Require an exact alteration match on both sides before treating a jointly populated row
+    as concordant. Use only aggregate public research outcomes. Do not redistribute sample-level records.
+  caveats: Six rows containing both sets of values have different non-single-substitution keys after storage type
+    normalization. Do not merge those records on row number. Spatial sampling and preservation may both affect observations.
+    No treatment interval is assessed. CC BY applies to the article. Verify supplement, third-party and clinical
+    data terms separately.
+- id: chong-2021-gastroesophageal-paired-ffpe-wes
+  name: Chong et al. 2021 paired gastro-oesophageal frozen and fixed tissue exomes
+  category: cancer-genomics
+  species:
+  - human
+  description: Published mutation concordance and tumor heterogeneity comparisons in selected paired gastro-oesophageal
+    tumors. The supplement displays heterogeneity profiles.
+  scale: 16 pairs in the study design, 32 tumor specimens. Study-specific quality-control exclusions apply to individual
+    analyses.
+  modalities:
+  - clinical
+  - wes
+  - mutation-calls
+  formats:
+  - pdf
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7826535/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33435284+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7826535.1/jcm-10-00215-s001.pdf
+  size_bytes: 273552
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.3390/jcm10020215
+  - PMC7826535
+  provenance:
+    maintainer: Chong IY et al. / Journal of clinical medicine
+    key_refs:
+    - PMID:33435284
+    - 10.3390/jcm10020215
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Clarify how archival preservation and DNA quality complicate interpretation of variant count changes
+      across samples.
+  agent_access: Read the article for denominators and the direct supplementary PDF for Figure 1 comparing MATH profiles.
+    The figure is descriptive. Use only aggregate public research outcomes. Do not redistribute sample-level records.
+  caveats: The supplement does not give a complete numeric call-by-assay matrix. Repeated measurements are paired
+    by tissue source and cannot establish acquired resistance. CC BY applies to the article. Verify supplement,
+    third-party and clinical data terms separately.
+- id: oh-2015-frozen-fixed-tumor-exome-quality
+  name: Oh et al. 2015 matched frozen and fixed human tumor exome quality tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary tables on sequencing error rates, background damage and aggregate base transition frequencies
+    for preservation-matched tumor DNA.
+  scale: Four cancer patients. Supplementary Tables S1 and S2 provide quality and error summaries.
+  modalities:
+  - clinical
+  - wes
+  - quality-control
+  formats:
+  - pdf
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4671711/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A26641479+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4671711.1/pone.0144162.s003.pdf
+  size_bytes: 35057
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1371/journal.pone.0144162
+  - PMC4671711
+  provenance:
+    maintainer: Oh E et al. / PloS one
+    key_refs:
+    - PMID:26641479
+    - 10.1371/journal.pone.0144162
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Reference for technical sources of discordance between measurements on differently preserved material.
+  agent_access: Use the linked S1 document and the S2 document named pone.0144162.s004.pdf in the same article.
+    The main article supplies the concordance context. Use only aggregate public research outcomes. Do not redistribute
+    sample-level records.
+  caveats: Small preservation study without complete per-event paired numerical reporting in the identified supplementary
+    tables. Its quality summaries cannot estimate temporal selection. CC BY applies to the article. Verify supplement,
+    third-party and clinical data terms separately.
+- id: gastric-rocken-2021-multiregion-exome
+  name: Röcken et al. 2021 gastric cancer multiregion exome and purity summaries
+  category: cancer-genomics
+  species:
+  - human
+  description: Multiregion gastric cancer exome calls, depth, tumor purity and ploidy, selected validation categories
+    and cancer cell fraction estimates.
+  scale: Nine discovery cases and 48 tumor specimens covering 45 primary tumor regions and three lymph node samples.
+    S5 has 16,537 entries, S6 has 8,011 and S9 has 11,846.
+  modalities:
+  - clinical
+  - wes
+  - mutation-calls
+  - copy-number
+  formats:
+  - xlsx
+  - xml
+  - json
+  - html
+  landing_url: https://europepmc.org/article/MED/34749812
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34749812+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8576943.1/13073_2021_975_MOESM2_ESM.xlsx
+  size_bytes: 7935372
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1186/s13073-021-00975-y
+  - PMC8576943
+  provenance:
+    maintainer: Röcken C et al. / Genome medicine
+    key_refs:
+    - PMID:34749812
+    - 10.1186/s13073-021-00975-y
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Independent clinical spatial reference for tumor-wide signal shifts and unexplained disagreement in
+      paired reported fractions.
+  agent_access: Read S1a for tumor purity, S4 for explicit sample and case associations, S5 and S6 for reported
+    alterations and S9 for selected cancer cell fraction summaries. Keep numeric fractions and read counts distinct.
+    Use only aggregate public research outcomes. Do not redistribute sample-level records.
+  caveats: The S4 header uses WGS while the article and its supplement caption describe exomes. S4 validation is
+    categorical. A minority of S5 and S9 fractions differ from ratios reconstructed from the corresponding depths.
+    Audit units and concordance before analysis. Repeated regions do not represent independent patients. CC BY applies
+    to the article. Verify supplement, third-party and clinical data terms separately.
+- id: crc-saito-2018-early-multiregion-exome
+  name: Saito et al. 2018 early colorectal tumor multiregion exome tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Published sample-level and mutation tables for multiregion characterization of early colorectal tumors,
+    with reported allele fractions and author trunk or branch classifications.
+  scale: Ten early colorectal tumors. Supplementary Data 3 has a worksheet extent of 18,368 rows and nine columns
+    including headers.
+  modalities:
+  - clinical
+  - wes
+  - mutation-calls
+  formats:
+  - xlsx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6056524/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30038269+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6056524.1/41467_2018_5226_MOESM5_ESM.xlsx
+  size_bytes: 1118290
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1038/s41467-018-05226-0
+  - PMC6056524
+  provenance:
+    maintainer: Saito T et al. / Nature communications
+    key_refs:
+    - PMID:30038269
+    - 10.1038/s41467-018-05226-0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Spatial reference for apparent private alterations and multiregion signal heterogeneity without a
+      progression-time assignment.
+  agent_access: Use Supplementary Data 3 and companion Data 1 and 2 at the same article. Their filename suffixes
+    are MOESM5, MOESM3 and MOESM4, respectively. Use only aggregate public research outcomes. Do not redistribute
+    sample-level records.
+  caveats: Mutation-level fractions and sample-level average depth cannot be combined to recover exact event read
+    counts. Separate early and comparative advanced tumor cohorts. Raw archive access is governed separately. CC
+    BY applies to the article. Verify supplement, third-party and clinical data terms separately.
+- id: pannet-jiang-2024-multiregion-exome-summaries
+  name: Jiang et al. 2024 pancreatic neuroendocrine tumor multiregion genomic summaries
+  category: cancer-genomics
+  species:
+  - human
+  description: Multiregion pancreatic neuroendocrine tumor sample metadata, exome quality measures and genomic burden
+    summaries with separate external MSK comparison workbooks.
+  scale: Ten previously untreated clinical patients in the discovery description. The supplemental ZIP includes
+    five workbooks and supplementary material. The human discovery summary has a 76-row worksheet extent including
+    headers.
+  modalities:
+  - clinical
+  - wes
+  - copy-number
+  - mutation-calls
+  formats:
+  - zip
+  - xlsx
+  - docx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10916270/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38448900+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10916270.1/12964_2024_1545_MOESM1_ESM.zip
+  size_bytes: 14288623
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1186/s12964-024-01545-6
+  - PMC10916270
+  provenance:
+    maintainer: Jiang Y et al. / Cell communication and signaling
+    key_refs:
+    - PMID:38448900
+    - 10.1186/s12964-024-01545-6
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assess sample availability and regional genomic heterogeneity in a distinct neuroendocrine tumor type.
+  agent_access: Use the clinical and sample-level aggregate workbooks in the linked Supplementary Material 1 ZIP.
+    Keep discovery and external cohort labels separate. Use only aggregate public research outcomes. Do not redistribute
+    sample-level records.
+  caveats: Complete event lists with matched region-level denominators were unavailable in the discovery summaries.
+    External selected event tables are separate resources and cannot supply missing discovery counts. Pancreatic
+    and lung neuroendocrine tumors are distinct diseases. CC BY applies to the article. Verify supplement, third-party
+    and clinical data terms separately.
+- id: ovarian-ashihara-2026-spatial-hotspot-tables
+  name: Ashihara et al. 2026 ovarian endometrioid cancer spatial molecular measurements
+  category: cancer-genomics
+  species:
+  - human
+  description: Compartment-specific published tumor and stromal molecular measurements and selected shared alterations
+    in endometrial and ovarian tumors.
+  scale: Two workbooks. Table S1 spans 487 rows and 56 columns. S2 spans 56 rows and seven columns including headings.
+  modalities:
+  - clinical
+  - mutation-calls
+  - targeted-sequencing
+  formats:
+  - xlsx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13648112/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42847569+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13648112.1/MOL2-9999-0-s003.xlsx
+  size_bytes: 100525
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1002/1878-0261.70347
+  - PMC13648112
+  provenance:
+    maintainer: Ashihara T et al. / Molecular oncology
+    key_refs:
+    - PMID:42847569
+    - 10.1002/1878-0261.70347
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Spatial sampling reference for distinguishing multiple reports on one person from independent longitudinal
+      observations.
+  agent_access: Use the linked S1 workbook for quantitative region-level measurements and S2 in the same article
+    for selected shared alteration summaries. Keep compartment and case labels separate. Use only aggregate public
+    research outcomes. Do not redistribute sample-level records.
+  caveats: Selected targets and multiple compartments. Summary values are assay-specific and cannot substitute for
+    whole-exome frequencies or demonstrate a treatment-acquired event. CC BY applies to the article. Verify supplement,
+    third-party and clinical data terms separately.
+- id: breast-gyanchandani-2018-matched-plasma-assays
+  name: Gyanchandani et al. 2018 matched plasma cfDNA study tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Published clinical cfDNA comparisons across specimen sources and measurement conditions, including
+    categorical and quantitative summaries in the article and supplement.
+  scale: Seven metastatic breast cancer patients. Article Table 1 covers selected validated findings. The Table
+    S4 workbook includes six sheets.
+  modalities:
+  - clinical
+  - ctdna
+  - targeted-sequencing
+  formats:
+  - xlsx
+  - xml
+  - json
+  - html
+  landing_url: https://europepmc.org/article/MED/30470782
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30470782+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6251935.1/41598_2018_35470_MOESM3_ESM.xlsx
+  size_bytes: 33637
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1038/s41598-018-35470-9
+  - PMC6251935
+  provenance:
+    maintainer: Gyanchandani R et al. / Scientific reports
+    key_refs:
+    - PMID:30470782
+    - 10.1038/s41598-018-35470-9
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assess whether assay and sampling changes alone can complicate the interpretation of differences in
+      circulating DNA.
+  agent_access: Read the main article Table 1 and the linked supplementary workbook for the published clinical comparisons.
+    Keep nonclinical controls separate from patient samples. Use only aggregate public research outcomes. Do not
+    redistribute sample-level records.
+  caveats: Narrow, selected measurements with varying availability. Different sample collection and analytical conditions
+    do not define serial treatment observations. Measurements cannot be pooled as independent patients. CC BY applies
+    to the article. Verify supplement, third-party and clinical data terms separately.
+- id: bladder-thomsen-2017-multiregion-genomic-study
+  name: Thomsen et al. 2017 multiregional bladder cancer genomic summaries
+  category: cancer-genomics
+  species:
+  - human
+  description: Reported whole-exome and selected follow-up molecular analyses across tumor regions and adjacent
+    urothelium, with supplementary sampling diagrams and heterogeneity figures.
+  scale: Four people with advanced bladder cancer and 17 tumor samples in the initial exome analysis. The supplementary
+    document spans 17 pages.
+  modalities:
+  - clinical
+  - wes
+  - mutation-calls
+  formats:
+  - pdf
+  - xml
+  - json
+  - html
+  landing_url: https://europepmc.org/article/MED/28916750
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28916750+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5600970.1/41598_2017_11291_MOESM1_ESM.pdf
+  size_bytes: 831654
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1038/s41598-017-11291-0
+  - PMC5600970
+  provenance:
+    maintainer: Thomsen MBH et al. / Scientific reports
+    key_refs:
+    - PMID:28916750
+    - 10.1038/s41598-017-11291-0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assess the limits of spatial sampling and the distinction between regional and longitudinal changes.
+  agent_access: Read published aggregate comparisons and the supplementary figures in the PDF. Do not infer region
+    pairs from graphical proximity. Use only aggregate public research outcomes. Do not redistribute sample-level
+    records.
+  caveats: Small series with additional selected regional measurements. The supplementary figures cannot reconstruct
+    a complete event-by-region quantitative data set. Additional data access is separate. CC BY applies to the article.
+    Verify supplement, third-party and clinical data terms separately.
+- id: zhang-2026-pancancer-tissue-plasma-concordance
+  name: Zhang et al. 2026 pan-cancer tumor tissue and plasma concordance summaries
+  category: cancer-genomics
+  species:
+  - human
+  description: Published disease-specific concordance measurements between circulating tumor DNA and matched tissue
+    using a targeted panel.
+  scale: 1,111 patients in the study. The 31-page supplement includes patient and stage summaries and both tissue-centric
+    and plasma-centric concordance tables.
+  modalities:
+  - clinical
+  - ctdna
+  - targeted-sequencing
+  formats:
+  - pdf
+  - xml
+  - json
+  - html
+  landing_url: https://europepmc.org/article/MED/42399342
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42399342+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13710981.1/41698_2026_1549_MOESM1_ESM.pdf
+  size_bytes: 4060292
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1038/s41698-026-01549-0
+  - PMC13710981
+  provenance:
+    maintainer: Zhang M et al. / NPJ precision oncology
+    key_refs:
+    - PMID:42399342
+    - 10.1038/s41698-026-01549-0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check directional differences in concordance and how the reference material and disease stage affect
+      interpretation of reported changes.
+  agent_access: Read Tables 1–4 of the supplementary PDF for clinical summaries and both concordance definitions.
+    Refer to the article for inclusion criteria. Use only aggregate public research outcomes. Do not redistribute
+    sample-level records.
+  caveats: Pooled pan-cancer results cannot substitute for a disease-specific prospective comparison. Compartment,
+    tumor fraction and sampling time can affect the reported overlap. CC BY applies to the article. Verify supplement,
+    third-party and clinical data terms separately.
+- id: ovarian-pongor-2020-spatial-sampling-wes
+  name: Pongor et al. 2020 ovarian cancer spatial sampling and tumor purity tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Published ovarian tumor exome summaries for alternative spatial sampling conditions, including copy-number
+    and loss-of-heterozygosity annotations and sample purity estimates.
+  scale: Five ovarian cancer patients. Supplementary Tables 1, 2 and 6 include sample or analysis-level summaries.
+    Table 1 spans 2,055 rows by 17 columns.
+  modalities:
+  - wes
+  - clinical
+  - copy-number
+  formats:
+  - xlsx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7463012/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32873813+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7463012.1/41598_2020_71382_MOESM2_ESM.xlsx
+  size_bytes: 299628
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1038/s41598-020-71382-3
+  - PMC7463012
+  provenance:
+    maintainer: Pongor LS et al. / Scientific reports
+    key_refs:
+    - PMID:32873813
+    - 10.1038/s41598-020-71382-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Technical and regional control for sampling effects on private alterations and sensitivity to dilution
+      of subclonal signals.
+  agent_access: Use the direct Table 1 workbook and companion Supplementary Tables 2 and 6 in the same article.
+    Corresponding suffixes are MOESM2, MOESM3 and MOESM7. Use only aggregate public research outcomes. Do not redistribute
+    sample-level records.
+  caveats: Sample sets are nested and may include combined material. Multiple measurements are dependent. The study
+    examines detection and sampling variation without a clinical progression interval. CC BY applies to the article.
+    Verify supplement, third-party and clinical data terms separately.
+- id: crc-mogensen-2018-primary-liver-private-alterations
+  name: Mogensen et al. 2018 colorectal primary and synchronous liver metastasis tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Published private mutations and copy-number differences between colorectal primary tumors and matched
+    synchronous liver metastases.
+  scale: 21 participants described in the study. The two workbooks include a 393-by-13 private-mutation worksheet
+    and a 51-by-19 copy-number worksheet.
+  modalities:
+  - clinical
+  - wes
+  - mutation-calls
+  - copy-number
+  formats:
+  - xlsx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6053835/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30029640+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6053835.1/12885_2018_4639_MOESM1_ESM.xlsx
+  size_bytes: 51444
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1186/s12885-018-4639-4
+  - PMC6053835
+  provenance:
+    maintainer: Mogensen MB et al. / BMC cancer
+    key_refs:
+    - PMID:30029640
+    - 10.1186/s12885-018-4639-4
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assess site-specific differences in synchronous paired tumors and limits of selected private call
+      lists for claims about progression.
+  agent_access: Read Table S1 in the linked workbook and Table S3 in the same article using the MOESM3 suffix. Check
+    article quality-control denominators before study-level summaries. Use only aggregate public research outcomes.
+    Do not redistribute sample-level records.
+  caveats: Selected private alterations cannot determine whether a missing comparator call was measured. Synchronous
+    tumors represent different sites. Treatment effects cannot be inferred from timing alone. CC BY applies to the
+    article. Verify supplement, third-party and clinical data terms separately.
+- id: gbm-noroxe-2022-paired-tmb-purity
+  name: Schou Nørøxe et al. 2022 paired glioblastoma tumor mutation burden and purity study
+  category: cancer-genomics
+  species:
+  - human
+  description: Published paired allele fraction density comparisons and tumor mutation burden summaries with tumor
+    purity adjustment before and after first-line treatment.
+  scale: 35 glioblastoma patients in the prospective collection. Supplement contains comparative figures and a supporting
+    table.
+  modalities:
+  - clinical
+  - wes
+  - mutation-calls
+  formats:
+  - docx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8732341/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34018316+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8732341.1/MOL2-16-206-s001.docx
+  size_bytes: 323680
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1002/1878-0261.13015
+  - PMC8732341
+  provenance:
+    maintainer: Schou Nørøxe D et al. / Molecular oncology
+    key_refs:
+    - PMID:34018316
+    - 10.1002/1878-0261.13015
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Reference for the influence of cellular composition and purity adjustment on apparent treatment-associated
+      changes in tumor burden summaries.
+  agent_access: Read the comparative density and paired fraction figures in the linked supplement with the article
+    tables and quality criteria. Use only aggregate public research outcomes. Do not redistribute sample-level records.
+  caveats: Glioblastoma is a different cancer and treatment context. Processed figures do not establish individual
+    molecular trajectories or directly replicate SCLC findings. CC BY applies to the article. Verify supplement,
+    third-party and clinical data terms separately.
+- id: crc-arnadottir-2018-spatial-biopsy-roster
+  name: Árnadóttir et al. 2018 colorectal cancer spatial biopsy and matched model roster
+  category: cancer-genomics
+  species:
+  - human
+  description: Patient and sample overview for spatially distinct human colorectal tumor biopsies and corresponding
+    patient-derived models.
+  scale: Six colorectal tumors with three to five spatial biopsies each. Table S2 spans 47 rows and eight columns
+    including headings.
+  modalities:
+  - clinical
+  - wes
+  - sample-metadata
+  formats:
+  - xlsx
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5748486/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29130628+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5748486.1/MOL2-12-132-s004.xlsx
+  size_bytes: 12624
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1002/1878-0261.12156
+  - PMC5748486
+  provenance:
+    maintainer: Árnadóttir SS et al. / Molecular oncology
+    key_refs:
+    - PMID:29130628
+    - 10.1002/1878-0261.12156
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Audit sample provenance and donor counts when spatial biopsies and corresponding model measurements
+      occur in the same study.
+  agent_access: Use the linked S2 sample overview and S1 patient metadata in the same article for provenance. Separate
+    direct tumor material from all derived models. Use only aggregate public research outcomes. Do not redistribute
+    sample-level records.
+  caveats: Related biopsies are correlated. A laboratory model and the source tissue do not form a longitudinal
+    clinical treatment pair. No matched clinical efficacy inference. CC BY applies to the article. Verify supplement,
+    third-party and clinical data terms separately.
+- id: ccrcc-moore-2021-spatial-private-mutations
+  name: Moore et al. 2021 clear cell renal carcinoma private alteration study
+  category: cancer-genomics
+  species:
+  - human
+  description: Published supplementary figures and distance summaries for multi-region clear cell renal cancer characterization,
+    with a discovery and expanded targeted cohort.
+  scale: The second phase examined 178 tumor samples from 89 people, including 14 from the exome series. The supplement
+    contains four additional files including a nested distance archive.
+  modalities:
+  - clinical
+  - wes
+  - targeted-sequencing
+  formats:
+  - zip
+  - pdf
+  - txt
+  - xml
+  - json
+  - html
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8124666/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33946379+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8124666.1/cancers-13-02163-s001.zip
+  size_bytes: 1855552
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.3390/cancers13092163
+  - PMC8124666
+  provenance:
+    maintainer: Moore AL et al. / Cancers
+    key_refs:
+    - PMID:33946379
+    - 10.3390/cancers13092163
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Evaluate regional private alterations and sample overlap between discovery and expanded cohort analyses.
+  agent_access: Use the original supplementary ZIP for published figures and aggregate distance comparisons. Keep
+    the study arms separate and avoid treating selected gene lists as measured clinical endpoints. Use only aggregate
+    public research outcomes. Do not redistribute sample-level records.
+  caveats: The expanded targeted cohort partially reuses discovery donors. The supplied distances do not reconstruct
+    a complete pair of quantitative WES and orthogonal measurements per mutation. CC BY applies to the article.
+    Verify supplement, third-party and clinical data terms separately.
