@@ -9927,3 +9927,1282 @@
   caveats: Human-derived tumor calls from mouse hosts. The sparse SAMPLE_CLASS field cannot identify all
     xenografts. Raw dbGaP phs001249 reads require separate authorization. Verify dataset reuse rights separately
     from the publication.
+- id: geo-gse318228-sclc-crc-plasma-benchmark
+  name: Mixed-cancer plasma epigenome and inference benchmark (GEO GSE318228)
+  category: cancer-genomics
+  species:
+  - human
+  description: The 705 libraries span 550 plasma cfChIP, 18 plasma cfMeDIP, 32 cell-line ChIP and 105 low-pass
+    whole-genome assays. Sample metadata include 72 SCLC and 64 colorectal tissue-type labels, with technical
+    mixtures and repeated assays.
+  scale: 705 GEO sample records
+  modalities:
+  - cfchip-seq
+  - cfmedip-seq
+  - low-pass-wgs
+  - technical-controls
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE318228&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE318nnn/GSE318228/suppl/GSE318228_RAW.tar
+  size_bytes: 201302026240
+  license: unknown
+  access: open
+  accessions:
+  - GSE318228
+  - PRJNA1417083
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE318228
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 and EP-003 can assess disease specificity and tumor-fraction effects on plasma measurements.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Library labels are not person counts. The colorectal subset lacks a series-wide MSS guarantee.
+    Resolve overlap with the tarlatamab and source cohorts before evaluation. Dataset reuse terms unverified.
+- id: geo-gse281525-sclc-metastatic-bulk
+  name: SCLC metastatic and primary tissue transcripts with line controls (GEO GSE281525)
+  category: cancer-genomics
+  species:
+  - human
+  description: The bulk RNA series has 25 metastatic and 12 primary lung tissue records alongside 24 cell-line
+    records. The clinical matrix is separate from the three cell-line tables.
+  scale: 61 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281525&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE281nnn/GSE281525/suppl/GSE281525_Processedfile_RNA-seq.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE281525
+  - PRJNA1184332
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:40419484
+    - 10.1038/s41467-025-60141-5
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 tissue comparison for the single-cell study GSE281740.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects Processedfile_RNA-seq.txt.gz.
+    Use !Series_supplementary_file for all 4 file links.
+  caveats: The never-metastatic designation is a selected clinical history. Resolve follow-up time and overlapping
+    tissue with GSE281523 and GSE281740. Dataset reuse terms unverified.
+- id: geo-gse281523-sclc-chromatin
+  name: SCLC chromatin accessibility in fixed primary tissue and xenografts (GEO GSE281523)
+  category: cancer-genomics
+  species:
+  - human
+  description: ATAC profiles span four primary lung tissue records and eight xenograft records. The supplement
+    bundles processed peak measurements.
+  scale: 12 GEO sample records
+  modalities:
+  - atac-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281523&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE281nnn/GSE281523/suppl/GSE281523_RAW.tar
+  size_bytes: 1404538880
+  license: unknown
+  access: open
+  accessions:
+  - GSE281523
+  - PRJNA1184329
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:40419484
+    - 10.1038/s41467-025-60141-5
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 orthogonal chromatin evidence for the GSE281525 tissue contrast.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Partition FFPE tissue and PDX before comparison. Accessibility is indirect evidence of transcription.
+    Dataset reuse terms unverified.
+- id: geo-gse269746-sclc-pdx-transformation
+  name: SCLC transformation across xenograft epigenomic assays (GEO GSE269746)
+  category: cancer-genomics
+  species:
+  - human
+  description: All 128 profiles are PDX material. Sample labels separate 65 lung adenocarcinoma, 43 de novo
+    SCLC and 20 transformed SCLC assays across three histone marks, DNA methylation enrichment and accessibility.
+  scale: 128 GEO sample records
+  modalities:
+  - chip-seq
+  - medip-seq
+  - atac-seq
+  - xenograft
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269746&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269746/suppl/GSE269746_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1123604&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 15191029760
+  license: unknown
+  access: open
+  accessions:
+  - GSE269746
+  - PRJNA1123604
+  - SRP517234
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE269746
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 model-fidelity comparison against clinical transformation data such as GSE308124.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads. The separate ENA TSV lists 128 runs.
+    Check availability, file sizes and MD5 individually.
+  caveats: Repeated assay modalities share models. Account for mouse stroma and differing assay availability.
+    The clinical title does not describe the deposited tissue source. Dataset reuse terms unverified.
+- id: geo-gse308124-sclc-transformation-methylation
+  name: Lung tumor methylation in neuroendocrine transformation (GEO GSE308124)
+  category: cancer-genomics
+  species:
+  - human
+  description: The clinical methyl-capture series labels 11 transformed SCLC, 16 additional small-cell and
+    nine lung adenocarcinoma profiles. The supplement includes per-sample coverage tracks.
+  scale: 36 GEO sample records
+  modalities:
+  - dna-methylation
+  - bisulfite-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308124&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE308nnn/GSE308124/suppl/GSE308124_RAW.tar
+  size_bytes: 2848696320
+  license: unknown
+  access: open
+  accessions:
+  - GSE308124
+  - PRJNA1328772
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34155000
+    - 10.1158/2159-8290.cd-20-1863
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 human reference for transformed versus de novo disease.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Cell type and transforming genotype fields encode different groupings. Confirm pair relationships
+    in the paper. Sequence capture differs from methylation arrays. Dataset reuse terms unverified.
+- id: geo-gse310962-sclc-transformed-model
+  name: Transformed EGFR-mutant SCLC patient-derived models (GEO GSE310962)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series has eight patient-derived model records, including three RNA libraries and five
+    records with strategy OTHER. The study includes single-cell expression and exome analyses.
+  scale: 8 GEO sample records
+  modalities:
+  - single-cell-rna-seq
+  - whole-exome-sequencing
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE310962&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE310nnn/GSE310962/suppl/GSE310962_RAW.tar
+  size_bytes: 66682880
+  license: unknown
+  access: open
+  accessions:
+  - GSE310962
+  - PRJNA1367631
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41574603
+    - 10.1172/jci.insight.197008
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 model heterogeneity and cross-assay concordance with the accompanying study tables.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: The design mentions four exomes and three single-cell samples. Retain all eight metadata rows
+    and reconcile the extra record before calculating denominators. Dataset reuse terms unverified.
+- id: geo-gse162102-sclc-resistant-autopsy
+  name: Multisite autopsy expression in treatment-resistant SCLC (GEO GSE162102)
+  category: cancer-genomics
+  species:
+  - human
+  description: Three patients contributed four normal lung, two primary and six metastatic samples. Metastatic
+    sites include four lymph nodes, lung and liver. Raw and normalized signal values accompany the array
+    archive.
+  scale: 12 arrays from 3 autopsies
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162102&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE162nnn/GSE162102/suppl/GSE162102_raw_and_normalized_signal.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE162102
+  - PRJNA680584
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33801812
+    - 10.3390/cancers13061187
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 within-person late-stage tissue contrasts with explicit organ controls.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects raw_and_normalized_signal.txt.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: Patient is the independent unit. Autopsy tissue differs from pretreatment biopsies in collection
+    and clinical history. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse267310-sclc-autopsy-proteome
+  name: SCLC rapid-autopsy RNA matched to proteomic specimens (GEO GSE267310)
+  category: cancer-genomics
+  species:
+  - human
+  description: The normalized RNA workbook covers 11 liver records and one lung record from rapid autopsy.
+    It identifies the RNA subset used for comparison with proteomics.
+  scale: 12 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267310&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267310/suppl/GSE267310_RNAseq_Proteomics_matching_Normalized.xlsx
+  size_bytes: 6382106
+  license: unknown
+  access: open
+  accessions:
+  - GSE267310
+  - PRJNA1111040
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:38897168
+    - 10.1016/j.xcrm.2024.101610
+    - PMC11228806
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can relate tissue RNA to protein observations in the same study.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata.
+  caveats: The deposit is heavily weighted toward liver and supplies normalized RNA. Reconcile study supplements
+    and GSE267560 separately. Dataset reuse terms unverified.
+- id: geo-gse267560-sclc-dms273
+  name: SCLC DMS273 RNA companion to the autopsy study (GEO GSE267560)
+  category: cancer-genomics
+  species:
+  - human
+  description: A normalized workbook contains four control and four exposed DMS273 cultures. The cell-line
+    data accompany the rapid-autopsy study.
+  scale: 8 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267560&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267560/suppl/GSE267560_RNAseq_Erdafitinib_cell_lines_Normalized.xlsx
+  size_bytes: 3915387
+  license: unknown
+  access: open
+  accessions:
+  - GSE267560
+  - PRJNA1111856
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:38897168
+    - 10.1016/j.xcrm.2024.101610
+    - PMC11228806
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can separate line-specific transcriptional shifts from the clinical profiles in GSE267310.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata.
+  caveats: One cell line in two conditions offers no independent patient replication. The workbook is normalized.
+    Dataset reuse terms unverified.
+- id: geo-gse149507-sclc-adjacent-pairs
+  name: Matched SCLC and adjacent lung expression arrays (GEO GSE149507)
+  category: cancer-genomics
+  species:
+  - human
+  description: Eighteen paired tumor and adjacent lung samples are profiled by array. The expression table
+    includes gene identifiers and a separate archive supplies platform material.
+  scale: 18 tumor–adjacent pairs, 36 arrays
+  modalities:
+  - expression-array
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149507&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149507/suppl/GSE149507_geo_expr.csv.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE149507
+  - PRJNA628938
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33750914
+    - 10.1038/s42003-021-01842-7
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 within-patient tissue comparison before using distant normal lung atlases.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects geo_expr.csv.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: Adjacent tissue can reflect local inflammation or field effects. Preserve pairs and the custom
+    annotation. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse354962-lung-ffpe-multicenter
+  name: Multicenter FFPE lung histology panel (GEO GSE354962)
+  category: cancer-genomics
+  species:
+  - human
+  description: Ion AmpliSeq profiles from 209 people include 201 tumors and eight non-neoplastic lung specimens.
+    There are 23 SCLC-labeled titles. Both counts and batch-corrected values are supplied.
+  scale: 209 GEO sample records
+  modalities:
+  - targeted-rna-seq
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE354962&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE354nnn/GSE354962/suppl/GSE354962_Lung_IonAmpliSeq_gene_level_counts.csv.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE354962
+  - PRJNA1563413
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE354962
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 assay-transfer check across three processing batches and mixed lung histologies.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects Lung_IonAmpliSeq_gene_level_counts.csv.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: Verify diagnosis from source metadata. Site and histology may be confounded. The submitter reports
+    that FASTQ and BAM files are no longer available. Dataset reuse terms unverified.
+- id: geo-gse345747-lcnec-lung-comparator
+  name: Large-cell neuroendocrine carcinoma transcript counts (GEO GSE345747)
+  category: cancer-genomics
+  species:
+  - human
+  description: This series supplies bulk counts from 30 human lung LCNEC samples. The study summary also
+    discusses SCLC.
+  scale: 30 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE345747&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE345nnn/GSE345747/suppl/GSE345747_LCNEC_bulk_RNAseq_raw_counts.txt.gz
+  size_bytes: 2422463
+  license: unknown
+  access: open
+  accessions:
+  - GSE345747
+  - PRJNA1521807
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE345747
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 histologic specificity control for lung neuroendocrine expression.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata.
+  caveats: The deposited material is LCNEC. Keep outside the SCLC patient denominator. Dataset reuse terms
+    unverified.
+- id: geo-gse9074-high-grade-lung-neuroendocrine
+  name: Resected high-grade neuroendocrine lung tumors (GEO GSE9074)
+  category: cancer-genomics
+  species:
+  - human
+  description: The legacy expression array series covers 29 surgically resected high-grade neuroendocrine
+    lung cancers. Individual CEL files are archived.
+  scale: 29 GEO sample records
+  modalities:
+  - expression-array
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9074&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE9nnn/GSE9074/suppl/GSE9074_RAW.tar
+  size_bytes: 235683840
+  license: unknown
+  access: open
+  accessions:
+  - GSE9074
+  - PRJNA102589
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE9074
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 histology and surgical-selection comparator for late-stage cohorts.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Resolve subtypes before using an SCLC subset. Historical pathology and resection selection limit
+    comparison to metastatic biopsies. Probe-level signal has limited isoform resolution. Dataset reuse
+    terms unverified.
+- id: geo-gse161968-sclc-brain-blood
+  name: Peripheral blood expression by SCLC brain metastasis status (GEO GSE161968)
+  category: cancer-genomics
+  species:
+  - human
+  description: Blood expression arrays compare six patients with and six without brain metastasis. The processed
+    table accompanies the primary array files.
+  scale: 12 GEO sample records
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161968&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE161nnn/GSE161968/suppl/GSE161968_complete_data.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE161968
+  - PRJNA680181
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34079751
+    - 10.3389/fonc.2021.603271
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 circulating signal context independent of direct brain-metastasis profiles.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects complete_data.txt.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: Blood composition, treatment and small group sizes limit interpretation. Tumor tissue expression
+    cannot be inferred directly. Probe-level signal has limited isoform resolution. Dataset reuse terms
+    unverified.
+- id: geo-gse311697-sclc-pbmc-methylation
+  name: SCLC blood methylation across treatment visits (GEO GSE311697)
+  category: cancer-genomics
+  species:
+  - human
+  description: PBMC beta values cover 20 normal controls, 16 cycle-one pretreatment and 15 cycle-two profiles.
+    The submitter cites NCT03913455.
+  scale: 51 GEO sample records
+  modalities:
+  - dna-methylation
+  - methylation-array
+  - longitudinal
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311697&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311697/suppl/GSE311697_beta_values_SCLC_PBMC.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE311697
+  - PRJNA1370169
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE311697
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 treatment-related background methylation in circulating cells.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects beta_values_SCLC_PBMC.txt.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: The design lists 31 patients. Do not infer 15 matched pairs from visit totals. Peripheral cells
+    have different composition from plasma cell-free material. Probe-level signal has limited isoform resolution.
+    Dataset reuse terms unverified.
+- id: geo-gse50412-sclc-cimp-methylation
+  name: SCLC and normal lung methylation intensity arrays (GEO GSE50412)
+  category: cancer-genomics
+  species:
+  - human
+  description: Disease-state metadata identify 28 SCLC and 13 normal lung arrays on the HumanMethylation27
+    platform. The signal file includes methylated and unmethylated channels.
+  scale: 41 GEO sample records
+  modalities:
+  - methylation-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50412&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE50nnn/GSE50412/suppl/GSE50412_matrix_signal_intensities.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE50412
+  - PRJNA217439
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:26748784
+    - 10.1111/cas.12876
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can compare tissue methylation to the associated expression series GSE62021.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects matrix_signal_intensities.txt.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: The tumor/control and CIMP annotations are constant across these records despite differing disease-state
+    labels. Rebuild groups from the paper before association analysis. Probe-level signal has limited isoform
+    resolution. Dataset reuse terms unverified.
+- id: geo-gse62021-sclc-cimp-expression
+  name: Expression arrays accompanying the SCLC methylator study (GEO GSE62021)
+  category: cancer-genomics
+  species:
+  - human
+  description: This companion series contains 25 expression arrays split into metadata clusters of 16 and
+    nine. The archive includes platform annotations.
+  scale: 25 GEO sample records
+  modalities:
+  - expression-array
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62021&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62021/suppl/GSE62021_RAW.tar
+  size_bytes: 87429120
+  license: unknown
+  access: open
+  accessions:
+  - GSE62021
+  - PRJNA262968
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:26748784
+    - 10.1111/cas.12876
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 RNA context for methylation stratification in GSE50412.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Despite the methylation wording in the design, GEO types this as expression profiling. Resolve
+    cross-assay sample identifiers before pairing. Probe-level signal has limited isoform resolution. Dataset
+    reuse terms unverified.
+- id: geo-gse64765-sclc-transformation-snp
+  name: SNP arrays in EGFR-mutant lung cancer transformation (GEO GSE64765)
+  category: cancer-genomics
+  species:
+  - human
+  description: The six records include four tumor specimens and two patient-derived lines. The design identifies
+    three transformed cases among the four tumors. Processed probe signals accompany the archive.
+  scale: 6 GEO sample records
+  modalities:
+  - snp-array
+  - copy-number
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64765&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64765/suppl/GSE64765_Normalized_data_with_probename.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE64765
+  - PRJNA271817
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:25758528
+    - 10.1038/ncomms7377
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 DNA context for the GSE64322 expression study.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects Normalized_data_with_probename.txt.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: Patient-derived lines and tumor specimens may share origins. Probe intensity requires platform-specific
+    copy-number interpretation. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse64322-sclc-tki-line-panel
+  name: EGFR-mutant lung cell models by resistance history (GEO GSE64322)
+  category: cancer-genomics
+  species:
+  - human
+  description: Ten patient-derived line profiles include nine resistant and one sensitive record. Two have
+    a recorded NSCLC-to-SCLC transformation.
+  scale: 10 GEO sample records
+  modalities:
+  - expression-array
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64322&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64322/suppl/GSE64322_RAW.tar
+  size_bytes: 51240960
+  license: unknown
+  access: open
+  accessions:
+  - GSE64322
+  - PRJNA270744
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:25758528
+    - 10.1038/ncomms7377
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can distinguish transformed cell models from other resistance histories alongside GSE64765.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Most lines are other lung cancer comparators. Check shared derivations before assigning model-level
+    replication. Probe-level signal has limited isoform resolution. Dataset reuse terms unverified.
+- id: geo-gse15240-sclc-primary-model-fidelity
+  name: SCLC primary tissue, xenograft and culture expression arrays (GEO GSE15240)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series compares SCLC tissue and model material, including primary xenografts, their derived
+    cultures and secondary xenografts. The 45 records also include reference RNA and normal lung.
+  scale: 45 GEO sample records
+  modalities:
+  - expression-array
+  - xenograft
+  - cell-line
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15240&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE15nnn/GSE15240/suppl/GSE15240_RAW.tar
+  size_bytes: 203673600
+  license: unknown
+  access: open
+  accessions:
+  - GSE15240
+  - PRJNA116439
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:19351829
+    - 10.1158/0008-5472.can-08-4210
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: EP-001 can measure which expression patterns change through model derivation.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Separate reference controls and reconcile derivation chains and two platform groups. Independent
+    models are fewer than arrays. Probe-level signal has limited isoform resolution. Dataset reuse terms
+    unverified.
+- id: geo-gse103095-sclc-pdx-ex-vivo
+  name: Ex vivo SCLC xenograft RNA comparisons (GEO GSE103095)
+  category: cancer-genomics
+  species:
+  - human
+  description: Seven SCLC xenograft models each have a control and exposed profile. The bundle includes
+    per-sample count files.
+  scale: 7 models, 14 libraries
+  modalities:
+  - bulk-rna-seq
+  - xenograft
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103095&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103095/suppl/GSE103095_RAW.tar
+  size_bytes: 1464320
+  license: unknown
+  access: open
+  accessions:
+  - GSE103095
+  - PRJNA400281
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:30723171
+    - 10.1126/scisignal.aau2922
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 paired model context for the in vivo FHSC04 study GSE103096.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Two profiles per model are paired observations. FHSC04 recurs across study arms. Dataset reuse
+    terms unverified.
+- id: geo-gse103096-sclc-pdx-in-vivo
+  name: In vivo SCLC FHSC04 xenograft RNA (GEO GSE103096)
+  category: cancer-genomics
+  species:
+  - human
+  description: Ten host animals carry the same human SCLC xenograft model. GEO records five controls and
+    five treatment profiles.
+  scale: 10 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - xenograft
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103096&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103096/suppl/GSE103096_RAW.tar
+  size_bytes: 1013760
+  license: unknown
+  access: open
+  accessions:
+  - GSE103096
+  - PRJNA400280
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:30723171
+    - 10.1126/scisignal.aau2922
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 in vivo measurement comparison against the ex vivo arm in GSE103095.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: One underlying model. Check spelling of the line in member filenames. Separate host reads and
+    treatment arms. Dataset reuse terms unverified.
+- id: geo-gse296155-sclc-jhulx33
+  name: SCLC JHU-LX33 xenograft expression counts (GEO GSE296155)
+  category: cancer-genomics
+  species:
+  - human
+  description: Twenty records from the same SCLC xenograft model cover two annotated genotypes and two treatment
+    groups. The deposit supplies a gene count matrix.
+  scale: 20 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - xenograft
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296155&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE296nnn/GSE296155/suppl/GSE296155_JHULX33_rawCounts.txt.gz
+  size_bytes: 1109812
+  license: unknown
+  access: open
+  accessions:
+  - GSE296155
+  - PRJNA1257930
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE296155
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 single-model expression stability and treatment context.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata.
+  caveats: All profiles share the same underlying model. Genotype group sizes are 11 and nine. Check balance
+    within each treatment arm. Dataset reuse terms unverified.
+- id: geo-gse313099-sclc-h82-dms114
+  name: SCLC parental and resistant H82 and DMS114 RNA (GEO GSE313099)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series describes parental and resistant derivatives of two SCLC lines. Six libraries
+    are labeled H82 and six DMS114.
+  scale: 12 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE313099&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE313nnn/GSE313099/suppl/GSE313099_matrix_H82_DMS114.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1378256&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 1328417
+  license: unknown
+  access: open
+  accessions:
+  - GSE313099
+  - PRJNA1378256
+  - SRP653847
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42056557
+    - 10.1038/s41388-026-03798-6
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 lineage-specific treatment-history comparison with GSE223949.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. The separate ENA TSV lists 12 runs. Check
+    availability, file sizes and MD5 individually.
+  caveats: Derived cultures and parental lines share ancestry. The exposure field and sample titles are
+    needed to distinguish derivatives. Dataset reuse terms unverified.
+- id: geo-gse223949-sclc-h69ar
+  name: SCLC H69 and H69AR expression comparison (GEO GSE223949)
+  category: cancer-genomics
+  species:
+  - human
+  description: Three H69 and three H69AR records accompany a normalized differential-expression table. A
+    run manifest supplies the underlying study links.
+  scale: 6 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE223949&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE223nnn/GSE223949/suppl/GSE223949_NormalizedValues_DEGoutput.csv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA929197&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 1883662
+  license: unknown
+  access: open
+  accessions:
+  - GSE223949
+  - PRJNA929197
+  - SRP419915
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42056557
+    - 10.1038/s41388-026-03798-6
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 comparison across related model series GSE313099 and GSE223949.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. The separate ENA TSV lists 6 runs. Check availability,
+    file sizes and MD5 individually.
+  caveats: One family of lines. Inspect filtering before using the differential-expression table as a full
+    gene universe. Dataset reuse terms unverified.
+- id: geo-gse178736-sclc-astrocyte-tumor
+  name: Tumor-side RNA in an SCLC and astrocyte study (GEO GSE178736)
+  category: cancer-genomics
+  species:
+  - human
+  description: The archive contains transcript quantifications for six records in an SCLC and human astrocyte
+    study. Three are annotated as coculture.
+  scale: 6 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178736&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE178nnn/GSE178736/suppl/GSE178736_RAW.tar
+  size_bytes: 13568000
+  license: unknown
+  access: open
+  accessions:
+  - GSE178736
+  - PRJNA740251
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE178736
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can check which transcripts depend on the assayed cell compartment alongside GSE178738.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: The design mentions one SUBr1 record while the cell-line field labels all six H82. Reconcile
+    this discrepancy before pooling. Dataset reuse terms unverified.
+- id: geo-gse178738-sclc-astrocyte-host
+  name: Astrocyte RNA companion to the SCLC brain niche study (GEO GSE178738)
+  category: cancer-genomics
+  species:
+  - human
+  description: Nine astrocyte RNA profiles span three baseline records and two sets of three coculture records
+    associated with H69 or H82. Transcript quantifications are bundled by sample.
+  scale: 9 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178738&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE178nnn/GSE178738/suppl/GSE178738_RAW.tar
+  size_bytes: 20408320
+  license: unknown
+  access: open
+  accessions:
+  - GSE178738
+  - PRJNA740253
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE178738
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 host-cell comparator for the SCLC side of GSE178736.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: These are cultured astrocytes. They should remain separate from both malignant cells and adult
+    brain tissue references. Dataset reuse terms unverified.
+- id: geo-gse151904-sclc-untreated-lines
+  name: Untreated SCLC cell-line RNA reference (GEO GSE151904)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series has 62 untreated culture records. The deposit combines HTSeq measurements in a
+    single table.
+  scale: 62 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151904&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151904/suppl/GSE151904_pool.htseq.tsv.gz
+  size_bytes: 2623513
+  license: unknown
+  access: open
+  accessions:
+  - GSE151904
+  - PRJNA637623
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33482121
+    - 10.1016/j.ccell.2020.12.014
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 baseline line variability for comparison with tumor and treatment series.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata.
+  caveats: Verify aliases, derivatives and repeated lines with Cellosaurus and NCI panels. Cell culture
+    lacks the patient microenvironment. Dataset reuse terms unverified.
+- id: geo-gse195663-sclc-treatment-counts
+  name: SCLC line counts across cisplatin and lurbinectedin groups (GEO GSE195663)
+  category: cancer-genomics
+  species:
+  - human
+  description: A gene count matrix covers 16 cisplatin, 12 lurbinectedin and 11 untreated records. DMS53
+    accounts for 32 of the 39 profiles.
+  scale: 39 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195663&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE195nnn/GSE195663/suppl/GSE195663_Raw_gene_counts_matrix_int.txt.gz
+  size_bytes: 2534687
+  license: unknown
+  access: open
+  accessions:
+  - GSE195663
+  - PRJNA801679
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:35263037
+    - 10.15252/emmm.202114841
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can check for exposure and line-identity confounding in cultured expression.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata.
+  caveats: Unbalanced across three lines. Match handling and treatment times. GSE179071 shares the publication
+    and lines. Dataset reuse terms unverified.
+- id: geo-gse179071-sclc-companion-exposures
+  name: SCLC transcriptional state and drug exposure RNA (GEO GSE179071)
+  category: cancer-genomics
+  species:
+  - human
+  description: The companion RNA series includes 12 DMS53, six H82 and six H510A records. Two separate treatment
+    annotations describe the experimental contexts.
+  scale: 24 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179071&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179071/suppl/GSE179071_Raw_gene_counts_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE179071
+  - PRJNA742058
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:35263037
+    - 10.15252/emmm.202114841
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can distinguish cell-line and assay effects when interpreting GSE195663.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects Raw_gene_counts_matrix.txt.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: Retain both treatment fields. Conditions and sample preparation differ from the main series.
+    Dataset reuse terms unverified.
+- id: geo-gse168294-sclc-mhc-state
+  name: SCLC cell-state RNA series by class I annotation (GEO GSE168294)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: The series includes 16 human and six mouse RNA profiles. Separate expression tables describe
+    H69-related and murine model samples with annotated class I status.
+  scale: 22 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - text
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168294&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168294/suppl/GSE168294_H69CellLines.expression.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE168294
+  - PRJNA706757
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE168294
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 context for variation of RNA measurements by cell state and species.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects H69CellLines.expression.txt.gz.
+    Use !Series_supplementary_file for all 3 file links.
+  caveats: The selected file is one human subset. Cell-state labels and RNA abundance do not measure surface
+    peptide presentation. Dataset reuse terms unverified.
+- id: geo-gse115122-sclc-tuft-lineage
+  name: SCLC tuft-like lineage expression panel (GEO GSE115122)
+  category: cancer-genomics
+  species:
+  - human
+  description: Parental expression and four separate cell-line tables cover 26 profiles. The metadata distinguish
+    14 growing cultures and 12 additional condition records.
+  scale: 26 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115122&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE115nnn/GSE115122/suppl/GSE115122_parental_FPKM.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE115122
+  - PRJNA473832
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:29945888
+    - 10.1101/gad.314815.118
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 lineage coverage control for SCLC transcript comparisons.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects parental_FPKM.txt.gz.
+    Use !Series_supplementary_file for all 5 file links.
+  caveats: The direct file reports parental FPKM. Other tables differ in context. Resolve cell-line aliases
+    across studies. Dataset reuse terms unverified.
+- id: geo-gse73161-sclc-microrna
+  name: NCI SCLC microRNA expression panel (GEO GSE73161)
+  category: cancer-genomics
+  species:
+  - human
+  description: NanoString measurements cover 800 human microRNAs. GEO labels 64 of 75 records as SCLC with
+    additional cell types and control RNAs.
+  scale: 75 GEO sample records
+  modalities:
+  - microrna
+  - ncounter
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73161&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE73nnn/GSE73161/suppl/GSE73161_normalized_data_with_annotation.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE73161
+  - PRJNA296113
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:27247353
+    - 10.1093/jnci/djw122
+    - PMID:32586373
+    - 10.1186/s13148-020-00876-8
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 small RNA companion to the NCI exon and drug panel GSE73160.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects normalized_data_with_annotation.txt.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: The free-text summary mentions sarcoma in conflict with the title, publication and sample annotations.
+    Verify each shared line and exclude ambiguous records. Dataset reuse terms unverified.
+- id: geo-gse262596-sclc-polysome
+  name: Cytoplasmic and polysomal RNA fractions in SCLC lines (GEO GSE262596)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study contains eight cytoplasmic and eight polysomal RNA libraries from H69 and H69M.
+    Two annotated cell states are represented in the count matrix.
+  scale: 16 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - polysome-profiling
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262596&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262596/suppl/GSE262596_eIF6_KD_count.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1092618&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
+  size_bytes: 933568
+  license: unknown
+  access: open
+  accessions:
+  - GSE262596
+  - PRJNA1092618
+  - SRP498151
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41735293
+    - 10.1038/s41467-026-69899-8
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 orthogonal context for RNA abundance versus ribosome association.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. The separate ENA TSV lists 16 runs. Check
+    availability, file sizes and MD5 individually.
+  caveats: Polysome association lacks codon resolution. There is no direct evidence of a particular translated
+    isoform or presented peptide. Dataset reuse terms unverified.
+- id: geo-gse244945-sclc-bulk-species
+  name: SCLC bulk cell-state RNA in human and mouse lines (GEO GSE244945)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: The study separates 60 human profiles across four line labels from nine KP1 mouse profiles.
+    Files contain log2 RPKM by species.
+  scale: 69 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244945&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE244nnn/GSE244945/suppl/GSE244945_Human_SCLC_RSEM_RPKM_log2.csv.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE244945
+  - PRJNA1026472
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:40627448
+    - 10.1172/jci185423
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can compare the COR-L88 component to GSE244946 and separately assess species effects.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects Human_SCLC_RSEM_RPKM_log2.csv.gz.
+    Use !Series_supplementary_file for all 2 file links.
+  caveats: These are transformed abundance values. Resolve line naming and the shared publication before
+    any pooled analysis. Dataset reuse terms unverified.

@@ -4083,3 +4083,146 @@
     and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
     for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
   caveats: The selected compartment is not an atlas of muscle fibers. Keep inflammatory subgroups separate.
+- id: geo-gse324849-sclc-adrenal
+  name: Single-cell SCLC adrenal metastasis in the tarlatamab series (GEO GSE324849)
+  category: single-cell
+  species:
+  - human
+  description: One adrenal metastasis yielded a sparse 5-prime gene-expression matrix with matching feature
+    and barcode lists. Its Matrix Market header reports 36,601 features by 1,957 barcodes.
+  scale: 1 metastasis, 1,957 matrix columns
+  modalities:
+  - single-cell-rna-seq
+  formats:
+  - matrix-market
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324849&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324849/suppl/GSE324849_matrix.mtx.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE324849
+  - PRJNA1437917
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE324849
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 tissue context for the serial plasma series GSE324733.
+  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects matrix.mtx.gz.
+    Use !Series_supplementary_file for all 3 file links.
+  caveats: A single treated specimen cannot estimate response frequency or change from baseline. Do not
+    treat the 10,000-cell loading target as observed yield. Dataset reuse terms unverified.
+- id: geo-gse281740-sclc-multisite
+  name: Clinical SCLC single-cell profiles across six tissue sites (GEO GSE281740)
+  category: single-cell
+  species:
+  - human
+  description: RNA profiles span six lymph node, five liver and five primary lung specimens plus one each
+    from kidney, bone and adrenal gland. The deposit provides a combined table indexed by feature name.
+  scale: 19 GEO sample records
+  modalities:
+  - single-cell-rna-seq
+  formats:
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281740&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE281nnn/GSE281740/suppl/GSE281740_sclc_cellranger.csv.gz
+  size_bytes: 207948624
+  license: unknown
+  access: open
+  accessions:
+  - GSE281740
+  - PRJNA1185627
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:40419484
+    - 10.1038/s41467-025-60141-5
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can distinguish site composition from recurrence of a tumor-associated RNA signal.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata.
+  caveats: Barcode suffixes must be mapped back to specimens. Clinical samples may overlap GSE281525 and
+    GSE281523. Pairing cannot be inferred from site. Dataset reuse terms unverified.
+- id: geo-gse325196-sclc-brain-metastasis
+  name: Brain metastases across histologies and spatial platforms (GEO GSE325196)
+  category: single-cell
+  species:
+  - human
+  description: The series combines nucleus, Xenium and Visium profiles of brain metastases from several
+    primaries. Three of 35 sample records carry the exact SCLC label. Nine are NSCLC.
+  scale: 35 GEO sample records
+  modalities:
+  - single-nucleus-rna-seq
+  - spatial-transcriptomics
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE325196&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325196/suppl/GSE325196_RAW.tar
+  size_bytes: 1348741120
+  license: unknown
+  access: open
+  accessions:
+  - GSE325196
+  - PRJNA1438986
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE325196
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 can compare the brain niche across histologies while tracking platform.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Mixed frozen and fixed specimens and repeated blocks limit independence. Verify platform coverage
+    for the three SCLC records separately. Dataset reuse terms unverified.
+- id: geo-gse244946-sclc-corl88-single-cell
+  name: Single-cell SCLC COR-L88 states (GEO GSE244946)
+  category: single-cell
+  species:
+  - human
+  description: The archive includes three single-cell expression libraries from COR-L88. The series has
+    one library per condition.
+  scale: 3 GEO sample records
+  modalities:
+  - single-cell-rna-seq
+  formats:
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244946&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE244nnn/GSE244946/suppl/GSE244946_RAW.tar
+  size_bytes: 157685760
+  license: unknown
+  access: open
+  accessions:
+  - GSE244946
+  - PRJNA1026474
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:40627448
+    - 10.1172/jci185423
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-001 within-line heterogeneity in the context of bulk GSE244945.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
+    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
+    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+  caveats: Cells within a library are dependent. One culture per condition cannot establish between-model
+    reproducibility. Dataset reuse terms unverified.
