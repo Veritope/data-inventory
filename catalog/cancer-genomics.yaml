@@ -23142,3 +23142,235 @@
     paired normals. No MSS status inferred. The publication manifest covers several diseases. A linked clinical
     workbook returned HTTP 403 during verification. Do not assume all manifest entries are available. Raw sequencing
     has separate access restrictions. Review applicable consent and licensing before use.
+- id: nci-tp53-r21-human-tumor-variants
+  name: NCI TP53 Database release 21 human tumor variants and study references
+  category: cancer-genomics
+  species:
+  - human
+  description: Public curated TP53 variant and literature tables including older human cancer studies. Useful
+    fields include transcript and genome HGVS, splice class, tumor origin, study identifier, starting material
+    and sequencing method. The human cell line table provides supplementary model labels.
+  scale: January 2025 release with 29,891 tumor variant rows, 2,306 study records and 2,913 cell line rows
+  modalities:
+  - mutation-calls
+  - splicing
+  - cancer-genomics
+  formats:
+  - csv
+  landing_url: https://tp53.cancer.gov/get_tp53data
+  download_url: https://tp53.cancer.gov/static/data/TumorVariantDownload_r21.csv
+  license: unknown
+  access: open
+  provenance:
+    maintainer: National Cancer Institute, The TP53 Database
+    key_refs:
+    - 10.1038/s41418-022-00976-3
+    - PMID:35352025
+    - PMID:8384081
+    - PMID:1310070
+    - PMID:1312700
+    - PMID:2175605
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides study-linked acceptor genotypes predating TCGA. References 68 and 195 each include one
+      c.97-2A>T row. RNA material status and direct splice evidence must be checked separately in the source
+      articles. The Lu-143 model in reference 121 provides an SCLC example of a c.782+1G>T call. A prior
+      report on that model describes retention and no detectable p53 protein.
+  agent_access: Join Ref_ID with TumorVariantRefDownload_r21.csv in the same directory. Check MUT_ID against
+    MutationView_r21.csv and cell line annotations against CellLineDownload_r21.csv. Use Latin-1 decoding.
+    PubMed fields can be zero padded.
+  caveats: Curated records include repeat studies, cell lines and tumors. Starting material is a study field
+    and cannot establish an individual sequence. Some variants may derive from transcript comparisons. Suppress
+    patient and sample labels in shared outputs. No raw sequencing or HLA assay is supplied.
+- id: yokouchi-2020-resected-sclc-tp53
+  name: Resected human SCLC TP53 somatic variants, Yokouchi et al. 2020 Table 4
+  category: cancer-genomics
+  species:
+  - human
+  description: Public article table reports TP53 variant descriptions, variant fraction, pathology and clinical
+    context in surgically resected small cell lung cancer. The series includes combined histologies.
+  scale: 79 successfully sequenced samples according to the article
+  modalities:
+  - targeted-dna-sequencing
+  - mutation-calls
+  formats:
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7358392/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7358392.1/PMC7358392.1.xml
+  license: CC-BY-NC-ND-4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  access: open
+  accessions:
+  - PMC7358392
+  provenance:
+    maintainer: Heliyon via PubMed Central
+    key_refs:
+    - 10.1016/j.heliyon.2020.e04439
+    - PMID:32685741
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Contains a c.97-1G>T acceptor substitution in a combined histology case. This is an independent
+      historical genotype source for splice studies.
+  agent_access: Consult Table 4 of the published article. Respect the noncommercial and no-derivatives terms.
+    Do not redistribute the table.
+  caveats: DNA calls provide no direct RNA or HLA evidence. A finding in a mixed tumor cannot be assigned
+    to its SCLC component. Keep patient details private.
+- id: choi-2018-crc-fusion-chromatograms
+  name: CRC fusion junctions and published Sanger traces, Choi et al.
+  category: cancer-genomics
+  species:
+  - human
+  description: Human primary colorectal tumor RNA fusion calls, publication figure of cross-junction Sanger
+    traces, and amplicon sizes for the fusion validation panel.
+  scale: 147 colorectal tumors and 47 normal tissues. The authors validated 24 fusion genes in 19 patients.
+  modalities:
+  - bulk-rna-seq
+  - fusions
+  - rt-pcr
+  - sanger-sequencing
+  formats:
+  - jpeg
+  - xlsx
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6048111/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6048111.1/41416_2018_153_Fig1_HTML.jpg
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC6048111
+  provenance:
+    maintainer: Choi et al. via PubMed Central
+    key_refs:
+    - 10.1038/s41416-018-0153-3
+    - PMID:29955133
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: This provides direct junction base calls for two distinct PTPRK::RSPO3 transcripts and a VTI1A::TCF7L2
+      transcript in primary human colorectal cancer.
+  agent_access: Use Table 1 in the PMC XML for GRCh37 partner positions. Pair Figure 1c and Supplementary
+    Table 1 (https://pmc-oa-opendata.s3.amazonaws.com/PMC6048111.1/41416_2018_153_MOESM5_ESM.xlsx) by gene
+    and product size. Coordinate ordering may differ from transcript direction.
+  caveats: The figures are rendered Sanger labels. No raw trace quality data. Table 1 sample labels are
+    not read counts. Table 2 groups MSS with MSI-L. Do not assign MSS to either RSPO3 trace from that table.
+- id: hashimoto-2022-crc-rspo-rtpcr
+  name: Primary CRC R-spondin fusions and MMR, Hashimoto et al.
+  category: cancer-genomics
+  species:
+  - human
+  description: Human primary CRC screened for recurrent R-spondin fusions with multiplex RT-PCR and Sanger
+    sequencing. The supplement includes primers and fusion-positive tumor annotations.
+  scale: 1,019 primary cancers with 29 fusion-positive tumors. Four-protein MMR screening covered 1,014
+    tumors.
+  modalities:
+  - fusions
+  - rt-pcr
+  - sanger-sequencing
+  - immunohistochemistry
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9470590/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9470590.2/EMS181815-supplement-supplementary_Material.pdf
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC9470590
+  provenance:
+    maintainer: Hashimoto et al. via PubMed Central
+    key_refs:
+    - 10.1038/s41416-022-01880-w
+    - PMID:35715628
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Tests recurrence of specific driver RNA routes independently of pooled gene-pair counts.
+  agent_access: Read supplementary Tables 1 and 2. Separate the PTPRK exon 1, 7 and 13 routes and compare
+    MMR strata. Read the fusion acceptor identity from the Results of the paper.
+  caveats: Proficient mismatch repair by immunohistochemistry is a proxy for MSS. The assay targets selected
+    known fusion variants. Positive-case rows do not supply read sequences or HLA evidence.
+- id: gao-2018-tcga-fusion-junctions
+  name: TCGA pan-cancer RNA fusion breakpoint and read support, Gao et al.
+  category: cancer-genomics
+  species:
+  - human
+  description: Open supplementary human TCGA RNA fusion call set with strand-aware breakpoints, junction
+    and spanning support, and sample manifest.
+  scale: 10,337 TCGA tumor and normal samples. Final call sheet with 25,664 RNA fusion rows including 510
+    for COAD and READ.
+  modalities:
+  - bulk-rna-seq
+  - fusions
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5916809/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5916809.1/NIHMS958978-supplement-2.xlsx
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC5916809
+  provenance:
+    maintainer: Gao et al. via PubMed Central
+    key_refs:
+    - 10.1016/j.celrep.2018.03.050
+    - PMID:29617662
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides direct published counts and genomic edges for recurrent primary colorectal RNA fusions.
+  agent_access: Use the first two worksheets. Skip the caption row. Join on the complete study RNA aliquot
+    label. Cross-check each breakpoint against transcript exon edges before reconstructing coding paths.
+  caveats: Use only the public summary workbook. Underlying sequencing files are outside this record. The
+    workbook omits base qualities. The caller can miss known driver transcripts. Spanning pairs and junction
+    reads should be kept separate.
+- id: nome-2014-crc-tcf7l2-junctions
+  name: CRC TCF7L2 fusion RT-PCR and Sanger classifications, Nome et al.
+  category: cancer-genomics
+  species:
+  - human
+  description: Human VTI1A::TCF7L2 and TCF7L2 chimeric RNA study with repeat nested RT-PCR calls, Sanger
+    endpoint labels and MSI status.
+  scale: 106 colorectal cancers, 14 normal colon specimens, 21 cell lines and 20 normal tissue types in
+    Table S3.
+  modalities:
+  - fusions
+  - rt-pcr
+  - sanger-sequencing
+  formats:
+  - docx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3946716/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3946716.1/pone.0091264.s005.docx
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC3946716
+  provenance:
+    maintainer: Nome et al. via PubMed Central
+    key_refs:
+    - 10.1371/journal.pone.0091264
+    - PMID:24608966
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Distinguishes exact exon combinations from gene-pair presence in healthy and tumor tissues.
+  agent_access: Read Table S3 from the direct URL. Retrieve Table S1 at https://pmc-oa-opendata.s3.amazonaws.com/PMC3946716.1/pone.0091264.s003.docx
+    to verify primer coordinates. Keep normal specimens and replicate calls separate.
+  caveats: Only selected amplicons received Sanger confirmation. Exon numbers depend on transcript version.
+    No rearrangement or protein display is established by a nested RT-PCR signal.
