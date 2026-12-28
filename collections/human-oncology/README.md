@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 604 reviewed records include 603 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 605 reviewed records include 604 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -164,6 +164,23 @@ The [image manifest](slide-images.tsv) covers 2,181 SVS files totaling 655,714,7
 
 Two bounded requests per image checked 4,501,584 bytes in total. The headers establish the dimensions and declared compression of the first image directory. Full-file checksums come from GDC. Image quality and pixel decoding remain untested.
 
+## Can paired tissue sections serve as independent tests?
+
+The [original CRC Visium deposit](https://doi.org/10.5281/zenodo.7760264) and its [CELLxGENE release](https://cellxgene.cziscience.com/collections/68cba939-4e72-4405-80ef-512a05044fba) describe the same 14 sections from seven donors. Keep each pair in one evaluation split. The [paired comparisons](cms-comparisons.tsv) show why. For each section we pooled counts across annotated spots and divided by the total. Two sections have distance zero when those gene shares match exactly.
+
+| Sections compared | Number of pairs | Median total variation | Range |
+|---|---:|---:|---:|
+| Same donor | 7 | 0.078 | 0.038–0.096 |
+| Different donors | 84 | 0.249 | 0.183–0.403 |
+
+Each section contributes to multiple comparisons. These descriptive distances can reflect sampling, composition, anatomical site, library depth and processing as well as donor differences. A spot can contain multiple cells. The CMS labels do not establish microsatellite status.
+
+**Match identifiers before combining matrices.** Only three of 35,459 common Ensembl IDs occupy the same row in both formats. Labels differ for 12,259 common IDs. On the shared IDs and all 69,888 array positions, the two sources agree at every one of 2,478,158,592 entries, including zeros and off-tissue values. The original data retain another 1,142 features. The atlas has 18 other IDs.
+
+The [feature check](cms-features.tsv) finds MITD1 counts at 4,704 of 19,484 annotated positions, including at least one position from each section. A gene total cannot adjudicate [conjecture 322](https://conjectures.claude.com/genome-gazing/322). Neither feature list includes the LINC03112 ID from [conjecture 25](https://conjectures.claude.com/genome-gazing/25). Its measurement is unavailable.
+
+[Sections](cms-sections.tsv) · [Original pathology categories](cms-pathology.tsv) · [Input files](cms-files.tsv) · [Rebuild and query](reproduce/README.md#check-the-original-colorectal-tissue-sections)
+
 ## Matching specimens in the colorectal atlas
 
 The [integrated atlas](https://datasets.cellxgene.cziscience.com/4a8b9568-965e-46b8-a427-baab6bf018e5.h5ad) includes 3,790,266 observations from [45 studies](atlas-inputs.tsv). Of these, 844,673 are marked secondary. Another 78,954 primary cells have a log-normalized source matrix. Of the remaining 2,866,639 primary raw-count cells, 2,857,465 fall into groups of at least ten. The source label `MSS` occurs on 1,524,302 primary observations, including normal, tumor and other specimen types. Only 428,321 of them also carry an explicit `pMMR` label.
@@ -259,7 +276,7 @@ The [reading index](conjecture-topics.tsv) has a row for every page, including t
 
 The [MassIVE file listings](massive-listings.tsv) show why a reference must retain its species and measurement type. Conjecture 25 cites both a developing mouse lung series and a rat brain imaging series. The mouse study lists 42 same-name, same-size pairs across two peak collections. Count biological specimens from the study design.
 
-The [112 links](conjecture-sources.tsv) cover 105 distinct catalog IDs. There are 76 direct identifier links, seven references to named resources and 29 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
+The [114 links](conjecture-sources.tsv) cover 106 distinct catalog IDs. There are 76 direct identifier links, seven references to named resources and 31 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
 
 | Page | Why the source is useful | Limit on inference |
 |---|---|---|

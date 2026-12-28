@@ -1304,5 +1304,98 @@ class HumanOncology(unittest.TestCase):
         self.assertEqual(tuple(sum(int(t[k]) for t in eligible) for k in
                          ("measured_units","zero_units","numeric_outputs","positive_only_medians")),(340,339,4,0))
 
+    def test_cms_raw_and_atlas_evidence(self):
+        site = "zenodo-7760264-crc-visium-pathology"
+        cx = "cellxgene-crc-cms-visium"
+        files = rows("cms-files")
+        self.assertEqual(Counter(x["role"] for x in files), {
+            "annotation":1, "section":14, "atlas":14, "slide":4, "external analysis":5})
+        self.assertEqual(len({x["cache_key"] for x in files}),len(files))
+        full = [x for x in files if x["verification"]=="full"]
+        self.assertEqual(sum(int(x["object_bytes"])for x in full),1928858252)
+        links = {x["version"]:x for x in rows("expression-checks") if x["catalog_id"]==cx}
+        self.assertEqual(len(links),14)
+        for key in (site,cx):
+            self.assertEqual(INDEX[key]["license"],"CC BY 4.0")
+            self.assertEqual(sum(int(t["object_bytes"])for t in files if t["catalog_id"]==key),
+                             INDEX[key]["size_bytes"])
+        for x in files:
+            role = x["role"]
+            if role in ("section","atlas"):
+                self.assertRegex(x["section"],"^S0[1-7][AB]$")
+                self.assertEqual(x["section"][:-1],x["replicate_group"])
+                self.assertIn(x["version"],links)
+            if role=="atlas":
+                for a,b in (("url","url"),("asset_bytes","object_bytes"),("sha256","sha256")):
+                    self.assertEqual(links[x["version"]][a],x[b])
+            else:
+                self.assertRegex(x["provider_md5"],r"^[a-f0-9]{32}$")
+                self.assertEqual(x["catalog_id"],site)
+            if role in ("external analysis","slide"):
+                self.assertEqual((x["verification"],x["checked_bytes"]),("prefix","65536"))
+                self.assertLess(65536,int(x["object_bytes"]))
+            else:
+                self.assertEqual((x["verification"],x["checked_bytes"]),("full",x["object_bytes"]))
+        sections = {r["section"]:r for r in rows("cms-sections")}
+        self.assertEqual((len(sections),{r["version"]for r in sections.values()}),(14,set(links)))
+        for name,n in {"array_positions":69888,"tissue_spots":20733,"excluded_spots":1241,
+                       "blank_spots":8,"annotated_spots":19484,"scored_spots":20654,
+                       "equal_positions":2478158592,"shared_nonzero":164443108,
+                       "shared_counts":426527402,"tissue_counts":227825564,
+                       "tissue_nonzero":77831016}.items():
+            self.assertEqual(sum(int(v[name])for v in sections.values()),n,name)
+        by_section = defaultdict(dict)
+        for x in rows("cms-pathology"):
+            self.assertEqual(x["version"],sections[x["section"]]["version"])
+            self.assertNotIn(x["category"],by_section[x["section"]])
+            by_section[x["section"]][x["category"]]=x
+            good = x["category"] not in ("exclude","(blank)","unassigned") and int(x["tissue_spots"])>=10
+            self.assertEqual(int(x["eligible"]),int(good))
+        for k,r in sections.items():
+            self.assertEqual(r["formats_checked"],"h5 and mtx")
+            self.assertEqual(int(r["array_positions"])*int(r["shared_features"]),int(r["equal_positions"]))
+            self.assertEqual((r["source_features"],r["atlas_features"],r["shared_features"],r["same_row"],
+                              r["same_symbol"]),("36601","35477","35459","3","23200"))
+            self.assertEqual(r["annotated_spots"],links[r["version"]]["eligible_rows"])
+            self.assertEqual([(x["role"],x["version"]) for x in files if x["section"]==k],
+                             [("section",r["version"]),("atlas",r["version"])])
+            cats=by_section[k]
+            self.assertEqual(cats["all annotated"]["tissue_spots"],r["annotated_spots"])
+            for f,total in (("tissue_spots","tissue_spots"),("scored_spots","scored_spots"),("sum_counts","tissue_counts")):
+                self.assertEqual(sum(int(x[f])for label,x in cats.items()if label!="all annotated"),int(r[total]))
+        comparisons=rows("cms-comparisons")
+        self.assertEqual(len(comparisons),357)
+        distances=defaultdict(list)
+        for r in comparisons:
+            a,b=r["first_section"],r["second_section"]
+            self.assertLess(a,b)
+            self.assertEqual(a[:-1]==b[:-1],r["same_donor"]=="1")
+            for key,count in ((a,"first_umis"),(b,"second_umis")):
+                ref=by_section[key][r["category"]]
+                self.assertEqual(ref["eligible"],"1")
+                self.assertEqual(ref["sum_counts"],r[count])
+                self.assertLessEqual(int(r["shared_positive"]),int(ref["detected_features"]))
+            self.assertTrue(0<=float(r["total_variation"])<=1)
+            if r["category"]=="all annotated":
+                distances[int(r["same_donor"])].append(float(r["total_variation"]))
+        self.assertEqual((len(distances[0]),len(distances[1])),(84,7))
+        self.assertLess(max(distances[1]),min(distances[0]))
+
+    def test_cms_feature_observations(self):
+        test=rows("cms-features")
+        self.assertEqual(len(test),252)
+        self.assertEqual(len({(r["section"],r["ensembl"],r["stratum"])for r in test}),len(test))
+        for x in test:
+            if x["query_symbol"]=="LINC03112":
+                self.assertEqual((x["ensembl"],x["coverage"],x["detected_spots"],x["umi"]),
+                                 ("ENSG00000289007","neither","",""))
+                continue
+            self.assertLessEqual(int(x["detected_spots"]),min(int(x["spots"]),int(x["umi"])))
+        for key,positive,n in (("all annotated",4704,6087),("all tissue",4971,6411)):
+            y=[x for x in test if x["stratum"]==key and x["ensembl"]=="ENSG00000158411"]
+            self.assertEqual(len(y),14)
+            self.assertEqual(sum(int(x["detected_spots"]) for x in y),positive)
+            self.assertEqual(sum(int(x["umi"]) for x in y),n)
+
 if __name__ == "__main__":
     unittest.main()

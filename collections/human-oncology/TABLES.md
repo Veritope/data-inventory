@@ -38,11 +38,11 @@ The 270-page screen includes 244 outside this review's scope, 16 closer reads re
 
 ## Verification and rights
 
-The 604 records include 83 marked CC0 1.0, 49 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 441 with unresolved dataset reuse terms. Of these 604 records, 602 have public programmatic endpoints. The Broad colon study requires registration for downloads. The dbGaP trial has a public metadata endpoint and controlled participant data. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
+The 605 records include 83 marked CC0 1.0, 50 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 441 with unresolved dataset reuse terms. Of these 605 records, 603 have public programmatic endpoints. The Broad colon study requires registration for downloads. The dbGaP trial has a public metadata endpoint and controlled participant data. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
 
 | Table | What was checked |
 |---|---|
-| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,607 field checks across 1,349 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
+| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,611 field checks across 1,352 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
 | [supporting-checks.tsv](supporting-checks.tsv) | Additional checks such as manifests, releases, design files and different ranges in one archive. URL digests avoid repeating long requests. Match to the field or source-specific file tables where available. |
 | [geo-review.tsv](geo-review.tsv) | 259 GEO series with 19,631 sample records. Sample metadata widths agree with the series records. A sample can represent an array, a library or a specimen. |
 | [geo-table-checks.tsv](geo-table-checks.tsv) | Complete compressed-file digests for ten supplements from seven GEO series. The 9,951,614 numeric positions exclude gene annotations. The first and last measurement columns use one-based inclusive positions. Repeated first-field values count excess occurrences. Decoder records the successful reader choice. Recheck the original encoding and units for each file. |
@@ -58,7 +58,7 @@ The [dbGaP study phs003178](https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/st
 
 ENA verification is limited to the manifest, study metadata and a sample object from each project. GSE204785 lists FASTQ for 39 of 66 runs, GSE310962 for five of eight and SRP511028 for 591 of 592. SRP473930 lists FASTQ for 23 of 26, including SRR26937779 and SRR26937780. One SRP511028 run has three file entries. An initial response for SRR17863691 returned an HTML directory index despite HTTP 206. A fresh request returned a gzip prefix with the expected total of 1,829,490,060 bytes. Check the type, range and checksum again at acquisition.
 
-The endpoint ledger has 1,319 HTTP 200 and 288 HTTP 206 responses. `response_sha256` covers exactly the bytes checked. For HTTP 206, `content_range` gives the inclusive byte span and total object size. A prefix digest will differ from the complete file digest. A complete HTML or JSON response generally describes an object or a study. These tables contain metadata and verification results. They do not redistribute patient-level records or third-party source matrices.
+The endpoint ledger has 1,323 HTTP 200 and 288 HTTP 206 responses. `response_sha256` covers exactly the bytes checked. For HTTP 206, `content_range` gives the inclusive byte span and total object size. A prefix digest will differ from the complete file digest. A complete HTML or JSON response generally describes an object or a study. These tables contain metadata and verification results. They do not redistribute patient-level records or third-party source matrices.
 
 ## Colorectal array reuse
 
@@ -83,6 +83,18 @@ The [27 input receipts](geo-join-inputs.tsv) cover nine series. SHA-256 covers t
 ## Protein measurement checks
 
 The [proteomics guide](PROTEOMICS.md) defines units, missing values, file matching, cohort overlap and the [conjecture screen](protein-conjectures.tsv). [protein-coverage.tsv](protein-coverage.tsv) counts design rows and distinct file stems. [protein-checks.tsv](protein-checks.tsv) preserves the denominators. The [input receipts](protein-inputs.tsv) include the archive URL, member, byte count and verification scope. Rebuild instructions are in [reproduce](reproduce/README.md#rebuild-the-protein-panels).
+
+## Original CRC tissue sections
+
+| Table | Definition and limits |
+|---|---|
+| [cms-files.tsv](cms-files.tsv) | Each `section` links one Space Ranger ZIP to one atlas version. All 14 section ZIPs, the separate pathology ZIP and 14 H5ADs were checked end to end, totaling 1,928,858,252 bytes. The remaining four NDPI and five analysis ZIP records each have only a 65,536-byte prefix check. SHA-256 covers exactly the bytes checked. MD5 is the provider checksum for the full original. |
+| [cms-sections.tsv](cms-sections.tsv) | Synthetic section codes preserve the seven within-study replicate pairs. Array and shared count fields include off-tissue positions. Tissue counts use original features at in-tissue positions. The tissue and atlas coordinate systems agree. Multiply a full image coordinate by `scale` to map it to the small image. The diameter is in small-image pixels. |
+| [cms-pathology.tsv](cms-pathology.tsv) | Exact labels preserve the original spelling variants and errors. The 20,733 tissue positions include 1,241 marked `exclude` and eight blanks. `all annotated` sums the other 19,484. It overlaps the original categories. Never add this summary to its components. The score count requires all four atlas q05 CMS fields to be finite. In total, 79 tissue spots lack scores. |
+| [cms-comparisons.tsv](cms-comparisons.tsv) | 357 section and stratum comparisons. Each uses exactly matching labels with at least ten spots in both sections, excluding blank, unassigned and excluded groups. The 91 comparisons for `all annotated` use each pair once. Total variation equals half the sum of absolute differences between pooled UMI shares across all 36,601 original genes. `shared_positive` counts genes with nonzero totals in both groups. |
+| [cms-features.tsv](cms-features.tsv) | Observed counts for eight example genes plus a missing feature check. `all tissue` and `all annotated` overlap. Missing numeric observations remain blank. Each measurement uses the original filtered matrix. A spot is positive at one or more UMIs. The counts include no evidence about a specific transcript junction. |
+
+Credit [Alberto Valdeolivas, Zenodo 7760264](https://doi.org/10.5281/zenodo.7760264), [Valdeolivas et al. (2024)](https://doi.org/10.1038/s41698-023-00488-4) and [CZ CELLxGENE Discover](https://cellxgene.cziscience.com/collections/68cba939-4e72-4405-80ef-512a05044fba). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Version-specific attribution and changes](reproduce/spatial/provenance.json).
 
 ## Verified expression files and study overlap
 

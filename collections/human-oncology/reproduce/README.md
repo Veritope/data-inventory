@@ -2,6 +2,29 @@
 
 Run these commands from the repository root. Use Python 3.11 or later with NumPy, h5py, openpyxl and defusedxml. Keep assertions enabled. Use a separate working directory for downloads and outputs. The expression inputs below are pinned to the bytes distributed by CZ CELLxGENE Discover. The scripts verify content before reading a file.
 
+## Check the original colorectal tissue sections
+
+Use Python 3.11 or later with NumPy, h5py and SciPy. The input manifest pins 29 full files to SHA-256 digests. Budget 2.5 GB of disk space. The four NDPI and five additional ZIP prefixes are audit records only. No analysis code from the source archives is executed.
+
+```bash
+review=collections/human-oncology
+tool=$review/reproduce/spatial
+python3 -B "$tool/reconcile.py" --space-ranger work/zenodo --atlas work/atlas --out work/tissue --fetch
+python3 -B "$tool/map_index.py" --root work/tissue
+python3 -B "$tool/verify.py" --root work/tissue
+python3 -B "$tool/feature_checks.py" --root work/tissue
+for table in sections pathology comparisons features
+do
+    cmp "work/tissue/cms-$table.tsv" "$review/cms-$table.tsv"
+done
+python3 -B "$tool/query.py" --root work/tissue MITD1 ENSG00000289007 --eligible --by-label
+python3 -B "$tool/query.py" --root work/tissue TBCE --spots --section S01A
+```
+
+Match barcodes within each section. Both HDF5 and Matrix Market forms are checked before linking the filtered matrix to its raw counterpart. `spatial.h5` holds compressed feature-major integer counts in each section. `features.tsv.gz` supplies original and atlas IDs and labels. `spots.tsv.gz` records zero-based row positions, geometry, the pathology label and available CMS scores. Tissue images are unmodified. The query separates ambiguous exact labels by stable ID. A feature that is absent from both lists is marked unavailable. Rebuild `map-index.json.gz` with the HDF5 file, since its byte offsets depend on the storage layout.
+
+The verification step reads the generated counts back without SciPy. It checks row totals, coverage, categories, spot geometry, image hashes, the display examples and total variation as one minus the sum of the smaller gene shares. It also verifies that the index belongs to the local count file. See [definitions](../TABLES.md#original-crc-tissue-sections) and [credit](spatial/provenance.json).
+
 ## Check GEO arrays and repeated measurements
 
 ```bash
