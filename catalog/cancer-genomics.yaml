@@ -11513,11 +11513,13 @@
     - presentation
     - design
     why: EP-003 molecularly defined baseline comparison with paired blood RNA in GSE302921.
-  agent_access: The paper identifies GSE302922 as the tissue series. All 12 public subject labels occur in
-    GSE302921, but none of the tissue count column names match the GEO titles directly. Use unmatched assay
-    summaries pending a verified crosswalk.
-  caveats: Selected baseline subset balanced by reported response. No positional assignment of expression
-    columns to clinical labels. Preserve a shared evaluation split with GSE302921. Check study reuse terms.
+  agent_access: All 12 tissue count headers match the Library name values in GEO Sample_description exactly
+    and uniquely. None matches a GEO title directly. Join to subject, response and draw fields via https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302922&targ=gsm&form=text&view=brief.
+    All 12 subject labels map to one pre- and one on-treatment EV profile in GSE302921, with concordant response
+    fields.
+  caveats: Selected baseline subset with six PR and six nonPR profiles. Use exact field matches and a shared
+    subject split across assays. Biopsy location and individual liver-metastasis status are not supplied by
+    these GEO characteristics. Do not assign columns by order. Check study reuse terms.
 
 - id: geo-gse302921-mss-braf-crc-evrna
   name: Paired extracellular vesicle RNA in BRAF V600E MSS colorectal cancer (GEO GSE302921)
@@ -11556,12 +11558,14 @@
     - presentation
     - design
     why: EP-003 paired blood marker assessment against the tumor subset in GSE302922.
-  agent_access: The count table has 19,944 gene rows. All 50 expression headers match GEO titles exactly.
-    Pair by subject and draw field, independent of column order. The publication identifies the assay in its
-    Key Resources Table.
-  caveats: Pre- and on-treatment blood in an MSS BRAF V600E trial. A later draw is not proof of progression.
-    EVs have multiple cellular sources. Raw counts precede the article’s CIBERSORTx processing. All 12 tissue
-    labels recur here, so use a shared evaluation split. Check study reuse terms.
+  agent_access: All 50 coding count headers match the GEO titles exactly. Use https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302921&targ=gsm&form=text&view=brief
+    to pair by subject and draw. For the 12 baseline tissues in GSE302922, match tissue count headers to that
+    series’ Sample_description Library name first, then join through subject. All shared response labels agree.
+  caveats: Pre- and on-treatment blood in an MSS BRAF V600E trial. The paper reports 24 radiographically evaluable
+    participants out of 26 treated, while GEO labels 25. Use PR and nonPR as deposited categories. Later draws
+    do not establish progression. The EVs have multiple cellular sources and public counts precede the paper’s
+    CIBERSORTx processing. Keep all 12 cross-assay links within shared evaluation splits. Check study reuse
+    terms.
 
 - id: geo-gse302917-crc-ras-wt-trial-rna
   name: Advanced RAS wild-type colorectal cancer RNA before and after treatment (GEO GSE302917)
@@ -43275,7 +43279,7 @@
   species:
   - human
   description: Protein-coding feature counts compare cellular and extracellular-vesicle RNA in model material.
-  scale: 20 GEO records. Cell-line reference series.
+  scale: 20 profiles from ten colorectal models with one cellular and one EV profile per label.
   modalities:
   - bulk-rna-seq
   - extracellular-vesicles
@@ -43296,27 +43300,30 @@
     - PMID:38451249
     - GEO:GSE255775
     - 10.1158/0008-5472.CAN-23-4070
+    - PMID:3472642
     verified_on: '2026-12-28'
   relevance:
     programs:
     - design
     why: EP-003-HUMAN-MSS-CRC / G31. Matched assay source for the study of blood, tissue and detection influences
       on apparent CRC signatures.
-  agent_access: Check sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255773&targ=gsm&form=text&view=brief
-    and the study SOFT for the complete file list. Direct file and size confirmed by HEAD. Review the header
-    before analysis.
-  caveats: This is a technical reference without treated clinical cases. Part of GSE255775. Do not count the
-    linked arms as separate trials. Check study consent and reuse conditions. Do not infer MSI status from
-    diagnosis.
+  agent_access: Public metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255773&targ=gsm&form=text&view=brief.
+    The checked coding count table has 17,113 features. Determine cellular and vesicle RNA using Sample_description
+    and the line field.
+  caveats: GSE255775 SubSeries with model measurements only. WiDr and HT-29 share origin. Four cellular columns
+    match the first pure replicates of GSE255774 exactly across all 17,113 features. Use common model splits.
+    Check reuse terms.
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE255nnn/GSE255773/suppl/GSE255773_cell_lines_featureCounts_coding.csv.gz
   size_bytes: 617660
+
 - id: geo-gse255774-crc-ev-cell-mixture
   name: Reference mixtures for cancer extracellular-vesicle RNA
   category: cancer-genomics
   species:
   - human
   description: Known cell RNA mixtures were used in a computational evaluation of cell source attribution.
-  scale: 31 GEO records. Mixture study.
+  scale: 31 total-cell RNA profiles. Four tumor lines at four dilution fractions, three pure replicates per
+    tumor line and three pure reference replicates.
   modalities:
   - bulk-rna-seq
   - extracellular-vesicles
@@ -43343,13 +43350,15 @@
     - design
     why: EP-003-HUMAN-MSS-CRC / G31. Matched assay source for the study of blood, tissue and detection influences
       on apparent CRC signatures.
-  agent_access: Check sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255774&targ=gsm&form=text&view=brief
-    and the study SOFT for the complete file list. Direct file and size confirmed by HEAD. Review the header
-    before analysis.
-  caveats: Study calibration materials are not patient samples. Part of GSE255775. Do not count the linked
-    arms as separate trials. Check study consent and reuse conditions. Do not infer MSI status from diagnosis.
+  agent_access: Public metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255774&targ=gsm&form=text&view=brief.
+    The checked coding count table has 17,113 features. The mixture percentages 0.1, 1, 10 and 50 are given
+    in Sample_description. The common reference is CCD 841 CoN.
+  caveats: Total-cell RNA mixtures in GSE255775. These are model calibrations. First pure replicates of all
+    four tumor lines exactly reproduce the cellular columns in GSE255773 across every feature. Shared reference
+    and models limit independence. Check reuse terms.
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE255nnn/GSE255774/suppl/GSE255774_cell_mixture_featureCounts_coding.csv.gz
   size_bytes: 899035
+
 - id: geo-gse256268-crc-ev-tumor
   name: CRC tissue profiles linked to the plasma extracellular-vesicle study
   category: cancer-genomics
@@ -44314,8 +44323,8 @@
   category: cancer-genomics
   species:
   - human
-  description: Human cancer cell line SNP-array study used to examine runs of homozygosity. GEO lists two component
-    platforms and processed files from multiple analysis methods.
+  description: Human cancer cell line SNP-array study used to examine runs of homozygosity. GEO lists two
+    component platforms and processed files from multiple analysis methods.
   scale: 126 GEO records across GPL3718 and GPL3720.
   modalities:
   - snp-array
@@ -44336,6 +44345,8 @@
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - PMID:22347499
+    - PMID:24670534
+    - 10.1371/journal.pone.0092047
     verified_on: '2026-12-28'
   relevance:
     programs:
@@ -44343,9 +44354,12 @@
     why: G31. Supports assessment of lineage overlap and genome-level comparisons in public pharmacology panels.
   agent_access: The first matrix is GPL3718. Resolve GPL3720 separately from https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32264/matrix/.
     Both matrix endpoints passed range checks. Additional processed data appear in the GEO record.
-  caveats: Platform files and repeated models are correlated. Check overlap with the CellMiner Affymetrix data
-    and related NCI-60 studies. Reuse terms require verification.
+  caveats: The deposit includes HT29 records on both chip types. Ruan et al. report removing HT29 due to contamination.
+    Varma et al. Supplementary Table 1 lists HT29 as missing in the Affymetrix analysis. Platform files and
+    repeated models are correlated. Check overlap with the CellMiner Affymetrix data and related NCI-60 studies.
+    Reuse terms require verification.
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32264/matrix/GSE32264-GPL3718_series_matrix.txt.gz
+
 - id: nci60-cellminer-agilent44k-v216
   name: NCI-60 Agilent 44K copy-number arrays (CellMiner 2.16)
   category: cancer-genomics
@@ -44389,8 +44403,8 @@
   category: cancer-genomics
   species:
   - human
-  description: Processed quantitative SNP-array measurements from CellMiner. The processed files use human genome
-    build hg19 and include model annotations.
+  description: Processed quantitative SNP-array measurements from CellMiner. The processed files use human
+    genome build hg19 and include model annotations.
   scale: 499,973 probe rows across 60 cell models.
   modalities:
   - copy-number
@@ -44409,6 +44423,8 @@
     maintainer: US National Cancer Institute, CellMiner
     key_refs:
     - PMID:24670534
+    - PMID:22347499
+    - 10.1371/journal.pone.0031628
     verified_on: '2026-12-28'
   relevance:
     programs:
@@ -44418,10 +44434,14 @@
   agent_access: Download the ZIP from the public CellMiner processed data page. Read the data sheet and footnotes
     separately from the companion model metadata. After the preamble match fields against the header and handle
     the extra empty field at the end of each data row.
-  caveats: Same underlying NCI-60 model panel as other CellMiner modalities and DTP screens. Different assays
-    or stocks do not constitute independent donors. Check assay overlap with GSE32264. Distinguish this normalized
-    table from discrete genotype calls. Confirm data terms before redistribution.
+  caveats: The text and HTML contain numeric data under CO:HT29. Varma et al. Supplementary Table 1 lists
+    HT29 as missing from this platform, and Ruan et al. report excluding HT29 from their Affymetrix analysis.
+    Reconcile exclusions before model-specific use. Same underlying NCI-60 model panel as other CellMiner
+    modalities and DTP screens. Different assays or stocks do not constitute independent donors. Check assay
+    overlap with GSE32264. Distinguish this normalized table from discrete genotype calls. Confirm data terms
+    before redistribution.
   download_url: https://discover.nci.nih.gov/cellminer/download/processeddataset/nci60_DNA__Affy_500K_SNP_CRMAv2.zip
+
 - id: nci60-cellminer-nimblegen385k-v216
   name: NCI-60 Roche NimbleGen 385K copy-number arrays (CellMiner 2.16)
   category: cancer-genomics
@@ -44489,6 +44509,7 @@
     maintainer: US National Cancer Institute, CellMiner
     key_refs:
     - PMID:24670534
+    - 10.1371/journal.pone.0092047
     verified_on: '2026-12-28'
   relevance:
     programs:
@@ -44497,9 +44518,11 @@
       human cell models.
   agent_access: Download the ZIP from the public CellMiner processed data page. Read the data sheet and footnotes
     separately from the companion model metadata.
-  caveats: Same underlying NCI-60 model panel as other CellMiner modalities and DTP screens. Different assays
-    or stocks do not constitute independent donors. This is a derived resource that reuses component arrays.
-    Do not use it as an independent check of those inputs. Confirm data terms before redistribution.
+  caveats: Reconcile platform coverage using Varma et al. Supplementary Table 1. Only Agilent contributed
+    HT29 to the four-platform analysis described in the paper. Same underlying NCI-60 model panel as other
+    CellMiner modalities and DTP screens. Different assays or stocks do not constitute independent donors.
+    This is a derived resource that reuses component arrays. Do not use it as an independent check of those
+    inputs. Confirm data terms before redistribution.
   download_url: https://discover.nci.nih.gov/cellminer/download/processeddataset/nci60_DNA__Combined_aCGH_gene_summary.zip
 
 - id: geo-gse216561-plasma-ev-crc-lung
@@ -47597,3 +47620,883 @@
     before restricting to MSS. HCT116 is an MSI comparator. The four protein-group tables contain 18,955
     occurrences of the malformed string 0.,0001 across 56 measurement columns. Some column labels have no
     RAW match. Do not coerce the token or transfer source labels by position.
+
+- id: geo-gse48568-nci60-agilent-44k
+  name: NCI-60 Agilent DNA copy-number profiles (GSE48568)
+  category: cancer-genomics
+  species:
+  - human
+  description: Replicate array comparative genomic hybridization measurements with normalized sample-to-reference
+    log ratios.
+  scale: 129 GEO array records
+  modalities:
+  - copy-number
+  - array-cgh
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE48568&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE48nnn/GSE48568/matrix/GSE48568_series_matrix.txt.gz
+  size_bytes: 28654430
+  license: unknown
+  access: open
+  accessions:
+  - GSE48568
+  - GPL11068
+  - PRJNA210692
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and the NCI-60 investigators
+    key_refs:
+    - GSE48568
+    - PMID:24670534
+    - 10.1371/journal.pone.0092047
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides a platform-specific comparison for lineage and copy-number quality checks across drug-response
+      panels.
+  agent_access: Read the tab-separated GEO series matrix after gzip decompression. Use the GEO sample title
+    and platform probe identifier. The supplementary directory at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE48nnn/GSE48568/suppl/
+    contains the raw archive.
+  caveats: The paper lists this as the only platform contributing HT29 to the four-array comparison. GEO includes
+    two HT29 and two OVCAR-8 labels. Keep replicate and cell-line names distinct. Overlaps the CellMiner panel.
+    Separate platforms do not establish independent model origins. Verify dataset-specific reuse terms.
+- id: geo-gse30291-nci60-nimblegen-385k
+  name: NCI-60 NimbleGen DNA copy-number profiles (GSE30291)
+  category: cancer-genomics
+  species:
+  - human
+  description: Genome tiling array measurements with normalized log ratios and mapped probe annotations.
+  scale: 71 GEO array records
+  modalities:
+  - copy-number
+  - array-cgh
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30291&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE30nnn/GSE30291/matrix/GSE30291_series_matrix.txt.gz
+  size_bytes: 232957674
+  license: unknown
+  access: open
+  accessions:
+  - GSE30291
+  - GPL13786
+  - PRJNA143597
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and the NCI-60 investigators
+    key_refs:
+    - GSE30291
+    - PMID:24670534
+    - 10.1371/journal.pone.0092047
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides a platform-specific comparison for lineage and copy-number quality checks across drug-response
+      panels.
+  agent_access: Read the tab-separated GEO series matrix after gzip decompression. Use the GEO sample title
+    and platform probe identifier. The supplementary directory at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE30nnn/GSE30291/suppl/
+    contains the raw archive.
+  caveats: The paper lists HT29 as missing. Several models have repeat arrays. Probe coverage differs across
+    the four platforms. Overlaps the CellMiner panel. Separate platforms do not establish independent model
+    origins. Verify dataset-specific reuse terms.
+- id: geo-gse47620-nci60-illumina-1m
+  name: NCI-60 Illumina Human1M copy-number panel (GSE47620)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series supplies mean-centered log probe intensities and a separate non-normalized table.
+    The platform map includes genome-build annotations.
+  scale: 65 GEO array records
+  modalities:
+  - copy-number
+  - snp-array
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE47620&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE47nnn/GSE47620/matrix/GSE47620_series_matrix.txt.gz
+  size_bytes: 549953996
+  license: unknown
+  access: open
+  accessions:
+  - GSE47620
+  - GPL6983
+  - PRJNA206552
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and the NCI-60 investigators
+    key_refs:
+    - GSE47620
+    - PMID:24670534
+    - 10.1371/journal.pone.0092047
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides a platform-specific comparison for lineage and copy-number quality checks across drug-response
+      panels.
+  agent_access: Read the tab-separated GEO series matrix after gzip decompression. Use the GEO sample title
+    and platform probe identifier. The supplementary directory at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE47nnn/GSE47620/suppl/
+    contains the raw archive.
+  caveats: The deposited sample titles include CO:HT29. Varma et al. Supplementary Table 1 explicitly lists
+    HT29 as missing on this platform. Keep the deposited record separate from the published analysis set and
+    reconcile exclusions before model-specific use. The GPL6983 coordinate table primarily uses build 36.
+    Overlaps the CellMiner panel. Separate platforms do not establish independent model origins. Verify dataset-specific
+    reuse terms.
+- id: varma-nci60-copy-summary-2014
+  name: NCI-60 cross-platform coverage and gene-level copy number
+  category: cancer-genomics
+  species:
+  - human
+  description: Tables S1 to S4 describe platforms, exclusions, chromosome-level gains and losses, gene expression
+    correlations and the authors’ candidate gene list.
+  scale: 4 supplementary workbooks on the NCI-60 panel
+  modalities:
+  - copy-number
+  - gene-expression
+  formats:
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3966786.1/PMC3966786.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3966786.1/pone.0092047.s002.xlsx
+  size_bytes: 9786
+  license: CC0-1.0
+  access: open
+  accessions:
+  - PMC3966786
+  provenance:
+    maintainer: Varma et al. via NCBI PubMed Central
+    key_refs:
+    - PMID:24670534
+    - 10.1371/journal.pone.0092047
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Maps platform provenance and model omissions for the NCI-60 response panel.
+  agent_access: The landing URL is the public article XML. The download points to Table S1. In the same directory
+    retrieve pone.0092047.s003.xlsx, pone.0092047.s004.xlsx, pone.0092047.s005.xlsx. The byte count covers
+    Table S1 only. Check individual credit lines for exceptions to the article terms.
+  caveats: Coverage differs by study. Table S1 lists HT29 as missing on three platforms. The GEO platform
+    identifier given for the Affymetrix set differs from the two chip-specific records linked by the GEO series.
+- id: ruan-nci60-roh-summaries-2012
+  name: NCI-60 and HapMap summary tables on runs of homozygosity
+  category: cancer-genomics
+  species:
+  - human
+  description: Tables S1 through S5 cover aggregate genomic regions, gene lists, process annotations and analysis
+    settings for a study of homozygosity in cancer cell lines and a population reference.
+  scale: 5 supplementary workbooks on the NCI-60 panel
+  modalities:
+  - snp-array
+  - genome-annotation
+  formats:
+  - xls
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3276511.1/PMC3276511.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3276511.1/pone.0031628.s005.xls
+  size_bytes: 20480
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC3276511
+  provenance:
+    maintainer: Ruan et al. via NCBI PubMed Central
+    key_refs:
+    - PMID:22347499
+    - 10.1371/journal.pone.0031628
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides the published exclusion history for GSE32264 and aggregate comparison summaries.
+  agent_access: The landing URL is the public article XML. The download points to Table S1. In the same directory
+    retrieve pone.0031628.s006.xls, pone.0031628.s007.xls, pone.0031628.s008.xls, pone.0031628.s009.xls. The
+    byte count covers Table S1 only. Check individual credit lines for exceptions to the article terms.
+  caveats: The paper states that it removed HT29 because of contamination and merged two OVCAR-3 replicates.
+    The GEO sample count therefore differs from the analysis set. Check HapMap and GEO terms separately.
+
+- id: pmc-8194012-crc-braf-biopsy-summary
+  name: Biopsy transcriptional subtypes and outcomes under BRAF, MEK and EGFR blockade in colorectal cancer
+  category: cancer-genomics
+  species:
+  - human
+  description: Two public article tables contain correlations of BRAF-mutant subtype and immune expression
+    and a multivariable progression-free survival analysis. The accompanying text gives biopsy availability
+    and organ frequencies.
+  scale: Dabrafenib, trametinib and panitumumab group with 50 baseline biopsies, including 26 hepatic. Of
+    the 50, 34 also have day 15 biopsies. The other two arms have 30 baseline biopsies.
+  modalities:
+  - bulk-rna-seq
+  - immune-signatures
+  - clinical-outcomes
+  - aggregate-statistics
+  formats:
+  - xml
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8194012.1/PMC8194012.1.xml
+  license: unknown
+  access: open
+  accessions:
+  - PMC8194012
+  provenance:
+    maintainer: Middleton et al. / NLM PubMed Central
+    key_refs:
+    - 10.1158/1078-0432.CCR-19-3579
+    - PMID:32047001
+    - NCT01750918
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. External benchmark for organ sampling and metastatic expression under
+      BRAF-directed therapy.
+  agent_access: Read the two table-wrap elements in the article XML and the Results text. Both tables and
+    cohort counts checked.
+  caveats: Aggregate tables only. Individual clinical data access is separate and subject to independent review.
+    Day 15 is an on-treatment measurement. Confirm study terms and microsatellite eligibility before further
+    reuse.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8194012.1/PMC8194012.1.xml
+  size_bytes: 119933
+- id: pmc-11913580-exonerate-crc-summary
+  name: EXONERATE circulating microRNA prognostic tables in first-line anti-EGFR colorectal cancer trials
+  category: cancer-genomics
+  species:
+  - human
+  description: Public Cox model and decision performance tables for exosomal and cell-free microRNA analyses
+    from the PULSE and POSIBA studies of chemotherapy with EGFR antibodies.
+  scale: 120 pretreatment plasma contributors in the analysis population. Two main article tables.
+  modalities:
+  - exosomal-microrna
+  - plasma-rna
+  - clinical-outcomes
+  - aggregate-statistics
+  formats:
+  - xml
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11913580.1/PMC11913580.1.xml
+  license: unknown
+  access: open
+  accessions:
+  - PMC11913580
+  provenance:
+    maintainer: Xu et al. / NLM PubMed Central
+    key_refs:
+    - 10.1158/1078-0432.CCR-24-1934
+    - PMID:39820673
+    - NCT01288339
+    - NCT01276379
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Prior study of circulating RNA and anti-EGFR benefit, with endpoint and
+      primary-site controls.
+  agent_access: Read the two table-wrap elements in the article XML. Headers, study registrations and the
+    analysis population verified.
+  caveats: Individual study data are explicitly unavailable publicly for privacy or consent reasons. The article
+    describes a separate author request process. These are aggregate prognostic tables, with no patient matrix
+    or MSS-stratified validation. Check rights before reuse.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11913580.1/PMC11913580.1.xml
+  size_bytes: 138255
+- id: pmc-10701920-ev-rna-colorectal-response
+  name: Extracellular vesicle RNA and chemotherapy response in metastatic colorectal cancer
+  category: cancer-genomics
+  species:
+  - human
+  description: The public supplement contains cohort characteristics, training group comparisons by response
+    and observed response rates by extracellular vesicle RNA risk strata under first-line chemotherapy.
+  scale: 190 patients across training, internal validation and external validation groups of 80, 62 and 48.
+    Three tables in one DOCX.
+  modalities:
+  - extracellular-vesicle-rna
+  - treatment-response
+  - aggregate-statistics
+  formats:
+  - xml
+  - docx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10701920.1/PMC10701920.1.xml
+  license: unknown
+  access: open
+  accessions:
+  - PMC10701920
+  provenance:
+    maintainer: Yang et al. / NLM PubMed Central
+    key_refs:
+    - 10.1186/s12943-023-01875-y
+    - PMID:38062470
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Prior aggregate clinical comparison for oxaliplatin-based therapy, with
+      additional irinotecan analyses in the supplement.
+  agent_access: Open the linked supplement as a DOCX. The verified document XML has three tables of 34, 29
+    and 8 rows including header records.
+  caveats: The publication describes signatures for treatment response. No individual expression matrix, raw
+    EV counts or MSS-stratified validation is confirmed. The article has a CC BY 4.0 notice. Check separate
+    reuse terms for the tables.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10701920.1/12943_2023_1875_MOESM1_ESM.docx
+  size_bytes: 4200591
+
+- id: sclc-jin-2022-paired-tissue-wes
+  name: Jin et al. 2022 limited-stage SCLC paired tumor WES and copy-number tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary Table S5 gives paired diagnosis and relapse exome calls with allele fractions and gene-level
+    copy-number ratios. Companion tables describe clinical features and published gene sets.
+  scale: 11 people. The first sheet supplies 2,143 pretreatment and 2,681 relapse entries. The second sheet contains
+    60,602 gene-level annotations.
+  modalities:
+  - wes
+  - clinical
+  - mutation-calls
+  - copy-number
+  formats:
+  - xlsx
+  - docx
+  - json
+  - html
+  landing_url: https://europepmc.org/article/MED/34921019
+  api: https://api.figshare.com/v2/articles/22482504
+  download_url: https://ndownloader.figshare.com/files/39934029
+  size_bytes: 3983335
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1158/1078-0432.22482504.v1
+  - figshare:22482504
+  - doi:10.1158/1078-0432.22482537.v1
+  - doi:10.1158/1078-0432.22482501.v1
+  - doi:10.1158/1078-0432.22482498.v1
+  - doi:10.1158/1078-0432.22482495.v1
+  - doi:10.1158/1078-0432.22482489.v1
+  - doi:10.1158/1078-0432.22482534.v1
+  - doi:10.1158/1078-0432.22482525.v1
+  - doi:10.1158/1078-0432.22482522.v1
+  provenance:
+    maintainer: Jin Y et al. / AACR Figshare
+    key_refs:
+    - PMID:34921019
+    - 10.1158/1078-0432.ccr-21-1943
+    - 10.1158/1078-0432.22482504.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Audit which listed changes persist when requiring the same reporting floor at both
+      timepoints and separating repeated copy-number annotations from independent observations.
+  agent_access: Use the Figshare API and download link for Table S5. Companion item IDs include 22482537 for S1,
+    22482501 for S6, 22482489 for S9 and 22482525 for S13. Use explicit visit labels and participant identifiers
+    within each source table. The corresponding clinical publication is the landing page.
+  caveats: These are processed reports. Unlisted calls have no measured zero. Neighboring genes may repeat a single
+    copy-number estimate. S13 reanalyzes the Wagner 2018 cohort. Keep those samples separate. Other Jin tables cover
+    distinct plasma and proteomics cohorts. License applies to the verified AACR Figshare item. Check other rights
+    separately. Use only aggregate public research summaries and protect source records.
+- id: sclc-jin-2022-paired-plasma-panel
+  name: Jin et al. 2022 limited-stage SCLC paired plasma targeted sequencing
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary Table S11 lists plasma cell-free DNA alterations and reported allele fractions at baseline
+    and relapse with the 1,021-gene panel.
+  scale: Nine additional people described as paired. There are 50 baseline and 80 relapse rows. Seven people have
+    listed calls at both visits, six have single substitutions at both and five have both shared and post-only single
+    substitutions.
+  modalities:
+  - clinical
+  - mutation-calls
+  - ctdna
+  - targeted-sequencing
+  formats:
+  - xlsx
+  - json
+  - html
+  landing_url: https://europepmc.org/article/MED/34921019
+  api: https://api.figshare.com/v2/articles/22482531
+  download_url: https://ndownloader.figshare.com/files/39934053
+  size_bytes: 21043
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1158/1078-0432.22482531.v1
+  - figshare:22482531
+  provenance:
+    maintainer: Jin Y et al. / AACR Figshare
+    key_refs:
+    - PMID:34921019
+    - 10.1158/1078-0432.ccr-21-1943
+    - 10.1158/1078-0432.22482531.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Assess paired plasma signal strength and reporting completeness independently of
+      the tissue cohort.
+  agent_access: Use AACR Figshare Table S11 via the linked metadata or direct workbook. Preserve missing visits
+    separately from measured absence. Read the corresponding publication at the landing page.
+  caveats: Two people have listed alterations only at relapse. The source cannot resolve whether a missing baseline
+    list represents an empty assay or an unavailable result. The plasma cohort and Table S5 tissue patients are
+    distinct groups. License applies to the verified AACR Figshare item. Check other rights separately. Use only
+    aggregate public research summaries and protect source records.
+- id: sclc-jin-2022-proteomics-response-s12
+  name: Jin et al. 2022 extensive-stage SCLC chemotherapy response proteomics
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary Table S12 gives selected differential tumor protein abundance measures in resistant
+    and sensitive human SCLC.
+  scale: 85 listed proteins. Three resistant and three sensitive measurement columns. The article describes 28 resistant
+    and 23 sensitive patients.
+  modalities:
+  - proteomics
+  - clinical
+  - drug-response
+  formats:
+  - xlsx
+  - docx
+  - json
+  - html
+  landing_url: https://europepmc.org/article/MED/34921019
+  api: https://api.figshare.com/v2/articles/22482528
+  download_url: https://ndownloader.figshare.com/files/39934050
+  size_bytes: 28811
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1158/1078-0432.22482528.v1
+  - figshare:22482528
+  provenance:
+    maintainer: Jin Y et al. / AACR Figshare
+    key_refs:
+    - PMID:34921019
+    - 10.1158/1078-0432.ccr-21-1943
+    - 10.1158/1078-0432.22482528.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Assess which response-associated protein measurements are actually available and
+      distinguish group comparisons from within-person changes.
+  agent_access: Use the direct S12 workbook. The Figshare API reports provenance and licence. Figure S6 in the supplementary
+    legend assigns the two column groups. Legend at https://ndownloader.figshare.com/files/39934062 .
+  caveats: Only selected entries are provided. The six measurement columns cannot be treated as 51 distinct patient
+    profiles. This is a comparison across response groups, with no direct paired diagnosis-to-relapse measurements.
+    Separate stage and cohort from S5 and S11. License applies to the verified AACR Figshare item. Check other rights
+    separately. Use only aggregate public research summaries and protect source records.
+- id: sclc-pasello-2025-cats-plasma-tf
+  name: Pasello et al. 2025 CATS serial SCLC plasma tumor fraction and progression calls
+  category: cancer-genomics
+  species:
+  - human
+  description: Published CATS/ML43257 plasma tumor-fraction table at baseline, cycles one and two, and progression.
+    Article Table 3 distinguishes progression-only from previously detectable pathogenic entries by boldface and
+    lists allele fractions.
+  scale: 32 people. Measurements in 32, 32, 31 and 21 people by visit. Of the 21 progression samples, 19 have listed
+    pathogenic calls and eight have entries classified as emerging.
+  modalities:
+  - clinical
+  - ctdna
+  - mutation-calls
+  formats:
+  - pdf
+  - xml
+  - html
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12178010/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40537796+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12178010.1/13046_2025_3434_MOESM1_ESM.pdf
+  size_bytes: 425849
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1186/s13046-025-03434-3
+  - PMC12178010
+  provenance:
+    maintainer: Pasello G et al. / Journal of experimental & clinical cancer research
+    key_refs:
+    - PMID:40537796
+    - 10.1186/s13046-025-03434-3
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Distinguish missing from below-limit measurements when interpreting disappearance
+      of a molecular signal. Compare emerging and retained fractions in the same progression sample.
+  agent_access: Use Supplementary Table 1 in the linked PDF and the formatted article Table 3 in PMCID PMC12178010.
+    The numeral following CATS is padded in the supplement. Protect all underlying clinical records.
+  caveats: The reported 3% limit refers to inferred tumor fraction. It is distinct from the allele fractions in
+    Table 3. A measured zero does not establish eradication. One baseline-positive person has no cycle-two value.
+    Nineteen have measured cycle-two zeros and 20 have a zero at either earlier on-treatment visit. The published
+    progression entries are selected. CC BY applies to the article. Check file-specific and third-party rights.
+    Use only aggregate public research summaries and protect source records.
+- id: sclc-sztankovics-2024-mtor-paired-clinical
+  name: Sztankovics et al. 2024 SCLC primary and brain metastasis mTOR study supplement
+  category: cancer-genomics
+  species:
+  - human
+  description: Published clinicopathological associations with mTOR pathway staining and available clinical characteristics
+    of paired SCLC samples.
+  scale: Article describes 50 primary and 50 brain metastatic tumors plus 14 paired clinical cases. Supplementary
+    Table 2 gives associations. Supplementary Table 3 describes paired sample characteristics.
+  modalities:
+  - ihc
+  - clinical
+  - copy-number
+  formats:
+  - pdf
+  - json
+  - html
+  landing_url: https://europepmc.org/article/MED/39571513
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39571513+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://ars.els-cdn.com/content/image/1-s2.0-S0171933524000852-mmc1.pdf
+  size_bytes: 689496
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1016/j.ejcb.2024.151468
+  provenance:
+    maintainer: Sztankovics D et al. / European journal of cell biology
+    key_refs:
+    - PMID:39571513
+    - 10.1016/j.ejcb.2024.151468
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Evaluate tissue site and temporal confounding when interpreting changes between
+      primary tumors and metastatic biopsies.
+  agent_access: Read the two named supplementary tables in the direct PDF. Verify assay-specific denominators from
+    the publication before use.
+  caveats: Possible participant overlap with PMID 39721126. Separate these sources. Paired clinical metadata alone
+    cannot reconstruct all paired staining results or isolate treatment effects from distinct sampling sites. CC
+    BY applies to the article. Check file-specific and third-party rights. Use only aggregate public research summaries
+    and protect source records.
+- id: sclc-ricordel-2023-ctc-cpc-signature
+  name: Ricordel et al. 2023 CTC-CPC circulating tumor cell signature and matched tumor study
+  category: cancer-genomics
+  species:
+  - human
+  description: Published CD56-positive circulating tumor cell signature and study reports of comparisons with matched
+    tumor tissue and a longitudinal relapse specimen.
+  scale: Supplementary Table S1 has 25 data rows. Four people had tumor and CTC exomes. The article describes a
+    relapse comparison for one person.
+  modalities:
+  - clinical
+  - wes
+  - mutation-calls
+  - circulating-tumor-cells
+  formats:
+  - docx
+  - json
+  - html
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9984363/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36869231+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9984363.1/41598_2023_30536_MOESM7_ESM.docx
+  size_bytes: 16961
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1038/s41598-023-30536-9
+  - PMC9984363
+  provenance:
+    maintainer: Ricordel C et al. / Scientific reports
+    key_refs:
+    - PMID:36869231
+    - 10.1038/s41598-023-30536-9
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Separate circulating cell versus biopsy contrasts from actual matched relapse comparisons
+      and audit how much longitudinal information is available.
+  agent_access: Use Supplementary Table S1 at the direct link for the published signature and article figures for
+    study-level counts. Only use aggregated results.
+  caveats: The signature is selected. The supplied table contains no complete visit-level exome matrix. The single
+    relapse comparison cannot support a population estimate. Ascertainment depends on circulating cell phenotype.
+    CC BY applies to the article. Check file-specific and third-party rights. Use only aggregate public research
+    summaries and protect source records.
+- id: sclc-yang-2025-limited-stage-serial-ctdna
+  name: Yang et al. 2025 serial circulating tumor DNA in limited-stage SCLC
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary figures and panel information for a clinical study of circulating tumor DNA before,
+    during and after chemoradiotherapy and at progression.
+  scale: 490 serial samples from 144 people. The consolidation immunotherapy subgroup included 44 people. The supplement
+    includes a 28-by-5 table of panel information.
+  modalities:
+  - clinical
+  - ctdna
+  - targeted-sequencing
+  formats:
+  - docx
+  - json
+  - html
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12528726/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41093826+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12528726.1/41392_2025_2445_MOESM1_ESM.docx
+  size_bytes: 23749476
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1038/s41392-025-02445-y
+  - PMC12528726
+  provenance:
+    maintainer: Yang Y et al. / Signal transduction and targeted therapy
+    key_refs:
+    - PMID:41093826
+    - 10.1038/s41392-025-02445-y
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Characterize which serial plasma measurements can distinguish molecular persistence,
+      recurrence and incomplete follow-up.
+  agent_access: Read the linked supplementary materials together with the article at PMCID PMC12528726. Retain the
+    study-specific timing of each collection.
+  caveats: Reported figures and panel metadata do not supply a complete longitudinal call matrix. Repeated samples
+    are correlated. Treatment subgroups and sampling availability require separate denominators. CC BY applies to
+    the article. Check file-specific and third-party rights. Use only aggregate public research summaries and protect
+    source records.
+- id: sclc-yu-2023-nac-residual-tumor-wes
+  name: Yu et al. 2023 SCLC residual tumor WES after neoadjuvant chemotherapy
+  category: cancer-genomics
+  species:
+  - human
+  description: Published supplementary clinical comparisons and exome quality and mutation summaries in surgical
+    SCLC specimens after neoadjuvant therapy or from chemotherapy-naive patients.
+  scale: 416 surgical cases in the retrospective study. The selected WES subset included 19 treated and 10 untreated
+    patients with matched tumor and adjacent tissue.
+  modalities:
+  - clinical
+  - wes
+  - mutation-calls
+  formats:
+  - xlsx
+  - json
+  - html
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9883427/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35735600+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9883427.1/CAM4-12-1035-s009.xlsx
+  size_bytes: 11277
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1002/cam4.4950
+  - PMC9883427
+  provenance:
+    maintainer: Yu J et al. / Cancer medicine
+    key_refs:
+    - PMID:35735600
+    - 10.1002/cam4.4950
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Negative control for treating matched normal tissue as evidence of a before-and-after
+      tumor comparison.
+  agent_access: The linked workbook is Table S4. Companion workbooks in the same article use endings s004.xlsx,
+    s010.xlsx, s003.xlsx, s001.xlsx and s008.xlsx for S1, S2, S3, S5 and S6.
+  caveats: Treatment groups contain different people. Matching refers to tumor and adjacent tissue. Sampling after
+    surgery and treatment selection preclude direct inference of acquired changes. CC BY applies to the article.
+    Check file-specific and third-party rights. Use only aggregate public research summaries and protect source
+    records.
+- id: sclc-tang-2026-liver-metastasis-serial-cfdna
+  name: Tang et al. 2026 SCLC with liver metastases serial cell-free DNA supplementary study
+  category: cancer-genomics
+  species:
+  - human
+  description: Trial summary and supplementary plots of circulating DNA dynamics and clonal profiles during treatment
+    in SCLC with liver metastases.
+  scale: 29 participants in the clinical efficacy and safety analysis. Biomarker availability varies by assay and
+    time point.
+  modalities:
+  - clinical
+  - ctdna
+  - dna-methylation
+  formats:
+  - pdf
+  - json
+  - html
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13478802/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42609700+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13478802.1/MCO2-7-e70925-s001.pdf
+  size_bytes: 2423389
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1002/mco2.70925
+  - PMC13478802
+  provenance:
+    maintainer: Tang N et al. / MedComm
+    key_refs:
+    - PMID:42609700
+    - 10.1002/mco2.70925
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Evaluate the competing influence of liver involvement, systemic inflammation and
+      changing sample availability on longitudinal circulating DNA measurements.
+  agent_access: Read Figure S7 in the linked supplementary PDF for plasma timing and reported patterns. Use article
+    PMCID PMC13478802 to check the clinical and assay denominators.
+  caveats: Small single-arm study restricted to people with liver metastases. The supplementary figure cannot substitute
+    for a complete donor-by-visit data table. Inferred leukocyte composition and circulating tumor measures are
+    distinct endpoints. CC BY applies to the article. Check file-specific and third-party rights. Use only aggregate
+    public research summaries and protect source records.
+- id: sclc-herbreteau-2020-ifct-1603-baseline-ctdna
+  name: Herbreteau et al. 2020 IFCT-1603 relapsed SCLC baseline plasma study
+  category: cancer-genomics
+  species:
+  - human
+  description: Clinical study of baseline circulating DNA status in relapsed SCLC. Article tables give published
+    detection and outcome summaries. The supplement describes treatment-arm characteristics.
+  scale: 68 participants, including 46 in the atezolizumab group and 22 in the chemotherapy group.
+  modalities:
+  - clinical
+  - ctdna
+  - targeted-sequencing
+  formats:
+  - pdf
+  - json
+  - html
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7760916/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33261056+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7760916.1/jcm-09-03861-s001.pdf
+  size_bytes: 123299
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.3390/jcm9123861
+  - PMC7760916
+  provenance:
+    maintainer: Herbreteau G et al. / Journal of clinical medicine
+    key_refs:
+    - PMID:33261056
+    - 10.3390/jcm9123861
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Benchmark baseline detection rates and assess which second-line plasma studies can
+      support an acquired molecular-change claim.
+  agent_access: Use the article tables for plasma outcomes and the linked supplementary Table S1 for baseline clinical
+    characteristics by study arm.
+  caveats: Single baseline assessment at second-line treatment initiation. This resource cannot estimate serial
+    molecular change within a person. Treatment arms have small sample counts and only a targeted gene panel is
+    covered. CC BY applies to the article. Check file-specific and third-party rights. Use only aggregate public
+    research summaries and protect source records.
+- id: sclc-morris-2025-ddr-essentiality-tables
+  name: Morris et al. 2025 SCLC DNA damage response gene weights and enrichment summaries
+  category: cancer-genomics
+  species:
+  - human
+  description: Published DNA damage response gene essentiality scaling factors, mutation enrichment statistics for
+    SCLC cell lines and selected dynamic genes by cluster.
+  scale: Supplementary Table 1 includes 132 populated labels and 130 unique labels. Tables 2 and 3 cover 94 by 8
+    and 101 by 14 cells including headers.
+  modalities:
+  - transcriptomics
+  - wes
+  - gene-sets
+  formats:
+  - xlsx
+  - json
+  - html
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11924755/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40114214+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11924755.1/12943_2025_2291_MOESM1_ESM.xlsx
+  size_bytes: 40967
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.1186/s12943-025-02291-0
+  - PMC11924755
+  provenance:
+    maintainer: Morris BB et al. / Molecular cancer
+    key_refs:
+    - PMID:40114214
+    - 10.1186/s12943-025-02291-0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. External gene-set definition for robustness checks of DNA damage response associations.
+      Keep patient and model endpoints separate.
+  agent_access: Use the direct supplementary workbook for Tables 1 to 3. Table 1 contains the scaling factor definition
+    and an example. Look up the source article for sample provenance.
+  caveats: Processed annotations from a study involving several model systems. GSE138474 is an overlapping source
+    for some analyses. This supplementary workbook supplies scoring and summary tables. It cannot support independent
+    biological replication in a new patient cohort. CC BY applies to the article. Check file-specific and third-party
+    rights. Use only aggregate public research summaries and protect source records.
+- id: sclc-liu-2026-serum-metabolomics-progression
+  name: Liu et al. 2026 SCLC serum metabolomics across treatment response groups
+  category: cancer-genomics
+  species:
+  - human
+  description: Published supplemental metabolite associations and pathway enrichment comparing patients with progression
+    against the group classified as having effective treatment.
+  scale: 34 serum samples across 10 controls, 15 in the effective group and nine in the progression group. The supplement
+    lists 154 candidate entries, 73 enrichment rows and 15 entries in the FDR-significant summary.
+  modalities:
+  - clinical
+  - metabolomics
+  - drug-response
+  formats:
+  - docx
+  - json
+  - html
+  - xml
+  landing_url: https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1923438/full
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A43213830+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13881594.1/Table1.docx
+  size_bytes: 49353
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - doi:10.3389/fonc.2026.1923438
+  - PMC13881594
+  provenance:
+    maintainer: Liu Z et al. / Frontiers in oncology
+    key_refs:
+    - PMID:43213830
+    - 10.3389/fonc.2026.1923438
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Check whether a reported progression association represents different patient groups
+      or within-person changes and how many selected metabolite associations survive adjustment.
+  agent_access: Read Tables S2 to S4 of the linked Supplementary Table 1 document for group-level results. S1 contains
+    clinical information and should remain private. The published article explicitly describes a cross-sectional
+    design.
+  caveats: Cross-sectional comparison across small groups. This study cannot establish within-person changes or
+    direction of effect. Liver function, sampling time, treatment exposure and other host variables can explain
+    differences. Nominal and adjusted lists have different sizes. CC BY applies to the article. Check file-specific
+    and third-party rights. Use only aggregate public research summaries and protect source records.

@@ -16183,12 +16183,16 @@
     - design
     why: EP-003-HUMAN-MSS-CRC / G31. Assay control for selective representation of transcripts in vesicles
       relative to whole cells.
-  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121964&targ=gsm&form=text&view=brief.
-    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
-  caveats: Replicate and exposure labels must be segregated by source model. These are model-derived samples
-    without clinical response labels. Check original study and reuse terms before redistribution.
+  agent_access: Public metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121964&targ=gsm&form=text&view=brief.
+    The archive contains nine EV symbol tables with 24,467 rows and 18 whole-cell Ensembl tables with 57,820
+    rows after removing five count-summary records. Map each separately before intersecting. The checked HGNC
+    mapping gave 21,916 symbols in common.
+  caveats: The DLD-1-derived models share lineage. Exposure and replicate labels are separate factors. Unmatched
+    identifiers and row universes create compartment artifacts in direct rank comparisons. No clinical response
+    labels. Check original study and reuse terms.
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE121nnn/GSE121964/suppl/GSE121964_RAW.tar
   size_bytes: 4986880
+
 - id: geo-gse304273-crc-particle-rna
   name: DiFi colorectal model small RNA across extracellular particle fractions
   category: functional-assay
@@ -18954,3 +18958,44 @@
   caveats: The table reports censored concentrations, missing observations and tied inhibition values.
     Preserve assay-specific scales. These observations represent three tumor models and do not provide
     clinical response labels.
+
+- id: geo-gse279376-crc-dld1-ev-linear-circular-rna
+  name: Linear and circular RNA in DLD-1 colorectal cells and extracellular vesicles
+  category: functional-assay
+  species:
+  - human
+  description: Human colorectal model RNA profiles compare whole cells with extracellular vesicles in control
+    and RNase R assay conditions.
+  scale: 12 GEO records. One colorectal line, two fractions and two assay conditions with three records per
+    combination.
+  modalities:
+  - bulk-rna-seq
+  - circular-rna
+  - extracellular-vesicle-rna
+  formats:
+  - soft
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279376&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE279376
+  - PRJNA1172314
+  provenance:
+    maintainer: University of Delaware / NCBI GEO
+    key_refs:
+    - PMID:40620070
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Compartment control for extracellular RNA expression measurements.
+  agent_access: Check sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279376&targ=gsm&form=text&view=brief
+    and the study SOFT for the complete file list. Direct file and size confirmed by HEAD. Review the header
+    before analysis.
+  caveats: Only sample metadata and file availability checked. DLD-1 has related model profiles in GSE121964.
+    Align the RNA feature definitions before comparing. No patient response data. Check study consent and
+    reuse conditions. Do not infer MSI status from diagnosis.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE279nnn/GSE279376/suppl/GSE279376_RAW.tar
+  size_bytes: 81244160
