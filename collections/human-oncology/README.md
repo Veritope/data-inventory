@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 519 reviewed records include 518 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 528 reviewed records include 527 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -58,11 +58,28 @@ The [exact-ID check](conjecture-features.tsv) found no column for the X identifi
 
 See [GTEx file checks](gtex-files.tsv), [feature coverage](gtex-annotations.tsv) and [response hashes](gtex-api-checks.tsv). Check current [GTEx terms](https://www.gtexportal.org/home/aboutAdultGtex) before reuse and cite the [GTEx Consortium](https://doi.org/10.1126/science.aaz1776).
 
+## Which model and tissue measurements can be compared?
+
+The [Broad Institute DepMap 24Q2](https://doi.org/10.25452/figshare.plus.25880521.v1) and [24Q4](https://doi.org/10.25452/figshare.plus.27993248.v1) releases both list 81 SCLC models. [Comparing the identifiers](model-labels.tsv) shows only 76 still carry that label. Five earlier models are now classified as SMARCA4-deficient undifferentiated tumor and five SCLC models were added. The 90 colorectal adenocarcinoma labels remain in 24Q4 alongside six new ones.
+
+| 24Q4 disease label | Models | Default RNA | Absolute copy number | Both and a numeric MSI score |
+|---|---:|---:|---:|---:|
+| SCLC | 81 | 59 | 65 | 47 |
+| Colorectal adenocarcinoma | 96 | 84 | 70 | 65 |
+
+A numeric model MSI score alone cannot establish a clinical MSS diagnosis. Use [assay coverage](model-coverage.tsv) and [column exceptions](model-coding-flags.tsv) before selecting a panel. Across releases, the two RNA matrices agree within 10⁻¹⁰ at every [matched position](model-releases.tsv). In the absolute copy number matrix, 995,653 positions across 448 models differ by more than that amount. For 263 of those models, the default DNA profile ID stays the same. Keep the release with every value.
+
+[Human Protein Atlas](https://www.proteinatlas.org/) v26.0 adds [tissue and cancer staining](hpa-files.tsv) for the same 13,277 gene IDs. The colorectal table has five to twelve scored patients per gene, without MSI status. The lung label covers multiple histologies. The [CPTAC analysis](https://www.proteinatlas.org/humanproteome/cancer/method) uses unpaired comparisons. Its 7,215 colon adenocarcinoma entries reuse PDC000116.
+
+Among 57 SCLC lines in the HPA register, [Cellosaurus IDs](hpa-model-links.tsv) link 55 to DepMap 24Q4. Only 50 retain the same disease group, including 45 with a default RNA profile. Of 63 HPA colorectal lines, 58 match the colorectal group and 57 also have RNA. The current file contains 1,206 lines. The [method description](https://www.proteinatlas.org/humanproteome/cell+line/method) describes a smaller combined collection. Use the file-specific register for this comparison.
+
+Cite the relevant DepMap release, [Human Protein Atlas study](https://doi.org/10.1126/science.1260419), [cancer atlas study](https://doi.org/10.1126/science.aan2507) and the respective [file URLs and publications](hpa-files.tsv). These tables summarize source data and provide new comparisons. See [HPA terms](https://www.proteinatlas.org/about/licence) for third-party exceptions.
+
 ## From Claude Conjectures to data
 
 [Anthropic's announcement](https://www.anthropic.com/conjectures) describes candidate discoveries. The [public catalog](https://conjectures.claude.com/) linked to [Genome Gazing](https://conjectures.claude.com/genome-gazing) at review time. We checked every canonical page, reviewed the titles and descriptions, then [scanned the full text and links](conjecture-screen.tsv) for archive identifiers. Both passes returned the same HTML digest for every page. Numbering is sparse. The [screen](conjectures.tsv) contains 270 pages. Of these, 236 contained at least one candidate identifier in the checked formats. We selected 26 for closer reading. Ten yielded relevant source links. Other pages remain in the screening log without an inference about their validity.
 
-The [90 links](conjecture-sources.tsv) cover 83 distinct catalog IDs. There are 69 direct identifier links, seven references to named resources and 14 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
+The [94 links](conjecture-sources.tsv) cover 87 distinct catalog IDs. There are 69 direct identifier links, seven references to named resources and 18 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
 
 | Page | Why the source is useful | Limit on inference |
 |---|---|---|

@@ -337,6 +337,119 @@ class HumanOncology(unittest.TestCase):
         self.assertEqual({r["requested_id"] for r in coverage},
                          {"ENSG00000158411","ENSG00000292360","ENSG00000289007"})
 
+    def test_model_releases(self):
+        files = rows("model-files")
+        metadata = {r["file_id"]: r for r in files}
+        self.assertEqual(len(files), len(metadata))
+        self.assertEqual(len(files), 23)
+        self.assertEqual(sum(int(r["bytes"]) for r in files), 3313919722)
+        sizes = Counter()
+        for r in files:
+            record = INDEX[r["catalog_id"]]
+            self.assertEqual(r["license"], "CC BY 4.0")
+            self.assertEqual(record["license"], r["license"])
+            self.assertIn(r["doi"], record["provenance"]["key_refs"])
+            self.assertIn("Figshare file:" + r["file_id"], record["accessions"])
+            self.assertRegex(r["provider_md5"], r"^[a-f0-9]{32}$")
+            self.assertEqual(r["url"], "https://ndownloader.figshare.com/files/" + r["file_id"])
+            sizes[r["catalog_id"]] += int(r["bytes"])
+        self.assertEqual(sizes, {k: INDEX[k]["size_bytes"] for k in sizes})
+        coverage = {(r["release"], r["cohort"]): r for r in rows("model-coverage")}
+        self.assertEqual(len(coverage), 6)
+        matrices = rows("model-matrices")
+        self.assertEqual(len(matrices), 6)
+        self.assertEqual(sum(int(r["total_positions"]) for r in matrices), 329222216)
+        for r in matrices:
+            src = metadata[r["file_id"]]
+            for field in ("catalog_id", "object_name", "release"):
+                self.assertEqual(src[field], r[field])
+            self.assertEqual(int(r["total_positions"]), int(r["matrix_rows"]) * int(r["features"]))
+            self.assertEqual(r["missing_positions"], "0")
+            metric = "absolute_cn_models" if r["matrix"] == "absolute_cn" else "rna_models"
+            for co in ("SCLC", "CRC"):
+                self.assertEqual(coverage[r["release"], co][metric], r[co.lower() + "_models"])
+        labels = rows("model-labels")
+        self.assertEqual(len(labels), 182)
+        self.assertEqual(len({r["model_id"] for r in labels}), len(labels))
+        for q in ("24Q2", "24Q4"):
+            for co in ("SCLC", "CRC"):
+                n = sum(r["cohort_" + q.lower()] == co for r in labels)
+                self.assertEqual(n, int(coverage[q, co]["model_count"]))
+        for r in rows("model-releases") + rows("model-coding"):
+            n = int(r["shared_rows"]) * int(r["matched_columns"])
+            self.assertEqual(n, int(r["compared_positions"]))
+            self.assertLessEqual(int(r["positions_above_tolerance"]), n - int(r["exact_positions"]))
+        releases = {r["matrix"]: r for r in rows("model-releases")}
+        self.assertEqual(int(releases["absolute_cn"]["positions_above_tolerance"]), 995653)
+        self.assertEqual(int(releases["absolute_cn"]["rows_above_tolerance"]), 448)
+        for name in ("all_rna", "coding_rna"):
+            self.assertLess(float(releases[name]["max_absolute_difference"]), 1e-10)
+        for r in rows("model-coding"):
+            flags = [f for f in rows("model-coding-flags") if f["release"] == r["release"]]
+            self.assertEqual(Counter(f["issue"] for f in flags),
+                             {"nonunique_entrez": 34, "no_unique_match": 35, "values_differ": 6})
+            self.assertEqual(sum(int(f["positions_above_tolerance"] or 0) for f in flags),
+                             int(r["positions_above_tolerance"]))
+            self.assertEqual(int(r["coding_columns"]), int(r["matched_columns"]) + 69)
+
+    def test_hpa_tables_and_models(self):
+        files = rows("hpa-files")
+        primary = [r for r in files if r["file_scope"] == "HPA primary table"]
+        self.assertEqual(len(files), 27)
+        self.assertEqual(len({r["object_name"] for r in files}), len(files))
+        self.assertEqual(len(primary), 17)
+        for data, size, n in [(files, 30393313, 4266622), (primary, 18879681, 2870638)]:
+            self.assertEqual(sum(int(r["bytes"]) for r in data), size)
+            self.assertEqual(sum(int(r["rows_after_header"]) for r in data), n)
+        for r in files:
+            self.assertEqual(r["width_errors"], "0")
+            self.assertEqual(r["release"], "26.0")
+            self.assertEqual(r["url"], "https://www.proteinatlas.org/download/tsv/" + r["object_name"])
+            info = INDEX[r["catalog_id"]]
+            if r["role"] == "primary":
+                if r["catalog_id"] == "hpa-v26-tissue-rna":
+                    self.assertIn(r["url"], info["agent_access"])
+                else:
+                    self.assertEqual(info["download_url"], r["url"])
+            if r not in primary:
+                self.assertIsNone(info["commercial_use"])
+        labels = {r["model_id"]: r for r in rows("model-labels")}
+        cross = rows("hpa-model-links")
+        keys = {(r["cellosaurus_id"], r["release"]) for r in cross}
+        self.assertEqual(len(keys), len(cross))
+        self.assertEqual(len(keys), 240)
+        self.assertEqual({k for k, q in keys if q == "24Q2"}, {k for k, q in keys if q == "24Q4"})
+        changed = set()
+        for r in cross:
+            if r["status"] == "no_id_match":
+                self.assertFalse(r["model_id"] or r["depmap_cohort"] or r["has_rna"])
+                continue
+            self.assertEqual(r["depmap_cohort"], labels[r["model_id"]]["cohort_" + r["release"].lower()])
+            self.assertEqual(r["status"] == "same_cohort", r["depmap_cohort"] == r["hpa_cohort"])
+            if r["status"] == "different_label":
+                self.assertEqual(r["release"], "24Q4")
+                changed.add(r["model_id"])
+        self.assertEqual(changed, {i for i, r in labels.items() if r["status"] == "changed_cohort"})
+        self.assertEqual(len(changed), 5)
+
+    def test_gwas_coordinate_ranges(self):
+        src = {r["accession"]: r for r in rows("gwas-checks")}
+        scans = rows("gwas-coordinates")
+        self.assertEqual(len(scans), len(src))
+        self.assertEqual(set(src), {r["accession"] for r in scans})
+        self.assertEqual(sum(int(r["start_decreases"]) > 0 for r in scans), 10)
+        self.assertEqual(sum(int(r["start_decreases"]) for r in scans), 3686828)
+        self.assertEqual(sum(r["statistic"] == "neg_log_10_p_value" for r in scans), 2)
+        for r in scans:
+            source = src[r["accession"]]
+            for field in ("catalog_id", "assembly", "rows_after_header"):
+                self.assertEqual(r[field], source[field])
+            self.assertEqual(r["coordinate_rows"], r["rows_after_header"])
+            self.assertLessEqual(int(r["chromosome_labels"]), int(r["contiguous_blocks"]))
+            for field in ("width_errors", "unparsed_coordinates", "reversed_intervals",
+                          "nonpositive_start", "missing_statistic", "unparsed_or_out_of_bounds"):
+                self.assertEqual(r[field], "0")
+
     def test_gwas_complete_files(self):
         source = {r["accession"]:r for r in rows("gwas-review") if r["terms"]=="cc0"}
         receipts = rows("gwas-checks")
