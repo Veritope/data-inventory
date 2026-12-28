@@ -24332,3 +24332,93 @@
   agent_access: Read the published supplement directly from the NCBI public archive.
   caveats: Pad numeric suffixes to eight digits before array matching. This estimator does not measure every
     nonmalignant component. Supplement reuse terms unverified.
+- id: clingen-curated-dosage
+  name: ClinGen dosage sensitivity curations
+  category: reference
+  species:
+  - human
+  description: Public human expert curation export. Includes haploinsufficiency and triplosensitivity classifications,
+    report links and dates.
+  scale: 1,729 data rows on 2026-12-28
+  size_bytes: 329357
+  modalities:
+  - clinical-annotation
+  - gene-curation
+  formats:
+  - csv
+  landing_url: https://search.clinicalgenome.org/kb/gene-dosage
+  download_url: https://search.clinicalgenome.org/kb/gene-dosage/download
+  license: CC0 1.0
+  license_url: https://clinicalgenome.org/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: Clinical Genome Resource (ClinGen)
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Provides gene and dosage context to audit somatic and inherited interpretations separately.
+  agent_access: Download the CSV. Read the header on line 5 and skip the separator line immediately below
+    it.
+  caveats: Inherited disease evidence alone cannot establish a tumor phenotype. Credit ClinGen with access
+    date and check the linked reports.
+- id: clingen-curated-validity
+  name: ClinGen gene–disease validity curations
+  category: reference
+  species:
+  - human
+  description: Public human expert curation export. Includes phenotype identifiers, inheritance and classification
+    dates.
+  scale: 3,771 data rows on 2026-12-28
+  size_bytes: 1151724
+  modalities:
+  - clinical-annotation
+  - gene-curation
+  formats:
+  - csv
+  landing_url: https://search.clinicalgenome.org/kb/gene-validity
+  download_url: https://search.clinicalgenome.org/kb/gene-validity/download
+  license: CC0 1.0
+  license_url: https://clinicalgenome.org/about/terms-of-use/
+  access: open
+  provenance:
+    maintainer: Clinical Genome Resource (ClinGen)
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Provides gene and dosage context to audit somatic and inherited interpretations separately.
+  agent_access: Download the CSV. Read the header on line 5 and skip the separator line immediately below
+    it.
+  caveats: Inherited disease evidence alone cannot establish a tumor phenotype. Credit ClinGen with access
+    date and check the linked reports.
+- id: clinvar-gene-specific-summary
+  name: NCBI ClinVar gene-specific summary
+  category: reference
+  species:
+  - human
+  description: Summary by gene symbol and NCBI Gene identifier. Counts include submissions, alleles and classifications
+    with conflicts.
+  scale: 93,021 table rows in the 2026-12-20 file
+  size_bytes: 3501975
+  modalities:
+  - clinical-annotation
+  - variant-interpretation
+  formats:
+  - tsv
+  landing_url: https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/
+  download_url: https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/gene_specific_summary.txt
+  license: unknown
+  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  access: open
+  provenance:
+    maintainer: NCBI ClinVar
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: Shows reporting coverage and conflicts for auditing curated claims.
+  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers
+    before joining tables.
+  caveats: Submissions and alleles are different counting units. The summary mixes contexts and cannot establish
+    prevalence. Review the NCBI disclaimer and third-party rights.
