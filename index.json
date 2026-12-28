@@ -46081,6 +46081,63 @@
     "commercial_use": null
   },
   {
+    "id": "eqtl-catalogue-r8-human-qtl-fine-mapping",
+    "name": "eQTL Catalogue release 8 human expression and splicing association summaries",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Uniformly processed molecular trait association results across tissues, immune cells and other human cell types. The manifest links study, sample group, assay, quantification method, sample size and publication. Parquet products include permuted associations and SuSiE fine-mapping credible sets. The verified LeafCutter examples cover GTEx v10 aorta and GENCORD fibroblasts.",
+    "scale": "1,210 dataset identifiers in 59 study identifiers, including 145 LeafCutter datasets. QTD000135 contains 101,741 credible-set rows and 45,265 permutation rows from 472 GTEx v10 aorta samples.",
+    "modalities": [
+      "sqtl",
+      "eqtl",
+      "fine-mapping",
+      "summary-statistics"
+    ],
+    "formats": [
+      "parquet",
+      "tsv"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/eqtl/Data_access/",
+    "download_url": "https://raw.githubusercontent.com/eQTL-Catalogue/eQTL-Catalogue-resources/master/data_tables/dataset_metadata_r8.tsv",
+    "api": "https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/susie/QTS000015/QTD000135/QTD000135.credible_sets.parquet",
+    "license": "CC BY 4.0",
+    "access": "open",
+    "accessions": [
+      "eQTL-Catalogue-r8",
+      "QTS000015",
+      "QTD000135",
+      "QTS000012",
+      "QTD000104"
+    ],
+    "provenance": {
+      "maintainer": "eQTL Catalogue consortium at EMBL-EBI and University of Tartu",
+      "key_refs": [
+        "10.1038/s41588-021-00924-w",
+        "PMID:32913098",
+        "PMID:23755361"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Assess G28 splice alternatives against normal human regulatory variation. Compare exact exon boundaries across quantification methods and inspect signals at sites that also overlap proposed peptide sequences."
+    },
+    "agent_access": "Verified 2026-12-28. Read dataset_metadata_r8.tsv, then use study_id and dataset_id in the linked Parquet path. For permutation summaries change susie to sumstats and credible_sets to permuted. The cc.parquet nominal files cover traits having credible sets. Use the data access guide for release-specific columns.",
+    "caveats": "GTEx versions and multiple methods share donors. Count each underlying cohort once. A credible set is conditional on the association model. Its absence is inconclusive. The same variant can appear under more than one rsID. Attribute the original studies and the Catalogue and identify modifications.",
+    "license_url": "https://www.ebi.ac.uk/eqtl/License/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/susie/QTS000015/QTD000135/QTD000135.credible_sets.parquet",
+    "commercial_use": true
+  },
+  {
     "id": "eye-peripheral-retina-rcs-gse99248",
     "name": "Peripheral retina and RPE, choroid and sclera in AMD and controls (GSE99248)",
     "category": "healthy-baseline",
@@ -46914,7 +46971,7 @@
       "human"
     ],
     "description": "Public GTEx Portal v2 association results for a versioned GENCODE gene. Single-tissue records provide the variant, tissue, P value and normalized effect. Splicing records include a junction phenotype and cluster identifier. This is the aggregate API product within the existing GTEx resource.",
-    "scale": "Verification panel of 10 genes with 18,457 splicing association rows across 47 tissue labels and 10,393 expression rows across 41 labels. The attached example is GGT5.",
+    "scale": "The 10-gene panel returned 18,457 splicing rows across 47 tissue labels, including 1,625 exact duplicates. It contained 16,832 distinct splicing rows and 10,393 distinct expression rows across 41 expression tissue labels. The example is GGT5.",
     "modalities": [
       "sqtl",
       "eqtl",
@@ -46946,7 +47003,7 @@
       ],
       "why": "Check whether G28 splice events match reported donor-associated variability and separate splice effects from gene-level changes. The worked example concerns the precise GGT5 cassette skip."
     },
-    "agent_access": "Checked 2026-12-28. Use singleTissueSqtl or singleTissueEqtl with datasetId=gtex_v8 and the GENCODE v26 gene ID including its version. Replace the example gene and follow paging_info. Match both phenotype endpoints to exon boundaries before joining to inclusive intron coordinates.",
+    "agent_access": "Checked 2026-12-28. Use singleTissueSqtl or singleTissueEqtl with datasetId=gtex_v8 and the GENCODE v26 gene ID including its version. Replace the example gene and follow paging_info. Match both phenotype endpoints to exon boundaries before joining to inclusive intron coordinates. Remove identical response objects before counting. Preserve distinct variant, phenotype and tissue combinations.",
     "caveats": "These are selected associations in the same GTEx cohort, with correlated variants and tissues. A missing row is inconclusive. No individual-level genotype access is included. Check GTEx terms before reuse.",
     "agent_automatable": true,
     "open_access": true,
@@ -58328,6 +58385,56 @@
     "commercial_use": true
   },
   {
+    "id": "ensembl-1000-genomes-human-ld-rest",
+    "name": "Ensembl linkage disequilibrium for 1000 Genomes Phase 3 populations",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Public pairwise linkage disequilibrium by variant and reference population. Responses contain the variant pair, population name, r-squared and D prime. This human service complements Ensembl VEP and the variation endpoint.",
+    "scale": "At rs9836385, five checked 300 kb window queries with r-squared threshold 0.1 returned 79 to 216 partner records per population.",
+    "modalities": [
+      "linkage-disequilibrium",
+      "population-genetics"
+    ],
+    "formats": [
+      "api",
+      "json"
+    ],
+    "landing_url": "https://rest.ensembl.org/documentation/info/ld_id_get",
+    "download_url": "https://rest.ensembl.org/ld/human/rs9836385/1000GENOMES:phase_3:AFR?window_size=300;r2=0.1;content-type=application/json",
+    "api": "https://rest.ensembl.org/ld/human/rs9836385/1000GENOMES:phase_3:EUR?window_size=300;r2=0.1;content-type=application/json",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "1000GENOMES:phase_3",
+      "rs9836385"
+    ],
+    "provenance": {
+      "maintainer": "Ensembl at EMBL-EBI and the 1000 Genomes Project",
+      "key_refs": [
+        "PMID:26432245",
+        "rs9836385"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Check whether apparently separate G28 splice associations could represent correlated variation. A worked example links the COL8A1 peptide region with a nearby upstream variant."
+    },
+    "agent_access": "Checked 2026-12-28 in AFR, AMR, EAS, EUR and SAS. Substitute the population label and rsID in the REST request. Save parameters, population and retrieval date. The example returns filtered pairs.",
+    "caveats": "Population summaries are not study-specific genotypes. Missing pairs can reflect filtering, coverage or allele frequency. Do not count populations or overlapping GTEx tissues as independent tests. Verify underlying reference and redistribution terms.",
+    "license_url": "https://www.ensembl.org/info/about/legal/index.html",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://rest.ensembl.org/ld/human/rs9836385/1000GENOMES:phase_3:EUR?window_size=300;r2=0.1;content-type=application/json",
+    "commercial_use": null
+  },
+  {
     "id": "ensembl-stable-id-archive-human",
     "name": "Ensembl stable ID archive for historical human transcripts and proteins",
     "category": "reference",
@@ -62327,6 +62434,56 @@
       0
     ],
     "ingest_endpoint": "https://imputationserver.sph.umich.edu/",
+    "commercial_use": null
+  },
+  {
+    "id": "ncbi-dbsnp-refsnp-variation-json",
+    "name": "NCBI dbSNP RefSNP records through the Variation API",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "NCBI variant identifier records with assembly placements, reference and alternate alleles in SPDI notation, linked annotations, update build, merges and submitted allele frequencies where present. The live RefSNP object complements frozen UCSC tracks.",
+    "scale": "One record per numeric identifier. The rs9836385 example was last updated in build 157 and has two placement objects.",
+    "modalities": [
+      "variant-annotation",
+      "allele-frequency"
+    ],
+    "formats": [
+      "api",
+      "json"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/snp/",
+    "download_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/9836385",
+    "api": "https://api.ncbi.nlm.nih.gov/variation/v0/",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "dbSNP",
+      "rs9836385"
+    ],
+    "provenance": {
+      "maintainer": "NCBI dbSNP",
+      "key_refs": [
+        "rs9836385",
+        "dbSNP"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Audit GRCh38 locus and allele definitions for G28 peptide and junction comparisons, including sites annotated within an untranslated region."
+    },
+    "agent_access": "Checked 2026-12-28. Use the linked /variation/v0/refsnp/ endpoint with the numeric ID. Record refsnp_id and last_update_build_id. Verify assembly, accession version and allele strand, then convert zero-based interbase SPDI coordinates before comparing to one-based intervals.",
+    "caveats": "An identifier can be merged or withdrawn. Repeated frequency submissions and mirrored resources overlap. This record does not establish genotype, effect or causality. Check NCBI and submitter terms for downstream reuse.",
+    "license_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://api.ncbi.nlm.nih.gov/variation/v0/",
     "commercial_use": null
   },
   {

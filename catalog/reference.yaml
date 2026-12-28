@@ -10330,3 +10330,85 @@
     each file’s allele and effect conventions.
   caveats: The provider links EMBL-EBI terms. Verify reuse rights separately. A blood metabolite association
     cannot establish an enzyme mechanism.
+- id: ensembl-1000-genomes-human-ld-rest
+  name: Ensembl linkage disequilibrium for 1000 Genomes Phase 3 populations
+  category: reference
+  species:
+  - human
+  description: Public pairwise linkage disequilibrium by variant and reference population. Responses contain
+    the variant pair, population name, r-squared and D prime. This human service complements Ensembl VEP
+    and the variation endpoint.
+  scale: At rs9836385, five checked 300 kb window queries with r-squared threshold 0.1 returned 79 to
+    216 partner records per population.
+  modalities:
+  - linkage-disequilibrium
+  - population-genetics
+  formats:
+  - api
+  - json
+  landing_url: https://rest.ensembl.org/documentation/info/ld_id_get
+  download_url: https://rest.ensembl.org/ld/human/rs9836385/1000GENOMES:phase_3:AFR?window_size=300;r2=0.1;content-type=application/json
+  api: https://rest.ensembl.org/ld/human/rs9836385/1000GENOMES:phase_3:EUR?window_size=300;r2=0.1;content-type=application/json
+  license: unknown
+  access: open
+  accessions:
+  - 1000GENOMES:phase_3
+  - rs9836385
+  provenance:
+    maintainer: Ensembl at EMBL-EBI and the 1000 Genomes Project
+    key_refs:
+    - PMID:26432245
+    - rs9836385
+  relevance:
+    programs:
+    - presentation
+    why: Check whether apparently separate G28 splice associations could represent correlated variation.
+      A worked example links the COL8A1 peptide region with a nearby upstream variant.
+  agent_access: Checked 2026-12-28 in AFR, AMR, EAS, EUR and SAS. Substitute the population label and
+    rsID in the REST request. Save parameters, population and retrieval date. The example returns filtered
+    pairs.
+  caveats: Population summaries are not study-specific genotypes. Missing pairs can reflect filtering,
+    coverage or allele frequency. Do not count populations or overlapping GTEx tissues as independent
+    tests. Verify underlying reference and redistribution terms.
+  license_url: https://www.ensembl.org/info/about/legal/index.html
+- id: ncbi-dbsnp-refsnp-variation-json
+  name: NCBI dbSNP RefSNP records through the Variation API
+  category: reference
+  species:
+  - human
+  description: NCBI variant identifier records with assembly placements, reference and alternate alleles
+    in SPDI notation, linked annotations, update build, merges and submitted allele frequencies where
+    present. The live RefSNP object complements frozen UCSC tracks.
+  scale: One record per numeric identifier. The rs9836385 example was last updated in build 157 and has
+    two placement objects.
+  modalities:
+  - variant-annotation
+  - allele-frequency
+  formats:
+  - api
+  - json
+  landing_url: https://www.ncbi.nlm.nih.gov/snp/
+  download_url: https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/9836385
+  api: https://api.ncbi.nlm.nih.gov/variation/v0/
+  license: unknown
+  access: open
+  accessions:
+  - dbSNP
+  - rs9836385
+  provenance:
+    maintainer: NCBI dbSNP
+    key_refs:
+    - rs9836385
+    - dbSNP
+  relevance:
+    programs:
+    - presentation
+    why: Audit GRCh38 locus and allele definitions for G28 peptide and junction comparisons, including
+      sites annotated within an untranslated region.
+  agent_access: Checked 2026-12-28. Use the linked /variation/v0/refsnp/ endpoint with the numeric ID.
+    Record refsnp_id and last_update_build_id. Verify assembly, accession version and allele strand, then
+    convert zero-based interbase SPDI coordinates before comparing to one-based intervals.
+  caveats: An identifier can be merged or withdrawn. Repeated frequency submissions and mirrored resources
+    overlap. This record does not establish genotype, effect or causality. Check NCBI and submitter terms
+    for downstream reuse.
+  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
