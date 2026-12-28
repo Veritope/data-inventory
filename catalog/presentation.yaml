@@ -1004,13 +1004,17 @@
   - human
   description: HLA-I peptides from transformed B-lymphoblastoid cell lines derived from 18 donors, with paired
     RNA sequencing. The study relates expressed genomic regions to HLA presentation.
-  scale: 25,270 MAPs; 18 individuals; 27 HLA-A/B allotypes
+  scale: 25,270 MAPs; 18 individuals; 27 HLA-A/B allotypes. PRIDE lists 192 RAW, 192 MGF, 98 mzIdentML and
+    one SDRF file (117,409,608,680 bytes in total, excluding RNA).
   modalities:
   - mhc-ligand-elution
   - transcriptomics
   formats:
   - raw-ms
   - rna-seq (fastq)
+  - mgf
+  - mzid
+  - tsv
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD004023
   download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/12/PXD004023/
   license: EBI terms of use
@@ -1021,17 +1025,19 @@
     key_refs:
     - 10.1172/JCI88590
     - PMID:27841757
+    verified_on: '2026-12-28'
   last_updated: '2016'
   relevance:
     programs:
     - presentation
-    why: The paired peptidome and transcriptome support studies of HLA presentation. The source data also
-      allow immune-cell provenance checks for G28.
+    why: The paired peptidome and transcriptome support studies of HLA presentation. The source data also allow
+      immune-cell provenance checks for G28.
   agent_access: Use the public PRIDE project endpoint and December 2016 archive for spectra. See PRJNA286122
     for the RNA study and IEDB reference 1000704 for the peptide list.
   caveats: Count transformed B-cell lines by donor. A PBMC source label can refer to the cells used to derive
     the line. The article reports 25,270 nonredundant peptides while the PRIDE description lists 25,172. The
-    PRIDE API lists EBI terms of use. Check terms for RNA and peptide exports separately.
+    PRIDE API lists EBI terms of use. Check terms for RNA and peptide exports separately. PXD014754 reuses
+    spectra from this archive. Deduplicate at the raw-file and spectrum level before counting independent observations.
   api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD004023
   accessions:
   - PXD004023
@@ -5348,3 +5354,46 @@
     PXD008572 share a biological background and publication.
   caveats: The authors of PXD014754 cite this accession as a source. Reprocessed matches are dependent observations.
     Check older EBI and contributor terms before redistribution.
+
+- id: mei-deamidation-hla-srm-pass01473
+  name: Mei human deamidated HLA peptide SRM measurements (PASS01473)
+  category: presentation
+  species:
+  - human
+  description: PeptideAtlas lists targeted SRM measurements on human HLA peptides for the study of deamidation.
+    The companion article cites this accession for the MRM measurements and a separate PRIDE project for the
+    wider ligand reanalysis.
+  scale: Four replicate folders, a transition-list spreadsheet and a description file listed at the top level
+  modalities:
+  - immunopeptidomics
+  - mhc-ligand-elution
+  formats:
+  - xlsx
+  - txt
+  landing_url: https://www.peptideatlas.org/PASS/PASS01473
+  license: CC-BY-NC-4.0
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/deed.en
+  access: open
+  accessions:
+  - PASS01473
+  provenance:
+    maintainer: PeptideAtlas PASS, Institute for Systems Biology
+    key_refs:
+    - 10.1074/mcp.RA119.001846
+    - PMID:32357974
+    verified_on: '2026-12-28'
+  last_updated: '2020'
+  relevance:
+    programs:
+    - presentation
+    - comparative
+    why: This companion archive separates targeted deamidation measurements from the broader set of peptide
+      modifications reported in the PRIDE reanalysis.
+  agent_access: Index and license check only pending permission for commercial reuse. Open the PASS record
+    and inspect the experiment description and transition sheet. Check the four replicate directories against
+    the study methods. The page lists human material, an SRM assay and a SCIEX 6500+ instrument.
+  caveats: The page lists the publication as unpublished and its mass modification field says none. The companion
+    paper cites the identifier explicitly. No SRSF2 or phosphosite validation is implied. The four directories
+    alone do not establish independent biological replicates. The license is the PeptideAtlas site notice for
+    data products. Confirm terms for original submissions and any commercial use with the repository before
+    reuse.

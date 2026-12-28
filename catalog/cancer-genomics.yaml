@@ -52546,3 +52546,43 @@
   caveats: A different cancer type. Check sample structure and treatment context before using it as a comparator.
     The cited study is a secondary analysis. Review source terms and applicable human sequencing data restrictions
     before further use.
+
+- id: hpa-v26-cell-line-rna-matrix
+  name: Human Protein Atlas cell-line transcript expression matrix
+  category: cancer-genomics
+  species:
+  - human
+  description: The version 26.0 download page links per-gene RNA measurements for each cell line with TPM,
+    pTPM and nTPM. This is the expression matrix associated with the separate model roster and disease summaries.
+  scale: 24,315,372 transcript abundance records across 1,206 cell-line names
+  size_bytes: 205861141
+  modalities:
+  - cell-lines
+  - bulk-rna-seq
+  formats:
+  - zip
+  - tsv
+  landing_url: https://www.proteinatlas.org/humanproteome/cell+line/data#cell_lines
+  download_url: https://www.proteinatlas.org/download/tsv/rna_celline.tsv.zip
+  accessions:
+  - HPA v26.0:rna_celline.tsv.zip
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - PMID:37669926
+    - 10.1038/s41467-023-41132-w
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    why: Compare expression context across normal references, CRC models, SCLC models and kidney models while
+      retaining lineage identity.
+  agent_access: The download is spelled rna_celline.tsv.zip. Stream rna_celline.tsv, then match Cell line to
+    rna_cell_lines.tsv in hpa-v26-cell-line-reference. SHA256 of the downloaded ZIP was e5b11779308c2720cfe89d9cb19932ad4c0c3fea0fa37e8c61a14d501995852a.
+    Cite the Human Protein Atlas and verify its current license.
+  caveats: The HPA roster in hpa-v26-cell-line-reference and this model abundance matrix are separate files.
+    The data file can predate the portal version. Cell-line RNA is not phosphorylation, site accessibility,
+    cell-surface protein or a patient diagnosis. Models overlap other cell-line datasets.
