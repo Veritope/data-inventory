@@ -11386,3 +11386,44 @@
   caveats: A two-model experiment without a patient comparator or a lung adenocarcinoma or squamous control.
     The two DMSO groups per line differ in annotated state. No transfer of protein or PTM measurements can
     be inferred. No separate data license identified.
+- id: crc-cell-lines-roumeliotis-2017-pxd005235
+  name: Protein and phosphopeptide abundance in 50 colorectal cancer models (Roumeliotis et al. 2017)
+  category: functional-assay
+  species:
+  - human
+  description: Open article supplements reporting scaled protein abundance and phosphopeptide measurements in human
+    colorectal cancer cell lines, including SW1463. Matched public PRIDE study PXD005235 contains the original proteomics
+    acquisition records.
+  scale: 50 human colorectal cancer lines
+  modalities:
+  - proteomics
+  - phosphoproteomics
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5583477/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5583477.1/mmc2.xlsx
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005235
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC5583477
+  - PXD005235
+  provenance:
+    maintainer: Roumeliotis et al. via PubMed Central and PRIDE
+    key_refs:
+    - 10.1016/j.celrep.2017.08.010
+    - PMID:28854368
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: In EP-003-HUMAN-MSS-CRC G28, verify whether a colorectal model with public mutant DNA and RNA measurements
+      also has measurable parent protein. SW1463 has a reported SOX9 value.
+  agent_access: Retrieve the article tables directly from PMC open data. mmc2.xlsx has the protein header on row
+    2. Replace the filename with mmc3.xlsx for phosphopeptides, header on row 1. Cross-check accessions with cell
+    line names and preserve missing values.
+  caveats: The license here describes the article and linked supplements. Check PRIDE terms separately before raw
+    reuse. Relative protein measurements lack allele resolution and do not demonstrate HLA presentation. Models
+    recur across DepMap, ProCan and other cell-line cohorts.

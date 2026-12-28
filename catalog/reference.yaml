@@ -2804,11 +2804,11 @@
   category: reference
   species:
   - human
-  description: 'Classical HLA allele calls for the 1000 Genomes Project samples, served from the International
-    Genome Sample Resource (IGSR) FTP. The most comprehensive set (Abi-Rached et al. 2018, PolyPheMe typing
-    of the exomes) covers all 2,693 individuals; earlier sets (Gourraud et al. 2014) provide curated high-resolution
-    HLA for a subset with population labels. Links genome-wide genotypes to orthogonal HLA typing for
-    the canonical open human-genetics cohort.
+  description: 'Classical HLA allele calls for the 1000 Genomes Project samples, served from the International Genome
+    Sample Resource (IGSR) FTP. The most comprehensive set (Abi-Rached et al. 2018, PolyPheMe typing of the exomes)
+    covers all 2,693 individuals; earlier sets (Gourraud et al. 2014) provide curated high-resolution HLA for a
+    subset with population labels. Links genome-wide genotypes to orthogonal HLA typing for the canonical open human-genetics
+    cohort.
 
     '
   scale: ~2,693 individuals (Abi-Rached 2018); subset high-resolution set (Gourraud 2014); 26 populations
@@ -2820,31 +2820,29 @@
   - csv
   - tsv
   landing_url: https://www.internationalgenome.org/category/hla/
-  download_url: ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HLA_types/
+  download_url: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HLA_types/20181129_HLA_types_full_1000_Genomes_Project_panel.txt
   license: custom (1000 Genomes Fort Lauderdale / open data)
-  license_url: https://www.internationalgenome.org/data
+  license_url: https://www.internationalgenome.org/IGSR_disclaimer
   access: open
   provenance:
     maintainer: International Genome Sample Resource (IGSR) / EMBL-EBI
     key_refs:
     - 10.1371/journal.pone.0206512
     - 10.1371/journal.pone.0097282
+    verified_on: '2026-12-28'
   last_updated: '2018'
   relevance:
     programs:
     - presentation
     - recognition
-    why: 'Ground-truth HLA calls paired with open WGS/WES across 26 populations — the default benchmark
-      cohort for HLA typing-from-sequence tools and for linking HLA to population-genomic features.
-
-      '
-  agent_access: 'Anonymous IGSR/EBI FTP + HTTPS mirrors; no auth, bulk fetchable. Underlying 1000 Genomes
-    genotypes are fully open.
-
-    '
-  caveats: 'HLA calls are computationally derived (imputation/typing-from-sequence), not gold-standard
-    lab typing — accuracy varies by locus and allele frequency; different releases disagree. Confirm the
-    exact FTP subpath and release version. 1000 Genomes open-data terms apply (attribution expected).
+    why: Linked HLA and whole-genome reference genotypes support population coverage analyses. Check cross-release
+      sample overlap before treating sources as independent.
+  agent_access: The Abi-Rached TSV contains 2,693 unique sample IDs. Check the adjacent 20181129_HLA_manifest.txt
+    against file MD5 7256686c53f6e118c6f0969ca3dac03c. The phase 3 ID panel has 2,504 matches. Keep computational
+    calls, unresolved alleles and explicitly typed subjects distinct.
+  caveats: 'HLA calls are computationally derived (imputation/typing-from-sequence), not gold-standard lab typing
+    — accuracy varies by locus and allele frequency; different releases disagree. Confirm the exact FTP subpath
+    and release version. 1000 Genomes open-data terms apply (attribution expected).
 
     '
 - id: orthodb
@@ -11362,3 +11360,45 @@
   agent_access: Read Figure 1A with the results text for the reported medians. Use the article for cohort definition.
   caveats: Only the aggregate published results are open. The authors restrict the underlying data. Adjacent
     tissue is not equivalent to healthy donors. Staining does not establish glycan structure or live-cell accessibility.
+- id: igsr-1kg-3202-phased-20220422
+  name: 1000 Genomes Project high-coverage phased GRCh38 variants in the expanded panel
+  category: reference
+  species:
+  - human
+  description: IGSR high-coverage phased SNV, indel and structural variant panel with tabix indexes and a file manifest.
+    The expanded cohort contains relatives. The study includes 602 trios.
+  scale: 3,202 samples. The phase 3 panel overlaps 2,504 samples across 26 populations.
+  modalities:
+  - whole-genome-sequencing
+  - genetic-variants
+  - haplotypes
+  formats:
+  - vcf
+  - gzip
+  - tbi
+  - txt
+  landing_url: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/
+  download_url: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/20220804_manifest.txt
+  license: custom (1000 Genomes Fort Lauderdale / open data)
+  license_url: https://www.internationalgenome.org/IGSR_disclaimer
+  access: open
+  provenance:
+    maintainer: International Genome Sample Resource, EMBL-EBI and the New York Genome Center
+    verified_on: '2026-12-28'
+    key_refs:
+    - PMID:36055201
+    - 10.1016/j.cell.2022.08.004
+  last_updated: '2022'
+  relevance:
+    programs:
+    - presentation
+    - recognition
+    why: Phased variants help evaluate whether a reference peptide sequence is conserved across individuals. HLA
+      typing calls in onekg-hla-types can be joined by sample label.
+  agent_access: Resolve 20220804_manifest.txt file names relative to the release directory. Check MD5 and read the
+    change log for the chrX ploidy correction. Range access was verified on chromosomes 2, 3 and 17. The pedigree
+    is at https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/1kGP.3202_samples.pedigree_info.txt.
+    The phase 3 population file is https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/integrated_call_samples_v3.20130502.ALL.panel.
+  caveats: Avoid counting relatives as independent. Use identical builds and respect reference strand. A population
+    reference does not determine an individual tumor genotype, allele phase or translation. Follow IGSR data use
+    and citation terms.
