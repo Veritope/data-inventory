@@ -2878,16 +2878,19 @@
     from de novo SCLC cohorts.
 
 - id: pelka-2021-crc-scrna-gse178341
-  name: Pelka et al. 2021 — Human MMRp/MSS vs MMRd/MSI Primary Colorectal Cancer Single-Cell Atlas (GSE178341 / CELLxGENE)
+  name: Pelka et al. 2021 — Human MMRp/MSS vs MMRd/MSI Primary Colorectal Cancer Single-Cell Atlas (GSE178341
+    / CELLxGENE)
   category: single-cell
   species:
   - human
-  description: 'Landmark 10x Genomics 3-prime scRNA-seq atlas of 371,223 cells from 62 treatment-naive
-    primary human colorectal cancer patients (28 verified mismatch-repair-proficient MMRp / MSS tumors
-    and 34 MMRd / MSI tumors) plus 36 adjacent normal colon mucosal specimens (Pelka et al., Cell 2021).
-    Resolves epithelial malignant programs, HLA-I/B2M/APM expression, CXCL13+ T-cell hubs, and myeloid/CAF
-    niches sharply separating human MSS from MSI colorectal cancer.'
-  scale: '371,223 single cells across 62 primary human CRC patients (28 MMRp/MSS + 34 MMRd/MSI) and 36 normal colon samples (181 GEO samples; 9 curated CELLxGENE .h5ad objects)'
+  description: Landmark 10x Genomics 3-prime scRNA-seq atlas of 371,223 cells from 62 treatment-naive primary
+    human colorectal cancer patients (28 mismatch-repair-proficient MMRp and 34 MMRd donors) plus 36 adjacent
+    normal colon mucosal specimens (Pelka et al., Cell 2021). Resolves epithelial malignant programs, HLA-I/B2M/APM
+    expression, CXCL13+ T-cell hubs, and myeloid/CAF niches sharply separating human MSS from MSI colorectal
+    cancer.
+  scale: 371,223 cells in the article. The public GEO HDF5 and both CSV annotation tables agree on 370,115
+    cells across 180 distinct batch labels. There are 181 GEO sample records, 62 donors and 36 adjacent specimen
+    labels.
   modalities:
   - scrna-seq
   - tumor
@@ -2913,36 +2916,48 @@
     key_refs:
     - 10.1016/j.cell.2021.08.003
     - PMID:34450029
-  last_updated: '2021-08'
+  last_updated: 2021-08
   relevance:
     programs:
     - presentation
     - recognition
     - design
-    why: 'Primary single-cell tumor-intrinsic and TME reference for EP-003-HUMAN-MSS-CRC: enables strict
-      filtering to the 28 verified MMRp/MSS human primary tumors + 36 matched normal colon controls to
-      deconvolve malignant-epithelial surface target density, protease co-expression, and HLA-I loss from
-      stromal/myeloid background.'
-  agent_access: 'Unauthenticated bulk HDF5/CSV download on NCBI GEO (`GSE178341_crc10x_full_c295v4_submit.h5`)
-    and 9 curated AnnData `.h5ad` objects (`3d1f3641-5755-47e2-b797-10317d33fe32.h5ad` all cells,
-    `b70f801b-8e7a-4bc4-a2c9-ce293688ed37.h5ad` 168,295 epithelial cells) via CZ CELLxGENE Discover API.'
-  caveats: 'Neither GEO nor the CELLxGENE dataset metadata specifies an explicit SPDX redistribution
-    license (`license=None` on CELLxGENE API; marked unknown conservatively). Raw patient sequencing
-    reads are controlled-access on dbGaP. CRITICAL HYGIENE: always filter strictly to `MMRStatus == "MMRp"`
-    when running EP-003-HUMAN-MSS-CRC discovery or holdout analyses. Human only.'
+    why: 'Primary single-cell tumor-intrinsic and TME reference for EP-003-HUMAN-MSS-CRC: enables strict filtering
+      to the 28 verified MMRp/MSS human primary tumors + 36 matched normal colon controls to deconvolve malignant-epithelial
+      surface target density, protease co-expression, and HLA-I loss from stromal/myeloid background.'
+  agent_access: Unauthenticated bulk HDF5/CSV download on NCBI GEO (`GSE178341_crc10x_full_c295v4_submit.h5`)
+    and 9 curated AnnData `.h5ad` objects (`3d1f3641-5755-47e2-b797-10317d33fe32.h5ad` all cells, `b70f801b-8e7a-4bc4-a2c9-ce293688ed37.h5ad`
+    168,295 epithelial cells) via CZ CELLxGENE Discover API. Verified exact unique cell keys in HDF5 and both
+    cell tables. The HDF5 stores 764,460,511 integer-valued count entries over 43,113 features and 370,115
+    columns. Two shuffled HDF5 chunks expand above 3 GB. Use bounded-memory parsing.
+  caveats: 'Neither GEO nor the CELLxGENE dataset metadata specifies an explicit SPDX redistribution license
+    (`license=None` on CELLxGENE API; marked unknown conservatively). Raw patient sequencing reads are controlled-access
+    on dbGaP. CRITICAL HYGIENE: always filter strictly to `MMRStatus == "MMRp"` when running EP-003-HUMAN-MSS-CRC
+    discovery or holdout analyses. Human only. The GEO annotation identifies 28 MMRp and 34 MMRd tumor donors.
+    Unsorted material covers 28 and 32 respectively. Keep CD45-enriched and mixed preparations separate. Allow
+    multiple lesions and technical batches per donor. MMR status is not itself a documented PCR result.'
+  agent_automatable: true
+  open_access: true
+  feeds_stages:
+  - 0
+  - 2
+  - 3
+  ingest_endpoint: https://api.cellxgene.cziscience.com/curation/v1/collections/4d82bd8e-8827-410b-8fc7-685b7dd92585
+  commercial_use: null
+  size_bytes: 1203550558
 
 - id: joanito-2022-crc-icms-scrna
-  name: Joanito et al. 2022 — Human Colorectal Cancer Intrinsic Epithelial Subtype (iCMS2 / iCMS3) Single-Cell Consensus Atlas (GSE132465 / GSE144735 / syn26844071)
+  name: Joanito et al. 2022 — Human Colorectal Cancer Intrinsic Epithelial Subtype (iCMS2 / iCMS3) Single-Cell
+    Consensus Atlas (GSE132465 / GSE144735 / syn26844071)
   category: single-cell
   species:
   - human
-  description: 'Multi-cohort single-cell RNA-seq atlas (>373,000 high-quality cells across 63 primary
-    human colorectal cancer patients spanning Singapore SG1/SG2, Korean SMC GSE132465 n=23, and Belgian
-    KUL3/KUL5 GSE144735/GSE132257 cohorts, integrated with 3,614 bulk CRC transcriptomes) establishing
-    the dichotomous intrinsic epithelial classification (`iCMS2` copy-number-driven MYC/WNT vs `iCMS3`
-    metaplastic/MAPK across both MSS and MSI-H CRC) and showing that fibrotic `iCMS3_MSS` + `CMS4` drives
-    worst relapse.'
-  scale: '373,058–426,863 single cells from 63 human CRC patients across 5 scRNA cohorts (141 tumor/normal samples)'
+  description: Multi-cohort single-cell RNA-seq atlas (>373,000 high-quality cells across 63 primary human
+    colorectal cancer patients spanning Singapore SG1/SG2, Korean SMC GSE132465 n=23, and Belgian KUL3/KUL5
+    GSE144735/GSE132257 cohorts, integrated with 3,614 bulk CRC transcriptomes) establishing the dichotomous
+    intrinsic epithelial classification (`iCMS2` copy-number-driven MYC/WNT vs `iCMS3` metaplastic/MAPK across
+    both MSS and MSI-H CRC) and showing that fibrotic `iCMS3_MSS` + `CMS4` drives worst relapse.
+  scale: 373,058–426,863 single cells from 63 human CRC patients across 5 scRNA cohorts (141 tumor/normal samples)
   modalities:
   - scrna-seq
   - tumor
@@ -2966,28 +2981,47 @@
   - 'Synapse: syn26844071'
   - EGAD00001008555
   provenance:
-    maintainer: Shyam Prabhakar & Iain Beehuat Tan Labs (Genome Institute of Singapore) & Sabine Tejpar / Woong-Yang Park Labs
+    maintainer: Shyam Prabhakar & Iain Beehuat Tan Labs (Genome Institute of Singapore) & Sabine Tejpar / Woong-Yang
+      Park Labs
     key_refs:
     - 10.1038/s41588-022-01100-4
     - PMID:35773407
     - 10.1038/s41588-020-0636-z
     - PMID:32451460
-  last_updated: '2022-07'
+  last_updated: 2022-07
   relevance:
     programs:
     - presentation
     - recognition
     - design
-    why: 'Disjoint multi-center primary human MSS CRC single-cell holdout cohort (zero donor overlap with
-      Pelka GSE178341) resolving `iCMS2_MSS` vs `iCMS3_MSS` target heterogeneity, MYC/WNT vs MAPK surface
-      expression, and desmoplastic myofibroblast coupling for EP-003-HUMAN-MSS-CRC.'
-  agent_access: 'Processed count matrices and cell-type annotations for SMC (`GSE132465`, 33 samples) and
-    KUL3 (`GSE144735`, 18 samples) are openly downloadable without auth via NCBI GEO FTP; full integrated
-    5-cohort objects live on Synapse (`syn26844071`, free registration); raw SG reads are controlled on EGA.'
-  caveats: 'Paper (`10.1038/s41588-022-01100-4`) is CC BY 4.0, whereas GEO and Synapse dataset records carry
+    why: Disjoint multi-center primary human MSS CRC single-cell holdout cohort (zero donor overlap with Pelka
+      GSE178341) resolving `iCMS2_MSS` vs `iCMS3_MSS` target heterogeneity, MYC/WNT vs MAPK surface expression,
+      and desmoplastic myofibroblast coupling for EP-003-HUMAN-MSS-CRC.
+  agent_access: Processed count matrices and cell-type annotations for SMC (`GSE132465`, 33 samples) and KUL3
+    (`GSE144735`, 18 samples) are openly downloadable without auth via NCBI GEO FTP; full integrated 5-cohort
+    objects live on Synapse (`syn26844071`, free registration); raw SG reads are controlled on EGA. Direct
+    original releases verified by exact matrix and annotation joins. GSE132465 at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132465/suppl/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz
+    and https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132465/suppl/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz.
+    GSE144735 at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE144nnn/GSE144735/suppl/GSE144735_processed_KUL3_CRC_10X_annotation.txt.gz
+    and https://ftp.ncbi.nlm.nih.gov/geo/series/GSE144nnn/GSE144735/suppl/GSE144735_processed_KUL3_CRC_10X_raw_UMI_count_matrix.txt.gz.
+    GSE132257 at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132257/suppl/GSE132257_GEO_processed_protocol_and_fresh_frozen_raw_UMI_count_matrix.txt.gz
+    and https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132257/suppl/GSE132257_processed_protocol_and_fresh_frozen_cell_annotation.txt.gz.
+    GSE132257 requires normalization of periods and hyphens.
+  caveats: Paper (`10.1038/s41588-022-01100-4`) is CC BY 4.0, whereas GEO and Synapse dataset records carry
     no uniform SPDX redistribution tag (marked unknown conservatively). Stratify strictly by microsatellite
     status (`MSS` vs `MSI`) and `iCMS2`/`iCMS3` state, and keep donor deduplication strict across `GSE132465`,
-    `GSE144735`, `GSE132257`, and `syn26844071`. Human only.'
+    `GSE144735`, `GSE132257`, and `syn26844071`. Human only. The original GSE132465 cohort has 63,689 final
+    cells and 23 donors. GSE144735 has 27,414 final cells and six donors. Its referenced E-MTAB-8410 records
+    describe nine donors. GSE132257 has 18,409 cells, two donor labels and repeated handling comparisons. The
+    later integrated study reuses these sources.
+  agent_automatable: true
+  open_access: true
+  feeds_stages:
+  - 0
+  - 2
+  - 3
+  ingest_endpoint: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132465/suppl/
+  commercial_use: null
 
 - id: moorman-2024-mss-crc-metastasis-plasticity
   name: Moorman et al. 2024 — Paired Primary & Liver-Metastatic Human Microsatellite-Stable (MSS) Colorectal Cancer Lineage-Plasticity Single-Cell Atlas (MSKCC / CELLxGENE)
@@ -4728,9 +4762,10 @@
   category: single-cell
   species:
   - human
-  description: The matrix and annotation tables cover 23 GEO records. Titles identify 16 tumors equally
-    split across left and right and seven normals, five left and two right.
-  scale: 23 GEO sample records
+  description: The matrix and annotation tables cover 23 GEO records. Titles identify 16 tumors equally split
+    across left and right and seven normals, five left and two right.
+  scale: 23 sample labels and 49,859 columns, comprising 16 tumor and seven adjacent tissue labels. The published
+    annotation labels 14 tumor samples MSS and two MSI-H.
   modalities:
   - single-cell-rna-seq
   formats:
@@ -4748,6 +4783,7 @@
     key_refs:
     - PMID:35538548
     - 10.1186/s13059-022-02677-z
+    - 10.5281/zenodo.6466249
     verified_on: '2026-12-28'
   relevance:
     programs:
@@ -4755,10 +4791,21 @@
     - design
     why: EP-003 an untreated cohort for site-aware comparison with neoadjuvant and metastatic studies.
   agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz.
-    Use !Series_supplementary_file for all 2 file links.
-  caveats: The design mentions eight normals. Only seven are present in the title inventory. Check actual
-    barcode-to-tissue coverage. Confirm MSS at specimen level before using a restricted cohort. Dataset
-    reuse terms unverified.
+    Use !Series_supplementary_file for all 2 file links. Counts and class fields join exactly by public cell
+    key in https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200997/suppl/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz.
+    The Zenodo companion adds compartment metadata for linked cells.
+  caveats: Eight adjacent samples in the design versus seven in the count release. The GEO annotation lacks
+    explicit compartment labels. The six published Zenodo subsets cover only 42,696 of the 49,859 cells. Avoid
+    assuming omitted rows are non-epithelial. Check the original study terms.
+  agent_automatable: true
+  open_access: true
+  feeds_stages:
+  - 0
+  - 2
+  - 3
+  ingest_endpoint: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200997/suppl/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz
+  commercial_use: null
+  size_bytes: 71326042
 
 - id: gse236581-crc-immunotherapy-sc-tcr
   name: GSE236581 — CRC single-cell and TCR series during neoadjuvant immunotherapy
@@ -5078,7 +5125,8 @@
   - human
   description: The study describes paired surgical sampling in 12 patients with colorectal cancer. Twenty-five
     GEO records include staging and histology. Separate metadata and sample bundles are available.
-  scale: 25 GEO sample records
+  scale: 25 records, 13 tumors and 12 adjacent samples, 68,702 annotated cell columns. The release describes
+    12 cases.
   modalities:
   - single-cell-rna-seq
   - histopathology
@@ -5104,9 +5152,21 @@
     - design
     why: EP-003 compare compartment and stage with adjacent intestinal references.
   agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects meta_data.tsv.gz.
-    Use !Series_supplementary_file for all 2 file links.
-  caveats: Resolve the extra sample before pairing. Adjacent tissue may share field effects. Dataset reuse
-    terms unverified.
+    Use !Series_supplementary_file for all 2 file links. All 25 count matrices in https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166555/suppl/GSE166555_RAW.tar
+    matched the metadata by cell index. Raw totals agreed per column.
+  caveats: Twelve tumor case labels and eleven adjacent case labels. One case contributed two records per tissue.
+    Tumor immunohistology gives ten distinct MSS, one MSI and one N/A. Use case-level aggregation. Study terms
+    apply.
+  agent_automatable: true
+  open_access: true
+  feeds_stages:
+  - 0
+  - 2
+  - 3
+  ingest_endpoint: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166555/suppl/GSE166555_meta_data.tsv.gz
+  commercial_use: null
+  size_bytes: 80927954
+
 - id: geo-gse218623-intestinal-organoid-single-cell
   name: Single-cell intestinal organoid differentiation and oxygen labels (GEO GSE218623)
   category: single-cell
@@ -5710,7 +5770,8 @@
   - human
   description: Of 1,220 GEO records, 590 carry primary tissue labels across 11 patient keys. They comprise
     375 tumor and 215 normal mucosa records. The other 630 records are cell lines.
-  scale: 1,220 GEO sample records
+  scale: 1,220 sample records. The human tissue count tables provide 266 normal and 375 tumor columns, including
+    160 normal and 272 tumor columns in author epithelial subsets.
   modalities:
   - single-cell-rna-seq
   formats:
@@ -5736,10 +5797,24 @@
     why: Human colorectal program. Separate technical cell-line controls from human tumor and mucosal measurements
       when comparing early CRC datasets.
   agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects CRC_NM_all_cells_COUNT.csv.gz.
-    Use !Series_supplementary_file for all 11 file links.
+    Use !Series_supplementary_file for all 11 file links. The first header token before the double underscore
+    gives exact within-release epithelial membership. All 432 epithelial columns matched the corresponding
+    all-cell profiles after common approved-gene mapping.
   caveats: Use the deposited sample labels rather than the design total. Separate count matrices from FPKM
-    and preserve batch and patient keys. The ENA project report returned no runs at review. Dataset reuse
-    terms unverified.
+    and preserve batch and patient keys. The ENA project report returned no runs at review. Dataset reuse terms
+    unverified. The all-cell COUNT tables contain 52,721 fractional normal and 93,747 fractional tumor entries.
+    Only 215 normal and 375 tumor column keys matched sample titles. The 51 other normal columns did not occur
+    in the author epithelial subset.
+  agent_automatable: true
+  open_access: true
+  feeds_stages:
+  - 0
+  - 2
+  - 3
+  ingest_endpoint: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE81nnn/GSE81861/suppl/GSE81861_CRC_NM_all_cells_COUNT.csv.gz
+  commercial_use: null
+  size_bytes: 3374599
+
 - id: geo-gse205506-dmmr-crc-pd1
   name: Mismatch repair deficient colorectal tissue around PD-1 blockade (GEO GSE205506)
   category: single-cell
@@ -8315,7 +8390,8 @@
   - human
   description: Pennsylvania single-cell expression and annotation tables span primary and metastatic tissue,
     matched reference tissue and organoid-related samples.
-  scale: 53 GEO records. Two sets of count, cell and gene annotation files accompany the series.
+  scale: 53 GEO records. The primary 33,694 by 126,014 coordinate matrix has 315,102,049 nonzero entries. The
+    expanded annotation contains 146,988 rows.
   modalities:
   - single-cell-rna-seq
   - tumor-microenvironment
@@ -8324,6 +8400,7 @@
   - gzip
   - tsv
   - csv
+  - mtx
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE203608&targ=self&form=text&view=full
   license: unknown
   access: open
@@ -8342,11 +8419,24 @@
       in clinical material.
   agent_access: Check sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE203608&targ=gsm&form=text&view=brief
     and the study SOFT for the complete file list. Direct file and size confirmed by HEAD. Review the header
-    before analysis.
+    before analysis. The primary matrix uses Matrix Market coordinate text. The deposited column order was
+    verified against both total mRNA and detected gene counts in all 126,014 cell annotation rows. There are
+    15 primary tumor donor labels. The paired feature file is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE203nnn/GSE203608/suppl/GSE203608_gene_annotation.csv.gz.
   caveats: Use the appropriate annotation table for each matrix. Separate tissue samples and in vitro references.
     Donor overlap requires review. Check study consent and reuse conditions. Do not infer MSI status from diagnosis.
+    The expanded cell annotation overlaps with the core release. Do not concatenate as independent cases. Include
+    an unclassified category and keep culture and tissue separate.
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE203nnn/GSE203608/suppl/GSE203608_gene_by_cell_count_matrix.txt.gz
   size_bytes: 995467292
+  agent_automatable: true
+  open_access: true
+  feeds_stages:
+  - 0
+  - 2
+  - 3
+  ingest_endpoint: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE203nnn/GSE203608/suppl/GSE203608_gene_by_cell_count_matrix.txt.gz
+  commercial_use: null
+
 - id: geo-gse97693-crc-single-cell-trioseq
   name: Colorectal cancer single-cell transcriptome and methylation multiomics
   category: single-cell
@@ -9045,3 +9135,205 @@
     source. The IDF does not provide a primary publication identifier. Study labels and count file availability
     require separate checks. Avoid double counting overlapping reanalyses. Confirm original publication and reuse
     terms.
+
+- id: geo-gse166556-crc-organoid-slam-seq
+  name: Single-cell RNA labeling in patient-derived colorectal organoids (GEO GSE166556)
+  category: single-cell
+  species:
+  - human
+  description: Twelve public records represent pooled single-cell measurements from models derived from six
+    colorectal tumors and one normal colon under different conditions.
+  scale: 12 GEO records on GPL23177.
+  modalities:
+  - single-cell-rna-seq
+  - organoid
+  - treatment-response
+  formats:
+  - soft
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166556&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166556/suppl/GSE166556_RAW.tar
+  size_bytes: 177735680
+  license: unknown
+  access: open
+  accessions:
+  - GSE166556
+  - PRJNA701265
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34409732
+    - 10.15252/emmm.202114123
+    - GEO:GSE166555
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003 / G31. Assay and source context for the accompanying human colorectal tissue studies.
+  agent_access: Verified series, sample fields and processed-file endpoints. Check the sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166556&targ=gsm&form=text&view=brief
+    and use the original study guide for column pairing.
+  caveats: The GSE166555 companion tissue study may overlap by donor. Do not equate release records with donors
+    or infer phase from sparse expression. GEO has no primary PubMed field here. PMID 34409732 explicitly names
+    this series. Confirm original study and reuse terms.
+- id: geo-gse198758-mouse-crc-notum-cells
+  name: Mouse colorectal model single-cell expression measurements (GEO GSE198758)
+  category: single-cell
+  species:
+  - mouse
+  description: The single-cell subseries of GSE198759 contains four mouse model records. Sparse matrices and
+    associated tables are listed.
+  scale: 4 GEO records on GPL21626.
+  modalities:
+  - single-cell-rna-seq
+  - treatment-response
+  formats:
+  - soft
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198758&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE198nnn/GSE198758/suppl/GSE198758_RAW.tar
+  size_bytes: 142735360
+  license: unknown
+  access: open
+  accessions:
+  - GSE198758
+  - PRJNA816831
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:38036590
+    - 10.1038/s41467-023-43746-6
+    - GEO:GSE198759
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003 / G31. Assay and source context for the accompanying human colorectal tissue studies.
+  agent_access: Verified series, sample fields and processed-file endpoints. Check the sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198758&targ=gsm&form=text&view=brief
+    and use the original study guide for column pairing.
+  caveats: These are animal model measurements. The archive size matches the SuperSeries archive. Do not count
+    it twice. Confirm original study and reuse terms.
+- id: ebi-e-mtab-8410-crc-core-border
+  name: A colorectal tumor core, border and adjacent colon study (E-MTAB-8410)
+  category: single-cell
+  species:
+  - human
+  description: The ArrayExpress metadata describe nine individuals with core, border and adjacent nonmalignant
+    colon tissue. The GEO GSE144735 series points here for raw sequencing access.
+  scale: 27 source labels for nine individuals, 172 run identifiers, 516 submitted file records.
+  modalities:
+  - single-cell-rna-seq
+  - tissue-regions
+  - sample-metadata
+  formats:
+  - json
+  - tsv
+  landing_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-8410
+  download_url: https://www.ebi.ac.uk/biostudies/files/E-MTAB-8410/E-MTAB-8410.sdrf.txt
+  size_bytes: 457616
+  license: unknown
+  access: open
+  accessions:
+  - E-MTAB-8410
+  provenance:
+    maintainer: EMBL-EBI BioStudies / ArrayExpress
+    key_refs:
+    - PMID:32451460
+    - GEO:GSE144735
+    - PMID:41817574
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Checks sample counts, tissue regions and cohort reuse across the GEO and
+      ArrayExpress releases.
+  agent_access: Verified the public sample and data relation table and the study information file at https://www.ebi.ac.uk/biostudies/files/E-MTAB-8410/E-MTAB-8410.idf.txt.
+    Use source and individual fields to avoid counting repeated file records.
+  caveats: Nine individuals here versus six in the GSE144735 processed release. The relationship is explicit
+    in GEO but those denominators differ. Raw read access and reuse conditions require separate checks. No
+    reads were downloaded. Confirm original publication and reuse terms.
+- id: zenodo-6466249-rush-crc-cell-types
+  name: RUSH colorectal cell annotations by compartment and companion analysis release
+  category: single-cell
+  species:
+  - human
+  description: The archived study project includes a main cell metadata table and compartment-specific metadata
+    and count files. The six separate annotation tables contain 42,696 distinct identifiers found in the 49,859-cell
+    GEO release.
+  scale: 35 archive members including a split celltypes archive. The epithelial table has 8,965 rows.
+  modalities:
+  - single-cell-rna-seq
+  - cell-type-annotation
+  - cell-cycle
+  formats:
+  - zip
+  - csv
+  landing_url: https://zenodo.org/api/records/6466249
+  download_url: https://zenodo.org/api/records/6466249/files/masoodlab/CRC-Single-Cell-0.1.1.zip/content
+  size_bytes: 317414703
+  license: unknown
+  access: open
+  accessions:
+  - 10.5281/zenodo.6466249
+  - 10.5281/zenodo.6465810
+  provenance:
+    maintainer: Study authors / Zenodo
+    key_refs:
+    - PMID:35538548
+    - 10.1186/s13059-022-02677-z
+    - GEO:GSE200997
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Adds compartment assignments and cell-state scores absent from the direct
+      GEO cell annotation.
+  agent_access: Verified archive hash and inner file structure. Join celltypes.zip parts 001 to 003 in order.
+    Read the six inner metadata archives as CSV. Match exact public cell keys to the GEO table. No bundled
+    code was run.
+  caveats: This is the same study as GSE200997. The compartment files omit 7,163 GEO cells. Matched sample,
+    condition, location and MSI labels agreed in all six tables. Retain the omitted group separately. The repository
+    describes the license as other-open. Verify data terms independently. Confirm original publication and
+    reuse terms.
+- id: pmc-10689473-crc-tissue-model-comparisons
+  name: Colorectal tumor and model expression contrasts and interaction scores
+  category: single-cell
+  species:
+  - human
+  - mouse
+  description: Supplementary Data 1 lists receptor and ligand analyses. Supplementary Data 2 and 3 cover gene-expression
+    and enrichment comparisons between cultured models and surgical tissue.
+  scale: Three workbooks with seven, nine and nine worksheets.
+  modalities:
+  - single-cell-rna-seq
+  - organoid
+  - differential-expression
+  - aggregate-statistics
+  formats:
+  - xml
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10689473.1/PMC10689473.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10689473.1/41467_2023_43746_MOESM5_ESM.xlsx
+  size_bytes: 1387608
+  license: unknown
+  access: open
+  accessions:
+  - PMC10689473:Supplementary-Data-1-3
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:38036590
+    - GEO:GSE203608
+    - GEO:GSE198759
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Prior comparisons of epithelial model versus tissue expression and microenvironment
+      context.
+  agent_access: Read the first worksheet for each table description. Signed expression summaries are in the
+    linked Data 2. The other tables are at https://pmc-oa-opendata.s3.amazonaws.com/PMC10689473.1/41467_2023_43746_MOESM4_ESM.xlsx
+    and https://pmc-oa-opendata.s3.amazonaws.com/PMC10689473.1/41467_2023_43746_MOESM6_ESM.xlsx.
+  caveats: Separate human and mouse analyses, tissue and culture contexts, and repeated comparisons within
+    source. These summaries are derived from the original data. Confirm original publication and reuse terms.
