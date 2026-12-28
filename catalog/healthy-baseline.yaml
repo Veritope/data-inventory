@@ -5641,3 +5641,39 @@
   caveats: Treat repeated timepoints and technical runs as dependent. Cell culture and stimulation can affect
     splicing. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial
     terms have not been verified.
+
+- id: gtex-v8-gene-median-tpm
+  name: GTEx v8 adult tissue gene expression medians
+  category: healthy-baseline
+  species: [human]
+  description: >-
+    Exact public GCT release of gene median TPM values by tissue from the
+    Genotype-Tissue Expression project. The matrix includes versioned Ensembl
+    identifiers, gene names, two colon segments, liver and other tissue groups.
+  scale: 56,200 gene rows by 54 tissue or cell-type labels, plus two identifier fields
+  size_bytes: 6952331
+  modalities: [bulk-rna-seq, tissue-expression]
+  formats: [gct, gz]
+  landing_url: https://www.gtexportal.org/home/downloads/adult-gtex/bulk_tissue_expression
+  download_url: https://storage.googleapis.com/adult-gtex/bulk-gex/v8/rna-seq/GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz
+  license: custom
+  license_url: https://www.gtexportal.org/home/aboutAdultGtex
+  access: open
+  accessions: [GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm]
+  provenance:
+    maintainer: GTEx Consortium
+    key_refs: [10.1126/science.aaz1776]
+  relevance:
+    programs: [design, presentation]
+    why: >-
+      G31 tissue-of-origin and bulk composition controls. Also useful for
+      healthy-tissue expression comparisons across the active human programs.
+  agent_access: >-
+    Public compressed GCT. Skip two metadata lines, then read the TSV. Verified
+    2026-12-28 against the official storage MD5 hash. SHA-256
+    ee7201ff2f280b0de5657d4b08e9a240362d9757efed7f7bd5dba35a5f8617b8.
+  caveats: >-
+    Versioned aggregate from gtex. It supplies no extra donors. GTEx also contributes
+    to HPA consensus. Tissue medians do not sum to one million in every column and
+    omit within-tissue variation. Some labels denote cell lines. Respect GTEx
+    terms and attribution. Individual-level material has separate access controls.
