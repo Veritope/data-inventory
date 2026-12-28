@@ -52586,3 +52586,578 @@
   caveats: The HPA roster in hpa-v26-cell-line-reference and this model abundance matrix are separate files.
     The data file can predate the portal version. Cell-line RNA is not phosphorylation, site accessibility,
     cell-surface protein or a patient diagnosis. Models overlap other cell-line datasets.
+
+- id: geo-gse202245-hgsoc-wgbs-paired
+  name: Paired primary and recurrent high-grade serous ovarian tumors (GSE202245)
+  category: cancer-genomics
+  species:
+  - human
+  description: Two public whole-genome bisulfite summary matrices cover 62 profiles from 28 reported participants.
+    The release provides one table before masking partially methylated domains and a second table after masking.
+  scale: 62 GEO sample records
+  modalities:
+  - wgbs
+  - dna-methylation
+  - paired-tumors
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202245&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE202nnn/GSE202245/matrix/GSE202245_series_matrix.txt.gz
+  accessions:
+  - GSE202245
+  - GPL20301
+  - PRJNA835121
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:35883104
+    - PMID:41792798
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Distinguish sampling site, assay mask and repeated-stage effects in relapse comparisons.
+  agent_access: Read the public gzipped GEO series matrix by sample accession. The two beta matrices are at
+    https://ftp.ncbi.nlm.nih.gov/geo/series/GSE202nnn/GSE202245/suppl/ and require alignment by the coordinate
+    field and header key.
+  caveats: The public condition keys give 27 usable primary and recurrent groups after accounting for repeats.
+    Check anatomical site and repeated records before pairing. Raw reads and clinical histories have separate
+    access conditions. Dataset reuse terms unverified.
+- id: geo-gse79312-ovarian-clones-450k
+  name: A2780 and CP70 clonal methylation profiles (GSE79312)
+  category: cancer-genomics
+  species:
+  - human
+  description: Four groups of eleven ovarian cancer cell clones have 450K methylation profiles. The study provides
+    a separate beta table.
+  scale: 44 GEO sample records
+  modalities:
+  - dna-methylation
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE79312&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE79nnn/GSE79312/matrix/GSE79312_series_matrix.txt.gz
+  accessions:
+  - GSE79312
+  - GPL13534
+  - PRJNA315448
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:27663594
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check the spread of clonal measurements underlying platinum sensitivity comparisons.
+  agent_access: Read the public gzipped GEO series matrix by sample accession. Look for GSE79312_betas_raw.txt.gz
+    in the supplementary directory.
+  caveats: The title also refers to blood and tumors. These 44 submitted records are cell clones and cannot
+    be counted as paired patient specimens. Dataset reuse terms unverified.
+- id: geo-gse65821-aocs-ovarian-multiassay
+  name: Australian Ovarian Cancer Study assay collection (GSE65821)
+  category: cancer-genomics
+  species:
+  - human
+  description: The collection links 114 SNP-array records in GSE61568, 121 microRNA profiles in GSE65819 and
+    121 methylation arrays in GSE65820. A separate mapping file links GEO and project labels.
+  scale: 356 GEO sample records
+  modalities:
+  - snp-array
+  - mirna
+  - dna-methylation
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE65821&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE65nnn/GSE65821/matrix/GSE65821-GPL13534_series_matrix.txt.gz
+  accessions:
+  - GSE65821
+  - GSE61568
+  - GSE65819
+  - GSE65820
+  - GPL13534
+  - GPL16104
+  - GPL18952
+  - GPL19765
+  - PRJNA275136
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:26017449
+    - PMID:39025846
+    - PMID:34321239
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check overlap between primary tumors, ascites and study controls across assay types.
+  agent_access: The download points to the first of 4 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE65nnn/GSE65821/matrix/
+    and keep each platform distinct. Resolve individual assay tables through the linked SubSeries. Check GSE65821_GEO_to_DCC_IDs.txt.gz
+    and the SubSeries sample descriptions before linking modalities.
+  caveats: Assay counts differ from participant counts. Two beta columns in the public 450K matrix are wholly
+    missing. GSE211686 reports reusing 73 primary specimens. Sequence and clinical records may require separate
+    approval. This SuperSeries includes the listed SubSeries. Count the underlying samples once. Dataset reuse
+    terms unverified.
+- id: geo-gse198077-ovarian-carboplatin-multiassay
+  name: Ovarian carboplatin model methylomes and transcriptomes (GSE198077)
+  category: cancer-genomics
+  species:
+  - human
+  description: GSE198042 contains RNA-seq counts and GSE198073 covers DNA methylation in ten ovarian cancer
+    cell models. The design includes four selected derivatives, four sensitive lines and two intrinsically
+    resistant lines.
+  scale: 20 GEO sample records
+  modalities:
+  - bulk-rna-seq
+  - dna-methylation
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198077&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE198nnn/GSE198077/matrix/GSE198077-GPL23976_series_matrix.txt.gz
+  accessions:
+  - GSE198077
+  - GSE198042
+  - GSE198073
+  - GPL23976
+  - GPL24676
+  - PRJNA813563
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:35406435
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Compare assay agreement while keeping the two kinds of resistance separate.
+  agent_access: The download points to the first of 2 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE198nnn/GSE198077/matrix/
+    and keep each platform distinct. Resolve individual assay tables through the linked SubSeries. The RNA
+    arm lists an HTSeq count matrix.
+  caveats: Several models share a parental line. The ten models do not form five independent matched contrasts.
+    This SuperSeries includes the listed SubSeries. Count the underlying samples once. Dataset reuse terms
+    unverified.
+- id: geo-gse212017-ncx-ovarian-array
+  name: Time-resolved RNA profiles of OVCAR and NCI/ADR-RES cells (GSE212017)
+  category: cancer-genomics
+  species:
+  - human
+  description: The two tumor cell models were profiled after NCX4040 exposure. GEO lists three time points
+    and triplicates.
+  scale: 24 GEO sample records
+  modalities:
+  - expression-array
+  - cell-lines
+  - time-course
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE212017&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE212nnn/GSE212017/matrix/GSE212017_series_matrix.txt.gz
+  accessions:
+  - GSE212017
+  - GPL23126
+  - PRJNA873290
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36612280
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check the dependence of a resistant-model expression contrast on sampling time.
+  agent_access: Read the public gzipped GEO series matrix by sample accession.
+  caveats: The repeated exposure groups share cell line ancestry. This is an intervention time course without
+    longitudinal patient follow-up. Dataset reuse terms unverified.
+- id: geo-gse136201-adr-detno-array
+  name: NCI/ADR-RES expression under single and joint exposures (GSE136201)
+  category: cancer-genomics
+  species:
+  - human
+  description: An expression array series covers Adriamycin, DETNO and combined exposure in one resistant tumor
+    line. The design reports one 24-hour time point.
+  scale: 12 GEO sample records
+  modalities:
+  - expression-array
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136201&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136201/matrix/GSE136201_series_matrix.txt.gz
+  accessions:
+  - GSE136201
+  - GPL17586
+  - PRJNA561586
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE136201
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Separate drug-perturbed expression in one resistant culture from a parent-to-derivative shift.
+  agent_access: Read the public gzipped GEO series matrix by sample accession.
+  caveats: One model and one interval cannot establish generality. GEO lists no linked PubMed identifier. Dataset
+    reuse terms unverified.
+- id: geo-gse7068-sclc-100k
+  name: Small cell lung cancer copy-number reference panel (GSE7068)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study lists 23 small cell lung cancer cell lines assayed on 100K genotyping arrays. The
+    stated analysis concerns copy number.
+  scale: 23 GEO sample records
+  modalities:
+  - snp-array
+  - copy-number
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7068&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7068/matrix/GSE7068-GPL2004_series_matrix.txt.gz
+  accessions:
+  - GSE7068
+  - GPL2004
+  - GPL2005
+  - PRJNA98471
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:19188929
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check lineage and copy-number context for historical small cell lung cancer model comparisons.
+  agent_access: The download points to the first of 2 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7068/matrix/
+    and keep each platform distinct.
+  caveats: The paired chip designs are assay components. Similar expression-panel names alone do not establish
+    matched aliquots. Dataset reuse terms unverified.
+- id: geo-gse7097-sclc-u133a
+  name: Small cell lung cancer baseline RNA panel (GSE7097)
+  category: cancer-genomics
+  species:
+  - human
+  description: The investigators compared baseline expression with copy number and BCL2 inhibitor sensitivity.
+    The U133A experiment includes replicate measurements and one H69AR profile.
+  scale: 34 GEO sample records
+  modalities:
+  - expression-array
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7097&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7097/matrix/GSE7097_series_matrix.txt.gz
+  accessions:
+  - GSE7097
+  - GPL571
+  - PRJNA98445
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:17426248
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check baseline variation and the number of independent model backgrounds before comparing drug-screen
+      cohorts.
+  agent_access: Read the public gzipped GEO series matrix by sample accession.
+  caveats: GSE7097 and GSE10841 share 29 sample accessions. Count shared records once and avoid treating within-line
+    replicates as independent tumors. Dataset reuse terms unverified.
+- id: geo-gse10841-sclc-u133a-second
+  name: Extended small cell lung cancer RNA panel (GSE10841)
+  category: cancer-genomics
+  species:
+  - human
+  description: The second expression panel accompanies work on ABT-263 sensitivity. The U133A experiment includes
+    replicate measurements and one H69AR profile.
+  scale: 46 GEO sample records
+  modalities:
+  - expression-array
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE10841&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE10nnn/GSE10841/matrix/GSE10841_series_matrix.txt.gz
+  accessions:
+  - GSE10841
+  - GPL571
+  - PRJNA107325
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:18451170
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check baseline variation and the number of independent model backgrounds before comparing drug-screen
+      cohorts.
+  agent_access: Read the public gzipped GEO series matrix by sample accession.
+  caveats: GSE7097 and GSE10841 share 29 sample accessions. Count shared records once and avoid treating within-line
+    replicates as independent tumors. Dataset reuse terms unverified.
+- id: geo-gse33011-ovarian-tumor-normal-cpg
+  name: Ovarian tumor and normal tissue methylation survey (GSE33011)
+  category: cancer-genomics
+  species:
+  - human
+  description: A custom assay covers 71 ovarian tumors and nine normal tissue specimens. The investigators
+    studied CpG methylation in the context of platinum response.
+  scale: 80 GEO sample records
+  modalities:
+  - dna-methylation
+  - tumor-normal
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE33011&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE33nnn/GSE33011/matrix/GSE33011_series_matrix.txt.gz
+  accessions:
+  - GSE33011
+  - GPL14747
+  - PRJNA148035
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE33011
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Assess background tissue differences that could enter a tumor-level resistance comparison.
+  agent_access: Read the public gzipped GEO series matrix by sample accession.
+  caveats: The normal controls and tumor profiles are different groups. Check the custom platform definition
+    and availability of response labels. Dataset reuse terms unverified.
+- id: geo-gse75414-ovarian-msx1-27k
+  name: Ovarian cancer 27K methylation and platinum response study (GSE75414)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study examines methylation in high-grade serous ovarian cancer in relation to platinum-resistant
+    disease. It uses the early 27K array design.
+  scale: 86 GEO sample records
+  modalities:
+  - dna-methylation
+  - methylation-array
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75414&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE75nnn/GSE75414/matrix/GSE75414_series_matrix.txt.gz
+  accessions:
+  - GSE75414
+  - GPL8490
+  - PRJNA304153
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:26763252
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Test what can be compared across low- and high-density ovarian methylation arrays.
+  agent_access: Read the public gzipped GEO series matrix by sample accession.
+  caveats: A response label alone cannot establish within-person change. Check overlap with ovarian studies
+    from the same investigators. Dataset reuse terms unverified.
+- id: geo-gse168225-ovarian-azacitidine-epic
+  name: Ovarian cancer methylation under sequential drug exposure (GSE168225)
+  category: cancer-genomics
+  species:
+  - human
+  description: Eight EPIC profiles accompany a study of azacitidine and carboplatin exposure in high-grade
+    serous ovarian cancer models. A non-normalized table is listed separately.
+  scale: 8 GEO sample records
+  modalities:
+  - dna-methylation
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168225&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168225/matrix/GSE168225_series_matrix.txt.gz
+  accessions:
+  - GSE168225
+  - GPL21145
+  - PRJNA706585
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:35073851
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Separate treatment-linked shifts from stable differences between model backgrounds.
+  agent_access: Read the public gzipped GEO series matrix by sample accession.
+  caveats: Check the sample-level exposure and replicate fields. The assay does not measure clinical response
+    to immunotherapy. Dataset reuse terms unverified.
+- id: geo-gse165052-ph039-ovarian-pdx
+  name: PH039 ovarian xenograft profiles across treatment cycles (GSE165052)
+  category: cancer-genomics
+  species:
+  - human
+  description: Three linked assays cover a high-grade serous ovarian cancer xenograft model. GSE163854 reports
+    RNA-seq, GSE165050 has EPIC arrays and GSE165051 covers targeted bisulfite measurements.
+  scale: 34 GEO sample records
+  modalities:
+  - pdx
+  - bulk-rna-seq
+  - dna-methylation
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165052&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165052/matrix/GSE165052-GPL11154_series_matrix.txt.gz
+  accessions:
+  - GSE165052
+  - GSE163854
+  - GSE165050
+  - GSE165051
+  - GPL11154
+  - GPL15520
+  - GPL21145
+  - PRJNA693039
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34316715
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check time and passage as competing explanations in serial model records.
+  agent_access: The download points to the first of 3 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165052/matrix/
+    and keep each platform distinct. Resolve individual assay tables through the linked SubSeries.
+  caveats: One tumor model supplies multiple records. The array arm mentions murine material and describes
+    eight profiles despite ten sample records. Resolve species, controls and passage before comparisons. This
+    SuperSeries includes the listed SubSeries. Count the underlying samples once. Dataset reuse terms unverified.
+- id: geo-gse15709-a2780-round5
+  name: A2780 and Round5 ovarian model expression and methylation (GSE15709)
+  category: cancer-genomics
+  species:
+  - human
+  description: The GSE15372 arm contains ten expression records. GSE15373 contains three promoter CpG island
+    methylation records from the related ovarian cell-line study.
+  scale: 13 GEO sample records
+  modalities:
+  - expression-array
+  - dna-methylation
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15709&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE15nnn/GSE15709/matrix/GSE15709-GPL570_series_matrix.txt.gz
+  accessions:
+  - GSE15709
+  - GSE15372
+  - GSE15373
+  - GPL570
+  - GPL8341
+  - PRJNA116601
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:19505326
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Compare gene expression and methylation coverage in a historical platinum response contrast.
+  agent_access: The download points to the first of 2 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE15nnn/GSE15709/matrix/
+    and keep each platform distinct. Resolve individual assay tables through the linked SubSeries.
+  caveats: The assay arms have unequal replication and common lineage. Do not assume matched aliquots from
+    record order. This SuperSeries includes the listed SubSeries. Count the underlying samples once. Dataset
+    reuse terms unverified.
+- id: geo-gse31418-ovarian-mbd-pair
+  name: Ovarian cancer cell-line methylation enrichment profiles (GSE31418)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study compares cisplatin-sensitive and resistant ovarian cancer cell lines by methyl-binding
+    domain enrichment sequencing. GEO lists one profile per condition.
+  scale: 2 GEO sample records
+  modalities:
+  - mbd-seq
+  - dna-methylation
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE31418&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE31nnn/GSE31418/matrix/GSE31418_series_matrix.txt.gz
+  accessions:
+  - GSE31418
+  - GPL9115
+  - SRP007886
+  - PRJNA145837
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:22216282
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check whether an enriched region is measurable in a separate platform.
+  agent_access: Read the public gzipped GEO series matrix by sample accession. Use the supplementary files
+    for quantitative measurements where the matrix holds only metadata.
+  caveats: No within-condition replication is evident. Enrichment signal is distinct from a per-CpG beta fraction.
+    Dataset reuse terms unverified.
