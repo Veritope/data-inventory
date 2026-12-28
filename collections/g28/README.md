@@ -357,3 +357,16 @@ python3 verify_ccle_runs.py --workbook Table_S1_Sample_Information.xlsx --files 
 ```
 
 The offline check uses Python 3.11+ and the standard library. The optional workbook check needs openpyxl. The local file check processes whatever listed filenames are present and reports how many. It requires at least one file. Remote sizes and SHA1 from a public manifest are metadata checks. Local hashing is separate.
+
+### H2170 RNA in four additional studies
+
+[RNA runs](lung-model-runs.tsv) connects 122 GEO samples to BioSamples, experiments and ENA files. Exactly 34 sample titles refer to H2170. Keep the model and treatment labels when comparing them. The 122 rows do not represent 122 people. [Processed files](lung-model-files.tsv) lists all seven downloads and [archive members](lung-model-members.tsv) links the 95 individual tables in the two tar files by GSM. FASTQ sizes and MD5 values come from ENA. We verified the GEO downloads independently.
+
+| Study | H2170 RNA runs | Other RNA runs | Interpretation |
+|---|---:|---:|---|
+| GSE283955 | 6 | 6 | H2170 and H1703 each have two parental and four clone libraries. Preserve the original Cl10 spelling CERB3L1. Use sample characteristics to identify CREB3L1. The runs are shallow. |
+| GSE292426 | 6 | 19 | Xenografts. The normalized H2170 file repeats the vehicle 1 header over different values. Keep the columns separate and use GSM identifiers for replicate comparisons. |
+| GSE181673 | 20 | 63 | H2170-YVMA is engineered. CTG-2543 in the design conflicts with CTG-2534 in sample titles and filenames. Keep that identity unresolved. |
+| GSE128956 | 2 | 0 | MET overexpression in both libraries. The FPKM worksheet uses an older genome annotation and one sample per construct. |
+
+The GSE181673 BioProject includes [six genomic amplicon runs](lung-model-excluded.tsv) that are absent from its RNA sample list. Do not include them in the RNA total. Use `python3 -B collections/g28/verify_lung_model_runs.py` to check the tables locally. Add `--live` to rejoin the GEO families and ENA reports or `--files DIRECTORY` to check all seven downloads, the archive membership and the compressed table hashes. No raw sequencing data are distributed here. Check original commercial and reuse terms.
