@@ -11506,8 +11506,8 @@
       ],
       "why": "EP-001-HUMAN-SCLC G31. Compare shifts in cytoplasmic abundance and polysome association in the same named cell states. H82 and H82R metadata identify a separate resistant comparison."
     },
-    "agent_access": "Use the four files in the supplemental directory. Verify the source labels in the series matrix and keep the two H69 reference sets distinct. The FTP directory links the series matrix, and the API supplies the public SOFT record.",
-    "caveats": "H82, H82R, H209 and H209A do not appear in the four supplied matrices. Replicate suffixes differ between some count tables and GEO titles. Polysome association is an indirect measure of translation. GSE262596 is a distinct sister study under GSE262597. GEO access is public. Dataset reuse terms remain unverified.",
+    "agent_access": "Use the four files in the supplemental directory. Verify the source labels in the series matrix and keep the two H69 reference sets distinct. The FTP directory links the series matrix, and the API supplies the public SOFT record. The related publication reports additional H82R and H209A summary contrasts in Supplementary Data 1 at https://pmc-oa-opendata.s3.amazonaws.com/PMC12946193.1/41467_2026_69899_MOESM3_ESM.xlsx.",
+    "caveats": "H82, H82R, H209 and H209A do not appear in the four supplied matrices. Replicate suffixes differ between some count tables and GEO titles. Polysome association is an indirect measure of translation. GSE262596 is a distinct sister study under GSE262597. GEO access is public. Dataset reuse terms remain unverified. Summary log-fold changes are distinct from the deposited raw count tables.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -37463,6 +37463,61 @@
     "commercial_use": true
   },
   {
+    "id": "sclc-kim-2026-tissue-protein-rfi",
+    "name": "Quantitative SCLC tissue proteins and relapse interval classification (Kim et al. 2026)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Nine diagnostic tissue protein markers are summarized with platinum sensitivity categories in a two-center human SCLC cohort. The full-cohort and classified-subset tables have different denominators.",
+    "scale": "100 patients with tissue measurements. Relapse-free interval is classifiable in 75, including 35 sensitive and 40 resistant or refractory cases.",
+    "modalities": [
+      "proteomics",
+      "clinical-outcomes",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13458739/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42582771+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13458739.1/PMC13458739.1.xml",
+    "size_bytes": 146894,
+    "license": "CC-BY-NC-ND-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC13458739"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Translational lung cancer research",
+      "key_refs": [
+        "10.21037/tlcr-2026-0513",
+        "PMID:42582771"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Audit marker-dependent endpoint availability before interpreting apparent associations with resistance."
+    },
+    "agent_access": "Use the XML tables t1, t3, t4, t5 and t6. Compare the exposed count for above-median TOPO1 in t1 to the counts in the paragraph adjoining t6. The detectable TOPO1 definition in t4 has a different denominator of positives.",
+    "caveats": "Aggregate baseline tissue. No paired relapse biopsies. The unclassified group includes structurally undefined intervals. Some rounded t5 values cannot be recovered under full-cohort margins and conventional two-sided Fisher tests. Respect noncommercial and no-derivatives terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42582771+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "commercial_use": false
+  },
+  {
     "id": "sclc-kuempers-2021-paired-dll3-ihc",
     "name": "SCLC paired DLL3 membrane staining before chemotherapy and at relapse (Kuempers et al. 2021)",
     "category": "cancer-genomics",
@@ -37567,6 +37622,62 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10507151.1/PMC10507151.1.xml",
     "commercial_use": false
+  },
+  {
+    "id": "sclc-murayama-2024-paired-trex1",
+    "name": "Paired human SCLC tumor TREX1 fluorescence before and after chemotherapy (Murayama et al. 2024)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Figure 5B compares TREX1 protein fluorescence in paired human SCLC tumors before and after chemotherapy. Figure 5A illustrates the tissue signal. The human cohort is distinct from the H69AR RNA measurements in GSE272512.",
+    "scale": "10 patient pairs in the human immunofluorescence comparison.",
+    "modalities": [
+      "protein-expression",
+      "immunofluorescence",
+      "paired-tumor"
+    ],
+    "formats": [
+      "pdf",
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11391691/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39177280+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11391691.1/PMC11391691.1.pdf",
+    "size_bytes": 13195774,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC11391691"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Cancer research communications",
+      "key_refs": [
+        "10.1158/2767-9764.crc-24-0360",
+        "PMID:39177280"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Separate paired tissue changes from the cell-line comparison in the same publication."
+    },
+    "agent_access": "Use Figure 5B and the Results paragraph reporting direction in the ten human pairs. Keep only aggregate values. The neighboring panels include non-human measurements.",
+    "caveats": "No per-patient treatment recommendation or prospective biomarker estimate. The ten pairs are the units. Tissue regions and preclinical samples do not add independent human observations.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39177280+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "commercial_use": true
   },
   {
     "id": "sclc-paired-tumor-adjacent-rna-gse330338",
@@ -44977,8 +45088,8 @@
       ],
       "why": "Antigen presentation requires the source protein to actually be expressed and degraded; protein-level evidence across cell lines strengthens candidate-antigen prioritization beyond RNA, and ties directly to DepMap-matched lines for validation.\n"
     },
-    "agent_access": "Stream the Gygi compressed TSV of pooled peptide measurements and map reporter channels using https://gygi.hms.harvard.edu/data/ccle/Table_S1_Sample_Information.xlsx. Raw MassIVE MSV000085836 has separate transfer conditions. The MassIVE landing page is distinct from the direct peptide download.",
-    "caveats": "Values are ratios relative to internal bridge channels (not absolute) — normalize before cross-line comparison. Confirm the exact license on the normalized tables (CC0 is stated only for the MassIVE raw deposit).\n",
+    "agent_access": "Stream the Gygi compressed TSV of pooled peptide measurements and map reporter channels using https://gygi.hms.harvard.edu/data/ccle/Table_S1_Sample_Information.xlsx. Raw MassIVE MSV000085836 has separate transfer conditions. The MassIVE landing page is distinct from the direct peptide download. A verified normalized protein table is available at https://gygi.hms.harvard.edu/data/ccle/Table_S2_Protein_Quant_Normalized.xlsx (60,459,647 bytes). Use the Normalized Protein Expression sheet and map the CCLE code plus TenPx number against https://gygi.hms.harvard.edu/data/ccle/Table_S1_Sample_Information.xlsx.",
+    "caveats": "Values are ratios relative to internal bridge channels (not absolute) — normalize before cross-line comparison. Confirm the exact license on the normalized tables (CC0 is stated only for the MassIVE raw deposit). The workbook has placeholder columns after the 378 labeled protein abundance channels. Reference-only bridge samples in the mapping workbook can be absent from the normalized channel table.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -54803,8 +54914,8 @@
       ],
       "why": "Supports protein and target-origin checks in human cell models. This assay does not directly measure HLA presentation."
     },
-    "agent_access": "Use the Figshare 19345397 run map and file 34411148 for protein-level counts. Page the PRIDE file listing for underlying MS data. Run map at https://ndownloader.figshare.com/files/34411136",
-    "caveats": "CC0 refers to the PRIDE deposit. The linked Figshare record has no explicit license. Protein counts do not give splice or fusion junction assignments.",
+    "agent_access": "Use the Figshare 19345397 run map and file 34411148 for protein-level counts. Page the PRIDE file listing for underlying MS data. Run map at https://ndownloader.figshare.com/files/34411136 Use https://ndownloader.figshare.com/files/34411172 for 8,498 protein measurements averaged by model. Map Project_Identifier to the Cell line level sample info sheet at https://pmc-oa-opendata.s3.amazonaws.com/PMC9387775.1/mmc2.xlsx.",
+    "caveats": "CC0 refers to the PRIDE deposit. The linked Figshare record has no explicit license. Protein counts do not give splice or fusion junction assignments. Of 57 SCLC-labeled models, four are SMARCA4-deficient undifferentiated tumors in DepMap v24Q4. The NCI-H748 Broad model ID differs between these two releases. Check model identity before analyses.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -55731,8 +55842,8 @@
       ],
       "why": "Offers matched fraction controls for distinguishing translation-state changes from whole-cell protein abundance in SCLC."
     },
-    "agent_access": "Read the project XML and the verified channel map. The XML also lists protein and peptide files. Inspect each public link before use.",
-    "caveats": "The XML lists all_sample.xls, which returned HTTP 404 on verification. The two models are related. Fraction association does not establish cellular abundance, surface localization or tumor prevalence. Dataset reuse terms are unspecified.",
+    "agent_access": "Read the project XML and the verified channel map. The XML also lists protein and peptide files. Inspect each public link before use. The public protein table is at https://download.iprox.org/IPX0008448000/IPX0008448001/FFRA22H0056_Proteins.txt. The manuscript fraction abundance workbook is at https://pmc-oa-opendata.s3.amazonaws.com/PMC12946193.1/41467_2026_69899_MOESM4_ESM.xlsx. Match normalized reporter values by protein accession and fraction.",
+    "caveats": "The XML lists all_sample.xls, which returned HTTP 404 on verification. The two models are related. Fraction association does not establish cellular abundance, surface localization or tumor prevalence. Dataset reuse terms are unspecified. The H69 replicate numbers in the manuscript workbook are reversed within all three fractions relative to GroupName.txt across 7,028 matched rows. The two H69M replicates align by label. Group means are preserved.",
     "download_url": "https://download.iprox.org/IPX0008448000/IPX0008448001/GroupName.txt",
     "agent_automatable": true,
     "open_access": true,
@@ -57271,6 +57382,115 @@
     "commercial_use": null
   },
   {
+    "id": "sclc-kundu-lurbinectedin-slfn11",
+    "name": "SCLC lurbinectedin sensitivity and SLFN11 protein panel (Kundu et al. 2021)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "A human SCLC line panel includes lurbinectedin IC50 values, subtype labels, reverse-phase protein array associations and a comparison by SLFN11 expression.",
+    "scale": "21 human SCLC lines in the baseline drug-response comparison.",
+    "modalities": [
+      "drug-response",
+      "proteomics",
+      "RPPA"
+    ],
+    "formats": [
+      "pdf",
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8674596/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35004241+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8674596.1/PMC8674596.1.pdf",
+    "size_bytes": 2056241,
+    "license": "CC-BY-NC-ND-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC8674596"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Translational lung cancer research",
+      "key_refs": [
+        "10.21037/tlcr-21-437",
+        "PMID:35004241"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Check existing single-agent evidence for the SLFN11 association before treating cross-drug correlations as new."
+    },
+    "agent_access": "Read Figure 1A to 1C and the related Results paragraph. Distinguish the IC50 rankings from the selected panel of protein associations.",
+    "caveats": "Cross-sectional models can overlap other SCLC panels. Protein associations in Figure 1B are screened by significance. The supplement is subject to noncommercial and no-derivatives terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35004241+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "commercial_use": false
+  },
+  {
+    "id": "sclc-lawson-glc14-16-19-etoposide",
+    "name": "Serial GLC14, GLC16 and GLC19 etoposide measurements (Lawson et al. 2011)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The public manuscript reports etoposide IC50 estimates and confidence intervals for a longitudinal GLC series from one SCLC donor. The middle model has the highest reported IC50.",
+    "scale": "Three human SCLC lines from one longitudinal donor.",
+    "modalities": [
+      "drug-response",
+      "cell-line"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3145147/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A21642373+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3145147.1/PMC3145147.1.xml",
+    "size_bytes": 95520,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC3145147"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Cancer research",
+      "key_refs": [
+        "10.1158/0008-5472.can-11-0080",
+        "PMID:21642373"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Check whether chronological sampling justifies a monotonic response assumption."
+    },
+    "agent_access": "Use the Results text for GLC-14, GLC-16 and GLC-19 and Figure 1. Preserve the stated units and confidence limits.",
+    "caveats": "The three labels describe one founder. Other GLC14, GLC16 and GLC19 studies reuse these models. Separate clinical tissue observations in the same paper have a different design. No broad reuse license verified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A21642373+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "commercial_use": null
+  },
+  {
     "id": "sclc-minami-her2-icam1-supplement-2013",
     "name": "Human SCLC HER2 and ICAM-1 protein comparisons (Minami et al. 2013)",
     "category": "functional-assay",
@@ -57487,6 +57707,117 @@
     "commercial_use": true
   },
   {
+    "id": "sclc-peng-2026-rna-fraction-summaries",
+    "name": "H209A, H82R and H69M transcript and translation contrasts (Peng et al. 2026)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Supplementary Data 1 contains mRNA and polysome-related summary estimates for three SCLC line contrasts. H82R and H209A are absent from the four count tables in the GSE262593 deposit. Supplementary Data 2 provides the corresponding H69 and H69M fraction protein measurements.",
+    "scale": "Three human model comparisons in the first three worksheets. The protein workbook contains 7,028 rows across 12 channels.",
+    "modalities": [
+      "transcriptomics",
+      "protein-expression",
+      "cell-line"
+    ],
+    "formats": [
+      "xlsx",
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12946193/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41735293+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12946193.1/41467_2026_69899_MOESM3_ESM.xlsx",
+    "size_bytes": 13997438,
+    "license": "CC-BY-NC-ND-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC12946193"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Nature communications",
+      "key_refs": [
+        "10.1038/s41467-026-69899-8",
+        "PMID:41735293"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Recover two otherwise missing comparator summaries and audit which RNA changes agree with the available fraction proteomics."
+    },
+    "agent_access": "Use worksheets 1 through 3 after the Main tab in Supplementary Data 1. Supplementary Data 2 is 41467_2026_69899_MOESM4_ESM.xlsx. Link the latter to PXD051035 by accession and sample name.",
+    "caveats": "The H69 comparisons overlap GSE262593, GSE262596 and PXD051035. Across all matched protein rows the H69 replicate suffixes are reversed within each fraction relative to GroupName.txt. Group means are preserved. No sample-wise linkage or total surface protein inference. Respect noncommercial and no-derivatives terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41735293+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "commercial_use": false
+  },
+  {
+    "id": "sclc-rath-glc-ctc-protease",
+    "name": "Human SCLC GLC and circulating tumor cell line protease profiles (Rath et al. 2019)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Figure 1 reports selected protease measurements for GLC14 and GLC16. Other panels report comparator lines including two circulating tumor cell models.",
+    "scale": "Two matched GLC models, two other SCLC lines and two circulating tumor cell lines are shown across the first three figures.",
+    "modalities": [
+      "protein-expression",
+      "cell-line"
+    ],
+    "formats": [
+      "pdf",
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6357007/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30669448+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6357007.1/PMC6357007.1.pdf",
+    "size_bytes": 2585415,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC6357007"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Cancers",
+      "key_refs": [
+        "10.3390/cancers11010114",
+        "PMID:30669448"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Compare direct protein profiles in a repeated GLC donor lineage without interpreting other circulating cell lines as patient follow-up."
+    },
+    "agent_access": "Read Figures 1 through 3. Keep the GLC pair separate from NCI-H526, SCLC26A, BHGc7 and BHGc10.",
+    "caveats": "Only selected proteases from the assayed panel are shown. Unlisted signals cannot be set to zero. The GLC pair shares a founder with the Waters and Lawson series.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30669448+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "commercial_use": true
+  },
+  {
     "id": "sclc-sorensen-nyh-cam15-1998",
     "name": "OC-NYH and NYH/CAM15 paired camptothecin response panel (Sørensen et al. 1998)",
     "category": "functional-assay",
@@ -57641,6 +57972,62 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23829203+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
     "commercial_use": null
+  },
+  {
+    "id": "sclc-szeitz-2022-subtype-protein-summaries",
+    "name": "SCLC subtype and growth-pattern proteomics summary workbooks (Szeitz et al. 2022)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Four processed supplement workbooks add selected protein differences and subtype summaries to the PXD029805 and PXD029821 study. They include cell pellet and medium measurements plus a separate design workbook.",
+    "scale": "401 subtype-specific rows in Supplementary Table 3 and 906 selected protein rows in Table 2. The pellet design includes 29 distinct line labels and some non-SCLC controls.",
+    "modalities": [
+      "proteomics",
+      "cell-line",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "xlsx",
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9506422/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36149789+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9506422.1/CTM2-12-e1060-s001.xlsx",
+    "size_bytes": 302777,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC9506422"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / Clinical and translational medicine",
+      "key_refs": [
+        "10.1002/ctm2.1060",
+        "PMID:36149789"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Identify which SCLC marker studies provide summary effects but lack a complete processed protein-by-line matrix in the public supplements."
+    },
+    "agent_access": "The direct XLSX is Supplementary Table 3, sheet Subtype_specific_proteins. In the article, use files ending s003 for the experiment design, s004 for Table 2 and s005 for Table 4. Separate CP from CM rows.",
+    "caveats": "The lists were selected by the published analysis. Missing proteins cannot be assigned a zero value. Assays share the original PRIDE models. Rows are neither donors nor complete cross-line observations.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36149789+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "commercial_use": true
   },
   {
     "id": "sclc-takahashi-her2-sbc3-2021",
@@ -57850,6 +58237,62 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37566059+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "commercial_use": true
+  },
+  {
+    "id": "sclc-waters-glc-lineage-grp",
+    "name": "Longitudinal GLC SCLC neuropeptide and growth response measurements (Waters et al. 2003)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human GLC14, GLC16 and GLC19 models appear in a quantitative study of neuropeptide response, growth inhibition and receptor expression.",
+    "scale": "Three serial SCLC lines from one donor, with a wider comparison panel in the paper.",
+    "modalities": [
+      "drug-response",
+      "protein-expression",
+      "cell-line"
+    ],
+    "formats": [
+      "pdf",
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2377129/",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A12771999+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2377129.1/PMC2377129.1.pdf",
+    "size_bytes": 249037,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC2377129"
+    ],
+    "provenance": {
+      "maintainer": "PubMed Central / British journal of cancer",
+      "key_refs": [
+        "10.1038/sj.bjc.6600957",
+        "PMID:12771999"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001-HUMAN-SCLC G31. Check whether different functional and receptor endpoints follow the same ordering across a single clinical lineage."
+    },
+    "agent_access": "Use Tables 1 and 2 and the GLC-specific Results paragraphs. Keep only the human GLC measurements in the longitudinal comparison.",
+    "caveats": "The same donor contributes indirect models to several publications. The paper includes other species and models outside the human serial comparison.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A12771999+AND+SRC%3AMED&format=json&pageSize=1&resultType=core",
     "commercial_use": true
   },
   {

@@ -25125,10 +25125,10 @@
   category: cancer-genomics
   species:
   - human
-  description: The series lists seven source labels spanning H69, H196, H69M, H82, H82R, H209 and H209A. The four
-    listed count tables contain H69 versus H196 and H69 versus H69M comparisons by RNA fraction.
-  scale: 40 human libraries split evenly between two RNA fractions. Four supplied count tables contain 24 columns
-    across both fractions.
+  description: The series lists seven source labels spanning H69, H196, H69M, H82, H82R, H209 and H209A. The
+    four listed count tables contain H69 versus H196 and H69 versus H69M comparisons by RNA fraction.
+  scale: 40 human libraries split evenly between two RNA fractions. Four supplied count tables contain 24
+    columns across both fractions.
   modalities:
   - RNA-seq
   - polysome-profiling
@@ -25154,14 +25154,16 @@
   relevance:
     programs:
     - design
-    why: EP-001-HUMAN-SCLC G31. Compare shifts in cytoplasmic abundance and polysome association in the same named
-      cell states. H82 and H82R metadata identify a separate resistant comparison.
+    why: EP-001-HUMAN-SCLC G31. Compare shifts in cytoplasmic abundance and polysome association in the same
+      named cell states. H82 and H82R metadata identify a separate resistant comparison.
   agent_access: Use the four files in the supplemental directory. Verify the source labels in the series matrix
     and keep the two H69 reference sets distinct. The FTP directory links the series matrix, and the API supplies
-    the public SOFT record.
-  caveats: H82, H82R, H209 and H209A do not appear in the four supplied matrices. Replicate suffixes differ between
-    some count tables and GEO titles. Polysome association is an indirect measure of translation. GSE262596 is a
-    distinct sister study under GSE262597. GEO access is public. Dataset reuse terms remain unverified.
+    the public SOFT record. The related publication reports additional H82R and H209A summary contrasts in
+    Supplementary Data 1 at https://pmc-oa-opendata.s3.amazonaws.com/PMC12946193.1/41467_2026_69899_MOESM3_ESM.xlsx.
+  caveats: H82, H82R, H209 and H209A do not appear in the four supplied matrices. Replicate suffixes differ
+    between some count tables and GEO titles. Polysome association is an indirect measure of translation.
+    GSE262596 is a distinct sister study under GSE262597. GEO access is public. Dataset reuse terms remain
+    unverified. Summary log-fold changes are distinct from the deposited raw count tables.
 - id: geo-gse269636-sclc-h526-onvansertib
   name: H526 parental and onvansertib-resistant SCLC expression (GSE269636)
   category: cancer-genomics
@@ -30119,3 +30121,87 @@
     and passed a byte-range content check. Check standalone data terms before reuse.
   caveats: The GEO deposit is a laboratory model study. The accompanying clinical trial reports patient responses
     separately. GEO materials do not state a separate license in the study metadata.
+
+- id: sclc-kim-2026-tissue-protein-rfi
+  name: Quantitative SCLC tissue proteins and relapse interval classification (Kim et al. 2026)
+  category: cancer-genomics
+  species:
+  - human
+  description: Nine diagnostic tissue protein markers are summarized with platinum sensitivity categories in a two-center
+    human SCLC cohort. The full-cohort and classified-subset tables have different denominators.
+  scale: 100 patients with tissue measurements. Relapse-free interval is classifiable in 75, including 35 sensitive
+    and 40 resistant or refractory cases.
+  modalities:
+  - proteomics
+  - clinical-outcomes
+  - mass-spectrometry
+  formats:
+  - html
+  - xml
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13458739/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42582771+AND+SRC%3AMED&format=json&pageSize=1&resultType=core
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13458739.1/PMC13458739.1.xml
+  size_bytes: 146894
+  license: CC-BY-NC-ND-4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  access: open
+  accessions:
+  - PMC13458739
+  provenance:
+    maintainer: PubMed Central / Translational lung cancer research
+    key_refs:
+    - 10.21037/tlcr-2026-0513
+    - PMID:42582771
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Audit marker-dependent endpoint availability before interpreting apparent associations
+      with resistance.
+  agent_access: Use the XML tables t1, t3, t4, t5 and t6. Compare the exposed count for above-median TOPO1 in t1
+    to the counts in the paragraph adjoining t6. The detectable TOPO1 definition in t4 has a different denominator
+    of positives.
+  caveats: Aggregate baseline tissue. No paired relapse biopsies. The unclassified group includes structurally undefined
+    intervals. Some rounded t5 values cannot be recovered under full-cohort margins and conventional two-sided Fisher
+    tests. Respect noncommercial and no-derivatives terms.
+- id: sclc-murayama-2024-paired-trex1
+  name: Paired human SCLC tumor TREX1 fluorescence before and after chemotherapy (Murayama et al. 2024)
+  category: cancer-genomics
+  species:
+  - human
+  description: Figure 5B compares TREX1 protein fluorescence in paired human SCLC tumors before and after chemotherapy.
+    Figure 5A illustrates the tissue signal. The human cohort is distinct from the H69AR RNA measurements in GSE272512.
+  scale: 10 patient pairs in the human immunofluorescence comparison.
+  modalities:
+  - protein-expression
+  - immunofluorescence
+  - paired-tumor
+  formats:
+  - pdf
+  - html
+  - xml
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11391691/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39177280+AND+SRC%3AMED&format=json&pageSize=1&resultType=core
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11391691.1/PMC11391691.1.pdf
+  size_bytes: 13195774
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC11391691
+  provenance:
+    maintainer: PubMed Central / Cancer research communications
+    key_refs:
+    - 10.1158/2767-9764.crc-24-0360
+    - PMID:39177280
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Separate paired tissue changes from the cell-line comparison in the same publication.
+  agent_access: Use Figure 5B and the Results paragraph reporting direction in the ten human pairs. Keep only aggregate
+    values. The neighboring panels include non-human measurements.
+  caveats: No per-patient treatment recommendation or prospective biomarker estimate. The ten pairs are the units.
+    Tissue regions and preclinical samples do not add independent human observations.
