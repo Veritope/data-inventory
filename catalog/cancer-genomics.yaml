@@ -38396,3 +38396,48 @@
     and passed a byte-range content check. Check standalone data terms before reuse.
   caveats: Keep in vitro and xenograft measurements separate. The linked file covers one expression matrix
     and GEO hosts a second file. GEO materials do not state a separate license in the study metadata.
+- id: cptac-pdc000111-vanderbilt-colorectal-mass-spectra
+  name: CPTAC TCGA colorectal global proteomics, Vanderbilt raw spectra and open conversions (PDC000111)
+  category: cancer-genomics
+  species:
+  - human
+  description: Label-free human primary colorectal tumor proteomes. Each original acquisition has a corresponding
+    open-format file. This source indexes the measured spectra for independent peptide searches. The publication
+    archives describe previously processed results from the same material.
+  scale: 1,425 Thermo RAW files (648,741,619,160 bytes) and 1,425 paired mzML.gz files (138,669,600,333 bytes).
+    95 portions from 90 distinct TCGA participants.
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  formats:
+  - raw-ms
+  - mzml
+  - gzip
+  - api
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000111
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000111%22%2Cdata_category%3A%22Processed+Mass+Spectra%22%29%7Bfile_id+file_name+file_type+data_category+file_size+md5sum%7D%7D
+  license: unknown
+  access: open
+  accessions:
+  - PDC000111
+  provenance:
+    maintainer: NCI Proteomic Data Commons, CPTAC
+    key_refs:
+    - PMID:25043054
+    - PMID:26110064
+    - 10.1038/nature13438
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports direct sequence and spectral validation linked to tumor RNA or DNA, and measurement of parent-protein
+      coverage in the same sample.
+  agent_access: Query filesPerStudy with data_category "Processed Mass Spectra" for mzML.gz and "Raw Mass Spectra"
+    for original RAW files. Request signedUrl{url} when downloading. Match basenames after removing the extension.
+    Check file_size, md5sum and spectrum counts. The examined mzML acquisitions use high-resolution MS1 and ion-trap
+    CID spectra. Check instrument tolerances before searching.
+  caveats: Count 85 participants with one 15-fraction set and five with two sets. Sample code 01 alone does not
+    establish an identical aliquot with RNA. Check MSI independently. Tryptic digest evidence does not establish
+    HLA presentation. Deduplicate against pdc-tcga-colorectal-vanderbilt-search-archives, TCGA and other derivatives.
+    Verify source terms before reuse.
