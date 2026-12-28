@@ -7325,8 +7325,10 @@
     - design
     why: Establish the clinical boundary of prior evidence for extracellular plectin in humans.
   agent_access: Read public ClinicalTrials.gov v2 metadata. The companion XML links to the phase 0 paper.
-  caveats: A three-participant pancreatic study does not establish access to either phosphosite in CRC. Registry
-    terms and report license are separate. No individual scans are implied.
+  caveats: ClinicalTrials.gov records termination for futility after preliminary imaging. The later phase 0
+    article reports an ex vivo tumor-to-background ratio of 2.18 ± 0.14. This three-person pancreatic study
+    does not establish in vivo access to either plectin phosphosite in colorectal cancer. Verify registry and
+    article terms separately.
 - id: adams-kras-topdown-crc-msv000088748
   name: Top-down KRAS proteoforms in colorectal cancer (MSV000088748)
   category: functional-assay
@@ -8851,3 +8853,144 @@
   agent_access: Parse the second table-wrap from JATS. Keep the endpoint-specific normalization and dispersion fields.
   caveats: No matched parental comparison in this table. Irinotecan response cannot be substituted for an SN-38
     IC50. Different normalized endpoints are correlated.
+
+- id: colorectal-cold-ischemia-kinase
+  name: Cold ischemia and colorectal tumor phosphorylation
+  category: functional-assay
+  species:
+  - human
+  description: Time course in colorectal tumor tissue with kinase activity profiling and a phosphoproteomics
+    subset. The linked table summarizes selected changes.
+  scale: Five human resections with kinase profiles, three with mass spectrometry at four time points
+  modalities:
+  - phosphoproteomics
+  - kinase-activity
+  - time-series
+  formats:
+  - docx
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7893972/
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC7893972.1/PMC7893972.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7893972.1/12014_2020_9306_MOESM4_ESM.docx
+  accessions:
+  - PMC7893972
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Publication authors / NCBI PubMed Central
+    key_refs:
+    - 10.1186/s12014-020-09306-6
+    - PMID:33602116
+  relevance:
+    programs:
+    - design
+    why: Audit whether handling time could alter an apparent colorectal phosphosite signal.
+  agent_access: Use the public supplementary file and XML supplement list. Check the article for tissue provenance
+    and coverage of each table.
+  caveats: The public supplement lists selected results. Failure to list a site is uninformative without the
+    complete measured universe. Time points are repeated measures.
+- id: hsp27-ischemia-tumor-models
+  name: Early ischemia and phosphorylation in tumor xenografts
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Mass spectrometry time-course supplements underlying the evaluation of HSP27 Ser82 as a tissue
+    handling marker.
+  scale: Four collection delays, with five supplementary data spreadsheets
+  modalities:
+  - phosphoproteomics
+  - proteomics
+  - time-series
+  formats:
+  - xls
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4557083/
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC4557083.1/PMC4557083.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4557083.1/srep13660-s2.xls
+  accessions:
+  - PMC4557083
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Publication authors / NCBI PubMed Central
+    key_refs:
+    - 10.1038/srep13660
+    - PMID:26329039
+  relevance:
+    programs:
+    - design
+    why: Select and evaluate phosphorylation controls sensitive to preanalytical delay.
+  agent_access: Use the public supplementary file and XML supplement list. Check the article for tissue provenance
+    and coverage of each table.
+  caveats: Human tumor models in mouse hosts. Evaluate species and protein groups separately and avoid interpreting
+    xenograft responses as human patient estimates.
+- id: ht29-glycoforms-glucose-analogue
+  name: HT29 proteome and glycoforms under metabolic stress
+  category: functional-assay
+  species:
+  - human
+  description: Linked proteomic and site-specific glycoproteomic tables for HT29 human colorectal cancer cells
+    studied under 2-deoxy-D-glucose exposure.
+  scale: One human colorectal cell line, more than 1,700 site-specific glycoforms reported
+  modalities:
+  - glycoproteomics
+  - proteomics
+  - perturbation
+  formats:
+  - zip
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9331968/
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC9331968.1/PMC9331968.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9331968.1/ijms-23-08251-s001.zip
+  accessions:
+  - PMC9331968
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Publication authors / NCBI PubMed Central
+    key_refs:
+    - 10.3390/ijms23158251
+    - PMID:35897829
+  relevance:
+    programs:
+    - design
+    why: Check overlap with glycosylation states altered by metabolic stress in human colorectal models.
+  agent_access: Use the public supplementary file and XML supplement list. Check the article for tissue provenance
+    and coverage of each table.
+  caveats: Only the open supplements are linked. Primary raw data are available by request. A single cell model
+    cannot establish tissue selectivity.
+- id: pxd003708-colon-sw480-sw620
+  name: PXD003708 — Primary and metastatic colorectal cell line phosphoproteomes
+  category: functional-assay
+  species:
+  - human
+  description: Human SW480 and SW620 colorectal cell line series comparing phosphorylation profiles between
+    a primary and metastatic model from one individual.
+  scale: Two same-donor cell models, 150 raw files among 153 PRIDE entries
+  modalities:
+  - phosphoproteomics
+  - mass-spectrometry
+  formats:
+  - raw
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD003708
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003708
+  size_bytes: 138449248978
+  accessions:
+  - PXD003708
+  license: EBI terms of use
+  access: open
+  provenance:
+    maintainer: PRIDE / ProteomeXchange
+    key_refs:
+    - 10.1007/s00216-016-0125-5
+    - PMID:27987026
+  relevance:
+    programs:
+    - design
+    why: Evaluate whether a metastatic phosphoproteomic contrast is also apparent in a paired model comparison.
+  agent_access: Use PRIDE API v2 project files with pagination from page 0. Verify raw-file checksums against
+    the public listings.
+  caveats: Two cell models do not represent independent donors. PRIDE identifies EBI terms of use. Verify rights
+    before reuse.
