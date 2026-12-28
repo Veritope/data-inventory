@@ -9071,9 +9071,11 @@
     - design
     why: EP-003 human G28. Test candidate driver-coupled splicing and gene fusions against published ONT calls
       and orthogonal RNA.
-  agent_access: Table S6 of the linked workbook has sample, gene pair, breakpoints and support. Use ENA filereport
-    with SRP303779 for the ONT library and SRP303082 for short-read metadata. Resolve the publisher-to-run
-    sample crosswalk independently before any linked analysis.
+  agent_access: Table S6 gives fusion breakpoints and read counts. Use SRP303779 for long reads and SRP303082
+    for companion short reads. The joint Table S2 read count, base count and sample title number agree with
+    a unique ENA ONT run for 72 tumor rows. The remaining six tumor and ten adjacent rows need a separate
+    crosswalk. Table S7 has 25,002 rows covering 8,359 distinct combinations of event type, chromosome and
+    position string. Collapse repeated gene labels before counting events.
   caveats: MSI inferred using PreMSIm, without direct MSI testing in this release. Adjacent tissue count is
     ten. RNA fusions need read-level mapping review and normal subtraction. Recurrence counts require sample
     and breakpoint deduplication. No strand or within-read junction sequence appears in Table S6. CPTAC bulk
@@ -26550,3 +26552,42 @@
     under GSE305337_colon_mRNA_TMM.xlsx.
   caveats: The series links to pharmacogenomic publications. Count only the RNA measurements provided with
     this accession. Aboral margins and healthy population controls differ. Dataset reuse terms unverified.
+- id: human-srp090040-rna
+  name: Developmental and tumor context in human retinal RNA (SRP090040)
+  category: cancer-genomics
+  species:
+  - human
+  description: The human RNA series indexed in recount3 supports splice-junction analysis. The study title
+    is “The Dynamic Epigenetic Landscape of the Retina During Development, Reprogramming, and Tumorigenesis
+    [RNA-Seq_Hs]”.
+  scale: 10 RNA-Seq runs from 10 biosample accessions indexed in human recount3
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ebi.ac.uk/ena/browser/api/xml/SRP090040
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/40/SRP090040/sra.sra.SRP090040.MD.gz
+  license: unknown
+  access: open
+  accessions:
+  - SRP090040
+  - PRJNA343264
+  - GSE87042
+  provenance:
+    maintainer: ENA, NCBI SRA, recount3 and Snaptron
+    verified_on: '2026-12-28'
+    key_refs:
+    - PMID:28472656
+  relevance:
+    programs:
+    - presentation
+    why: A source of human retinal RNA to examine alternative splice paths and cell-state specificity. Check
+      shared studies and donors before pooling.
+  agent_access: Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query
+    by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original
+    metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1
+  caveats: Use the human nonmalignant developmental subset separately from tumor samples. Do not combine other
+    assays from the parent study. RNA counts alone cannot establish HLA presentation. Check commercial use
+    and redistribution terms.

@@ -20741,6 +20741,57 @@
     "commercial_use": true
   },
   {
+    "id": "human-srp090040-rna",
+    "name": "Developmental and tumor context in human retinal RNA (SRP090040)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “The Dynamic Epigenetic Landscape of the Retina During Development, Reprogramming, and Tumorigenesis [RNA-Seq_Hs]”.",
+    "scale": "10 RNA-Seq runs from 10 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP090040",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/40/SRP090040/sra.sra.SRP090040.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP090040",
+      "PRJNA343264",
+      "GSE87042"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:28472656"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human retinal RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Use the human nonmalignant developmental subset separately from tumor samples. Do not combine other assays from the parent study. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/40/SRP090040/sra.sra.SRP090040.MD.gz",
+    "commercial_use": null
+  },
+  {
     "id": "icdc-osa01",
     "name": "ICDC OSA01",
     "category": "cancer-genomics",
@@ -33679,7 +33730,7 @@
       ],
       "why": "EP-003 human G28. Test candidate driver-coupled splicing and gene fusions against published ONT calls and orthogonal RNA."
     },
-    "agent_access": "Table S6 of the linked workbook has sample, gene pair, breakpoints and support. Use ENA filereport with SRP303779 for the ONT library and SRP303082 for short-read metadata. Resolve the publisher-to-run sample crosswalk independently before any linked analysis.",
+    "agent_access": "Table S6 gives fusion breakpoints and read counts. Use SRP303779 for long reads and SRP303082 for companion short reads. The joint Table S2 read count, base count and sample title number agree with a unique ENA ONT run for 72 tumor rows. The remaining six tumor and ten adjacent rows need a separate crosswalk. Table S7 has 25,002 rows covering 8,359 distinct combinations of event type, chromosome and position string. Collapse repeated gene labels before counting events.",
     "caveats": "MSI inferred using PreMSIm, without direct MSI testing in this release. Adjacent tissue count is ten. RNA fusions need read-level mapping review and normal subtraction. Recurrence counts require sample and breakpoint deduplication. No strand or within-read junction sequence appears in Table S6. CPTAC bulk protein comparison is from a separate cohort. Check dataset reuse terms.",
     "agent_automatable": true,
     "open_access": true,
@@ -43196,6 +43247,564 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA756023&result=read_run&fields=run_accession%2Cexperiment_accession%2Cstudy_accession%2Clibrary_layout%2Clibrary_strategy%2Clibrary_selection%2Csample_accession%2Csecondary_study_accession%2Cread_count%2Cbase_count%2Cfastq_bytes%2Cfastq_md5%2Cfastq_ftp%2Cinstrument_model&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp091772-rna",
+    "name": "Kinase inhibitor cardiotoxicity model in differentiated human cardiomyocytes (SRP091772)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “High-Throughput Screening of Human Induced Pluripotent Stem Cell Cardiomyocytes Predicts Tyrosine Kinase Inhibitor Cardiotoxicity”.",
+    "scale": "10 RNA-Seq runs from 10 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP091772",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/72/SRP091772/sra.sra.SRP091772.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP091772",
+      "PRJNA349162",
+      "GSE88944"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:28202772"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Check compound identity and control condition for each library. These are in vitro preparations. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/72/SRP091772/sra.sra.SRP091772.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp094851-rna",
+    "name": "Trastuzumab exposure in human iPSC-derived cardiomyocytes (SRP094851)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “The antineoplastic drug, trastuzumab, dysregulates metabolism in iPSC derived cardiomyocytes”.",
+    "scale": "11 RNA-Seq runs from 11 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP094851",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/51/SRP094851/sra.sra.SRP094851.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP094851",
+      "PRJNA356882",
+      "GSE91383"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:28101782"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Separate treatment from control and account for cell line. In vitro differentiation affects metabolic and developmental state. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/51/SRP094851/sra.sra.SRP094851.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp101882-rna",
+    "name": "JQ1 and stress in human iPSC-derived cardiomyocytes (SRP101882)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Effect of BET bromodomain inhibition with JQ1 in stressed human derived iPS cardiomyocytes”.",
+    "scale": "12 RNA-Seq runs from 12 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP101882",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/82/SRP101882/sra.sra.SRP101882.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP101882",
+      "PRJNA379049",
+      "GSE96560"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:28515341"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Separate stress induction and inhibition from baseline conditions. Cell-state comparisons can depend on differentiation. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/82/SRP101882/sra.sra.SRP101882.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp102952-rna",
+    "name": "Primary human atrial cardiac fibroblasts with TGF-beta1 and controls (SRP102952)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Integrated target discovery screens identify IL11 as novel therapeutic target for fibrosis [168 human cardiac fibroblasts]”.",
+    "scale": "336 RNA-Seq runs from 168 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP102952",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/52/SRP102952/sra.sra.SRP102952.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP102952",
+      "PRJNA381490",
+      "GSE97358"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:29160304"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Fibroblast preparations are distinct from contractile myocardium. Group the matched treatments at the donor level where documented. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/52/SRP102952/sra.sra.SRP102952.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp113685-rna",
+    "name": "Human stem cell cardiomyocyte hypertrophy model (SRP113685)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Modeling human cardiac hypertrophy in stem cell-derived cardiomyocytes”.",
+    "scale": "14 RNA-Seq runs from 2 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP113685",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/85/SRP113685/sra.sra.SRP113685.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP113685",
+      "PRJNA396013"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:29456183"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "The series uses in vitro mechanical stress. Check the recorded stretch label and line across replicates. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/85/SRP113685/sra.sra.SRP113685.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp122540-rna",
+    "name": "Doxorubicin series in stem cell-derived human cardiomyocytes (SRP122540)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Effects on gene expression of doxorubicin in human stem cells-derived cardiomyocytes”.",
+    "scale": "12 RNA-Seq runs from 12 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP122540",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/40/SRP122540/sra.sra.SRP122540.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP122540",
+      "PRJNA416140",
+      "GSE106297"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:27142468"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Model dose and donor explicitly. Drug-associated stress can alter the baseline. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/40/SRP122540/sra.sra.SRP122540.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp126108-rna",
+    "name": "Irradiated and control human iPSC cardiomyocytes (SRP126108)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Gene expression changes in human iPSC-derived cardiomyocytes after X-ray irradiation”.",
+    "scale": "6 RNA-Seq runs from 6 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP126108",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/08/SRP126108/sra.sra.SRP126108.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP126108",
+      "PRJNA421022",
+      "GSE107685"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:30247079"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Check the collection time and radiation arm before pooling. These cells model a stress response. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/08/SRP126108/sra.sra.SRP126108.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp144316-rna",
+    "name": "Isogenic RBM20 cardiomyocyte splice model (SRP144316)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “RNA-Seq of isogenic human iPS cell-derived cardiomyocytes with RBM20 mutations created by genome editing”.",
+    "scale": "19 RNA-Seq runs from 19 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP144316",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/16/SRP144316/sra.sra.SRP144316.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP144316",
+      "PRJNA454577",
+      "GSE113947"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:34732726"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Genotype and paired clone controls matter because altered RBM20 changes splice regulation. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/16/SRP144316/sra.sra.SRP144316.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp148659-rna",
+    "name": "Human iPSC cardiomyocytes exposed to four tyrosine kinase inhibitors (SRP148659)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Total RNA profiles in response to four tyrosine kinase inhibitors in human induced pluripotent stem cell-derived cardiomyocytes”.",
+    "scale": "671 RNA-Seq runs from 84 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP148659",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/59/SRP148659/sra.sra.SRP148659.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP148659",
+      "PRJNA472575",
+      "GSE114686"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:31078528",
+        "PMID:37069550"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Separate drug, dose, replicate and untreated control. Multiple sequencing runs can represent one source preparation. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/59/SRP148659/sra.sra.SRP148659.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp182965-rna",
+    "name": "Human 3D cardiomyocyte cultures after ethanol exposure (SRP182965)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Global gene expression profiles of cardiomyocytes differentiated from human pluripotent stem cells (hiPSC-CMs) in 3D culture exposed to ethanol”.",
+    "scale": "24 RNA-Seq runs from 6 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP182965",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/65/SRP182965/sra.sra.SRP182965.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP182965",
+      "PRJNA517945",
+      "GSE125917"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Differentiate untreated conditions, exposure and RNA collection times. Cultured pluripotent stem cell derivatives are an experimental cardiac model. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/65/SRP182965/sra.sra.SRP182965.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp189099-rna",
+    "name": "Ibrutinib in atrial-like and ventricular-like human cardiomyocytes (SRP189099)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Effects on gene expression of ibrutinib treatment in human stem cells-derived atrial- and ventricular-like cardiomyocytes”.",
+    "scale": "12 RNA-Seq runs from 12 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP189099",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/99/SRP189099/sra.sra.SRP189099.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP189099",
+      "PRJNA528498",
+      "GSE128688"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:31031187"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Keep atrial and ventricular differentiation, dose and untreated conditions separate. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/99/SRP189099/sra.sra.SRP189099.MD.gz",
     "commercial_use": null
   },
   {
@@ -56722,6 +57331,152 @@
     "commercial_use": null
   },
   {
+    "id": "human-srp011895-rna",
+    "name": "Stem cell-derived and human fetal retinal pigment epithelium (SRP011895)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Comparison of stem-cell derived retinal pigment epithelia (RPE) with human fetal retina pigment epithelium”.",
+    "scale": "12 RNA-Seq runs from 12 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP011895",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/95/SRP011895/sra.sra.SRP011895.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP011895",
+      "PRJNA153617",
+      "GSE36695"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:23734062"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human retinal RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Primary fetal material and cultured derivatives require different comparator labels. These are pigment epithelium preparations. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/95/SRP011895/sra.sra.SRP011895.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp015336-rna",
+    "name": "RNA splice diversity of normal human neural retina (SRP015336)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Unprecedented alternative splicing and 3 Mb of novel transcribed sequence leads to significant transcript diversity in the transcriptome of the human retina”.",
+    "scale": "3 RNA-Seq runs from 3 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP015336",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/36/SRP015336/sra.sra.SRP015336.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP015336",
+      "PRJNA174224",
+      "GSE40524"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:23865674"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human retinal RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Small series. Determine tissue source and donor identity before aggregation with other retinal collections. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/36/SRP015336/sra.sra.SRP015336.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp034875-rna",
+    "name": "Normal human retina and supporting tissue RNA (SRP034875)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Comprehensive Analysis of Gene Expression in Human Retina and Supporting Tissues”.",
+    "scale": "33 RNA-Seq runs from 32 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP034875",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/75/SRP034875/sra.sra.SRP034875.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP034875",
+      "PRJNA232850"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human retinal RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Check anatomical layers, eye identity and repeated libraries. The retina and pigment epithelium are distinct compartments. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/75/SRP034875/sra.sra.SRP034875.MD.gz",
+    "commercial_use": null
+  },
+  {
     "id": "human-srp047126-rna",
     "name": "Healthy marrow mononuclear cells (SRP047126)",
     "category": "healthy-baseline",
@@ -57026,6 +57781,104 @@
     "commercial_use": null
   },
   {
+    "id": "human-srp110159-rna",
+    "name": "Macular and peripheral human retina RNA (SRP110159)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Transcriptome analysis of the human retina”.",
+    "scale": "6 RNA-Seq runs from 6 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP110159",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/59/SRP110159/sra.sra.SRP110159.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP110159",
+      "PRJNA391466"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human retinal RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Donor eye and anatomic region may be paired. Separate neural retina from adjacent layers. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/59/SRP110159/sra.sra.SRP110159.MD.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp119766-rna",
+    "name": "Human retinal development RNA series (SRP119766)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Molecular anatomy of the developing human retina”.",
+    "scale": "25 RNA-Seq runs from 25 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP119766",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/66/SRP119766/sra.sra.SRP119766.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP119766",
+      "PRJNA413944",
+      "GSE104827"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:29233477",
+        "PMID:31631019",
+        "PMID:31814692"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human retinal RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Check developmental stage before combining samples. Fetal expression has a different interpretation from adult expression. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/66/SRP119766/sra.sra.SRP119766.MD.gz",
+    "commercial_use": null
+  },
+  {
     "id": "human-srp125235-rna",
     "name": "Primary human CD19 thymic B cells (SRP125235)",
     "category": "healthy-baseline",
@@ -57074,6 +57927,56 @@
       2
     ],
     "ingest_endpoint": "https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "commercial_use": null
+  },
+  {
+    "id": "human-srp136481-rna",
+    "name": "Regional RNA from non-failing human hearts (SRP136481)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "The human RNA series indexed in recount3 supports splice-junction analysis. The study title is “Regional differences in mRNA and lncRNA expression patterns in the non-failing human heart”.",
+    "scale": "40 RNA-Seq runs from 40 biosample accessions indexed in human recount3",
+    "modalities": [
+      "bulk-rna-seq",
+      "splice-junctions"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRP136481",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/81/SRP136481/sra.sra.SRP136481.MD.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "SRP136481",
+      "PRJNA445706",
+      "GSE112339"
+    ],
+    "provenance": {
+      "maintainer": "ENA, NCBI SRA, recount3 and Snaptron",
+      "verified_on": "2026-12-28",
+      "key_refs": [
+        "PMID:30224797"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "A source of human cardiac RNA to examine alternative splice paths and cell-state specificity. Check shared studies and donors before pooling."
+    },
+    "agent_access": "Download the compressed project metadata and filter to RNA-Seq. Join the SRAv3h example query by rail_id, combine technical lanes by sample_acc and resolve any paired donor labels in the original metadata. The query covers all studies. Example for two TP53 junctions at https://snaptron.cs.jhu.edu/srav3h/snaptron?regions=chr17:7675237-7676381,chr17:7676254-7676381&exact=1",
+    "caveats": "Multiple anatomic regions from the same heart require donor linkage. Bulk measurements mix resident and circulating cell types. RNA counts alone cannot establish HLA presentation. Check commercial use and redistribution terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/81/SRP136481/sra.sra.SRP136481.MD.gz",
     "commercial_use": null
   },
   {
