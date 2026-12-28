@@ -24654,3 +24654,611 @@
   caveats: The two assays reuse biopsies. The series reports tumor purities above 50 percent. Residual differences
     in cellularity and lesion identity remain possible. The regimen does not isolate cetuximab. Check microsatellite
     status before stratification. The series is too small for reliable inference. Redistribution terms unverified.
+
+- id: geo-gse131418-crc-mcc-consortium
+  name: MCC and Consortium primary and metastatic colorectal arrays (GSE131418)
+  category: cancer-genomics
+  species:
+  - human
+  description: Two cohorts provide primary colorectal tumor, liver and lung metastasis expression with treatment
+    status, sample origin and RNA annotations. The MCC matrix has 333 primary and 184 metastatic columns. The
+    Consortium series lists 545 primary and 73 metastatic arrays.
+  scale: 1,135 GEO samples, including 517 MCC and 618 Consortium records
+  modalities:
+  - microarray
+  - gene-expression
+  - treatment
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131418&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131418/suppl/GSE131418_MCC_prim_met_GE_probe_level.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE131418
+  - PRJNA543504
+  provenance:
+    maintainer: H. Lee Moffitt Cancer Center / NCBI GEO
+    key_refs:
+    - PMID:31239274
+    - PMID:33763292
+    - PMID:40111849
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Enables tissue-of-origin and prior-therapy checks for colorectal treatment
+      signatures.
+  agent_access: Verified public GEO SOFT metadata and compressed text download. MCC matrix is the direct file.
+    The three further links supply the GEO sample matrix, Entrez probe mapping and Consortium matrix. https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131418/matrix/GSE131418_series_matrix.txt.gz
+    https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131418/suppl/GSE131418_cleaned_probes_merck_annotation_Entrez_IDs.csv.gz
+    https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131418/suppl/GSE131418_Consortium_prim_met_GE_probe_level.txt.gz
+  caveats: MCC samples span 502 distinct donor labels. Check technical concordance before use. Under the supplied
+    probe labels, correlation across MCC samples between distinct probes mapped to the same gene was weak for
+    the processed matrix. Validate feature identities independently. Keep publication exclusions and cohort grouping.
+    Check original consent, specimen attribution, microsatellite status and data reuse terms. No independent redistribution
+    license was verified.
+- id: geo-gse6988-crc-matched-liver
+  name: CRC liver metastases and matched normal tissues (GSE6988)
+  category: cancer-genomics
+  species:
+  - human
+  description: Two-color cDNA microarrays profile colorectal mucosa, primary colorectal tumors, non-neoplastic
+    liver and hepatic metastases. The study also includes primary cancers without liver metastasis.
+  scale: 123 GEO samples, including 13 labeled normal liver profiles, with 17,664 deposited expression rows
+  modalities:
+  - microarray
+  - gene-expression
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6988&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE6nnn/GSE6988/matrix/GSE6988_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE6988
+  - PRJNA99259
+  provenance:
+    maintainer: NBRC / NCBI GEO
+    key_refs:
+    - PMID:17640062
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Supports organ-control checks of treatment-associated expression in colorectal
+      cancer.
+  agent_access: 'Verified public GEO SOFT metadata and compressed text download. Use matrix sample titles to identify
+    tissues. Map GPL4811 features before comparing genes. '
+  caveats: Technical and clinical strata extend beyond the principal publication series. Audit replicate labels,
+    histology, prior chemoradiotherapy and common reference normalization. Treat normal liver as a separate category.
+    Check original consent, specimen attribution, microsatellite status and data reuse terms. No independent redistribution
+    license was verified.
+- id: geo-gse73255-crc-cris-liver
+  name: Clinical CRC liver metastases and intrinsic subtype annotations (GSE73255)
+  category: cancer-genomics
+  species:
+  - human
+  description: Clinical tissue expression on Illumina GPL6947 includes frozen colorectal liver metastases, primary
+    colorectal tumors and normal liver controls. CRIS class and KRAS fields are present.
+  scale: 193 arrays with 185 metastasis profiles under 167 tissue IDs, five normal liver and three primary tumors
+  modalities:
+  - microarray
+  - gene-expression
+  - molecular-subtype
+  formats:
+  - soft
+  - gzip
+  - tsv
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73255&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE73nnn/GSE73255/matrix/GSE73255_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE73255
+  - PRJNA296465
+  provenance:
+    maintainer: Candiolo Cancer Institute, University of Torino / NCBI GEO
+    key_refs:
+    - PMID:28561063
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Tests whether a bulk signature follows the sampled organ or an intrinsic
+      disease class.
+  agent_access: Verified public GEO SOFT metadata and compressed text download. Use the tissue ID and CRIS metadata.
+    Related GSE76402 reports model profiles. Further link for CRIS Supplementary Data 9 https://pmc-oa-opendata.s3.amazonaws.com/PMC5499209.1/ncomms15107-s10.xlsx
+  caveats: Repeated tissue IDs and exact overlap with the companion model study preclude independent patient counts.
+    The paper reports 167 unique patients in the metastatic tissue series. Platforms differ. Check original consent,
+    specimen attribution, microsatellite status and data reuse terms. No independent redistribution license was
+    verified.
+- id: geo-gse76402-crc-cris-pdx
+  name: CRIS colorectal liver metastasis-derived model expression (GSE76402)
+  category: cancer-genomics
+  species:
+  - human
+  description: Human-targeted Illumina GPL10558 microarrays profile colorectal liver metastasis-derived xenograft
+    models. Metadata include case identifiers, sampling region and CRIS class.
+  scale: 529 profiles under 248 case labels, including 515 subtype-assigned profiles from 244 cases
+  modalities:
+  - microarray
+  - gene-expression
+  - xenograft
+  - molecular-subtype
+  formats:
+  - soft
+  - gzip
+  - tsv
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76402&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE76nnn/GSE76402/matrix/GSE76402_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE76402
+  - PRJNA307186
+  provenance:
+    maintainer: Candiolo Cancer Institute, University of Torino / NCBI GEO
+    key_refs:
+    - PMID:28561063
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Challenges organ-related and tumor-intrinsic explanations for clinical expression
+      scores.
+  agent_access: Verified public GEO SOFT metadata and compressed text download. Use the case identifier to group
+    replicates. GSE73255 is the companion clinical tissue study. Further links provide Supplementary Data 4 and
+    8, model annotation and CRIS gene lists. https://pmc-oa-opendata.s3.amazonaws.com/PMC5499209.1/ncomms15107-s5.xlsx
+    https://pmc-oa-opendata.s3.amazonaws.com/PMC5499209.1/ncomms15107-s9.xlsx
+  caveats: Fourteen deposited profiles have no assigned CRIS class. Human-directed arrays can still reflect host
+    cross-hybridization and model selection. These specimens are patient-derived models in mice. Matched clinical
+    tissues overlap and cannot provide disjoint validation. Check original consent, specimen attribution, microsatellite
+    status and data reuse terms. No independent redistribution license was verified.
+- id: geo-gse107422-crc-systemic-recurrence
+  name: Primary colorectal tumor RNA and systemic recurrence labels (GSE107422)
+  category: cancer-genomics
+  species:
+  - human
+  description: GEO sample annotations pair a primary colorectal tumor RNA cohort with a systemic recurrence field.
+    The linked publications also use other studies.
+  scale: 110 GEO sample records and 110 archived compressed tables.
+  modalities:
+  - bulk-rna-seq
+  - clinical-metadata
+  formats:
+  - soft
+  - tar
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE107422&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE107nnn/GSE107422/suppl/GSE107422_RAW.tar
+  license: unknown
+  access: open
+  accessions:
+  - GSE107422
+  - PRJNA420049
+  - SRP125749
+  provenance:
+    maintainer: Korea Research Institutue of Bioscience & Biotechnology / NCBI GEO
+    key_refs:
+    - PMID:31578316
+    - PMID:38816545
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Identifies a primary-site recurrence comparator to distinguish prognosis
+      from metastatic-site sampling.
+  agent_access: Verified public GEO SOFT metadata and compressed text download. The archive file count and a member
+    header were checked. The linked series matrix supplies phenotype metadata only. https://ftp.ncbi.nlm.nih.gov/geo/series/GSE107nnn/GSE107422/matrix/GSE107422_series_matrix.txt.gz
+  caveats: Baseline recurrence is distinct from response to a named drug. The related GSE50760 study supplies
+    different tissue types. Verify donor separation before comparing cohorts. Check original consent, specimen
+    attribution, microsatellite status and data reuse terms. No independent redistribution license was verified.
+- id: crc-liver-relapse-vaf-cn
+  name: Relapsed colorectal liver metastases and paired DNA copy states
+  category: cancer-genomics
+  species:
+  - human
+  description: The authors report colorectal liver metastases and post-treatment relapses. Supplementary Table
+    S2 contains variant-level reference counts, alternate counts, reported VAF and separate total, major and minor
+    copy segments.
+  scale: Nine participants, eight reported MSS and one MSI. Two worksheets with 34,880 variant rows and 11,947
+    segment rows excluding headers.
+  modalities:
+  - mutation-calls
+  - copy-number
+  - longitudinal
+  formats:
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12980905.1/PMC12980905.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12980905.1/13073_2026_1614_MOESM3_ESM.xlsx
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Tomás et al. / NLM PubMed Central
+    key_refs:
+    - 10.1186/s13073-026-01614-0
+    - PMID:41736133
+    verified_on: '2026-12-28'
+  accessions:
+  - PMC12980905
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Allows copy-aware auditing of apparent clonal changes across matched surgical
+      lesions.
+  agent_access: NLM full article XML and direct article attachment. Verified unauthenticated download and supplementary
+    table headers.
+  caveats: Observations span mixed treatment histories and relapses. Check timeline, lesion and missing sites.
+    Mutation rows cannot substitute for independent participants. The article is CC BY 4.0. Separate redistribution
+    terms for the data were not verified.
+- id: crc-crlm-bevacizumab-paired-transcript-annotations
+  name: Nanfang Hospital paired liver metastasis chemotherapy cohort
+  category: cancer-genomics
+  species:
+  - human
+  description: Longitudinal study of first-line bevacizumab plus mFOLFOX6 or FOLFIRI in colorectal liver metastases.
+    Supplementary Table S3 describes transcriptional features. The publication reports cohort-level microsatellite
+    stability.
+  scale: 49 patients and 115 specimens reported across assays in the main study. Table S3 coverage requires verification.
+  modalities:
+  - clinical
+  - longitudinal
+  - transcriptomics
+  formats:
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11722126.1/PMC11722126.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11722126.1/mmc4.xlsx
+  license: CC-BY-NC-ND-4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  access: open
+  provenance:
+    maintainer: Shi et al. / NLM PubMed Central
+    key_refs:
+    - 10.1016/j.xcrm.2024.101838
+    - PMID:39631402
+    verified_on: '2026-12-28'
+  accessions:
+  - PMC11722126
+  - HRA005455
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Identifies an external same-organ chemotherapy response cohort with serial
+      biopsy data.
+  agent_access: NLM open-access article XML and linked supplementary file. Link and file size checked by HTTP
+    HEAD only. Metadata cataloguing only.
+  caveats: Raw sequencing is deposited separately at the Genome Sequence Archive. Do not infer that this attachment
+    contains full expression values, patient-level MSS calls, or progression-specific specimens. Article terms
+    restrict commercial use and redistribution of adaptations. Verify all proposed uses with the rights holder.
+
+- id: geo-gse262796-crc-cetuximab-cell-rna
+  name: Cetuximab sensitivity states in DiFi and LIM1215 RNA counts (GSE262796)
+  category: cancer-genomics
+  species:
+  - human
+  description: Human colorectal cancer cell profiles distinguish six sensitive and twelve resistant sample
+    labels. Both DiFi and LIM1215 contribute one sensitive and two resistant groups.
+  scale: 18 GEO samples and 34,402 workbook feature rows after the header. All expression columns match sample
+    title codes.
+  modalities:
+  - bulk-rna-seq
+  - cell-line
+  formats:
+  - soft
+  - gzip
+  - xls
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262796&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262796/suppl/GSE262796_counts.xls.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE262796
+  - PRJNA1093402
+  provenance:
+    maintainer: Université catholique de Louvain / NCBI GEO
+    key_refs:
+    - GEO:GSE262796
+    - BioProject:PRJNA1093402
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Supports a comparison of observed acquired anti-EGFR expression states
+      against tissue-sensitive clinical signatures.
+  agent_access: Verified public GEO SOFT metadata and compressed text download. Verified binary Excel workbook
+    after gzip decompression. Sample metadata are in https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262796/matrix/GSE262796_series_matrix.txt.gz
+  caveats: Preclinical observations only. Replicates within two cell backgrounds cannot be counted as independent
+    patients. LIM1215 also occurs in GSE299943. The GEO record has no PubMed link. Check original consent,
+    specimen attribution, microsatellite status and data reuse terms. No independent redistribution license
+    was verified.
+- id: geo-gse299943-crc-lim1215-cetuximab
+  name: Parental and cetuximab-resistant LIM1215 transcript counts (GSE299943)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study deposits LIM1215 human colorectal cancer expression profiles for parental and two
+    resistant populations. Three sample titles are present in each group.
+  scale: Nine sample files and nine GEO records.
+  modalities:
+  - bulk-rna-seq
+  - cell-line
+  formats:
+  - soft
+  - tar
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299943&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299943/suppl/GSE299943_RAW.tar
+  license: unknown
+  access: open
+  accessions:
+  - GSE299943
+  provenance:
+    maintainer: Robert Bosch Center for Tumor Diseases / NCBI GEO
+    key_refs:
+    - PMID:41620400
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Provides an additional clinical-signature specificity check in a shared
+      colorectal cell background without a biopsy-site contrast.
+  agent_access: Verified public GEO SOFT metadata and compressed text download. The archive contains nine
+    compressed text files. A member begins directly with gene and value columns. GEO phenotype matrix https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299943/matrix/GSE299943_series_matrix.txt.gz
+  caveats: The three groups arise from one background, also represented in GSE262796. Verify model and sample
+    overlap before any synthesis. These are preclinical observations. The publication discusses additional
+    models outside this deposit. Check original consent, specimen attribution, microsatellite status and data
+    reuse terms. No independent redistribution license was verified.
+
+- id: geo-gse168184-sclc-sbc5
+  name: SBC5 parental and cisplatin-resistant RNA profiles (GSE168184)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series supplies paired expression estimates for a parental and a cisplatin-resistant human SCLC
+    line. Both libraries are annotated SBC5.
+  scale: 2 libraries in one SBC5 family, one per condition.
+  modalities:
+  - RNA-seq
+  - gene-expression
+  - drug-resistance
+  formats:
+  - tsv.gz
+  - soft
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168184/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168184&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168184/suppl/GSE168184_GEO_submission_FPKM.txt.gz
+  size_bytes: 271156
+  license: unknown
+  access: open
+  accessions:
+  - GSE168184
+  - PRJNA706414
+  - SRP309147
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE168184
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Compare the within-line direction of steady-state RNA changes against a later SBC5
+      panel.
+  agent_access: Read the compressed FPKM table. Keep gene_id and gene_short_name separate and validate nonunique
+    symbols. The FTP directory links the series matrix, and the API supplies the public SOFT record.
+  caveats: One library per group precludes within-condition variance estimates. The same named lineage appears in
+    GSE280212. These measurements provide no IC50 or protein endpoint. GEO access is public. Dataset reuse terms
+    remain unverified.
+- id: geo-gse280212-sclc-cisplatin
+  name: SBC5 and DMS273 parental and cisplatin-resistant RNA profiles (GSE280212)
+  category: cancer-genomics
+  species:
+  - human
+  description: The two human SCLC families each have parental and resistant profiles. Twelve workbooks provide expression
+    estimates, exon read counts and gene identifiers.
+  scale: 12 libraries covering two parent families and two conditions with three records per cell line and condition.
+  modalities:
+  - RNA-seq
+  - gene-expression
+  - drug-resistance
+  formats:
+  - tar
+  - xlsx
+  - soft
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280212/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280212&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280212/suppl/GSE280212_RAW.tar
+  size_bytes: 20039680
+  license: unknown
+  access: open
+  accessions:
+  - GSE280212
+  - PRJNA1177374
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE280212
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Check lineage-specific marker directions after cisplatin resistance and compare
+      the repeated SBC5 family against GSE168184.
+  agent_access: Read the 12 workbook members directly from the TAR archive. File labels distinguish P and CPr. TPM
+    and total exon reads are separate columns. The FTP directory links the series matrix, and the API supplies the
+    public SOFT record.
+  caveats: Replicate cultures do not create independent parental lineages. SBC5 overlaps GSE168184 by name. Identical
+    stocks, clinical trajectories, cell surface abundance and pairwise drug responses are not established. GEO access
+    is public. Dataset reuse terms remain unverified.
+- id: geo-gse262593-sclc-cyto-polysome
+  name: Cytoplasmic and polysomal RNA across SCLC cell states (GSE262593)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series lists seven source labels spanning H69, H196, H69M, H82, H82R, H209 and H209A. The four
+    listed count tables contain H69 versus H196 and H69 versus H69M comparisons by RNA fraction.
+  scale: 40 human libraries split evenly between two RNA fractions. Four supplied count tables contain 24 columns
+    across both fractions.
+  modalities:
+  - RNA-seq
+  - polysome-profiling
+  - gene-expression
+  formats:
+  - tsv.gz
+  - soft
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262593/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262593&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262593/suppl/
+  license: unknown
+  access: open
+  accessions:
+  - GSE262593
+  - PRJNA1092617
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE262593
+    - PMID:41735293
+    - 10.1038/s41467-026-69899-8
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Compare shifts in cytoplasmic abundance and polysome association in the same named
+      cell states. H82 and H82R metadata identify a separate resistant comparison.
+  agent_access: Use the four files in the supplemental directory. Verify the source labels in the series matrix
+    and keep the two H69 reference sets distinct. The FTP directory links the series matrix, and the API supplies
+    the public SOFT record.
+  caveats: H82, H82R, H209 and H209A do not appear in the four supplied matrices. Replicate suffixes differ between
+    some count tables and GEO titles. Polysome association is an indirect measure of translation. GSE262596 is a
+    distinct sister study under GSE262597. GEO access is public. Dataset reuse terms remain unverified.
+- id: geo-gse269636-sclc-h526-onvansertib
+  name: H526 parental and onvansertib-resistant SCLC expression (GSE269636)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series contains RNA profiles from parental H526 and its onvansertib-resistant derivative. The
+    downloadable expression table supplies DESeq2-normalized values.
+  scale: 6 libraries from one H526 family with three per condition.
+  modalities:
+  - RNA-seq
+  - gene-expression
+  - drug-resistance
+  formats:
+  - csv.gz
+  - soft
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269636/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269636&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269636/suppl/GSE269636_gene_expression_deseq2_norm_H526.csv.gz
+  size_bytes: 1088297
+  license: unknown
+  access: open
+  accessions:
+  - GSE269636
+  - PRJNA1122852
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE269636
+    - PMID:39941812
+    - 10.3390/cancers17030446
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Test whether a marker shift observed in platinum-resistant models also appears under
+      a distinct resistance context.
+  agent_access: Read the compressed expression CSV using the first column as versioned Ensembl gene identifiers.
+    Confirm condition labels in the series matrix. The FTP directory links the series matrix, and the API supplies
+    the public SOFT record.
+  caveats: A resistance comparison within one line. The endpoint is normalized expression. Treatment, drug inhibition
+    and tissue response cannot be pooled with platinum-derived comparisons. GEO access is public. Dataset reuse
+    terms remain unverified.
+- id: geo-gse296258-sclc-fhsc14-chromatin
+  name: Human-derived SCLC FHSC14 chromatin profiles (GSE296258)
+  category: cancer-genomics
+  species:
+  - human
+  description: The FHSC14 xenograft series records chromatin occupancy measurements by annotated genotype and treatment.
+    Two broad-peak files represent H2AK119ub and H3K27me3.
+  scale: 23 human-tagged libraries from one xenograft lineage, including histone-mark and control records.
+  modalities:
+  - CUT-and-Tag
+  - chromatin-occupancy
+  formats:
+  - bed.gz
+  - soft
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE296nnn/GSE296258/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296258&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE296nnn/GSE296258/suppl/
+  license: unknown
+  access: open
+  accessions:
+  - GSE296258
+  - PRJNA1258284
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE296258
+    - PMID:42414273
+    - 10.1038/s41467-026-75117-2
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Distinguish chromatin evidence from transcript measurements in a related public
+      resistance study.
+  agent_access: Review the SOFT and matrix annotations first. The GEO supplement directory lists two mark-level
+    files. Do not infer per-library counts from those files. The FTP directory links the series matrix, and the
+    API supplies the public SOFT record.
+  caveats: Human-tagged xenograft, with an animal host. Exclude from clinical and cell-line-only analyses. This
+    is a genotype and treatment comparison. Sister series GSE296155 concerns a different PDX model. Related study
+    data under dbGaP phs004087.v2.p1 are controlled and were not accessed. Do not treat them as paired assays. GEO
+    access is public. Dataset reuse terms remain unverified.
+- id: geo-gse334028-sclc-h82-cd276
+  name: H82 control and B7-H3-null RNA profiles (GSE334028)
+  category: cancer-genomics
+  species:
+  - human
+  description: GEO lists six human H82 records split between control and B7-H3-null annotations. The supplemental
+    directory contains one gene count table for the H82 comparison.
+  scale: 6 human H82 libraries, three per annotated genotype.
+  modalities:
+  - RNA-seq
+  - gene-expression
+  formats:
+  - csv.gz
+  - soft
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE334nnn/GSE334028/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE334028&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE334nnn/GSE334028/suppl/
+  license: unknown
+  access: open
+  accessions:
+  - GSE334028
+  - PRJNA1473617
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GSE334028
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC G31. Identify a target-specific expression comparison and keep it separate from longitudinal
+      observations of antigen loss.
+  agent_access: Use the SOFT record and series matrix to identify which specimens are actually deposited. The supplemental
+    directory lists the H82 count file. The FTP directory links the series matrix, and the API supplies the public
+    SOFT record.
+  caveats: This genotype contrast cannot establish spontaneous target loss or acquired drug resistance. The broader
+    study mentions mouse models. Every sample in this GEO accession is annotated human H82. GEO access is public.
+    Dataset reuse terms remain unverified.

@@ -5340,3 +5340,46 @@
   caveats: These are mouse lung cells. Counts of cells are not biological replicate counts. No dataset-specific
     reuse license was identified.
   api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136580&targ=self&form=text&view=full
+
+- id: geo-gse293124-crc-kras-egfr-cosmx
+  name: Serial CRC biopsies on combined KRAS G12C and EGFR inhibition (GSE293124)
+  category: single-cell
+  species:
+  - human
+  description: The CosMx study deposits spatial expression and cell metadata from metastatic colorectal cancer.
+    The field table distinguishes pretreatment, on-treatment, resistant and late specimens. A separate series
+    CSV summarizes selected stromal and immune populations.
+  scale: 14 slide records. The README contains 45 field assignments to 32 sample labels from 12 participants,
+    including eight resistant labels. Seven participants have both baseline and resistant labels.
+  modalities:
+  - spatial-transcriptomics
+  - protein-intensity
+  - clinical-metadata
+  formats:
+  - soft
+  - gzip
+  - tsv
+  - csv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293124&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293124/matrix/GSE293124_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE293124
+  - PRJNA1242847
+  provenance:
+    maintainer: MD Anderson Cancer Center / NCBI GEO
+    key_refs:
+    - PMID:42167227
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Allows progression contrasts stratified by organ and protein staining.
+      Aggregate nested fields to each patient.
+  agent_access: The series matrix lists per-slide files. Verified all 14 expression and 14 cell metadata downloads
+    individually. The field and phenotype key is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293124/suppl/GSE293124_README_sample_annotations.txt
+    and the series-level summary is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293124/suppl/GSE293124_expression_matrix_Alonso.csv.gz
+  caveats: Some fields are unmapped. Slides 5 and 6 have unlabeled fluorescence channels in place of explicit
+    PanCK and CD45 names. Target sets differ. Tissue site changes occur in three of seven paired baseline
+    and resistant cases. Late and resistant are distinct. Confirm MSS status and reuse terms.
