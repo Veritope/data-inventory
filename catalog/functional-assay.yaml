@@ -6090,11 +6090,16 @@
     - presentation
     - design
     why: EP-003 and G33 assess patient matching and organoid-specific expression.
-  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects counts_htseq_GeneInfo.csv.gz.
-    Use !Series_supplementary_file for all 3 file links. The separate ENA TSV lists 24 runs. Check availability,
-    file sizes and MD5 individually.
-  caveats: The experimental conditions and paired specimens share donors. Organoids retain selected epithelial
-    states. Dataset reuse terms unverified.
+  agent_access: All 24 RNA count headers match the public title and description codes after recognizing the
+    implicit control suffix in the description. Six study labels each span both tissues and both title-defined
+    conditions.
+  caveats: Despite the recorded metadata correction, six of the 24 GEO titles conflict with treatment characteristics,
+    all in healthy organoids. Both healthy samples in every donor share a single treatment field value. Use
+    caution with treatment effects. Tissue summaries across conditions are a separate question. Verify study
+    permissions.
+  size_bytes: 2101898
+
+
 - id: geo-gse172404-colon-organoid-conditions
   name: Human colon organoid condition and donor reference (GEO GSE172404)
   category: functional-assay
@@ -26835,3 +26840,737 @@
   agent_access: Verified OSF project, folder and file metadata against the DataCite record on 2026-12-28. The
     public API lists both file sizes, SHA-256 digests and download links. Some metadata requests intermittently
     failed.
+
+- id: geo-gse143782-colon-rectal-organoid-calcitriol
+  name: Colon, rectal and rectal tumor organoids across two treatment conditions (GEO GSE143782)
+  category: functional-assay
+  species:
+  - human
+  description: GEO titles assign 12 records each to colon, rectum and rectal tumor, distributed equally between
+    vehicle and calcitriol. There are 11 distinct study patient numbers in titles. Public tables include control
+    and tissue comparisons.
+  scale: 36 GEO records on GPL16791.
+  modalities:
+  - bulk-rna-seq
+  - organoid
+  - treatment-response
+  formats:
+  - soft
+  - gzip
+  - xls
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143782&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143782/suppl/GSE143782_Fig2B_Recto_Tumor_vs_Healthy_control_cpm-2.xls.gz
+  size_bytes: 2794354
+  accessions:
+  - GSE143782
+  - PRJNA601668
+  - SRP242197
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143782&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: Each donor label appears uniquely for its tissue-by-condition combination. Only one title label
+    spans all three tissues, five span both unaffected tissues and five occur only in the tumor group. Do not
+    treat the six rectal tumor and six unaffected rectal sources as six within-patient pairs. Confirm study-specific
+    reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:32824266
+    - 10.3390/cancers12082302
+    - GEO:GSE100785
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: pmc-13316694-crc-pdo-pathway-eligibility
+  name: Colorectal organoid study inclusion, pathway enrichment and MYC or PRC classifications
+  category: functional-assay
+  species:
+  - human
+  description: The clinical, enrichment and inclusion summaries distinguish 41 organoid sources, 20 profiles
+    used in a pathway comparison and 25 in a score-based classification.
+  scale: Four workbooks, including 53 worksheet rows and 21 columns in Table 5.
+  modalities:
+  - organoid
+  - clinical-metadata
+  - gene-set-enrichment
+  formats:
+  - xml
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/PMC13316694.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc9.xlsx
+  size_bytes: 19684
+  license: unknown
+  access: open
+  accessions:
+  - PMC13316694:Tables-2-5-6-7
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:42349318
+    - 10.1016/j.tranon.2026.102878
+    - KAP241792
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Checks attrition and subtype-specific interpretation of a colorectal organoid
+      biobank.
+  agent_access: Verified the headings and structure of Table 5, the clinical worksheet at https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc6.xlsx,
+    classification at https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc10.xlsx and inclusion information
+    at https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc11.xlsx.
+  caveats: The authors direct drug screening data requests to the corresponding author. These tables do not
+    constitute a complete drug-response matrix. The primary sequencing archive citation is unverified outside
+    the paper. Aggregate outputs only. Confirm original publication and reuse terms.
+- id: pmc-12637260-paired-crc-organoid-auc
+  name: Matched primary and liver metastatic colorectal organoid drug-response area measurements
+  category: functional-assay
+  species:
+  - human
+  description: Table S6 supplies area under dose-response curve summaries for 21 drugs, including irinotecan,
+    fluorouracil and oxaliplatin. Companion tables describe the model origins, library, pathway scores and
+    multivariate input data.
+  scale: Eleven model columns and 21 drug rows in Table S6.
+  modalities:
+  - organoid
+  - treatment-response
+  - drug-screen
+  - gene-set-enrichment
+  formats:
+  - xml
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/PMC12637260.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc14.xlsx
+  size_bytes: 11063
+  license: unknown
+  access: open
+  accessions:
+  - PMC12637260:Tables-S1-S2-S4-S6-S8
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:41192148
+    - 10.1016/j.tranon.2025.102592
+    - GEO:GSE28702
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Checks lesion-specific model response and whether organoid signals generalize
+      between sites.
+  agent_access: Read the fourth worksheet row of Table S6 for column headings. Verified the other structures
+    at https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc9.xlsx, https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc10.xlsx,
+    https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc12.xlsx and https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc16.xlsx.
+  caveats: Multiple organoids arise from the same donor. AUC summarizes technical replicates. Verify direction,
+    normalization and case-level lesion grouping. The article also reuses GSE28702, a distinct clinical dataset.
+    A drug assay is not a patient outcome. Confirm original publication and reuse terms.
+- id: pmc-10141529-crc-organoid-stroma-contrasts
+  name: Paired colorectal organoid and fibroblast expression contrasts and cell markers
+  category: functional-assay
+  species:
+  - human
+  description: The supplements contain protein and RNA differences, organoid and stromal contrast tables, and
+    two paired marker and expression workbooks from single-cell reference analyses.
+  scale: Eight workbooks. Supplementary Table 3 contains three worksheets each with 1,743 rows and 81 columns.
+  modalities:
+  - organoid
+  - fibroblast
+  - proteomics
+  - differential-expression
+  formats:
+  - xml
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10141529.1/PMC10141529.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10141529.1/mmc3.xlsx
+  size_bytes: 4303703
+  license: unknown
+  access: open
+  accessions:
+  - PMC10141529:Tables-1-8
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:36868311
+    - 10.1016/j.jcmgh.2023.02.014
+    - GEO:GSE198697
+    - PXD032047
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Checks how cultured epithelium and supporting cells change expression
+      measurements.
+  agent_access: Verified worksheet names and dimensions in all eight supplements. Read Table 3 for organoid
+    contrasts and Table 4 at https://pmc-oa-opendata.s3.amazonaws.com/PMC10141529.1/mmc4.xlsx for fibroblast
+    comparisons.
+  caveats: These are derivative results with repeated source backgrounds. Reuse of GEO and protein datasets
+    does not establish separate cohorts. Check count tables, scale and missingness before testing an individual
+    gene. Confirm original publication and reuse terms.
+- id: aacr-sclc-sg-trop2-clinical
+  name: SCLC sacituzumab govitecan response by Trop-2 staining
+  category: functional-assay
+  species:
+  - human
+  description: Best reported response by Trop-2 immunohistochemistry grade in small cell lung cancer treated
+    with sacituzumab govitecan.
+  scale: Table S1 reports 23 evaluable observations across four staining grades and three response categories.
+  modalities:
+  - clinical
+  - drug-response
+  - immunohistochemistry
+  formats:
+  - pdf
+  landing_url: https://api.figshare.com/v2/articles/22466111
+  download_url: https://ndownloader.figshare.com/files/39917489
+  size_bytes: 151860
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/1078-0432.22466111.v1
+  - 10.1158/1078-0432.22466114.v1
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/1078-0432.CCR-17-0933
+    - 10.1158/1078-0432.22466111.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Connects a possible ADC delivery marker with clinical response in previously treated SCLC.
+  agent_access: The public Figshare metadata record links to the file and its license. Read Table S1 for the
+    aggregate cross-tabulation and Figure S2 for supporting information. Additional records with this study
+    include https://api.figshare.com/v2/articles/22466114.
+  caveats: The table combines starting-dose groups. Figure and table concern the same study. The license applies
+    to the listed Figshare records. Check separate terms for the parent publication.
+- id: aacr-crc-liver-pdo-neoadjuvant
+  name: Colorectal liver metastasis organoid response after neoadjuvant treatment
+  category: functional-assay
+  species:
+  - human
+  description: Organoid and lesion annotations, screened drugs and published ex vivo drug sensitivity ranks
+    for colorectal liver metastases.
+  scale: Three supplemental sheets. Table S3 reports 15 neoadjuvant treatment histories with lesion-level ranks.
+  modalities:
+  - clinical
+  - drug-response
+  - organoid
+  formats:
+  - xlsx
+  landing_url: https://api.figshare.com/v2/articles/22476536
+  download_url: https://ndownloader.figshare.com/files/39928037
+  size_bytes: 37888
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/1078-0432.22476536.v1
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/1078-0432.CCR-19-3637
+    - 10.1158/1078-0432.22476536.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Links prior treatment and radiological response with lesion-specific ex vivo pharmacology.
+  agent_access: The public Figshare metadata record links to the file and its license. Use Tables S1 to S3.
+    Read visible merged ranges, preserve ND values and retain donor and lesion structure.
+  caveats: The off-label ranks in S3 are a selection. Treatment combinations may be represented by individual
+    agents or substitutes. Check for model overlap with other series from the Oslo group. The license applies
+    to the listed Figshare records. Check separate terms for the parent publication.
+- id: aacr-crc-peritoneal-organoid-response
+  name: Colorectal peritoneal metastasis organoid treatment and drug responses
+  category: functional-assay
+  species:
+  - human
+  description: Clinical treatment before and after specimen collection, organoid screening availability, exome
+    annotations, drug panels and comparison with FOLFOX response.
+  scale: Tables S1 and S2 and Figures S3 to S5. Figure S4 shows nine peritonoids tested with FOLFOX.
+  modalities:
+  - clinical
+  - drug-response
+  - organoid
+  - wes
+  formats:
+  - pdf
+  - xls
+  landing_url: https://api.figshare.com/v2/articles/22474991
+  download_url: https://ndownloader.figshare.com/files/39926486
+  size_bytes: 594672
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/1078-0432.22474991.v1
+  - 10.1158/1078-0432.22474994.v1
+  - 10.1158/1078-0432.22475000.v1
+  - 10.1158/1078-0432.22475003.v1
+  - 10.1158/1078-0432.22475006.v1
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/1078-0432.CCR-20-0073
+    - 10.1158/1078-0432.22474991.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Compares ex vivo activity and clinical response in a metastatic colorectal cancer setting.
+  agent_access: The public Figshare metadata record links to the file and its license. See Table S2 for specimen
+    and therapy annotations. Table S1 lists panels and genomic information. Figure S4 indicates clinical outcome
+    categories by color. Additional records with this study include https://api.figshare.com/v2/articles/22474994,
+    https://api.figshare.com/v2/articles/22475000, https://api.figshare.com/v2/articles/22475003, https://api.figshare.com/v2/articles/22475006.
+  caveats: The response comparison includes indeterminate outcomes. Therapy timing requires explicit support
+    before interpreting a prospective match. The license applies to the listed Figshare records. Check separate
+    terms for the parent publication.
+- id: aacr-sg-talazoparib-breast-clinical
+  name: Sacituzumab govitecan and talazoparib phase 1b outcomes
+  category: functional-assay
+  species:
+  - human
+  description: Clinical outcomes, biomarkers, baseline characteristics, adverse events and patient flow for
+    sequential and concurrent treatment groups in breast cancer.
+  scale: The flow diagram shows 30 treatment starters and 26 with restaging.
+  modalities:
+  - clinical
+  - drug-response
+  - adverse-events
+  formats:
+  - pdf
+  landing_url: https://api.figshare.com/v2/articles/26302797
+  download_url: https://ndownloader.figshare.com/files/47686878
+  size_bytes: 47273
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/1078-0432.26302797.v1
+  - 10.1158/1078-0432.26302794.v1
+  - 10.1158/1078-0432.26302806.v1
+  - 10.1158/1078-0432.26302812.v1
+  - 10.1158/1078-0432.26302815.v1
+  - 10.1158/1078-0432.26302818.v1
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/1078-0432.CCR-24-0428
+    - 10.1158/1078-0432.26302797.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides a comparison of treatment sequence and possible response markers in a TOP1 payload study.
+  agent_access: The public Figshare metadata record links to the file and its license. Use Table S5 with Figure
+    S3 for denominators. Tables S1, S2 and S6 and Figure S4 supply related information. Additional records
+    with this study include https://api.figshare.com/v2/articles/26302794, https://api.figshare.com/v2/articles/26302806,
+    https://api.figshare.com/v2/articles/26302812, https://api.figshare.com/v2/articles/26302815, https://api.figshare.com/v2/articles/26302818.
+  caveats: Denominators differ by analysis, treatment group, assessment availability and biomarker. Check table
+    margins before combining summaries. The license applies to the listed Figshare records. Check separate
+    terms for the parent publication.
+- id: aacr-top1-adc-clinical-histories
+  name: Treatment histories in a breast cancer TOP1 alteration case series
+  category: functional-assay
+  species:
+  - human
+  description: Selected breast cancer histories reporting treatment with first and second antibody–drug conjugates.
+  scale: Four case rows in Supplemental Table S1.
+  modalities:
+  - clinical
+  - drug-response
+  formats:
+  - docx
+  landing_url: https://api.figshare.com/v2/articles/29072266
+  download_url: https://ndownloader.figshare.com/files/54563134
+  size_bytes: 14959
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/1078-0432.29072266
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/1078-0432.CCR-24-2771
+    - 10.1158/1078-0432.29072266
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Documents treatment histories used to study acquired resistance to TOP1 payloads.
+  agent_access: The public Figshare metadata record links to the file and its license. See the single DOCX
+    table. Restrict reporting to aggregate context.
+  caveats: Cases were selected for a TOP1 alteration. Treatment combinations, incomplete observation and assay
+    timing limit comparisons. This table has no population denominator. The license applies to the listed Figshare
+    records. Check separate terms for the parent publication.
+- id: aacr-breast-adc-payload-comparison
+  name: Antibody–drug conjugate and free payload sensitivity in breast cancer models
+  category: functional-assay
+  species:
+  - human
+  description: IC50 summaries, confidence limits and related comparisons of parent and previously drug-selected
+    human breast cancer models. Includes related source tables and a literature summary.
+  scale: Four parental model backgrounds in Table 3. The linked records contain five tables and one supplementary
+    figure file.
+  modalities:
+  - drug-response
+  - cell-line
+  - protein-expression
+  formats:
+  - xlsx
+  - pdf
+  landing_url: https://api.figshare.com/v2/articles/32712528
+  download_url: https://ndownloader.figshare.com/files/65637441
+  size_bytes: 11615
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/1078-0432.32712528
+  - 10.1158/1078-0432.32712522
+  - 10.1158/1078-0432.32712525
+  - 10.1158/1078-0432.32712531
+  - 10.1158/1078-0432.32712534
+  - 10.1158/1078-0432.32712537
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/1078-0432.CCR-25-3321
+    - 10.1158/1078-0432.32712528
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Distinguishes the target and payload contributions to drug sensitivity in published model comparisons.
+  agent_access: The public Figshare metadata record links to the file and its license. Use Table 3 for matched
+    measurements. Table 1 reports protein signals and Table 2 summarizes previously published clinical studies.
+    Additional records with this study include https://api.figshare.com/v2/articles/32712522, https://api.figshare.com/v2/articles/32712525,
+    https://api.figshare.com/v2/articles/32712531, https://api.figshare.com/v2/articles/32712534, https://api.figshare.com/v2/articles/32712537.
+  caveats: Some confidence limits are unavailable or censored. Table 2 reuses clinical publications including
+    Huppert and Poumeaud. Do not treat it as a separate cohort. The license applies to the listed Figshare
+    records. Check separate terms for the parent publication.
+- id: aacr-moscato-01-pfs-pairs
+  name: MOSCATO 01 previous and matched treatment PFS comparison
+  category: functional-assay
+  species:
+  - human
+  description: Individual paired progression-free survival bars for prior and genomically matched therapy in
+    refractory advanced cancers.
+  scale: One supplementary chart and a separate legend. The publication reports 199 matched treatments and
+    a ratio endpoint for 193 patients.
+  modalities:
+  - clinical
+  - drug-response
+  formats:
+  - pdf
+  landing_url: https://api.figshare.com/v2/articles/22532269
+  download_url: https://ndownloader.figshare.com/files/39995494
+  size_bytes: 378906
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/2159-8290.22532269.v1
+  - 10.1158/2159-8290.22532266.v1
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/2159-8290.CD-16-1396
+    - 10.1158/2159-8290.22532269.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides an observational benchmark for within-person comparison of consecutive treatment outcomes.
+  agent_access: The public Figshare metadata record links to the file and its license. See Supplementary Figure
+    2 and its paired legend. The bars align at the start of the second treatment. Additional records with this
+    study include https://api.figshare.com/v2/articles/22532266.
+  caveats: The raster chart has limited precision. Confirm eligibility and censoring against the publication
+    before assigning endpoint status. The trial covers many tumors and treatments. The license applies to the
+    listed Figshare records. Check separate terms for the parent publication.
+- id: aacr-mgh-sclc-pdx-fidelity
+  name: SCLC xenograft genomic and functional fidelity supplement
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Patient-derived xenograft genomic and expression summaries from a small cell lung cancer model
+    collection.
+  scale: Tables S3 to S8 are in one workbook. Tables S1 and S2 are in a related document.
+  modalities:
+  - rna-seq
+  - gene-expression
+  - xenograft
+  formats:
+  - xlsx
+  - docx
+  landing_url: https://api.figshare.com/v2/articles/22532980
+  download_url: https://ndownloader.figshare.com/files/39996226
+  size_bytes: 11962124
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/2159-8290.22532980.v1
+  - 10.1158/2159-8290.22532983.v1
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/2159-8290.CD-17-0935
+    - 10.1158/2159-8290.22532980.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides molecular reference data for previously treated SCLC models.
+  agent_access: The public Figshare metadata record links to the file and its license. Use the workbook sheet
+    names, including Table S7 for expression. See GSE110853 for a related molecular archive. Additional records
+    with this study include https://api.figshare.com/v2/articles/22532983.
+  caveats: The model collection may overlap later MGH SCLC studies. Multiple model passages or derivations
+    can come from a common founder. The license applies to the listed Figshare records. Check separate terms
+    for the parent publication.
+- id: aacr-mgh-sclc-ot-expression
+  name: Relapsed SCLC olaparib and temozolomide expression supplement
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Gene expression data and summaries from a small cell lung cancer study of olaparib and temozolomide.
+  scale: Supplementary Tables 4 and 5 share one workbook. Table 4 has more than 16,000 data rows.
+  modalities:
+  - rna-seq
+  - gene-expression
+  - xenograft
+  formats:
+  - xlsx
+  landing_url: https://api.figshare.com/v2/articles/22536914
+  download_url: https://ndownloader.figshare.com/files/40000214
+  size_bytes: 10360150
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/2159-8290.22536914.v1
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/2159-8290.CD-19-0582
+    - 10.1158/2159-8290.22536914.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Supports comparisons of transcript profiles with model drug sensitivity in recurrent SCLC.
+  agent_access: The public Figshare metadata record links to the file and its license. Use the workbook labels
+    to identify the two tables and the model columns.
+  caveats: Expression columns alone cannot establish matched clinical outcomes. Check for repeated models across
+    MGH studies. The license applies to the listed Figshare records. Check separate terms for the parent publication.
+- id: aacr-mgh-sclc-pdx-history-response
+  name: SCLC xenograft clinical histories and chemotherapy response
+  category: functional-assay
+  species:
+  - human
+  - mouse
+  description: Published treatment histories, model response tables and molecular annotations from a study
+    of acquired cross-resistance in small cell lung cancer.
+  scale: Tables S1 through S7 plus three linked figures. The response sheet contains records for more than
+    50 xenografts.
+  modalities:
+  - clinical
+  - drug-response
+  - xenograft
+  - gene-expression
+  formats:
+  - xlsx
+  - pdf
+  landing_url: https://api.figshare.com/v2/articles/25729150
+  download_url: https://ndownloader.figshare.com/files/46022881
+  size_bytes: 11441011
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1158/2159-8290.25729150.v1
+  - 10.1158/2159-8290.25729159.v1
+  - 10.1158/2159-8290.25729162.v1
+  - 10.1158/2159-8290.25729201.v1
+  provenance:
+    maintainer: Study authors and American Association for Cancer Research via Figshare
+    key_refs:
+    - 10.1158/2159-8290.CD-23-0656
+    - 10.1158/2159-8290.25729150.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Connects prior exposure and published response to chemotherapy across multiple SCLC models.
+  agent_access: The public Figshare metadata record links to the file and its license. Read the workbook legends,
+    S1 for clinical treatment history and S6 for model response. Figures S1, S7 and S8 describe the outcome,
+    growth and treatment comparisons. Additional records with this study include https://api.figshare.com/v2/articles/25729159,
+    https://api.figshare.com/v2/articles/25729162, https://api.figshare.com/v2/articles/25729201.
+  caveats: Separate xenograft outcomes from patient benefit. A person may contribute several model records.
+    Verify exact model names, treatment timing and tumor histology, and account for related MGH series. The
+    license applies to the listed Figshare records. Check separate terms for the parent publication.
+- id: melhorn-nen-pfs-sequences
+  name: Neuroendocrine neoplasm PFS and treatment sequences
+  category: functional-assay
+  species:
+  - human
+  description: First-line and second-line progression-free intervals in a retrospective neuroendocrine neoplasm
+    cohort, with histology and therapy sequence summaries.
+  scale: Supplementary Figures S5 and S6 report 150 second-line progressions and 177 total observations, respectively.
+  modalities:
+  - clinical
+  - drug-response
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12660416/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12660416.1/259_2025_7411_MOESM1_ESM.pdf
+  size_bytes: 637270
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC12660416
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1007/s00259-025-07411-y
+    - PMID:40542150
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides a clinical comparison of matched treatment durations with documented censoring and tumor
+      classification.
+  agent_access: Read Figures S5 and S6 together with the definitions and Figure 2 of the article. Related file
+    at https://pmc-oa-opendata.s3.amazonaws.com/PMC12660416.1/PMC12660416.1.pdf
+  caveats: The progression-only and partially censored figures overlap. Multiple sequence-specific comparisons
+    can involve the same person. Histology and treatment case mix differ.
+- id: hlevnjak-catch-mbc-pfs
+  name: CATCH clinical breast cancer treatment comparisons
+  category: functional-assay
+  species:
+  - human
+  description: Molecular tumor board recommendations, clinical outcomes and consecutive progression-free intervals
+    for metastatic breast cancer.
+  scale: 558 consecutive recruits and 137 eligible patients in the PFS comparison.
+  modalities:
+  - clinical
+  - drug-response
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12811195/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12811195.1/PMC12811195.1.pdf
+  size_bytes: 1230118
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC12811195
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1002/ijc.70208
+    - PMID:41170836
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides consecutive treatment outcomes and implementation labels for a clinical benchmark.
+  agent_access: Use Figure 4 for paired cumulative durations, status arrows and treatment labels. See the supplement
+    for quality and implementation information. Related file at https://pmc-oa-opendata.s3.amazonaws.com/PMC12811195.1/IJC-158-1675-s001.pdf
+  caveats: PFS ascertainment is conditional on reaching treatment implementation. The molecular sequencing
+    deposit GHGAS52546615103987 has separate controlled access.
+- id: sultova-lmu-mbc-pfs
+  name: LMU breast cancer molecular tumor board treatment outcomes
+  category: functional-assay
+  species:
+  - human
+  description: Prior and recommended therapy progression-free intervals with clinical treatment annotations
+    for metastatic breast cancer.
+  scale: 100 registry participants and 16 implemented treatment recommendations reported in Table 4.
+  modalities:
+  - clinical
+  - drug-response
+  formats:
+  - pdf
+  - zip
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8074310/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8074310.1/PMC8074310.1.pdf
+  size_bytes: 2753629
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC8074310
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.3390/diagnostics11040733
+    - PMID:33924134
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides a small comparator cohort with paired progression intervals and an explicit prior-treatment
+      definition.
+  agent_access: Read Table 4 with Figure 6 and the stated follow-up rules. Use the figure legend for ongoing
+    PFS and the separate table footnote for an unusually short prior interval. Related file at https://pmc-oa-opendata.s3.amazonaws.com/PMC8074310.1/diagnostics-11-00733-s001.zip
+  caveats: The summary ratios are displayed to limited precision. Match the chart and table by paired measures
+    before comparing follow-up, and avoid treating them as separate cohorts.
+- id: khanna-her2-gi-serial-therapy
+  name: Serial HER2 treatment in gastrointestinal cancer
+  category: functional-assay
+  species:
+  - human
+  description: Treatment sequences, molecular subgroup summaries and clinical outcomes of HER2-directed treatment
+    in gastrointestinal cancers.
+  scale: 103 people in the cohort. Figure 2 reports 26 recipients of multiple HER2-directed agents.
+  modalities:
+  - clinical
+  - drug-response
+  formats:
+  - pdf
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13474698/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13474698.1/PMC13474698.1.pdf
+  size_bytes: 2050411
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC13474698
+  provenance:
+    maintainer: Study authors via NCBI PubMed Central
+    key_refs:
+    - 10.1186/s12885-026-16309-3
+    - PMID:42271289
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31. Provides a cross-indication comparator for treatment sequences and prior HER2 exposure.
+  agent_access: See Figure 2 of the article with Tables S4 and S5 and Figure S2 of the supplement. Related
+    file at https://pmc-oa-opendata.s3.amazonaws.com/PMC13474698.1/12885_2026_16309_MOESM1_ESM.pdf
+  caveats: The growth modulation index table selects favorable treatment episodes. The available sequence counts
+    and illustrative cases cannot establish an unselected paired duration cohort.

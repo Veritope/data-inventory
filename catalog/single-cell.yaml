@@ -3024,17 +3024,16 @@
   commercial_use: null
 
 - id: moorman-2024-mss-crc-metastasis-plasticity
-  name: Moorman et al. 2024 — Paired Primary & Liver-Metastatic Human Microsatellite-Stable (MSS) Colorectal Cancer Lineage-Plasticity Single-Cell Atlas (MSKCC / CELLxGENE)
+  name: Moorman et al. 2024 — Paired Primary & Liver-Metastatic Human Microsatellite-Stable (MSS) Colorectal
+    Cancer Lineage-Plasticity Single-Cell Atlas (MSKCC / CELLxGENE)
   category: single-cell
   species:
   - human
-  description: 'Single-cell RNA-seq atlas of 83 synchronously resected primary colorectal tumors, matched
-    liver metastases, normal colon mucosa, and normal liver specimens from 31 verified human microsatellite-stable
-    (MSS) colorectal cancer patients at Memorial Sloan Kettering Cancer Center (Moorman et al., Nature 2024).
-    Maps progressive non-genetic lineage plasticity from LGR5+ intestinal stem-like states through fetal
-    progenitor (`EMP1+`/onco-fetal) to squamous and neuroendocrine-like metastatic persister states under
-    chemotherapy pressure.'
-  scale: '83 synchronous primary CRC, liver metastasis, normal colon & normal liver samples from 31 human MSS CRC patients (curated CELLxGENE .h5ad objects incl. 47,107 primary tumor epithelial cells)'
+  description: Single-cell RNA profiles of colorectal tumors, metastases, adjacent mucosa and liver in a study
+    of 31 participants undergoing synchronous surgery at Memorial Sloan Kettering. The article studies intestinal,
+    fetal and alternative lineage states during metastasis.
+  scale: 83 specimens from a 31-person study. The metastasis group includes 29 liver samples and additional
+    sites.
   modalities:
   - scrna-seq
   - tumor
@@ -3053,25 +3052,30 @@
   accessions:
   - 'CZ CELLxGENE: 1cbfb478-2c7f-4d15-b522-9f74e9fe52a8'
   provenance:
-    maintainer: Dana Pe'er & Karuna Ganesh Labs (Memorial Sloan Kettering Cancer Center; hosted on CZ CELLxGENE Discover)
+    maintainer: Dana Pe'er & Karuna Ganesh Labs (Memorial Sloan Kettering Cancer Center; hosted on CZ CELLxGENE
+      Discover)
     key_refs:
     - 10.1038/s41586-024-08150-0
-    - PMID:39478225
-  last_updated: '2024-10'
+    - PMID:39478232
+    - PMC11754107
+    verified_on: '2026-12-28'
+  last_updated: 2024-10
   relevance:
     programs:
     - presentation
     - design
-    why: 'Gold-standard patient-matched primary-vs-liver-metastasis 100% human MSS CRC cohort directly
-      powering EP-003-HUMAN-MSS-CRC (metastatic refractory & Stage II-III liver-met-free interception),
-      Planet X G31 chemo-persister target survival audits, and Spec 0034 Phase IV (v12.0) Wall 12
-      non-genetic Waddington lineage-plasticity switching.'
-  agent_access: 'Unauthenticated programmatic download of curated AnnData `.h5ad` objects and metadata via
-    the CZ CELLxGENE Discover Curation REST API (`1cbfb478-2c7f-4d15-b522-9f74e9fe52a8`).'
-  caveats: 'CELLxGENE API dataset records report `license=None` (marked unknown conservatively; verify
-    redistribution terms before commercial bundling). Separate pre-treated vs chemo-naive patient samples
-    using donor clinical treatment metadata so FOLFIRI/FOLFOX-induced fetal/squamous plasticity is not
-    conflated with treatment-naive baseline states. Human only.'
+    why: Gold-standard patient-matched primary-vs-liver-metastasis 100% human MSS CRC cohort directly powering
+      EP-003-HUMAN-MSS-CRC (metastatic refractory & Stage II-III liver-met-free interception), Planet X G31
+      chemo-persister target survival audits, and Spec 0034 Phase IV (v12.0) Wall 12 non-genetic Waddington
+      lineage-plasticity switching.
+  agent_access: Use the verified CELLxGENE collection API and linked publication. Check the source patient
+    and tissue metadata, retaining the indeterminate status and separate organ sites. The direct link is the
+    collection landing page.
+  caveats: The study describes the group as MSS or pMMR. The Methods explicitly record one microsatellite status
+    as indeterminate. Do not assume confirmed MSS in all 31 people. Synchronous sampling alone cannot measure
+    within-person treatment evolution. Distinguish tumor sites and treatment histories. Verify primary and
+    derivative release permissions.
+
 
 - id: gse225857-wang-2023-crlm-spatial-scrna
   name: Spatial and single-cell profiling of CRC and liver metastases (Wang 2023, GSE225857)
@@ -4540,7 +4544,8 @@
   - human
   description: Nine subject prefixes each map to eight records across primary versus organoid, tumor versus
     adjacent tissue, and RNA versus chromatin. GEO lists 36 HDF5 files plus a separate archive.
-  scale: 72 GEO sample records
+  scale: 72 GEO assay records across nine donors and four material classes. Separate 36 expression HDF5 files
+    contain 143,282 nuclei.
   modalities:
   - single-nucleus-rna-seq
   - single-nucleus-atac-seq
@@ -4566,11 +4571,16 @@
     - presentation
     - comparative
     why: EP-003 joint expression and accessibility measurements with matched normal and tumor-derived models.
-  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects RAW.tar.
-    Use !Series_supplementary_file for all 37 file links. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
-  caveats: The 72 assay records represent nine source labels. Raw human reads are controlled at EGA. Adjacent
-    mucosa and derived cultures are distinct comparators. Dataset reuse terms unverified.
+  agent_access: For expression, select the 36 .h5 links in the series SOFT record. The direct RAW.tar endpoint
+    is separate. The four tissue and organoid classes were verified from GEO titles, HDF5 labels and publication
+    Table S10. All 36 matrices were verified. Table S12 is in https://pmc-oa-opendata.s3.amazonaws.com/PMC12541563.1/IJC-157-2619-s001.pdf.
+  caveats: The retained material records map to 27 reported RNA library codes. Nine libraries include two retained
+    sources. Account for donor and shared preparation. MSIsensor-RNA predicted 3,612 of 3,624 eligible cells
+    as stable, which does not establish individual DNA status. Raw human reads are controlled at EGA. Verify
+    study terms.
+  size_bytes: 31263416320
+
+
 - id: geo-gse120065-crc-organoid-single-cell
   name: Single-cell transcriptomes of colorectal tissue and derived organoids (GEO GSE120065)
   category: single-cell
@@ -4578,7 +4588,8 @@
   - human
   description: The 52 records span 18 tumor organoid, 17 tumor tissue, nine normal tissue and eight normal
     organoid libraries from a seven-patient study. A TPM table accompanies per-library files.
-  scale: 52 GEO sample records
+  scale: 52 sample records and 4,792 released single-cell TPM columns across seven donors. Six have all four
+    material types. The tumor tissue and tumor culture comparison includes all seven.
   modalities:
   - single-cell-rna-seq
   - organoid
@@ -4603,10 +4614,15 @@
     - presentation
     - comparative
     why: EP-003 can quantify cell-composition differences between tissue and organoid in a single study.
-  agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects Colon_Cancer_Organoid_TPM.txt.gz.
-    Use !Series_supplementary_file for all 2 file links.
-  caveats: All 52 sample accessions also occur in the parent GSE121455. Its other six records belong to
-    a separate bulk arm. Do not treat the TPM table as raw counts. Dataset reuse terms unverified.
+  agent_access: The direct TPM header has an exact one-to-one match to the 4,792 keys in the per-record Info
+    files at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120065/suppl/GSE120065_RAW.tar. The deposited
+    TPM columns each total approximately one million. Respect the public donor and material groupings.
+  caveats: All 52 sample accessions occur in GSE121455. Another six are bulk samples. Table S2 in the publication
+    has 4,445 cells and lacks exact key correspondence to this deposit. Partial first-letter harmonization
+    is unverified. TPM is normalized expression. Study terms apply.
+  size_bytes: 83648195
+
+
 - id: geo-gse271285-crc-liver-spatial-areas
   name: Spatial areas in colon, primary cancer and liver metastasis (GEO GSE271285)
   category: single-cell
@@ -4814,7 +4830,8 @@
   - human
   description: The series spans primary CRC, adjacent tissue and peripheral blood in patients receiving neoadjuvant
     anti-PD-1. Public GEO metadata link sample annotations and TCR data.
-  scale: 169 GEO samples from 22 patients
+  scale: 169 GEO specimens and 975,275 matrix columns. The 22 patient labels each have tumor Pre and Post records.
+    Fourteen additional on-treatment tumors have ten distinct labels.
   modalities:
   - single-cell-rna-seq
   - tcr-seq
@@ -4823,6 +4840,7 @@
   - soft
   - tsv
   - gzip
+  - mtx
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236581
   api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236581&targ=self&form=text&view=full
   accessions:
@@ -4835,15 +4853,24 @@
     key_refs:
     - 10.1016/j.ccell.2024.06.009
     - PMID:38981439
+    - PMID:42373609
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - design
     why: Identify potential source populations for immune-associated CRC signals.
-  agent_access: Use the GEO series text endpoint for structured metadata and public supplementary links. Preserve
-    repeated donor IDs.
-  caveats: Treatment and mismatch-repair status need explicit stratification. GEO directs raw sequence access
-    to GSA. Check restrictions there. This row covers only public GEO material. Verify permission for commercial
-    reuse.
+  agent_access: Use the public metadata https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236581&targ=gsm&form=text&view=brief
+    to determine treatment stage. The matrix matched the full barcode, library total and detected-gene annotations.
+    The linked files are https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236581/suppl/GSE236581_CRC-ICB_metadata.txt.gz,
+    https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236581/suppl/GSE236581_barcodes.tsv.gz, https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236581/suppl/GSE236581_features.tsv.gz.
+    Use Ident for the sample join.
+  caveats: The ordinal cell-level field does not uniquely distinguish on-treatment and post-treatment. Patient-level
+    response and mismatch repair require separate confirmation. The article and a later reanalysis discuss
+    the dMMR or MSI-H setting. Raw access has separate restrictions. Verify reuse rights.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236581/suppl/GSE236581_counts.mtx.gz
+  size_bytes: 4232498668
+
+
 - id: zenodo-13901180-stage-iii-crc-imc
   name: Stage III colorectal cancer imaging mass cytometry and cell coordinates (Zenodo 13901180)
   category: single-cell
@@ -5006,14 +5033,17 @@
   category: single-cell
   species:
   - human
-  description: The first two worksheets describe 83 bulk RNA and 22 single-cell cohort patients. The paper
-    reports longitudinal tumor and peripheral blood profiling, including an analysis of 20 pMMR/MSS patients.
-  scale: 1 selected supplement file, 5 worksheets indexed
+  description: The paper describes an 83-patient bulk rectal cancer cohort and a longitudinal single-cell study
+    with 20 pMMR or MSS participants in the main analysis. The workbooks also report clinical characteristics,
+    quality and baseline expression data.
+  scale: Five worksheets. Table S1 names 83 participants in the heading but lists 90 distinct TRG keys. The
+    82 baseline RNA profiles in S4 all match S1. A separate S2 heading describes 22 single-cell participants.
   modalities:
   - clinical
   - single-cell-rna-seq
   - tcr-seq
   - longitudinal
+  - bulk-rna-seq
   formats:
   - xlsx
   landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13315945.1/PMC13315945.1.xml
@@ -5034,11 +5064,14 @@
     - presentation
     - recognition
     why: EP-003 trace tissue, visit and evaluability across radiotherapy and immunotherapy cohorts.
-  agent_access: Direct link to 41421_2026_900_MOESM2_ESM.xlsx. Read as data with external links and active
-    content disabled.
-  caveats: Use the analysis-specific eligibility rules to reconcile 22 listed and 20 longitudinal cases.
-    Avoid inferring paired coverage from the full cohort size. The article is CC BY 4.0. Verify supplement
-    and third-party rights separately.
+  agent_access: Read S1 and S4 using the second row as column headers. Verified the 82 exact unique profile
+    joins. The matches include 45 MSS labels, one MSI and 36 unknown. S2 and S3 concern a separate single-cell
+    analysis. The paper cites HRA010884 for separately deposited data.
+  caveats: The microsatellite field is missing in 28 of 31 grade 1, seven of 31 grade 2 and one of 20 grade
+    3 matched profiles. Restricting to known labels changes the outcome distribution. Reconcile the larger
+    S1 denominator and the separate single-cell inclusion rules. Article terms and third-party rights apply.
+
+
 - id: pmc-13673828-mss-liver-metastasis
   name: MSS colorectal liver metastasis and adjacent liver clinical and spatial tables (Wan et al., 2026)
   category: single-cell
@@ -5820,9 +5853,10 @@
   category: single-cell
   species:
   - human
-  description: Forty profiles carry 19 distinct subject labels. The sample table identifies 27 tumor and
-    13 normal specimens across untreated and two treatment groups.
-  scale: 40 GEO sample records
+  description: Forty profiles carry 19 distinct subject labels. The sample table identifies 27 tumor and 13
+    normal specimens across untreated and two treatment groups.
+  scale: 40 records with 324,020 expression columns across 19 distinct subject labels. Tumor specimens comprise
+    ten pretreatment and 17 post-treatment records.
   modalities:
   - single-cell-rna-seq
   formats:
@@ -5840,19 +5874,21 @@
     key_refs:
     - PMID:37172580
     - 10.1016/j.ccell.2023.04.011
+    - PMID:39055918
     verified_on: '2026-12-28'
   relevance:
     programs:
     - presentation
     - design
-    why: Human colorectal program. Use dMMR tissue as a separate treatment comparator to MSS colorectal
-      disease.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
-  caveats: The series-level single-cell study has a uniform goblet-cell field in GEO. Use processed cellular
-    annotations before labeling compartments. Do not transfer the dMMR response to MSS. The ENA project
-    report returned no runs at review. Dataset reuse terms unverified.
+    why: Human colorectal program. Use dMMR tissue as a separate treatment comparator to MSS colorectal disease.
+  agent_access: The archive supplies 40 sets of sparse count matrices, features and barcode files. All were
+    verified. Use the GEO subject, tumor or normal and treatment characteristics. Eight people have tumor specimens
+    both before and after treatment.
+  caveats: The eight paired tumors split evenly between a single-agent label and a celecoxib combination label.
+    GEO assigns a uniform goblet-cell field to these mixed samples. No generalization from dMMR to MSS. A related
+    secondary analysis cites the same cohort. Verify study permissions.
+
+
 - id: geo-gse245552-crc-liver-tissue-compartments
   name: Primary, metastatic and adjacent tissues in colorectal cancer (GEO GSE245552)
   category: single-cell
@@ -9337,3 +9373,494 @@
     and https://pmc-oa-opendata.s3.amazonaws.com/PMC10689473.1/41467_2023_43746_MOESM6_ESM.xlsx.
   caveats: Separate human and mouse analyses, tissue and culture contexts, and repeated comparisons within
     source. These summaries are derived from the original data. Confirm original publication and reuse terms.
+
+- id: geo-gse222300-crc-immunotherapy-single-cell
+  name: Colorectal tissue single-cell profiles in a pembrolizumab study (GEO GSE222300)
+  category: single-cell
+  species:
+  - human
+  description: Three GEO sample records have rectal cancer, adjacent rectal tissue and sigmoid cancer labels.
+    The design describes two individuals with distinct molecular backgrounds.
+  scale: 3 GEO records on GPL24676.
+  modalities:
+  - single-cell-rna-seq
+  - treatment-response
+  - microsatellite-instability
+  formats:
+  - soft
+  - tar
+  - gzip
+  - mtx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222300&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222300/suppl/GSE222300_RAW.tar
+  size_bytes: 68556800
+  accessions:
+  - GSE222300
+  - PRJNA919183
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222300&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: The description refers to sampling at baseline and after treatment. The three records alone do not
+    constitute two complete longitudinal pairs. All records have pembrolizumab in the treatment field. Avoid
+    imputing visit, outcome or MSS status. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:37146911
+    - 10.1053/j.gastro.2023.04.029
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: geo-gse179784-msi-crc-immune-checkpoint
+  name: MSI-high colorectal tumors and immune checkpoint resistance (GEO GSE179784)
+  category: single-cell
+  species:
+  - human
+  description: Six records have the MSI-H label. The sample file listings include count tables and processed
+    tumor objects from the accompanying single-cell study.
+  scale: 6 GEO records on GPL28337.
+  modalities:
+  - single-cell-rna-seq
+  - microsatellite-instability
+  - treatment-response
+  formats:
+  - soft
+  - tar
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179784&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179784/suppl/GSE179784_RAW.tar
+  size_bytes: 350392320
+  accessions:
+  - GSE179784
+  - PRJNA744937
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179784&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: Three records have an extra library number in the title. Verify the number of donors and libraries
+    instead of counting each record as a case. The authors explicitly withhold raw data. No human MSS treatment
+    inference. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36443332
+    - 10.1038/s41467-022-35096-6
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: geo-gse139555-pretreatment-lymphocytes-multisite
+  name: Immune cells in tumor, adjacent tissue and blood before treatment (GEO GSE139555)
+  category: single-cell
+  species:
+  - human
+  description: The public series describes 14 individuals across several cancers. Tissue labels include 14
+    tumor records, 14 adjacent records and four blood records. Four profiles carry a colorectal adenocarcinoma
+    phenotype.
+  scale: 32 GEO records on GPL20301.
+  modalities:
+  - single-cell-rna-seq
+  - clinical-metadata
+  - tissue
+  formats:
+  - soft
+  - gzip
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139555&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139555/suppl/GSE139555_all_metadata.txt.gz
+  size_bytes: 5425838
+  accessions:
+  - GSE139555
+  - PRJNA580251
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139555&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: Public processed metadata only for the direct link. Only a fraction of samples have colorectal labels.
+    Compartments share participants. Raw data are directed to EGA. Treat these as pretreatment profiles. Confirm
+    study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:32103181
+    - 10.1038/s41586-020-2056-8
+    - PMID:35263569
+    - 10.1016/j.immuni.2022.02.005
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: geo-gse136394-lymphocytes-persistence-transcriptomes
+  name: Single-cell transcript and lymphocyte persistence study (GEO GSE136394)
+  category: single-cell
+  species:
+  - human
+  description: Sixteen expression records and sixteen other records in a study of lymphocyte persistence. The
+    GEO tissue labels include 16 tumor-infiltrating and 16 peripheral blood records, with the latter split
+    evenly across two visits.
+  scale: 32 GEO records on GPL21697.
+  modalities:
+  - single-cell-rna-seq
+  - cell-metadata
+  - treatment-response
+  formats:
+  - soft
+  - tar
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136394&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136394/suppl/GSE136394_RAW.tar
+  size_bytes: 407480320
+  accessions:
+  - GSE136394
+  - PRJNA562473
+  - SRP219747
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136394&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: Assay records are repeated within sources. Keep the expression records separate from the other assay
+    modality and use study-level summaries. These measurements concern immune cells rather than tumor RNA.
+    Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:31484655
+    - 10.1158/2326-6066.cir-19-0299
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: geo-gse246613-breast-immune-radiation
+  name: Breast cancer single-cell context during immune and radiation therapy (GEO GSE246613)
+  category: single-cell
+  species:
+  - human
+  - mouse
+  description: The series combines 252 human and 14 mouse sample records. Immune, nonimmune and combined study
+    files are listed. The human trial concerns pembrolizumab and radiation.
+  scale: 266 GEO records on GPL24247, GPL24676.
+  modalities:
+  - single-cell-rna-seq
+  - treatment-response
+  - cell-metadata
+  formats:
+  - soft
+  - gzip
+  - h5ad
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE246613&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246613/suppl/GSE246613_PembroRT_non_immune_cells.h5ad.gz
+  size_bytes: 1552982518
+  accessions:
+  - GSE246613
+  access: open
+  license: unknown
+  agent_access: Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE246613&targ=gsm&form=text&view=brief.
+    The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale
+    and file members before analysis.
+  caveats: The direct file covers the nonimmune compartment. The other two public files can overlap. Use platform
+    and species metadata. Samples and visits are repeated and the original trial enrollment is smaller than
+    this record count. Confirm study-specific reuse conditions.
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:38194915
+    - 10.1016/j.ccell.2023.12.012
+    - PMID:42373609
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Comparator for source-specific expression, exposure and response measurements.
+- id: pmc-12541563-crc-multiome-qc
+  name: Quality control and RNA-based microsatellite classification in matched colorectal organoids
+  category: single-cell
+  species:
+  - human
+  description: Tables S10 and S12 connect 36 public RNA source roles to 27 distinct library codes and summarize
+    RNA-based microsatellite stability in nine tumor sources.
+  scale: 36 rows in S10 and nine rows in S12. Of 3,624 classified cells, 3,612 are predicted stable.
+  modalities:
+  - single-cell-rna-seq
+  - organoid
+  - quality-control
+  - microsatellite-instability
+  formats:
+  - xml
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12541563.1/PMC12541563.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12541563.1/IJC-157-2619-s001.pdf
+  size_bytes: 16817458
+  license: unknown
+  access: open
+  accessions:
+  - PMC12541563:Tables-S10-S12
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:40847690
+    - 10.1002/ijc.70103
+    - GEO:GSE294559
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Checks the role, denominator and library dependence of a paired tumor,
+      adjacent tissue and organoid series.
+  agent_access: The PDF contains multiple tables. Read S10 for RNA library codes and S12 for MSIsensor-RNA
+    counts. The 36 source roles were verified against GEO RNA sample titles and file labels.
+  caveats: Nine libraries directly link two retained donors. Fifteen other library codes name a second source
+    outside the retained study rows. Do not assume independent library errors. RNA classification is separate
+    from direct DNA testing. Confirm original publication and reuse terms.
+- id: pmc-9047329-crc-organoid-cell-labels
+  name: Colorectal tissue and organoid cell labels and expression contrasts
+  category: single-cell
+  species:
+  - human
+  description: The public author annotation supplies 4,445 unique cell labels with donor, material, region,
+    type and medium fields. Supplementary tables also summarize source material and expression differences.
+  scale: Table S2 has 4,445 rows below its header. Table S3 has four worksheets.
+  modalities:
+  - single-cell-rna-seq
+  - organoid
+  - cell-metadata
+  - differential-expression
+  formats:
+  - xml
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/PMC9047329.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/13059_2022_2673_MOESM3_ESM.xlsx
+  size_bytes: 293075
+  license: unknown
+  access: open
+  accessions:
+  - PMC9047329:Tables-S1-S3
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:35484598
+    - 10.1186/s13059-022-02673-3
+    - GEO:GSE120065
+    - GEO:GSE121455
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Distinguishes original author annotations from the 4,792 cell columns
+      in GEO.
+  agent_access: Verified Table S2 and the worksheet structures in S1 at https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/13059_2022_2673_MOESM2_ESM.xlsx
+    and S3 at https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/13059_2022_2673_MOESM4_ESM.xlsx. All 4,792
+    GEO expression keys match the separate GEO Info files.
+  caveats: No Table S2 identifier matches a GEO cell key verbatim. A provisional first-letter change links
+    1,929 within material but does not verify cell-type identity. Never silently assign the unmatched columns.
+    Confirm original publication and reuse terms.
+- id: pmc-10591051-rectal-neoadjuvant-caf
+  name: Rectal neoadjuvant chemotherapy clinical summaries, cell differences and spatial quality controls
+  category: single-cell
+  species:
+  - human
+  description: Tables S1 through S3 describe 29 pMMR or MSS rectal cancer cases, cluster-specific differential
+    genes and spatial quality information. The paper describes predominantly paired clinical sampling.
+  scale: One PDF supplement with five figures and three tables.
+  modalities:
+  - single-cell-rna-seq
+  - spatial-transcriptomics
+  - clinical-metadata
+  - treatment-response
+  formats:
+  - xml
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10591051.1/PMC10591051.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10591051.1/mmc1.pdf
+  size_bytes: 4243295
+  license: unknown
+  access: open
+  accessions:
+  - PMC10591051:Tables-S1-S3
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:37852187
+    - 10.1016/j.xcrm.2023.101231
+    - CNP0004138
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Identifies stromal and expression alternatives to an apparent treatment-associated
+      state.
+  agent_access: Verified all three table headings and the paper citation to CNGB project CNP0004138. The link
+    covers public study-level material only.
+  caveats: The original article describes four post-treatment spatial specimens. Verify paired denominators
+    per assay. Access to the separately deposited primary data has not been established. Confirm original publication
+    and reuse terms.
+- id: pmc-11575152-rectal-trg-sc
+  name: Rectal cancer regression grade and single-cell marker tables after chemoradiotherapy
+  category: single-cell
+  species:
+  - human
+  description: The authors report 32,417 cells from six specimens in a tumor regression grade comparison. Tables
+    S1 and S2 give clinical information and major subgroup markers.
+  scale: Two linked Word documents with three supplementary figures and two supplementary tables.
+  modalities:
+  - single-cell-rna-seq
+  - clinical-metadata
+  - treatment-response
+  formats:
+  - xml
+  - docx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11575152.1/PMC11575152.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11575152.1/12967_2024_5747_MOESM2_ESM.docx
+  size_bytes: 15357
+  license: unknown
+  access: open
+  accessions:
+  - PMC11575152:Tables-S1-S2
+  provenance:
+    maintainer: Study authors / NLM PubMed Central
+    key_refs:
+    - PMID:39558398
+    - 10.1186/s12967-024-05747-x
+    - HRA008793
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Distinguishes post-treatment tissue sampling and pathology strata from
+      pre/post pairing.
+  agent_access: Verified the article and headings of both tables and the supplementary figures at https://pmc-oa-opendata.s3.amazonaws.com/PMC11575152.1/12967_2024_5747_MOESM1_ESM.docx.
+    The source paper names GSA accession HRA008793.
+  caveats: Clinical subgroup comparison with limited cases. Use aggregate summaries. The listed primary repository
+    is separate. Raw file access was not verified. Confirm original publication and reuse terms.
+- id: ega-egad00001008703
+  name: Lung cancer pretreatment single-cell RNA study pending release at EGA
+  category: single-cell
+  species:
+  - human
+  description: Public EGA dataset description for pretreatment tissues from a lung cancer immunotherapy study.
+    GEO GSE205335 separately lists processed resources for this cohort.
+  scale: 96,505 cells from 33 tissue samples of 26 people.
+  modalities:
+  - clinical
+  - single-cell
+  - gene-expression
+  formats:
+  - html
+  landing_url: https://ega-archive.org/datasets/EGAD00001008703
+  license: unknown
+  access: unreleased
+  accessions:
+  - EGAD00001008703
+  provenance:
+    maintainer: European Genome-phenome Archive
+    key_refs:
+    - PMID:39514276
+    - 10.7554/elife.98366
+    - GSE205335
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Separate the number of cells and biopsy sites from the effective number of patients in SCLC comparisons.
+  agent_access: Public dataset and access committee metadata only. No restricted files accessed. Committee
+    EGAC00001002628 governs individual data.
+  caveats: EGA marks the dataset pending for release. The EGA description calls samples pretreatment. The article
+    lists post-treatment sampling among exclusions for its core analysis. Verify visit labels before use. No
+    general redistribution license is stated. Respect participant consent and data access terms. Use public
+    aggregate information only. Do not redistribute individual records.
+- id: geo-gse205335-lung-ici
+  name: Kim et al. lung cancer single-cell profiles and clinical annotations
+  category: single-cell
+  species:
+  - human
+  description: GSE205335 includes two platform-specific series matrices, public cell annotations and a processed
+    count matrix. The GSE205335 subcohort was used in a later SCLC multi-omics study.
+  scale: 33 specimens from 26 people across histologies. The series matrices cover 15 and 18 specimens. Five
+    SCLC samples represent four distinct published patient keys.
+  modalities:
+  - clinical
+  - single-cell
+  - gene-expression
+  formats:
+  - rds
+  - txt
+  - gz
+  - html
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE205nnn/GSE205335/
+  license: unknown
+  access: open
+  accessions:
+  - GSE205335
+  - PRJNA844398
+  provenance:
+    maintainer: NCBI GEO and the Kim et al. study team
+    key_refs:
+    - PMID:39514276
+    - 10.7554/elife.98366
+    - PMID:42601174
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Audit patient-level replication and treatment response coverage before using SCLC cells as independent
+      corroboration.
+  agent_access: Use the public NCBI directory. The direct download is the cell annotation file only. Both series
+    matrices have patient, histology and RECIST metadata. The UMI file is listed in the supplementary directory.
+  caveats: The listed UMI matrix is about 499 MiB. Verify visit timing against the article. The original donor
+    is the unit for response claims. GEO lists no explicit dataset license. Respect human data terms and keep
+    all files local. Use public aggregate information only. Do not redistribute individual records.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE205nnn/GSE205335/suppl/GSE205335_Lung_IO_CellIdentity.txt.gz
+  size_bytes: 735956
+- id: kim-2024-advanced-lung-ici-single-cell-clinical
+  name: Kim et al. advanced lung cancer ICI study and sample annotations (2024)
+  category: single-cell
+  species:
+  - human
+  description: Published single-cell study of advanced lung cancer biopsies. The authors excluded non-NSCLC
+    histology and post-treatment samples from the core analysis. Five supplementary workbooks accompany the
+    article including clinical information and gene lists.
+  scale: 33 tumor tissue samples, 26 patients and 96,505 cells. Public processed data also appear under GSE205335.
+  modalities:
+  - clinical
+  - gene-expression
+  - single-cell
+  formats:
+  - html
+  - xml
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11548875/
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC11548875
+  - doi:10.7554/eLife.98366
+  provenance:
+    maintainer: Kim et al. via PubMed Central
+    key_refs:
+    - PMID:39514276
+    - 10.7554/eLife.98366
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Check histology and patient denominators for the SCLC subgroup and account for more than one
+      specimen per participant.
+  agent_access: Use the full article and its linked Supplementary File 1 for participant and specimen definitions.
+    Check both GEO series matrices independently.
+  caveats: The full series spans histologies. The 11-person core analysis excludes SCLC. Reuse in PMID 42601174
+    does not create an independent cohort. Do not interpret tissue count as subject count. Check reuse terms
+    for supplements and third-party data. Use public aggregate information only. Do not redistribute individual
+    records.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11548875.1/PMC11548875.1.xml
+  size_bytes: 273837
+  api: https://api.crossref.org/works/10.7554/elife.98366
+  license_url: https://creativecommons.org/licenses/by/4.0/

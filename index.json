@@ -1480,7 +1480,7 @@
       "mouse"
     ],
     "description": "Clinical plasma methylation study with classifier summaries, healthy comparators and separately identified preclinical model contributions. Supplementary Table 9 describes paired post-treatment samples used for Extended Data Figure 5.",
-    "scale": "Nine workbook sheets. Table 3 spans 159 rows including headers. The post-treatment Table 9 spans nine rows including headers.",
+    "scale": "Nine supplementary table sheets and ten separate figure source workbooks. Figure 3 covers 119 clinical plasma samples. Extended Data Figure 5 includes 2,100 human prediction rows corresponding to 14 clinical samples after 700 repeated baseline rows are collapsed.",
     "modalities": [
       "clinical",
       "epigenomics",
@@ -1513,8 +1513,8 @@
       ],
       "why": "G31. Audit how circulating tumor signal and classifier availability can change between treatment windows."
     },
-    "agent_access": "Use Tables 2, 3 and 9 for human plasma metadata and the linked study figure for longitudinal interpretation. Keep model metadata separate.",
-    "caveats": "The workbook includes xenograft data. Restrict clinical counts to human participants and verify repeated samples and timing before analysis. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "agent_access": "MOESM2 holds Tables 3 and 9. The article links MOESM3 through MOESM12 for figure source data. Use MOESM5 for detection predictions, MOESM7 for subtype scores, MOESM10 for estimated fraction and regional means, and only the cfDNA block in MOESM12 for serial classification. Keep animal columns separate.",
+    "caveats": "Repeated predictions represent fitted models. The seven clinical pairs are labeled after treatment with no confirmed progression endpoint for all. The 4% tumor fraction eligibility rule is separate from the 0.25 detection threshold. Check reuse terms for supplements and third-party content. Share aggregate information only.",
     "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9586870.1/43018_2022_415_MOESM2_ESM.xlsx",
     "size_bytes": 794522,
     "api": "https://api.crossref.org/works/10.1038/s43018-022-00415-9",
@@ -1528,6 +1528,59 @@
     ],
     "ingest_endpoint": "https://api.crossref.org/works/10.1038/s43018-022-00415-9",
     "commercial_use": true
+  },
+  {
+    "id": "chemi-2022-sclc-processed-qsea",
+    "name": "Chemi et al. processed SCLC plasma and model methylation objects",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Restricted processed R objects from the 2022 plasma methylation study. The public metadata describe clinical plasma, preclinical models and noncancer lung tissue.",
+    "scale": "The Zenodo record describes 78 SCLC and 79 noncancer plasma samples, models from 33 patients and 13 noncancer lung tissue samples.",
+    "modalities": [
+      "clinical",
+      "epigenomics"
+    ],
+    "formats": [
+      "r",
+      "html",
+      "json"
+    ],
+    "landing_url": "https://zenodo.org/records/5569261",
+    "license": "unknown",
+    "access": "controlled-access",
+    "accessions": [
+      "doi:10.5281/zenodo.5569261"
+    ],
+    "provenance": {
+      "maintainer": "Pearce, Simon Peter et al. via Zenodo",
+      "key_refs": [
+        "10.5281/zenodo.5569261",
+        "PMID:35941262",
+        "10.1038/s43018-022-00415-9"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Document provenance and access limits for the plasma phenotype scores and their source matrices."
+    },
+    "agent_access": "Zenodo and DataCite metadata are public. The controlled files were not accessed. Open article workbooks provide separate aggregate validation data.",
+    "caveats": "No general file reuse license is stated. The EGA data description reverses the case and control counts. Preserve source-specific denominators and keep human and model observations separate. Use public aggregate information only. Do not redistribute individual records.",
+    "api": "https://zenodo.org/api/records/5569261",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/5569261",
+    "commercial_use": null
   },
   {
     "id": "choi-2018-crc-fusion-chromatograms",
@@ -2211,6 +2264,62 @@
     ],
     "ingest_endpoint": "https://www.cbioportal.org/api/studies/coadread_tcga_pub",
     "commercial_use": null
+  },
+  {
+    "id": "conway-2024-cupid-cfdna-origin",
+    "name": "Conway et al. CUPiD plasma methylation tissue-of-origin study (2024)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Clinical study of circulating DNA methylation for tissue-of-origin classification. Includes cancer of unknown primary, known metastatic primaries and noncancer samples.",
+    "scale": "143 known metastatic cases, 41 unknown primary cases and 27 noncancer samples. Two article source workbooks.",
+    "modalities": [
+      "clinical",
+      "epigenomics"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json",
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11024142/",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC11024142",
+      "doi:10.1038/s41467-024-47195-7"
+    ],
+    "provenance": {
+      "maintainer": "Conway et al. via PubMed Central",
+      "key_refs": [
+        "PMID:38632274",
+        "10.1038/s41467-024-47195-7"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Identify reused clinical and control data and distinguish tissue-of-origin predictions from changing disease burden."
+    },
+    "agent_access": "The download is MOESM6. Also use MOESM5 from the full text. Separate the restricted classifier package from the open figure inputs.",
+    "caveats": "PMID 41792463 reports reuse of noncancer specimens across the Conway and Chemi sources. Neither classifier output nor tissue of origin establishes a progression event. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11024142.1/41467_2024_47195_MOESM6_ESM.xlsx",
+    "size_bytes": 5838980,
+    "api": "https://api.crossref.org/works/10.1038/s41467-024-47195-7",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.crossref.org/works/10.1038/s41467-024-47195-7",
+    "commercial_use": true
   },
   {
     "id": "coppo-biopsy-extended-pxd056337",
@@ -5699,6 +5808,113 @@
     "commercial_use": null
   },
   {
+    "id": "cupid-conway-2024-classifier-inputs",
+    "name": "CUPiD classifier inputs and code, restricted collection",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Inputs and code for the original CUPiD tissue-of-origin classifier. The separate open figure package has a different license.",
+    "scale": "Restricted classifier resources for the CUPiD study of known and unknown primary tumors. Public metadata omit the restricted files.",
+    "modalities": [
+      "clinical",
+      "epigenomics"
+    ],
+    "formats": [
+      "r",
+      "html",
+      "json"
+    ],
+    "landing_url": "https://zenodo.org/records/10678015",
+    "license": "CC-BY-NC-4.0",
+    "access": "controlled-access",
+    "accessions": [
+      "doi:10.5281/zenodo.10678015"
+    ],
+    "provenance": {
+      "maintainer": "Pearce, Simon et al. via Zenodo",
+      "key_refs": [
+        "10.5281/zenodo.10678015",
+        "PMID:38632274",
+        "10.1038/s41467-024-47195-7"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Identify shared data and distinguish prediction model access from distribution of figure inputs."
+    },
+    "agent_access": "Use the metadata only. Restricted files require separate authorization.",
+    "caveats": "Noncommercial reuse only. Access restrictions remain applicable. Do not infer a new cohort from the two repositories. Use public aggregate information only. Do not redistribute individual records.",
+    "api": "https://zenodo.org/api/records/10678015",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/10678015",
+    "commercial_use": false
+  },
+  {
+    "id": "cupid-conway-2024-figure-inputs",
+    "name": "CUPiD published figure inputs and analysis code",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Inputs and figure scripts for a human tissue-of-origin plasma methylation study. The repository description distinguishes clinical data from inputs produced during classifier analysis.",
+    "scale": "One compressed archive. The study includes 143 known metastatic cancer cases, 41 unknown primary cases and 27 controls.",
+    "modalities": [
+      "clinical",
+      "epigenomics"
+    ],
+    "formats": [
+      "zip",
+      "html",
+      "json"
+    ],
+    "landing_url": "https://zenodo.org/records/10684337",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "doi:10.5281/zenodo.10684337"
+    ],
+    "provenance": {
+      "maintainer": "Pearce, Simon et al. via Zenodo",
+      "key_refs": [
+        "10.5281/zenodo.10684337",
+        "PMID:38632274",
+        "10.1038/s41467-024-47195-7"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Audit clinical denominators and eligibility when a binary or multiclass signal is used to summarize tumor burden."
+    },
+    "agent_access": "Use the Zenodo API and archive manifest. The public metadata identify figure_inputs and figure_generation directories. No third-party code was executed.",
+    "caveats": "The classifier-generation deposit has different access and license terms. No independent clinical cohort is claimed. Use public aggregate information only. Do not redistribute individual records.",
+    "api": "https://zenodo.org/api/records/10684337",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "size_bytes": 239655454,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/10684337",
+    "commercial_use": true
+  },
+  {
     "id": "dbgap-braf-crc-phase-two",
     "name": "BRAF V600E metastatic CRC phase 2 sequencing (dbGaP phs003178)",
     "category": "cancer-genomics",
@@ -5803,6 +6019,56 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000452.v3.p1",
+    "commercial_use": null
+  },
+  {
+    "id": "dbgap-phs001249-sclc-pdx",
+    "name": "SCLC patient-derived xenograft chemoresistance study in dbGaP",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Controlled genetic and epigenetic case-set data for SCLC patient-derived xenografts. The public record describes sequencing and transcriptome resources.",
+    "scale": "Ten consented participants, multiple molecular assay types. The study supplies model provenance for later work.",
+    "modalities": [
+      "gene-expression",
+      "epigenomics",
+      "clinical"
+    ],
+    "formats": [
+      "html"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs001249.v1.p1",
+    "license": "unknown",
+    "access": "controlled-access",
+    "accessions": [
+      "phs001249.v1.p1"
+    ],
+    "provenance": {
+      "maintainer": "NCBI dbGaP and Memorial Sloan Kettering Cancer Center",
+      "key_refs": [
+        "phs001249.v1.p1",
+        "PMID:35941262"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Document possible model and donor overlap in acquired-resistance datasets."
+    },
+    "agent_access": "Refer to public study description and authorized-access requirements. No controlled records accessed.",
+    "caveats": "No general reuse license. Related to the Gardner 2017 cBioPortal release. No extra patient cohort, independence or serial human response evidence is implied. Use public aggregate information only. Do not redistribute individual records.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs001249.v1.p1",
     "commercial_use": null
   },
   {
@@ -6638,6 +6904,55 @@
     "commercial_use": null
   },
   {
+    "id": "ega-egad00001006054",
+    "name": "Plasma fragment-end study including hepatocellular carcinoma at EGA",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Controlled study of plasma DNA end structure. Includes hepatocellular carcinoma cases with paired tissue and blood references as well as pregnancy samples.",
+    "scale": "The archive lists 29 samples across the study. A later cfDNA bias study cites this dataset as an external source.",
+    "modalities": [
+      "clinical",
+      "fragmentomics"
+    ],
+    "formats": [
+      "html"
+    ],
+    "landing_url": "https://ega-archive.org/datasets/EGAD00001006054",
+    "license": "unknown",
+    "access": "controlled-access",
+    "accessions": [
+      "EGAS00001004080",
+      "EGAD00001006054"
+    ],
+    "provenance": {
+      "maintainer": "European Genome-phenome Archive",
+      "key_refs": [
+        "PMID:42957789",
+        "10.1038/s41592-026-03278-5"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Track external material used to assess potential plasma methylation measurement artifacts."
+    },
+    "agent_access": "Public dataset and access committee metadata only. No restricted files accessed. Committee EGAC00001000078 governs individual data.",
+    "caveats": "Study counts cover heterogeneous sources. Do not count these as lung cancer cases or use pregnancy samples as interchangeable cancer controls. No general redistribution license is stated. Respect participant consent and data access terms. Use public aggregate information only. Do not redistribute individual records.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ega-archive.org/datasets/EGAD00001006054",
+    "commercial_use": null
+  },
+  {
     "id": "ega-egad00001006362-bladder-plasma-tissue",
     "name": "EGA metastatic urothelial carcinoma plasma and tissue study",
     "category": "cancer-genomics",
@@ -6691,6 +7006,56 @@
     "commercial_use": null
   },
   {
+    "id": "ega-egad00001008673",
+    "name": "SCLC plasma and patient-derived model methylation data at EGA",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Controlled clinical plasma and preclinical model methylation data. Descriptive counts in EGA differ from the paper and its processed Zenodo record.",
+    "scale": "EGA describes 79 SCLC and 78 noncancer plasma sources. Chemi supplementary Table 3 has 78 SCLC and 79 controls. EGA also describes 30 CDXs, 20 PDXs and 13 lung tissue samples.",
+    "modalities": [
+      "epigenomics",
+      "clinical"
+    ],
+    "formats": [
+      "html"
+    ],
+    "landing_url": "https://ega-archive.org/datasets/EGAD00001008673",
+    "license": "unknown",
+    "access": "controlled-access",
+    "accessions": [
+      "EGAS00001005739",
+      "EGAD00001008673"
+    ],
+    "provenance": {
+      "maintainer": "European Genome-phenome Archive",
+      "key_refs": [
+        "PMID:35941262",
+        "10.1038/s43018-022-00415-9"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Audit case and control denominators independently at each publication and repository."
+    },
+    "agent_access": "Public dataset and access committee metadata only. No restricted files accessed. Committee EGAC00001001765 governs individual data.",
+    "caveats": "The EGA interface also displays one sample as a catalog-level count. Neither this field nor the text provides participant linkage. No inference about the reason for the difference. No general redistribution license is stated. Respect participant consent and data access terms. Use public aggregate information only. Do not redistribute individual records.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ega-archive.org/datasets/EGAD00001008673",
+    "commercial_use": null
+  },
+  {
     "id": "ega-egad00001009684-meta-prism",
     "name": "EGA META-PRISM refractory metastatic cancer cohort",
     "category": "cancer-genomics",
@@ -6739,6 +7104,107 @@
       3
     ],
     "ingest_endpoint": "https://ega-archive.org/datasets/EGAD00001009684",
+    "commercial_use": null
+  },
+  {
+    "id": "ega-egad00001011178",
+    "name": "CUPiD metastatic and unknown-primary plasma profiling at EGA",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Controlled plasma methylation and shallow genome data from a known and unknown primary study. A later Ewing sarcoma study indicates partial reuse of noncancer controls.",
+    "scale": "211 samples, 143 known metastatic, 41 unknown primary and 27 noncancer.",
+    "modalities": [
+      "clinical",
+      "epigenomics"
+    ],
+    "formats": [
+      "html"
+    ],
+    "landing_url": "https://ega-archive.org/datasets/EGAD00001011178",
+    "license": "unknown",
+    "access": "controlled-access",
+    "accessions": [
+      "EGAS00001007445",
+      "EGAD00001011178"
+    ],
+    "provenance": {
+      "maintainer": "European Genome-phenome Archive",
+      "key_refs": [
+        "PMID:38632274",
+        "10.1038/s41467-024-47195-7",
+        "PMID:41792463"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Identify shared controls and separate clinical validation from reruns on the same samples."
+    },
+    "agent_access": "Public dataset and access committee metadata only. No restricted files accessed. Committee EGAC00001001765 governs individual data.",
+    "caveats": "The study specifies noncommercial use and a data access agreement. The article and the Zenodo packages describe the same cohort. No general redistribution license is stated. Respect participant consent and data access terms. Use public aggregate information only. Do not redistribute individual records.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ega-archive.org/datasets/EGAD00001011178",
+    "commercial_use": null
+  },
+  {
+    "id": "ega-egad50000002051",
+    "name": "Ewing sarcoma and CIC plasma methylome and fragmentome at EGA",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Controlled records of clinical sarcoma and noncancer plasma. Assay coverage differs across samples and some controls were profiled previously.",
+    "scale": "The archive describes 224 plasma samples, 200 with both assays and 24 with only whole-genome data. The authors describe 87 serial clinical samples in the article.",
+    "modalities": [
+      "clinical",
+      "longitudinal",
+      "epigenomics",
+      "fragmentomics"
+    ],
+    "formats": [
+      "html"
+    ],
+    "landing_url": "https://ega-archive.org/datasets/EGAD50000002051",
+    "license": "unknown",
+    "access": "controlled-access",
+    "accessions": [
+      "EGAS50000001415",
+      "EGAD50000002051"
+    ],
+    "provenance": {
+      "maintainer": "European Genome-phenome Archive",
+      "key_refs": [
+        "PMID:41792463",
+        "10.1038/s44321-026-00396-7"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Reconcile modality eligibility, serial sample provenance and shared control reuse."
+    },
+    "agent_access": "Public dataset and access committee metadata only. No restricted files accessed. Committee EGAC50000000795 governs individual data.",
+    "caveats": "Do not equate plasma sample counts with patients. Some control material also appears in studies EGAS00001005739 and EGAS00001007445. No general redistribution license is stated. Respect participant consent and data access terms. Use public aggregate information only. Do not redistribute individual records.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ega-archive.org/datasets/EGAD50000002051",
     "commercial_use": null
   },
   {
@@ -8573,6 +9039,125 @@
     ],
     "ingest_endpoint": "https://www.nature.com/articles/s41698-023-00346-3",
     "commercial_use": null
+  },
+  {
+    "id": "finaleme-2024-reference-data",
+    "name": "FinaleMe public reference files and software archive",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The deposit includes public reference inputs, example datasets and code for plasma fragmentation-based methylation analysis. It is referenced as an external resource by the Wang fragment-end correction study.",
+    "scale": "Eleven files spanning reference tracks, examples, model files and archives. Total deposit volume about 17.16 GB.",
+    "modalities": [
+      "epigenomics",
+      "fragmentomics"
+    ],
+    "formats": [
+      "zip",
+      "gz",
+      "tar",
+      "bw",
+      "bed",
+      "html",
+      "json"
+    ],
+    "landing_url": "https://zenodo.org/records/7779198",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "doi:10.5281/zenodo.7779198"
+    ],
+    "provenance": {
+      "maintainer": "Liu, Yaping et al. via Zenodo",
+      "key_refs": [
+        "10.5281/zenodo.7779198",
+        "PMID:38555308",
+        "10.1038/s41467-024-47196-6",
+        "PMID:42957789",
+        "10.1038/s41592-026-03278-5"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Track external materials used to compare plasma methylation measurement biases."
+    },
+    "agent_access": "Review file sizes and licenses through the public Zenodo metadata endpoint. Only the metadata were checked.",
+    "caveats": "This is a separate comparison resource. Its records cannot be counted as new study participants or substituted for the consent-restricted clinical samples. Use public aggregate information only. Do not redistribute individual records.",
+    "api": "https://zenodo.org/api/records/7779198",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "size_bytes": 17163162553,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/7779198",
+    "commercial_use": true
+  },
+  {
+    "id": "fu-2025-sclc-integrated-methylome-rasa4",
+    "name": "Fu et al. SCLC integrated methylome and tissue annotations (2025)",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Human SCLC methylation and expression analyses with a distinct tissue staining series and model experiments. The article provides supplementary spreadsheets and separately references two GSA-Human deposits.",
+    "scale": "Seven article supplementary spreadsheets. The authors report tumor and adjacent tissue specimen collection from 29 people for staining.",
+    "modalities": [
+      "clinical",
+      "epigenomics",
+      "gene-expression",
+      "protein-expression"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json",
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12873423/",
+    "license": "CC-BY-NC-ND-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC12873423",
+      "doi:10.1038/s42003-025-09440-7"
+    ],
+    "provenance": {
+      "maintainer": "Fu et al. via PubMed Central",
+      "key_refs": [
+        "PMID:41469450",
+        "10.1038/s42003-025-09440-7"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Distinguish tumor-versus-adjacent pairing from before-versus-after treatment and avoid inflating longitudinal evidence."
+    },
+    "agent_access": "The linked workbook is Supplementary Data 1. Follow the article to the remaining data and read the cohort definitions before counting pairs.",
+    "caveats": "Article metadata and supplement location only. Noncommercial, no derivatives. External GSA-Human availability and access terms remain unverified. Model experiments are separate. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12873423.1/42003_2025_9440_MOESM3_ESM.xlsx",
+    "size_bytes": 24712,
+    "api": "https://api.crossref.org/works/10.1038/s42003-025-09440-7",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.crossref.org/works/10.1038/s42003-025-09440-7",
+    "commercial_use": false
   },
   {
     "id": "gao-2018-tcga-fusion-junctions",
@@ -12001,6 +12586,60 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse119409-rectal-radiotherapy-response",
+    "name": "Pretreatment rectal biopsies for a radiotherapy response study (GEO GSE119409)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The sensitivity annotation identifies 15 sensitive, 41 resistant and ten unknown rectal biopsy profiles before neoadjuvant radiotherapy.",
+    "scale": "66 GEO records on GPL570.",
+    "modalities": [
+      "gene-expression-array",
+      "treatment-response",
+      "tissue"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119409&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE119nnn/GSE119409/matrix/GSE119409_series_matrix.txt.gz",
+    "size_bytes": 5756095,
+    "accessions": [
+      "GSE119409",
+      "PRJNA489228"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119409&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "The ten unknown labels have no verified binary outcome. The tissue is pretreatment. The study does not establish an acquired transition or an MSS-only result. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:33106387",
+        "10.1136/jitc-2020-000826"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE119nnn/GSE119409/matrix/GSE119409_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse119526-early-crc-recurrence-methylation",
     "name": "Early colorectal cancer and adjacent-tissue methylation in a recurrence study (GEO GSE119526)",
     "description": "An EPIC array series supplies 48 colorectal tumor records and 48 adjacent normal tissue records. There are 46 recurrence and 50 recurrence-free profile labels.",
@@ -13349,6 +13988,62 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE138nnn/GSE138248/matrix/GSE138248_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse139184-pdac-model-formats",
+    "name": "Pancreatic cancer tissue and matched ex vivo culture formats (GSE139184)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The series compares three primary pancreatic tumors with derived model formats. GEO includes 2D, organoid, hydrogel, spheroid and xenograft samples.",
+    "scale": "29 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "tumor-tissue",
+      "organoids",
+      "xenograft",
+      "cell-lines"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "tar"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139184&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139184/matrix/GSE139184_series_matrix.txt.gz",
+    "accessions": [
+      "GSE139184",
+      "GPL24676",
+      "PRJNA578718",
+      "SRP226500"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:34561461"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Measure whether tissue expression differences depend on culture format."
+    },
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. GEO lists supplementary DESeq and kallisto TPM tables.",
+    "caveats": "The donor count is small. Repeated cultures and xenografts share source material. Inspect species handling before using xenograft reads. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139184/matrix/GSE139184_series_matrix.txt.gz",
     "commercial_use": null
   },
   {
@@ -15443,6 +16138,61 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse157517-oropharyngeal-radiotherapy-biopsies",
+    "name": "Oropharyngeal cancer RNA profiles in the 30 ROC trial (GEO GSE157517)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The public expression file accompanies 38 biopsy labels, including 32 FFPE and six frozen tumor records. The timepoint field lists 35 pretreatment, two recurrent and one ND.",
+    "scale": "38 GEO records on GPL16791.",
+    "modalities": [
+      "bulk-rna-seq",
+      "treatment-response",
+      "tissue"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "csv"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157517&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157517/suppl/GSE157517_Low_Dosage_Radiation.Sample38.hg19KnownGene.rld.csv.gz",
+    "size_bytes": 6818943,
+    "accessions": [
+      "GSE157517",
+      "PRJNA661556",
+      "SRP280141"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157517&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "The recurrence labels do not verify patient-level pairing or uniform sampling. Confirm the regularized-log data scale. This is a non-CRC comparator. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:33429428",
+        "10.1093/jnci/djaa184"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157517/suppl/GSE157517_Low_Dosage_Radiation.Sample38.hg19KnownGene.rld.csv.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse15781-rectal-preoperative-radiochemotherapy",
     "name": "Rectal tumor and mucosal expression around preoperative radiochemotherapy (GSE15781)",
     "category": "cancer-genomics",
@@ -16911,7 +17661,7 @@
       "human"
     ],
     "description": "The processed log-scale expression table covers 87 primary tumors. All 87 distinct title keys after the tissue prefix also occur in the organoid series GSE171681.",
-    "scale": "87 GEO sample records",
+    "scale": "87 RNA profiles with 20,501 gene rows. Exact one-to-one comparison by title suffix with its paired arm in the 174-record SuperSeries GSE171682.",
     "modalities": [
       "bulk-rna-seq",
       "organoid"
@@ -16935,7 +17685,8 @@
         "PMID:34256801",
         "10.1186/s13046-021-02034-1",
         "PMID:36691612",
-        "10.1016/j.isci.2022.105919"
+        "10.1016/j.isci.2022.105919",
+        "GEO:GSE171682"
       ],
       "verified_on": "2026-12-28"
     },
@@ -16946,7 +17697,7 @@
       ],
       "why": "EP-003 matched comparison between the primary specimen and its tissue model."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match its columns or member names to GEO sample metadata.",
+    "agent_access": "Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match its columns or member names to GEO sample metadata. The 87 titles and processed columns agree and the same 87 suffixes appear in both study arms. The published upper-quartile processed table is already on a log2 scale. Use the same base scale in both arms.",
     "caveats": "Retain study keys across both deposits. Technical and cell-composition effects can dominate differences. Confirm donor-level MSS and respect the stated privacy restrictions on raw data. Dataset reuse terms unverified.",
     "agent_automatable": true,
     "open_access": true,
@@ -16966,7 +17717,7 @@
       "human"
     ],
     "description": "The log-scale expression table contains 87 organoid profiles. After removal of the material prefix, all 87 GEO title keys match the primary tissue series GSE171680.",
-    "scale": "87 GEO sample records",
+    "scale": "87 RNA profiles with 20,501 gene rows. Exact one-to-one comparison by title suffix with its paired arm in the 174-record SuperSeries GSE171682.",
     "modalities": [
       "bulk-rna-seq",
       "organoid"
@@ -16990,7 +17741,8 @@
         "PMID:34256801",
         "10.1186/s13046-021-02034-1",
         "PMID:36691612",
-        "10.1016/j.isci.2022.105919"
+        "10.1016/j.isci.2022.105919",
+        "GEO:GSE171682"
       ],
       "verified_on": "2026-12-28"
     },
@@ -17001,7 +17753,7 @@
       ],
       "why": "EP-003 within-person model fidelity for models and primary tumors from GSE171682."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match its columns or member names to GEO sample metadata.",
+    "agent_access": "Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match its columns or member names to GEO sample metadata. The 87 titles and processed columns agree and the same 87 suffixes appear in both study arms. The published upper-quartile processed table is already on a log2 scale. Use the same base scale in both arms.",
     "caveats": "Eleven organoid title keys also occur in GSE287468 after standardizing the AMC prefix and treatment labels. Verify model overlap before defining independent cohorts. The two linked arms describe 87 paired patients. Keep all material from each person in the same evaluation partition. Raw human data are separately restricted. Dataset reuse terms unverified.",
     "agent_automatable": true,
     "open_access": true,
@@ -18066,6 +18818,59 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE181nnn/GSE181094/matrix/GSE181094_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse182593-hcc-organoid-sorafenib",
+    "name": "Liver cancer organoids with matched sorafenib phenotypes (GSE182593)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "GEO reports four hepatocellular carcinoma backgrounds with paired sensitive and resistant organoid labels. Gene-level counts and FPKM summaries are available.",
+    "scale": "24 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "organoids",
+      "drug-response"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE182593&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182593/matrix/GSE182593_series_matrix.txt.gz",
+    "accessions": [
+      "GSE182593",
+      "GPL16791",
+      "PRJNA756985",
+      "SRP333722"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:36797228"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Distinguish phenotype-associated changes within organoids from differences between tumors and derived models."
+    },
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. Check the patient and drug phenotype fields against the supplementary gene-level matrices.",
+    "caveats": "The 24 libraries include repeats. A derived organoid phenotype cannot by itself establish the clinical time course of resistance. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182593/matrix/GSE182593_series_matrix.txt.gz",
     "commercial_use": null
   },
   {
@@ -19912,6 +20717,60 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse19862-crc-bevacizumab-expression",
+    "name": "Colorectal expression profiles labeled by bevacizumab response (GEO GSE19862)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "A surgical colorectal expression cohort includes six bevacizumab responder labels, seven non-responder labels and one composite label indicating bevacizumab response and FL non-response.",
+    "scale": "14 GEO records on GPL570.",
+    "modalities": [
+      "gene-expression-array",
+      "treatment-response",
+      "tissue"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE19862&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE19nnn/GSE19862/matrix/GSE19862_series_matrix.txt.gz",
+    "size_bytes": 3796500,
+    "accessions": [
+      "GSE19862",
+      "PRJNA121947"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE19862&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "GEO supplies no primary PMID. PMID 38874280 is a secondary reanalysis. Treat the composite label explicitly. Verify possible overlap with GSE19860 before pooling. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:38874280",
+        "10.1002/iid3.1311"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE19nnn/GSE19862/matrix/GSE19862_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse198624-human-rna",
     "name": "Efficient detection of alternative spliced human proteome using translatome sequencing",
     "category": "cancer-genomics",
@@ -20803,6 +21662,64 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse207718-mouse-pancreatic-stroma-radiation",
+    "name": "Mouse pancreatic tumor and stroma under treatment (GEO GSE207718)",
+    "category": "cancer-genomics",
+    "species": [
+      "mouse"
+    ],
+    "description": "This SuperSeries includes pancreatic expression measurements across mouse tumor and stromal material in a radiation and kinase inhibitor study.",
+    "scale": "34 GEO records on GPL24247.",
+    "modalities": [
+      "rna-seq",
+      "fibroblast",
+      "treatment-response"
+    ],
+    "formats": [
+      "soft",
+      "tar",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207718&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207718/suppl/GSE207718_RAW.tar",
+    "size_bytes": 1443092480,
+    "accessions": [
+      "GSE207718",
+      "PRJNA856870"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207718&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "All 34 organism labels are mouse. GSE207111 and GSE207717 are constituent studies and use overlapping materials. Keep assay platforms and treatment groups separate. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:36165893",
+        "10.1158/2159-8290.cd-22-0192",
+        "PMID:38683144",
+        "10.1158/2159-8290.cd-23-0428",
+        "GEO:GSE207111",
+        "GEO:GSE207717"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207718/suppl/GSE207718_RAW.tar",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse208310-crc-ht29-metastasis-expression",
     "name": "HT-29 colorectal xenograft expression in a metastasis study (GSE208310)",
     "category": "cancer-genomics",
@@ -21282,6 +22199,60 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE212nnn/GSE212017/matrix/GSE212017_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse21257-osteosarcoma-pretreatment-metastasis",
+    "name": "Osteosarcoma biopsy expression before chemotherapy by metastatic outcome (GEO GSE21257)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The series compares 34 pre-chemotherapy biopsies associated with metastasis within five years with 19 in the comparison group without metastasis.",
+    "scale": "53 GEO records on GPL10295.",
+    "modalities": [
+      "gene-expression-array",
+      "metastasis",
+      "clinical-outcomes"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE21257&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE21nnn/GSE21257/matrix/GSE21257_series_matrix.txt.gz",
+    "size_bytes": 14296659,
+    "accessions": [
+      "GSE21257",
+      "PRJNA126279"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE21257&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "The endpoint is metastatic outcome in this disease context. These baseline samples do not measure acquired resistance. Confirm timing labels and event definitions. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:21372215",
+        "10.1158/1078-0432.ccr-10-2047"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE21nnn/GSE21257/matrix/GSE21257_series_matrix.txt.gz",
     "commercial_use": null
   },
   {
@@ -23687,6 +24658,58 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse240662-lung-paired-tumoroids",
+    "name": "Lung cancer biopsies and matched three-dimensional models (GSE240662)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "GEO compares tumor and healthy biopsies with corresponding tumoroid and organoid profiles. The study supplies processed RNA counts.",
+    "scale": "14 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "tumor-tissue",
+      "organoids"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240662&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240662/matrix/GSE240662_series_matrix.txt.gz",
+    "accessions": [
+      "GSE240662",
+      "GPL24676",
+      "PRJNA1004587"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:37860774"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Check whether a change between tissue and culture also appears in a nonmalignant reference."
+    },
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. Use the supplementary HTseqcount text table with the patient and tissue fields in GEO.",
+    "caveats": "The tissue groups include repeated samples. Match disease state within donor and keep tissue replicates together. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240662/matrix/GSE240662_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse240789-sclc-cdx-ne",
     "name": "Neuroendocrine and non-neuroendocrine populations from small cell lung cancer models (GSE240789)",
     "category": "cancer-genomics",
@@ -25231,6 +26254,61 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261770/suppl/GSE261770_GA928_FPKM.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse262110-breast-zero-passage",
+    "name": "Luminal breast tumors and matched zero-passage cultures (GSE262110)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "This series profiles paired tumor scrapes, organoids and two-dimensional cultures from six donors. Additional records cover cell lines and treatment comparisons.",
+    "scale": "35 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "tumor-tissue",
+      "organoids",
+      "cell-lines"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "tar",
+      "csv"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262110&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262110/matrix/GSE262110_series_matrix.txt.gz",
+    "accessions": [
+      "GSE262110",
+      "GPL18573",
+      "PRJNA1090405"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:39741344"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Compare material effects within donors and assess whether model format contributes to RNA differences."
+    },
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. For unadjusted gene counts use column four of each supplementary ReadsPerGene file as specified by GEO.",
+    "caveats": "The combined table applies batch correction with patient as the batch. Use the unadjusted libraries for within-donor checks and keep treated cultures separate. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262110/matrix/GSE262110_series_matrix.txt.gz",
     "commercial_use": null
   },
   {
@@ -27168,6 +28246,58 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse280749-bladder-tumor-organoids",
+    "name": "Urothelial carcinoma organoids and corresponding FFPE tumors (GSE280749)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The series provides eight bladder cancer tissue and organoid pairs. Processed raw counts and FPKM tables are available.",
+    "scale": "16 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "tumor-tissue",
+      "organoids"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280749&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280749/matrix/GSE280749_series_matrix.txt.gz",
+    "accessions": [
+      "GSE280749",
+      "GPL24676",
+      "PRJNA1180454"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:39533373"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Estimate variability in the transition from a fixed clinical specimen to a live cell culture model."
+    },
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. Retrieve the two supplementary TSV files for counts and FPKM separately.",
+    "caveats": "FFPE is specific to the tissue arm, so preservation and source vary together. The two count representations cover the same profiles. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280749/matrix/GSE280749_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse281204-pamix-rna",
     "name": "PaMIX pancreatic tumor mixtures and pure sources by RNA sequencing (GSE281204)",
     "category": "cancer-genomics",
@@ -27842,6 +28972,59 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE28nnn/GSE28648/matrix/GSE28648-GPL570_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse287174-meningioma-organoids",
+    "name": "Resected meningiomas and derived organoids (GSE287174)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The archive contains 33 resected tumor records and 32 organoid records. It supplies an FPKM table for the RNA profiles.",
+    "scale": "65 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "tumor-tissue",
+      "organoids"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "csv"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287174&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE287nnn/GSE287174/matrix/GSE287174_series_matrix.txt.gz",
+    "accessions": [
+      "GSE287174",
+      "GPL24676",
+      "PRJNA1211555"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:39941893"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Assess how well expression differences persist across tissue and organoid materials in a separate disease."
+    },
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. Retrieve the compressed FPKM CSV from the supplementary directory.",
+    "caveats": "Sample titles contain numbered repeats and some lettered subgroups. Resolve the biological unit before analysis. PMID 39941893 cites this accession. The supplied groups and repeats need separate accounting from overall enrollment. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE287nnn/GSE287174/matrix/GSE287174_series_matrix.txt.gz",
     "commercial_use": null
   },
   {
@@ -29571,6 +30754,59 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse300985-glioblastoma-gbo",
+    "name": "Glioblastoma primary tissue, organoids and reaggregates (GSE300985)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The study covers 48 patients with 45 primary tissue profiles, 51 organoid profiles and 51 reaggregate profiles. GEO lists an RNA count table and its corresponding sample sheet.",
+    "scale": "147 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "tumor-tissue",
+      "organoids"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "csv"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE300985&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE300nnn/GSE300985/matrix/GSE300985_series_matrix.txt.gz",
+    "accessions": [
+      "GSE300985",
+      "GPL21697",
+      "PRJNA1282957"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:42843344"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Assess paired expression changes while accounting for batch and model format in glioblastoma."
+    },
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. Match the supplementary counts and sample sheet by rowname. Keep the donor, material and Batch fields distinct.",
+    "caveats": "Some source groups lack one or more materials and others recur across sequencing batches. Shared radiation response summaries represent repeated donor information. GEO describes raw counts, yet the supplied expression columns have fractional entries and each sums to one million. Check units before applying count models. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE300nnn/GSE300985/matrix/GSE300985_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse30255-lung-hcc827-cetuximab-array",
     "name": "Cetuximab-resistant lung cancer subclones and parental HCC827 (GSE30255)",
     "category": "cancer-genomics",
@@ -30154,6 +31390,59 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1295433&result=read_run&fields=study_accession,secondary_study_accession,study_title,run_accession,sample_accession,sample_title,experiment_title,scientific_name,library_strategy,instrument_model,fastq_ftp,fastq_md5,fastq_bytes&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse303683-gbm-paired-rna",
+    "name": "Glioblastoma tissue and matched two-week organoids (GSE303683)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The study profiles 11 pairs of glioblastoma tumors and derived organoids. The two groups of donors have separate TPM workbooks.",
+    "scale": "22 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "tumor-tissue",
+      "organoids"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE303683&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE303nnn/GSE303683/matrix/GSE303683_series_matrix.txt.gz",
+    "accessions": [
+      "GSE303683",
+      "GPL28038",
+      "PRJNA1297084"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:41652635"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Check whether a tumor RNA signal carries over to matched short-term cultures."
+    },
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. Read both supplementary TPM_Values workbooks. Pair columns by matching the tissue and organoid codes to the GEO titles.",
+    "caveats": "The workbooks have different gene coverage. Check the supplied gene identifiers and sample labels before combining tables. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE303nnn/GSE303683/matrix/GSE303683_series_matrix.txt.gz",
     "commercial_use": null
   },
   {
@@ -35774,6 +37063,59 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse40492-rectal-chemoradiation-training-validation",
+    "name": "Rectal tumor expression with training and validation splits and clinical follow-up (GEO GSE40492)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The expression series lists 198 training and 47 validation records. Therapy labels separate 150 fluorouracil and radiation recipients from 95 receiving additional oxaliplatin. Regression grade, recurrence and censoring fields are present.",
+    "scale": "245 GEO records on GPL10332.",
+    "modalities": [
+      "gene-expression-array",
+      "treatment-response",
+      "survival"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40492&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40492/matrix/GSE40492_series_matrix.txt.gz",
+    "size_bytes": 48904893,
+    "accessions": [
+      "GSE40492",
+      "PRJNA174168"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40492&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "No primary PMID appears in the series record. Preserve the original split. Check the grade direction and within-group exposure comparisons. Grade zero is annotated as no regression at this source. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "GEO:GSE40492"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40492/matrix/GSE40492_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse41258-crc-primary-metastatic-key",
     "name": "Colorectal expression across primary, metastatic and reference tissues (GEO GSE41258)",
     "category": "cancer-genomics",
@@ -38576,6 +39918,59 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse59733-breast-radiation-biopsies",
+    "name": "Breast cancer tissue expression in a radiation-associated biomarker study (GEO GSE59733)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Nineteen human breast cancer records comprise the patient arm of a larger radiation and expression study.",
+    "scale": "19 GEO records on GPL18990.",
+    "modalities": [
+      "gene-expression-array",
+      "treatment-response",
+      "tissue"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59733&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE59nnn/GSE59733/matrix/GSE59733_series_matrix.txt.gz",
+    "size_bytes": 12144249,
+    "accessions": [
+      "GSE59733",
+      "PRJNA256081"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59733&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "The design text also describes 16 cell lines and 32 patients. These denominators do not describe the 19 GEO samples in this subseries. No primary PMID appears. Check pairing and time points before any matched comparison. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "GEO:GSE59734"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE59nnn/GSE59733/matrix/GSE59733_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse59857-crc-155-cell-lines",
     "name": "Expression profiles for 155 colorectal cancer cell-line labels (GEO GSE59857)",
     "category": "cancer-genomics",
@@ -39472,6 +40867,61 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64765/suppl/GSE64765_Normalized_data_with_probename.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse64932-mouse-colonic-inflammation",
+    "name": "Mouse colonic expression under experimental inflammatory conditions (GEO GSE64932)",
+    "category": "cancer-genomics",
+    "species": [
+      "mouse"
+    ],
+    "description": "Thirty-five mouse colon expression profiles in seven label groups in a study of intestinal inflammation.",
+    "scale": "35 GEO records on GPL6246.",
+    "modalities": [
+      "gene-expression-array",
+      "colon",
+      "inflammation"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64932&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64932/matrix/GSE64932_series_matrix.txt.gz",
+    "size_bytes": 3908447,
+    "accessions": [
+      "GSE64932",
+      "PRJNA272541"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64932&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "The study concerns mouse intestinal inflammation. A colorectal tumor and organoid reanalysis cites a similarly numbered accession. This record cannot stand in for a human cancer organoid cohort. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:29133078",
+        "10.1053/j.gastro.2017.11.003",
+        "PMID:39754813"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Negative provenance check for an apparent accession-number transposition in secondary literature."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64932/matrix/GSE64932_series_matrix.txt.gz",
     "commercial_use": null
   },
   {
@@ -42529,6 +43979,63 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse84073-liver-tumor-organoids",
+    "name": "Human liver cancers and paired organoids (GSE84073)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "GEO describes seven primary liver tumors, healthy references and derived organoids. The series contains 35 RNA profiles plus a separate exome arm.",
+    "scale": "59 GEO sample records",
+    "modalities": [
+      "rna-seq",
+      "exome-sequencing",
+      "tumor-tissue",
+      "organoids"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "tar"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84073&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84073/matrix/GSE84073-GPL18460_series_matrix.txt.gz",
+    "accessions": [
+      "GSE84073",
+      "GPL18460",
+      "GPL20301",
+      "PRJNA327939",
+      "SRP077971"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:29131160",
+        "PMID:41407857"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Separate tumor source from model effects across hepatocellular, cholangiocarcinoma and mixed histologies."
+    },
+    "agent_access": "The download points to the first of 2 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84073/matrix/ and keep each platform distinct. Use the supplementary files for quantitative measurements where the matrix holds only metadata. For expression use the sample-level files with Counts_notmergedTR in their names. Keep the RNA and DNA arms separate.",
+    "caveats": "Some RNA profiles represent repeated libraries. Separate healthy controls, culture conditions and biological donor groups. Dataset reuse terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84073/matrix/GSE84073-GPL18460_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse84400-crc-tet1-rna-methylation",
     "name": "Colorectal expression and methylation in a TET1 study (GSE84400)",
     "category": "cancer-genomics",
@@ -44558,6 +46065,52 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99898/matrix/GSE99898_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "ghga-catch-mbc-sequencing",
+    "name": "CATCH metastatic breast cancer sequencing (GHGA)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Controlled human tumor sequencing deposit reported by the Heidelberg CATCH precision oncology study.",
+    "scale": "Study-level accession. The clinical program reports 558 consecutive recruits. The number of archived sequencing files requires archive confirmation.",
+    "modalities": [
+      "genomics",
+      "transcriptomics"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12811195/#ijc70208-sec-0020",
+    "license": "unknown",
+    "access": "controlled-access",
+    "accessions": [
+      "GHGAS52546615103987"
+    ],
+    "provenance": {
+      "maintainer": "German Human Genome-Phenome Archive",
+      "key_refs": [
+        "10.1002/ijc.70208",
+        "PMID:41170836"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Reported molecular source for a cohort with targeted treatment recommendations and paired clinical progression intervals."
+    },
+    "agent_access": "The publication data availability statement names the accession and the Heidelberg Center for Personalized Oncology Data Access Committee. Follow the committee process for authorized access.",
+    "caveats": "The accession and access restrictions are verified from the public article. Independent archive metadata were unavailable at review. No sequencing files were accessed. The article license does not establish archive terms. Do not assume that the linked GHGA study includes individual treatment outcomes.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12811195/#ijc70208-sec-0020",
     "commercial_use": null
   },
   {
@@ -50851,6 +52404,64 @@
     "commercial_use": null
   },
   {
+    "id": "hiatt-2024-sclc-plasma-targeted-phenotyping",
+    "name": "Hiatt et al. targeted plasma molecular phenotyping in SCLC (2024)",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Human SCLC and comparator plasma annotations, tumor fraction estimates and tumor phenotype summaries. The article separately uses patient-derived models.",
+    "scale": "93 SCLC plasma samples from 88 people. The study also describes 22 NSCLC and five noncancer samples. Five supplementary tables in the linked archive.",
+    "modalities": [
+      "clinical",
+      "fragmentomics",
+      "gene-expression"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json",
+      "zip"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11006233/",
+    "license": "CC-BY-NC-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC11006233",
+      "doi:10.1126/sciadv.adk2082"
+    ],
+    "provenance": {
+      "maintainer": "Hiatt et al. via PubMed Central",
+      "key_refs": [
+        "PMID:38598634",
+        "10.1126/sciadv.adk2082"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Check how tumor fraction and repeated samples affect plasma phenotyping and the availability of matched validation material."
+    },
+    "agent_access": "Use Tables S1–S5 with Figure 1B for measurement coverage and sample provenance. Identify explicit same-person links before interpreting serial observations.",
+    "caveats": "Sample counts exceed patient counts. Matched blood reference material is available for a subset. Noncommercial reuse only. Maintain separation of preclinical and clinical data. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11006233.1/sciadv.adk2082_tables_s1_to_s5.zip",
+    "size_bytes": 111681,
+    "api": "https://api.crossref.org/works/10.1126/sciadv.adk2082",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.crossref.org/works/10.1126/sciadv.adk2082",
+    "commercial_use": false
+  },
+  {
     "id": "hirsch-2018-dktk-multicenter-panel-controls",
     "name": "Hirsch et al. 2018 DKTK multicenter clinical tumor panel comparisons",
     "category": "cancer-genomics",
@@ -52593,6 +54204,121 @@
       3
     ],
     "ingest_endpoint": "https://zenodo.org/api/records/18492443",
+    "commercial_use": true
+  },
+  {
+    "id": "li-2026-sclc-hmc-plasma-counts",
+    "name": "Li et al. SCLC and control plasma hydroxymethylation counts and CDX RNA",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Processed count matrices and clinical annotation files for a plasma 5hmC study of SCLC. The deposit also includes separately prepared circulating tumor cell-derived model expression and hydroxymethylation data.",
+    "scale": "Five files, two CSV annotations and three RDS matrices. The study reports 107 SCLC cases and 53 noncancer controls.",
+    "modalities": [
+      "clinical",
+      "epigenomics",
+      "gene-expression"
+    ],
+    "formats": [
+      "csv",
+      "rds",
+      "html",
+      "json"
+    ],
+    "landing_url": "https://zenodo.org/records/19216411",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "doi:10.5281/zenodo.19216411"
+    ],
+    "provenance": {
+      "maintainer": "Li, Janice J.N. et al. via Zenodo",
+      "key_refs": [
+        "10.5281/zenodo.19216411",
+        "PMID:42196386",
+        "10.3390/ijms27104407"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Evaluate clinical composition and distinguish plasma hydroxymethylation from preclinical transcript signatures."
+    },
+    "agent_access": "Use the Zenodo API file manifest. In the human plasma subset, link only the two clinical annotation files and hmC.SCLC_NCC.count_mat.rds by documented keys.",
+    "caveats": "Clinical file headers include demographics and disease context. No verified paired progression measurements. Check file-specific consent and terms. Keep preclinical matrices separate. Use public aggregate information only. Do not redistribute individual records.",
+    "api": "https://zenodo.org/api/records/19216411",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "size_bytes": 132899269,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/19216411",
+    "commercial_use": true
+  },
+  {
+    "id": "li-2026-sclc-hydroxymethylation-supplements",
+    "name": "Li et al. SCLC plasma hydroxymethylation summaries (2026)",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Pretreatment clinical plasma hydroxymethylation and separately labeled patient-derived model comparisons. Supplementary material includes summary tables and genomic enrichment results.",
+    "scale": "107 pretreatment SCLC cases and 53 noncancer controls. One supplement archive and a separate processed count deposit.",
+    "modalities": [
+      "clinical",
+      "epigenomics",
+      "gene-expression"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json",
+      "zip"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13207598/",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC13207598",
+      "doi:10.3390/ijms27104407"
+    ],
+    "provenance": {
+      "maintainer": "Li et al. via PubMed Central",
+      "key_refs": [
+        "PMID:42196386",
+        "10.3390/ijms27104407"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Evaluate coverage and non-equivalence between plasma hydroxymethylation, other plasma methylation scores and tissue-defined phenotypes."
+    },
+    "agent_access": "Read the supplementary archive and open full text for data definitions. The count files and clinical annotations are a distinct Zenodo deposit.",
+    "caveats": "Different chemistry from Chemi et al. 2022. Keep patient-derived model results separate. Do not infer chemotherapy response or matching from assay similarity. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13207598.1/ijms-27-04407-s001.zip",
+    "size_bytes": 6390988,
+    "api": "https://api.crossref.org/works/10.3390/ijms27104407",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.crossref.org/works/10.3390/ijms27104407",
     "commercial_use": true
   },
   {
@@ -70799,6 +72525,176 @@
     "commercial_use": null
   },
   {
+    "id": "richardson-2026-ewing-sarcoma-serial-cfdna",
+    "name": "Richardson et al. human serial plasma methylome and fragment data for Ewing sarcoma (2026)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Serial plasma and supplementary annotations from an Ewing sarcoma and CIC-rearranged sarcoma study. The article reports reuse of some noncancer samples from Chemi SCLC and Conway CUPiD.",
+    "scale": "The abstract describes 87 serial samples from 23 Ewing and three CIC-rearranged cases. Supplementary tables EV1–EV7 and four source data archives.",
+    "modalities": [
+      "clinical",
+      "epigenomics",
+      "longitudinal",
+      "fragmentomics"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json",
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13084053/",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC13084053",
+      "doi:10.1038/s44321-026-00396-7"
+    ],
+    "provenance": {
+      "maintainer": "Richardson et al. via PubMed Central",
+      "key_refs": [
+        "PMID:41792463",
+        "10.1038/s44321-026-00396-7"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Compare assay selection and repeated sampling with SCLC plasma studies. Keep diseases and controls separate."
+    },
+    "agent_access": "The direct file is Table EV1. Locate the remaining tables and figure source archives via the article. Use the article for sample eligibility, visit definitions and control provenance.",
+    "caveats": "This is a different tumor type. Reused noncancer material limits independence. The separately deposited Zenodo packages have additional restrictions. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13084053.1/44321_2026_396_MOESM1_ESM.xlsx",
+    "size_bytes": 17931,
+    "api": "https://api.crossref.org/works/10.1038/s44321-026-00396-7",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.crossref.org/works/10.1038/s44321-026-00396-7",
+    "commercial_use": true
+  },
+  {
+    "id": "richardson-ewingsign-figure-inputs",
+    "name": "Ewing sarcoma plasma study published figure inputs and scripts",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Published inputs and scripts for serial plasma methylome and fragmentome figures. The original processing deposit uses a separate access policy.",
+    "scale": "One ZIP file of approximately 1.68 GB. See associated article for patient and specimen counts.",
+    "modalities": [
+      "clinical",
+      "epigenomics",
+      "longitudinal",
+      "fragmentomics"
+    ],
+    "formats": [
+      "zip",
+      "html",
+      "json"
+    ],
+    "landing_url": "https://zenodo.org/records/17527449",
+    "license": "CC-BY-NC-ND-4.0",
+    "access": "open",
+    "accessions": [
+      "doi:10.5281/zenodo.17527450",
+      "doi:10.5281/zenodo.17527449"
+    ],
+    "provenance": {
+      "maintainer": "Richardson, Sophie et al. via Zenodo",
+      "key_refs": [
+        "10.5281/zenodo.17527450",
+        "PMID:41792463",
+        "10.1038/s44321-026-00396-7"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Reconcile figure-denominator differences and classifier score definitions across serial plasma studies."
+    },
+    "agent_access": "The publication cites the concept DOI ending in 17527449. Its current Zenodo version ends in 17527450. API metadata and archive size checked only.",
+    "caveats": "Noncommercial, no derivatives. Do not redistribute or adapt the archive. Verify reuse terms separately for the article and the processing package. Use public aggregate information only. Do not redistribute individual records.",
+    "api": "https://zenodo.org/api/records/17527449",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "size_bytes": 1684182640,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/17527449",
+    "commercial_use": false
+  },
+  {
+    "id": "richardson-ewingsign-processing-inputs",
+    "name": "Ewing sarcoma methylome and classifier inputs, restricted deposit",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Restricted data processing and classifier resources for the Richardson serial plasma study. The related publication documents reuse of noncancer controls from earlier studies.",
+    "scale": "The deposit describes 86 clinical methylation samples and 107 noncancer samples including 83 used in training. The publication also describes other assay coverage.",
+    "modalities": [
+      "clinical",
+      "epigenomics",
+      "longitudinal"
+    ],
+    "formats": [
+      "r",
+      "html",
+      "json"
+    ],
+    "landing_url": "https://zenodo.org/records/17527445",
+    "license": "CC-BY-NC-ND-4.0",
+    "access": "controlled-access",
+    "accessions": [
+      "doi:10.5281/zenodo.17527446",
+      "doi:10.5281/zenodo.17527445"
+    ],
+    "provenance": {
+      "maintainer": "Richardson, Sophie et al. via Zenodo",
+      "key_refs": [
+        "10.5281/zenodo.17527446",
+        "PMID:41792463",
+        "10.1038/s44321-026-00396-7"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Record coverage differences and shared-control provenance for any cross-platform comparison."
+    },
+    "agent_access": "The publication cites the concept DOI ending in 17527445. The Zenodo API resolves it to version DOI ending in 17527446. Use public metadata only.",
+    "caveats": "Noncommercial, no derivatives. Restricted files were not accessed. Sample counts can differ by assay, time and training use. Use public aggregate information only. Do not redistribute individual records.",
+    "api": "https://zenodo.org/api/records/17527445",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://zenodo.org/api/records/17527445",
+    "commercial_use": false
+  },
+  {
     "id": "rizvi-2015-nsclc",
     "name": "Rizvi et al. 2015 — NSCLC pembrolizumab (WES + neoantigen/response)",
     "category": "cancer-genomics",
@@ -75920,6 +77816,63 @@
     "commercial_use": null
   },
   {
+    "id": "wang-2026-cfdna-ends-methylation-study",
+    "name": "Wang et al. plasma methylation and fragment-end correction data summaries (2026)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Study of cfDNA end structure, measurement bias and methylation estimates in human plasma. The authors provide processed supplementary data and reuse several independent public resources.",
+    "scale": "Supplementary Tables 1–20 in a single workbook. The article includes a comparison involving 58 individuals with NSCLC.",
+    "modalities": [
+      "clinical",
+      "epigenomics",
+      "fragmentomics"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json",
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13838636/",
+    "license": "CC-BY-NC-ND-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC13838636",
+      "doi:10.1038/s41592-026-03278-5"
+    ],
+    "provenance": {
+      "maintainer": "Wang et al. via PubMed Central",
+      "key_refs": [
+        "PMID:42957789",
+        "10.1038/s41592-026-03278-5"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Identify alternative explanations for methylation and estimated fraction discordance in lung cancer plasma cohorts."
+    },
+    "agent_access": "Read the data availability statement, source attributions and table captions alongside the public supplemental workbook.",
+    "caveats": "Metadata and source location only. Noncommercial, no derivatives. Original sequencing files are consent-restricted. Keep comparator cohorts distinct and check their own terms. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13838636.1/41592_2026_3278_MOESM3_ESM.xlsx",
+    "size_bytes": 12346812,
+    "api": "https://api.crossref.org/works/10.1038/s41592-026-03278-5",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.crossref.org/works/10.1038/s41592-026-03278-5",
+    "commercial_use": false
+  },
+  {
     "id": "willis-2021-slfn11-sclc-crc-protein",
     "name": "Willis et al. retrospective SLFN11 protein cohorts in SCLC and other cancers (2021)",
     "category": "cancer-genomics",
@@ -76945,6 +78898,63 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42399342+AND+SRC%3AMED&format=json&resultType=core&pageSize=1",
     "commercial_use": true
+  },
+  {
+    "id": "zhao-2026-es-sclc-olaparib-durvalumab-methylation",
+    "name": "Zhao et al. extensive-stage SCLC phase II maintenance study and methylation summaries (2026)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Trial-level outcomes and selected multi-omics comparisons in a maintenance study of durvalumab plus olaparib. The paper also reuses five SCLC samples selected from GSE205335.",
+    "scale": "60 treated patients. DNA methylation analysis covered 38 cases. The Results report 16 samples passing transcriptomic quality control. Two main tables, four figures and two online supplemental files.",
+    "modalities": [
+      "clinical",
+      "gene-expression",
+      "epigenomics"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json",
+      "docx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13479532/",
+    "license": "CC-BY-NC-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC13479532",
+      "doi:10.1136/jitc-2026-015066"
+    ],
+    "provenance": {
+      "maintainer": "Zhao et al. via PubMed Central",
+      "key_refs": [
+        "PMID:42601174",
+        "10.1136/jitc-2026-015066"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Keep baseline correlates, maintenance eligibility and treatment-emergent change separate."
+    },
+    "agent_access": "Open supplement 2 and the Results section. Reconcile each assay denominator with the participant flowchart.",
+    "caveats": "Underlying records are available only on request. The direct file contains published supplementary material. Noncommercial reuse only. The external single-cell subset belongs to another cohort. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13479532.1/jitc-14-8-s002.docx",
+    "size_bytes": 141892,
+    "api": "https://api.crossref.org/works/10.1136/jitc-2026-015066",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.crossref.org/works/10.1136/jitc-2026-015066",
+    "commercial_use": false
   },
   {
     "id": "zhao-crlm-s2-ipx0007391001",
@@ -80556,6 +82566,563 @@
     ],
     "ingest_endpoint": "http://www.vmdb.org/",
     "commercial_use": null
+  },
+  {
+    "id": "aacr-breast-adc-payload-comparison",
+    "name": "Antibody–drug conjugate and free payload sensitivity in breast cancer models",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "IC50 summaries, confidence limits and related comparisons of parent and previously drug-selected human breast cancer models. Includes related source tables and a literature summary.",
+    "scale": "Four parental model backgrounds in Table 3. The linked records contain five tables and one supplementary figure file.",
+    "modalities": [
+      "drug-response",
+      "cell-line",
+      "protein-expression"
+    ],
+    "formats": [
+      "xlsx",
+      "pdf"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/32712528",
+    "download_url": "https://ndownloader.figshare.com/files/65637441",
+    "size_bytes": 11615,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/1078-0432.32712528",
+      "10.1158/1078-0432.32712522",
+      "10.1158/1078-0432.32712525",
+      "10.1158/1078-0432.32712531",
+      "10.1158/1078-0432.32712534",
+      "10.1158/1078-0432.32712537"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/1078-0432.CCR-25-3321",
+        "10.1158/1078-0432.32712528"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Distinguishes the target and payload contributions to drug sensitivity in published model comparisons."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. Use Table 3 for matched measurements. Table 1 reports protein signals and Table 2 summarizes previously published clinical studies. Additional records with this study include https://api.figshare.com/v2/articles/32712522, https://api.figshare.com/v2/articles/32712525, https://api.figshare.com/v2/articles/32712531, https://api.figshare.com/v2/articles/32712534, https://api.figshare.com/v2/articles/32712537.",
+    "caveats": "Some confidence limits are unavailable or censored. Table 2 reuses clinical publications including Huppert and Poumeaud. Do not treat it as a separate cohort. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/65637441",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-crc-liver-pdo-neoadjuvant",
+    "name": "Colorectal liver metastasis organoid response after neoadjuvant treatment",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Organoid and lesion annotations, screened drugs and published ex vivo drug sensitivity ranks for colorectal liver metastases.",
+    "scale": "Three supplemental sheets. Table S3 reports 15 neoadjuvant treatment histories with lesion-level ranks.",
+    "modalities": [
+      "clinical",
+      "drug-response",
+      "organoid"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/22476536",
+    "download_url": "https://ndownloader.figshare.com/files/39928037",
+    "size_bytes": 37888,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/1078-0432.22476536.v1"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/1078-0432.CCR-19-3637",
+        "10.1158/1078-0432.22476536.v1"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Links prior treatment and radiological response with lesion-specific ex vivo pharmacology."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. Use Tables S1 to S3. Read visible merged ranges, preserve ND values and retain donor and lesion structure.",
+    "caveats": "The off-label ranks in S3 are a selection. Treatment combinations may be represented by individual agents or substitutes. Check for model overlap with other series from the Oslo group. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/39928037",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-crc-peritoneal-organoid-response",
+    "name": "Colorectal peritoneal metastasis organoid treatment and drug responses",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Clinical treatment before and after specimen collection, organoid screening availability, exome annotations, drug panels and comparison with FOLFOX response.",
+    "scale": "Tables S1 and S2 and Figures S3 to S5. Figure S4 shows nine peritonoids tested with FOLFOX.",
+    "modalities": [
+      "clinical",
+      "drug-response",
+      "organoid",
+      "wes"
+    ],
+    "formats": [
+      "pdf",
+      "xls"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/22474991",
+    "download_url": "https://ndownloader.figshare.com/files/39926486",
+    "size_bytes": 594672,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/1078-0432.22474991.v1",
+      "10.1158/1078-0432.22474994.v1",
+      "10.1158/1078-0432.22475000.v1",
+      "10.1158/1078-0432.22475003.v1",
+      "10.1158/1078-0432.22475006.v1"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/1078-0432.CCR-20-0073",
+        "10.1158/1078-0432.22474991.v1"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Compares ex vivo activity and clinical response in a metastatic colorectal cancer setting."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. See Table S2 for specimen and therapy annotations. Table S1 lists panels and genomic information. Figure S4 indicates clinical outcome categories by color. Additional records with this study include https://api.figshare.com/v2/articles/22474994, https://api.figshare.com/v2/articles/22475000, https://api.figshare.com/v2/articles/22475003, https://api.figshare.com/v2/articles/22475006.",
+    "caveats": "The response comparison includes indeterminate outcomes. Therapy timing requires explicit support before interpreting a prospective match. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/39926486",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-mgh-sclc-ot-expression",
+    "name": "Relapsed SCLC olaparib and temozolomide expression supplement",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Gene expression data and summaries from a small cell lung cancer study of olaparib and temozolomide.",
+    "scale": "Supplementary Tables 4 and 5 share one workbook. Table 4 has more than 16,000 data rows.",
+    "modalities": [
+      "rna-seq",
+      "gene-expression",
+      "xenograft"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/22536914",
+    "download_url": "https://ndownloader.figshare.com/files/40000214",
+    "size_bytes": 10360150,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/2159-8290.22536914.v1"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/2159-8290.CD-19-0582",
+        "10.1158/2159-8290.22536914.v1"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Supports comparisons of transcript profiles with model drug sensitivity in recurrent SCLC."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. Use the workbook labels to identify the two tables and the model columns.",
+    "caveats": "Expression columns alone cannot establish matched clinical outcomes. Check for repeated models across MGH studies. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/40000214",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-mgh-sclc-pdx-fidelity",
+    "name": "SCLC xenograft genomic and functional fidelity supplement",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Patient-derived xenograft genomic and expression summaries from a small cell lung cancer model collection.",
+    "scale": "Tables S3 to S8 are in one workbook. Tables S1 and S2 are in a related document.",
+    "modalities": [
+      "rna-seq",
+      "gene-expression",
+      "xenograft"
+    ],
+    "formats": [
+      "xlsx",
+      "docx"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/22532980",
+    "download_url": "https://ndownloader.figshare.com/files/39996226",
+    "size_bytes": 11962124,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/2159-8290.22532980.v1",
+      "10.1158/2159-8290.22532983.v1"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/2159-8290.CD-17-0935",
+        "10.1158/2159-8290.22532980.v1"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Provides molecular reference data for previously treated SCLC models."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. Use the workbook sheet names, including Table S7 for expression. See GSE110853 for a related molecular archive. Additional records with this study include https://api.figshare.com/v2/articles/22532983.",
+    "caveats": "The model collection may overlap later MGH SCLC studies. Multiple model passages or derivations can come from a common founder. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/39996226",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-mgh-sclc-pdx-history-response",
+    "name": "SCLC xenograft clinical histories and chemotherapy response",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Published treatment histories, model response tables and molecular annotations from a study of acquired cross-resistance in small cell lung cancer.",
+    "scale": "Tables S1 through S7 plus three linked figures. The response sheet contains records for more than 50 xenografts.",
+    "modalities": [
+      "clinical",
+      "drug-response",
+      "xenograft",
+      "gene-expression"
+    ],
+    "formats": [
+      "xlsx",
+      "pdf"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/25729150",
+    "download_url": "https://ndownloader.figshare.com/files/46022881",
+    "size_bytes": 11441011,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/2159-8290.25729150.v1",
+      "10.1158/2159-8290.25729159.v1",
+      "10.1158/2159-8290.25729162.v1",
+      "10.1158/2159-8290.25729201.v1"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/2159-8290.CD-23-0656",
+        "10.1158/2159-8290.25729150.v1"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Connects prior exposure and published response to chemotherapy across multiple SCLC models."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. Read the workbook legends, S1 for clinical treatment history and S6 for model response. Figures S1, S7 and S8 describe the outcome, growth and treatment comparisons. Additional records with this study include https://api.figshare.com/v2/articles/25729159, https://api.figshare.com/v2/articles/25729162, https://api.figshare.com/v2/articles/25729201.",
+    "caveats": "Separate xenograft outcomes from patient benefit. A person may contribute several model records. Verify exact model names, treatment timing and tumor histology, and account for related MGH series. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/46022881",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-moscato-01-pfs-pairs",
+    "name": "MOSCATO 01 previous and matched treatment PFS comparison",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Individual paired progression-free survival bars for prior and genomically matched therapy in refractory advanced cancers.",
+    "scale": "One supplementary chart and a separate legend. The publication reports 199 matched treatments and a ratio endpoint for 193 patients.",
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/22532269",
+    "download_url": "https://ndownloader.figshare.com/files/39995494",
+    "size_bytes": 378906,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/2159-8290.22532269.v1",
+      "10.1158/2159-8290.22532266.v1"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/2159-8290.CD-16-1396",
+        "10.1158/2159-8290.22532269.v1"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Provides an observational benchmark for within-person comparison of consecutive treatment outcomes."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. See Supplementary Figure 2 and its paired legend. The bars align at the start of the second treatment. Additional records with this study include https://api.figshare.com/v2/articles/22532266.",
+    "caveats": "The raster chart has limited precision. Confirm eligibility and censoring against the publication before assigning endpoint status. The trial covers many tumors and treatments. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/39995494",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-sclc-sg-trop2-clinical",
+    "name": "SCLC sacituzumab govitecan response by Trop-2 staining",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Best reported response by Trop-2 immunohistochemistry grade in small cell lung cancer treated with sacituzumab govitecan.",
+    "scale": "Table S1 reports 23 evaluable observations across four staining grades and three response categories.",
+    "modalities": [
+      "clinical",
+      "drug-response",
+      "immunohistochemistry"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/22466111",
+    "download_url": "https://ndownloader.figshare.com/files/39917489",
+    "size_bytes": 151860,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/1078-0432.22466111.v1",
+      "10.1158/1078-0432.22466114.v1"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/1078-0432.CCR-17-0933",
+        "10.1158/1078-0432.22466111.v1"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Connects a possible ADC delivery marker with clinical response in previously treated SCLC."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. Read Table S1 for the aggregate cross-tabulation and Figure S2 for supporting information. Additional records with this study include https://api.figshare.com/v2/articles/22466114.",
+    "caveats": "The table combines starting-dose groups. Figure and table concern the same study. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/39917489",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-sg-talazoparib-breast-clinical",
+    "name": "Sacituzumab govitecan and talazoparib phase 1b outcomes",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Clinical outcomes, biomarkers, baseline characteristics, adverse events and patient flow for sequential and concurrent treatment groups in breast cancer.",
+    "scale": "The flow diagram shows 30 treatment starters and 26 with restaging.",
+    "modalities": [
+      "clinical",
+      "drug-response",
+      "adverse-events"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/26302797",
+    "download_url": "https://ndownloader.figshare.com/files/47686878",
+    "size_bytes": 47273,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/1078-0432.26302797.v1",
+      "10.1158/1078-0432.26302794.v1",
+      "10.1158/1078-0432.26302806.v1",
+      "10.1158/1078-0432.26302812.v1",
+      "10.1158/1078-0432.26302815.v1",
+      "10.1158/1078-0432.26302818.v1"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/1078-0432.CCR-24-0428",
+        "10.1158/1078-0432.26302797.v1"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Provides a comparison of treatment sequence and possible response markers in a TOP1 payload study."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. Use Table S5 with Figure S3 for denominators. Tables S1, S2 and S6 and Figure S4 supply related information. Additional records with this study include https://api.figshare.com/v2/articles/26302794, https://api.figshare.com/v2/articles/26302806, https://api.figshare.com/v2/articles/26302812, https://api.figshare.com/v2/articles/26302815, https://api.figshare.com/v2/articles/26302818.",
+    "caveats": "Denominators differ by analysis, treatment group, assessment availability and biomarker. Check table margins before combining summaries. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/47686878",
+    "commercial_use": true
+  },
+  {
+    "id": "aacr-top1-adc-clinical-histories",
+    "name": "Treatment histories in a breast cancer TOP1 alteration case series",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Selected breast cancer histories reporting treatment with first and second antibody–drug conjugates.",
+    "scale": "Four case rows in Supplemental Table S1.",
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "docx"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/29072266",
+    "download_url": "https://ndownloader.figshare.com/files/54563134",
+    "size_bytes": 14959,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1158/1078-0432.29072266"
+    ],
+    "provenance": {
+      "maintainer": "Study authors and American Association for Cancer Research via Figshare",
+      "key_refs": [
+        "10.1158/1078-0432.CCR-24-2771",
+        "10.1158/1078-0432.29072266"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Documents treatment histories used to study acquired resistance to TOP1 payloads."
+    },
+    "agent_access": "The public Figshare metadata record links to the file and its license. See the single DOCX table. Restrict reporting to aggregate context.",
+    "caveats": "Cases were selected for a TOP1 alteration. Treatment combinations, incomplete observation and assay timing limit comparisons. This table has no population denominator. The license applies to the listed Figshare records. Check separate terms for the parent publication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ndownloader.figshare.com/files/54563134",
+    "commercial_use": true
   },
   {
     "id": "ab-bind",
@@ -86804,8 +89371,9 @@
       ],
       "why": "EP-003 and G33 assess patient matching and organoid-specific expression."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. The direct link selects counts_htseq_GeneInfo.csv.gz. Use !Series_supplementary_file for all 3 file links. The separate ENA TSV lists 24 runs. Check availability, file sizes and MD5 individually.",
-    "caveats": "The experimental conditions and paired specimens share donors. Organoids retain selected epithelial states. Dataset reuse terms unverified.",
+    "agent_access": "All 24 RNA count headers match the public title and description codes after recognizing the implicit control suffix in the description. Six study labels each span both tissues and both title-defined conditions.",
+    "caveats": "Despite the recorded metadata correction, six of the 24 GEO titles conflict with treatment characteristics, all in healthy organoids. Both healthy samples in every donor share a single treatment field value. Use caution with treatment effects. Tissue summaries across conditions are a separate question. Verify study permissions.",
+    "size_bytes": 2101898,
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -87465,6 +90033,63 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142340/suppl/GSE142340_rawcounts.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse143782-colon-rectal-organoid-calcitriol",
+    "name": "Colon, rectal and rectal tumor organoids across two treatment conditions (GEO GSE143782)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "GEO titles assign 12 records each to colon, rectum and rectal tumor, distributed equally between vehicle and calcitriol. There are 11 distinct study patient numbers in titles. Public tables include control and tissue comparisons.",
+    "scale": "36 GEO records on GPL16791.",
+    "modalities": [
+      "bulk-rna-seq",
+      "organoid",
+      "treatment-response"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "xls",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143782&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143782/suppl/GSE143782_Fig2B_Recto_Tumor_vs_Healthy_control_cpm-2.xls.gz",
+    "size_bytes": 2794354,
+    "accessions": [
+      "GSE143782",
+      "PRJNA601668",
+      "SRP242197"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143782&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "Each donor label appears uniquely for its tissue-by-condition combination. Only one title label spans all three tissues, five span both unaffected tissues and five occur only in the tumor group. Do not treat the six rectal tumor and six unaffected rectal sources as six within-patient pairs. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:32824266",
+        "10.3390/cancers12082302",
+        "GEO:GSE100785"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143782/suppl/GSE143782_Fig2B_Recto_Tumor_vs_Healthy_control_cpm-2.xls.gz",
     "commercial_use": null
   },
   {
@@ -90714,6 +93339,58 @@
     "commercial_use": false
   },
   {
+    "id": "hlevnjak-catch-mbc-pfs",
+    "name": "CATCH clinical breast cancer treatment comparisons",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Molecular tumor board recommendations, clinical outcomes and consecutive progression-free intervals for metastatic breast cancer.",
+    "scale": "558 consecutive recruits and 137 eligible patients in the PFS comparison.",
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12811195/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12811195.1/PMC12811195.1.pdf",
+    "size_bytes": 1230118,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC12811195"
+    ],
+    "provenance": {
+      "maintainer": "Study authors via NCBI PubMed Central",
+      "key_refs": [
+        "10.1002/ijc.70208",
+        "PMID:41170836"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Provides consecutive treatment outcomes and implementation labels for a clinical benchmark."
+    },
+    "agent_access": "Use Figure 4 for paired cumulative durations, status arrows and treatment labels. See the supplement for quality and implementation information. Related file at https://pmc-oa-opendata.s3.amazonaws.com/PMC12811195.1/IJC-158-1675-s001.pdf",
+    "caveats": "PFS ascertainment is conditional on reaching treatment implementation. The molecular sequencing deposit GHGAS52546615103987 has separate controlled access.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12811195.1/PMC12811195.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "hoffmann-2022-recurrent-ovarian-multilesion-spheroids",
     "name": "Multi-lesion drug response in recurrent ovarian cancer spheroids (Hoffmann 2022)",
     "category": "functional-assay",
@@ -93542,6 +96219,58 @@
     "commercial_use": null
   },
   {
+    "id": "khanna-her2-gi-serial-therapy",
+    "name": "Serial HER2 treatment in gastrointestinal cancer",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Treatment sequences, molecular subgroup summaries and clinical outcomes of HER2-directed treatment in gastrointestinal cancers.",
+    "scale": "103 people in the cohort. Figure 2 reports 26 recipients of multiple HER2-directed agents.",
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13474698/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13474698.1/PMC13474698.1.pdf",
+    "size_bytes": 2050411,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC13474698"
+    ],
+    "provenance": {
+      "maintainer": "Study authors via NCBI PubMed Central",
+      "key_refs": [
+        "10.1186/s12885-026-16309-3",
+        "PMID:42271289"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Provides a cross-indication comparator for treatment sequences and prior HER2 exposure."
+    },
+    "agent_access": "See Figure 2 of the article with Tables S4 and S5 and Figure S2 of the supplement. Related file at https://pmc-oa-opendata.s3.amazonaws.com/PMC13474698.1/12885_2026_16309_MOESM1_ESM.pdf",
+    "caveats": "The growth modulation index table selects favorable treatment episodes. The available sequence counts and illustrative cases cannot establish an unselected paired duration cohort.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13474698.1/PMC13474698.1.pdf",
+    "commercial_use": true
+  },
+  {
     "id": "kim-2022-multifocal-colon-organoid-drug-panel",
     "name": "Multifocal colon tumor organoids and cell lines with regional drug-response heterogeneity (Kim 2022)",
     "category": "functional-assay",
@@ -95743,6 +98472,58 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA721948&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
     "commercial_use": null
+  },
+  {
+    "id": "melhorn-nen-pfs-sequences",
+    "name": "Neuroendocrine neoplasm PFS and treatment sequences",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "First-line and second-line progression-free intervals in a retrospective neuroendocrine neoplasm cohort, with histology and therapy sequence summaries.",
+    "scale": "Supplementary Figures S5 and S6 report 150 second-line progressions and 177 total observations, respectively.",
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660416/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12660416.1/259_2025_7411_MOESM1_ESM.pdf",
+    "size_bytes": 637270,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC12660416"
+    ],
+    "provenance": {
+      "maintainer": "Study authors via NCBI PubMed Central",
+      "key_refs": [
+        "10.1007/s00259-025-07411-y",
+        "PMID:40542150"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Provides a clinical comparison of matched treatment durations with documented censoring and tumor classification."
+    },
+    "agent_access": "Read Figures S5 and S6 together with the definitions and Figure 2 of the article. Related file at https://pmc-oa-opendata.s3.amazonaws.com/PMC12660416.1/PMC12660416.1.pdf",
+    "caveats": "The progression-only and partially censored figures overlap. Multiple sequence-specific comparisons can involve the same person. Histology and treatment case mix differ.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12660416.1/259_2025_7411_MOESM1_ESM.pdf",
+    "commercial_use": true
   },
   {
     "id": "miller-ras-isoform-silac-pxd034847",
@@ -99340,6 +102121,61 @@
     "commercial_use": true
   },
   {
+    "id": "pmc-10141529-crc-organoid-stroma-contrasts",
+    "name": "Paired colorectal organoid and fibroblast expression contrasts and cell markers",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The supplements contain protein and RNA differences, organoid and stromal contrast tables, and two paired marker and expression workbooks from single-cell reference analyses.",
+    "scale": "Eight workbooks. Supplementary Table 3 contains three worksheets each with 1,743 rows and 81 columns.",
+    "modalities": [
+      "organoid",
+      "fibroblast",
+      "proteomics",
+      "differential-expression"
+    ],
+    "formats": [
+      "xml",
+      "xlsx"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10141529.1/PMC10141529.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10141529.1/mmc3.xlsx",
+    "size_bytes": 4303703,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC10141529:Tables-1-8"
+    ],
+    "provenance": {
+      "maintainer": "Study authors / NLM PubMed Central",
+      "key_refs": [
+        "PMID:36868311",
+        "10.1016/j.jcmgh.2023.02.014",
+        "GEO:GSE198697",
+        "PXD032047"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-003-HUMAN-MSS-CRC / G31. Checks how cultured epithelium and supporting cells change expression measurements."
+    },
+    "agent_access": "Verified worksheet names and dimensions in all eight supplements. Read Table 3 for organoid contrasts and Table 4 at https://pmc-oa-opendata.s3.amazonaws.com/PMC10141529.1/mmc4.xlsx for fibroblast comparisons.",
+    "caveats": "These are derivative results with repeated source backgrounds. Reuse of GEO and protein datasets does not establish separate cohorts. Check count tables, scale and missingness before testing an individual gene. Confirm original publication and reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10141529.1/mmc3.xlsx",
+    "commercial_use": null
+  },
+  {
     "id": "pmc-10239948-mcrc-organoid-clinical",
     "name": "Metastatic colorectal organoid, patient and clinical response crosswalk (He et al., 2023)",
     "category": "functional-assay",
@@ -100161,6 +102997,60 @@
     "commercial_use": false
   },
   {
+    "id": "pmc-12637260-paired-crc-organoid-auc",
+    "name": "Matched primary and liver metastatic colorectal organoid drug-response area measurements",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Table S6 supplies area under dose-response curve summaries for 21 drugs, including irinotecan, fluorouracil and oxaliplatin. Companion tables describe the model origins, library, pathway scores and multivariate input data.",
+    "scale": "Eleven model columns and 21 drug rows in Table S6.",
+    "modalities": [
+      "organoid",
+      "treatment-response",
+      "drug-screen",
+      "gene-set-enrichment"
+    ],
+    "formats": [
+      "xml",
+      "xlsx"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/PMC12637260.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc14.xlsx",
+    "size_bytes": 11063,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC12637260:Tables-S1-S2-S4-S6-S8"
+    ],
+    "provenance": {
+      "maintainer": "Study authors / NLM PubMed Central",
+      "key_refs": [
+        "PMID:41192148",
+        "10.1016/j.tranon.2025.102592",
+        "GEO:GSE28702"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-003-HUMAN-MSS-CRC / G31. Checks lesion-specific model response and whether organoid signals generalize between sites."
+    },
+    "agent_access": "Read the fourth worksheet row of Table S6 for column headings. Verified the other structures at https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc9.xlsx, https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc10.xlsx, https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc12.xlsx and https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc16.xlsx.",
+    "caveats": "Multiple organoids arise from the same donor. AUC summarizes technical replicates. Verify direction, normalization and case-level lesion grouping. The article also reuses GSE28702, a distinct clinical dataset. A drug assay is not a patient outcome. Confirm original publication and reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12637260.1/mmc14.xlsx",
+    "commercial_use": null
+  },
+  {
     "id": "pmc-13135944-colorectal-data",
     "name": "HCT116 and SW620 stem cell enriched spheroid protein summaries (PMC13135944)",
     "category": "functional-assay",
@@ -100262,6 +103152,59 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13266349.1/can-25-0766_table_s4_suppst4.xlsx",
+    "commercial_use": null
+  },
+  {
+    "id": "pmc-13316694-crc-pdo-pathway-eligibility",
+    "name": "Colorectal organoid study inclusion, pathway enrichment and MYC or PRC classifications",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The clinical, enrichment and inclusion summaries distinguish 41 organoid sources, 20 profiles used in a pathway comparison and 25 in a score-based classification.",
+    "scale": "Four workbooks, including 53 worksheet rows and 21 columns in Table 5.",
+    "modalities": [
+      "organoid",
+      "clinical-metadata",
+      "gene-set-enrichment"
+    ],
+    "formats": [
+      "xml",
+      "xlsx"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/PMC13316694.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc9.xlsx",
+    "size_bytes": 19684,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC13316694:Tables-2-5-6-7"
+    ],
+    "provenance": {
+      "maintainer": "Study authors / NLM PubMed Central",
+      "key_refs": [
+        "PMID:42349318",
+        "10.1016/j.tranon.2026.102878",
+        "KAP241792"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-003-HUMAN-MSS-CRC / G31. Checks attrition and subtype-specific interpretation of a colorectal organoid biobank."
+    },
+    "agent_access": "Verified the headings and structure of Table 5, the clinical worksheet at https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc6.xlsx, classification at https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc10.xlsx and inclusion information at https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc11.xlsx.",
+    "caveats": "The authors direct drug screening data requests to the corresponding author. These tables do not constitute a complete drug-response matrix. The primary sequencing archive citation is unverified outside the paper. Aggregate outputs only. Confirm original publication and reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13316694.1/mmc9.xlsx",
     "commercial_use": null
   },
   {
@@ -113692,6 +116635,59 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7905524.1/PMC7905524.1.pdf",
     "commercial_use": false
+  },
+  {
+    "id": "sultova-lmu-mbc-pfs",
+    "name": "LMU breast cancer molecular tumor board treatment outcomes",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Prior and recommended therapy progression-free intervals with clinical treatment annotations for metastatic breast cancer.",
+    "scale": "100 registry participants and 16 implemented treatment recommendations reported in Table 4.",
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "pdf",
+      "zip"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8074310/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8074310.1/PMC8074310.1.pdf",
+    "size_bytes": 2753629,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC8074310"
+    ],
+    "provenance": {
+      "maintainer": "Study authors via NCBI PubMed Central",
+      "key_refs": [
+        "10.3390/diagnostics11040733",
+        "PMID:33924134"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Provides a small comparator cohort with paired progression intervals and an explicit prior-treatment definition."
+    },
+    "agent_access": "Read Table 4 with Figure 6 and the stated follow-up rules. Use the figure legend for ongoing PFS and the separate table footnote for an unusually short prior interval. Related file at https://pmc-oa-opendata.s3.amazonaws.com/PMC8074310.1/diagnostics-11-00733-s001.zip",
+    "caveats": "The summary ratios are displayed to limited precision. Match the chart and table by paired measures before comparing follow-up, and avoid treating them as separate cohorts.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8074310.1/PMC8074310.1.pdf",
+    "commercial_use": true
   },
   {
     "id": "sun-2024-crc-3d-bioprinting-response",
@@ -164758,6 +167754,56 @@
     "commercial_use": null
   },
   {
+    "id": "ega-egad00001008703",
+    "name": "Lung cancer pretreatment single-cell RNA study pending release at EGA",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Public EGA dataset description for pretreatment tissues from a lung cancer immunotherapy study. GEO GSE205335 separately lists processed resources for this cohort.",
+    "scale": "96,505 cells from 33 tissue samples of 26 people.",
+    "modalities": [
+      "clinical",
+      "single-cell",
+      "gene-expression"
+    ],
+    "formats": [
+      "html"
+    ],
+    "landing_url": "https://ega-archive.org/datasets/EGAD00001008703",
+    "license": "unknown",
+    "access": "unreleased",
+    "accessions": [
+      "EGAD00001008703"
+    ],
+    "provenance": {
+      "maintainer": "European Genome-phenome Archive",
+      "key_refs": [
+        "PMID:39514276",
+        "10.7554/elife.98366",
+        "GSE205335"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Separate the number of cells and biopsy sites from the effective number of patients in SCLC comparisons."
+    },
+    "agent_access": "Public dataset and access committee metadata only. No restricted files accessed. Committee EGAC00001002628 governs individual data.",
+    "caveats": "EGA marks the dataset pending for release. The EGA description calls samples pretreatment. The article lists post-treatment sampling among exclusions for its core analysis. Verify visit labels before use. No general redistribution license is stated. Respect participant consent and data access terms. Use public aggregate information only. Do not redistribute individual records.",
+    "agent_automatable": false,
+    "open_access": false,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ega-archive.org/datasets/EGAD00001008703",
+    "commercial_use": null
+  },
+  {
     "id": "ena-crc-single-cell-telomere",
     "name": "Colorectal single-cell RNA and telomere study (ENA PRJNA394593)",
     "category": "single-cell",
@@ -165183,7 +168229,7 @@
       "human"
     ],
     "description": "The 52 records span 18 tumor organoid, 17 tumor tissue, nine normal tissue and eight normal organoid libraries from a seven-patient study. A TPM table accompanies per-library files.",
-    "scale": "52 GEO sample records",
+    "scale": "52 sample records and 4,792 released single-cell TPM columns across seven donors. Six have all four material types. The tumor tissue and tumor culture comparison includes all seven.",
     "modalities": [
       "single-cell-rna-seq",
       "organoid"
@@ -165215,8 +168261,9 @@
       ],
       "why": "EP-003 can quantify cell-composition differences between tissue and organoid in a single study."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. The direct link selects Colon_Cancer_Organoid_TPM.txt.gz. Use !Series_supplementary_file for all 2 file links.",
-    "caveats": "All 52 sample accessions also occur in the parent GSE121455. Its other six records belong to a separate bulk arm. Do not treat the TPM table as raw counts. Dataset reuse terms unverified.",
+    "agent_access": "The direct TPM header has an exact one-to-one match to the 4,792 keys in the per-record Info files at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120065/suppl/GSE120065_RAW.tar. The deposited TPM columns each total approximately one million. Respect the public donor and material groupings.",
+    "caveats": "All 52 sample accessions occur in GSE121455. Another six are bulk samples. Table S2 in the publication has 4,445 cells and lacks exact key correspondence to this deposit. Partial first-letter harmonization is unverified. TPM is normalized expression. Study terms apply.",
+    "size_bytes": 83648195,
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -165385,6 +168432,117 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907&targ=self&form=text&view=full",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse136394-lymphocytes-persistence-transcriptomes",
+    "name": "Single-cell transcript and lymphocyte persistence study (GEO GSE136394)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Sixteen expression records and sixteen other records in a study of lymphocyte persistence. The GEO tissue labels include 16 tumor-infiltrating and 16 peripheral blood records, with the latter split evenly across two visits.",
+    "scale": "32 GEO records on GPL21697.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "cell-metadata",
+      "treatment-response"
+    ],
+    "formats": [
+      "soft",
+      "tar",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136394&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136394/suppl/GSE136394_RAW.tar",
+    "size_bytes": 407480320,
+    "accessions": [
+      "GSE136394",
+      "PRJNA562473",
+      "SRP219747"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136394&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "Assay records are repeated within sources. Keep the expression records separate from the other assay modality and use study-level summaries. These measurements concern immune cells rather than tumor RNA. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:31484655",
+        "10.1158/2326-6066.cir-19-0299"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136394/suppl/GSE136394_RAW.tar",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse139555-pretreatment-lymphocytes-multisite",
+    "name": "Immune cells in tumor, adjacent tissue and blood before treatment (GEO GSE139555)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "The public series describes 14 individuals across several cancers. Tissue labels include 14 tumor records, 14 adjacent records and four blood records. Four profiles carry a colorectal adenocarcinoma phenotype.",
+    "scale": "32 GEO records on GPL20301.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "clinical-metadata",
+      "tissue"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139555&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139555/suppl/GSE139555_all_metadata.txt.gz",
+    "size_bytes": 5425838,
+    "accessions": [
+      "GSE139555",
+      "PRJNA580251"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139555&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "Public processed metadata only for the direct link. Only a fraction of samples have colorectal labels. Compartments share participants. Raw data are directed to EGA. Treat these as pretreatment profiles. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:32103181",
+        "10.1038/s41586-020-2056-8",
+        "PMID:35263569",
+        "10.1016/j.immuni.2022.02.005"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139555/suppl/GSE139555_all_metadata.txt.gz",
     "commercial_use": null
   },
   {
@@ -166018,6 +169176,60 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse179784-msi-crc-immune-checkpoint",
+    "name": "MSI-high colorectal tumors and immune checkpoint resistance (GEO GSE179784)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Six records have the MSI-H label. The sample file listings include count tables and processed tumor objects from the accompanying single-cell study.",
+    "scale": "6 GEO records on GPL28337.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "microsatellite-instability",
+      "treatment-response"
+    ],
+    "formats": [
+      "soft",
+      "tar",
+      "gzip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179784&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179784/suppl/GSE179784_RAW.tar",
+    "size_bytes": 350392320,
+    "accessions": [
+      "GSE179784",
+      "PRJNA744937"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179784&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "Three records have an extra library number in the title. Verify the number of donors and libraries instead of counting each record as a case. The authors explicitly withhold raw data. No human MSS treatment inference. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:36443332",
+        "10.1038/s41467-022-35096-6"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179784/suppl/GSE179784_RAW.tar",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse185224-intestinal-epithelium-pooling",
     "name": "Small intestine and colon with regional labels (GEO GSE185224)",
     "category": "single-cell",
@@ -166441,6 +169653,62 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse205335-lung-ici",
+    "name": "Kim et al. lung cancer single-cell profiles and clinical annotations",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "GSE205335 includes two platform-specific series matrices, public cell annotations and a processed count matrix. The GSE205335 subcohort was used in a later SCLC multi-omics study.",
+    "scale": "33 specimens from 26 people across histologies. The series matrices cover 15 and 18 specimens. Five SCLC samples represent four distinct published patient keys.",
+    "modalities": [
+      "clinical",
+      "single-cell",
+      "gene-expression"
+    ],
+    "formats": [
+      "rds",
+      "txt",
+      "gz",
+      "html"
+    ],
+    "landing_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE205nnn/GSE205335/",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE205335",
+      "PRJNA844398"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and the Kim et al. study team",
+      "key_refs": [
+        "PMID:39514276",
+        "10.7554/elife.98366",
+        "PMID:42601174"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Audit patient-level replication and treatment response coverage before using SCLC cells as independent corroboration."
+    },
+    "agent_access": "Use the public NCBI directory. The direct download is the cell annotation file only. Both series matrices have patient, histology and RECIST metadata. The UMI file is listed in the supplementary directory.",
+    "caveats": "The listed UMI matrix is about 499 MiB. Verify visit timing against the article. The original donor is the unit for response claims. GEO lists no explicit dataset license. Respect human data terms and keep all files local. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE205nnn/GSE205335/suppl/GSE205335_Lung_IO_CellIdentity.txt.gz",
+    "size_bytes": 735956,
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE205nnn/GSE205335/suppl/GSE205335_Lung_IO_CellIdentity.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse205506-dmmr-crc-pd1",
     "name": "Mismatch repair deficient colorectal tissue around PD-1 blockade (GEO GSE205506)",
     "category": "single-cell",
@@ -166448,7 +169716,7 @@
       "human"
     ],
     "description": "Forty profiles carry 19 distinct subject labels. The sample table identifies 27 tumor and 13 normal specimens across untreated and two treatment groups.",
-    "scale": "40 GEO sample records",
+    "scale": "40 records with 324,020 expression columns across 19 distinct subject labels. Tumor specimens comprise ten pretreatment and 17 post-treatment records.",
     "modalities": [
       "single-cell-rna-seq"
     ],
@@ -166468,7 +169736,8 @@
       "maintainer": "NCBI Gene Expression Omnibus",
       "key_refs": [
         "PMID:37172580",
-        "10.1016/j.ccell.2023.04.011"
+        "10.1016/j.ccell.2023.04.011",
+        "PMID:39055918"
       ],
       "verified_on": "2026-12-28"
     },
@@ -166479,8 +169748,8 @@
       ],
       "why": "Human colorectal program. Use dMMR tissue as a separate treatment comparator to MSS colorectal disease."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction. RAW.tar is a GEO bundle and does not guarantee sequencing reads.",
-    "caveats": "The series-level single-cell study has a uniform goblet-cell field in GEO. Use processed cellular annotations before labeling compartments. Do not transfer the dMMR response to MSS. The ENA project report returned no runs at review. Dataset reuse terms unverified.",
+    "agent_access": "The archive supplies 40 sets of sparse count matrices, features and barcode files. All were verified. Use the GEO subject, tumor or normal and treatment characteristics. Eight people have tumor specimens both before and after treatment.",
+    "caveats": "The eight paired tumors split evenly between a single-agent label and a celecoxib combination label. GEO assigns a uniform goblet-cell field to these mixed samples. No generalization from dMMR to MSS. A related secondary analysis cites the same cohort. Verify study permissions.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -167135,6 +170404,61 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse222300-crc-immunotherapy-single-cell",
+    "name": "Colorectal tissue single-cell profiles in a pembrolizumab study (GEO GSE222300)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Three GEO sample records have rectal cancer, adjacent rectal tissue and sigmoid cancer labels. The design describes two individuals with distinct molecular backgrounds.",
+    "scale": "3 GEO records on GPL24676.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "treatment-response",
+      "microsatellite-instability"
+    ],
+    "formats": [
+      "soft",
+      "tar",
+      "gzip",
+      "mtx"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222300&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222300/suppl/GSE222300_RAW.tar",
+    "size_bytes": 68556800,
+    "accessions": [
+      "GSE222300",
+      "PRJNA919183"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222300&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "The description refers to sampling at baseline and after treatment. The three records alone do not constitute two complete longitudinal pairs. All records have pembrolizumab in the treatment field. Avoid imputing visit, outcome or MSS status. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:37146911",
+        "10.1053/j.gastro.2023.04.029"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222300/suppl/GSE222300_RAW.tar",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse226997-crc-primary-spatial-four",
     "name": "Spatial expression in four human primary colorectal tumors (GEO GSE226997)",
     "category": "single-cell",
@@ -167502,6 +170826,61 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE245nnn/GSE245552/suppl/GSE245552_RAW.tar",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse246613-breast-immune-radiation",
+    "name": "Breast cancer single-cell context during immune and radiation therapy (GEO GSE246613)",
+    "category": "single-cell",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "The series combines 252 human and 14 mouse sample records. Immune, nonimmune and combined study files are listed. The human trial concerns pembrolizumab and radiation.",
+    "scale": "266 GEO records on GPL24247, GPL24676.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "treatment-response",
+      "cell-metadata"
+    ],
+    "formats": [
+      "soft",
+      "gzip",
+      "h5ad"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE246613&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246613/suppl/GSE246613_PembroRT_non_immune_cells.h5ad.gz",
+    "size_bytes": 1552982518,
+    "accessions": [
+      "GSE246613"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "agent_access": "Checked the public study description and sample fields at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE246613&targ=gsm&form=text&view=brief. The processed or archive endpoint and size were verified. Confirm the internal matrix labels, data scale and file members before analysis.",
+    "caveats": "The direct file covers the nonimmune compartment. The other two public files can overlap. Use platform and species metadata. Samples and visits are repeated and the original trial enrollment is smaller than this record count. Confirm study-specific reuse conditions.",
+    "provenance": {
+      "maintainer": "NCBI Gene Expression Omnibus",
+      "key_refs": [
+        "PMID:38194915",
+        "10.1016/j.ccell.2023.12.012",
+        "PMID:42373609"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Comparator for source-specific expression, exposure and response measurements."
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246613/suppl/GSE246613_PembroRT_non_immune_cells.h5ad.gz",
     "commercial_use": null
   },
   {
@@ -168261,7 +171640,7 @@
       "human"
     ],
     "description": "Nine subject prefixes each map to eight records across primary versus organoid, tumor versus adjacent tissue, and RNA versus chromatin. GEO lists 36 HDF5 files plus a separate archive.",
-    "scale": "72 GEO sample records",
+    "scale": "72 GEO assay records across nine donors and four material classes. Separate 36 expression HDF5 files contain 143,282 nuclei.",
     "modalities": [
       "single-nucleus-rna-seq",
       "single-nucleus-atac-seq",
@@ -168294,8 +171673,9 @@
       ],
       "why": "EP-003 joint expression and accessibility measurements with matched normal and tumor-derived models."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. The direct link selects RAW.tar. Use !Series_supplementary_file for all 37 file links. Inspect the TAR member list before extraction. RAW.tar is a GEO bundle and does not guarantee sequencing reads.",
-    "caveats": "The 72 assay records represent nine source labels. Raw human reads are controlled at EGA. Adjacent mucosa and derived cultures are distinct comparators. Dataset reuse terms unverified.",
+    "agent_access": "For expression, select the 36 .h5 links in the series SOFT record. The direct RAW.tar endpoint is separate. The four tissue and organoid classes were verified from GEO titles, HDF5 labels and publication Table S10. All 36 matrices were verified. Table S12 is in https://pmc-oa-opendata.s3.amazonaws.com/PMC12541563.1/IJC-157-2619-s001.pdf.",
+    "caveats": "The retained material records map to 27 reported RNA library codes. Nine libraries include two retained sources. Account for donor and shared preparation. MSIsensor-RNA predicted 3,612 of 3,624 eligible cells as stable, which does not establish individual DNA status. Raw human reads are controlled at EGA. Verify study terms.",
+    "size_bytes": 31263416320,
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -170911,7 +174291,7 @@
       "human"
     ],
     "description": "The series spans primary CRC, adjacent tissue and peripheral blood in patients receiving neoadjuvant anti-PD-1. Public GEO metadata link sample annotations and TCR data.",
-    "scale": "169 GEO samples from 22 patients",
+    "scale": "169 GEO specimens and 975,275 matrix columns. The 22 patient labels each have tumor Pre and Post records. Fourteen additional on-treatment tumors have ten distinct labels.",
     "modalities": [
       "single-cell-rna-seq",
       "tcr-seq",
@@ -170920,7 +174300,8 @@
     "formats": [
       "soft",
       "tsv",
-      "gzip"
+      "gzip",
+      "mtx"
     ],
     "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236581",
     "api": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236581&targ=self&form=text&view=full",
@@ -170934,8 +174315,10 @@
       "maintainer": "NCBI GEO",
       "key_refs": [
         "10.1016/j.ccell.2024.06.009",
-        "PMID:38981439"
-      ]
+        "PMID:38981439",
+        "PMID:42373609"
+      ],
+      "verified_on": "2026-12-28"
     },
     "relevance": {
       "programs": [
@@ -170943,8 +174326,10 @@
       ],
       "why": "Identify potential source populations for immune-associated CRC signals."
     },
-    "agent_access": "Use the GEO series text endpoint for structured metadata and public supplementary links. Preserve repeated donor IDs.",
-    "caveats": "Treatment and mismatch-repair status need explicit stratification. GEO directs raw sequence access to GSA. Check restrictions there. This row covers only public GEO material. Verify permission for commercial reuse.",
+    "agent_access": "Use the public metadata https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236581&targ=gsm&form=text&view=brief to determine treatment stage. The matrix matched the full barcode, library total and detected-gene annotations. The linked files are https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236581/suppl/GSE236581_CRC-ICB_metadata.txt.gz, https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236581/suppl/GSE236581_barcodes.tsv.gz, https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236581/suppl/GSE236581_features.tsv.gz. Use Ident for the sample join.",
+    "caveats": "The ordinal cell-level field does not uniquely distinguish on-treatment and post-treatment. Patient-level response and mismatch repair require separate confirmation. The article and a later reanalysis discuss the dMMR or MSI-H setting. Raw access has separate restrictions. Verify reuse rights.",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236581/suppl/GSE236581_counts.mtx.gz",
+    "size_bytes": 4232498668,
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -171807,6 +175192,62 @@
     "commercial_use": null
   },
   {
+    "id": "kim-2024-advanced-lung-ici-single-cell-clinical",
+    "name": "Kim et al. advanced lung cancer ICI study and sample annotations (2024)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Published single-cell study of advanced lung cancer biopsies. The authors excluded non-NSCLC histology and post-treatment samples from the core analysis. Five supplementary workbooks accompany the article including clinical information and gene lists.",
+    "scale": "33 tumor tissue samples, 26 patients and 96,505 cells. Public processed data also appear under GSE205335.",
+    "modalities": [
+      "clinical",
+      "gene-expression",
+      "single-cell"
+    ],
+    "formats": [
+      "html",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11548875/",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC11548875",
+      "doi:10.7554/eLife.98366"
+    ],
+    "provenance": {
+      "maintainer": "Kim et al. via PubMed Central",
+      "key_refs": [
+        "PMID:39514276",
+        "10.7554/eLife.98366"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31. Check histology and patient denominators for the SCLC subgroup and account for more than one specimen per participant."
+    },
+    "agent_access": "Use the full article and its linked Supplementary File 1 for participant and specimen definitions. Check both GEO series matrices independently.",
+    "caveats": "The full series spans histologies. The 11-person core analysis excludes SCLC. Reuse in PMID 42601174 does not create an independent cohort. Do not interpret tissue count as subject count. Check reuse terms for supplements and third-party data. Use public aggregate information only. Do not redistribute individual records.",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11548875.1/PMC11548875.1.xml",
+    "size_bytes": 273837,
+    "api": "https://api.crossref.org/works/10.7554/elife.98366",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.crossref.org/works/10.7554/elife.98366",
+    "commercial_use": true
+  },
+  {
     "id": "krieg-2018-melanoma-cytof",
     "name": "Krieg et al. 2018 — Anti-PD-1 response prediction in melanoma (CyTOF)",
     "category": "single-cell",
@@ -172223,8 +175664,8 @@
     "species": [
       "human"
     ],
-    "description": "Single-cell RNA-seq atlas of 83 synchronously resected primary colorectal tumors, matched liver metastases, normal colon mucosa, and normal liver specimens from 31 verified human microsatellite-stable (MSS) colorectal cancer patients at Memorial Sloan Kettering Cancer Center (Moorman et al., Nature 2024). Maps progressive non-genetic lineage plasticity from LGR5+ intestinal stem-like states through fetal progenitor (`EMP1+`/onco-fetal) to squamous and neuroendocrine-like metastatic persister states under chemotherapy pressure.",
-    "scale": "83 synchronous primary CRC, liver metastasis, normal colon & normal liver samples from 31 human MSS CRC patients (curated CELLxGENE .h5ad objects incl. 47,107 primary tumor epithelial cells)",
+    "description": "Single-cell RNA profiles of colorectal tumors, metastases, adjacent mucosa and liver in a study of 31 participants undergoing synchronous surgery at Memorial Sloan Kettering. The article studies intestinal, fetal and alternative lineage states during metastasis.",
+    "scale": "83 specimens from a 31-person study. The metastasis group includes 29 liver samples and additional sites.",
     "modalities": [
       "scrna-seq",
       "tumor",
@@ -172249,8 +175690,10 @@
       "maintainer": "Dana Pe'er & Karuna Ganesh Labs (Memorial Sloan Kettering Cancer Center; hosted on CZ CELLxGENE Discover)",
       "key_refs": [
         "10.1038/s41586-024-08150-0",
-        "PMID:39478225"
-      ]
+        "PMID:39478232",
+        "PMC11754107"
+      ],
+      "verified_on": "2026-12-28"
     },
     "last_updated": "2024-10",
     "relevance": {
@@ -172260,8 +175703,8 @@
       ],
       "why": "Gold-standard patient-matched primary-vs-liver-metastasis 100% human MSS CRC cohort directly powering EP-003-HUMAN-MSS-CRC (metastatic refractory & Stage II-III liver-met-free interception), Planet X G31 chemo-persister target survival audits, and Spec 0034 Phase IV (v12.0) Wall 12 non-genetic Waddington lineage-plasticity switching."
     },
-    "agent_access": "Unauthenticated programmatic download of curated AnnData `.h5ad` objects and metadata via the CZ CELLxGENE Discover Curation REST API (`1cbfb478-2c7f-4d15-b522-9f74e9fe52a8`).",
-    "caveats": "CELLxGENE API dataset records report `license=None` (marked unknown conservatively; verify redistribution terms before commercial bundling). Separate pre-treated vs chemo-naive patient samples using donor clinical treatment metadata so FOLFIRI/FOLFOX-induced fetal/squamous plasticity is not conflated with treatment-naive baseline states. Human only.",
+    "agent_access": "Use the verified CELLxGENE collection API and linked publication. Check the source patient and tissue metadata, retaining the indeterminate status and separate organ sites. The direct link is the collection landing page.",
+    "caveats": "The study describes the group as MSS or pMMR. The Methods explicitly record one microsatellite status as indeterminate. Do not assume confirmed MSS in all 31 people. Synchronous sampling alone cannot measure within-person treatment evolution. Distinguish tumor sites and treatment histories. Verify primary and derivative release permissions.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -172433,6 +175876,60 @@
     "size_bytes": 1203550558
   },
   {
+    "id": "pmc-10591051-rectal-neoadjuvant-caf",
+    "name": "Rectal neoadjuvant chemotherapy clinical summaries, cell differences and spatial quality controls",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Tables S1 through S3 describe 29 pMMR or MSS rectal cancer cases, cluster-specific differential genes and spatial quality information. The paper describes predominantly paired clinical sampling.",
+    "scale": "One PDF supplement with five figures and three tables.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "spatial-transcriptomics",
+      "clinical-metadata",
+      "treatment-response"
+    ],
+    "formats": [
+      "xml",
+      "pdf"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10591051.1/PMC10591051.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10591051.1/mmc1.pdf",
+    "size_bytes": 4243295,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC10591051:Tables-S1-S3"
+    ],
+    "provenance": {
+      "maintainer": "Study authors / NLM PubMed Central",
+      "key_refs": [
+        "PMID:37852187",
+        "10.1016/j.xcrm.2023.101231",
+        "CNP0004138"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-003-HUMAN-MSS-CRC / G31. Identifies stromal and expression alternatives to an apparent treatment-associated state."
+    },
+    "agent_access": "Verified all three table headings and the paper citation to CNGB project CNP0004138. The link covers public study-level material only.",
+    "caveats": "The original article describes four post-treatment spatial specimens. Verify paired denominators per assay. Access to the separately deposited primary data has not been established. Confirm original publication and reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10591051.1/mmc1.pdf",
+    "commercial_use": null
+  },
+  {
     "id": "pmc-10652011-crc-cd8-source-labels",
     "name": "Colorectal CD8 T cell studies, MSI status and patient labels (Borràs et al., 2023)",
     "category": "single-cell",
@@ -172591,6 +176088,59 @@
     "commercial_use": null
   },
   {
+    "id": "pmc-11575152-rectal-trg-sc",
+    "name": "Rectal cancer regression grade and single-cell marker tables after chemoradiotherapy",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "The authors report 32,417 cells from six specimens in a tumor regression grade comparison. Tables S1 and S2 give clinical information and major subgroup markers.",
+    "scale": "Two linked Word documents with three supplementary figures and two supplementary tables.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "clinical-metadata",
+      "treatment-response"
+    ],
+    "formats": [
+      "xml",
+      "docx"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11575152.1/PMC11575152.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11575152.1/12967_2024_5747_MOESM2_ESM.docx",
+    "size_bytes": 15357,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC11575152:Tables-S1-S2"
+    ],
+    "provenance": {
+      "maintainer": "Study authors / NLM PubMed Central",
+      "key_refs": [
+        "PMID:39558398",
+        "10.1186/s12967-024-05747-x",
+        "HRA008793"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-003-HUMAN-MSS-CRC / G31. Distinguishes post-treatment tissue sampling and pathology strata from pre/post pairing."
+    },
+    "agent_access": "Verified the article and headings of both tables and the supplementary figures at https://pmc-oa-opendata.s3.amazonaws.com/PMC11575152.1/12967_2024_5747_MOESM1_ESM.docx. The source paper names GSA accession HRA008793.",
+    "caveats": "Clinical subgroup comparison with limited cases. Use aggregate summaries. The listed primary repository is separate. Raw file access was not verified. Confirm original publication and reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11575152.1/12967_2024_5747_MOESM2_ESM.docx",
+    "commercial_use": null
+  },
+  {
     "id": "pmc-11973205-crc-imc-clinical",
     "name": "Stage III colorectal imaging markers, MSI and recurrence crosswalk (Su et al., 2025)",
     "category": "single-cell",
@@ -172640,6 +176190,60 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11973205.1/41698_2025_853_MOESM2_ESM.xlsx",
+    "commercial_use": null
+  },
+  {
+    "id": "pmc-12541563-crc-multiome-qc",
+    "name": "Quality control and RNA-based microsatellite classification in matched colorectal organoids",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Tables S10 and S12 connect 36 public RNA source roles to 27 distinct library codes and summarize RNA-based microsatellite stability in nine tumor sources.",
+    "scale": "36 rows in S10 and nine rows in S12. Of 3,624 classified cells, 3,612 are predicted stable.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "organoid",
+      "quality-control",
+      "microsatellite-instability"
+    ],
+    "formats": [
+      "xml",
+      "pdf"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12541563.1/PMC12541563.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12541563.1/IJC-157-2619-s001.pdf",
+    "size_bytes": 16817458,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC12541563:Tables-S10-S12"
+    ],
+    "provenance": {
+      "maintainer": "Study authors / NLM PubMed Central",
+      "key_refs": [
+        "PMID:40847690",
+        "10.1002/ijc.70103",
+        "GEO:GSE294559"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-003-HUMAN-MSS-CRC / G31. Checks the role, denominator and library dependence of a paired tumor, adjacent tissue and organoid series."
+    },
+    "agent_access": "The PDF contains multiple tables. Read S10 for RNA library codes and S12 for MSIsensor-RNA counts. The 36 source roles were verified against GEO RNA sample titles and file labels.",
+    "caveats": "Nine libraries directly link two retained donors. Fifteen other library codes name a second source outside the retained study rows. Do not assume independent library errors. RNA classification is separate from direct DNA testing. Confirm original publication and reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12541563.1/IJC-157-2619-s001.pdf",
     "commercial_use": null
   },
   {
@@ -172814,13 +176418,14 @@
     "species": [
       "human"
     ],
-    "description": "The first two worksheets describe 83 bulk RNA and 22 single-cell cohort patients. The paper reports longitudinal tumor and peripheral blood profiling, including an analysis of 20 pMMR/MSS patients.",
-    "scale": "1 selected supplement file, 5 worksheets indexed",
+    "description": "The paper describes an 83-patient bulk rectal cancer cohort and a longitudinal single-cell study with 20 pMMR or MSS participants in the main analysis. The workbooks also report clinical characteristics, quality and baseline expression data.",
+    "scale": "Five worksheets. Table S1 names 83 participants in the heading but lists 90 distinct TRG keys. The 82 baseline RNA profiles in S4 all match S1. A separate S2 heading describes 22 single-cell participants.",
     "modalities": [
       "clinical",
       "single-cell-rna-seq",
       "tcr-seq",
-      "longitudinal"
+      "longitudinal",
+      "bulk-rna-seq"
     ],
     "formats": [
       "xlsx"
@@ -172848,8 +176453,8 @@
       ],
       "why": "EP-003 trace tissue, visit and evaluability across radiotherapy and immunotherapy cohorts."
     },
-    "agent_access": "Direct link to 41421_2026_900_MOESM2_ESM.xlsx. Read as data with external links and active content disabled.",
-    "caveats": "Use the analysis-specific eligibility rules to reconcile 22 listed and 20 longitudinal cases. Avoid inferring paired coverage from the full cohort size. The article is CC BY 4.0. Verify supplement and third-party rights separately.",
+    "agent_access": "Read S1 and S4 using the second row as column headers. Verified the 82 exact unique profile joins. The matches include 45 MSS labels, one MSI and 36 unknown. S2 and S3 concern a separate single-cell analysis. The paper cites HRA010884 for separately deposited data.",
+    "caveats": "The microsatellite field is missing in 28 of 31 grade 1, seven of 31 grade 2 and one of 20 grade 3 matched profiles. Restricting to known labels changes the outcome distribution. Reconcile the larger S1 denominator and the separate single-cell inclusion rules. Article terms and third-party rights apply.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -172962,6 +176567,61 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8976074.1/41467_2022_29366_MOESM7_ESM.xlsx",
+    "commercial_use": null
+  },
+  {
+    "id": "pmc-9047329-crc-organoid-cell-labels",
+    "name": "Colorectal tissue and organoid cell labels and expression contrasts",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "The public author annotation supplies 4,445 unique cell labels with donor, material, region, type and medium fields. Supplementary tables also summarize source material and expression differences.",
+    "scale": "Table S2 has 4,445 rows below its header. Table S3 has four worksheets.",
+    "modalities": [
+      "single-cell-rna-seq",
+      "organoid",
+      "cell-metadata",
+      "differential-expression"
+    ],
+    "formats": [
+      "xml",
+      "xlsx"
+    ],
+    "landing_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/PMC9047329.1.xml",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/13059_2022_2673_MOESM3_ESM.xlsx",
+    "size_bytes": 293075,
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PMC9047329:Tables-S1-S3"
+    ],
+    "provenance": {
+      "maintainer": "Study authors / NLM PubMed Central",
+      "key_refs": [
+        "PMID:35484598",
+        "10.1186/s13059-022-02673-3",
+        "GEO:GSE120065",
+        "GEO:GSE121455"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-003-HUMAN-MSS-CRC / G31. Distinguishes original author annotations from the 4,792 cell columns in GEO."
+    },
+    "agent_access": "Verified Table S2 and the worksheet structures in S1 at https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/13059_2022_2673_MOESM2_ESM.xlsx and S3 at https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/13059_2022_2673_MOESM4_ESM.xlsx. All 4,792 GEO expression keys match the separate GEO Info files.",
+    "caveats": "No Table S2 identifier matches a GEO cell key verbatim. A provisional first-letter change links 1,929 within material but does not verify cell-type identity. Never silently assign the unmatched columns. Confirm original publication and reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9047329.1/13059_2022_2673_MOESM3_ESM.xlsx",
     "commercial_use": null
   },
   {
