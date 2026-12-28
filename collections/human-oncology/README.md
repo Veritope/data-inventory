@@ -27,17 +27,28 @@ Start with the question that changes how a dataset should be used.
 * **Discontinuation.** The sponsors of [NCT05167409](https://clinicaltrials.gov/study/NCT05167409), [NCT06784947](https://clinicaltrials.gov/study/NCT06784947) and [NCT03791398](https://clinicaltrials.gov/study/NCT03791398) respectively cite safety concerns, drug availability and lack of efficacy. Keep these different reasons visible.
 * **Genetic associations.** The [2021](https://doi.org/10.1002/ijc.33739) and [2022](https://doi.org/10.1002/ijc.34046) COIN publications share trial populations. Their 60 original summary files provide chromosome, position and p-value. They cannot establish effect magnitude or direction on their own. The first publication describes 40 genome-wide analyses and the catalog distributes 41 files.
 
+## Which registered populations can support a comparison?
+
+The two ClinicalTrials.gov screens found [8,417 interventional](registry-coverage.tsv) and [2,301 observational](observational-studies.tsv) study records. The criteria use wording in titles and condition fields. Check the actual population before using a study.
+
+* **Histology.** Both observational records with an SCLC mention and results also list other conditions. [NCT00883181](https://clinicaltrials.gov/study/NCT00883181) includes several solid tumors. The title of [NCT01540045](https://clinicaltrials.gov/study/NCT01540045) specifies non-small cell lung cancer. A condition match alone cannot supply SCLC-specific outcomes.
+* **Study size.** [NCT04369053](https://clinicaltrials.gov/study/NCT04369053) reports 48,995 enrolled and a denominator of 27,010 for each of four primary outcomes. Neither number counts cancers. [NCT03039595](https://clinicaltrials.gov/study/NCT03039595) reports 150 enrolled but different denominators for the ploidy and stroma outcomes, 140 and 143 respectively.
+* **Measurement availability.** Across 1,210 studies with results, 751 outcomes in 216 studies are marked posted with no measurement rows. All 1,542 denominator entries for these outcomes are zero. The [outcome checks](outcome-checks.tsv) also flag 96 outcomes with a denominator unit other than participants, including lesions, sites and participant-weeks.
+* **Sample retention.** Of 712 observational studies reporting retained samples, 61 report plans to share individual data. Only four provide both criteria and a URL. A data-sharing plan gives no assurance of specimen access.
+
 ## Is a registry citation usable as a result?
 
-[ClinicalTrials.gov](https://clinicaltrials.gov/) lists 12,490 references across 2,929 of the screened studies. The [publication index](registry-publications.tsv) resolves all 9,925 distinct PMIDs. Another 535 references lack a PMID. A citation can supply background, reuse data from another report or describe the same analysis in another format. The same PMID occurs in multiple studies for 1,169 papers.
+[ClinicalTrials.gov](https://clinicaltrials.gov/) lists 16,500 references across 3,670 of the screened studies. The [publication index](registry-publications.tsv) resolves all 13,000 distinct PMIDs. Another 636 references lack a PMID. A citation can supply background, reuse data from another report or describe the same analysis in another format. The same PMID occurs in multiple studies for 1,591 papers.
 
-**Check the publication record before using a number.** The [notice table](registry-notices.tsv) preserves 380 erratum links for 355 papers. Assess what an erratum changes before pooling outcomes. Two papers have been retracted and one has an expression of concern.
+**Check the publication record before using a number.** The [notice table](registry-notices.tsv) preserves 485 erratum links for 457 papers. Assess what an erratum changes before pooling outcomes. Two papers have been retracted and three carry expressions of concern.
 
 | Registry record | Source type in the registry | Article and notice |
 |---|---|---|
 | [NCT04331535](https://clinicaltrials.gov/study/NCT04331535) | BACKGROUND | [29669162](https://pubmed.ncbi.nlm.nih.gov/29669162/) · [Retraction](https://pubmed.ncbi.nlm.nih.gov/30875106/) |
 | [NCT05396300](https://clinicaltrials.gov/study/NCT05396300) | DERIVED | [39734708](https://pubmed.ncbi.nlm.nih.gov/39734708/) · [Retraction](https://pubmed.ncbi.nlm.nih.gov/40656604/) |
 | [NCT07050485](https://clinicaltrials.gov/study/NCT07050485) | RESULT | [18279948](https://pubmed.ncbi.nlm.nih.gov/18279948/) · [Expression of concern](https://pubmed.ncbi.nlm.nih.gov/20226971/) |
+| [NCT03309722](https://clinicaltrials.gov/study/NCT03309722) | BACKGROUND | [23950211](https://pubmed.ncbi.nlm.nih.gov/23950211/) · [Expression of concern](https://pubmed.ncbi.nlm.nih.gov/35425964/) |
+| [NCT05558436](https://clinicaltrials.gov/study/NCT05558436) | BACKGROUND | [31894106](https://pubmed.ncbi.nlm.nih.gov/31894106/) · [Expression of concern](https://pubmed.ncbi.nlm.nih.gov/32321869/) |
 
 The notices apply to the cited papers. They do not automatically invalidate the registry studies. Only the first retraction appeared in the checked registry reference metadata. Join [registry references](registry-references.tsv) to the publication index by PMID and keep reference type and article status as separate fields.
 
@@ -46,7 +57,7 @@ Two examples show why the [protocol and analysis plan index](registry-documents.
 * [NCT04625803, analysis plan, page 2](https://cdn.clinicaltrials.gov/large-docs/03/NCT04625803/SAP_001.pdf#page=2) gives the planned sample size of 64. The registry's MSS/pMMR primary outcome uses eight participants as its denominator.
 * [NCT05740566, analysis plan, page 1](https://cdn.clinicaltrials.gov/large-docs/66/NCT05740566/SAP_001.pdf#page=1) describes a combined safety analysis for three protocols. Check the study-specific survival analysis separately. The registry labels the [phase III results article](https://pubmed.ncbi.nlm.nih.gov/40454646/) BACKGROUND.
 
-The [sharing statements](registry-sharing.tsv) include 800 studies reporting plans to share individual data. Of these, 453 list access criteria, 272 include a URL and 171 have both. Obtain current terms and any required approval from the study before using individual data. No individual participant data were acquired from these plans.
+The [sharing statements](registry-sharing.tsv) include 970 studies reporting plans to share individual data. Of these, 561 list access criteria, 294 include a URL and 190 have both. Obtain current terms and any required approval from the study before using individual data. This collection contains no individual participant data from these plans.
 
 ## Which publication tables can support a new comparison?
 

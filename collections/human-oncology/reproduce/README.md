@@ -135,7 +135,7 @@ cmp "$work/coordinates/chromosome_coverage.tsv" "$tools/gwas/chromosome_coverage
 
 ### ClinicalTrials.gov aggregate results
 
-The [result manifest](clinical/manifest.json) covers 1,167 distinct study identifiers. The [broad interventional searches](clinical/registry_queries.json) record query parameters and page checks. ClinicalTrials.gov, U.S. National Library of Medicine. Retrieved 28 December 2026. Data are submitted by study sponsors and investigators. The scripts extract and reorganize public, group-level results and study metadata. Preserve the retrieval date, source and notice of changes under the [registry terms](https://clinicaltrials.gov/about-site/terms-conditions).
+The [result manifest](clinical/manifest.json) covers 1,210 distinct study identifiers. The [interventional](clinical/registry_queries.json) and [observational](clinical/observation_queries.json) searches record the query parameters and page checks. ClinicalTrials.gov, U.S. National Library of Medicine. Retrieved 28 December 2026. Data are submitted by study sponsors and investigators. The scripts extract and reorganize public, group-level results and study metadata. Preserve the retrieval date, source and notice of changes under the [registry terms](https://clinicaltrials.gov/about-site/terms-conditions).
 
 ```bash
 python3 "$tools/clinical/acquire.py" "$work/clinical-cache"
@@ -143,11 +143,20 @@ python3 "$tools/clinical/acquire.py" "$work/clinical-cache" --check-only
 python3 "$tools/clinical/normalize.py" "$work/clinical-cache" "$work/clinical.sqlite"
 ```
 
-This step can take several minutes. Reuse an existing cache whenever available. The 361 single-study snapshots have complete HTTP response digests. For 806 additional studies the scripts verify the entire batch before checking the canonical serialized record. An updated study or API response can prevent historical replay. The scripts decline to mix new data with the dated release. The database contains 9,164 outcome definitions, 61,159 outcome measurement rows and 42,221 denominators. Select the correct outcome and class before interpreting a group. Blank results are not evidence of zero events.
+This step can take several minutes. Reuse an existing cache whenever available. The 361 single-study snapshots have complete HTTP response digests. For 849 additional studies the scripts verify the entire batch before checking the canonical serialized record. An updated study or API response can prevent historical replay. The scripts decline to mix new data with the dated release. The database contains 9,420 outcome definitions, 63,206 outcome measurement rows and 42,920 denominators. Select the correct outcome and class before interpreting a group. Blank results are not evidence of zero events.
+
+To reproduce the study screens, use a new output directory and a separate cache for the search pages. Omit `--fetch` to require all pages to be present. Both exports are compressed TSV files. The outcome check reads the normalized database above in read-only mode.
+
+~~~bash
+python3 "$tools/clinical/register.py" "$work/pages" "$work/screen" --fetch
+python3 "$tools/clinical/outcome_checks.py" "$work/clinical.sqlite" "$work/screen/observation_register.tsv.gz" "$work/checks"
+cmp "$work/checks/outcome-checks.tsv" "$tools/../outcome-checks.tsv"
+cmp "$work/checks/observational-studies.tsv" "$tools/../observational-studies.tsv"
+~~~
 
 ### Registry citations and protocol files
 
-The [input manifest](../registry-inputs.tsv) records the exact ClinicalTrials.gov, Europe PMC MED and NCBI PubMed queries. Use a private working directory for cached API responses. The first command makes 381 requests when run with an empty cache. Checksum validation stops if a provider changes a response. The tables in the collection remain usable offline.
+The [input manifest](../registry-inputs.tsv) records the exact ClinicalTrials.gov, Europe PMC MED and NCBI PubMed queries. Use a private working directory for cached API responses. The first command makes 493 requests when run with an empty cache. Checksum validation stops if a provider changes a response. The tables in the collection remain usable offline.
 
 ~~~bash
 python3 "$tools/clinical/check_sources.py" "$work/registry"
@@ -158,7 +167,7 @@ do
 done
 ~~~
 
-For an optional document integrity check, run the following command after consulting the provider's terms. It covers the 88 full files and the first 2,048 bytes of the other 894 protocol and analysis-plan files. Files flagged for consent are skipped. None of the PDFs is redistributed here.
+For an optional document integrity check, run the following command after consulting the provider's terms. It covers the 88 full files and the first 2,048 bytes of the other 978 protocol and analysis-plan files. Files flagged for consent are skipped. None of the PDFs is redistributed here.
 
 ~~~bash
 python3 "$tools/clinical/check_sources.py" "$work/registry" --mode documents

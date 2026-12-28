@@ -363,7 +363,7 @@ class HumanOncology(unittest.TestCase):
         clinical = json.loads((area / "clinical/manifest.json").read_text(encoding="utf-8"))
         studies = {s["nct"]: s for s in clinical["studies"]}
         self.assertEqual(len(studies), len(clinical["studies"]))
-        self.assertEqual(len(studies), 1167)
+        self.assertEqual(len(studies), 1210)
         self.assertEqual({n for n, r in studies.items() if r["hash_scope"] == "http_response"},
                          {r["nct"] for r in rows("trial-screen")})
         self.assertEqual({n: r["reviewed_id"] for n, r in studies.items() if r.get("reviewed_id")},
@@ -600,12 +600,12 @@ class HumanOncology(unittest.TestCase):
         papers = {r["pmid"]: r for r in rows("registry-publications")}
         plans = {r["nct"]: r for r in rows("registry-sharing")}
         sources = {r["object_name"]: r for r in rows("registry-inputs")}
-        self.assertEqual((len(plans), len(citations), len(papers)), (8420, 12490, 9925))
+        self.assertEqual((len(plans), len(citations), len(papers)), (10718, 16500, 13000))
         self.assertEqual(len({(r["nct"], r["reference_index"]) for r in citations}), len(citations))
         self.assertEqual({r["pmid"] for r in citations if r["pmid"]}, set(papers))
-        self.assertEqual(sum(not r["pmid"] for r in citations), 535)
+        self.assertEqual(sum(not r["pmid"] for r in citations), 636)
         self.assertEqual(Counter(r["provider"] for r in sources.values()),
-                         {"Europe PMC": 221, "PubMed": 14, "ClinicalTrials.gov": 146})
+                         {"Europe PMC": 259, "PubMed": 48, "ClinicalTrials.gov": 186})
         by_study = Counter()
         by_paper = defaultdict(set)
         for r in citations:
@@ -621,15 +621,69 @@ class HumanOncology(unittest.TestCase):
         for k, paper in papers.items():
             self.assertIn(paper["lookup_file"], sources)
             self.assertEqual(len(by_paper[k]), int(paper["studies"]))
-        self.assertEqual(sum(len(n) > 1 for n in by_paper.values()), 1169)
-        self.assertEqual(sum(r["ipd_plan"] == "YES" for r in plans.values()), 800)
-        self.assertEqual(sum(r["has_access_criteria"] == r["plan_url_listed"] == "1" for r in plans.values()), 171)
+        self.assertEqual(sum(len(n) > 1 for n in by_paper.values()), 1591)
+        self.assertEqual(sum(r["ipd_plan"] == "YES" for r in plans.values()), 970)
+        self.assertEqual(sum(r["has_access_criteria"] == r["plan_url_listed"] == "1" for r in plans.values()), 190)
+
+    def test_observation_register(self):
+        data = rows("observational-studies")
+        obs = {r["nct"]: r for r in data}
+        self.assertEqual((len(obs), len(data)), (2301, 2301))
+        self.assertEqual(Counter(e["scope"] for e in data),
+                         {"sclc_mention": 136, "colorectal_mention": 2155, "mixed_mention": 10})
+        plans = {v["nct"]: v for v in rows("registry-sharing")}
+        self.assertTrue(set(obs) <= set(plans))
+        self.assertEqual(len(set(plans) - set(obs)), 8417)
+        self.assertEqual(sum(e["has_results"] == "1" for e in data), 46)
+        self.assertEqual(sum(e["patient_registry"] == "1" for e in data), 332)
+        self.assertEqual(sum(e["nct"] in obs for e in rows("trial-screen")), 3)
+        retained = [e["nct"] for e in data if e["retention"] in {"SAMPLES_WITH_DNA", "SAMPLES_WITHOUT_DNA"}]
+        self.assertEqual(len(retained), 712)
+        shared = [plans[n] for n in retained if plans[n]["ipd_plan"] == "YES"]
+        self.assertEqual(len(shared), 61)
+        self.assertEqual(sum(r["has_access_criteria"] == r["plan_url_listed"] == "1" for r in shared), 4)
+        for k, r in obs.items():
+            self.assertEqual(r["url"], "https://clinicaltrials.gov/study/" + k)
+            self.assertIn(r["patient_registry"], ("0", "1", ""))
+        area = COLLECTION / "reproduce" / "clinical"
+        for name, total in [("registry", 8417), ("observation", 2301)]:
+            manifest = json.loads((area / (name + "_queries.json")).read_text(encoding="utf-8"))
+            for q in manifest["queries"]:
+                self.assertEqual(sum(int(p["count"]) for p in q["pages"]), q["unique"])
+                self.assertTrue(all(p["status"] == 200 and len(p["sha256"]) == 64 for p in q["pages"]))
+            self.assertGreaterEqual(manifest["unique_union"], total)
+
+    def test_outcome_checks(self):
+        data = rows("outcome-checks")
+        obs = {r["nct"] for r in rows("observational-studies") if r["has_results"] == "1"}
+        path = COLLECTION / "reproduce" / "clinical" / "manifest.json"
+        all_ids = {r["nct"] for r in json.loads(path.read_text())["studies"]}
+        self.assertEqual({r["nct"] for r in data}, all_ids)
+        self.assertEqual({r["nct"] for r in data if r["study_type"] == "OBSERVATIONAL"}, obs)
+        self.assertEqual({r["nct"] for r in data if r["outcome_type"] == "PRIMARY"}, all_ids)
+        self.assertEqual(len({(r["nct"], r["outcome_index"]) for r in data}), 9420)
+        self.assertEqual(Counter(r["reporting_status"] for r in data),
+                         {"POSTED": 8898, "NOT_POSTED": 502, "": 20})
+        for col, expected in [("denominator_rows", 42920), ("result_groups", 24210),
+                              ("measurement_rows", 63206), ("comparison_rows", 2496),
+                              ("zero_denominators", 5822), ("nonparticipant_denominators", 251)]:
+            self.assertEqual(sum(int(r[col]) for r in data), expected)
+        blank = [r for r in data if r["reporting_status"] == "POSTED" and r["measurement_rows"] == "0"]
+        self.assertEqual((len(blank), len({r["nct"] for r in blank})), (751, 216))
+        self.assertTrue(all(r["denominator_rows"] == r["zero_denominators"] for r in blank))
+        self.assertEqual(sum(int(r["denominator_rows"]) for r in blank), 1542)
+        for r in data:
+            self.assertLessEqual(int(r["groups_with_measurements"]), int(r["result_groups"]))
+            self.assertLessEqual(int(r["groups_with_measurements"]), int(r["measurement_rows"]))
+            self.assertEqual(bool(r["min_participants"]), bool(r["max_participants"]))
+            if r["min_participants"]:
+                self.assertLessEqual(int(r["min_participants"]), int(r["max_participants"]))
 
     def test_registry_notices(self):
         publications = {r["pmid"]: r for r in rows("registry-publications")}
         notices = rows("registry-notices")
         self.assertEqual(Counter(r["check_scope"] for r in notices),
-                         {"reciprocal": 300, "source_citation_only": 131})
+                         {"reciprocal": 403, "source_citation_only": 163})
         links = defaultdict(set)
         for n in notices:
             self.assertIn(n["pmid"], publications)
@@ -640,15 +694,15 @@ class HumanOncology(unittest.TestCase):
                             ("has_update", "UpdateIn"), ("erratum", "ErratumIn")]:
             self.assertEqual({k for k, r in publications.items() if r[field] == "1"}, links[kind])
         self.assertEqual(links["RetractionIn"], {"39734708", "29669162"})
-        self.assertEqual(links["ExpressionOfConcernIn"], {"18279948"})
-        self.assertEqual(len(links["ErratumIn"]), 355)
+        self.assertEqual(links["ExpressionOfConcernIn"], {"18279948", "23950211", "31894106"})
+        self.assertEqual(len(links["ErratumIn"]), 457)
 
     def test_registry_file_checks(self):
         docs = rows("registry-documents")
         reviewed = {r["nct"] for r in rows("trial-review")}
         self.assertEqual(len({r["document_url"] for r in docs}), len(docs))
         self.assertEqual(Counter(r["verification"] for r in docs),
-                         {"full": 88, "prefix": 894, "metadata": 241})
+                         {"full": 88, "prefix": 978, "metadata": 274})
         self.assertEqual(Counter(r["nct"] for r in docs),
                          {r["nct"]: int(r["listed_documents"]) for r in rows("registry-sharing")
                           if int(r["listed_documents"]) > 0})

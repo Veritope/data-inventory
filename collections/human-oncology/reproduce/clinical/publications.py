@@ -47,11 +47,17 @@ def ids_in(text):
     return {'NCT'+v for v in NCT.findall(text)}
 
 
-def ncbi(root):
+def ncbi(root,origins=None):
     out={}
     for f in sorted((root/'notice').glob('links*.xml'))+[root/'confirm-efetch',root/'update-efetch']:
-        for r in ET.parse(f).findall('PubmedArticle'):
-            out[r.findtext('MedlineCitation/PMID')]=r
+        for r in ET.parse(f).getroot():
+            if r.tag not in {'PubmedArticle','PubmedBookArticle'}:
+                raise ValueError('Unexpected PubMed record type in '+f.name)
+            pmid=r.findtext('MedlineCitation/PMID') or r.findtext('BookDocument/PMID')
+            assert pmid and pmid.isdigit()
+            out[pmid]=r
+            if origins is not None:
+                origins[pmid]=f.relative_to(root).as_posix()
     return out
 
 
@@ -62,7 +68,8 @@ def fields(r):
 
 def papers(root,pmids):
     db={}
-    extra=ncbi(root)
+    origins={}
+    extra=ncbi(root,origins)
     for f in sorted((root/'core').glob('med-????')):
         result=read(f)
         recs=result['resultList']['result']
@@ -80,13 +87,22 @@ def papers(root,pmids):
                          if x['type'] in NOTICE])
     for k in sorted(pmids-db.keys()):
         r=extra[k]
-        ids={x.get('IdType'):x.text for x in r.findall('PubmedData/ArticleIdList/ArticleId')}
-        text=' '.join(''.join(x.itertext()) for f in ['ArticleTitle','Abstract']
-                      for x in r.findall('MedlineCitation/Article/'+f))
-        db[k]=dict(pmid=k,lookup='PubMed',lookup_file='confirm-efetch',
+        if r.tag=='PubmedBookArticle':
+            ids_path=['BookDocument','PubmedBookData']
+            text_path=['BookDocument/Book/BookTitle','BookDocument/ArticleTitle','BookDocument/Abstract']
+            year_path='BookDocument/Book/PubDate/Year'
+            types_path='BookDocument/PublicationType'
+        else:
+            ids_path=['PubmedData']
+            text_path=['MedlineCitation/Article/ArticleTitle','MedlineCitation/Article/Abstract']
+            year_path='MedlineCitation/Article/Journal/JournalIssue/PubDate/Year'
+            types_path='MedlineCitation/Article/PublicationTypeList/PublicationType'
+        ids={x.get('IdType'):x.text for f in ids_path for x in r.findall(f+'/ArticleIdList/ArticleId')}
+        text=' '.join(''.join(x.itertext()) for f in text_path for x in r.findall(f))
+        db[k]=dict(pmid=k,lookup='PubMed',lookup_file=origins[k],
                    doi=ids.get('doi',''),pmcid=ids.get('pmc',''),
-                   year=r.findtext('MedlineCitation/Article/Journal/JournalIssue/PubDate/Year') or '',
-                   oa_flag='',supplement_flag='',types=[x.text for x in r.findall('.//PublicationTypeList/PublicationType')],
+                   year=r.findtext(year_path) or '',
+                   oa_flag='',supplement_flag='',types=[x.text for x in r.findall(types_path)],
                    nct=ids_in(text),notices=[(t,q,s) for t,q,s in fields(r) if t in INVERSE])
     assert db.keys()==pmids
     detail=[]

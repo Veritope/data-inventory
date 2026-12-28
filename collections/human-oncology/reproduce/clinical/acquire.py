@@ -101,7 +101,7 @@ def acquire(root,check_only=False):
             endpoint(ref,nct)
             single[nct] = ref
             filename = 'data.json'
-        elif ref['hash_scope']=='canonical_record' and ref['intake']=='registry':
+        elif ref['hash_scope']=='canonical_record' and ref['intake'] in ('registry','observational'):
             batches[ref['batch_sha256']][nct] = ref
             filename = 'registry.json'
         else:
