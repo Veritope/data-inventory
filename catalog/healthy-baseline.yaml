@@ -2452,3 +2452,50 @@
   caveats: Retinal organoids are developmental models. Only the SC group is a study control. These libraries
     do not establish prevalence in adult retina or clinical safety. Dataset redistribution and commercial
     terms are unverified.
+- id: heart-single-nucleus-isoforms-gse288222
+  name: Left ventricle long-read single-nucleus isoforms and heart failure (GSE288222)
+  category: healthy-baseline
+  species:
+  - human
+  description: Nanopore profiling of frozen human left ventricle from six non-diseased and six ischemic
+    cardiomyopathy samples. GEO provides a combined isoform GTF and matrix plus twelve individual gene
+    matrices.
+  scale: 12 left ventricle samples and 12 linked SRA experiments, 6 per clinical group
+  modalities:
+  - long-read-rna-seq
+  - snrna-seq
+  - alternative-splicing
+  - isoforms
+  formats:
+  - tar
+  - gtf
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288222
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288222/suppl/GSE288222_gtf_isoform_all_Samples.gtf.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288222&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE288222
+  - PRJNA1216590
+  - SRP560425
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:41017471
+    - 10.1161/CIRCULATIONAHA.125.074959
+  relevance:
+    programs:
+    - presentation
+    why: G28 tests whether apparently restricted splice paths occur in specific heart cell types. Supports
+      resolving structural versus whole-gene signals in a vital organ.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Read the combined GTF and
+    isoform count matrix from SOFT. Match columns to the twelve gene matrix files by sample and barcode.
+    Keep disease status separate. Two ENA records returned zero reads at verification, despite the processed
+    release.
+  caveats: A zero in ENA metadata is not a biological negative. Nuclear RNA need not be translated. Distinguish
+    cells from donors and disease from non-disease. No HLA peptides were measured. Dataset redistribution
+    and commercial terms are unverified.

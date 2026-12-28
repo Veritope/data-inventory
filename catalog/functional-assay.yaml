@@ -3127,3 +3127,216 @@
   caveats: A transformed cell line, unsuitable as evidence of expression in healthy organs. The processed
     files are gene summaries, not microexon inclusion percentages. Technical run counts are unequal. Dataset
     redistribution and commercial terms are unverified.
+- id: crc-ksr1-polysome-input-gse164492
+  name: CRC polysome and total RNA study of KSR1 and ERK signaling (GSE164492)
+  category: functional-assay
+  species:
+  - human
+  description: HCT116 and HCT15 with control and KSR1 perturbation labels. Deposited gene counts span
+    the polysomal and total RNA fractions. A separate anota2seq table reports fitted effects.
+  scale: 2 CRC lines, 2 conditions, 2 fractions and 3 replicates, 24 single-read libraries with 1,466,575,481
+    archived reads
+  modalities:
+  - bulk-rna-seq
+  - polysome-profiling
+  formats:
+  - csv
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164492
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE164nnn/GSE164492/suppl/GSE164492_HCT116_HCT15_Anota2seq.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164492&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE164492
+  - PRJNA690941
+  - SRP301074
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:33970103
+    - 10.7554/eLife.66608
+  relevance:
+    programs:
+    - presentation
+    why: G28 independent pathway comparison for host RNAs with apparent changes in ribosome engagement
+      in HCT116. Compare within the paired fraction design and across lines.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the comma-delimited HTSeq
+    matrix despite its txt extension. Join numeric file labels via sample metadata or paper key, never
+    by lexical column order. The tab-delimited anota2seq export has 15,563 nonempty identifiers amid blank
+    padding.
+  caveats: Three replicates per arm. Total RNA and polysomal RNA do not localize an individual translated
+    frame. Cultured lines do not establish MSS patient biology. Dataset redistribution and commercial
+    terms are unverified.
+- id: hct116-larp1-protected-rna-gse186779
+  name: HCT116 non-polysomal RNA in the 40S and LARP1 study (GSE186779)
+  category: functional-assay
+  species:
+  - human
+  description: RNA sequencing of the protected non-polysomal fraction in the HCT116 parental and LARP1
+    study. The submitted experiment has three labels with two replicates per label and an accompanying
+    Table S1 workbook.
+  scale: 6 paired libraries, 194,245,963 archived spots
+  modalities:
+  - bulk-rna-seq
+  - polysome-fractionation
+  formats:
+  - xlsx
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186779
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186779/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186779&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE186779
+  - PRJNA776009
+  - SRP343819
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34818049
+    - 10.1126/sciadv.abg9275
+  relevance:
+    programs:
+    - presentation
+    why: G28 comparator for stress-associated shifts in RNA availability and translation. Allows a separate
+      test of whether a signal accumulates in the protected non-polysomal compartment.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the workbook TableS1 and
+    legend. Check PAR_TAK, PAR_TSS and KO_TAK labels against SOFT. Map linked SRX records to the six runs.
+    The authors describe the sample handling in the associated paper.
+  caveats: This is not a balanced two-by-two design. A protected non-polysomal RNA fraction and in-frame
+    ribosome footprints are different measurements. Do not infer antigen display or transcript-specific
+    dependence. Dataset redistribution and commercial terms are unverified.
+- id: hek-polysome-direct-rna-gse145744
+  name: Human direct RNA across four ribosome loading fractions (GSE145744)
+  category: functional-assay
+  species:
+  - human
+  description: Native RNA sequencing of free, monosomal, light polysomal and heavy polysomal fractions
+    of cultured HEK293T material. GEO supplies a four-column gene count table with 19,948 rows for the
+    loading comparison.
+  scale: 4 GEO samples across 8 ENA runs and 7,226,435 reads
+  modalities:
+  - long-read-rna-seq
+  - polysome-profiling
+  - direct-rna
+  formats:
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145744
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145744/suppl/GSE145744_Counts.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145744&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE145744
+  - PRJNA608096
+  - SRP250374
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:36288708
+    - 10.1016/j.celrep.2022.111548
+  relevance:
+    programs:
+    - presentation
+    why: G28 background comparison of individual transcript paths and ribosome loading. Complements the
+      HCT116 short-read and heavy-polysome series.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Each sample maps to two runs.
+    Group by GEO experiment before comparing labels. Use the Counts file for genes and native RNA data
+    for isoform support. Read-level tail data are separate from the GEO supplement.
+  caveats: Fractions are not independent biological replicates. HEK293T is a transformed model. Differential
+    capture and 5-prime truncation complicate negative calls. No frame or peptide readout. Dataset redistribution
+    and commercial terms are unverified.
+- id: human-larp1-top-ribosome-control-gse132703
+  name: Human ribosome and RNA profiles of LARP1 and TOP regulation (GSE132703)
+  category: functional-assay
+  species:
+  - human
+  description: HEK-293T control, LARP1 and LARP1 plus LARP1B backgrounds in a two-condition mTOR study.
+    Includes ribosome-protected fragments and matched RNA-seq, with 24 count files for 28 GEO sample records.
+  scale: 28 single-read runs and 708,243,707 archived reads, including four resequencing records
+  modalities:
+  - ribosome-profiling
+  - bulk-rna-seq
+  formats:
+  - tar
+  - tsv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132703
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132703/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132703&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE132703
+  - PRJNA548784
+  - SRP201361
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:32094190
+    - 10.1073/pnas.1912864117
+  relevance:
+    programs:
+    - presentation
+    why: G28 calibration set for broad TOP-associated translation changes that could mimic a selective
+      effect in colorectal models.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Use the GSM-to-filename manifest.
+    The SOFT design explicitly identifies the double-background resequencing runs already included in
+    the original processed RPF files. Keep RNA and footprint assignments distinct.
+  caveats: Counting those extra runs as independent replicates inflates precision. This transformed cell
+    model is not normal kidney tissue. Gene tables cannot assign a particular alternative start. Dataset
+    redistribution and commercial terms are unverified.
+- id: rko-rpl22l1-translation-gse310281
+  name: Colorectal RKO ribosome footprints and RNA in the RPL22L1 study (GSE310281)
+  category: functional-assay
+  species:
+  - human
+  description: RKO colorectal cancer model with separate conventional ribosome, immunoprecipitated ribosome
+    and RNA libraries. Two sets of six labels cover four footprint and two RNA conditions.
+  scale: 12 libraries, 10 paired and 2 single-end runs, 827,985,123 archived spots in total
+  modalities:
+  - ribosome-profiling
+  - bulk-rna-seq
+  formats:
+  - tar
+  - xlsx
+  - csv
+  - gzip
+  - fastq
+  - sra
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE310281
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE310nnn/GSE310281/suppl/
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE310281&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE310281
+  - PRJNA1365696
+  - SRP646045
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42680749
+    - 10.1038/s41467-026-76283-z
+  relevance:
+    programs:
+    - presentation
+    why: G28 tests whether program-associated translation in one colorectal model extends to a second
+      model and whether a ribosome preparation changes the apparent signal.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Read all twelve supplement
+    members using their actual XLSX or compressed CSV format. Join on GSM and assay label. Use the paired
+    and single-end design from the run table and confirm adapter and frame behavior per assay.
+  caveats: Processed RPKM values are not raw counts. RNA is available for only two conditions. Immunoprecipitated
+    and ordinary ribosome libraries are not replicates. This is cell-line evidence. Dataset redistribution
+    and commercial terms are unverified.
