@@ -65049,3 +65049,81 @@
   download_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1237743&result=read_run&fields=study_accession%2Csample_accession%2Crun_accession%2Cscientific_name%2Clibrary_strategy%2Clibrary_source&format=tsv
   size_bytes: 835
   api: https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA1237743
+- id: gse86078-crc-methylation
+  name: Colorectal cancer cell line methylation on two 450K array batches (GSE86078)
+  category: cancer-genomics
+  species:
+  - human
+  description: The GEO series has 149 colorectal cancer cell lines profiled on GPL13534 in two deposits of
+    141 and eight. Both report 485,512 rows with detection statistics and have companion methylated and unmethylated
+    signals. The sample records link to individual IDAT channels.
+  scale: 149 colorectal cancer cell lines
+  modalities:
+  - dna-methylation
+  - methylation-array
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86078
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86078/suppl/GSE86078_normalized.txt.gz
+  size_bytes: 157855007
+  license: unknown
+  access: open
+  accessions:
+  - GSE86078
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:28982739
+    - PMID:39385243
+    - GEO:GSE86078
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G29 and EP-003. Compare LY6G6D promoter methylation against published flow measurements after resolving
+      cell line and catalog identities.
+  agent_access: The link and size describe the first normalized block. Also retrieve GSE86078_Sample142-149_normalized.txt.gz
+    from the same directory. Resolve GSM titles against the series matrix and verify probe addresses with
+    GPL13534.
+  caveats: Both blocks are required to include HT-55. Distinguish COLO 320DM from HSR and reconcile repeated
+    donors. The array measures DNA in model cultures. Surface counts come from separate studies. Verify reuse
+    rights.
+- id: gse55832-crc-copy-number
+  name: CRC cell line SNP arrays and OncoSNP copy states (GSE55832)
+  category: cancer-genomics
+  species:
+  - human
+  description: Processed genotype calls and signal summaries cover 584,888 markers across 69 colorectal cancer
+    cell lines. The series provides line identifiers and microsatellite status. The platform annotation is
+    GPL8887.
+  scale: 69 colorectal cancer cell lines
+  modalities:
+  - snp-array
+  - copy-number
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE55832
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE55nnn/GSE55832/suppl/GSE55832_matrix_processed.txt.gz
+  size_bytes: 370742318
+  license: unknown
+  access: open
+  accessions:
+  - GSE55832
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:24755471
+    - GEO:GSE55832
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G29 and G31. Compare broad chromosome 20q dosage with RNA and antibody data using the same model
+      identities.
+  agent_access: Read the compressed matrix in six-column blocks and join the marker identifiers to GPL8887.
+    The first field is the genotype call and the sixth is the log R ratio. Reconcile names to the GSE55832
+    series matrix.
+  caveats: NC and NN denote missing calls. Account for genome-wide ploidy and the deposited coordinate build.
+    Models overlap other colorectal cancer collections. Verify reuse rights.
