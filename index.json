@@ -45210,6 +45210,8 @@
       "chip-seq"
     ],
     "formats": [
+      "tsv",
+      "fastq",
       "soft",
       "tar"
     ],
@@ -45238,7 +45240,7 @@
     },
     "caveats": "Split by species, assay and input control. Several lines are shared with SCLC proteomics. GSE69393 and GSE69394 are subseries and should not be double counted. GEO does not establish a dataset-specific redistribution license here.",
     "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69398/suppl/",
-    "agent_access": "Read the GEO sample SOFT metadata first. Use organism and library strategy in the sample SOFT output to select human samples before reading the archive.",
+    "agent_access": "Read the GEO sample SOFT metadata first. Use organism and library strategy in the sample SOFT output to select human samples before reading the archive. Use collections/g28/splicing-runs.tsv for all 11 human runs. Select GSE69393 for RNA or GSE69394 for chromatin and input libraries. The FASTQ URLs and MD5 hashes are from ENA.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -77454,6 +77456,61 @@
     "commercial_use": null
   },
   {
+    "id": "apc-sw480-translation-gse106858",
+    "name": "SW480 APC restoration, total RNA and ribosome occupancy (GSE106858)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Human SW480TetOnAPC data include 12 ribosome profiling libraries and 12 corresponding RNA libraries across APC and EIF2B5 conditions, six additional RNA libraries and 12 separate screen libraries.",
+    "scale": "42 human GEO samples, 42 runs, 1,603,880,328 single-end spots",
+    "modalities": [
+      "bulk-rna-seq",
+      "ribo-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106858",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE106nnn/GSE106858/soft/GSE106858_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA418238&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE106858",
+      "PRJNA418238",
+      "SRP124930"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:31685988",
+        "PMID:35673898",
+        "SRP124930"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to compare a putative driver-linked change in ribosome occupancy with changes in RNA abundance."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE106858. Use the ENA report for 42 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "Only the 12 Riboseq_Ribo samples are footprint libraries. Use Riboseq_RNA as comparators. The 12 screen count libraries are a different assay. Keep the two publications linked to this series together. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA418238&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "ber-sw48-kras-st004144",
     "name": "SW48 colorectal KRAS mutant metabolomics (Metabolomics Workbench ST004144)",
     "category": "functional-assay",
@@ -77667,6 +77724,59 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD048813",
     "commercial_use": true
+  },
+  {
+    "id": "bet-cor-l279-gse210104",
+    "name": "COR-L279 small cell lung cancer RNA in a BET comparison (GSE210104)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Nine RNA libraries in the SCLC-N COR-L279 model, three replicates per group across a vehicle arm and two exposure levels. The study addresses the NEUROD1 transcriptional state.",
+    "scale": "9 human GEO samples, 9 runs, 800,527,440 paired fragments",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210104",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210104/soft/GSE210104_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA863652&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE210104",
+      "PRJNA863652",
+      "SRP388829"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:36378541",
+        "SRP388829"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check expression across a lineage-associated transcription change in a second SCLC-N setting."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE210104. Use the ENA report for 9 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "These libraries share one cell background and one time point. Broad transcriptional effects can confound a specific marker interpretation. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA863652&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "beutel-2021-pdac-therapy-response-and-history",
@@ -79567,6 +79677,61 @@
     "commercial_use": true
   },
   {
+    "id": "circ-rmst-sclc-gse239702",
+    "name": "circRMST and lineage transcription factors in small cell lung cancer (GSE239702)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Expression comparisons involving circRMST, SOX2 and NKX2-1, and matched study chromatin profiling. The human series has 17 RNA and ten ChIP libraries.",
+    "scale": "27 human GEO samples, 27 runs, 1,445,844,917 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "chip-seq",
+      "circular-rna"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE239702",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE239nnn/GSE239702/soft/GSE239702_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1000593&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE239702",
+      "PRJNA1000593",
+      "SRP452371"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40250444",
+        "SRP452371"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to compare lineage gene expression with chromatin occupancy and look for alternative explanations of RNA changes."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE239702. Use the ENA report for 27 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "The study includes different control types. Require a back-splice-specific measurement to attribute a change to a circular RNA. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1000593&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "collignon-2020-relapsed-aml-chemogenomic-response",
     "name": "Functional drug profiling and matched clinical choices in relapsed myeloid leukemia (Collignon 2020)",
     "category": "functional-assay",
@@ -81269,7 +81434,7 @@
       "human"
     ],
     "description": "Targeted nanopore DNA analysis in cell lines including HCT116, LoVo and HCEC-1CT. GEO lists GpC accessibility, CpG methylation and treatment-specific libraries.",
-    "scale": "26 human GEO samples, 30 archive runs, 23 with ENA FASTQ links totaling 8,909,811 single-end reads",
+    "scale": "26 human GEO samples, 30 runs and 17,870,504 single-end spots. ENA has FASTQ for 23 runs.",
     "modalities": [
       "nanopore",
       "methylation",
@@ -81303,7 +81468,7 @@
       ],
       "why": "EP-003-HUMAN-MSS-CRC and G28 can check regulatory context around repetitive candidate sources using locus-resolved DNA measurements."
     },
-    "agent_access": "Verified 2026-12-28. Download the GEO family SOFT and query the ENA run report. Filter collections/g28/promoter-runs.tsv by GSE311293 for the exact human subset. Use the join column and retain all runs per GSM when pooling.",
+    "agent_access": "Verified 2026-12-28. Download the GEO family SOFT and query the ENA run report. Filter collections/g28/promoter-runs.tsv by GSE311293 for the exact human subset. Use the join column and retain all runs per GSM when pooling. Use collections/g28/archive-counts.tsv for NCBI counts on the seven runs with no ENA FASTQ in the snapshot. The total includes their 8,960,693 spots.",
     "caveats": "Seven runs have no ENA FASTQ link in the snapshot, affecting five samples without any linked FASTQ. NCBI lists SRA archives for all seven. Preserve original signal requirements when interpreting modified bases. The targeted DNA assay cannot establish transcription or antigen presentation. Verify reuse rights before redistribution or commercial use.",
     "agent_automatable": true,
     "open_access": true,
@@ -81805,6 +81970,60 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11715486.1/PMC11715486.1.xml",
     "commercial_use": true
+  },
+  {
+    "id": "foxm1-h1688-gse174462",
+    "name": "FOXM1 expression comparison in NCI-H1688 (GSE174462)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Six RNA libraries, three in each study arm, in a small cell lung cancer background. GEO describes a FOXM1 comparison with a matched control arm.",
+    "scale": "6 human GEO samples, 6 runs, 135,504,504 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174462",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE174nnn/GSE174462/soft/GSE174462_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA730017&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE174462",
+      "PRJNA730017",
+      "SRP319946"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:34155349",
+        "SRP319946"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to examine whether proliferation-associated RNA could explain a proposed tumor splice signal."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE174462. Use the ENA report for 6 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "One model. Verify source labels in sample metadata. The abbreviated titles alone do not name the comparison. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA730017&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "fu-2026-mtap-nsclc-prmt5-collateral-screen",
@@ -87921,6 +88140,60 @@
     "commercial_use": null
   },
   {
+    "id": "isoseq-erv-three-lines-gse342057",
+    "name": "Long-read RNA starts in HCT116, LoVo and A549 (GSE342057)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Polyadenylated Iso-Seq RNA from two colorectal lines and one lung adenocarcinoma line. The processed GRCh38 counts summarize 5-prime overlap with ERV intervals and coding RefSeq exons.",
+    "scale": "3 human GEO samples, 3 runs, 45,583,761 single-end spots",
+    "modalities": [
+      "long-read-rna-seq",
+      "transcription-start-sites"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "json"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE342057",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE342nnn/GSE342057/soft/GSE342057_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1505511&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE342057",
+      "PRJNA1505511",
+      "SRP723100"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "SRP723100"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to compare full transcript structure with a 5-prime count assigned to a repeat region."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE342057. Use the ENA report for 2 runs with FASTQ paths, sizes and MD5 values. Use NCBI RunInfo and the public SRA archive fields for the other 1 runs. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "One library per line. A count in an interval cannot assign a reading frame or distinguish nested repeat classes. A549 is a lung adenocarcinoma comparator. Keep this series distinct from related short-read series. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1505511&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "jain-2017-developability",
     "name": "Clinical-stage antibody biophysical/developability landscape (Jain 2017)",
     "category": "functional-assay",
@@ -88948,6 +89221,168 @@
     "commercial_use": true
   },
   {
+    "id": "kras-time-hct116-gse249954",
+    "name": "HCT116 KRAS RNA time course (GSE249954)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Eight paired-end RNA samples in the HCT116 colorectal background. The study profiles two groups at 12, 24, 48 and 72 hours. Related lines are in GSE249954, GSE250117 and GSE250118.",
+    "scale": "8 human GEO samples, 8 runs, 230,695,134 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE249954",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE249nnn/GSE249954/soft/GSE249954_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1051274&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE249954",
+      "PRJNA1051274",
+      "SRP477472"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:38410476",
+        "SRP477472"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to assess the timing and direction of a junction or transcript change in HCT116 and compare its course across the three lines."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE249954. Use the ENA report for 8 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "One library per time and arm. Do not treat times as biological replicates or three deposits from PMID 38410476 as independent publications. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1051274&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "kras-time-ls174t-gse250117",
+    "name": "LS174T KRAS RNA time course (GSE250117)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Eight paired-end RNA samples in the LS174T colorectal background. The study profiles two groups at 12, 24, 48 and 72 hours. Related lines are in GSE249954, GSE250117 and GSE250118.",
+    "scale": "8 human GEO samples, 8 runs, 238,311,821 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250117",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250117/soft/GSE250117_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1052057&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE250117",
+      "PRJNA1052057",
+      "SRP477819"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:38410476",
+        "SRP477819"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to assess the timing and direction of a junction or transcript change in LS174T and compare its course across the three lines."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE250117. Use the ENA report for 8 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "One library per time and arm. Do not treat times as biological replicates or three deposits from PMID 38410476 as independent publications. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1052057&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "kras-time-sw480-gse250118",
+    "name": "SW480 KRAS RNA time course (GSE250118)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Eight paired-end RNA samples in the SW480 colorectal background. The study profiles two groups at 12, 24, 48 and 72 hours. Related lines are in GSE249954, GSE250117 and GSE250118.",
+    "scale": "8 human GEO samples, 8 runs, 182,428,525 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250118",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250118/soft/GSE250118_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1052056&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE250118",
+      "PRJNA1052056",
+      "SRP477822"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:38410476",
+        "SRP477822"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to assess the timing and direction of a junction or transcript change in SW480 and compare its course across the three lines."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE250118. Use the ENA report for 8 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "One library per time and arm. Do not treat times as biological replicates or three deposits from PMID 38410476 as independent publications. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1052056&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "kratz-crc-organoid-panitumumab-response",
     "name": "Reported anti-EGFR responses in colorectal cancer organoid models (Kratz et al.)",
     "category": "functional-assay",
@@ -89706,6 +90141,60 @@
     "commercial_use": true
   },
   {
+    "id": "lu134a-neurod1-gse270263",
+    "name": "Lu134A NEUROD1 and miRNA expression comparisons (GSE270263)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Single-end and paired-end RNA libraries and two small RNA libraries from the Lu134A small cell lung cancer model. GEO separates the NEUROD1 and miRNA comparisons.",
+    "scale": "8 human GEO samples, 8 runs, 175,814,932 spots across both layouts",
+    "modalities": [
+      "bulk-rna-seq",
+      "mirna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE270263",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE270nnn/GSE270263/soft/GSE270263_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1125899&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE270263",
+      "PRJNA1125899",
+      "SRP514870"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40595415",
+        "SRP514870"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check whether an apparent lineage-associated RNA tracks the NEUROD1 expression state in a fixed model."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE270263. Use the ENA report for 8 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "Different control arms, library layouts and RNA classes. Avoid a pooled expression contrast across all eight samples. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1125899&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "lumibao-2024-pdac-organoid-assay-variation",
     "name": "Pancreatic organoid response variation across assay settings (Lumibao 2024)",
     "category": "functional-assay",
@@ -90331,7 +90820,7 @@
       "human"
     ],
     "description": "SuperSeries with single-cell expression in direct and indirect differentiation, melanoma cell-line RNA and sorted CD44 fractions with RNA or chromatin accessibility assays.",
-    "scale": "28 human GEO samples, 68 archive runs, 64 with ENA FASTQ links totaling 4,980,872,000 paired-end spots",
+    "scale": "28 human GEO samples, 68 runs and 5,526,313,489 paired spots. ENA has FASTQ for 64 runs.",
     "modalities": [
       "scrna-seq",
       "bulk-rna-seq",
@@ -90375,7 +90864,7 @@
       ],
       "why": "G28 can use this series to distinguish developmental, cell-composition and perturbation explanations for apparent transcript selectivity."
     },
-    "agent_access": "Verified 2026-12-28. Download the GEO family SOFT and query the ENA run report. Filter collections/g28/promoter-runs.tsv by GSE225586 for the exact human subset. Use the join column and retain all runs per GSM when pooling.",
+    "agent_access": "Verified 2026-12-28. Download the GEO family SOFT and query the ENA run report. Filter collections/g28/promoter-runs.tsv by GSE225586 for the exact human subset. Use the join column and retain all runs per GSM when pooling. Use collections/g28/archive-counts.tsv to replace the missing counts for four runs. The total includes their 545,441,489 paired spots from NCBI.",
     "caveats": "The 28 samples split over four subprojects. Eight carry five runs each, eight carry two each and twelve have one. Four single-run samples lack ENA FASTQ links in this snapshot. NCBI lists public SRA archives for all four. Recount grouped samples before combining subseries. Verify reuse rights before redistribution or commercial use.",
     "agent_automatable": true,
     "open_access": true,
@@ -90503,6 +90992,59 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD034847",
     "commercial_use": true
+  },
+  {
+    "id": "mir99ahg-km12-gse240485",
+    "name": "RNA splicing comparisons in KM12C and KM12SM colorectal models (GSE240485)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Twelve paired-end RNA libraries across KM12C and KM12SM. The study examines MIR99AHG, PTBP1 and SMARCA1 in models with different metastatic properties.",
+    "scale": "12 human GEO samples, 12 runs, 271,333,110 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240485",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240485/soft/GSE240485_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1003889&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE240485",
+      "PRJNA1003889",
+      "SRP454298"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "SRP454298"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to test whether a putative event follows a general RNA processing program in a colorectal cell background."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE240485. Use the ENA report for 12 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "The two related lines have different experimental arms. Retain the line and its corresponding controls in every contrast. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1003889&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "mitf-melanocyte-rna-gse200674",
@@ -92246,6 +92788,60 @@
     "commercial_use": true
   },
   {
+    "id": "onecut2-h510a-gse280218",
+    "name": "NCI-H510A RNA through ONECUT2 expression phases (GSE280218)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Eighteen RNA libraries from a small cell lung cancer line. The source comparison covers induction, an off phase and a return to induction, with a control series.",
+    "scale": "18 human GEO samples, 18 runs, 407,651,997 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280218",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280218/soft/GSE280218_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1177392&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE280218",
+      "PRJNA1177392",
+      "SRP540619"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40500731",
+        "SRP540619"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to test if a proposed RNA marker persists after a lineage state changes in one cellular background."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE280218. Use the ENA report for 18 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "Preserve time and arm. The three phases are related observations in one line. Changes in a model cannot establish clinical persistence. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1177392&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "oo-2019-chk1-nsclc-melanoma-chemotherapy-response",
     "name": "Checkpoint inhibitor and cytotoxic response in melanoma and lung cancer (Oo et al.)",
     "category": "functional-assay",
@@ -92342,6 +92938,60 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs001451.v1.p1",
+    "commercial_use": null
+  },
+  {
+    "id": "ov90-tpm1-isoforms-gse231560",
+    "name": "OV90 TPM1 isoform and epithelial plasticity comparison (GSE231560)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "OV90 ovarian cancer RNA profiles for parental cells and four TPM1 isoform conditions. The paper examines alternative splicing across epithelial to mesenchymal plasticity.",
+    "scale": "15 human GEO samples, 15 runs, 357,345,099 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE231560",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE231nnn/GSE231560/soft/GSE231560_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA966968&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE231560",
+      "PRJNA966968",
+      "SRP435803"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:38365970",
+        "SRP435803"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check cross-lineage RNA changes that could otherwise appear specific to colorectal or neuroendocrine models."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE231560. Use the ENA report for 15 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "An out-of-lineage tumor model. Do not count these libraries as colorectal or lung cases, normal controls or independent tissue safety data. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA966968&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
     "commercial_use": null
   },
   {
@@ -96295,6 +96945,60 @@
       3
     ],
     "ingest_endpoint": "https://zlab.wenglab.org/benchmark/",
+    "commercial_use": null
+  },
+  {
+    "id": "prb-e2f-splicing-gse278461",
+    "name": "pRb and E2F transcription and splicing comparisons in HCT116 and MCF7 (GSE278461)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Paired RNA data from 25 HCT116 samples and 12 MCF7 samples across pRb and E2F comparisons. The deposit includes 73 runs for 37 samples and a time course.",
+    "scale": "37 human GEO samples, 73 runs, 1,080,021,338 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278461",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278461/soft/GSE278461_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1167313&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE278461",
+      "PRJNA1167313",
+      "SRP535807"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:41614303",
+        "SRP535807"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to separate cell-cycle-associated RNA and splice changes from a restricted tumor program."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE278461. Use the ENA report for 73 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "Group run files by GSM or experiment before testing. Preserve cell line, time and treatment labels. MCF7 is a breast cancer comparator. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1167313&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
     "commercial_use": null
   },
   {
@@ -103066,6 +103770,114 @@
     "commercial_use": true
   },
   {
+    "id": "rbm25-hct116-gse245341",
+    "name": "RBM25 expression and splicing in HCT116 (GSE245341)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Paired-end RNA libraries from control and RBM25 comparison groups in HCT116, two samples per arm.",
+    "scale": "4 human GEO samples, 4 runs, 84,014,823 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245341",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE245nnn/GSE245341/soft/GSE245341_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1027849&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE245341",
+      "PRJNA1027849",
+      "SRP466306"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:39110401",
+        "SRP466306"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check whether a gap recurs in another splicing comparison in the same cell background."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE245341. Use the ENA report for 4 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "Small duplicate groups and one cell background. A result does not imply a dependency on the junction. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1027849&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "rbm47-hct116-gse282110",
+    "name": "RBM47 expression and splicing in HCT116 (GSE282110)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Three HCT116 RNA libraries per group in a six-library RBM47 study of colorectal growth and splicing.",
+    "scale": "6 human GEO samples, 6 runs, 220,552,503 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE282110",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE282nnn/GSE282110/soft/GSE282110_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1187210&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE282110",
+      "PRJNA1187210",
+      "SRP545689"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40695891",
+        "SRP545689"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to challenge the stability of junctions across RNA processing states within HCT116."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE282110. Use the ENA report for 6 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "One colorectal line. Do not pool its replicate count with other studies using the same line. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1187210&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "recappable-human-starts-gse294673",
     "name": "Human ReCappable-seq starts and RNA 5-prime extensions (GSE294673)",
     "category": "functional-assay",
@@ -103217,6 +104029,113 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4741926.1/oncotarget-06-37229-s001.pdf",
+    "commercial_use": null
+  },
+  {
+    "id": "rko-nsun6-footprints-gse356499",
+    "name": "RKO ribosome profiling across two NSUN6 conditions (GSE356499)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Two single-end 50-base ribosome profiling libraries from the human RKO colorectal model. GEO also provides two count tables. Companion RNA is in GSE356491.",
+    "scale": "2 human GEO samples, 2 runs, 73,240,240 single-end spots",
+    "modalities": [
+      "ribo-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "csv",
+      "json"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE356499",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE356nnn/GSE356499/soft/GSE356499_family.soft.gz",
+    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=48380257,48380258&rettype=runinfo&retmode=text",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE356499",
+      "PRJNA1570155",
+      "SRP760899"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA",
+      "key_refs": [
+        "SRP760899"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check whether an RNA change in RKO also has footprint coverage in the predicted frame."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE356499. Use NCBI RunInfo and the public SRA archive fields for both runs. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "One library per condition. No replicate-based statistical inference. The ENA BioProject report was header-only on 28 December 2026. Use NCBI RunInfo for counts and the public SRA locator for archive checksums. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=48380257,48380258&rettype=runinfo&retmode=text",
+    "commercial_use": null
+  },
+  {
+    "id": "rko-nsun6-rna-gse356491",
+    "name": "RKO RNA profiles across two NSUN6 conditions (GSE356491)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Paired-end RKO RNA sequencing. Three libraries in each of two conditions, with a separate two-library ribosome profiling series in GSE356499.",
+    "scale": "6 human GEO samples, 6 runs, 204,133,444 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "json"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE356491",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE356nnn/GSE356491/soft/GSE356491_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1570160&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE356491",
+      "PRJNA1570160",
+      "SRP760895"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "SRP760895"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to estimate the RNA contribution to an observed difference in protected fragments."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE356491. Use the ENA report for 4 runs with FASTQ paths, sizes and MD5 values. Use NCBI RunInfo and the public SRA archive fields for the other 2 runs. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "RNA replication cannot supply missing footprint replication. Do not assume individual sample pairs between the deposits or a microsatellite-stable context. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1570160&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
     "commercial_use": null
   },
   {
@@ -106357,6 +107276,60 @@
     "commercial_use": true
   },
   {
+    "id": "srrm4-microexons-gse276143",
+    "name": "SRRM4 microexon recognition in human cells and reporter libraries (GSE276143)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The public series contains eight RNA-seq libraries and 63 libraries marked OTHER, including MaPSy reporter comparisons. All have paired reads. The study examines early spliceosome recognition and microexon responses.",
+    "scale": "71 human GEO samples, 71 runs, 1,152,936,976 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE276143",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276143/soft/GSE276143_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1155178&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE276143",
+      "PRJNA1155178",
+      "SRP529916"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40775527",
+        "SRP529916"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to test whether a neural-type microexon pattern also occurs outside neuroendocrine tumors."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE276143. Use the ENA report for 71 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "Separate endogenous HEK293 RNA, reporter, input and control samples using the GEO library annotations. A construct cannot measure a patient isoform frequency. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1155178&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "stein-obrien-hnscc-cetuximab-trajectory-markers",
     "name": "Expression and methylation patterns during cetuximab exposure (Stein-O’Brien et al.)",
     "category": "functional-assay",
@@ -107414,6 +108387,60 @@
     "commercial_use": true
   },
   {
+    "id": "uhrf1-sclc-xenograft-human-gse303043",
+    "name": "NCI-H526 and NCI-H446 UHRF1 xenograft RNA, human-labeled subset (GSE303043)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Twenty human-labeled RNA libraries from two small cell lung cancer models in orthotopic xenografts. The source series also has ten mouse-labeled samples, excluded from this index.",
+    "scale": "20 human GEO samples, 20 runs, 1,146,624,942 paired fragments",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq",
+      "json"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE303043",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE303nnn/GSE303043/soft/GSE303043_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1293407&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE303043",
+      "PRJNA1293407",
+      "SRP601835"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:42006373",
+        "SRP601835"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check whether a lineage or presentation-associated RNA is seen in two distinct model backgrounds."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE303043. Use the ENA report for 18 runs with FASTQ paths, sizes and MD5 values. Use NCBI RunInfo and the public SRA archive fields for the other 2 runs. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "Human cancer cells grown in mice can contain host RNA. Require species-aware assignment. These samples come from xenografts. Avoid treating tumors from the same line as independent human sources. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1293407&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "upadhya-ryan-2022-protein-reproducibility",
     "name": "Upadhya and Ryan 2022 matched measurement and protein reproducibility summaries",
     "category": "functional-assay",
@@ -108093,6 +109120,60 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5105195.1/PMC5105195.1.pdf",
     "commercial_use": true
+  },
+  {
+    "id": "wnt-utr-hct116-gse251665",
+    "name": "HCT116 transcript usage and 3-prime UTR splicing in a Wnt comparison (GSE251665)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Two HCT116 groups with four RNA libraries per group. The authors examined Wnt pathway activity and changes in usage of transcripts carrying 3-prime UTR junctions.",
+    "scale": "8 human GEO samples, 8 runs, 385,389,474 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251665",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE251nnn/GSE251665/soft/GSE251665_family.soft.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1055037&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE251665",
+      "PRJNA1055037",
+      "SRP479193"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40716781",
+        "SRP479193"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check whether a splice shift changes the coding region or leaves only a different untranslated end."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/splicing-runs.tsv by GSE251665. Use the ENA report for 8 runs with FASTQ paths, sizes and MD5 values. Join the GEO family by SRX and BioSample. Run verify_splicing_runs.py to check the selection.",
+    "caveats": "The compound comparison alone cannot demonstrate an APC-genotype effect. Repeated HCT116 data do not add independent patients. Verify reuse terms before redistribution or commercial use.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1055037&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "wood-2015-crc-sn38-dna-damage-clinical-response",
@@ -123247,7 +124328,7 @@
       ],
       "why": "Directly tests pharmacologic splicing-perturbation (LB-100 PP2A/PP5 inhibition) unmasking of cryptic splice-junction HLA-I neopeptides in verified MSS human colorectal cancer (HT-29 / SW-480) for EP-003-HUMAN-MSS-CRC G28 dark-target discovery.\n"
     },
-    "agent_access": "Direct open HTTPS download from https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD043658/ (6 HT-29 HLA-I files named *ImmunoIP_HT29_{Ctrl,LB10024hrs}_0{1,2,3}.raw + HT29_LB100_peptides.txt); matched RNA-seq at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236625.\n",
+    "agent_access": "Direct open HTTPS download from https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD043658/ (6 HT-29 HLA-I files named *ImmunoIP_HT29_{Ctrl,LB10024hrs}_0{1,2,3}.raw + HT29_LB100_peptides.txt); matched RNA-seq at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236625. Filter collections/g28/splicing-runs.tsv to GSE236625 for eight RNA libraries with BioSample, experiment, run, paired FASTQ URLs and MD5 values from ENA.",
     "caveats": "PRIDE v3 marks PXD043658 CC0. GEO reuse terms were not verified, so the joint entry remains unknown. Size covers PRIDE only. HT29_Ctrl_03.raw is smaller (53.3 MB vs 455-549 MB for replicates 01/02) — audit TIC/PSM depth per replicate before pooling. HT-29 carries APC/TP53/BRAF-V600E (MSS); validate candidate splicing neopeptides across primary MSS CRC and normal colon/vital organs (GTEx v8 / HPA v24 / Snaptron gtexv2 / PXD019643). Human only.\n",
     "agent_automatable": true,
     "open_access": true,

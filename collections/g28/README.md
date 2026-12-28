@@ -158,3 +158,21 @@ Run `python3 -B collections/g28/verify_colorectal_pairs.py` for local checks. Ad
 The NCBI public SRA locator returned the archive size, MD5 and public URL for each run on 28 December 2026. The field `sdl` holds that metadata URL. The fields `sra_https`, `sra_bytes` and `sra_md5` describe the full SRA file. The earlier ENA tables describe compressed FASTQ. Use the checksum for the representation downloaded. This index verifies metadata. It does not assert that each archive has been downloaded or that its quality values represent measured error probabilities.
 
 Run `python3 -B collections/g28/verify_fantom5_sra.py` in the repository for a local audit. Add `--live --run DRR009476` to compare a single record with the public locator or `--live` for a paced check of all 1,200. Review changes before replacing recorded file versions. The access and reuse terms in the original three records still apply.
+
+## Splicing, lineage and translation models
+
+[The human run index](splicing-runs.tsv) covers 337 GEO samples in 23 series, with 373 runs and 10,961,971,816 sequencing spots. A paired spot has two reads. Runs, samples, cell backgrounds and patients answer different questions. Do not add these totals to recruitment counts.
+
+- Twenty added series include colorectal RNA and ribosome occupancy, SCLC regulatory studies and controls for alternative starts and splicing. They contribute 354 runs for 318 human samples.
+- The other 19 runs extend two existing records. GSE69393 and GSE69394 supply four RNA and seven chromatin libraries from the 11 human profiles in GSE69398. GSE236625 supplies eight RNA libraries in the existing PXD043658 study. Only HT-29 has HLA immunoprecipitation files in that study.
+- The 20 human-labeled GSE303043 tumor libraries come from xenografts. Check host sequence before attributing a read to human cancer cells. Excluded from the run index are ten mouse-labeled GSE303043 profiles and four mouse-labeled profiles in GSE69398.
+- The three colorectal KRAS series share PMID 38410476. Keep line, time and arm. In GSE278461, join the 73 runs to 37 samples before counting replicates. GSE106858 combines four different assay groups. Use sample titles to identify its 12 footprint libraries and 12 matching RNA libraries. GSE276143 includes reporter and input libraries. Keep them separate from ordinary RNA.
+- The Wnt comparison in GSE251665 concerns HCT116. GSE231560 is an ovarian isoform comparator. In GSE342057, an RNA start count at a repeat interval cannot by itself identify a translated frame.
+
+### Files and run counts
+
+GEO sample annotations were matched to SRA experiments and BioSamples. ENA supplied 674 FASTQ links covering 366 runs. Split the HTTPS and MD5 fields on semicolons in matching order. The size is the sum of each run's listed FASTQ files. The `count_source` column identifies ENA or NCBI. The seven remaining runs have NCBI public SRA archive links and checksums totaling 25,038,406,042 bytes. GSE356499 was absent from the ENA results at verification. Its two RKO footprint runs were matched via GEO, NCBI RunInfo and the SRA locator. There is one library per condition.
+
+[The NCBI count table](archive-counts.tsv) gives RunInfo spot and base counts for those seven runs and for 11 previously listed runs in [the promoter table](promoter-runs.tsv). These 18 rows are a join by run accession, with no new samples. In the earlier table the original ENA zero counts for the 11 archives mean missing counts. Use RunInfo instead for those runs. The NCBI table adds 545,441,489 spots in GSE225586 and 8,960,693 in GSE311293. The catalog scales include these counts.
+
+The lookup date is 28 December 2026. Run `python3 -B collections/g28/verify_splicing_runs.py` from the repository root. Add `--live` to repeat the source checks. The URLs and checksums reflect archive metadata, with no claim of complete FASTQ or SRA download. Use the checksum for the selected representation. Check the individual dataset's terms before reusing data.
