@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 460 catalog records added in this review include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 482 catalog records added in this review include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -25,11 +25,21 @@ Start with the question that changes how a dataset should be used.
 * **Discontinuation.** The sponsors of [NCT05167409](https://clinicaltrials.gov/study/NCT05167409), [NCT06784947](https://clinicaltrials.gov/study/NCT06784947) and [NCT03791398](https://clinicaltrials.gov/study/NCT03791398) respectively cite safety concerns, drug availability and lack of efficacy. Keep these different reasons visible.
 * **Genetic associations.** The [2021](https://doi.org/10.1002/ijc.33739) and [2022](https://doi.org/10.1002/ijc.34046) COIN publications share trial populations. Their 60 original summary files provide chromosome, position and p-value. They cannot establish effect magnitude or direction on their own. The first publication describes 40 genome-wide analyses and the catalog distributes 41 files.
 
+## Why the GTEx release and full gene ID matter
+
+[GTEx v10](https://gtexportal.org/api/v2/metadata/dataset?datasetId=gtex_v10) and [v11](https://gtexportal.org/api/v2/metadata/dataset?datasetId=gtex_v11) report the same 946 subjects and 19,788 RNA-seq samples. Their junction files have identical sets of sample labels. Reanalysis with another annotation can change the reported feature set without adding an independent cohort.
+
+* **Conjecture 25.** The GTEx input cites `ENSG00000289007`. In GENCODE v39, GTEx separates the X entry `ENSG00000289007.1` from `ENSG00000289007.1_PAR_Y`. In v47, [the X entry](https://rest.ensembl.org/lookup/id/ENSG00000289007?content-type=application/json) and [the Y entry](https://rest.ensembl.org/lookup/id/ENSG00000292360?content-type=application/json) share the symbol LINC03112. Retain chromosome, annotation and full versioned ID. The GTEx median junction API returns 11 distinct junctions for the v10 X gene and 34 for v11 across the same 54 tissue groups. These are represented features, including zero medians. No inference about translation follows.
+* **Conjecture 322.** The MITD1 gene ID remains `ENSG00000158411.11` and each version has 13 distinct junctions per tissue. The normal-tissue comparison alone cannot confirm or exclude a tumor RNA event.
+* **Sample accounting.** The 19,616 standard tissue columns and 172 laser capture microdissection columns form disjoint sets. Their union matches all 19,788 v10 read-count labels. Three microdissection GCT files report 174 columns, including Name and Description. Every data row has 172 measurements. Keep the 14 additional compartment columns in the median matrices distinct from the 54 standard groups.
+
+See [GTEx file checks](gtex-files.tsv), [feature coverage](gtex-annotations.tsv) and [response hashes](gtex-api-checks.tsv). Check current [GTEx terms](https://www.gtexportal.org/home/aboutAdultGtex) before reuse and cite the [GTEx Consortium](https://doi.org/10.1126/science.aaz1776).
+
 ## From Claude Conjectures to data
 
 [Anthropic's announcement](https://www.anthropic.com/conjectures) describes candidate discoveries. The [public catalog](https://conjectures.claude.com/) linked to [Genome Gazing](https://conjectures.claude.com/genome-gazing) at review time. We checked the canonical page and screened the title and description of every listed item. Numbering is sparse. The [screen](conjectures.tsv) contains 270 page IDs, including 26 selected for closer reading. Ten yielded relevant source links. Other pages remain in the screening log without an inference about their validity.
 
-The [71 links](conjecture-sources.tsv) cover 67 distinct catalog IDs. There are 57 cited identifiers, seven references to named resources and seven additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
+The [78 links](conjecture-sources.tsv) cover 71 distinct catalog IDs. There are 57 cited identifiers, seven references to named resources and 14 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
 
 | Page | Why the source is useful | Limit on inference |
 |---|---|---|

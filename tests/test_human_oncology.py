@@ -74,6 +74,54 @@ class HumanOncology(unittest.TestCase):
                 self.assertEqual(r["http_status"], "200")
                 self.assertFalse(r["content_range"])
 
+    def test_gtex_release_files(self):
+        items = rows("gtex-files")
+        self.assertEqual(len(items), 36)
+        self.assertEqual(len({v["url"] for v in items}), len(items))
+        self.assertEqual(sum(int(v["bytes"]) for v in items), 99662669770)
+        grouped = defaultdict(list)
+        for r in items:
+            grouped[r["catalog_id"]].append(r)
+            self.assertIn(r["object_name"], INDEX[r["catalog_id"]]["accessions"])
+            self.assertRegex(r["provider_crc32c"], "^[0-9a-f]{8}$")
+            if r["provider_md5"]:
+                self.assertRegex(r["provider_md5"], "^[0-9a-f]{32}$")
+            self.assertEqual(r["gencode"], {"v10": "v39", "v11": "v47"}[r["release"]])
+            if r["verification"] == "full":
+                self.assertEqual(r["checked_bytes"], r["bytes"])
+                self.assertEqual(r["declared_rows"], r["checked_data_rows"])
+                expected = (174, 172) if "laser-capture" in r["catalog_id"] else (68, 68)
+                self.assertEqual((int(r["declared_columns"]), int(r["parsed_columns"])), expected)
+            else:
+                self.assertEqual(r["verification"], "prefix")
+                self.assertLess(int(r["checked_bytes"]), int(r["bytes"]))
+        self.assertEqual(len(grouped), 22)
+        self.assertEqual(sum(r["verification"] == "full" for r in items), 5)
+        for key, files in grouped.items():
+            self.assertIn(key, self.added)
+            self.assertIsNone(INDEX[key]["commercial_use"])
+            self.assertEqual(INDEX[key]["size_bytes"], sum(int(r["bytes"]) for r in files))
+            self.assertEqual([r["url"] for r in files if r["role"] == "primary"],
+                             [INDEX[key]["download_url"]])
+
+    def test_gtex_gene_coverage(self):
+        rows_by_feature = rows("gtex-annotations")
+        sources = {r["url"] for r in rows("gtex-api-checks")}
+        self.assertEqual(len(rows_by_feature), 24)
+        self.assertEqual(sum(int(r["gene_medians_matched"] or 0) for r in rows_by_feature), 324)
+        x_junctions = {}
+        for r in rows_by_feature:
+            self.assertIn(r["url"], sources)
+            count = int(r["unique_pairs"])
+            self.assertEqual(count, int(r["tissue_groups"]) * int(r["distinct_features"]))
+            self.assertEqual(count + int(r["duplicate_rows"]), int(r["raw_rows"]))
+            self.assertLessEqual(int(r["positive_medians"]), count)
+            if r["level"] == "junction" and r["chromosome"] == "chrX":
+                x_junctions[r["gene_id"]] = int(r["distinct_features"])
+            if r["level"] == "gene":
+                self.assertEqual(int(r["gene_medians_matched"]), 54)
+        self.assertEqual(x_junctions, {"ENSG00000289007.1": 11, "ENSG00000289007.3": 34})
+
     def test_conjecture_links(self):
         pages = rows("conjectures")
         self.assertEqual(len(pages), len({p["conjecture_id"] for p in pages}))
