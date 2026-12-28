@@ -426,3 +426,22 @@ Start with [ecmodel-runs.tsv](ecmodel-runs.tsv) for 25 paired runs. [The FASTQ m
 - The [Cell study](https://doi.org/10.1016/j.cell.2025.12.009) associated with PRJNA1346268 includes a broader fusion panel in Table S1. It contains three H2170 WIPF2–CCDC26 breakpoints. A match in the paper may reuse a discovery sample. Gene copy and junction-local copy can have different definitions.
 
 Run `python3 verify_ecmodel.py` from this folder for offline consistency checks. Add `--files DIR` to recompute SHA256 for any processed files or publication supplements present under their original names. The checks do not require downloading the raw sequencing files.
+
+### Model coverage across seven DepMap 24Q2 matrices
+
+The [matrix inventory](release-matrices.tsv) and [model crosswalk](release-models.tsv) accompany the [Broad DepMap 24Q2 Public release, version 1](https://doi.org/10.25452/figshare.plus.25880521.v1) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The crosswalk combines release identifiers, assay availability and counts of filtered fusion rows. The tables report measurements of coverage and file provenance. They omit individual gene scores.
+
+| OncoTree label | Registered models | CRISPR row | At least one filtered fusion | All seven matrices |
+| --- | ---: | ---: | ---: | ---: |
+| SCLC | 81 | 26 | 56 | 21 |
+| COAD | 71 | 47 | 63 | 37 |
+| READ | 13 | 11 | 12 | 10 |
+| All labels | 1,959 | 1,150 | 1,514 | 859 |
+
+- The `model_id` column joins to ModelID. The first field in each matrix holds a model ID, even if the column header is empty. Gene identifiers in parentheses distinguish names that may have aliases. Each binary column from `effect` onward indicates row membership. A zero indicates no row. A one can still include missing genes or missing values.
+- The CRISPR matrices have matching model sets and identical headers. The released effect, uncorrected effect and probability are related measures. A gene-level screen cannot identify which splice product accounts for an effect. Reading uncorrected depletion alone is especially risky in amplified regions.
+- The default profile keys join to the two profile-level segment tables and to unfiltered RNA fusion calls. See [the earlier source file map](amplicon-depmap.tsv). There are 1,065 models with a CRISPR row, a relative gene copy row and a filtered fusion. Among the 859 covered by all seven matrices, 858 have a listed filtered fusion.
+- The released relative gene values and portal log2(value + 1) values are separate from absolute copy number. Estimate local dosage from the segment containing the breakpoint in the appropriate matched DNA profile. Avoid transferring copy values between releases or assuming a gene is fully inside one segment.
+- Model counts include related lines. OncoTree labels alone cannot establish microsatellite status. The 100 registry models absent from all seven matrices remain in the crosswalk.
+
+All seven original matrices were streamed in full and checked against the provider MD5 values. The inventory includes SHA256, column counts and original file endpoints. Run `python3 verify_release.py` offline to check the crosswalk. Add `--files DIR` to check local copies by original name, including every row and the model set.

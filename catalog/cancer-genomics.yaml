@@ -33098,8 +33098,11 @@
     why: EP-001 and EP-003 track model reclassification and assay coverage over releases. Keep cell models
       separate from tumor-derived cohorts.
   agent_access: Direct link to the profile-level all-gene log2(TPM + 1) file. The API gives its metadata.
-    Use the versioned landing JSON to find the other selected file IDs. Verify provider MD5. Join RNA ProfileID
-    to ModelID through OmicsProfiles and OmicsDefaultModelProfiles. Preserve release, IDs and attribution.
+    Use the versioned landing JSON to find the other selected file IDs. Verify provider MD5. Join RNA
+    ProfileID to ModelID through OmicsProfiles and OmicsDefaultModelProfiles. Preserve release, IDs
+    and attribution. For a model-level crosswalk see collections/g28/release-models.tsv. The companion
+    release-matrices.tsv covers gene-level copy, protein-coding gene expression and three CRISPR matrices
+    with verified digests.
   caveats: The 24Q2 and 24Q4 releases share 76 SCLC model IDs with that code. Five older SCLC models change
     classification to SMARCA4-deficient undifferentiated tumor. Keep related models and profiles together.
     Numeric MSI scores alone cannot establish clinical MSS status. Both coding matrices repeat 17 Entrez
@@ -71701,8 +71704,10 @@
     why: G28 can connect called fusion breakpoints to splice sites, dosage and cell-line models with separate
       genomic and RNA studies. Includes EP-001 and EP-003 models.
   agent_access: Verified 2026-12-28. Use collections/g28/amplicon-depmap.tsv for seven versioned file
-    IDs, MD5 and SHA256 values and row counts. Join by ModelID or ProfileID with the assay-specific default
-    maps. Direct download is OmicsFusionFiltered.csv. Use the version API for the complete release.
+    IDs, MD5 and SHA256 values and row counts. Join by ModelID or ProfileID with the assay-specific
+    default maps. Direct download is OmicsFusionFiltered.csv. Use the version API for the complete release.
+    See collections/g28/release-models.tsv for per-model numbers of filtered fusion rows, default DNA
+    and RNA profile IDs and matrix coverage. Use verify_release.py to recompute overlap totals.
   caveats: Filtered and unfiltered tables overlap. Profile IDs are assay specific. Fusion calls require
     sequence confirmation and the segments alone do not distinguish extrachromosomal copies. Attribute
     the release and check terms for any additional linked data.

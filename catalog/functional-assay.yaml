@@ -36646,3 +36646,45 @@
     translation-files.tsv for supplements and SHA256 values.
   caveats: Keep library processing and perturbation labels separate. A pair of differently processed libraries
     does not establish biological replication. Commercial and redistribution terms are unverified.
+- id: depmap-24q2-crispr-gene-dependency
+  name: Broad DepMap 24Q2 CRISPR gene effects and dependency probabilities
+  category: functional-assay
+  species:
+  - human
+  description: Three model-level CRISPR matrices give the released gene effect, the uncorrected gene effect
+    and dependency probability. The same 1,150 models and 18,443 gene columns are present in each. Of
+    81 SCLC registry entries 26 have a CRISPR row. Colon and rectal adenocarcinoma have 47 and 11 rows
+    respectively.
+  scale: 1,150 models, 18,443 genes per matrix, 3 CRISPR matrices
+  modalities:
+  - crispr-screen
+  - gene-dependency
+  - cancer-cell-lines
+  formats:
+  - csv
+  - json
+  - tsv
+  landing_url: https://api.figshare.com/v2/articles/25880521/files/46489063
+  download_url: https://ndownloader.figshare.com/files/46489063
+  api: https://api.figshare.com/v2/articles/25880521/versions/1
+  size_bytes: 419330454
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - DepMap-24Q2
+  - Figshare-25880521
+  provenance:
+    maintainer: Broad Institute, DepMap
+    key_refs:
+    - 10.25452/figshare.plus.25880521.v1
+  relevance:
+    programs:
+    - presentation
+    why: G28 can check whether a gene associated with a fusion is still depleted after correcting the
+      screen and join the model to the exact DNA and RNA profiles.
+  agent_access: Use collections/g28/release-matrices.tsv for seven verified source files and release-models.tsv
+    for assay overlap. Keep the blank leading column as the model ID and retain numeric gene identifiers.
+    Use verify_release.py to check counts. The download field links CRISPRGeneEffect.csv only.
+  caveats: Cell lines can be related. Treat the three matrices as transformations of the same screens.
+    A whole-gene phenotype cannot assign dependence to an RNA junction. Copy gain can inflate uncorrected
+    depletion. A row in the registry or a matrix does not guarantee a valid score for each gene.
