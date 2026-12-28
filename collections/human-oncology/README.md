@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 548 reviewed records include 547 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 551 reviewed records include 550 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -82,6 +82,24 @@ Several other filters change the interpretation.
 * **Feature availability.** The 1,226 [RNA files](gdc-files.tsv) all contain MITD1 as ENSG00000158411.11. Neither LINC03112 ID used in the GTEx comparison occurs in this version of the gene model. Gene totals cannot resolve the proposed RNA event in conjecture 322.
 
 [Reproduce the measurements](reproduce/README.md) · [File types](gdc-types.tsv) · [Source queries](gdc-inputs.tsv) · [RPPA antibody IDs](gdc-antibodies.tsv)
+
+## Does the pathology image represent the RNA sample?
+
+The [GDC slide comparison](slide-coverage.tsv) follows public sample and portion identifiers. A diagnostic slide may come from the same case as a molecular assay while representing different tissue. The distinction changes the size of the matched set.
+
+| TCGA cases with an explicit MSS label | Colon project | Rectal project |
+|---|---:|---:|
+| Primary RNA and a primary diagnostic slide in the same case | 123 | 66 |
+| Primary RNA and a diagnostic slide from the same sample | 0 | 0 |
+| Primary RNA and a tissue slide from a matching, unambiguous portion | 123 | 66 |
+| Tissue slide, RNA and RPPA from the same primary sample | 78 | 50 |
+| All three from the same portion | 0 | 0 |
+
+The 128 cases with three same-sample assays have separate RPPA portions. Keep the original level of linkage when evaluating a tissue model. The numbers above use colorectal primary sites and the MSS case labels described above. They exclude the HCMI model project, where 56 primary and 26 metastatic cases have a [matching tissue slide and RNA portion](https://portal.gdc.cancer.gov/projects/HCMI-CMDC). A case can contribute to both HCMI counts.
+
+**How much can two sections differ?** For 168 MSS cases with RNA and eligible TOP and BOTTOM sections, we compared the submitted percentage of tumor nuclei within each matched portion. The absolute difference, averaged across qualifying portions per case, reached 10 percentage points in 63 cases and 20 points in 16. Both thresholds describe variation in the source annotations. They are not quality cutoffs or estimates of biological change. The [section comparisons](slide-variation.tsv) also cover tumor cells, necrosis, normal cells, stroma and lymphocyte infiltration.
+
+**Which links need extra care?** In the three projects, 35 slides have more than one portion link. Six [legacy section labels](slide-legacy.tsv) disagree with the current record. All six have multiple portion links. The section comparison excludes all slides with more than one portion. The [source list](slide-inputs.tsv) and [reproduction steps](reproduce/README.md) preserve the input checks and an independent SQL calculation.
 
 ## Matching specimens in the colorectal atlas
 

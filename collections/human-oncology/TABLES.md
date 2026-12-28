@@ -37,11 +37,11 @@ The 270-page screen includes 244 outside this review's scope, 16 closer reads re
 
 ## Verification and rights
 
-The 548 records include 76 marked CC0 1.0, 49 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 392 with unresolved dataset reuse terms. Of these 548 records, 546 have public programmatic endpoints. The Broad colon study requires registration for downloads. The dbGaP trial has a public metadata endpoint and controlled participant data. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
+The 551 records include 76 marked CC0 1.0, 49 marked CC BY 4.0, nine carrying EBI terms, 22 with GTEx terms and 395 with unresolved dataset reuse terms. Of these 551 records, 549 have public programmatic endpoints. The Broad colon study requires registration for downloads. The dbGaP trial has a public metadata endpoint and controlled participant data. Preserve attribution and any required notice of changes. Review dataset and file terms independently of open-access article terms. Access, programmatic availability and commercial reuse are separate attributes.
 
 | Table | What was checked |
 |---|---|
-| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,442 field checks across 1,212 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
+| [endpoint-checks.tsv](endpoint-checks.tsv) | 1,451 field checks across 1,218 distinct URLs for landing, download, API and license fields. Hash the UTF-8 URL in the corresponding catalog field with SHA-256 to reproduce the key. Multiple records can use the same URL. |
 | [supporting-checks.tsv](supporting-checks.tsv) | Additional checks such as manifests, releases, design files and different ranges in one archive. URL digests avoid repeating long requests. Match to the field or source-specific file tables where available. |
 | [geo-review.tsv](geo-review.tsv) | 234 GEO series with 17,282 sample records. Sample metadata widths agree with the series records. A sample can represent an array, a library or a specimen. |
 | [geo-table-checks.tsv](geo-table-checks.tsv) | Complete compressed-file digests for ten supplements from seven GEO series. The 9,951,614 numeric positions exclude gene annotations. The first and last measurement columns use one-based inclusive positions. Repeated first-field values count excess occurrences. Decoder records the successful reader choice. Recheck the original encoding and units for each file. |
@@ -121,6 +121,17 @@ For 20Q2 secondary data, 1,120 metadata rows give 879 distinct cell-line keys. O
 | [gdc-groups.tsv](gdc-groups.tsv) | One row per summary group. Row numbers start at zero within each assay. The 27 RNA and 12 RPPA groups overlap. All includes cases without an MSI label. Paired differences subtract the reference from the target within each case. See the [reproduction guide](reproduce/README.md) for weighting. |
 
 The colorectal query covers colon, rectum and rectosigmoid junction, plus the full TCGA-COAD and TCGA-READ projects. It returns 3,249 case IDs across 24 projects with 20,550 open files (704,071,344,811 bytes). A primary site alone does not establish histology. The separate lung screen uses Bronchus and lung plus recorded morphology codes 8041/3 through 8045/3. The lung search yields 126 open files. We retain its coverage checks separately and exclude them from the group summaries.
+
+### Slide matching and pathology annotations
+
+| Table | Unit and interpretation |
+|---|---|
+| [slide-inputs.tsv](slide-inputs.tsv) | Three open SVS manifests, three case queries with portion and section annotations, and four TCGA BioTab inputs. These ten records supplement the GDC source queries. Use the manifest for file size and provider MD5. |
+| [slide-coverage.tsv](slide-coverage.tsv) | Full project rows cover every open slide in the two TCGA projects and the three-site HCMI-CMDC subset. Rows labeled colorectal repeat primary tumor coverage within the three sites. The all-status rows overlap the individual clinical labels. Counts use distinct image files, samples and cases. All assay match columns count cases with at least one match for the same sample type. |
+| [slide-legacy.tsv](slide-legacy.tsv) | One row for each project and legacy key field. The tissue keys match 1,346 current slide IDs. Across these matches 8,076 field comparisons agree, including absent values. Of these, 6,593 are numeric. The 628 separate FFPE IDs have no exact match to current slide IDs. Do not infer missing diagnostic images from that key mismatch. |
+| [slide-variation.tsv](slide-variation.tsv) | Absolute TOP minus BOTTOM differences in percentage points. Use only images with a single portion link, one such section of each type on that portion, two numeric field values and primary tumor tissue from a colorectal site. First average absolute differences over eligible portions within case. Then report the mean and median across cases, requiring at least ten per row. The RNA subset requires a common portion ID. |
+
+In the coverage table, the suffixes same, sample, portion and unique refer to a common case, a common sample, at least one common portion and a common portion via a slide with exactly one portion link. The triple column requires both RNA and RPPA from the same sample as the slide. The triple unique column also requires an unambiguous RNA portion match. None of the RPPA measurements share a slide portion. Section fields are pathologist annotations. No inference from image pixels is used.
 
 ## Registry-linked publications and reuse
 

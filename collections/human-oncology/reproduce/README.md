@@ -185,6 +185,17 @@ The build uses RNA tpm_unstranded and the reported RPPA protein_expression. Firs
 
 Means, medians and linearly interpolated quartiles weight contributing cases equally. Positive counts mean values above zero on the reported scale, or positive differences for paired results. RPPA zero has no universal biological threshold. For fewer than ten contributors, stored continuous summaries are NaN, the positive count is a placeholder zero and the query omits those statistics. The threshold is an analysis choice. It provides no guarantee of power. The independent numeric check reads every original file and recomputes all six statistics on all 1,643,364 reported feature and group combinations. Comparisons are descriptive. No adjustment for case mix, tissue composition or batch is implied.
 
+### Recheck the slide and RNA overlap
+
+These steps use the Python standard library. The first checks 54 GDC inputs and [ten slide inputs](../slide-inputs.tsv) and obtains missing metadata. The second repeats the counts and section summaries with independent in-memory SQL joins. It uses the assay entity paths and sample IDs directly. The cache contains person-level research keys. Keep it private.
+
+~~~bash
+python3 "$tools/gdc/slide_links.py" "$work/gdc-cache" "$work/slides" --fetch
+python3 "$tools/gdc/verify_slides.py" "$work/gdc-cache" "$work/slides"
+~~~
+
+Omit the fetch flag to work offline. The comparison requires no image pixels or assay downloads. The GDC image files are external and subject to the same access and attribution policies.
+
 ### Check selected study tables
 
 Use [workbook-inputs.tsv](../workbook-inputs.tsv) to place authorized public source files in a private cache, preserving the indicated relative paths. You need Python 3.11 or later and openpyxl. The plasma row points to the article. Its named supplementary workbook includes sensitive clinical fields. The checker reads cached objects, refuses content changes, performs no downloads and exports aggregate counts only. Keep the original files private.

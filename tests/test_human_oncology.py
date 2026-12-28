@@ -758,5 +758,47 @@ class HumanOncology(unittest.TestCase):
         self.assertEqual(sum(v[0] for k, v in values.items() if k[3] == "text with inequality"), 11361)
 
 
+    def test_tissue_section_linkage(self):
+        sources = rows("slide-inputs")
+        self.assertEqual((len(sources),sum(int(r["bytes"]) for r in sources)), (10,2227481))
+        for r in sources:
+            self.assertEqual(urlsplit(r["url"]).hostname, "api.gdc.cancer.gov")
+        coverage = rows("slide-coverage")
+        self.assertEqual(len(coverage),39)
+        full = [r for r in coverage if r["site_scope"]=="project"]
+        self.assertEqual(sum(int(r["images"]) for r in full),2181)
+        self.assertEqual(sum(int(r["multiple_portions"]) for r in full),35)
+        totals = Counter()
+        for r in full:
+            totals[r["project"]] += int(r["images"])
+        self.assertEqual(totals,{"TCGA-COAD":1442,"TCGA-READ":530,"HCMI-CMDC":209})
+        for r in coverage:
+            for assay in ("rna","rppa"):
+                values = [int(r[assay+"_"+t+"_cases"]) for t in ("same","sample","portion","unique")]
+                self.assertGreaterEqual(int(r["cases"]),values[0])
+                self.assertEqual(values,sorted(values,reverse=True))
+            self.assertEqual(r["rppa_portion_cases"],"0")
+            self.assertLessEqual(int(r["triple_unique_cases"]),int(r["triple_cases"]))
+        for strategy,expected in (("Tissue Slide",(189,189,189,128)),("Diagnostic Slide",(189,0,0,0))):
+            sub = [r for r in coverage if r["msi_status"]=="MSS" and r["strategy"]==strategy]
+            self.assertEqual(len(sub),2)
+            self.assertEqual(tuple(sum(int(r[k]) for r in sub) for k in
+                      ("rna_same_cases","rna_sample_cases","rna_unique_cases","triple_cases")),expected)
+        legacy = rows("slide-legacy")
+        self.assertEqual(tuple(sum(int(r[k]) for r in legacy) for k in
+                   ("matched_slides","multiple_portions","discordant_section_labels","checked_field_values","numeric_field_values")),
+                   (1346,35,6,8076,6593))
+        pairs = rows("slide-variation")
+        self.assertEqual(len(pairs),60)
+        for t in pairs:
+            n = int(t["cases"])
+            self.assertTrue(10<=n<=int(t["paired_portions"]))
+            self.assertTrue(0<=int(t["cases_ge_20pp"])<=int(t["cases_ge_10pp"])<=n)
+            self.assertTrue(0<=float(t["mean_abs_pp"])<=100 and 0<=float(t["median_abs_pp"])<=100)
+        rna = [r for r in pairs if r["field"]=="percent_tumor_nuclei"
+               and r["msi_status"]=="MSS" and r["subset"]=="rna_portion"]
+        self.assertEqual(tuple(sum(int(r[k]) for r in rna) for k in
+                   ("cases","paired_portions","cases_ge_10pp","cases_ge_20pp")),(168,171,63,16))
+
 if __name__ == "__main__":
     unittest.main()
