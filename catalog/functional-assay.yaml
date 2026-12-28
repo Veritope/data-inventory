@@ -364,11 +364,12 @@
   - mass-spec
   formats:
   - csv
+  - tsv
+  - gz
   - xlsx
   - raw-ms
   landing_url: https://gygi.hms.harvard.edu/publications/ccle.html
-  download_url: https://gygi.hms.harvard.edu/publications/ccle.html
-  api: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=02cd1b6a7c674f3ebdbed300b5d9aa57
+  download_url: https://gygi.hms.harvard.edu/data/ccle/ccle_protein_quant_with_peptides_14745.tsv.gz
   license: 'Processed tables: with paper/DepMap (verify); raw files on MassIVE CC0 1.0'
   license_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=02cd1b6a7c674f3ebdbed300b5d9aa57
   access: open
@@ -386,11 +387,11 @@
       to DepMap-matched lines for validation.
 
       '
-  agent_access: 'Normalized protein-abundance CSV/supplemental tables are directly downloadable (no auth)
-    from the Gygi lab page and DepMap. Raw MS (MassIVE MSV000085836) is CC0 but distributed via a Globus
-    transfer that currently requires emailing the authors — not fully anonymous.
-
-    '
+  agent_access: >-
+    Stream the Gygi compressed TSV of pooled peptide measurements and map reporter channels
+    using https://gygi.hms.harvard.edu/data/ccle/Table_S1_Sample_Information.xlsx.
+    Raw MassIVE MSV000085836 has separate transfer conditions. The MassIVE landing
+    page is distinct from the direct peptide download.
   caveats: 'Values are ratios relative to internal bridge channels (not absolute) — normalize before cross-line
     comparison. Confirm the exact license on the normalized tables (CC0 is stated only for the MassIVE
     raw deposit).
@@ -3500,3 +3501,159 @@
     the RP file separately.
   caveats: This entry indexes the human subset only. Limited replication and total FPKM cannot support
     antigen- or allele-specific presentation claims. Dataset redistribution and commercial terms are unverified.
+- id: sclc-igfbp5-secretome-pxd013298
+  name: Quantitative Proteomic Analysis Identifies IGFBP5 as a Secreted Marker for ASCL1High Pulmonary Neuroendocrine
+    Tumors (PXD013298)
+  category: functional-assay
+  species:
+  - human
+  description: Human pulmonary neuroendocrine tumor cell line secretome, TMT set 2.
+  scale: 17 raw files mapped to set 2 including NCI-H1092 and NCI-H889.
+  modalities:
+  - proteomics
+  - mass-spec
+  formats:
+  - raw-ms
+  - xlsx
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD013298
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/07/PXD013298/ASCL1.xlsx
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013298
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013298
+  access: open
+  accessions:
+  - PXD013298
+  last_updated: '2019-07-03'
+  provenance:
+    maintainer: PRIDE and the depositing study authors
+    key_refs:
+    - 10.1038/s41467-019-11153-5
+    - PMID:31324758
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports protein and target-origin checks in human cell models. This assay does not directly measure
+      HLA presentation.
+  agent_access: Join the ASCL1 workbook to the community SDRF by raw file and reporter channel.
+  caveats: Conditioned medium measures secreted and released proteins. Set 1 in PXD013267 is a separate multiplex.
+- id: sclc-parpi-perturbation-pxd029972
+  name: Induced Degradation of Lineage-specific Oncoproteins Underlies the Selective PARP1 Inhibitor Toxicity
+    in Small Cell Lung Cancer (PXD029972)
+  category: functional-assay
+  species:
+  - human
+  description: TMT proteomics of human SCLC lines under PARP inhibition and vehicle conditions.
+  scale: 18 raw files mapped to the first batch with NCI-H889 channels for vehicle and talazoparib.
+  modalities:
+  - proteomics
+  - mass-spec
+  formats:
+  - raw-ms
+  - xlsx
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD029972
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD029972/20210110_SCLC_Batch1.xlsx
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD029972
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD029972
+  access: open
+  accessions:
+  - PXD029972
+  last_updated: '2024-01-26'
+  provenance:
+    maintainer: PRIDE and the depositing study authors
+    key_refs:
+    - 10.1126/sciadv.adh2579
+    - PMID:38241363
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports protein and target-origin checks in human cell models. This assay does not directly measure
+      HLA presentation.
+  agent_access: Read the batch 1 workbook and map conditions and TMT channels using the community sample annotation
+    file.
+  caveats: Perturbation and vehicle channels are paired within a multiplex. Fractions and channels do not
+    add independent cell lines.
+- id: procan-depmapsanger-pxd030304
+  name: Pan-cancer proteomic map of 949 human cell lines (ProCan-DepMapSanger) (PXD030304)
+  category: functional-assay
+  species:
+  - human
+  description: DIA proteomes of human cancer cell lines with public run mappings, including NCI-H1963 and
+    NCI-H1092.
+  scale: 949 human cancer cell lines.
+  modalities:
+  - proteomics
+  - mass-spec
+  formats:
+  - raw-ms
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD030304
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD030304/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD030304
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD030304
+  access: open
+  accessions:
+  - PXD030304
+  - Figshare:19345397
+  last_updated: '2022-07-12'
+  provenance:
+    maintainer: PRIDE and the depositing study authors
+    key_refs:
+    - 10.1016/j.ccell.2022.06.010
+    - PMID:35839778
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports protein and target-origin checks in human cell models. This assay does not directly measure
+      HLA presentation.
+  agent_access: Use the Figshare 19345397 run map and file 34411148 for protein-level counts. Page the PRIDE
+    file listing for underlying MS data. Run map at https://ndownloader.figshare.com/files/34411136
+  caveats: CC0 refers to the PRIDE deposit. The linked Figshare record has no explicit license. Protein counts
+    do not give splice or fusion junction assignments.
+- id: ccle-mutant-peptide-reanalysis-pxd044389
+  name: Expansive Genomic Mapping of Mutant Peptides and Characterisation of Allelic Bias in Cancer Cell Lines
+    (PXD044389)
+  category: functional-assay
+  species:
+  - human
+  description: Human cancer cell line variant peptide reanalysis of previously acquired CCLE proteomic data.
+  scale: Plex 20 includes COR-L47. The study covers multiple CCLE multiplexes.
+  modalities:
+  - proteomics
+  - mass-spec
+  formats:
+  - mztab
+  - gz
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD044389
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD044389/CCLE_Prot_20_ReQuant.mzTab.gz
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD044389
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD044389
+  access: open
+  accessions:
+  - PXD044389
+  last_updated: '2025-12-17'
+  provenance:
+    maintainer: PRIDE and the depositing study authors
+    key_refs:
+    - 10.6019/PXD044389
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports protein and target-origin checks in human cell models. This assay does not directly measure
+      HLA presentation.
+  agent_access: Stream the compressed mzTab and retain the assay mapping, modifications and PSM evidence.
+    Use the original Nusinow sample key to locate channels.
+  caveats: The same CCLE spectra appear in other resources. Keep reporter channels, peptide identifications
+    and protein-level inferences distinct.
