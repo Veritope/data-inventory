@@ -11206,3 +11206,40 @@
     Use !Series_supplementary_file for all 2 file links.
   caveats: These are transformed abundance values. Resolve line naming and the shared publication before
     any pooled analysis. Dataset reuse terms unverified.
+
+- id: cell-model-passports-human-model-and-copy-number-metadata
+  name: Cell Model Passports, human model identities, growth annotations and copy-number releases (Sanger)
+  category: cancer-genomics
+  species: [human]
+  description: >-
+    The Sanger Cell Model Passports download catalog links model, specimen, patient and external
+    identifiers with tissue and disease labels. Separate tables include growth-rate annotations,
+    SNP6 PICNIC and GISTIC calls, exome and genome copy-number segments and mutation summaries.
+    This record points to the metadata for human models and associated dated downloads.
+  scale: 'Model list dated 2026-10-13, SNP6 archive dated 2019-11-01, WES segments dated 2022-12-14, WGS segments dated 2026-08-04.'
+  modalities: [model-metadata, copy-number, mutation-calls, growth-rate]
+  formats: [csv, zip, json-ld]
+  landing_url: https://cellmodelpassports.sanger.ac.uk/downloads
+  download_url: https://cog.sanger.ac.uk/cmp/download/model_list_20261013.csv
+  license: CC-BY-NC-ND-4.0
+  license_url: https://depmap.sanger.ac.uk/documentation/data-usage-policy/
+  access: open
+  accessions: [model_list_20261013.csv, growth_rate_20220907.csv, cnv_20191101.zip, WES_pureCN_CNV_segments_20221214.zip, WGS_purple_CNV_segments_20260804.zip, mutations_summary_20260724.zip, cnv_summary_20260804.zip]
+  provenance:
+    maintainer: Genome Research Limited, Wellcome Sanger Institute
+    key_refs: ['10.1093/nar/gky872', 'PMID:30260411']
+    verified_on: '2026-12-28'
+  last_updated: '2026-10-13'
+  relevance:
+    programs: [design]
+    why: >-
+      G31 model provenance and duplicate checks for comparisons across Sanger GDSC and other
+      drug response studies. Model identifiers alone cannot establish donor independence.
+  agent_access: >-
+    Check permission before use. The download page includes a JSON-LD dataset array with dated
+    distributions, license links and sizes. The listed archives carry multiple source versions.
+  caveats: >-
+    Public access carries restrictions. The Sanger DepMap policy requires prior consent for
+    commercial use of the API or data. Attribute Genome Research Limited and review the
+    NoDerivatives condition. This entry confers no usage permission. Overlap with GDSC,
+    DepMap and PRISM is extensive. Use explicit human species, histology and MSI fields.

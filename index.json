@@ -659,6 +659,67 @@
     "commercial_use": null
   },
   {
+    "id": "cell-model-passports-human-model-and-copy-number-metadata",
+    "name": "Cell Model Passports, human model identities, growth annotations and copy-number releases (Sanger)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The Sanger Cell Model Passports download catalog links model, specimen, patient and external identifiers with tissue and disease labels. Separate tables include growth-rate annotations, SNP6 PICNIC and GISTIC calls, exome and genome copy-number segments and mutation summaries. This record points to the metadata for human models and associated dated downloads.",
+    "scale": "Model list dated 2026-10-13, SNP6 archive dated 2019-11-01, WES segments dated 2022-12-14, WGS segments dated 2026-08-04.",
+    "modalities": [
+      "model-metadata",
+      "copy-number",
+      "mutation-calls",
+      "growth-rate"
+    ],
+    "formats": [
+      "csv",
+      "zip",
+      "json-ld"
+    ],
+    "landing_url": "https://cellmodelpassports.sanger.ac.uk/downloads",
+    "download_url": "https://cog.sanger.ac.uk/cmp/download/model_list_20261013.csv",
+    "license": "CC-BY-NC-ND-4.0",
+    "license_url": "https://depmap.sanger.ac.uk/documentation/data-usage-policy/",
+    "access": "open",
+    "accessions": [
+      "model_list_20261013.csv",
+      "growth_rate_20220907.csv",
+      "cnv_20191101.zip",
+      "WES_pureCN_CNV_segments_20221214.zip",
+      "WGS_purple_CNV_segments_20260804.zip",
+      "mutations_summary_20260724.zip",
+      "cnv_summary_20260804.zip"
+    ],
+    "provenance": {
+      "maintainer": "Genome Research Limited, Wellcome Sanger Institute",
+      "key_refs": [
+        "10.1093/nar/gky872",
+        "PMID:30260411"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2026-10-13",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31 model provenance and duplicate checks for comparisons across Sanger GDSC and other drug response studies. Model identifiers alone cannot establish donor independence."
+    },
+    "agent_access": "Check permission before use. The download page includes a JSON-LD dataset array with dated distributions, license links and sizes. The listed archives carry multiple source versions.",
+    "caveats": "Public access carries restrictions. The Sanger DepMap policy requires prior consent for commercial use of the API or data. Attribute Genome Research Limited and review the NoDerivatives condition. This entry confers no usage permission. Overlap with GDSC, DepMap and PRISM is extensive. Use explicit human species, histology and MSI fields.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://cog.sanger.ac.uk/cmp/download/model_list_20261013.csv",
+    "commercial_use": false
+  },
+  {
     "id": "cgga",
     "name": "Chinese Glioma Genome Atlas (CGGA)",
     "category": "cancer-genomics",
@@ -16623,6 +16684,122 @@
     "commercial_use": null
   },
   {
+    "id": "broad-prism-repurposing-19q4-dose-response",
+    "name": "Broad PRISM Repurposing 19Q4, original screens and oncology retests (Figshare v4)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Pooled human cell-line viability screens from the Broad Repurposing Library. Includes primary and secondary replicate data, collapsed responses, treatment and pooling metadata, fitted dose-response parameters and two readmes. The secondary treatment file lists 1,448 distinct compound names across 13,008 treatment identifiers including MTS010.",
+    "scale": "17 files. Secondary screen described as 489 cell lines with 147 oncology retests.",
+    "size_bytes": 1010555140,
+    "modalities": [
+      "drug-sensitivity",
+      "cell-viability",
+      "dose-response",
+      "pharmacogenomics"
+    ],
+    "formats": [
+      "csv",
+      "txt",
+      "json"
+    ],
+    "landing_url": "https://api.datacite.org/dois/10.6084/m9.figshare.9393293.v4",
+    "download_url": "https://ndownloader.figshare.com/files/20237757",
+    "api": "https://api.figshare.com/v2/articles/9393293/versions/4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.6084/m9.figshare.9393293.v4"
+    ],
+    "provenance": {
+      "maintainer": "Broad Institute PRISM and DepMap via Figshare",
+      "key_refs": [
+        "10.6084/m9.figshare.9393293.v4",
+        "10.1038/s43018-019-0018-6",
+        "PMID:32613204"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2019-12-17",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Enables G31 to check release changes and separate repeat measurements of drug sensitivity from independent human models."
+    },
+    "agent_access": "GET the release JSON and use files[].download_url. File 20237757 is the 91,620,551-byte secondary collapsed response CSV, 20237763 identifies treatments, 20237769 lists cells and 20238123 is the secondary readme. Use IDs rather than column order. DataCite supplies the versioned CC BY 4.0 license.",
+    "caveats": "This pinned release is part of depmap-prism-repurposing. It overlaps 20Q2 extensively. The primary cell metadata are byte-identical in the checked releases. The public landing slug retains 19Q3 naming while the version 4 title is 19Q4. Distinguish technical repeats from new donors. The primary single concentration and secondary multi-dose screens have different selection rules.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/9393293/versions/4",
+    "commercial_use": true
+  },
+  {
+    "id": "broad-prism-repurposing-20q2-dose-response",
+    "name": "Broad PRISM Repurposing 20Q2, primary and secondary human cell-line screens (Figshare v1)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The Broad Institute released primary and secondary pooled viability data, assay readmes, treatment metadata, cell identities, pool annotations, dose curves and fluorescence measurements. The secondary matrix contains 770 row keys and 13,368 treatment columns. The HTS002 and MTS006 pool maps share 481 distinct STR-passing ACH identifiers after excluding control barcodes. These counts distinguish matrix dimensions from usable models.",
+    "scale": "16 files. The primary treatment table has 5,274 rows. The secondary matrix has 770 rows and 13,368 data columns.",
+    "size_bytes": 1185141101,
+    "modalities": [
+      "drug-sensitivity",
+      "cell-viability",
+      "dose-response",
+      "pharmacogenomics"
+    ],
+    "formats": [
+      "csv",
+      "txt",
+      "json"
+    ],
+    "landing_url": "https://api.datacite.org/dois/10.6084/m9.figshare.20564034.v1",
+    "download_url": "https://ndownloader.figshare.com/files/36794616",
+    "api": "https://api.figshare.com/v2/articles/20564034/versions/1",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.6084/m9.figshare.20564034.v1"
+    ],
+    "provenance": {
+      "maintainer": "Broad Institute PRISM and DepMap via Figshare",
+      "key_refs": [
+        "10.6084/m9.figshare.20564034.v1",
+        "10.1038/s43018-019-0018-6",
+        "PMID:32613204"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "last_updated": "2022-08-23",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G31 can compare measured SN-38, exatecan mesylate, irinotecan and prexasertib (LY2606368) response profiles against unrelated compounds, with controls for lineage, pool and donor."
+    },
+    "agent_access": "Public Figshare JSON lists download_url and computed_md5 for every file. The linked 114,666,971-byte CSV is the secondary replicate-collapsed log-fold-change matrix. Match column_name to file 36794619 and row_name plus screen to pool file 36794610. Preserve PR300/PR500 and compound_plate when joining MTS010. The 20Q2 readme under file 36794613 describes its expanded retest. The versioned DataCite record states CC BY 4.0.",
+    "caveats": "Nested within depmap-prism-repurposing and overlaps 19Q4, CCLE, CTRP and GDSC. Exclude failed STR and control rows, resolve duplicate donor IDs and count repeated screens as technical comparisons. Selected secondary agents, missing doses, pooled viability and largely absent patient treatment histories limit inference. Free small-molecule measurements cannot establish ADC activity or acquired resistance.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/20564034/versions/1",
+    "commercial_use": true
+  },
+  {
     "id": "cardiac-fibroblast-translation-gse123018",
     "name": "Primary human cardiac fibroblast transcription and translation over time (GSE123018)",
     "category": "functional-assay",
@@ -17363,7 +17540,7 @@
       "why": "Supplies the missing empirical cellular kill-curve bridge (IC50/AUC across molecularly profiled human cancer lines) linking Scale 1 binding affinity to Scale 3-5 VirtualBodyODE cellular efficacy and resistance biomarkers."
     },
     "agent_access": "Open DepMap portal download (primary/secondary screen CSVs via Figshare/DepMap releases); portal web pages may require browser bot check, prefer Figshare direct API downloads.",
-    "caveats": "DepMap terms vary by release (CC-BY-4.0 on several Figshare drops, portal terms restrict some uses; marked unknown conservatively). 2D monolayer viability lacks immune, stromal, and PK/PD context.",
+    "caveats": "DepMap terms vary by release (CC-BY-4.0 on several Figshare drops, portal terms restrict some uses, marked unknown conservatively). See broad-prism-repurposing-19q4-dose-response and broad-prism-repurposing-20q2-dose-response for versioned direct downloads and license records. 2D monolayer viability lacks immune, stromal, and PK/PD context.",
     "agent_automatable": false,
     "open_access": true,
     "feeds_stages": [
@@ -17562,8 +17739,8 @@
     "landing_url": "https://www.sanger.ac.uk/tool/gdsc-genomics-drug-sensitivity-cancer/",
     "download_url": "https://ftp.sanger.ac.uk/pub/project/cancerrxgene/releases/current_release/",
     "api": "https://cellmodelpassports.sanger.ac.uk/downloads",
-    "license": "unknown",
-    "license_url": "https://www.sanger.ac.uk/tool/gdsc-genomics-drug-sensitivity-cancer/",
+    "license": "CC-BY-NC-ND-4.0",
+    "license_url": "https://depmap.sanger.ac.uk/documentation/data-usage-policy/",
     "access": "open",
     "provenance": {
       "maintainer": "Wellcome Sanger Institute (Matthew Garnett Lab / Cell Model Passports) & MGH Center for Molecular Therapeutics",
@@ -17582,7 +17759,7 @@
       "why": "Provides replicate-level and fitted IC50/AUC cross-resistance matrices for SN-38/irinotecan/5-FU/oxaliplatin (FOLFIRI/FOLFOX) in MSS CRC and cisplatin/etoposide/topotecan in SCLC, directly powering Planet X G31 orthogonal non-cross-resistant payload selection and Spec 0034 Phase III (v11.0) Wall 9 ABCB1/ABCG2 efflux & payload cross-resistance calibration."
     },
     "agent_access": "Direct unauthenticated HTTPS bulk download of `GDSC1_fitted_dose_response_24Jul22.csv` (52 MB), `GDSC2_fitted_dose_response_24Jul22.csv` (38 MB), raw replicate CSVs, and `screened_compounds_rel_8.4.csv` from `https://ftp.sanger.ac.uk/pub/project/cancerrxgene/releases/current_release/` and Cell Model Passports (note legacy `cancerrxgene.org` now returns HTTP 410).",
-    "caveats": "GDSC usage terms grant free internal research, target, biomarker, and drug-discovery use but exclude commercial resale/redistribution of the raw dataset without Wellcome Sanger permission (marked license unknown conservatively so `commercial_use` stays flagged for review). Deduplicate overlapping cell lines against `depmap-ccle`, `depmap-prism-repurposing`, and `gse73160-polley-nci-sclc` via COSMIC/DepMap IDs.",
+    "caveats": "The Sanger DepMap data policy requires prior consent for commercial use. The Cell Model Passports page explicitly links this policy for GDSC1 and GDSC2 raw and fitted downloads. The Sanger default at https://www.sanger.ac.uk/terms-of-use/ also states CC BY-NC-ND 4.0 unless otherwise specified. Check for release-specific exceptions before use. Deduplicate against DepMap, PRISM and GSE73160 using model and donor identifiers across releases.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -17591,7 +17768,7 @@
       3
     ],
     "ingest_endpoint": "https://cellmodelpassports.sanger.ac.uk/downloads",
-    "commercial_use": null
+    "commercial_use": false
   },
   {
     "id": "gse120272-mct-c2-rnaseq",
