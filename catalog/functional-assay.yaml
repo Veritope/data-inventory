@@ -1511,36 +1511,30 @@
 
     '
 - id: gse73160-polley-nci-sclc
-  name: GSE73160 — NCI Small Cell Lung Cancer 526-Drug Screen & Exon Expression Panel (Polley et al. 2016 / NCI-DTP)
+  name: GSE73160, NCI SCLC exon expression and 526-drug screen (Polley et al.)
   category: functional-assay
   species:
   - human
-  description: 'Bulk-downloadable pharmacogenomic matrix from the NCI Developmental Therapeutics Program
-    screening 526 FDA-approved oncology drugs and investigational agents across 68 human small cell lung
-    cancer cell lines (plus 8 non-SCLC/fibroblast/adrenal control lines) paired with Affymetrix Human
-    Exon 1.0 ST transcript expression, miRNA, and 850K methylation profiles (Polley et al., JNCI 2016;
-    Krushkal et al., Clin Epigenetics 2020). Enables direct agent-automated testing of SLFN11-dependent
-    versus SLFN11-independent drug potency across TOP1i, microtubule, BCL2, WEE1, ATR, proteasome, HDAC,
-    and alkylator classes.
-
-    '
-  scale: 68 pure human SCLC lines (+ 8 control lines) x 526 compounds; 18,690 transcript clusters (~29.6 MB total bulk files)
-  size_bytes: 29654877
+  description: GEO provides Affymetrix Human Exon 1.0 ST profiles and a separate response matrix of median log10
+    IC50 by cell line and NCI compound identifier. The SCLC reference collection includes comparator lines and related
+    derivatives. Other molecular layers are distributed separately.
+  scale: 76 GEO RNA samples. Metadata labels 64 SCLC, 3 Made resistant and 9 other samples. The drug supplement
+    has 70 model rows and 526 agent columns.
   modalities:
   - drug-sensitivity
   - microarray
-  - methylation
   formats:
   - csv
   - gz
-  - zip
+  - txt
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73160
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE73nnn/GSE73160/suppl/GSE73160_NCI-SCLC_median-log10-IC50.csv.gz
   license: unknown
   license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
   access: open
   provenance:
-    maintainer: National Cancer Institute (NCI/NIH; Polley / Teicher / Reinhold / Krushkal); hosted on NCBI GEO & sclccelllines.cancer.gov
+    maintainer: National Cancer Institute (NCI/NIH; Polley / Teicher / Reinhold / Krushkal); hosted on NCBI GEO
+      & sclccelllines.cancer.gov
     key_refs:
     - 10.1093/jnci/djw122
     - PMID:27247353
@@ -1548,29 +1542,19 @@
     - PMID:32586373
   accessions:
   - GSE73160
-  last_updated: '2021-12-22'
+  last_updated: '2020-07-07'
   relevance:
     programs:
     - design
     - presentation
-    why: 'Directly agent-automatable pharmacogenomics counterpart to sclc-cellminercdb-nci for EP-001-HUMAN-SCLC:
-      quantifies SLFN11-stratified resistance to TOP1i (topotecan, SN-38, irinotecan) vs retained sub-micromolar
-      potency of orthogonal non-TOP1i classes (microtubule/vinca/taxane, proteasome, HDAC, BCL2, WEE1) in
-      SLFN11-silenced human SCLC.
-
-      '
-  agent_access: 'Direct unauthenticated HTTPS/FTP downloads of GSE73160_NCI-SCLC_median-log10-IC50.csv.gz
-    (138 KB) on NCBI GEO plus compound/cell-line metadata (sclc.data.22DEC2021.zip, 8.2 MB) and annotated
-    exon expression (AromaTrExAnnotate_March24_2015.FIXED_LINE_NAMES.csv, 26 MB) on sclccelllines.cancer.gov.
-
-    '
-  caveats: 'No explicit dataset-level SPDX license on NCBI GEO (marked unknown; verify before commercial
-    redistribution). IMPORTANT HYGIENE: the full panel contains 8 non-SCLC control lines (3 normal lung
-    fibroblast, 2 NSCLC, 1 mesothelioma, 1 fibroblast, 1 normal adrenal) — always filter strictly to
-    panel == "Small Cell Lung Cancer" (n=68). Cell lines overlap with sclc-cellminercdb-nci; deduplicate
-    when counting independent lines.
-
-    '
+    why: G31 and EP-001-HUMAN-SCLC. Direct measurements of drug sensitivity across human SCLC models in a separate
+      NCI assay with expression-based covariates.
+  agent_access: GEO verified 2026-12-28. Direct 138,027-byte gzip drug CSV, SHA-256 d2b4376d417959f3a68caec83c05beba31a9bf53de3c49d161ea50c106e77301.
+    Use the separate GEO series matrix for expression. Retain NSC identifiers and map models by name.
+  caveats: No dataset-specific SPDX license located. Check terms before reuse. GEO labels alone are insufficient
+    for SCLC filtering. Cellosaurus 57 lists NCI-H660 as prostate, NCI-H720 as lung carcinoid, NCI-H249 as an NCI-H69
+    derivative and NCI-H1876 and NCI-H1882 as same donor. Check cross-panel overlap with sclc-cellminercdb-nci and
+    coverage by endpoint. IC50 values can be censored at assay limits.
 
 - id: depmap-prism-repurposing
   name: Broad Institute PRISM Cancer Cell-Line Drug Viability Screen
@@ -6213,3 +6197,143 @@
     file sizes and MD5 individually.
   caveats: These are liver cell models. A gene count does not establish a genomic deletion or transcript
     excision. Dataset reuse terms unverified.
+
+- id: ctrp-v21-orcestra-auc
+  name: Cancer Therapeutics Response Portal v2.1, ORCESTRA release with original AUC table
+  category: functional-assay
+  species:
+  - human
+  description: Human cancer cell-line pharmacology. The v2.1 table links experiment, master compound and cell-line
+    identifiers to reported area under the concentration-response curve. Use sample.tsv and treatment.tsv in the
+    same record. Curve data, recomputed profiles, QC and a PharmacoSet object are included.
+  scale: 326,148 AUC rows from 854 experiment IDs, 835 cell-line IDs and 481 compounds. There are 319,395 distinct
+    cell-line and compound combinations.
+  modalities:
+  - drug-response
+  - dose-response
+  - cell-line
+  formats:
+  - tsv
+  - rds
+  - html
+  landing_url: https://zenodo.org/records/21794049
+  api: https://zenodo.org/api/records/21794049
+  last_updated: '2026-07-31'
+  accessions:
+  - 10.5281/zenodo.21794049
+  download_url: https://zenodo.org/api/records/21794049/files/v2.1_auc_sensitivities.tsv/content
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  agent_access: Verified 2026-12-28. Direct public TSV 10,443,816 bytes. SHA-256 0ba514c0c0d2d95b90306ebed5c4df4526a27ed048f54bfe4c5940088e33eb33.
+  provenance:
+    maintainer: Haibe-Kains, Tran, Kadambat Nair et al. / Zenodo, based on Broad Institute CTRP
+    key_refs:
+    - 10.5281/zenodo.21794049
+    - 10.1158/2159-8290.CD-15-0235
+    - PMID:26482930
+    - 10.5281/zenodo.21721747
+    - 10.5281/zenodo.4429239
+    - 10.6084/m9.figshare.14061815.v1
+  relevance:
+    programs:
+    - design
+    why: G31. Independent assay format for testing drug-response associations and their dependence on tissue, model
+      identity and broad sensitivity. Contains lung and colorectal models.
+  caveats: Repeated experiments and common lines across PRISM, CCLE, GDSC and NCI panels preclude treating rows
+    or portals as independent donors. Keep original and recomputed metrics separate. Earlier Zenodo 21721747 uses
+    the same AUC checksum. Zenodo 4429239 and Figshare 14061815.v1 are related PSet distributions. Check terms by
+    release.
+- id: prism-24q2-assay-confounder-catalog
+  name: PRISM Repurposing 24Q2 doubling-time and assay-confounder catalog
+  category: functional-assay
+  species:
+  - human
+  description: Associations of drug-screen readings with cell-line growth and assay format, including a comparison
+    with CTRP v2.
+  scale: Depositor reports 486 confounded compounds, 245 compared with CTRP and 177 biomarker hits audited.
+  modalities:
+  - technical-confounding
+  - drug-response
+  - cell-line
+  landing_url: https://zenodo.org/records/25495340
+  api: https://zenodo.org/api/records/25495340
+  last_updated: '2026-12-21'
+  accessions:
+  - 10.5281/zenodo.25495340
+  license: All rights reserved by O-mega Enterprise, Inc. (Cybergenic) for the restricted files
+  license_url: https://cybergenic.im/licensing
+  access: controlled-access
+  agent_access: Public metadata verified 2026-12-28. Zenodo restricts the files. No public bulk retrieval.
+  provenance:
+    maintainer: Cybergenic Research / Zenodo
+    key_refs:
+    - 10.5281/zenodo.25495340
+  relevance:
+    programs:
+    - design
+    why: G31. Documents potential technical confounders to consider when assessing signals across cell-line panels.
+  caveats: Only the method-level record is public. No restricted files were accessed. The underlying DepMap release
+    and any comparison screens have separate reuse terms. This is a reanalysis and adds no independent cohort.
+- id: depmap-26q3-growth-confounder-audit
+  name: Culture medium and growth architecture audit of DepMap Public 26Q3
+  category: functional-assay
+  species:
+  - human
+  description: Assessment of links between cancer cell-line dependency and drug screens, culture medium, serum and
+    architecture.
+  scale: DepMap 26Q3 derived analysis. No independently verifiable row count in the restricted tables.
+  modalities:
+  - technical-confounding
+  - gene-dependency
+  - cell-line
+  landing_url: https://zenodo.org/records/25492334
+  api: https://zenodo.org/api/records/25492334
+  last_updated: '2026-12-21'
+  accessions:
+  - 10.5281/zenodo.25492334
+  license: All rights reserved by O-mega Enterprise, Inc. (Cybergenic) for the restricted files
+  license_url: https://cybergenic.im/licensing
+  access: controlled-access
+  agent_access: Public metadata verified 2026-12-28. Zenodo restricts the files. No public bulk retrieval.
+  provenance:
+    maintainer: Cybergenic Research / Zenodo
+    key_refs:
+    - 10.5281/zenodo.25492334
+  relevance:
+    programs:
+    - design
+    why: G31. Documents potential technical confounders to consider when assessing signals across cell-line panels.
+  caveats: Only the method-level record is public. No restricted files were accessed. The underlying DepMap release
+    and any comparison screens have separate reuse terms. This is a reanalysis and adds no independent cohort.
+- id: depmap-26q3-library-confounder-audit
+  name: Library and Chronos confounder audit of DepMap Public 26Q3
+  category: functional-assay
+  species:
+  - human
+  description: Audit of CRISPR guide-library and model-run effects on reported dependencies and synthetic lethality.
+    Includes a comparison with DEMETER2 RNA interference.
+  scale: DepMap 26Q3 derived analysis. No independently verifiable row count in the restricted tables.
+  modalities:
+  - technical-confounding
+  - gene-dependency
+  - cell-line
+  landing_url: https://zenodo.org/records/25493641
+  api: https://zenodo.org/api/records/25493641
+  last_updated: '2026-12-21'
+  accessions:
+  - 10.5281/zenodo.25493641
+  license: All rights reserved by O-mega Enterprise, Inc. (Cybergenic) for the restricted files
+  license_url: https://cybergenic.im/licensing
+  access: controlled-access
+  agent_access: Public metadata verified 2026-12-28. Zenodo restricts the files. No public bulk retrieval.
+  provenance:
+    maintainer: Cybergenic Research / Zenodo
+    key_refs:
+    - 10.5281/zenodo.25493641
+  relevance:
+    programs:
+    - design
+    why: G31. Documents potential technical confounders to consider when assessing signals across cell-line panels.
+  caveats: Only the method-level record is public. No restricted files were accessed. The underlying DepMap release
+    and any comparison screens have separate reuse terms. This is a reanalysis and adds no independent cohort.
