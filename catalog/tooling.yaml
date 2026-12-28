@@ -2446,10 +2446,11 @@
     why: EP-003-HUMAN-MSS-CRC / G31. A prior-art and sensitivity comparator for the influence of tissue location
       on molecular readouts.
   agent_access: Zenodo record metadata, version, license and file listing verified through the record API.
-    Use its current file links. No file content verified.
+    Use its current file links. Verified the public README and code archive against its stated SHA-256 checksum.
   caveats: Original study rights remain with third parties. Technical comparisons include GSE217414 and GSE206552.
     This reproducibility release adds no independent patients.
   license_url: https://creativecommons.org/licenses/by/4.0/
+
 - id: zenodo-zheng-crc-spatial-domains
   name: CRC Visium regional expression and spatial domain selection benchmark
   category: tooling
@@ -2484,3 +2485,81 @@
     Use its current file links. No file content verified.
   caveats: Repository reports other-open terms with multiple third-party licenses. Check each underlying data
     source. This benchmark does not constitute an independent therapy-response cohort.
+
+- id: github-lin-crlm-figures
+  name: Peritumoral niche analysis and source figure tables for FDZS cohorts
+  category: tooling
+  species:
+  - human
+  description: Lin et al. provide supplementary data for reproducing panels on patient outcomes, tissue niches,
+    immune composition and cell-type annotations. The repository describes how it constructs the reference
+    used for spatial deconvolution.
+  scale: Includes nine-core Figure S18A composition data, 81 records with nine major groups, and analysis
+    scripts.
+  modalities:
+  - source-data
+  - tissue-microarray
+  - histopathology
+  - cell-type-deconvolution
+  formats:
+  - csv
+  - r
+  - python
+  - markdown
+  landing_url: https://api.github.com/repos/LenisLin/CRLM-Supplementary
+  license: MIT
+  access: open
+  accessions:
+  - github:LenisLin/CRLM-Supplementary
+  provenance:
+    maintainer: Lin et al. / GitHub
+    key_refs:
+    - 10.1002/imt2.70203
+    - PMID:43156891
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Verifies whether a processed weight distribution agrees with public figure
+      summaries and label selection code.
+  agent_access: Repository metadata, revision and selected figure files were checked. Commit metadata https://api.github.com/repos/LenisLin/CRLM-Supplementary/commits/main.
+    The source figure and analysis files match the repository blob digests.
+  caveats: Used with the separately catalogued Zhongshan FDZS release. Reuses those cohorts. The repository
+    declares MIT licensing. Check any separate figure and patient-data terms.
+  api: https://api.github.com/repos/LenisLin/CRLM-Supplementary/git/trees/main?recursive=1
+- id: zenodo-li-crlm-finite-region-benchmark
+  name: Finite-region benchmarks for CRC liver transcriptome sampling
+  category: tooling
+  species:
+  - human
+  description: A reproducibility archive for finite-population, pathway and gene-list sampling studies in
+    metastatic CRC tissue. It supplies regional inputs, splits, reference summaries and computational checks.
+  scale: Version 1.5.1. One 79,145,802-byte ZIP listed.
+  modalities:
+  - regional-expression
+  - spatial-sampling
+  - benchmarking
+  formats:
+  - zip
+  - tsv
+  landing_url: https://zenodo.org/api/records/24562986
+  license: unknown
+  access: open
+  accessions:
+  - 10.5281/zenodo.24562986
+  - 10.5281/zenodo.24551071
+  provenance:
+    maintainer: Li and Zhang / Zenodo
+    key_refs:
+    - 10.5281/zenodo.24562986
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. A source for comparisons of regional selection and biological composition
+      in liver tissue.
+  agent_access: Public record API verified. Use the release manifest for third-party input provenance. A later
+    independent benchmark also reuses the supplied adapters.
+  caveats: Derived from GSE159216, GSE294385 and Wood GeoMx data. The record lists no uniform license for
+    the third-party inputs. These are reused studies.
+  size_bytes: 79145802

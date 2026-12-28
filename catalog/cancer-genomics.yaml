@@ -37380,3 +37380,167 @@
     matched assays or independent individuals. The metadata do not establish MSI status, molecular quality
     or sample availability. Controlled-access results require separate authorization. Counts can change with
     GDC releases.
+
+- id: pmc-reveal-crc-liver-nanostring
+  name: REVEAL pre-treatment primary CRC and treated liver metastasis tables
+  category: cancer-genomics
+  species:
+  - human
+  description: Kumbrink et al. provide normalized NanoString expression and targeted sequencing summaries
+    during first-line metastatic treatment. The tables include primary, normal-adjacent and hepatic samples,
+    with serial plasma summaries.
+  scale: 64 enrolled. Supplementary expression table with 77 columns, 443 gene rows and 12 exact paired primary-to-liver
+    tumor labels.
+  modalities:
+  - gene-expression
+  - nanostring
+  - paired-tissue
+  - targeted-sequencing
+  - ctdna
+  - chemotherapy
+  formats:
+  - zip
+  - xlsx
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9367450.1/PMC9367450.1.xml
+  license: unknown
+  access: open
+  accessions:
+  - PMC9367450
+  provenance:
+    maintainer: Kumbrink et al. / NLM PubMed Central
+    key_refs:
+    - 10.3390/cancers14153631
+    - PMID:35892888
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Distinguishes an organ-change comparison from same-site sampling during
+      treatment. Includes a targeted assay suitable for coverage checks.
+  agent_access: NLM XML and attached ZIP verified. Table S3 is the normalized log2 matrix. Table S4 contains
+    mutation calls and counts, with no quantitative APC or TP53 allele fractions.
+  caveats: The normalized expression supplement retains a smaller set than the nominal 770-gene assay. Overall
+    counts differ across study stages. Site and treatment differ together. The article is CC BY 4.0. Verify
+    separate data terms.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9367450.1/cancers-14-03631-s001.zip
+  size_bytes: 2805370
+- id: pmc-aitkulova-longitudinal-kras-crc
+  name: Serial plasma KRAS and radiological measurements in heavily pretreated CRC
+  category: cancer-genomics
+  species:
+  - human
+  description: Aitkulova et al. report a small clinical series with serial measured KRAS ctDNA and lesion
+    response. The accompanying tables cover longitudinal imaging, baseline somatic mutations and serial plasma
+    measurements.
+  scale: Five people in a phase I/II study.
+  modalities:
+  - ctdna
+  - digital-pcr
+  - imaging-response
+  - longitudinal-clinical-data
+  formats:
+  - zip
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13801593.1/PMC13801593.1.xml
+  license: unknown
+  access: open
+  accessions:
+  - PMC13801593
+  - NCT05721872
+  provenance:
+    maintainer: Aitkulova et al. / NLM PubMed Central
+    key_refs:
+    - 10.3390/curroncol33110708
+    - PMID:43082471
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. A small external comparator for molecular and radiological changes that
+      may occur at different times.
+  agent_access: NLM XML and ZIP container verified. The ZIP lists a single PDF containing the supplement.
+    Study identifiers and timing are described in the paper.
+  caveats: Very small descriptive cohort receiving an experimental combination. No inference of therapeutic
+    efficacy or irinotecan-specific effects. Avoid reporting individual trajectories. The article is CC BY
+    4.0. Verify separate data terms.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13801593.1/curroncol-33-00708-s001.zip
+  size_bytes: 100716
+- id: pmc-siena-crc-panitumumab-irinotecan-ras
+  name: Panitumumab and irinotecan study of paired tissue and plasma RAS status
+  category: cancer-genomics
+  species:
+  - human
+  description: Siena et al. report serial molecular testing during EGFR-targeted treatment combined with irinotecan.
+    Table S4 compares baseline and follow-up categorical RAS calls in plasma and tissue by BEAMing and sequencing.
+  scale: 39 records in the plasma table. The authors report a subgroup of 14 with paired tissue and plasma
+    wild type at baseline.
+  modalities:
+  - anti-egfr
+  - irinotecan
+  - ctdna
+  - tumor-genotyping
+  - paired-tissue
+  formats:
+  - xml
+  - docx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5834114.1/PMC5834114.1.xml
+  license: CC-BY-NC-4.0
+  access: open
+  accessions:
+  - PMC5834114
+  - NCT00891930
+  provenance:
+    maintainer: Siena et al. / NLM PubMed Central
+    key_refs:
+    - 10.1093/annonc/mdx504
+    - PMID:28945848
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Supports comparison of molecular emergence conditional on assay and matched
+      baseline eligibility.
+  agent_access: NLM XML and supplementary Table S4 verified. Check the supplemental legend for missing, unassayed
+    and mutant categories. Published paired rates are available in the article.
+  caveats: Article licensed CC BY-NC 4.0. Noncommercial restriction applies. Confirm independent supplementary
+    rights. Categorical calls do not measure quantitative allele emergence. The regimen cannot isolate a single-drug
+    mechanism.
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5834114.1/table_s4_mdx504.docx
+  size_bytes: 59232
+- id: pmc-silvestris-folfiri-crc-paired-ihc
+  name: FOLFIRI clinical and synchronous metastasis immunohistochemistry summaries
+  category: cancer-genomics
+  species:
+  - human
+  description: Silvestris et al. report immunohistochemical scoring of CES2, ABCG2, thymidylate synthase and
+    topoisomerase I. The article compares primary tumors, synchronous liver lesions and metastatic lymph nodes.
+  scale: 58 first-line FOLFIRI recipients. Includes 19 matched liver comparisons and 17 lymph node specimens.
+  modalities:
+  - immunohistochemistry
+  - irinotecan
+  - treatment-response
+  - prognostic-biomarkers
+  formats:
+  - xml
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4200864.1/PMC4200864.1.xml
+  license: CC-BY-3.0
+  access: open
+  accessions:
+  - PMC4200864
+  provenance:
+    maintainer: Silvestris et al. / NLM PubMed Central
+    key_refs:
+    - 10.3390/ijms150915767
+    - PMID:25198900
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. A historical control for differences in irinotecan-related protein abundance
+      across anatomic sites.
+  agent_access: Use the verified NLM article XML, in particular the cohort tables and paired-site descriptions.
+  caveats: Published summary data only. Synchronous metastases do not establish post-treatment acquisition.
+    Individual microsatellite status and patient-level joins were not verified.
+  license_url: https://creativecommons.org/licenses/by/3.0/

@@ -6686,6 +6686,9 @@
     labels describe segmented image regions. MSS applies to the clinical study. These are cross-sectional
     specimens. The clinical supplement already indexed under PMC13673828 describes this same cohort. Check
     microsatellite status and original reuse terms. Independent redistribution rights were not established.
+    Full RDS inspection confirmed a 1,930,656 by 6,175 sparse matrix with a NULL row name vector. No author
+    cell-type or location labels are present. A row-order join to the molecule files is unverified.
+
 - id: geo-gse217414-crlm-visium
   name: Visium profiles of pretreated colorectal liver metastases (GSE217414)
   category: single-cell
@@ -7122,8 +7125,11 @@
     https://pmc-oa-opendata.s3.amazonaws.com/PMC13392873.1/mmc7.csv https://pmc-oa-opendata.s3.amazonaws.com/PMC13392873.1/mmc9.csv
   caveats: Same donors as Zenodo 14794206. External arrays and expression filters can overlap other cohorts.
     The normal epithelial comparison in S6 includes a substitution across participants. Article CC BY 4.0.
-    Verify any separate table terms and MSI status.
+    Verify any separate table terms and MSI status. All 334 external microarray sample prefixes in Table S8
+    match GEO accessions. GSE159216 and GSE96528 each contribute 150, and GSE79959 contributes 34. Do not
+    count them twice.
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13392873.1/mmc4.csv
+
 - id: mendeley-ogden-crlm-multiome-corrected
   name: Ogden processed human liver metastasis nuclear expression
   category: single-cell
@@ -7857,3 +7863,162 @@
     for quantitative measurements where the matrix holds only metadata.
   caveats: Regions and spots share participants. Histologic assignments and assay depth can vary by section.
     Dataset reuse terms unverified.
+
+- id: zenodo-fdzs-crlm-multiome
+  name: Zhongshan Hospital colorectal liver metastasis tissue cohorts FDZS-1 to FDZS-4
+  category: single-cell
+  species:
+  - human
+  description: Lin et al. released processed imaging mass cytometry, single-cell RNA, Stereo-seq Bin100 counts
+    and RCTD weights alongside adjuvant recurrence and peritumoral histology summaries. The data dictionary
+    identifies separate cohort-specific research keys.
+  scale: 21 files. 2,018,260 imaging cells, 35,900 single-cell transcriptomes across six participants and
+    17,902 spatial bins across nine other participants.
+  modalities:
+  - spatial-transcriptomics
+  - scrna-seq
+  - imaging-mass-cytometry
+  - tissue-microarray
+  - adjuvant-therapy
+  - recurrence
+  formats:
+  - h5ad
+  - rds
+  - tsv
+  - gzip
+  - json
+  - xlsx
+  landing_url: https://zenodo.org/api/records/22300873
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - 10.5281/zenodo.22300873
+  - 10.5281/zenodo.17638057
+  provenance:
+    maintainer: Zhongshan Hospital / Zenodo
+    key_refs:
+    - 10.5281/zenodo.22300873
+    - 10.1002/imt2.70203
+    - PMID:43156891
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Tests regional composition, tumor-state controls and transfer between
+      single-cell labels and a different spatial platform.
+  agent_access: Zenodo record and release dictionary verified at https://zenodo.org/api/records/22300873/files/data_dictionary.md/content.
+    Spatial H5AD verified at https://zenodo.org/api/records/22300873/files/FDZS4_ST_processed.h5ad/content.
+    The single-cell H5AD was verified by full-file SHA-256 in RAM. Use raw.X for count data. Recheck references
+    under the study terms.
+  caveats: The three assays come from different cohorts. The spatial H5AD contains the RCTD intersection only.
+    Confirm subtype support and the reference filtering version before treating weights as purity. Patients
+    are the units of inference. No evidence of longitudinal progression pairs.
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- id: figshare-eapen-crlm-sequential-imaging
+  name: Sequential spatial RNA and imaging mass cytometry workflow in fixed CRC liver metastasis
+  category: single-cell
+  species:
+  - human
+  description: The release lists five imaging mass cytometry acquisitions from tumor and adjacent liver tissue.
+    The associated workflow combines Xenium imaging with 43-marker mass cytometry.
+  scale: Five MCD files. Includes an imaging-alone and a post-Xenium acquisition from the same tumor.
+  modalities:
+  - imaging-mass-cytometry
+  - spatial-proteomics
+  - tissue-imaging
+  formats:
+  - mcd
+  landing_url: https://api.figshare.com/v2/articles/32671185
+  license: unknown
+  access: open
+  accessions:
+  - 10.6084/m9.figshare.32671185.v1
+  provenance:
+    maintainer: Merrin Mary Eapen et al. / Figshare
+    key_refs:
+    - 10.6084/m9.figshare.32671185.v1
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Technical comparator for tissue-location effects and effects of sequential
+      measurement.
+  agent_access: Article API verified. It exposes file names, download URLs, byte sizes and checksums. No raw
+    imaging acquisition was downloaded.
+  caveats: Only MCD imaging files are listed. No direct Xenium count table was verified. The API returned
+    no license identifier. Multiple acquisitions need not indicate different people.
+  size_bytes: 12189644112
+- id: pmc-escriva-crlm-growth-iss
+  name: CRC liver metastasis histologic growth patterns and in situ sequencing panels
+  category: single-cell
+  species:
+  - human
+  description: Escriva Conde et al. studied growth patterns at the tumor–liver interface. The article provides
+    a region-to-specimen supplement, two targeted gene panels and a linked public tissue viewer.
+  scale: 19 participants. Panel 1 retained 25 regions from 19 people and panel 2 retained 22 regions from
+    17 people.
+  modalities:
+  - spatial-transcriptomics
+  - histopathology
+  - in-situ-sequencing
+  formats:
+  - xml
+  - pdf
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13675213.1/PMC13675213.1.xml
+  license: unknown
+  access: open
+  accessions:
+  - PMC13675213
+  provenance:
+    maintainer: Escriva Conde et al. / NLM PubMed Central
+    key_refs:
+    - 10.1038/s41416-026-03567-y
+    - PMID:42521772
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Checks whether an independent tissue platform covers a proposed CRC liver
+      marker panel.
+  agent_access: Verified the first-column symbol lists and supplementary PDF at https://pmc-oa-opendata.s3.amazonaws.com/PMC13675213.1/41416_2026_3567_MOESM1_ESM.pdf.
+    Viewer page https://crclm2.serve.scilifelab.se/iss_panel_2.tmap. Study code index https://api.github.com/repos/axanderssonumu/iss_crclm/git/trees/main?recursive=1.
+  caveats: A targeted assay. Coverage differs by panel and sections from one metastasis overlap. The viewer
+    URL returned HTML. A direct H5AD download was not verified. The article is CC BY 4.0. Check any panel-specific
+    terms.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13675213.1/41416_2026_3567_MOESM2_ESM.xlsx
+  size_bytes: 44326
+- id: prjca026987-crlm-single-cell-metadata
+  name: Human colorectal liver metastasis single-cell BioProject PRJCA026987
+  category: single-cell
+  species:
+  - human
+  description: Public BioProject metadata for a study of fibroblasts and lymphoid structures in colorectal
+    liver metastasis. The listed BioSamples cover metastatic lesions and liver tissue.
+  scale: Ten human BioSample listings visible in BioProject.
+  modalities:
+  - single-cell-rna-seq
+  - liver-metastasis
+  - cohort-metadata
+  formats:
+  - metadata
+  landing_url: https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA026987
+  license: unknown
+  access: open
+  accessions:
+  - PRJCA026987
+  provenance:
+    maintainer: CNCB National Genomics Data Center
+    key_refs:
+    - 10.1158/2159-8290.CD-25-0820
+    - PMID:42154581
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Identifies a separately reported clinical single-cell cohort for source
+      and overlap checks.
+  agent_access: Verified public BioProject and visible sample metadata. This entry covers the public project
+    metadata only.
+  caveats: The paper cited here reused these data. No unrestricted human sequencing access verified. Check
+    original publication and controls before requesting molecular data.
