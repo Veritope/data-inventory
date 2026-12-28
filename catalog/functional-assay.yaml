@@ -2012,9 +2012,10 @@
   species:
   - human
   description: Patient-derived atrial fibroblasts were profiled at baseline and four times after TGF-beta
-    stimulation. The public release includes paired coding-region count matrices and underlying RNA and
-    ribosome profiling runs.
-  scale: 4 donor cultures, 5 times, 2 assays, 40 single-end runs
+    stimulation. The public release includes paired coding-region count matrices and underlying RNA
+    and ribosome profiling runs.
+  scale: 4 donor cultures at 5 time points. 20 single-end ribosome profiling runs with 1,287,879,568
+    reads and 20 paired-end RNA runs with 1,495,764,224 spots.
   modalities:
   - ribosome-profiling
   - bulk-rna-seq
@@ -2025,7 +2026,7 @@
   - fastq
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123018
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE123nnn/GSE123018/suppl/GSE123018_Riboseq_all.counts.txt.gz
-  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123018&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA507253&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,library_layout,read_count,base_count,library_strategy,library_selection,sample_title,experiment_title,fastq_bytes,sra_bytes,sra_md5&format=tsv
   license: unknown
   access: open
   accessions:
@@ -2041,13 +2042,15 @@
     - presentation
     why: G28 vascular and stromal counterevidence for EP-003. Raw footprint positions can distinguish
       a candidate upstream frame from expression of its parent gene.
-  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Join by GSM using family SOFT
-    and ENA PRJNA507253. Sample characteristics identify Ribo-seq versus RNA-seq. ENA lists both as RNA-Seq.
-    Direct download is the Ribo-seq count table. The RNA table is in the series directory.
-  caveats: The count matrices summarize coding regions. Recover positions and calibrate read length and
-    frame before testing short ORFs. Time points from a culture are correlated. GSE131112 is the parent
-    series. Cultured cells and a perturbation are not intact healthy organs. Dataset redistribution and
-    commercial terms are unverified.
+  agent_access: Verified all 40 run layouts against GEO family SOFT and ENA on 2026-12-28. Match GSM
+    in experiment_title and the GEO assay label. ENA calls both assays RNA-Seq. Pair by culture and
+    time point. Add fastq_ftp and fastq_md5 to the ENA fields for compressed FASTQ files. The ENA sra_md5
+    field is empty here. NCBI SRA Data Locator provides a separate MD5 for each SRA archive. Direct
+    download is the ribosome count matrix. The paired RNA matrix is in the same GEO directory.
+  caveats: The count matrices summarize coding regions. Recover positions and calibrate read length
+    and frame before testing short ORFs. Time points from a culture are correlated. GSE131112 is the
+    parent series. Cultured cells and a perturbation are not intact healthy organs. Dataset redistribution
+    and commercial terms are unverified.
 - id: cardiac-ventricle-dcm-riboseq-gse131111
   name: Left ventricle ribosome profiles in end-stage dilated cardiomyopathy (GSE131111)
   category: functional-assay
