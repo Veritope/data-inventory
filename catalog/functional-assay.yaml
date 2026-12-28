@@ -13585,3 +13585,80 @@
   caveats: The linked table gives molecular classes and distances. It lacks model-level drug AUC measurements.
     The expression matrix is available separately in GSE292601. License applies to these article materials
     subject to individual credit lines.
+- id: human-pancreatic-progenitor-translation-gse144682
+  name: Human pancreatic progenitor transcript and ORF measurements (GSE144682)
+  category: functional-assay
+  species:
+  - human
+  description: Human pluripotent stem cell differentiation study with pancreatic progenitor stage PP2 ribosome
+    profiles and RNA sequencing. The open Fig. 2 workbook reports individual ORFs, genomic positions, peptide
+    predictions, P-sites, fraction in frame and replicate support.
+  scale: Six independent H1 cell differentiations at PP2. Sheet S2C lists 22,842 data rows, with coding and alternate
+    ORFs reported per transcript.
+  modalities:
+  - ribo-seq
+  - rna-seq
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7423336/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7423336.1/elife-58659-fig2-data1.xlsx
+  license: CC BY
+  access: open
+  accessions:
+  - GSE144682
+  - PMC7423336
+  provenance:
+    maintainer: NCBI PMC
+    key_refs:
+    - 10.7554/eLife.58659
+    - PMID:32744504
+    - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144682
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Developmental translation comparator for candidate cancer ORFs. Exact uORF calls can reveal constitutive
+      or developmental translation in the absence of a tumor genotype.
+  agent_access: Use Fig. 2 source data 1, sheet S2C, columns O through Y for hg38 coordinates, RiboTaper evidence,
+    peptide sequences and number of differentiations with the same ORF. Table S2E contains gene-level summaries.
+    Preserve the raw percentage format and convert decimal fractions and percent strings consistently before comparison.
+  caveats: Replicate differentiations use one H1 line. Developing cells do not establish adult organ expression
+    or HLA elution. CC BY refers to the published eLife source workbook.
+- id: depmap-24q4-avana-guide-coverage
+  name: DepMap 24Q4 public Avana screen guide mapping and Chronos inclusion flags
+  category: functional-assay
+  species:
+  - human
+  description: Reference mapping and computational inclusion flags for the Avana gene-dependency screen. Coordinates
+    and per-target assignments support measurement audits in cancer models bearing focal exon deletions.
+  scale: 170,429 map rows, including 69,863 marked UsedByChronos in the 24Q4 snapshot
+  modalities:
+  - crispr-screen
+  - genomic-annotation
+  formats:
+  - csv
+  landing_url: https://plus.figshare.com/articles/dataset/DepMap_24Q4_Public/27993248
+  download_url: https://ndownloader.figshare.com/files/51063575
+  api: https://api.figshare.com/v2/articles/27993248
+  accessions:
+  - figshare-file:51063575
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    verified_on: '2026-12-28'
+    maintainer: Broad Institute DepMap via Figshare+
+    key_refs:
+    - 10.25452/figshare.plus.27993248.v1
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Companion assay map for interpreting published gene-dependency estimates in human tumor models. A focal
+      deletion can confound comparisons with a reference gene model.
+  agent_access: Use the named 24Q4 AvanaGuideMap.csv file. Verify MD5 380bb5e44d36e16bbc66123e3560e302. Preserve
+    the original UsedByChronos, nAlignments and DropReason fields. Restrict comparisons to the compatible screen
+    and genome assembly.
+  caveats: Companion file of depmap-ccle, not a new cohort. Inclusion flags are library-level metadata. They do
+    not identify which model used the library or establish per-site efficacy, genotype or peptide expression.
