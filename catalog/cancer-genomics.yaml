@@ -71583,6 +71583,7 @@
   - ecDNA
   - crispri
   formats:
+  - xlsx
   - fastq
   - gzip
   - sra
@@ -71610,7 +71611,11 @@
   agent_access: Verified 2026-12-28. Filter collections/g28/ecdna-runs.tsv by project. Use ecdna-sources.tsv
     for both NCBI XML batches, check against ENA with verify_ecdna_runs.py and retain length_group across
     projects. The listed NCBI download URL is the first XML batch. For SRR35919085 the normalized SRA
-    and ENA FASTQ counts differ. Both sets are retained. Match denominators to the chosen file.
+    and ENA FASTQ counts differ. Both sets are retained. Match denominators to the chosen file. For
+    the associated publication see collections/g28/ecmodel-publications.tsv and ecmodel-worksheets.tsv,
+    PMC13402033. Table S1 contains TCGA and CCLE RNA breakpoints and amplicon labels. It includes many
+    models outside this BioProject. Do not equate a published gene copy field with the copy estimate
+    at a breakpoint. Check the workbook map with verify_ecmodel.py.
   caveats: Flex data are probe based. Direct RNA can lose 5-prime sequence. Treat SRR28996237 and SRR35919084
     as one evidence source. The full read length distributions and 32 of 32 sampled quality vectors agree.
     See verify_ecdna_overlap.py. Other groups do not imply biological independence. Verify commercial
@@ -92875,3 +92880,45 @@
   caveats: The segment mean is a relative signal. It does not determine the parent of origin, absolute dosage
     or deletion status. Shares TCGA material with related releases. Apply quality and redaction checks before
     use. Avoid redistributing participant-level records.
+- id: ec3d-hic-h2170-gbm39-prjna1259562
+  name: Hi-C for ec3D in H2170, GBM39 and GBM39HSR (PRJNA1259562)
+  category: cancer-genomics
+  species:
+  - human
+  description: One H2170 Hi-C library and three each in the GBM39 and GBM39HSR models. The paper also
+    gives ordered amplicon segments and separate structural comparisons for duplicated regions.
+  scale: 7 runs, 3 BioSamples, 1,251,034,136 paired spots, 14 FASTQ links
+  modalities:
+  - hi-c
+  - ecDNA
+  - chromatin-conformation
+  formats:
+  - fastq
+  - gzip
+  - tsv
+  - xml
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1259562
+  download_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=38513875,38513874,38513873,38513872,38513871,38513870,38513869&retmode=xml
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1259562&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,instrument_model,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - PRJNA1259562
+  - SRP583433
+  provenance:
+    maintainer: NCBI BioProject and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:41422275
+    - 10.1038/s41467-025-67614-7
+  relevance:
+    programs:
+    - presentation
+    why: G28 can compare candidate DNA paths for expressed junctions with published amplicon order and
+      chromatin contacts.
+  agent_access: Use collections/g28/ecmodel-runs.tsv and ecmodel-fastq.tsv to map run, experiment, BioSample
+    and mate. Check local joins with verify_ecmodel.py. See ecmodel-publications.tsv for PMC12830899.
+    MOESM6 and MOESM7 contain Supplementary Data 4 and 5.
+  caveats: Hi-C contacts can span separate molecules. The nine models in the paper exceed the three in
+    this run set. Keep repeated segments, coordinate conventions and reconstruction uncertainty explicit.
+    Dataset redistribution and commercial use terms are unverified.

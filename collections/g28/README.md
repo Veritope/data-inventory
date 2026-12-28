@@ -405,3 +405,24 @@ Each of the four checks answers a separate question. A missing index can require
 H2170 (ACH-000481) illustrates the distinction. PR-oxG0N4 RNA uses hg19 with no index listed. PR-R8t2N2 WGS has an hg38 index and is the 24Q2 DNA default. PR-k2Nrz8 WES has an hg38 index and is a different profile. All three use the same condition ID. The exact CCLE name joins to TenPx12 channel 128c in [the TMT map](ccle-channels.tsv). There are exact TMT labels for 372 models. This name join requires a unique nonempty CCLEName in Model.csv. Retain repeated channels as related observations. A channel label does not establish protein detection.
 
 Run `python3 -B collections/g28/verify_aws_pairs.py` from the repository root. Add `--live` to recheck the metadata against the 28 December 2026 AWS inventory snapshot and two 24Q2 source tables by SHA256. A changed upstream file prompts a review. The verifier downloads metadata only. Missing index values describe this snapshot. Alignment availability, reference checksums, usage rights and individual read quality require separate checks.
+
+### DNA contacts, multiome pairs and clonal copy number
+
+Start with [ecmodel-runs.tsv](ecmodel-runs.tsv) for 25 paired runs. [The FASTQ map](ecmodel-fastq.tsv) lists both mates, ENA-reported compressed bytes and MD5. Check the digest after downloading. [The six metadata sources](ecmodel-sources.tsv) were read on 28 December 2026. Keep each study separate and join mates by run. The source labels do not establish independent donors, cells or even independent libraries across studies.
+
+| Study | Join | Interpretation |
+| --- | --- | --- |
+| PRJNA1259562 | Match each Hi-C run to the SRA experiment. | GBM39 and GBM39HSR have three runs each. H2170 has one. Contacts can cross molecules. |
+| PRJNA1472115 | Group the RNA and ATAC runs by BioSample. | For every ATAC run SRA reports an extra 24 bases per spot. Inspect that read and the barcode design before combining the two assays. H2170 lengths differ from the other three models. |
+| E-MTAB-16119 / PRJEB113036 | Match the SDRF ENA run and experiment, then retain **both** derived file columns. | Two rows per run describe the FASTQ mates. Twelve processed CSVs map to ten runs. ENA counts 76 bases per pair. Empty SRA fields mean the crosswalk uses the ENA and SDRF sources. |
+
+[ecmodel-processed.tsv](ecmodel-processed.tsv) lists the 12 copy tables and two metadata files with verified SHA256 values. Keep barcodes local to their source file. The H2170 clonal table has 5,090 rows, 5,078 different BC strings and 21 clone labels. A COLO320DM row lacks copy measurements. The Fig1_CellLines table includes five cell labels despite the single SDRF run relation. The two files linked to the COLO320HSR parent run use different cell labels. Preserve these discrepancies when aggregating.
+
+[ecmodel-publications.tsv](ecmodel-publications.tsv) lists 27 verified XLSX and ZIP supplements from four papers. [ecmodel-members.tsv](ecmodel-members.tsv) records non-directory content outside the macOS metadata tree. [ecmodel-worksheets.tsv](ecmodel-worksheets.tsv) counts serialized worksheet rows, including header and formatting rows. The checksums refer to source files. An S3 multipart ETag differs from a whole-file MD5. Consult publisher and repository terms before reuse.
+
+- In [ec3D](https://doi.org/10.1038/s41467-025-67614-7), Supplementary Data 4 and 5 describe ordered segments and duplicated regions. Preserve copies when comparing genomic intervals.
+- In [scAmp](https://doi.org/10.1038/s41467-026-76417-3), the source ZIP includes a large TSV and a workbook. Check expanded sizes before reading them.
+- [Shibata et al.](https://doi.org/10.1038/s41467-026-76566-5) describe cellular and clonal heterogeneity in copy-number distributions. The paper supplements and the processed deposit have separate inventories.
+- The [Cell study](https://doi.org/10.1016/j.cell.2025.12.009) associated with PRJNA1346268 includes a broader fusion panel in Table S1. It contains three H2170 WIPF2–CCDC26 breakpoints. A match in the paper may reuse a discovery sample. Gene copy and junction-local copy can have different definitions.
+
+Run `python3 verify_ecmodel.py` from this folder for offline consistency checks. Add `--files DIR` to recompute SHA256 for any processed files or publication supplements present under their original names. The checks do not require downloading the raw sequencing files.

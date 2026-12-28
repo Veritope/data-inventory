@@ -31929,6 +31929,61 @@
     "commercial_use": null
   },
   {
+    "id": "ec3d-hic-h2170-gbm39-prjna1259562",
+    "name": "Hi-C for ec3D in H2170, GBM39 and GBM39HSR (PRJNA1259562)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "One H2170 Hi-C library and three each in the GBM39 and GBM39HSR models. The paper also gives ordered amplicon segments and separate structural comparisons for duplicated regions.",
+    "scale": "7 runs, 3 BioSamples, 1,251,034,136 paired spots, 14 FASTQ links",
+    "modalities": [
+      "hi-c",
+      "ecDNA",
+      "chromatin-conformation"
+    ],
+    "formats": [
+      "fastq",
+      "gzip",
+      "tsv",
+      "xml",
+      "xlsx"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1259562",
+    "download_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=38513875,38513874,38513873,38513872,38513871,38513870,38513869&retmode=xml",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1259562&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,instrument_model,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PRJNA1259562",
+      "SRP583433"
+    ],
+    "provenance": {
+      "maintainer": "NCBI BioProject and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:41422275",
+        "10.1038/s41467-025-67614-7"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can compare candidate DNA paths for expressed junctions with published amplicon order and chromatin contacts."
+    },
+    "agent_access": "Use collections/g28/ecmodel-runs.tsv and ecmodel-fastq.tsv to map run, experiment, BioSample and mate. Check local joins with verify_ecmodel.py. See ecmodel-publications.tsv for PMC12830899. MOESM6 and MOESM7 contain Supplementary Data 4 and 5.",
+    "caveats": "Hi-C contacts can span separate molecules. The nine models in the paper exceed the three in this run set. Keep repeated segments, coordinate conventions and reconstruction uncertainty explicit. Dataset redistribution and commercial use terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1259562&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,instrument_model,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "ecdna-transcription-prjna1346268",
     "name": "Nanopore DNA and direct RNA, Flex and PVT1 perturbation in ecDNA models (PRJNA1346268)",
     "category": "cancer-genomics",
@@ -31946,6 +32001,7 @@
       "crispri"
     ],
     "formats": [
+      "xlsx",
       "fastq",
       "gzip",
       "sra",
@@ -31975,7 +32031,7 @@
       ],
       "why": "EP-003 G28 can test native RNA continuity, splice orientation and allele linkage in COLO320 and check promoter dependence against separately labelled controls."
     },
-    "agent_access": "Verified 2026-12-28. Filter collections/g28/ecdna-runs.tsv by project. Use ecdna-sources.tsv for both NCBI XML batches, check against ENA with verify_ecdna_runs.py and retain length_group across projects. The listed NCBI download URL is the first XML batch. For SRR35919085 the normalized SRA and ENA FASTQ counts differ. Both sets are retained. Match denominators to the chosen file.",
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/ecdna-runs.tsv by project. Use ecdna-sources.tsv for both NCBI XML batches, check against ENA with verify_ecdna_runs.py and retain length_group across projects. The listed NCBI download URL is the first XML batch. For SRR35919085 the normalized SRA and ENA FASTQ counts differ. Both sets are retained. Match denominators to the chosen file. For the associated publication see collections/g28/ecmodel-publications.tsv and ecmodel-worksheets.tsv, PMC13402033. Table S1 contains TCGA and CCLE RNA breakpoints and amplicon labels. It includes many models outside this BioProject. Do not equate a published gene copy field with the copy estimate at a breakpoint. Check the workbook map with verify_ecmodel.py.",
     "caveats": "Flex data are probe based. Direct RNA can lose 5-prime sequence. Treat SRR28996237 and SRR35919084 as one evidence source. The full read length distributions and 32 of 32 sampled quality vectors agree. See verify_ecdna_overlap.py. Other groups do not imply biological independence. Verify commercial and redistribution terms.",
     "agent_automatable": true,
     "open_access": true,
@@ -235387,6 +235443,65 @@
     "commercial_use": null
   },
   {
+    "id": "ecdna-segregation-emtab16119",
+    "name": "Single-cell DNA copy numbers during adaptation in cancer cell lines (E-MTAB-16119)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Shibata and colleagues report targeted DNA copy numbers, clone assignments and perturbation series in COLO320DM and related model experiments. The archive includes H2170, COLO320HSR and PC-3. Twelve processed CSV files provide copy estimates and assay labels.",
+    "scale": "10 paired runs, 1,506,111,816 ENA read pairs, 20 FASTQ links, 12 processed CSVs",
+    "modalities": [
+      "single-cell-dna-seq",
+      "copy-number",
+      "ecDNA",
+      "drug-response"
+    ],
+    "formats": [
+      "csv",
+      "fastq",
+      "gzip",
+      "tsv",
+      "txt",
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-16119",
+    "download_url": "https://www.ebi.ac.uk/biostudies/files/E-MTAB-16119/E-MTAB-16119.sdrf.txt",
+    "api": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-16119",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "E-MTAB-16119",
+      "PRJEB113036",
+      "ERP193462"
+    ],
+    "provenance": {
+      "maintainer": "EMBL-EBI BioStudies, ArrayExpress and ENA",
+      "key_refs": [
+        "PMID:42702596",
+        "10.1038/s41467-026-76566-5",
+        "10.6019/E-MTAB-16119"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can measure whether co-amplified loci vary together within and between clones and identify subclones with different dosage."
+    },
+    "agent_access": "Use collections/g28/ecmodel-runs.tsv and ecmodel-fastq.tsv to map run, experiment, BioSample and mate. Check local joins with verify_ecmodel.py. Join ecmodel-processed.tsv by the SDRF file relation. Check original cell and clone labels before grouping. The assay name identifies H2170 where the cell-line field is generic.",
+    "caveats": "Several processed tables have repeated barcodes or heterogeneous labels. The SDRF links one multi-line file to a single run. Gene dosage alone cannot establish a physical rearrangement or its transcription. Dataset redistribution and commercial use terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-16119",
+    "commercial_use": null
+  },
+  {
     "id": "ega-egad00001008703",
     "name": "Lung cancer pretreatment single-cell RNA study pending release at EGA",
     "category": "single-cell",
@@ -247671,6 +247786,63 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1243469&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
+    "id": "scamp-multiome-prjna1472115",
+    "name": "Single-cell RNA and chromatin accessibility for scAmp in four cell lines (PRJNA1472115)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Paired RNA and ATAC experiments share BioSample accessions in H2170, BT474, GBM39ec and GBM39HSR. Read lengths vary by model. The publication includes the scAmp estimates and assay comparisons.",
+    "scale": "8 runs, 4 BioSamples, 2,599,961,070 SRA spots, 16 FASTQ links",
+    "modalities": [
+      "single-cell-rna-seq",
+      "single-cell-atac-seq",
+      "multiome",
+      "ecDNA"
+    ],
+    "formats": [
+      "fastq",
+      "gzip",
+      "tsv",
+      "xml",
+      "xlsx",
+      "zip"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1472115",
+    "download_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=44848198,44848197,44848196,44848195,44848194,44848193,44848192,44848191&retmode=xml",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1472115&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,instrument_model,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "PRJNA1472115",
+      "SRP704672"
+    ],
+    "provenance": {
+      "maintainer": "NCBI BioProject and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:42706270",
+        "10.1038/s41467-026-76417-3"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can search for RNA junctions in cell models with amplified DNA and check their relation to chromatin measurements."
+    },
+    "agent_access": "Use collections/g28/ecmodel-runs.tsv and ecmodel-fastq.tsv to map run, experiment, BioSample and mate. Check local joins with verify_ecmodel.py. H2170 RNA is SRR38890962 with 28 and 90 bases. H2170 ATAC is SRR38890961 with SRA lengths 50, 24 and 49. Check the 24-base segment separately for each ATAC library.",
+    "caveats": "For each ATAC spot ENA reports 24 fewer bases than SRA. Confirm barcode handling before pairing assays. Shared models across deposits may also share molecules. Dataset redistribution and commercial use terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1472115&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,instrument_model,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
     "commercial_use": null
   },
   {
