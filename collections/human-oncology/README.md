@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 458 catalog records added in this review include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 460 catalog records added in this review include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -29,7 +29,7 @@ Start with the question that changes how a dataset should be used.
 
 [Anthropic's announcement](https://www.anthropic.com/conjectures) describes candidate discoveries. The [public catalog](https://conjectures.claude.com/) linked to [Genome Gazing](https://conjectures.claude.com/genome-gazing) at review time. We checked the canonical page and screened the title and description of every listed item. Numbering is sparse. The [screen](conjectures.tsv) contains 270 page IDs, including 26 selected for closer reading. Ten yielded relevant source links. Other pages remain in the screening log without an inference about their validity.
 
-The [69 links](conjecture-sources.tsv) cover 65 distinct catalog IDs. There are 55 cited identifiers, seven references to named resources and seven additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
+The [71 links](conjecture-sources.tsv) cover 67 distinct catalog IDs. There are 57 cited identifiers, seven references to named resources and seven additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
 
 | Page | Why the source is useful | Limit on inference |
 |---|---|---|

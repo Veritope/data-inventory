@@ -124,6 +124,18 @@ class HumanOncology(unittest.TestCase):
             self.assertTrue(r["url"].endswith("/" + r["object_name"]))
             self.assertGreater(int(r["bytes"]), 0)
 
+    def test_ena_manifests(self):
+        projects = set()
+        for r in rows("ena-manifests"):
+            self.assertNotIn(r["project"], projects)
+            projects.add(r["project"])
+            self.assertTrue({r["project"], r["study"]} & set(INDEX[r["catalog_id"]]["accessions"]))
+            self.assertEqual(urlsplit(r["manifest_url"]).hostname, "www.ebi.ac.uk")
+            self.assertTrue(0 < int(r["runs_with_fastq"]) <= int(r["runs"]))
+            self.assertLessEqual(int(r["runs_with_fastq"]), int(r["fastq_objects"]))
+            self.assertTrue(0 < int(r["sampled_bytes"]) < int(r["listed_bytes"]))
+        self.assertEqual(len(projects), 105)
+
     def test_clinical_counts(self):
         broad = rows("registry-coverage")
         focused = rows("trial-screen")
