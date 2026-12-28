@@ -5277,3 +5277,210 @@
     do not constitute independent observations of protein expression. CC BY 4.0 covers copyrightable database
     content. Preserve attribution and check patents and other rights separately.
   license_url: https://rest.uniprot.org/help/license
+- id: gencode-49-human-comprehensive-patches
+  name: GENCODE human v49 comprehensive annotation with patches and haplotypes
+  category: reference
+  species:
+  - human
+  description: The GENCODE v49 release for GRCh38.p14 covers primary chromosomes, alternate loci, patches
+    and scaffolds. The comprehensive chr_patch_hapl_scaff GTF preserves transcript, exon, coding and start
+    and stop annotations, including loci absent from the standard chromosome-only GTF.
+  scale: 86,369 gene and 533,740 transcript records across 528 sequence names, including 3,823,521 exons
+  modalities:
+  - gene-annotation
+  - transcript-isoforms
+  - coding-sequences
+  formats:
+  - gtf
+  - gzip
+  landing_url: https://www.gencodegenes.org/human/release_49.html
+  download_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_49/gencode.v49.chr_patch_hapl_scaff.annotation.gtf.gz
+  size_bytes: 97570076
+  license: unknown
+  access: open
+  accessions:
+  - GENCODE-v49
+  - Ensembl-115
+  - GCA_000001405.29
+  provenance:
+    maintainer: GENCODE consortium at EMBL-EBI
+    key_refs:
+    - GENCODE-v49
+    - GCA_000001405.29
+  relevance:
+    programs:
+    - presentation
+    why: Resolve additional possible peptide sources in a comprehensive G28 search and separate main-chromosome
+      mappings from alternate representations of the same locus.
+  agent_access: Checked 2026-12-28. Download gencode.v49.chr_patch_hapl_scaff.annotation.gtf.gz, verify
+    MD5 340c15f0cc68fc6dc63fc2326ecb5bbf against MD5SUMS in the same directory and stream the GTF. Join
+    versioned accession names via the GenBank p14 report. Counts are record totals in the checked file.
+  caveats: Alternate and patch annotations can represent the same biological locus. A chromosome-only
+    FASTA cannot verify every record. Keep transcript versions, reading frames and incomplete-CDS flags.
+    Redistribution and commercial terms are unverified.
+- id: gencode-human-protein-release-history
+  name: GENCODE human protein translation archives across GRCh37 and GRCh38
+  category: reference
+  species:
+  - human
+  description: Release-specific translations of human protein-coding transcripts in GENCODE. The checked
+    subset spans the last standard GRCh37 release, the transition to GRCh38 and more recent reference
+    updates. Each file associates protein and transcript versions with translated amino acid sequence.
+  scale: Nine releases checked, ranging from 93,139 FASTA entries in v21 to 245,535 in v49
+  modalities:
+  - reference-proteome
+  - transcript-isoforms
+  - coding-sequences
+  formats:
+  - fasta
+  - gzip
+  landing_url: https://www.gencodegenes.org/human/release_19.html
+  download_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.pc_translations.fa.gz
+  size_bytes: 107076798
+  license: unknown
+  access: open
+  accessions:
+  - GENCODE-v19
+  - GENCODE-v20
+  - GENCODE-v21
+  - GENCODE-v29
+  - GENCODE-v38
+  - GENCODE-v39
+  - GENCODE-v44
+  - GENCODE-v47
+  - GENCODE-v49
+  provenance:
+    maintainer: GENCODE consortium at EMBL-EBI
+    key_refs:
+    - GENCODE-v19
+    - GENCODE-v49
+  relevance:
+    programs:
+    - presentation
+    why: Detect changes to peptide sources as transcript definitions evolve. For example, the PTGER3 models
+      named ENST00000354608.5 and ENST00000354608.6 have different terminal peptide sequences.
+  agent_access: The direct link is v19. In the EMBL-EBI URL change both release_19 and gencode.v19 to
+    the same selected version. Files and MD5SUMS verified for releases 19, 20, 21, 29, 38, 39, 44, 47
+    and 49. Compare the entire versioned FASTA header and sequence, then consult the matching gene annotation.
+  caveats: These are version snapshots of one evolving resource. A translation may be partial. Archive
+    inclusion or retirement does not establish expression, translation in tissue or presentation. Redistribution
+    and commercial terms are unverified.
+- id: ucsc-gencode-human-comprehensive-archives
+  name: UCSC Genome Browser human GENCODE comprehensive gene model archives
+  category: reference
+  species:
+  - human
+  description: Versioned wgEncodeGencodeCompV tracks provide genomic coordinates, exon boundaries, reading
+    frames and coding status for human transcripts. The older hg19 and later hg38 genePred tables support
+    comparisons against exact protein release files.
+  scale: 30 versioned tracks verified at the PTGER3 locus, v19 on hg19 and v20 plus v22–49 on hg38
+  modalities:
+  - gene-annotation
+  - transcript-isoforms
+  - splice-junctions
+  formats:
+  - genepred
+  - json
+  - api
+  landing_url: https://api.genome.ucsc.edu/list/schema?genome=hg38;track=wgEncodeGencodeCompV38
+  api: https://api.genome.ucsc.edu/getData/track?genome=hg38;track=wgEncodeGencodeCompV38;chrom=chr1;start=70700000;end=71200000
+  license: unknown
+  access: open
+  accessions:
+  - hg19
+  - hg38
+  - wgEncodeGencodeCompV38
+  provenance:
+    maintainer: UCSC Genome Browser and GENCODE
+    key_refs:
+    - wgEncodeGencodeCompV19
+    - wgEncodeGencodeCompV38
+    - wgEncodeGencodeCompV49
+  relevance:
+    programs:
+    - presentation
+    why: Review changes in exon structure and reading frame for historical or missing annotations in G28.
+      Cross-check exact coding segments against the assembly for that release.
+  agent_access: Checked 2026-12-28 with schema and regional queries. The linked API example returns a
+    chr1 interval on hg38. Change genome, track, chrom, start and end together. Use zero-based half-open
+    coordinates, CDS status and strand. Compare identifiers including version suffixes.
+  caveats: Regional checks do not verify every locus. The v21 track was unavailable in this series of
+    queries. Its protein FASTA was checked independently. Sequence projection between assemblies needs
+    separate validation. Redistribution and commercial terms are unverified.
+- id: ncbi-grch38-p14-sequence-report
+  name: Genome Reference Consortium human GRCh38.p14 sequence report and aliases
+  category: reference
+  species:
+  - human
+  description: The NCBI assembly report for GRCh38 patch release 14 cross-references GenBank accessions,
+    RefSeq accessions, UCSC names, assigned chromosomes, roles and sequence lengths. It covers the primary
+    assembly, patches and alternate loci.
+  scale: 709 sequence records including 25 assembled molecules, 261 alternate scaffolds and 254 patches
+  modalities:
+  - genome-assembly
+  - sequence-identifiers
+  formats:
+  - tsv
+  landing_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_GRCh38.p14/
+  download_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_GRCh38.p14/GCA_000001405.29_GRCh38.p14_assembly_report.txt
+  size_bytes: 80454
+  license: unknown
+  access: open
+  accessions:
+  - GCA_000001405.29
+  - PRJNA31257
+  provenance:
+    maintainer: Genome Reference Consortium and NCBI Assembly
+    key_refs:
+    - GCA_000001405.29
+    - PRJNA31257
+  relevance:
+    programs:
+    - presentation
+    why: Join the extended human GENCODE annotation to sequence records for direct coding and splice checks.
+      Distinguish assembly aliases from evidence of additional peptide origins.
+  agent_access: 'Verified 2026-12-28 with the adjacent md5checksums.txt for both the assembly report and
+    statistics. Skip # header rows, keep the explicit GenBank version, use the RefSeq relationship and
+    compare sequence lengths before mapping accessions to UCSC aliases. The report MD5 is 21f3ac4aa8245a99eb874082051b9dde.'
+  caveats: Some scaffolds have no usable UCSC name in an older hg38 sequence archive. Fetch exact accession
+    versions where necessary. Combining all assembly units as independent human chromosomes inflates counts.
+    Check current terms for downstream use.
+- id: ensembl-stable-id-archive-human
+  name: Ensembl stable ID archive for historical human transcripts and proteins
+  category: reference
+  species:
+  - human
+  description: The Ensembl archive service reports the latest recorded version, release, assembly and
+    current status of a stable gene, transcript or protein ID. Translation responses can include the archived
+    peptide and records can include possible replacements.
+  scale: Live archive with transcript, translation and current gene examples checked
+  modalities:
+  - gene-annotation
+  - reference-proteome
+  - sequence-identifiers
+  formats:
+  - json
+  - api
+  landing_url: https://rest.ensembl.org/documentation/info/archive_id_get
+  api: https://rest.ensembl.org/archive/id/ENST00000354608?content-type=application/json
+  license: unknown
+  access: open
+  accessions:
+  - ENST00000354608
+  - ENSP00000346624
+  provenance:
+    maintainer: EMBL-EBI Ensembl
+    key_refs:
+    - ENST00000354608.9
+    - ENSP00000346624.6
+  relevance:
+    programs:
+    - presentation
+    why: Distinguish historical sequence assignments from current transcript aliases during G28 protein
+      and peptide searches. Check retired entries before interpreting their absence from the active database.
+  agent_access: Checked 2026-12-28 on ENST00000354608, ENSP00000346624 and ENSG00000157764. Substitute
+    a stable ID into the /archive/id/ REST query and retain release, latest, is_current, assembly and
+    possible_replacement fields. The PTGER3 transcript and protein examples report release 104.
+  caveats: The latest archived entry does not supply every intermediate sequence. Compare versioned GENCODE
+    data. Replacement suggestions do not imply identical protein sequence or confirmed expression. Redistribution
+    and commercial terms are unverified.
