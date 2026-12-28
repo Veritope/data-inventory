@@ -7793,7 +7793,7 @@
   description: The phase II trial enrolled 110 patients. GEO contains pretreatment metastatic biopsy microarrays
     from 80 patients. A secondary response table in Perron et al. links 68 arrays to 1 complete response,
     5 partial responses, 19 stable cases and 43 progressions.
-  scale: 80 arrays, 68 externally annotated outcomes, 12 arrays without matched labels
+  scale: 80 arrays. Published supplementary tables supply 68 assessed outcomes and 12 unassessed cases.
   modalities:
   - gene-expression-microarray
   - clinical
@@ -7813,18 +7813,23 @@
     - 10.1200/JCO.2006.10.5437
     - PMID:17664471
     - 10.1038/s41467-024-53163-y
+    - 10.1038/ncomms15107
+    - PMID:28561063
+    verified_on: '2026-12-28'
   relevance:
     programs:
     - comparative
     - design
     why: G30 can test a preclinical cetuximab score in a separate human cohort.
-  agent_access: Download and decompress the public GEO matrix without authentication. It contains no response
-    labels. Join exact GSM accessions to Sample in the ssGSEA sheet of Perron Supplementary Data 4 at
-    https://pmc-oa-opendata.s3.amazonaws.com/PMC11555063.1/41467_2024_53163_MOESM7_ESM.xlsx Source checked
-    2026-12-27.
-  caveats: No paired xenografts. Perron reused this cohort. Disease control includes stable disease and
-    only six patients had objective responses. The Perron article reports CC BY-NC-ND 4.0, so check separate
-    permissions for response labels. Verify GEO submitter and commercial reuse terms.
+  agent_access: 'Download and decompress the public GEO matrix without authentication. It contains no response
+    labels. Join exact GSM accessions to Sample in the ssGSEA sheet of Perron Supplementary Data 4 at https://pmc-oa-opendata.s3.amazonaws.com/PMC11555063.1/41467_2024_53163_MOESM7_ESM.xlsx
+
+    For a second annotation, see isella-2017-cetuximab-crc-response-gse5851. This uses GEO sample identifiers
+    directly and labels 12 rows UTD.'
+  caveats: Isella and Perron annotate the same cohort. No paired xenografts. Disease control includes stable
+    disease and only six patients had objective responses. The Perron article reports CC BY-NC-ND 4.0, so
+    check separate permissions for response labels. Verify GEO submitter and commercial reuse terms.
+
 - id: geo-gse19860-mfolfox6-crc
   name: First-line mFOLFOX6 response in metastatic or recurrent colorectal cancer (GSE19860)
   category: cancer-genomics
@@ -45611,3 +45616,44 @@
     files. Verify permissions, technical replicate structure and sequence mapping independently before reuse.
     The linked jPOST landing page uses a web application. The XML confirms project identity and does not enumerate
     the complete files.
+
+- id: isella-2017-cetuximab-crc-response-gse5851
+  name: Cetuximab response annotations for metastatic colorectal cancer in GSE5851
+  category: cancer-genomics
+  species:
+  - human
+  description: Isella et al. Supplementary Data 15 lists GEO sample codes, best clinical response and KRAS
+    annotation for a previously published cetuximab monotherapy study.
+  scale: 80 sample rows, 68 with assessed response and 12 marked UTD.
+  modalities:
+  - clinical
+  - drug-response
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5499209/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5499209.1/ncomms15107-s16.xlsx
+  size_bytes: 67504
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - PMC5499209
+  - GSE5851
+  provenance:
+    maintainer: Isella et al. via NCBI PubMed Central
+    key_refs:
+    - 10.1038/ncomms15107
+    - PMID:28561063
+    - 10.1200/JCO.2006.10.5437
+    - PMID:17664471
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: G31 and G30. Provides treatment outcomes for baseline tumor expression measurements.
+  agent_access: Download the linked XLSX. The Supplementary Data 15 sheet has headers in row 3. Join GEO
+    Sample ID directly to GSE5851 sample accession. The article carries CC BY 4.0 with no separate credit
+    line found on this sheet. Check separately for the GEO data.
+  caveats: This is another annotation of GSE5851, never an independent cohort. The sheet caption describes
+    liver metastases, but the source GEO tissue field includes other sites. The caption uses UDT for
+    undetermined outcomes and the data rows use UTD. Disease control includes stable disease.

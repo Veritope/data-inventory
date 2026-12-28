@@ -7540,6 +7540,8 @@
   - tsv
   - gzip
   - tar
+  - zip
+  - parquet
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308699&targ=self&form=text&view=full
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE308nnn/GSE308699/matrix/GSE308699_series_matrix.txt.gz
   accessions:
@@ -7560,9 +7562,12 @@
       confounding.
   agent_access: Read the public gzipped GEO series matrix by sample accession. Use the supplementary files
     for quantitative measurements where the matrix holds only metadata. GEO sample pages link separate raw
-    and processed ZIP archives.
-  caveats: All six sample records have distinct tissue labels. Changes in lesion location complicate interpretation
-    of treatment timing. Dataset reuse terms unverified.
+    and processed ZIP archives. In GEO sample order, only the first five raw archives contain transcripts.parquet.
+    The sixth lists nucleus boundaries instead. None of the six processed archives provides a feature matrix.
+  caveats: The archived transcript tables support at most two complete pairs. All six sample records have
+    distinct tissue labels. Changes in lesion location complicate interpretation of treatment timing. Dataset
+    reuse terms unverified.
+
 - id: geo-gse335552-spatial-xenium-imc
   name: Sequential spatial RNA and imaging mass cytometry (GSE335552)
   category: single-cell

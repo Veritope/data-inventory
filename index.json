@@ -29057,7 +29057,7 @@
       "human"
     ],
     "description": "The phase II trial enrolled 110 patients. GEO contains pretreatment metastatic biopsy microarrays from 80 patients. A secondary response table in Perron et al. links 68 arrays to 1 complete response, 5 partial responses, 19 stable cases and 43 progressions.",
-    "scale": "80 arrays, 68 externally annotated outcomes, 12 arrays without matched labels",
+    "scale": "80 arrays. Published supplementary tables supply 68 assessed outcomes and 12 unassessed cases.",
     "modalities": [
       "gene-expression-microarray",
       "clinical"
@@ -29079,8 +29079,11 @@
       "key_refs": [
         "10.1200/JCO.2006.10.5437",
         "PMID:17664471",
-        "10.1038/s41467-024-53163-y"
-      ]
+        "10.1038/s41467-024-53163-y",
+        "10.1038/ncomms15107",
+        "PMID:28561063"
+      ],
+      "verified_on": "2026-12-28"
     },
     "relevance": {
       "programs": [
@@ -29089,8 +29092,8 @@
       ],
       "why": "G30 can test a preclinical cetuximab score in a separate human cohort."
     },
-    "agent_access": "Download and decompress the public GEO matrix without authentication. It contains no response labels. Join exact GSM accessions to Sample in the ssGSEA sheet of Perron Supplementary Data 4 at https://pmc-oa-opendata.s3.amazonaws.com/PMC11555063.1/41467_2024_53163_MOESM7_ESM.xlsx Source checked 2026-12-27.",
-    "caveats": "No paired xenografts. Perron reused this cohort. Disease control includes stable disease and only six patients had objective responses. The Perron article reports CC BY-NC-ND 4.0, so check separate permissions for response labels. Verify GEO submitter and commercial reuse terms.",
+    "agent_access": "Download and decompress the public GEO matrix without authentication. It contains no response labels. Join exact GSM accessions to Sample in the ssGSEA sheet of Perron Supplementary Data 4 at https://pmc-oa-opendata.s3.amazonaws.com/PMC11555063.1/41467_2024_53163_MOESM7_ESM.xlsx\nFor a second annotation, see isella-2017-cetuximab-crc-response-gse5851. This uses GEO sample identifiers directly and labels 12 rows UTD.",
+    "caveats": "Isella and Perron annotate the same cohort. No paired xenografts. Disease control includes stable disease and only six patients had objective responses. The Perron article reports CC BY-NC-ND 4.0, so check separate permissions for response labels. Verify GEO submitter and commercial reuse terms.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -40175,6 +40178,60 @@
     ],
     "ingest_endpoint": "https://download.iprox.org/IPX0003336000/IPX0003336002/tRCC%20phos%20expression%20matrix.txt",
     "commercial_use": null
+  },
+  {
+    "id": "isella-2017-cetuximab-crc-response-gse5851",
+    "name": "Cetuximab response annotations for metastatic colorectal cancer in GSE5851",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Isella et al. Supplementary Data 15 lists GEO sample codes, best clinical response and KRAS annotation for a previously published cetuximab monotherapy study.",
+    "scale": "80 sample rows, 68 with assessed response and 12 marked UTD.",
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5499209/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5499209.1/ncomms15107-s16.xlsx",
+    "size_bytes": 67504,
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC5499209",
+      "GSE5851"
+    ],
+    "provenance": {
+      "maintainer": "Isella et al. via NCBI PubMed Central",
+      "key_refs": [
+        "10.1038/ncomms15107",
+        "PMID:28561063",
+        "10.1200/JCO.2006.10.5437",
+        "PMID:17664471"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "G31 and G30. Provides treatment outcomes for baseline tumor expression measurements."
+    },
+    "agent_access": "Download the linked XLSX. The Supplementary Data 15 sheet has headers in row 3. Join GEO Sample ID directly to GSE5851 sample accession. The article carries CC BY 4.0 with no separate credit line found on this sheet. Check separately for the GEO data.",
+    "caveats": "This is another annotation of GSE5851, never an independent cohort. The sheet caption describes liver metastases, but the source GEO tissue field includes other sites. The caption uses UDT for undetermined outcomes and the data rows use UTD. Disease control includes stable disease.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5499209.1/ncomms15107-s16.xlsx",
+    "commercial_use": true
   },
   {
     "id": "javier-msk-sox9-colorectal-2016",
@@ -72939,6 +72996,114 @@
       3
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11286792.1/PMC11286792.1.pdf",
+    "commercial_use": true
+  },
+  {
+    "id": "imita-pdx-crc-five-treatments",
+    "name": "Colorectal cancer model treatment comparison in xenografts and a tumor-on-chip assay",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Figure 5 of Ong et al. lists treatment effects, response ranks and paired model correlations for three colorectal cancer backgrounds.",
+    "scale": "Three backgrounds and five treatments with one missing xenograft effect.",
+    "modalities": [
+      "drug-response",
+      "xenograft",
+      "cell-culture"
+    ],
+    "formats": [
+      "jpg",
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9488115/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9488115.1/fbioe-10-952726-g005.jpg",
+    "size_bytes": 159073,
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC9488115"
+    ],
+    "provenance": {
+      "maintainer": "Ong et al. via NCBI PubMed Central",
+      "key_refs": [
+        "10.3389/fbioe.2022.952726",
+        "PMID:36147524"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Enables direct checks of treatment ranking across matched model systems."
+    },
+    "agent_access": "Figure 5A lists IC50 and tumor growth inhibition. Figure 5B gives the reported rankings. Read the article at https://pmc-oa-opendata.s3.amazonaws.com/PMC9488115.1/PMC9488115.1.pdf",
+    "caveats": "The table reports censored concentrations, missing observations and tied inhibition values. Preserve assay-specific scales. These observations represent three tumor models and do not provide clinical response labels.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9488115.1/fbioe-10-952726-g005.jpg",
+    "commercial_use": true
+  },
+  {
+    "id": "imop-pdac-pdx-organoid-culture-css",
+    "name": "Paired pancreatic cancer xenograft, organoid and culture sensitivity scores",
+    "category": "functional-assay",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Paired human pancreatic cancer model drug-response scores in Figure 3 of Exploring the Complementarity of Pancreatic Ductal Adenocarcinoma Preclinical Models. Four agents have separate model-level bar charts.",
+    "scale": "20 public model codes, three systems and four agents. Completeness varies.",
+    "modalities": [
+      "drug-response",
+      "xenograft",
+      "organoid"
+    ],
+    "formats": [
+      "pdf",
+      "jpg"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8161239/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8161239.1/PMC8161239.1.pdf",
+    "size_bytes": 2906055,
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "accessions": [
+      "PMC8161239"
+    ],
+    "provenance": {
+      "maintainer": "Authors via NCBI PubMed Central",
+      "key_refs": [
+        "10.3390/cancers13102473",
+        "PMID:34069519"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "G31. Provides paired model-level treatment effects including irinotecan and gemcitabine."
+    },
+    "agent_access": "Use Figure 3A in the linked PDF. The panel is separately available at https://pmc-oa-opendata.s3.amazonaws.com/PMC8161239.1/cancers-13-02473-g003.jpg",
+    "caveats": "Plotted measurements only. The underlying numerical files are available on request according to the article. Higher scores correspond to greater resistance. Missing bars and differences between systems limit direct comparison. Multiple models bearing the same source code are dependent.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8161239.1/PMC8161239.1.pdf",
     "commercial_use": true
   },
   {
@@ -131321,7 +131486,9 @@
     "formats": [
       "tsv",
       "gzip",
-      "tar"
+      "tar",
+      "zip",
+      "parquet"
     ],
     "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308699&targ=self&form=text&view=full",
     "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE308nnn/GSE308699/matrix/GSE308699_series_matrix.txt.gz",
@@ -131345,8 +131512,8 @@
       ],
       "why": "G31. Provides a human longitudinal comparison for treatment-associated cell states and biopsy-site confounding."
     },
-    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. GEO sample pages link separate raw and processed ZIP archives.",
-    "caveats": "All six sample records have distinct tissue labels. Changes in lesion location complicate interpretation of treatment timing. Dataset reuse terms unverified.",
+    "agent_access": "Read the public gzipped GEO series matrix by sample accession. Use the supplementary files for quantitative measurements where the matrix holds only metadata. GEO sample pages link separate raw and processed ZIP archives. In GEO sample order, only the first five raw archives contain transcripts.parquet. The sixth lists nucleus boundaries instead. None of the six processed archives provides a feature matrix.",
+    "caveats": "The archived transcript tables support at most two complete pairs. All six sample records have distinct tissue labels. Changes in lesion location complicate interpretation of treatment timing. Dataset reuse terms unverified.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
