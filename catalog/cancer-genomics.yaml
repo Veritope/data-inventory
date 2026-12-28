@@ -5717,11 +5717,11 @@
     why: >-
       This cohort supports an external SCLC transcriptional comparison. Reconcile specimen roles,
       the analysis subset and preprocessing before using it alongside other human cohorts.
-  agent_access: >-
-    Read the supplementary gzip TSV and the GEO series matrix. Trim whitespace and remove only
-    a terminal .normal from each measurement label before matching the GEO sample title.
-    The version-pinned map in collections/human-oncology/jiang-columns.tsv uses one-based
-    column positions including the first field.
+  agent_access: Read the supplementary gzip TSV and the GEO series matrix. Trim whitespace and remove
+    only a terminal .normal from each measurement label before matching the GEO sample title. The version-pinned
+    map in collections/human-oncology/jiang-columns.tsv uses one-based column positions including the
+    first field. Filter collections/g28/contrast-runs.tsv by GSE60052 for 86 runs with verified GEO
+    and ENA links. Find the processed file and its SHA-256 in collections/g28/contrast-files.tsv.
   caveats: >-
     Matching by position would swap the tissue labels of seven tumors and all seven normal samples.
     Do not infer paired donors from the RNA labels. GEO reports DESeq normalization. These are
@@ -8719,7 +8719,8 @@
       occur in small-cell lung cancer. Examined for the CD47 terminal exon choice.
   agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-28. Use the first token of each
     GEO sample title to join all 30 log2(TPM+1) columns. Each sample maps to one SRX and one run. Preserve
-    the typical and atypical labels.
+    the typical and atypical labels. Filter collections/g28/contrast-runs.tsv by GSE118131 for 30 runs
+    with verified GEO and ENA links. Find the processed file and its SHA-256 in collections/g28/contrast-files.tsv.
   caveats: The published expression matrix uses hg19. The SRAv3h realignment uses GRCh38. Do not mix coordinates.
     These are neuroendocrine tumors and provide no disease-free controls. Dataset redistribution and commercial
     terms are unverified.
@@ -56495,3 +56496,43 @@
   size_bytes: 223915
   api: https://api.crossref.org/works/10.3389/fonc.2024.1435537
   license_url: https://creativecommons.org/licenses/by/4.0/
+- id: pulmonary-carcinoid-rna-fusions-gse142186
+  name: Pulmonary carcinoid transcriptomes and candidate fusion calls (GSE142186)
+  category: cancer-genomics
+  species:
+  - human
+  description: Paired-end RNA sequencing of six primary pulmonary carcinoids. The GEO supplement is a
+    table of proposed rearrangements with split-read sequence, transcript annotations and scores.
+  scale: 6 human GEO samples and runs, 188,328,905 paired fragments
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - soft
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142186
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142186/suppl/GSE142186_RNAsq_PROCESSED_DATA_FILES.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA596178&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE142186
+  - PRJNA596178
+  - SRP237926
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:32417679
+    - SRP237926
+  relevance:
+    programs:
+    - presentation
+    why: G28 can use these data to compare a neuroendocrine lung signal with pulmonary carcinoid and check
+      whether a reported rearrangement offers an alternative explanation.
+  agent_access: Verified 2026-12-28. Filter collections/g28/contrast-runs.tsv and contrast-files.tsv by
+    GSE142186. Join by the SRA experiment and BioSample accessions. Use verify_contrast_runs.py for metadata
+    and GEO supplement checks.
+  caveats: The GEO title also names exome sequencing. The six runs in this index are RNA-Seq. The processed
+    table contains candidate fusion calls. Keep this small tumor comparator separate from small cell lung
+    cancer and from healthy lung. Commercial and redistribution terms are unverified.

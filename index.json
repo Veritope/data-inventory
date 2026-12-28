@@ -46842,7 +46842,7 @@
       ],
       "why": "This cohort supports an external SCLC transcriptional comparison. Reconcile specimen roles, the analysis subset and preprocessing before using it alongside other human cohorts."
     },
-    "agent_access": "Read the supplementary gzip TSV and the GEO series matrix. Trim whitespace and remove only a terminal .normal from each measurement label before matching the GEO sample title. The version-pinned map in collections/human-oncology/jiang-columns.tsv uses one-based column positions including the first field.",
+    "agent_access": "Read the supplementary gzip TSV and the GEO series matrix. Trim whitespace and remove only a terminal .normal from each measurement label before matching the GEO sample title. The version-pinned map in collections/human-oncology/jiang-columns.tsv uses one-based column positions including the first field. Filter collections/g28/contrast-runs.tsv by GSE60052 for 86 runs with verified GEO and ENA links. Find the processed file and its SHA-256 in collections/g28/contrast-files.tsv.",
     "caveats": "Matching by position would swap the tissue labels of seven tumors and all seven normal samples. Do not infer paired donors from the RNA labels. GEO reports DESeq normalization. These are processed data. The article is CC BY, but no separate matrix reuse license was verified. Review terms before commercial use or redistribution. Exome data require separate authorization.",
     "agent_automatable": true,
     "open_access": true,
@@ -51925,7 +51925,7 @@
       ],
       "why": "EP-001-HUMAN-SCLC G28 comparison of lung neuroendocrine subtypes for splice signals that also occur in small-cell lung cancer. Examined for the CD47 terminal exon choice."
     },
-    "agent_access": "GEO SOFT and HTTPS supplement endpoints checked 2026-12-28. Use the first token of each GEO sample title to join all 30 log2(TPM+1) columns. Each sample maps to one SRX and one run. Preserve the typical and atypical labels.",
+    "agent_access": "GEO SOFT and HTTPS supplement endpoints checked 2026-12-28. Use the first token of each GEO sample title to join all 30 log2(TPM+1) columns. Each sample maps to one SRX and one run. Preserve the typical and atypical labels. Filter collections/g28/contrast-runs.tsv by GSE118131 for 30 runs with verified GEO and ENA links. Find the processed file and its SHA-256 in collections/g28/contrast-files.tsv.",
     "caveats": "The published expression matrix uses hg19. The SRAv3h realignment uses GRCh38. Do not mix coordinates. These are neuroendocrine tumors and provide no disease-free controls. Dataset redistribution and commercial terms are unverified.",
     "agent_automatable": true,
     "open_access": true,
@@ -64540,6 +64540,59 @@
       3
     ],
     "ingest_endpoint": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD065682&outputMode=XML",
+    "commercial_use": null
+  },
+  {
+    "id": "pulmonary-carcinoid-rna-fusions-gse142186",
+    "name": "Pulmonary carcinoid transcriptomes and candidate fusion calls (GSE142186)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Paired-end RNA sequencing of six primary pulmonary carcinoids. The GEO supplement is a table of proposed rearrangements with split-read sequence, transcript annotations and scores.",
+    "scale": "6 human GEO samples and runs, 188,328,905 paired fragments",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142186",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142186/suppl/GSE142186_RNAsq_PROCESSED_DATA_FILES.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA596178&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE142186",
+      "PRJNA596178",
+      "SRP237926"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:32417679",
+        "SRP237926"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to compare a neuroendocrine lung signal with pulmonary carcinoid and check whether a reported rearrangement offers an alternative explanation."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/contrast-runs.tsv and contrast-files.tsv by GSE142186. Join by the SRA experiment and BioSample accessions. Use verify_contrast_runs.py for metadata and GEO supplement checks.",
+    "caveats": "The GEO title also names exome sequencing. The six runs in this index are RNA-Seq. The processed table contains candidate fusion calls. Keep this small tumor comparator separate from small cell lung cancer and from healthy lung. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA596178&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
     "commercial_use": null
   },
   {
@@ -86757,7 +86810,7 @@
       ],
       "verified_on": "2026-12-28"
     },
-    "agent_access": "Verified the public GEO series SOFT metadata and processed table headers 2026-12-28. Use the Series_supplementary_file links with HTTPS in place of FTP. The direct download opens GSE254832_HCTDeseq_counts.xlsx.",
+    "agent_access": "Verified the public GEO series SOFT metadata and processed table headers 2026-12-28. Use the Series_supplementary_file links with HTTPS in place of FTP. The direct download opens GSE254832_HCTDeseq_counts.xlsx. Filter collections/g28/contrast-runs.tsv by GSE254832 for 4 runs with verified GEO and ENA links. Find the processed file and its SHA-256 in collections/g28/contrast-files.tsv.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -86810,7 +86863,7 @@
       ],
       "verified_on": "2026-12-28"
     },
-    "agent_access": "Verified the public GEO series SOFT metadata and processed table headers 2026-12-28. Use the Series_supplementary_file links with HTTPS in place of FTP. The direct download opens GSE254833_LSDeseq2_counts.csv.gz.",
+    "agent_access": "Verified the public GEO series SOFT metadata and processed table headers 2026-12-28. Use the Series_supplementary_file links with HTTPS in place of FTP. The direct download opens GSE254833_LSDeseq2_counts.csv.gz. Filter collections/g28/contrast-runs.tsv by GSE254833 for 4 runs with verified GEO and ENA links. Find the processed file and its SHA-256 in collections/g28/contrast-files.tsv.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -89253,6 +89306,60 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312196&targ=self&form=text&view=full",
+    "commercial_use": null
+  },
+  {
+    "id": "hct116-nmd-utr-gse251666",
+    "name": "Nonsense-mediated decay and untranslated-region splicing in HCT116 (GSE251666)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Four groups of four paired-end HCT116 libraries. The two RNA interference groups are crossed with a second comparison involving an NMD inhibitor. The archive contains one processed package per sample.",
+    "scale": "16 human GEO samples and runs, 544,512,739 paired fragments",
+    "modalities": [
+      "bulk-rna-seq",
+      "alternative-splicing"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251666",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE251nnn/GSE251666/suppl/GSE251666_RAW.tar",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1055035&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE251666",
+      "PRJNA1055035",
+      "SRP479199"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40716781",
+        "SRP479199"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to compare splice-dependent RNA stability with transcript usage in the separate HCT116 Wnt dataset GSE251665."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/contrast-runs.tsv and contrast-files.tsv by GSE251666. Join by the SRA experiment and BioSample accessions. Use verify_contrast_runs.py for metadata and GEO supplement checks.",
+    "caveats": "Distinguish the four groups in GEO. The study uses the same line as GSE251665 and shares a publication. Either mechanism can change transcript abundance. No direct measurement of translation or peptide display. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1055035&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
     "commercial_use": null
   },
   {
@@ -93430,6 +93537,59 @@
     "commercial_use": true
   },
   {
+    "id": "ls174t-rna-polymerase-i-gse204749",
+    "name": "LS174T RNA time course in a polymerase I study (GSE204749)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Twelve single-end LS174T colorectal cell libraries at 0, 6, 24 and 72 hours in the reported CX5461 time course. GEO provides gene counts and edgeR contrasts.",
+    "scale": "12 human GEO samples and runs, 116,973,751 single-end reads",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE204749",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE204nnn/GSE204749/suppl/GSE204749_RNAseq_rawcount_matrix_all_conditions.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA842078&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE204749",
+      "PRJNA842078",
+      "SRP376905"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:35673898",
+        "SRP376905"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to check whether an expression change also occurs during the time course of growth arrest and differentiation."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/contrast-runs.tsv and contrast-files.tsv by GSE204749. Join by the SRA experiment and BioSample accessions. Use verify_contrast_runs.py for metadata and GEO supplement checks.",
+    "caveats": "There are three replicates per time and one cell background. Time and exposure are confounded. This is a distinct experiment from the matched SW480 ribosome data in GSE106858. The shared investigators and APC motivation do not create a second APC genotype comparison. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA842078&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
+  },
+  {
     "id": "lu134a-neurod1-gse270263",
     "name": "Lu134A NEUROD1 and miRNA expression comparisons (GSE270263)",
     "category": "functional-assay",
@@ -96428,6 +96588,59 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4721000.1/PMC4721000.1.pdf",
     "commercial_use": true
+  },
+  {
+    "id": "onecut2-dms53-gse280217",
+    "name": "DMS53 ONECUT2 and control transcriptomes (GSE280217)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "Six paired-end RNA profiles of the human DMS53 small cell lung cancer line in the ONECUT2 study. GEO provides three control and three OE count files in one tar archive.",
+    "scale": "6 human GEO samples and runs, 148,470,426 paired fragments",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "soft",
+      "tsv",
+      "gzip",
+      "fastq"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280217",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280217/suppl/GSE280217_RAW.tar",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1177391&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "GSE280217",
+      "PRJNA1177391",
+      "SRP540616"
+    ],
+    "provenance": {
+      "maintainer": "NCBI GEO and SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PMID:40500731",
+        "SRP540616"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28 can use these data to test whether a transcript or junction tracks a change in neuroendocrine lineage state in DMS53."
+    },
+    "agent_access": "Verified 2026-12-28. Filter collections/g28/contrast-runs.tsv and contrast-files.tsv by GSE280217. Join by the SRA experiment and BioSample accessions. Use verify_contrast_runs.py for metadata and GEO supplement checks.",
+    "caveats": "Part of SuperSeries GSE280219. The 18 other runs belong to GSE280218. Count each run once. The line and assay differ from the NCI-H510 DIA study PXD057006. Commercial and redistribution terms are unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1177391&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv",
+    "commercial_use": null
   },
   {
     "id": "onecut2-h510a-gse280218",

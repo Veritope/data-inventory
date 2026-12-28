@@ -18397,8 +18397,10 @@
     - PMID:38410476
     - PMID:40274922
     verified_on: '2026-12-28'
-  agent_access: Verified the public GEO series SOFT metadata and processed table headers 2026-12-28. Use the
-    Series_supplementary_file links with HTTPS in place of FTP. The direct download opens GSE254832_HCTDeseq_counts.xlsx.
+  agent_access: Verified the public GEO series SOFT metadata and processed table headers 2026-12-28.
+    Use the Series_supplementary_file links with HTTPS in place of FTP. The direct download opens GSE254832_HCTDeseq_counts.xlsx.
+    Filter collections/g28/contrast-runs.tsv by GSE254832 for 4 runs with verified GEO and ENA links.
+    Find the processed file and its SHA-256 in collections/g28/contrast-files.tsv.
 - id: geo-gse254833
   name: KRAS suppression transcript profiles in LS174T spheroids (GSE254833)
   category: functional-assay
@@ -18434,8 +18436,10 @@
     - PMID:38410476
     - PMID:40274922
     verified_on: '2026-12-28'
-  agent_access: Verified the public GEO series SOFT metadata and processed table headers 2026-12-28. Use the
-    Series_supplementary_file links with HTTPS in place of FTP. The direct download opens GSE254833_LSDeseq2_counts.csv.gz.
+  agent_access: Verified the public GEO series SOFT metadata and processed table headers 2026-12-28.
+    Use the Series_supplementary_file links with HTTPS in place of FTP. The direct download opens GSE254833_LSDeseq2_counts.csv.gz.
+    Filter collections/g28/contrast-runs.tsv by GSE254833 for 4 runs with verified GEO and ENA links.
+    Find the processed file and its SHA-256 in collections/g28/contrast-files.tsv.
 - id: geo-gse283752
   name: KRAS suppression transcript profiles in SW480 and SW837 spheroids (GSE283752)
   category: functional-assay
@@ -26427,3 +26431,126 @@
   caveats: Underlying records are on author request. This is a selected subset of ARON-2. Reuse of the
     same cohort in other publications is possible. Prior checkpoint blockade and platinum are distinct
     from sequential ADC exposure.
+- id: ls174t-rna-polymerase-i-gse204749
+  name: LS174T RNA time course in a polymerase I study (GSE204749)
+  category: functional-assay
+  species:
+  - human
+  description: Twelve single-end LS174T colorectal cell libraries at 0, 6, 24 and 72 hours in the reported
+    CX5461 time course. GEO provides gene counts and edgeR contrasts.
+  scale: 12 human GEO samples and runs, 116,973,751 single-end reads
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - soft
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE204749
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE204nnn/GSE204749/suppl/GSE204749_RNAseq_rawcount_matrix_all_conditions.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA842078&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE204749
+  - PRJNA842078
+  - SRP376905
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:35673898
+    - SRP376905
+  relevance:
+    programs:
+    - presentation
+    why: G28 can use these data to check whether an expression change also occurs during the time course
+      of growth arrest and differentiation.
+  agent_access: Verified 2026-12-28. Filter collections/g28/contrast-runs.tsv and contrast-files.tsv by
+    GSE204749. Join by the SRA experiment and BioSample accessions. Use verify_contrast_runs.py for metadata
+    and GEO supplement checks.
+  caveats: There are three replicates per time and one cell background. Time and exposure are confounded.
+    This is a distinct experiment from the matched SW480 ribosome data in GSE106858. The shared investigators
+    and APC motivation do not create a second APC genotype comparison. Commercial and redistribution terms
+    are unverified.
+- id: hct116-nmd-utr-gse251666
+  name: Nonsense-mediated decay and untranslated-region splicing in HCT116 (GSE251666)
+  category: functional-assay
+  species:
+  - human
+  description: Four groups of four paired-end HCT116 libraries. The two RNA interference groups are crossed
+    with a second comparison involving an NMD inhibitor. The archive contains one processed package per
+    sample.
+  scale: 16 human GEO samples and runs, 544,512,739 paired fragments
+  modalities:
+  - bulk-rna-seq
+  - alternative-splicing
+  formats:
+  - soft
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251666
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE251nnn/GSE251666/suppl/GSE251666_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1055035&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE251666
+  - PRJNA1055035
+  - SRP479199
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:40716781
+    - SRP479199
+  relevance:
+    programs:
+    - presentation
+    why: G28 can use these data to compare splice-dependent RNA stability with transcript usage in the
+      separate HCT116 Wnt dataset GSE251665.
+  agent_access: Verified 2026-12-28. Filter collections/g28/contrast-runs.tsv and contrast-files.tsv by
+    GSE251666. Join by the SRA experiment and BioSample accessions. Use verify_contrast_runs.py for metadata
+    and GEO supplement checks.
+  caveats: Distinguish the four groups in GEO. The study uses the same line as GSE251665 and shares a
+    publication. Either mechanism can change transcript abundance. No direct measurement of translation
+    or peptide display. Commercial and redistribution terms are unverified.
+- id: onecut2-dms53-gse280217
+  name: DMS53 ONECUT2 and control transcriptomes (GSE280217)
+  category: functional-assay
+  species:
+  - human
+  description: Six paired-end RNA profiles of the human DMS53 small cell lung cancer line in the ONECUT2
+    study. GEO provides three control and three OE count files in one tar archive.
+  scale: 6 human GEO samples and runs, 148,470,426 paired fragments
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - soft
+  - tsv
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280217
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280217/suppl/GSE280217_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1177391&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE280217
+  - PRJNA1177391
+  - SRP540616
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:40500731
+    - SRP540616
+  relevance:
+    programs:
+    - presentation
+    why: G28 can use these data to test whether a transcript or junction tracks a change in neuroendocrine
+      lineage state in DMS53.
+  agent_access: Verified 2026-12-28. Filter collections/g28/contrast-runs.tsv and contrast-files.tsv by
+    GSE280217. Join by the SRA experiment and BioSample accessions. Use verify_contrast_runs.py for metadata
+    and GEO supplement checks.
+  caveats: Part of SuperSeries GSE280219. The 18 other runs belong to GSE280218. Count each run once.
+    The line and assay differ from the NCI-H510 DIA study PXD057006. Commercial and redistribution terms
+    are unverified.

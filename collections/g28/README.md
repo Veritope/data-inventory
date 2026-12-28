@@ -176,3 +176,21 @@ GEO sample annotations were matched to SRA experiments and BioSamples. ENA suppl
 [The NCBI count table](archive-counts.tsv) gives RunInfo spot and base counts for those seven runs and for 11 previously listed runs in [the promoter table](promoter-runs.tsv). These 18 rows are a join by run accession, with no new samples. In the earlier table the original ENA zero counts for the 11 archives mean missing counts. Use RunInfo instead for those runs. The NCBI table adds 545,441,489 spots in GSE225586 and 8,960,693 in GSE311293. The catalog scales include these counts.
 
 The lookup date is 28 December 2026. Run `python3 -B collections/g28/verify_splicing_runs.py` from the repository root. Add `--live` to repeat the source checks. The URLs and checksums reflect archive metadata, with no claim of complete FASTQ or SRA download. Use the checksum for the selected representation. Check the individual dataset's terms before reusing data.
+
+## Colorectal RNA contrasts and lung comparators
+
+`contrast-runs.tsv` links 164 public human samples in eight GEO series to 164 experiments and runs. Each link agrees on the SRA experiment, BioSample and GEO accession. The table omits sample titles. Use the GEO family record for the original study design. Each paired fragment counts once in the 9,059,563,900 total spots. The 308 FASTQ paths have ENA checksums in matching order and total 1,331,082,222,467 bytes. These are archive metadata.
+
+`contrast-files.tsv` indexes nine GEO supplements. All 272,734,707 bytes were read and hashed on 2026-12-28. The two tar archives have 22 file names that agree with their respective GEO sample lists.
+
+| Series | Runs | Interpretation |
+| --- | ---: | --- |
+| GSE204749 | 12 | LS174T time course from 0 to 72 hours. The clock and exposure vary together. |
+| GSE251666 | 16 | HCT116 RNA decay study. Separate the four groups before comparing with GSE251665. |
+| GSE254832 and GSE254833 | 4 each | HCT116 and LS174T KRAS comparisons from a shared study. |
+| GSE280217 | 6 | DMS53 RNA. Its parent GSE280219 includes 18 more runs from GSE280218 already in `splicing-runs.tsv`. |
+| GSE142186 | 6 | Primary pulmonary carcinoids. The processed file lists candidate fusions. |
+| GSE118131 | 30 | Pulmonary carcinoids, separate from the SCLC cohort. |
+| GSE60052 | 86 | SCLC tumors and normal lung. The series reports 79 tumors and seven normal tissues. |
+
+Run `python3 collections/g28/verify_contrast_runs.py` for offline checks. Add `--live` to rebuild the GEO and ENA joins or `--supplements` to check the files. The verification does not download the FASTQs. Check the source terms before reuse.
