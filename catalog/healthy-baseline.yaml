@@ -4665,3 +4665,152 @@
   caveats: These are selected associations in the same GTEx cohort, with correlated variants and tissues.
     A missing row is inconclusive. No individual-level genotype access is included. Check GTEx terms before
     reuse.
+
+- id: hpa-v26-tissue-rna
+  name: Human Protein Atlas v26.0 consensus normal-tissue RNA
+  category: healthy-baseline
+  species:
+  - human
+  description: Tissue-level RNA abundance by Ensembl gene ID and gene symbol in normalized transcripts per million.
+    The accompanying HPA-only file reports TPM, pTPM and nTPM.
+  scale: 1,026,292 gene-by-tissue rows across 51 consensus tissues and 806,480 rows in the HPA-only table
+  size_bytes: 5293680
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data
+  download_url: https://www.proteinatlas.org/download/tsv/rna_tissue_consensus.tsv.zip
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G31, G32. The marrow, gut, thymus, retina and major organs provide a check on normal expression of
+      genes related to drug response.
+  agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
+    SHA-256 before reproducing the analysis. Verified archive 1238e89fb1094c031db0b44cba9ed97e69f2465bdcc9065d13771fd05414108b.
+    Companion https://www.proteinatlas.org/download/tsv/rna_tissue_hpa.tsv.zip contains the HPA-specific estimates.
+  caveats: Tissue averages can obscure proliferating subpopulations. Consensus uses HPA and GTEx, which are
+    not independent replications. Dataset rights depend on source terms. Related to the hpa parent entry. Data
+    are from overlapping reference sources. Cite the original dataset URL and check third-party terms.
+- id: hpa-v26-single-cell-type
+  name: Human Protein Atlas v26.0 single-cell type RNA summaries
+  category: healthy-baseline
+  species:
+  - human
+  description: Gene-by-cell-type expression in normalized counts per million across curated cell types. Includes
+    enteric amplifying cells, marrow progenitors and retinal subtypes.
+  scale: 3,107,242 rows for 155 cell types
+  size_bytes: 16426358
+  modalities:
+  - scRNA-seq
+  - cell-type-annotation
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/single+cell/single+cell+type/data
+  download_url: https://www.proteinatlas.org/download/tsv/rna_single_cell_type.tsv.zip
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    - 10.1126/sciadv.abh2169
+    - PMID:34321199
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G31, G32. Check tissue-average conclusions against proliferating and rare healthy cell types.
+  agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
+    SHA-256 before reproducing the analysis. Verified archive 2fdc5094f0182400e6a611ddf66b1251a4c703e45ae0ef72196fae62452160de.
+    Use the adjacent rna_single_cell_type_cell_types.tsv.zip for cell groups.
+  caveats: These are aggregated nCPM estimates. Direct division by bulk nTPM is invalid. HPA uses multiple source
+    atlases with source-specific terms. Related to the hpa parent entry. Data are from overlapping reference
+    sources. Cite the original dataset URL and check third-party terms.
+- id: hpa-v26-normal-ihc
+  name: Human Protein Atlas v26.0 normal-tissue protein staining
+  category: healthy-baseline
+  species:
+  - human
+  description: Ordinal immunohistochemistry calls annotated with tissue, cell type and reliability.
+  scale: 1,179,586 rows and 45 tissue labels in the tissue dictionary
+  size_bytes: 5617166
+  modalities:
+  - immunohistochemistry
+  - protein-expression
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data
+  download_url: https://www.proteinatlas.org/download/tsv/normal_ihc_data.tsv.zip
+  license: CC-BY-4.0
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G31, G32. Verify whether bulk RNA claims are consistent with normal-cell protein staining.
+  agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
+    SHA-256 before reproducing the analysis. Verified archive d53cc1d677892359489528fd9ac733656a23f19106b0c975bd84b61b56d99846.
+    Use the companion normal_ihc_tissues.tsv.zip and normal_ihc_cell_types.tsv.zip for label mapping.
+  caveats: Negative calls are assay-specific. Some genes and organs lack measurements. A staining category does
+    not establish accessible surface density. Related to the hpa parent entry. Data are from overlapping reference
+    sources. Cite the original dataset URL and check third-party terms.
+- id: hpa-v26-tissue-ms
+  name: Human Protein Atlas v26.0 normal-tissue mass spectrometry
+  category: healthy-baseline
+  species:
+  - human
+  description: Tissue protein intensity by Ensembl gene ID and tissue. Entries include missing intensity values.
+  scale: 385,940 rows across 20 tissue labels
+  size_bytes: 2215153
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data
+  download_url: https://www.proteinatlas.org/download/tsv/ms_tissue.tsv.zip
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G31, G32. Provides a separate protein readout for high-risk normal tissues where assayed.
+  agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
+    SHA-256 before reproducing the analysis. Verified archive d501c5bf55e6cfd54fce6e4cdfa1231938d4cd000af6d2ef5c75687744e27178.
+    The companion tissue dictionary is ms_tissue_tissues.tsv.zip.
+  caveats: A blank intensity is missing. Protein intensity does not establish surface accessibility, dosing
+    or therapeutic window. Related to the hpa parent entry. Data are from overlapping reference sources. Cite
+    the original dataset URL and check third-party terms.

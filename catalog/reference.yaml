@@ -6955,3 +6955,46 @@
   caveats: The project is marked COMPLETE. Verify result-to-file and sample links. Mesothelioma and SCLC
     are distinct diseases. Restrict use to technical and histologic comparisons. Legacy EBI terms require
     a separate commercial and redistribution review.
+
+- id: cellosaurus-reference-api
+  name: Cellosaurus cell-line identities, provenance and donor relationships
+  category: reference
+  species:
+  - human
+  - mouse
+  - dog
+  description: Curated cell-line records include synonyms, accession redirects, source species, disease terms,
+    problematic line comments, parent lines and shared origin. The release endpoint identifies the current database
+    version.
+  scale: 169,026 records across species and 29,992 publications in release 57.0 (2026-10-22)
+  modalities:
+  - cell-line
+  - metadata
+  - identity
+  formats:
+  - json
+  - api
+  landing_url: https://www.cellosaurus.org/
+  api: https://api.cellosaurus.org/release-info
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: SIB Swiss Institute of Bioinformatics
+    key_refs:
+    - PMID:29805321
+    - 10.7171/jbt.18-2902-002
+    verified_on: '2026-12-28'
+  last_updated: '2026-10-22'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G31, G33. Detect mislabeled SCLC comparators, contaminated derivatives and related cell lines that
+      would inflate independence across public drug screens.
+  agent_access: Check release-info before use. API schema at https://api.cellosaurus.org/openapi.json. Query
+    /cell-line/{accession} or /search/cell-line using exact accession or quoted identifier. The id,ac,sy,cc,di,oi,hi,ox,ca
+    fields cover identity and origin checks.
+  caveats: Several names can lead to one donor. Absence of a recorded link does not establish independence.
+    Require human species, resolve diagnosis discrepancies and retain the database release in any analysis.
+    Other species are also present.
