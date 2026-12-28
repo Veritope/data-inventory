@@ -2,7 +2,7 @@
 
 **28 December 2026** · [Reviewed records](datasets.tsv) · [Claude Conjectures](conjecture-sources.tsv) · [Study overlaps](study-links.tsv) · [Data dictionary](TABLES.md)
 
-This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 528 reviewed records include 527 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
+This review covers small cell lung cancer (SCLC), microsatellite-stable colorectal cancer (MSS CRC), and the human tissue, model and clinical controls needed to interpret the evidence. The 534 reviewed records include 533 additions and one update to an existing series, [GSE108989](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108989). They include companion releases and references. The number of independent cohorts is smaller. Current access, provenance and caveats live in the [catalog index](../../index.json).
 
 Start with the question that changes how a dataset should be used.
 
@@ -47,6 +47,27 @@ Two examples show why the [protocol and analysis plan index](registry-documents.
 * [NCT05740566, analysis plan, page 1](https://cdn.clinicaltrials.gov/large-docs/66/NCT05740566/SAP_001.pdf#page=1) describes a combined safety analysis for three protocols. Check the study-specific survival analysis separately. The registry labels the [phase III results article](https://pubmed.ncbi.nlm.nih.gov/40454646/) BACKGROUND.
 
 The [sharing statements](registry-sharing.tsv) include 800 studies reporting plans to share individual data. Of these, 453 list access criteria, 272 include a URL and 171 have both. Obtain current terms and any required approval from the study before using individual data. No individual participant data were acquired from these plans.
+
+## Which MSS cases support a matched analysis?
+
+The [GDC project inventory](gdc-projects.tsv) and the [MSI crosswalk](gdc-msi.tsv) distinguish a clinical label matched across sources by case ID from an RNA and protein match on a single GDC sample ID. Use the smaller denominator for the question being asked.
+
+| Study | Primary RNA cases labeled MSS | Same primary sample also has RPPA | Primary and normal RNA in the same case |
+|---|---:|---:|---:|
+| [TCGA-COAD](https://portal.gdc.cancer.gov/projects/TCGA-COAD) | 123 | 78 | 10 |
+| [TCGA-READ](https://portal.gdc.cancer.gov/projects/TCGA-READ) | 66 | 50 | 3 |
+| [CPTAC-2](https://portal.gdc.cancer.gov/projects/CPTAC-2) | 81 | No RPPA in this extract | No normal RNA in this extract |
+
+MSI_STATUS comes from the [TCGA 2012 publication](https://www.cbioportal.org/study/summary?id=coadread_tcga_pub) and [CPTAC 2019](https://www.cbioportal.org/study/summary?id=coad_cptac_2019) annotations in cBioPortal. The table uses exact case matches with a colorectal primary site. Three TCGA-READ cases have a different or unknown site. We left MSI-L as a separate category. We did not use missing annotations, binary clinical fields or numerical MSI scores to assign MSS.
+
+Several other filters change the interpretation.
+
+* **Paired tissue.** Across MSI categories, 41 TCGA-COAD and nine TCGA-READ cases have primary and normal RNA. For [group summaries](gdc-groups.tsv) we required ten contributing cases per project and feature. Only TCGA-COAD meets that threshold for a paired MSS comparison. Normal tissue from a cancer case can differ from tissue from a healthy donor.
+* **Laboratory models.** [HCMI-CMDC](https://portal.gdc.cancer.gov/projects/HCMI-CMDC) has 62 colorectal cases with both tumor and model RNA. Of those, 39 have primary tumor and 25 have metastatic tissue. Two cases occur in both groups. These case links cannot establish which tumor portion gave rise to a model.
+* **Lung histology.** The GDC search for lung site and a recorded small-cell morphology returned six cases in four projects. Some have multiple diagnoses. Do not assign SCLC or pool these cases based on the search alone.
+* **Feature availability.** The 1,226 [RNA files](gdc-files.tsv) all contain MITD1 as ENSG00000158411.11. Neither LINC03112 ID used in the GTEx comparison occurs in this version of the gene model. Gene totals cannot resolve the proposed RNA event in conjecture 322.
+
+[Reproduce the measurements](reproduce/README.md) · [File types](gdc-types.tsv) · [Source queries](gdc-inputs.tsv) · [RPPA antibody IDs](gdc-antibodies.tsv)
 
 ## Matching specimens in the colorectal atlas
 
@@ -115,7 +136,7 @@ The [panel](prism-panel.tsv) includes 66 distinct laboratory models assigned to 
 
 [Anthropic's announcement](https://www.anthropic.com/conjectures) describes candidate discoveries. The [public catalog](https://conjectures.claude.com/) linked to [Genome Gazing](https://conjectures.claude.com/genome-gazing) at review time. We checked every canonical page, reviewed the titles and descriptions, then [scanned the full text and links](conjecture-screen.tsv) for archive identifiers. Both passes returned the same HTML digest for every page. Numbering is sparse. The [screen](conjectures.tsv) contains 270 pages. Of these, 236 contained at least one candidate identifier in the checked formats. We selected 26 for closer reading. Ten yielded relevant source links. Other pages remain in the screening log without an inference about their validity.
 
-The [94 links](conjecture-sources.tsv) cover 87 distinct catalog IDs. There are 69 direct identifier links, seven references to named resources and 18 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
+The [97 links](conjecture-sources.tsv) cover 90 distinct catalog IDs. There are 69 direct identifier links, seven references to named resources and 21 additional context links. Each cited identifier was found in the page text and checked against the catalog. A named reference requires separate version confirmation. These links document source selection. No biological claim is established by a link, accession match or expression count.
 
 | Page | Why the source is useful | Limit on inference |
 |---|---|---|

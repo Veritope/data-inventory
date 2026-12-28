@@ -668,6 +668,56 @@ class HumanOncology(unittest.TestCase):
                 self.assertEqual(r["checked_bytes"], "2048")
                 self.assertEqual(r["content_range"], "bytes 0-2047/" + r["listed_bytes"])
 
+    def test_gdc_expression_inputs(self):
+        files = rows("gdc-files")
+        self.assertEqual(len({r["file_id"] for r in files}), 1726)
+        self.assertEqual(len({r["sha256"] for r in files}), len(files))
+        self.assertEqual(sum(int(r["bytes"]) for r in files), 5185756542)
+        self.assertEqual(len(rows("gdc-inputs")), 54)
+        self.assertEqual(len({r["agid"] for r in rows("gdc-antibodies")}), 487)
+        for r in files:
+            self.assertEqual(r["url"], "https://api.gdc.cancer.gov/data/" + r["file_id"])
+            self.assertRegex(r["provider_md5"], r"^[a-f0-9]{32}$")
+            self.assertEqual(int(r["assay_rows"]), int(r["missing_values"]) + int(r["observed_values"]))
+            if r["assay"] == "rna":
+                self.assertEqual(int(r["assay_rows"]), 60660)
+                self.assertAlmostEqual(float(r["sum_tpm"]), 1e6, delta=0.03)
+            else:
+                self.assertEqual(r["assay"], "rppa")
+                self.assertIn(int(r["assay_rows"]), {247, 487})
+        self.assertEqual(Counter(r["annotation"] for r in files), {"v36": 1159, "vv36": 67, "": 500})
+        self.assertEqual(sum(int(r["missing_values"]) for r in files), 12734)
+        counts = Counter((r["screen"], r["project"], r["assay"]) for r in files)
+        types = Counter()
+        for t in rows("gdc-types"):
+            types[t["screen"], t["project"]] += int(t["files"])
+        for r in rows("gdc-projects"):
+            key = (r["screen"], r["project"])
+            self.assertEqual(types[key], int(r["open_files"]))
+            for a in ("rna", "rppa"):
+                self.assertEqual(counts[key + (a,)], int(r[a + "_files"]))
+                self.assertGreaterEqual(int(r[a + "_samples"]), int(r["shared_samples"]))
+
+    def test_gdc_case_coverage(self):
+        labels = rows("gdc-msi")
+        for r in labels:
+            self.assertEqual(sum(int(v) for k, v in r.items() if k.startswith("bcr_")), int(r["cases"]))
+            self.assertLessEqual(int(r["same_primary_sample_cases"]), int(r["primary_rppa_cases"]))
+            self.assertLessEqual(int(r["same_primary_sample_cases"]), int(r["primary_rna_cases"]))
+        mss = [r for r in labels if r["site_scope"] == "colorectal" and r["msi_status"] == "MSS"]
+        self.assertEqual(sum(int(r["primary_rna_cases"]) for r in mss), 270)
+        self.assertEqual(sum(int(r["same_primary_sample_cases"]) for r in mss), 128)
+        self.assertEqual(sum(int(r["primary_normal_cases"]) for r in mss), 13)
+        groups = rows("gdc-groups")
+        self.assertEqual(Counter(r["assay"] for r in groups), {"rna": 27, "rppa": 12})
+        self.assertEqual(sum(int(r["reported_features"]) for r in groups), 1643364)
+        self.assertEqual(len({(r["assay"], r["row"]) for r in groups}), len(groups))
+        for r in groups:
+            self.assertGreaterEqual(int(r["cases"]), int(r["minimum_contributors"]))
+            self.assertEqual(bool(r["reference_role"]), r["summary"] == "paired_difference")
+            self.assertGreaterEqual(int(r["target_samples"]), int(r["cases"]))
+            self.assertGreaterEqual(int(r["target_files"]), int(r["target_samples"]))
+
 
 if __name__ == "__main__":
     unittest.main()

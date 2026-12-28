@@ -165,3 +165,22 @@ python3 "$tools/clinical/check_sources.py" "$work/registry" --mode documents
 ~~~
 
 Append `--offline` to either source check to require previously downloaded files. Read `pdf_nct_match` as a text extraction check only. To repeat that check, use Poppler's `pdftotext -layout -enc UTF-8`, remove whitespace, uppercase the resulting text and search for the NCT ID. PDF extraction can differ by Poppler version.
+
+### GDC RNA and reverse phase protein arrays
+
+Results draw on the National Cancer Institute's [Genomic Data Commons](https://gdc.cancer.gov/) release 46.0. Acknowledge the specific contributing programs in [the manifest](../gdc-projects.tsv), including [The Cancer Genome Atlas](https://www.cancer.gov/ccg/research/genome-sequencing/tcga), CPTAC-2, HCMI-CMDC, PE-CGS COPECC and Exceptional Responders, and the participants who contributed. For the cBioPortal case annotations cite [TCGA, 2012](https://doi.org/10.1038/nature11252) and [Vasaikar et al., 2019](https://doi.org/10.1016/j.cell.2019.03.030). Check [GDC policies](https://gdc.cancer.gov/access-data/data-access-policies) and source-specific rights. Do not attempt identification or share a working cache. Public file IDs and checksums are included. The extracted case and sample links remain local to the build.
+
+Python 3.11 or later, NumPy, pandas and h5py are sufficient. The first step fetches 54 metadata inputs. The next also obtains the 1,726 public TSVs with checksum checks. The scripts reuse the private cache and stop on changed content. Keep Python assertions enabled.
+
+~~~bash
+python3 "$tools/gdc/acquire.py" "$work/gdc-cache" --metadata-only
+python3 "$tools/gdc/acquire.py" "$work/gdc-cache"
+python3 "$tools/gdc/build.py" "$work/gdc-cache" "$work/gdc"
+python3 "$tools/gdc/verify.py" "$work/gdc" --cache "$work/gdc-cache"
+python3 "$tools/gdc/query.py" MITD1 --root "$work/gdc" --msi MSS --paired
+python3 "$tools/gdc/query.py" AGID00001 --root "$work/gdc" --msi MSS --assay rppa --matched
+~~~
+
+The build uses RNA tpm_unstranded and the reported RPPA protein_expression. First average available files per sample, then samples of the same role per case. A paired result is a within-case difference between the two role means. A same-sample comparison requires both assays on that sample. The clinical scope uses the three colorectal sites. The PE-CGS project has tumor tissue and primary descriptors without a sample type. It has its own unspecified group.
+
+Means, medians and linearly interpolated quartiles weight contributing cases equally. Positive counts mean values above zero on the reported scale, or positive differences for paired results. RPPA zero has no universal biological threshold. For fewer than ten contributors, stored continuous summaries are NaN, the positive count is a placeholder zero and the query omits those statistics. The threshold is an analysis choice. It provides no guarantee of power. The independent numeric check reads every original file and recomputes all six statistics on all 1,643,364 reported feature and group combinations. Comparisons are descriptive. No adjustment for case mix, tissue composition or batch is implied.
