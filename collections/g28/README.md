@@ -270,3 +270,38 @@ python3 verify_ecdna_overlap.py --replay /tmp/g28-vdb
 ```
 
 Hashes refer to the archive representations inspected on 2026-12-28. Reinspect the layout if the archive changes. No raw reads or per-base qualities are included.
+
+## H2170 amplified regions, fusions and perturbations
+
+Use [amplicon-runs.tsv](amplicon-runs.tsv) to select 38 public runs from five series. Twenty are H2170. The 74 FASTQ paths, sizes and MD5 values come from ENA. [amplicon-files.tsv](amplicon-files.tsv) records five fully hashed GEO supplements. [amplicon-members.tsv](amplicon-members.tsv) maps 52 compressed files by GSM with byte sizes, SHA256 values and decompressed line counts. The spelling of model names varies across the HiChIP deposit.
+
+| Series | What to link | Critical constraint |
+|---|---|---|
+| GSE293274 | Rapid and ligation DNA with the three deposited graph segments | Ligation contributed to assembly. Test joins separately. |
+| GSE293273 | RNA and ATAC barcodes from the companion scAmp dataset | Paired measurements on a cell model. ATAC signal depends on accessibility. |
+| GSE247056 | NT1, NT2, MYCp1, MYCp2 H2170 RNA | One run per guide. RSEM uses hg19. |
+| GSE228246 | 24 HiChIP runs including six H2170 runs and additional lung and colorectal models | hg19 coordinates. The H2170 guide labels overlap only in NT2 and MYCp1. |
+| GSE287607 | Two controls, two ACK1 WT and two ACK1 IDR mutant RNA runs | Test the same splice sites in a different study of this model. |
+
+[amplicon-depmap.tsv](amplicon-depmap.tsv) lists seven hashed files from [DepMap 24Q2](https://doi.org/10.25452/figshare.plus.25880521.v1). Match H2170 using ACH-000481. Link profile-level calls only after consulting the assay maps. Counts of rows are data records excluding headers. Respect the release attribution requirements. The other studies have separate terms.
+
+Run the Python 3.11+ checks in this directory. Omit options for offline consistency checks. Pass original filenames to verify local downloads.
+
+```sh
+python3 verify_amplicon_runs.py --live --files /path/to/geo
+python3 verify_amplicon_profiles.py --live --files /path/to/24q2
+python3 verify_amplicon_joins.py
+```
+
+### Replaying two local graph comparisons
+
+[amplicon-archives.tsv](amplicon-archives.tsv) identifies the normalized SRA objects separately from the concatenated READ fields. [amplicon-joins.tsv](amplicon-joins.tsv) compares inward-anchored read intervals with direct concatenation at two 0M links and with two alternate templates. Use the supplied C++17 programs for full replay. On Debian x86-64 with the NCBI VDB development files, zlib and Python edlib 1.3.9, put the original compressed GFA and both normalized archives named SRR32906804.sra and SRR32906805.sra in one directory.
+
+```sh
+inc=/usr/include/ncbi-vdb
+g++ -O3 -std=c++17 -I"$inc" -I"$inc/cc/gcc/x86_64" -I"$inc/cc/gcc" -I"$inc/os/unix" amplicon_capture.cpp -lncbi-vdb -o capture
+g++ -O3 -std=c++17 amplicon_ends.cpp -lz -o ends
+python3 verify_amplicon_joins.py --folder /path/to/inputs --capture ./capture --ends ./ends
+```
+
+The checker fetches a 208-base [hg38 interval](https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr8;start=127639025;end=127639233) or reads its cached JSON with `--gap`. The 1R to 3L test inserts its reverse complement. The 3R to 1L test skips the first 47 bases of edge 1. Relative to direct concatenation these templates lowered edit distance for 147 of 147 and 145 of 145 even rapid spots and 396 of 398 and 451 of 452 ligation spots. Odd rapid spots informed the diagnostic. The even split tests internal consistency after the initial screen. It is not independent replication. Both fits are conditional on finding the inward anchors. Other nearby templates could fit. Preserve the unmodified graph and avoid inferring a unique breakpoint, complete circle, splice product or peptide from these comparisons.

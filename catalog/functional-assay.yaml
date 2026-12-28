@@ -36081,3 +36081,133 @@
     before analysis.
   caveats: Check species and assay context. This is laboratory model evidence. Verify the license before redistribution
     or commercial reuse.
+- id: h2170-myc-crispri-rna-gse247056
+  name: MYC promoter CRISPR interference and RNA in H2170 (GSE247056)
+  category: functional-assay
+  species:
+  - human
+  description: Four H2170 bulk RNA libraries with the NT1 and NT2 controls and the MYCp1 and MYCp2 guides,
+    with one paired run and one RSEM result per guide.
+  scale: 4 runs, 118,783,377 spots, 35,872,579,854 bases, 8 ENA FASTQ links. GEO supplement 9,543,680
+    bytes
+  modalities:
+  - bulk-rna-seq
+  - crispri
+  - gene-expression
+  formats:
+  - tar
+  - fastq
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247056
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE247nnn/GSE247056/suppl/GSE247056_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1036170&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE247056
+  - PRJNA1036170
+  - SRP470345
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMC11271278
+  relevance:
+    programs:
+    - presentation
+    why: G28 can compare MYC promoter dependence with expression of co-amplified genes and count reads
+      across candidate splice junctions.
+  agent_access: Checked 2026-12-28. Filter collections/g28/amplicon-runs.tsv by series. See amplicon-files.tsv
+    for the GEO SHA256 and verify_amplicon_runs.py for metadata replay. Join the four hg19 RSEM members
+    in amplicon-members.tsv by GSM. Use the raw reads to test a junction outside that annotation. The
+    HiChIP companion GSE228246 includes a subset of guide labels.
+  caveats: Each guide was sequenced once. Distinct perturbations differ from independent replicates of
+    one construct. A zero gene estimate is insufficient to rule out chimeric reads. Check commercial use
+    and redistribution terms.
+- id: enhancer-hijacking-hichip-gse228246
+  name: H3K27ac HiChIP in amplified cancer lines and H2170 MYC perturbations (GSE228246)
+  category: functional-assay
+  species:
+  - human
+  description: Chromatin contact profiles across cancer cell models including HT29, H446, H1876 and H2170.
+    Six H2170 runs include two H3K27ac samples and two each with NT2 and MYCp1 guides. Each run has interchromosomal
+    and intrachromosomal contact files.
+  scale: 24 runs, 1,362,780,487 spots, 206,075,161,610 bases, 48 ENA FASTQ links. GEO supplement 180,142,080
+    bytes
+  modalities:
+  - hichip
+  - chromatin-interactions
+  - crispri
+  - ecDNA
+  formats:
+  - tar
+  - bedpe
+  - fastq
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE228246
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE228nnn/GSE228246/suppl/GSE228246_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA949128&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE228246
+  - PRJNA949128
+  - SRP429469
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMC11271278
+  relevance:
+    programs:
+    - presentation
+    why: G28 can test physical proximity of amplified loci and compare perturbations with GSE247056. Includes
+      models relevant to EP-001 and EP-003.
+  agent_access: Checked 2026-12-28. Filter collections/g28/amplicon-runs.tsv by series. See amplicon-files.tsv
+    for the GEO SHA256 and verify_amplicon_runs.py for metadata replay. Use amplicon-members.tsv to locate
+    48 hg19 BEDPE files by GSM. Keep samples with differing run and archive labels linked via accession.
+    Reconcile genome builds before intersecting the graph.
+  caveats: Contacts can reflect copy number and rearrangement. A contact alone does not specify enhancer
+    function or a spliced RNA. Only NT2 and MYCp1 are represented among the H2170 guide labels. Check
+    commercial use and redistribution terms.
+- id: h2170-ack1-rna-gse287607
+  name: H2170 RNA under ACK1 wild-type and mutant conditions (GSE287607)
+  category: functional-assay
+  species:
+  - human
+  description: Paired RNA sequencing in the H2170 lung squamous carcinoma model with two controls, two
+    wild-type ACK1 and two IDR mutant ACK1 libraries. Includes the raw gene count table.
+  scale: 6 runs, 165,362,088 spots, 49,608,626,400 bases, 12 ENA FASTQ links. GEO supplement 524,772 bytes
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  - perturbation
+  formats:
+  - txt
+  - fastq
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287607
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE287nnn/GSE287607/suppl/GSE287607_raw_counts.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1213808&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE287607
+  - PRJNA1213808
+  - SRP558794
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:40581662
+  relevance:
+    programs:
+    - presentation
+    why: G28 can test H2170 junctions outside the MYC study and distinguish recurrent RNA structures in
+      the model from perturbation-specific effects.
+  agent_access: Checked 2026-12-28. Filter collections/g28/amplicon-runs.tsv by series. See amplicon-files.tsv
+    for the GEO SHA256 and verify_amplicon_runs.py for metadata replay. Use the two controls SRR32064874
+    and SRR32064875 as within-study comparators. Keep the ACK1 conditions separate. Analyze junctions
+    directly from the paired reads.
+  caveats: Six libraries represent one cell model. The gene count matrix alone cannot identify the splice
+    products or coding frame. Check commercial use and redistribution terms.

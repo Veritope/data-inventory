@@ -12100,3 +12100,48 @@
   api: https://zenodo.org/api/records/17349024
   size_bytes: 5265919032
   last_updated: '2025-10-14'
+- id: scamp-h2170-multiome-gse293273
+  name: Joint RNA and chromatin accessibility in NCI-H2170 (GSE293273)
+  category: single-cell
+  species:
+  - human
+  description: 10x Multiome gene expression and ATAC libraries from the same lung squamous carcinoma model.
+    The processed RDS contains RNA and accessibility count matrices with 7,958 barcodes per assay.
+  scale: 2 runs, 1,145,392,169 spots, 121,901,416,123 bases, 4 ENA FASTQ links. GEO supplement 1,528,175,553
+    bytes
+  modalities:
+  - single-cell-rna-seq
+  - single-cell-atac-seq
+  - multiome
+  - ecDNA
+  formats:
+  - rds
+  - fastq
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293273
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293273/suppl/GSE293273_NCIH2170_multiome_doublet_correctly_removed_with_ChromVAR_02192025.rds
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1243469&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE293273
+  - PRJNA1243469
+  - SRP574030
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:42706270
+    - PMC13550473
+  relevance:
+    programs:
+    - presentation
+    why: G28 can assess whether expression markers of amplified regions transfer to chromatin accessibility
+      using the companion graph in GSE293274.
+  agent_access: Checked 2026-12-28. Filter collections/g28/amplicon-runs.tsv by series. See amplicon-files.tsv
+    for the GEO SHA256 and verify_amplicon_runs.py for metadata replay. Use SRR32907022 for expression
+    and SRR32907021 for accessibility. Match barcodes and verify sparse count layers before testing the
+    two modalities together.
+  caveats: Use untransformed counts and account for depth and barcode dependence. ATAC counts are sensitive
+    to peak accessibility and cannot separately identify DNA copy number. The libraries share a model
+    and a study. Check commercial use and redistribution terms.

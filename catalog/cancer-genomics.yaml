@@ -71606,3 +71606,89 @@
     as one evidence source. The full read length distributions and 32 of 32 sampled quality vectors agree.
     See verify_ecdna_overlap.py. Other groups do not imply biological independence. Verify commercial
     and redistribution terms.
+- id: scamp-h2170-ont-gse293274
+  name: Rapid and ligation nanopore libraries and assembly graph in NCI-H2170 (GSE293274)
+  category: cancer-genomics
+  species:
+  - human
+  description: Adaptive nanopore sequencing of the amplified NCI-H2170 lung squamous carcinoma model.
+    Includes a ligation assembly with three sequence segments and four oriented links connecting regions
+    on chromosomes 8 and 17.
+  scale: 2 runs, 258,447 spots, 3,379,119,792 bases, 2 ENA FASTQ links. GEO supplement 644,647 bytes
+  modalities:
+  - long-read-dna-seq
+  - structural-variants
+  - ecDNA
+  formats:
+  - gfa
+  - sra
+  - fastq
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293274
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293274/suppl/GSE293274_assembly_graph_ligation_asm_coverage_40_4Mb.gfa.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1243468&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,experiment_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv
+  license: unknown
+  access: open
+  accessions:
+  - GSE293274
+  - PRJNA1243468
+  - SRP574032
+  provenance:
+    maintainer: NCBI GEO and SRA and EMBL-EBI ENA
+    key_refs:
+    - PMID:42706270
+    - PMC13550473
+  relevance:
+    programs:
+    - presentation
+    why: G28 can compare amplified genomic paths with the exon order of reported WIPF2 and CCDC26 fusions.
+      Companion data to GSE293273.
+  agent_access: Checked 2026-12-28. Filter collections/g28/amplicon-runs.tsv by series. See amplicon-files.tsv
+    for the GEO SHA256 and verify_amplicon_runs.py for metadata replay. Use amplicon-archives.tsv for
+    normalized SRA objects and amplicon-joins.tsv for a local template diagnostic. Compare SRR32906804
+    (rapid) with SRR32906805 (ligation) using verify_amplicon_joins.py.
+  caveats: Coverage is enrichment dependent. The two preparations share a cell line and ligation informed
+    assembly. A supported link does not establish one full circle or an expressed transcript. Check commercial
+    use and redistribution terms.
+- id: depmap-24q2-fusions-segments
+  name: DepMap 24Q2 fusion calls and profile-level copy number segments
+  category: cancer-genomics
+  species:
+  - human
+  description: Broad DepMap 24Q2 filtered fusion calls by model, unfiltered calls by profile, absolute
+    and relative copy number segments, model metadata and two default profile maps. Selected structural
+    files complement the expression tables in this release.
+  scale: 47,172 filtered calls across 1,514 models, 375,595 unfiltered calls across 1,533 profiles, 702,454
+    absolute and 568,530 relative segment rows
+  modalities:
+  - gene-fusions
+  - copy-number
+  - structural-variants
+  - cancer-cell-lines
+  formats:
+  - csv
+  - json
+  landing_url: https://api.figshare.com/v2/articles/25880521/files/46494667
+  download_url: https://ndownloader.figshare.com/files/46494667
+  api: https://api.figshare.com/v2/articles/25880521/versions/1
+  license: CC BY 4.0
+  access: open
+  accessions:
+  - DepMap-24Q2
+  - Figshare-25880521
+  provenance:
+    maintainer: Broad Institute, DepMap
+    key_refs:
+    - 10.25452/figshare.plus.25880521.v1
+  relevance:
+    programs:
+    - presentation
+    why: G28 can connect called fusion breakpoints to splice sites, dosage and cell-line models with separate
+      genomic and RNA studies. Includes EP-001 and EP-003 models.
+  agent_access: Verified 2026-12-28. Use collections/g28/amplicon-depmap.tsv for seven versioned file
+    IDs, MD5 and SHA256 values and row counts. Join by ModelID or ProfileID with the assay-specific default
+    maps. Direct download is OmicsFusionFiltered.csv. Use the version API for the complete release.
+  caveats: Filtered and unfiltered tables overlap. Profile IDs are assay specific. Fusion calls require
+    sequence confirmation and the segments alone do not distinguish extrachromosomal copies. Attribute
+    the release and check terms for any additional linked data.
