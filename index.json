@@ -31488,7 +31488,7 @@
       ],
       "why": "Resolve DNA breakpoints in human cell models and compare independent DNA and RNA assays for EP-003 and EP-001. Check lineage and identity before transferring results to a disease cohort."
     },
-    "agent_access": "Filter inventory by datatype wgs or wes and reference_genome hg38. Resolve public cram_bam_url and crai_bai_url using https://depmap-omics-ccle.s3.amazonaws.com/ for the bucket prefix. Verify coordinate sorting, byte ranges, reference match and model ID. A CRAM slice requires the correct reference. Use local caches.",
+    "agent_access": "Filter inventory by datatype wgs or wes and reference_genome hg38. Resolve public cram_bam_url and crai_bai_url using https://depmap-omics-ccle.s3.amazonaws.com/ for the bucket prefix. Verify coordinate sorting, byte ranges, reference match and model ID. A CRAM slice requires the correct reference. Use local caches. Use collections/g28/ccle-alignments.tsv and ccle-assays.tsv to select the precise profile. A WES profile and a WGS profile can share a model ID but differ from the 24Q2 DNA default. The crosswalk verifies 932 RNA plus WGS pairs, including 12 with different model conditions.",
     "caveats": "Overlaps depmap-ccle and depmap-ccle-aws-rna-alignments. Multiple assays and stocks of a line do not add independent patients. ACH-000467 is labeled COAD in the inventory but Cellosaurus CVCL_2917 identifies an HSC-57 derivative. Do not count it as authenticated CRC.",
     "agent_automatable": true,
     "open_access": true,
@@ -31538,7 +31538,7 @@
       ],
       "why": "For EP-003-HUMAN-MSS-CRC G28, test the exact mutant RNA sequence in human colorectal cancer models with DNA-confirmed APC frameshifts. Retained unmapped mates can recover a deleted sequence absent from mapped-only counts."
     },
-    "agent_access": "Open CSV. Filter datatype=rna and check reference_genome. Replace the s3://depmap-omics-ccle/ prefix of cram_bam_url with https://depmap-omics-ccle.s3.amazonaws.com/ for anonymous HTTPS range reads. Join model_id to ModelID in DepMap Public 24Q4 files indexed by https://api.figshare.com/v2/articles/27993248 for somatic mutations and signatures.",
+    "agent_access": "Open CSV. Filter datatype=rna and check reference_genome. Replace the s3://depmap-omics-ccle/ prefix of cram_bam_url with https://depmap-omics-ccle.s3.amazonaws.com/ for anonymous HTTPS range reads. Join model_id to ModelID in DepMap Public 24Q4 files indexed by https://api.figshare.com/v2/articles/27993248 for somatic mutations and signatures. See collections/g28/ccle-alignments.tsv, ccle-assays.tsv and verify_aws_pairs.py. Of 1,123 RNA objects 920 lack a listed index, all hg19 BAM. There are 1,025 exact RNA profile matches to the 24Q2 model defaults.",
     "caveats": "Read-level subset of depmap-ccle overlapping srp186687-ccle-splice-junctions. This inventory counts models and shares source material with DepMap. The Figshare DOI identifies companion genotype tables. The AWS registry links DepMap terms. Rights for alignment redistribution or training were not independently verified. Assemblies and aliquots vary. RNA alone does not demonstrate translation.",
     "agent_automatable": true,
     "open_access": true,

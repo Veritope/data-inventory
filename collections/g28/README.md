@@ -388,3 +388,20 @@ Run `python3 -B collections/g28/verify_lung_depth.py` to check the table and joi
 * For GSE210998 the six runs belong to three models. The archive instead has two types of summary under the first replicate accession for each model. Use the [archive members](translation-members.tsv) and [supplement checksums](translation-files.tsv) to separate these units. The 13 checked files cover nine studies. For GSE279472 the map covers the raw run metadata only.
 
 Run `python3 verify_translation.py` to check the snapshot. Add `--live` to rebuild the joins from GEO and ENA or `--files DIR` to verify downloaded supplements and the matrix mapping. All checks use public study metadata and file structure. Footprint counts alone cannot establish translation of a specific isoform or HLA presentation.
+
+### Matching raw CCLE alignments to the actual profiles
+
+[Alignment records](ccle-alignments.tsv) retain the assembly, model condition, sample ID, profile ID, file size and publicly listed index for 2,547 alignment files in the [AWS inventory](https://depmap-omics-ccle.s3.amazonaws.com/metadata/inventory.csv). [Model rows](ccle-assays.tsv) connect 1,131 models to their RNA, whole-genome and exome profiles. Use the model ID for the line, the condition ID for the recorded culture condition and the profile ID for the actual assay.
+
+The last two fields of each model row have four flags. In order, a value of 1 means the two condition IDs agree, the two reference build labels agree, both indexes are listed, and both profiles match the corresponding model defaults in [DepMap 24Q2](https://doi.org/10.25452/figshare.plus.25880521.v1). NA means at least one assay is missing.
+
+| Assays | Both present | Same condition | Same build | Both indexes listed | Both defaults | All four |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RNA and WGS | 932 | 920 | 105 | 172 | 355 | 5 |
+| RNA and WES | 483 | 480 | 42 | 82 | 395 | 32 |
+
+Each of the four checks answers a separate question. A missing index can require streaming and a different assembly can require coordinate conversion. A different default calls for checking which DNA profile produced a published genotype or copy-number table. Many models have both WES and WGS. Different defaults do not invalidate an assay. RNA and DNA from the same model are related measurements. Model counts do not establish independent donors, authenticity or cancer subtype. Preserve the identity warning for ACH-000467 in the DNA record.
+
+H2170 (ACH-000481) illustrates the distinction. PR-oxG0N4 RNA uses hg19 with no index listed. PR-R8t2N2 WGS has an hg38 index and is the 24Q2 DNA default. PR-k2Nrz8 WES has an hg38 index and is a different profile. All three use the same condition ID. The exact CCLE name joins to TenPx12 channel 128c in [the TMT map](ccle-channels.tsv). There are exact TMT labels for 372 models. This name join requires a unique nonempty CCLEName in Model.csv. Retain repeated channels as related observations. A channel label does not establish protein detection.
+
+Run `python3 -B collections/g28/verify_aws_pairs.py` from the repository root. Add `--live` to recheck the metadata against the 28 December 2026 AWS inventory snapshot and two 24Q2 source tables by SHA256. A changed upstream file prompts a review. The verifier downloads metadata only. Missing index values describe this snapshot. Alignment availability, reference checksums, usage rights and individual read quality require separate checks.
