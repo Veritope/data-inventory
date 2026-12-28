@@ -5569,11 +5569,10 @@
   category: cancer-genomics
   species:
   - human
-  description: 'Longitudinal multi-region whole-genome and whole-exome sequencing of 160 human small
-    cell lung cancer (SCLC) tumor samples with matched normals across 65 patients spanning pre-treatment,
-    chemotherapy/immunotherapy response, and relapse/autopsy (cBioPortal sclc_uc_2024). Maps clonal
-    evolutionary trajectories, platinum-induced hypermutation, and antigen-presentation escape under
-    therapy.
+  description: 'Longitudinal multi-region whole-genome and whole-exome sequencing of 160 human small cell
+    lung cancer (SCLC) tumor samples with matched normals across 65 patients spanning pre-treatment, chemotherapy/immunotherapy
+    response, and relapse/autopsy (cBioPortal sclc_uc_2024). Maps clonal evolutionary trajectories, platinum-induced
+    hypermutation, and antigen-presentation escape under therapy.
 
     '
   scale: 160 longitudinal SCLC tumor samples with matched normals from 65 patients
@@ -5590,7 +5589,7 @@
   landing_url: https://www.cbioportal.org/study/summary?id=sclc_uc_2024
   download_url: https://datahub.assets.cbioportal.org/sclc_uc_2024.tar.gz
   api: https://www.cbioportal.org/api/studies/sclc_uc_2024
-  license: 'CC BY 4.0'
+  license: CC BY 4.0
   license_url: https://creativecommons.org/licenses/by/4.0/
   access: open
   provenance:
@@ -5598,33 +5597,36 @@
     key_refs:
     - 10.1038/s41586-024-07177-7
     - PMID:38480884
+    verified_on: '2026-12-28'
   last_updated: '2024'
   relevance:
     programs:
     - presentation
     - design
-    why: 'Essential longitudinal human SCLC therapy-evolution cohort for EP-001-HUMAN-SCLC: quantifies
-      post-platinum clonal branching, HLA/B2M/APM loss, and recurrence dynamics.
+    why: 'Essential longitudinal human SCLC therapy-evolution cohort for EP-001-HUMAN-SCLC: quantifies post-platinum
+      clonal branching, HLA/B2M/APM loss, and recurrence dynamics.
 
       '
-  agent_access: 'Processed clinical, somatic mutation (`sclc_uc_2024_mutations`), and RNA-seq FPKM
-    (`sclc_uc_2024_mrna_seq_fpkm`) tables are openly fetchable without auth via the cBioPortal REST API
-    (study sclc_uc_2024) and direct cBioPortal datahub tarball. Raw sequencing reads are under controlled
-    EGA access.
+  agent_access: 'Processed clinical, somatic mutation (`sclc_uc_2024_mutations`), and RNA-seq FPKM (`sclc_uc_2024_mrna_seq_fpkm`)
+    tables are openly fetchable without auth via the cBioPortal REST API (study sclc_uc_2024) and direct cBioPortal
+    datahub tarball. Raw sequencing reads are under controlled EGA access.
 
     '
-  caveats: 'Article is open access CC BY 4.0, while raw EGA reads require controlled access; verify
-    processed table redistribution terms before external release. Like `sclc_ucologne_2015`, cBioPortal
-    `sclc_uc_2024` exposes **NO** gene-level, segmented, or arm-level (`chr17p`) CNA molecular profile
-    in the live API (`mutations` and `mrna_seq_fpkm` only). Shares institutional lineage with
-    sclc-ucologne-2015 — verify patient overlap when counting independent cohorts (N_eff). CRITICAL
-    RNA-SEQ HYGIENE: 24/62 (38.7%) of cBioPortal RNA-seq samples (22 CTC-PDX + 2 metastasis-PDX; 20/52
-    patients PDX-only) are mouse-passaged xenografts where loss of human stroma/leukocytes artificially
-    depresses human B2M (1093.6 -> 174.1 FPKM) and HLA-A (45.8 -> 12.2 FPKM) while inflating EZH2/DLL3/
-    SEZ6/SLFN11 — always filter out PDX ACQUISITION_SITE entries (leaving 32 direct human patients)
-    before tumor-microenvironment, MHC-I, or target-coverage analyses.
+  caveats: 'Article is open access CC BY 4.0, while raw EGA reads require controlled access; verify processed
+    table redistribution terms before external release. Like `sclc_ucologne_2015`, cBioPortal `sclc_uc_2024`
+    exposes **NO** gene-level, segmented, or arm-level (`chr17p`) CNA molecular profile in the live API (`mutations`
+    and `mrna_seq_fpkm` only). Shares institutional lineage with sclc-ucologne-2015 — verify patient overlap
+    when counting independent cohorts (N_eff). CRITICAL RNA-SEQ HYGIENE: 24/62 (38.7%) of cBioPortal RNA-seq
+    samples (22 CTC-PDX + 2 metastasis-PDX; 20/52 patients PDX-only) are mouse-passaged xenografts where loss
+    of human stroma/leukocytes artificially depresses human B2M (1093.6 -> 174.1 FPKM) and HLA-A (45.8 ->
+    12.2 FPKM) while inflating EZH2/DLL3/ SEZ6/SLFN11 — always filter out PDX ACQUISITION_SITE entries (leaving
+    32 direct human patients) before tumor-microenvironment, MHC-I, or target-coverage analyses. Mutation
+    coverage requires a separate check. The public study lists 160 sequenced samples but returns mutation
+    calls on only 65 sample records. Consult the patient-level union in George et al. Supplementary Table
+    6. A zero count with missing mutation burden cannot be read as specimen-level wild type. Do not infer
+    longitudinal mutation losses from these portal records. Use the publication for longitudinal analyses
+    and distinguish direct human samples from passaged material.'
 
-    '
 - id: asclc-msk-2024
   name: Atypical Small Cell Lung Cancer — Rekhtman et al. 2024/2025 (MSK, Cancer Discovery / cBioPortal asclc_msk_2024)
   category: cancer-genomics
@@ -11475,8 +11477,8 @@
   category: cancer-genomics
   species:
   - human
-  description: Baseline tissue counts cover 12 subject labels. Six records have partial-response labels
-    and six are non-PR in the encorafenib, cetuximab and nivolumab trial.
+  description: Baseline tissue counts cover 12 subject labels. Six records have partial-response labels and
+    six are non-PR in the encorafenib, cetuximab and nivolumab trial.
   scale: 12 GEO sample records
   modalities:
   - bulk-rna-seq
@@ -11496,16 +11498,22 @@
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - GSE302922
+    - PMID:40882637
+    - PMC12431688
+    - 10.1016/j.ccell.2025.08.002
+    - NCT04017650
     verified_on: '2026-12-28'
   relevance:
     programs:
     - presentation
     - design
     why: EP-003 molecularly defined baseline comparison with paired blood RNA in GSE302921.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata.
-  caveats: All 12 subject labels also occur in GSE302921. The tissue subset is selected and balanced by
-    the reported response label. Dataset reuse terms unverified.
+  agent_access: The paper identifies GSE302922 as the tissue series. All 12 public subject labels occur in
+    GSE302921, but none of the tissue count column names match the GEO titles directly. Use unmatched assay
+    summaries pending a verified crosswalk.
+  caveats: Selected baseline subset balanced by reported response. No positional assignment of expression
+    columns to clinical labels. Preserve a shared evaluation split with GSE302921. Check study reuse terms.
+
 - id: geo-gse302921-mss-braf-crc-evrna
   name: Paired extracellular vesicle RNA in BRAF V600E MSS colorectal cancer (GEO GSE302921)
   category: cancer-genomics
@@ -11533,16 +11541,23 @@
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - GSE302921
+    - PMID:40882637
+    - PMC12431688
+    - 10.1016/j.ccell.2025.08.002
+    - NCT04017650
     verified_on: '2026-12-28'
   relevance:
     programs:
     - presentation
     - design
     why: EP-003 paired blood marker assessment against the tumor subset in GSE302922.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata.
-  caveats: Blood vesicles have multiple possible cellular sources. All 12 tissue labels recur in this series
-    and should share the same evaluation split. Dataset reuse terms unverified.
+  agent_access: The count table has 19,944 gene rows. All 50 expression headers match GEO titles exactly.
+    Pair by subject and draw field, independent of column order. The publication identifies the assay in its
+    Key Resources Table.
+  caveats: Pre- and on-treatment blood in an MSS BRAF V600E trial. A later draw is not proof of progression.
+    EVs have multiple cellular sources. Raw counts precede the article’s CIBERSORTx processing. All 12 tissue
+    labels recur here, so use a shared evaluation split. Check study reuse terms.
+
 - id: geo-gse302917-crc-ras-wt-trial-rna
   name: Advanced RAS wild-type colorectal cancer RNA before and after treatment (GEO GSE302917)
   category: cancer-genomics
@@ -41911,8 +41926,8 @@
   category: cancer-genomics
   species:
   - human
-  description: Processed RNA sequencing workbook from an investigation of transcriptional plasticity in
-    human cancer models under ERK pathway inhibition.
+  description: Processed RNA sequencing workbook from an investigation of transcriptional plasticity in human
+    cancer models under ERK pathway inhibition.
   scale: 42 GEO records. Four cell-line labels and four treatment labels.
   modalities:
   - rna-seq
@@ -41937,20 +41952,12 @@
     programs:
     - design
     why: G31. Provides a comparison of ERK response and longer exposure in signaling pathway studies.
-  agent_access: GEO metadata and the processed file are accessible. The public 10,485,760-byte XLSX ends
-    inside a worksheet and lacks a ZIP central directory. Nine complete worksheets passed CRC checks, covering
-    only 27 of 42 profiles. Recheck file integrity against the source if a replacement appears.
-  caveats: Incomplete workbook at verification. Recovered sheets do not cover all conditions or the full
-    model set. Avoid incomplete worksheets and do not treat this copy as the full study. Check compound
-    combinations and separate data reuse terms.
-  agent_automatable: true
-  open_access: true
-  feeds_stages:
-  - 0
-  - 2
-  - 3
-  ingest_endpoint: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE237nnn/GSE237177/suppl/GSE237177_Processed_RNA_seq_data.xlsx
-  commercial_use: null
+  agent_access: GEO metadata and the processed file are accessible. The public 10,485,760-byte XLSX ends inside
+    a worksheet and lacks a ZIP central directory. Nine complete worksheets passed CRC checks, covering only
+    27 of 42 profiles. Recheck file integrity against the source if a replacement appears.
+  caveats: Incomplete workbook at verification. Recovered sheets do not cover all conditions or the full model
+    set. Avoid incomplete worksheets and do not treat this copy as the full study. Check compound combinations
+    and separate data reuse terms.
 
 - id: geo-gse317536-uveal-melanoma-primary-metastatic
   name: Primary and metastatic uveal melanoma transcriptional profiles (GSE317536)
@@ -44489,3 +44496,621 @@
     or stocks do not constitute independent donors. This is a derived resource that reuses component arrays.
     Do not use it as an independent check of those inputs. Confirm data terms before redistribution.
   download_url: https://discover.nci.nih.gov/cellminer/download/processeddataset/nci60_DNA__Combined_aCGH_gene_summary.zip
+
+- id: geo-gse216561-plasma-ev-crc-lung
+  name: Human plasma and extracellular vesicle RNA across colorectal cancer, lung cancer and controls
+  category: cancer-genomics
+  species:
+  - human
+  description: Public plasma and EV count table from the same collection study. Standard human Ensembl gene
+    records can be separated from additional feature types.
+  scale: 113 study profiles. 42 colorectal, 38 lung and 33 healthy records. Exact paired fraction stems give
+    44 comparisons including 19 colorectal, 18 lung and 7 healthy.
+  modalities:
+  - plasma-rna
+  - extracellular-vesicle-rna
+  - paired-fractions
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE216561&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE216561
+  - PRJNA894211
+  provenance:
+    maintainer: Tsinghua University / NCBI GEO
+    key_refs:
+    - PMID:39031987
+    - PMC11259601
+    - 10.1002/ctm2.1760
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Tests whether detection and rank behavior also occur across fractions
+      from a shared clinical source.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE216561&targ=gsm&form=text&view=brief.
+    Selected data table downloaded, SHA-256 checked and parsed.
+  caveats: Aliquots are distinct biological fractions. No on-treatment time series or MSI classification is
+    established. Use only mapped human gene rows for human RNA analyses. Shared institution with GSE186607
+    warrants a separate source review. Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE216nnn/GSE216561/suppl/GSE216561_count_matrix_raw.txt.gz
+  size_bytes: 3129245
+- id: geo-gse277272-crc-serum-ev-array
+  name: Small extracellular vesicle RNA arrays from colorectal cancer and healthy serum
+  category: cancer-genomics
+  species:
+  - human
+  description: RMA-normalized human Clariom D profiles with custom GENCODE annotation support external measurement
+    calibration.
+  scale: 150 study profiles. 100 colorectal cancer and 50 healthy sera, 57,437 features and 40,201 mapped
+    HGNC symbols in the processed table.
+  modalities:
+  - microarray
+  - serum-rna
+  - extracellular-vesicle-rna
+  formats:
+  - soft
+  - gzip
+  - series-matrix
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277272&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE277272
+  - PRJNA1161635
+  provenance:
+    maintainer: CEITEC MU / NCBI GEO
+    key_refs:
+    - PMID:40635521
+    - PMC12591314
+    - 10.1002/1878-0261.70086
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Dense independent sample backgrounds for testing score sensitivity to
+      imposed measurement censoring.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277272&targ=gsm&form=text&view=brief.
+    Selected data table downloaded, SHA-256 checked and parsed.
+  caveats: The array is cross-sectional. Normalized array intensities do not encode sequencing detection counts.
+    Any simulated repeated censoring reuses the same samples. Distinguish the array subset from the larger
+    validation cohorts. Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE277nnn/GSE277272/matrix/GSE277272_series_matrix.txt.gz
+  size_bytes: 46684455
+- id: geo-gse188433-crc-adenoma-vesicle
+  name: Plasma extracellular vesicle long RNA in colorectal cancer and adenoma
+  category: cancer-genomics
+  species:
+  - human
+  description: Public GEO series for plasma extracellular vesicle RNA includes a TPM table and sample pathology
+    fields.
+  scale: 123 study profiles. 80 carcinoma and 43 adenoma records.
+  modalities:
+  - plasma-rna
+  - extracellular-vesicle-rna
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE188433&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE188433
+  - PRJNA778784
+  - SRP345082
+  provenance:
+    maintainer: Fudan University / NCBI GEO
+    key_refs:
+    - GEO:GSE188433
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Potential assay background comparing diagnosis groups.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE188433&targ=gsm&form=text&view=brief.
+    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
+  caveats: No GEO-linked PMID at verification. Metadata and file location only. Publication status and reuse
+    rights require review before quantitative reuse. TPM is not raw count depth. Check original study and
+    reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE188nnn/GSE188433/suppl/GSE188433_ALL_exp_TPM.txt.gz
+  size_bytes: 6680019
+- id: geo-gse315715-crc-lesion-tissue
+  name: Colorectal adenoma and cancer tissue with adjacent mucosa and healthy tissue
+  category: cancer-genomics
+  species:
+  - human
+  description: Human tissue RNA study accompanying a circulating mRNA biomarker report. The public records
+    cover mucosal specimens.
+  scale: 56 study profiles. 16 adenoma and 16 corresponding adjacent records, seven carcinomas and seven adjacent
+    records, ten healthy mucosa records.
+  modalities:
+  - bulk-rna-seq
+  - matched-tissue
+  formats:
+  - soft
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE315715&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE315715
+  - PRJNA1398838
+  provenance:
+    maintainer: Institute of Experimental Medicine of the CAS / NCBI GEO
+    key_refs:
+    - PMID:42350952
+    - PMC13813600
+    - 10.1186/s10020-026-01537-x
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Tissue reference for marker-origin and occult nonmalignant expression
+      challenges.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE315715&targ=gsm&form=text&view=brief.
+    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
+  caveats: Do not classify these specimens as plasma by the article title. Verify patient pairing from metadata.
+    Samples support a lesion contrast only. Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315715/suppl/GSE315715_RAW.tar
+  size_bytes: 372695040
+- id: geo-gse71008-plasma-vesicle-mixed-tumors
+  name: Plasma extracellular RNA from human cancer and control samples
+  category: cancer-genomics
+  species:
+  - human
+  description: Profiling of RNA from circulating microvesicles with a public expression matrix and diagnostic
+    metadata.
+  scale: 192 study profiles. 100 colorectal cancer, 36 prostate cancer, six pancreatic cancer and 50 healthy
+    profiles.
+  modalities:
+  - plasma-rna
+  - extracellular-vesicle-rna
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71008&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE71008
+  - PRJNA290097
+  - SRP061240
+  provenance:
+    maintainer: Medical College of Wisconsin / NCBI GEO
+    key_refs:
+    - PMID:26786760
+    - PMC4726401
+    - 10.1038/srep19413
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Boundary comparison for extracellular RNA subclass specificity.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71008&targ=gsm&form=text&view=brief.
+    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
+  caveats: The matrix may represent a limited RNA class. Verify row annotation and do not substitute a small-RNA
+    profile for a full mRNA denominator. No therapy pairs established. Check original study and reuse terms
+    before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71008/suppl/GSE71008_Data_matrix.txt.gz
+  size_bytes: 533713
+- id: geo-gse186587-crc-stad-plasma-long
+  name: Long plasma RNA in the gastrointestinal plasma multi-omics study
+  category: cancer-genomics
+  species:
+  - human
+  description: Human plasma RNA from colorectal and stomach cancer collections and controls. Contains gene
+    and non-gene feature rows.
+  scale: 127 study profiles. 38 individual colorectal labels, three mixed colorectal labels, 36 stomach cancer
+    and 50 control records. Thirteen colorectal plasma titles match tumor and adjacent tissue records and
+    12 match PBMC titles.
+  modalities:
+  - plasma-rna
+  - long-rna-seq
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186587&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE186587
+  - PRJNA774661
+  - SRP343186
+  provenance:
+    maintainer: Tsinghua University / NCBI GEO
+    key_refs:
+    - PMID:37992683
+    - PMC10694666
+    - 10.1016/j.xcrm.2023.101281
+    - GEO:GSE186607
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Pairs tissue and blood compartments for expression-source and denominator
+      analysis.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186587&targ=gsm&form=text&view=brief.
+    Selected data table downloaded, SHA-256 checked and parsed.
+  caveats: Part of GSE186607 and PMID 37992683. Keep all modalities from a participant in a common evaluation
+    split. Some records are mixtures. Restrict gene analysis to supported identifiers and review the intron-spanning
+    definition. The gene table is not an EV-specific preparation. Check original study and reuse terms before
+    redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186587/suppl/GSE186587_multi_omics_longRNA_featurecount_intron_spanning.txt.gz
+  size_bytes: 4107326
+- id: geo-gse211831-crc-tumor-adjacent
+  name: Paired colorectal tumor and adjacent RNA in the gastrointestinal plasma multi-omics study
+  category: cancer-genomics
+  species:
+  - human
+  description: Matched colorectal tumor and adjacent-tissue count features accompany the plasma multi-omics
+    study.
+  scale: 30 study profiles. 15 tumor and 15 adjacent tissue records. Thirteen exact public stems agree with
+    plasma and clinical fields.
+  modalities:
+  - bulk-rna-seq
+  - matched-tissue
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE211831&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE211831
+  - PRJNA872190
+  - SRP393421
+  provenance:
+    maintainer: Tsinghua University / NCBI GEO
+    key_refs:
+    - PMID:37992683
+    - PMC10694666
+    - 10.1016/j.xcrm.2023.101281
+    - GEO:GSE186607
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. A same-study challenge to direct transfer of tissue scores into circulating
+      RNA.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE211831&targ=gsm&form=text&view=brief.
+    Selected data table downloaded, SHA-256 checked and parsed.
+  caveats: Part of GSE186607 and PMID 37992683. Keep all modalities from a participant in a common evaluation
+    split. The series design text says plasma. Individual source labels, file name and article support tissue.
+    The paper describes 16 CRC participants, exceeding the 15 public tissue pairs. Use only explicit mappings.
+    Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE211nnn/GSE211831/suppl/GSE211831_tissue_featurecount_intron_spanning.txt.gz
+  size_bytes: 2011905
+- id: geo-gse218999-crc-pbmc-plasma-reference
+  name: Blood mononuclear cell RNA in the gastrointestinal plasma multi-omics study
+  category: cancer-genomics
+  species:
+  - human
+  description: Human PBMC RNA profiles with a companion plasma study and a control subset.
+  scale: 14 study profiles. Eight colorectal and six healthy labels. Six cases and six controls match unambiguous
+    plasma stems and study fields.
+  modalities:
+  - pbmc-rna
+  - long-rna-seq
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218999&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE218999
+  - PRJNA906538
+  - SRP479103
+  provenance:
+    maintainer: Tsinghua University / NCBI GEO
+    key_refs:
+    - PMID:37992683
+    - PMC10694666
+    - 10.1016/j.xcrm.2023.101281
+    - GEO:GSE186607
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Same-person leukocyte comparison for plasma score behavior.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218999&targ=gsm&form=text&view=brief.
+    Selected data table downloaded, SHA-256 checked and parsed.
+  caveats: Part of GSE186607 and PMID 37992683. Keep all modalities from a participant in a common evaluation
+    split. Two records have incompatible or unavailable companion titles. Clinical and healthy strata should
+    remain distinguishable. PBMC RNA is not circulating vesicle RNA. Check original study and reuse terms
+    before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218999/suppl/GSE218999_PBMC_featurecount_intron_spanning.txt.gz
+  size_bytes: 1294893
+- id: geo-gse186595-crc-stad-plasma-mirna
+  name: Plasma microRNA in the gastrointestinal plasma multi-omics study
+  category: cancer-genomics
+  species:
+  - human
+  description: Human circulating small-RNA matrix from colorectal cancer, stomach cancer and control samples.
+  scale: 49 study profiles. 16 colorectal, 13 stomach and 20 control profiles, including mixed controls.
+  modalities:
+  - plasma-rna
+  - mirna-seq
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186595&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE186595
+  - PRJNA774739
+  - SRP343188
+  provenance:
+    maintainer: Tsinghua University / NCBI GEO
+    key_refs:
+    - PMID:37992683
+    - PMC10694666
+    - 10.1016/j.xcrm.2023.101281
+    - GEO:GSE186607
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Orthogonal RNA-class comparator for the same project.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186595&targ=gsm&form=text&view=brief.
+    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
+  caveats: Part of GSE186607 and PMID 37992683. Keep all modalities from a participant in a common evaluation
+    split. Coverage is narrower than the long-RNA study. No row-order linkage or one-person interpretation
+    of mixed controls. Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186595/suppl/GSE186595_miRNA.txt.gz
+  size_bytes: 61008
+- id: geo-gse186575-crc-stad-plasma-medip
+  name: Plasma methylation in the gastrointestinal plasma multi-omics study
+  category: cancer-genomics
+  species:
+  - human
+  description: Human MeDIP-derived DNA methylation CPM summary by promoter.
+  scale: 98 study profiles. 32 colorectal, 35 stomach and 31 control sample labels including mixed samples.
+  modalities:
+  - plasma-dna
+  - dna-methylation
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186575&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE186575
+  - PRJNA774625
+  - SRP343170
+  provenance:
+    maintainer: Tsinghua University / NCBI GEO
+    key_refs:
+    - PMID:37992683
+    - PMC10694666
+    - 10.1016/j.xcrm.2023.101281
+    - GEO:GSE186607
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Assay comparison for plasma DNA and RNA representation.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186575&targ=gsm&form=text&view=brief.
+    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
+  caveats: Part of GSE186607 and PMID 37992683. Keep all modalities from a participant in a common evaluation
+    split. Promoter CPM is not a direct methylation fraction. No untreated or progression contrast assumed.
+    Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186575/suppl/GSE186575_DNA-Met_CPM_matrix_promoter.txt.gz
+  size_bytes: 22383737
+- id: geo-gse186573-crc-stad-plasma-cnv
+  name: Plasma DNA copy-number summaries in the gastrointestinal plasma multi-omics study
+  category: cancer-genomics
+  species:
+  - human
+  description: Human plasma DNA summary files with gene-level CPM and masked-depth matrices.
+  scale: 86 study profiles. 26 colorectal, 35 stomach and 25 control profiles including mixed controls.
+  modalities:
+  - plasma-dna
+  - copy-number
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186573&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE186573
+  - PRJNA774626
+  - SRP343169
+  provenance:
+    maintainer: Tsinghua University / NCBI GEO
+    key_refs:
+    - PMID:37992683
+    - PMC10694666
+    - 10.1016/j.xcrm.2023.101281
+    - GEO:GSE186607
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Assay control for variation between plasma DNA and RNA.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186573&targ=gsm&form=text&view=brief.
+    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
+  caveats: Part of GSE186607 and PMID 37992683. Keep all modalities from a participant in a common evaluation
+    split. The processed CPM and masked-depth summaries do not provide absolute tumor copy number or a validated
+    tumor fraction. Use aggregate research measures only. Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186573/suppl/GSE186573_DNA-CNV_CPM_matrix_gene.txt.gz
+  size_bytes: 31606315
+- id: geo-gse280383-crc-cms-plasma-mirna
+  name: Colorectal CMS2 and CMS4 study of clinical microRNA
+  category: cancer-genomics
+  species:
+  - human
+  description: Colorectal consensus molecular subtype study with public clinical microRNA data.
+  scale: 16 study profiles. The series design and publication describe plasma vesicles from 16 participants,
+    while individual GEO source names say primary tumor.
+  modalities:
+  - mirna-seq
+  - plasma-rna
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280383&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE280383
+  - PRJNA1178279
+  provenance:
+    maintainer: AUMC / NCBI GEO
+    key_refs:
+    - PMID:41167980
+    - PMC12575055
+    - 10.1002/jev2.70171
+    - GEO:GSE280385
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Tests whether tumor subtype and assay source alter the representation
+      of circulating RNA markers.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280383&targ=gsm&form=text&view=brief.
+    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
+  caveats: Part of GSE280385 with companion proteomics PXD057149. Resolve the sample-source discrepancy before
+    cross-compartment analysis. Clinical mRNA and microRNA profile counts differ. Human raw reads were not
+    submitted for unrestricted access. Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280383/suppl/GSE280383_raw_counts.txt.gz
+  size_bytes: 15481
+- id: geo-gse280384-crc-cms-tumor-mrna
+  name: Colorectal CMS2 and CMS4 study of clinical messenger RNA
+  category: cancer-genomics
+  species:
+  - human
+  description: Colorectal consensus molecular subtype study with public clinical messenger RNA data.
+  scale: 17 study profiles. Seventeen primary-tumor source labels. The study used primary tumors for subtype
+    assignment, while the GEO series design states plasma-derived vesicles.
+  modalities:
+  - bulk-rna-seq
+  - tumor-subtypes
+  formats:
+  - soft
+  - gzip
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280384&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  accessions:
+  - GSE280384
+  - PRJNA1178278
+  provenance:
+    maintainer: AUMC / NCBI GEO
+    key_refs:
+    - PMID:41167980
+    - PMC12575055
+    - 10.1002/jev2.70171
+    - GEO:GSE280385
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC / G31. Tests whether tumor subtype and assay source alter the representation
+      of circulating RNA markers.
+  agent_access: Public sample metadata at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280384&targ=gsm&form=text&view=brief.
+    File URL and size confirmed by HEAD. Check the columns and data scale before any analysis.
+  caveats: Part of GSE280385 with companion proteomics PXD057149. Resolve the sample-source discrepancy before
+    cross-compartment analysis. Clinical mRNA and microRNA profile counts differ. Human raw reads were not
+    submitted for unrestricted access. Check original study and reuse terms before redistribution.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280384/suppl/GSE280384_raw_counts.txt.gz
+  size_bytes: 800284
+
+- id: nsclc-tracerx-2017
+  name: TRACERx 2017 cBioPortal lung cancer tissue and circulating DNA profiles
+  category: cancer-genomics
+  species:
+  - human
+  description: Research portal sample classifications and processed mutation profiles for multiregion non-small
+    cell lung cancer. Tissue and circulating DNA can be separated by the SAMPLE_CLASS field.
+  scale: 447 sequenced entries across 100 people. The portal labels 327 as tumor and 120 as circulating DNA. Each
+    of the 100 people has at least two tumor records with positive processed counts.
+  modalities:
+  - clinical
+  - mutation-calls
+  formats:
+  - json
+  landing_url: https://www.cbioportal.org/study/summary?id=nsclc_tracerx_2017
+  api: https://www.cbioportal.org/api/studies/nsclc_tracerx_2017
+  download_url: https://www.cbioportal.org/api/studies/nsclc_tracerx_2017/clinical-data?clinicalDataType=SAMPLE&attributeId=MUTATION_COUNT
+  license: unknown
+  access: open
+  accessions:
+  - nsclc_tracerx_2017
+  provenance:
+    maintainer: cBioPortal / Jamal-Hanjani et al. NEJM 2017, Abbosh et al. Nature 2017
+    key_refs:
+    - PMID:28445112
+    - 10.1056/nejmoa1616288
+    - PMID:28445469
+    - 10.1038/nature22364
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Independent control for the availability of mutation counts in more than one human tumor specimen
+      per person. Evaluate portal representation before interpreting serial changes.
+  agent_access: Public study API. The download link is the processed sample MUTATION_COUNT endpoint. Use sample-lists/nsclc_tracerx_2017_sequenced/sample-ids
+    for its roster and studies/nsclc_tracerx_2017/clinical-data with clinicalDataType=SAMPLE and the named attribute
+    as attributeId. Aggregate by explicit donor labels only. Keep source rows private.
+  caveats: Different tumor type from SCLC. Repeated pretreatment regions are spatial samples. Blood measurements
+    include pre- and postoperative samples. Patients and lesions recur. Other TRACERx releases may overlap. Separate
+    source publication and portal terms must be checked. API software terms do not establish dataset reuse rights.
+    No raw sequences or original clinical rows redistributed.
+- id: bm-nsclc-mskcc-2023
+  name: MSK 2023 cBioPortal NSCLC brain metastasis study profiles
+  category: cancer-genomics
+  species:
+  - human
+  description: Public cBioPortal clinical and sequencing summaries for a non-small cell lung cancer brain metastasis
+    study, with primary and metastatic sample labels.
+  scale: 322 specimen records across 233 portal patient labels. The portal lists 261 metastases and 61 primary samples.
+    314 samples have an explicit mutation-count entry. Eight counts are absent from this endpoint.
+  modalities:
+  - clinical
+  - mutation-calls
+  formats:
+  - json
+  landing_url: https://www.cbioportal.org/study/summary?id=bm_nsclc_mskcc_2023
+  api: https://www.cbioportal.org/api/studies/bm_nsclc_mskcc_2023
+  download_url: https://www.cbioportal.org/api/studies/bm_nsclc_mskcc_2023/clinical-data?clinicalDataType=SAMPLE&attributeId=MUTATION_COUNT
+  license: unknown
+  access: open
+  accessions:
+  - bm_nsclc_mskcc_2023
+  provenance:
+    maintainer: cBioPortal / Skakodub et al. Nature Communications 2023
+    key_refs:
+    - PMID:37591896
+    - 10.1038/s41467-023-40793-x
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Independent check of portal sample coverage, repeated donor records and absent mutation count fields.
+      Distinguish unreported measurements from explicit zero values.
+  agent_access: Public study API. The download link is the processed sample MUTATION_COUNT endpoint. Use sample-lists/bm_nsclc_mskcc_2023_sequenced/sample-ids
+    for its roster and studies/bm_nsclc_mskcc_2023/clinical-data with clinicalDataType=SAMPLE and the named attribute
+    as attributeId. Aggregate by explicit donor labels only. Keep source rows private.
+  caveats: Institutional cohorts may overlap. Primary and metastatic specimens can come from one person or from
+    different people. Site labels alone cannot establish temporal order or response. Missing count values cannot
+    be coded as observed mutation-free specimens. Verify original and portal terms separately. API software terms
+    do not establish dataset reuse rights. No raw sequences or original clinical rows redistributed.
