@@ -12479,3 +12479,76 @@
     Atlas, the study and the specific file URL.
   caveats: Annotations are cell-context dependent. Locations can be multiple and reliability varies. These
     fields alone do not establish the abundance or localization of a particular tumor isoform.
+
+- id: bioc-epic-illuminab4-hg19
+  name: HumanMethylationEPIC array annotation on hg19
+  category: reference
+  species:
+  - human
+  description: Bioconductor annotation data for the Illumina EPIC array. The release contains coordinates,
+    manifest data, CpG island annotations and SNP tables.
+  scale: Package version 0.6.0
+  size_bytes: 158431882
+  modalities:
+  - dna-methylation
+  - probe-annotation
+  formats:
+  - tar
+  - gzip
+  - rda
+  landing_url: https://bioconductor.org/packages/release/data/annotation/html/IlluminaHumanMethylationEPICanno.ilm10b4.hg19.html
+  download_url: https://bioconductor.org/packages/3.24/data/annotation/src/contrib/IlluminaHumanMethylationEPICanno.ilm10b4.hg19_0.6.0.tar.gz
+  accessions:
+  - IlluminaHumanMethylationEPICanno.ilm10b4.hg19
+  license: Artistic-2.0
+  access: open
+  provenance:
+    maintainer: Bioconductor
+    key_refs:
+    - Bioconductor 3.24, IlluminaHumanMethylationEPICanno.ilm10b4.hg19 0.6.0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Allows explicit probe, genome-build and alternate-allele checks for methylation changes in
+      serial tumor biopsies.
+  agent_access: Read the 3.24 source archive with an R package reader. Match probe names across Locations,
+    Manifest, Other and the chosen SNP release.
+  caveats: Applies to the indicated manifest and assembly. Array annotations cannot establish expression
+    loss or tumor specificity. The package declares Artistic-2.0. Check third-party annotation terms separately.
+- id: bioc-hugene20st-transcript-clusters
+  name: Human Gene 2.0 ST transcript cluster annotation
+  category: reference
+  species:
+  - human
+  description: Bioconductor identifier mappings for human Affymetrix Gene 2.0 ST transcript clusters. The
+    package includes an SQLite data file.
+  scale: Package version 8.8.0
+  size_bytes: 4928528
+  modalities:
+  - gene-annotation
+  - identifier-mapping
+  formats:
+  - tar
+  - gzip
+  - sqlite
+  landing_url: https://bioconductor.org/packages/release/data/annotation/html/hugene20sttranscriptcluster.db.html
+  download_url: https://bioconductor.org/packages/3.24/data/annotation/src/contrib/hugene20sttranscriptcluster.db_8.8.0.tar.gz
+  accessions:
+  - hugene20sttranscriptcluster.db
+  license: Artistic-2.0
+  access: open
+  provenance:
+    maintainer: Bioconductor
+    key_refs:
+    - Bioconductor 3.24, hugene20sttranscriptcluster.db 8.8.0
+    verified_on: '2026-12-28'
+  relevance:
+    programs:
+    - design
+    why: G31. Supports reproducible probe-to-gene matching for drug exposure and resistance profiles measured
+      on the Human Gene 2.0 ST platform.
+  agent_access: Read the packaged SQLite database under inst/extdata or use the versioned R annotation object.
+    Match transcript cluster identifiers before symbol conversion.
+  caveats: Some clusters have no unique gene. Do not substitute related Gene ST array generations or exon
+    feature IDs. The package declares Artistic-2.0. Check third-party annotation terms separately.
