@@ -37267,3 +37267,96 @@
   caveats: Cellosaurus CVCL_0027 flags Hep-G2 as hepatoblastoma-derived. CVCL_0534 flags SMMC-7721 as a HeLa
     derivative. The names do not authenticate these particular samples. Do not count this archive as two independent
     hepatocellular carcinoma models. Intracellular measurements cannot establish native surface exposure.
+
+- id: depmap-24q4-model-gene-effect
+  name: Broad DepMap 24Q4 integrated model gene effects with correction controls
+  category: functional-assay
+  species:
+  - human
+  description: Matched Chronos model matrices for corrected and uncorrected estimates. The release also provides
+    model growth and efficacy summaries by screen library and a list of 1,523 common essentials.
+  scale: 1,178 models and 17,916 matching gene columns in each of two matrices, plus three companion files
+  modalities:
+  - crispr-screen
+  - gene-dependency
+  - cancer-cell-lines
+  formats:
+  - csv
+  - json
+  landing_url: https://api.figshare.com/v2/articles/27993248/versions/1
+  download_url: https://ndownloader.figshare.com/files/51064667
+  api: https://api.figshare.com/v2/articles/27993248/files/51064667
+  size_bytes: 846496429
+  accessions:
+  - Figshare file:51064667
+  - Figshare file:51064880
+  - Figshare file:51065027
+  - Figshare file:51064994
+  - Figshare file:51064916
+  access: open
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  provenance:
+    maintainer: Broad Institute DepMap via Figshare+
+    key_refs:
+    - 10.25452/figshare.plus.27993248.v1
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G20, EP-001 and EP-003. Audit functional measurements against model lineage, copy number and repeated
+      screens in human tumor cell lines.
+  agent_access: The direct file is CRISPRGeneEffect.csv. Pair file 51064880 by ModelID in the untitled first
+    column and by the full gene label including its numeric ID. Files 51065027, 51064994 and 51064916 provide
+    growth, efficacy and common-essential annotations. Use the version 1 file list for companion IDs and publisher
+    MD5 checks. Size includes all listed files. Credit Broad DepMap.
+  caveats: Copy-number correction, scaling and other adjustments differ between outputs. A change between matrices
+    cannot isolate the effect of one adjustment. Do not count paired matrices as separate evidence. The same
+    models recur in depmap-24q4-model-rna and depmap-24q4-model-copy. These are cell-line estimates, with no
+    patient outcome data.
+- id: depmap-24q4-screen-gene-effect
+  name: Broad DepMap 24Q4 screen-level gene effects, model crosswalk and quality report
+  category: functional-assay
+  species:
+  - human
+  description: Post-Chronos screen-level estimates and a map to 1,178 models. Of these, 962 have one mapped
+    screen, 209 have two and seven have three. The quality report has a broader set of screen IDs.
+  scale: 1,401 screens by 18,435 gene columns, a 1,401-row crosswalk and 1,475 screen quality rows
+  modalities:
+  - crispr-screen
+  - gene-dependency
+  - cancer-cell-lines
+  formats:
+  - csv
+  - json
+  landing_url: https://api.figshare.com/v2/articles/27993248/versions/1
+  download_url: https://ndownloader.figshare.com/files/51065804
+  api: https://api.figshare.com/v2/articles/27993248/files/51065804
+  size_bytes: 507508110
+  accessions:
+  - Figshare file:51065804
+  - Figshare file:51065159
+  - Figshare file:51063569
+  access: open
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  provenance:
+    maintainer: Broad Institute DepMap via Figshare+
+    key_refs:
+    - 10.25452/figshare.plus.27993248.v1
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G20, EP-001 and EP-003. Audit functional measurements against model lineage, copy number and repeated
+      screens in human tumor cell lines.
+  agent_access: The direct file is ScreenGeneEffect.csv. Join the untitled ScreenID column through CRISPRScreenMap.csv
+    (51065159). Check AchillesScreenQCReport.csv (51063569) by ScreenID and preserve the source library. Use
+    the version 1 file list for companion IDs and publisher MD5 checks. Size includes all listed files. Credit
+    Broad DepMap.
+  caveats: Group repeated screens together by model. The screen matrix contains all 17,916 model-level gene
+    labels and 519 additional labels. Join depmap-24q4-model-gene-effect on full labels, never by column position.
+    The same models recur in depmap-24q4-model-rna and depmap-24q4-model-copy. These are cell-line estimates,
+    with no patient outcome data.
