@@ -10861,3 +10861,44 @@
     why: Commercial-clean MIT replacement for academic-only PDBbind, enabling live explicit-solvent OpenMM HREX RBFE calibration across human targets including HIF2A cryptic PAS-B and TNKS2 (G32 APC/Wnt/beta-catenin axis for EP-003-HUMAN-MSS-CRC).
   agent_access: Fetch pinned commit 922df8e1c868f9597e8b562b92f463e83e3a45b7 target directories (00_data/ligands.yml, 01_protein/crd/protein.pdb, 02_ligands/ligands.sdf, 03_edges/kartograf_mapper_lomap_network.yml).
   caveats: Filter mixed-charge series (such as TNKS2 +1 piperidines vs neutral q=0 quinazolinones) to isocharge subgraphs unless explicit alchemical co-ion charge-change corrections are enabled, and check target.yml for nonstandard PTM residues (e.g. TPO in CDK2).
+
+- id: pxd012127-tead1-dna-domain-structural-ms
+  name: Human TEAD1 DNA-binding domain structural mass spectrometry (PRIDE)
+  category: structure
+  species:
+  - human
+  description: The PRIDE record describes structural measurements of the human TEAD1 DNA-binding domain. It
+    includes 100 mzML files classified as raw runs, two PDF search outputs, a CSV result and one metadata table.
+  scale: 100 raw run files, 104 archive files including sample metadata
+  size_bytes: 903592335
+  modalities:
+  - mass-spectrometry
+  - structural-proteomics
+  formats:
+  - mzml
+  - csv
+  - pdf
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD012127
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD012127
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/12/PXD012127/PXD012127_community_annotated.sdrf.tsv
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  accessions:
+  - PXD012127
+  provenance:
+    maintainer: EMBL-EBI PRIDE Archive and study depositors
+    key_refs:
+    - PXD012127
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - design
+    why: G32 can check domain coverage when assessing whether a structural source resolves a proposed protein
+      attribution.
+  agent_access: Start with the public SDRF table at the download URL. Append /files?pageSize=100&page=0 to
+    the project API, increment page until the last short list and match run records before counting acquisitions.
+  caveats: The measurement concerns an isolated DNA-binding domain. Do not extend it to other domains, cell
+    expression or tumor restriction. The 100 runs are technical records. The project reports a dataset DOI
+    without a publication citation.
