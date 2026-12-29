@@ -24603,3 +24603,47 @@
     The second archive uses the same description and has no separate article reference in PRIDE. Some filenames
     indicate mixed human and mouse database searches. Restrict any human analysis to unambiguous evidence.
     EBI terms leave project-specific reuse rights unverified.
+
+- id: ncbi-gene-info-human
+  name: NCBI Gene human identifiers, aliases and cytogenetic locations
+  category: reference
+  species:
+  - human
+  description: The NCBI Homo_sapiens.gene_info table has 16 fields including GeneID, approved and alternate
+    names, chromosome, map location, nomenclature status and modification date. Of 194,230 distinct gene IDs,
+    194,157 have taxon 9606, including 20,578 protein-coding entries.
+  scale: 194,230 rows in the archive snapshot. Taxon 9606 accounts for 194,157, taxon 63221 for 37 and taxon
+    741158 for 36.
+  modalities:
+  - gene-annotation
+  - genome-reference
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/
+  download_url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz
+  size_bytes: 5186697
+  access: open
+  license: unknown
+  accessions:
+  - NCBITaxon:9606
+  - Homo_sapiens.gene_info.gz
+  provenance:
+    maintainer: National Center for Biotechnology Information, NLM
+    key_refs:
+    - PMID:25355515
+    - 10.1093/nar/gku1055
+    - https://ftp.ncbi.nlm.nih.gov/gene/DATA/README
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G20, EP-001 and EP-003. Check stable gene identity and chromosome-arm attribution across cancer copy-number
+      and proteomics resources.
+  agent_access: Preserve the first line beginning with the taxon header. Filter the first column to taxon 9606
+    for human cancer analysis. Join on GeneID and record snapshot date and digest. A spot check of GeneID 661
+    agreed with the NCBI Datasets API on POLR3D and 8p21.3.
+  caveats: Snapshot changes in place. Exclude the other two taxon codes from strict 9606 analyses. Aliases
+    may map to several genes. Cytogenetic labels do not define build-specific boundaries. Confirm attribution
+    and upstream reuse rights before commercial use or redistribution.
