@@ -39,7 +39,7 @@ data-inventory/
   by-program.md     grouped by Veritope program
 ```
 `index.json`, `index.csv`, `stats.json`, and the `by-*.md` files are **generated**.
-Edit the YAML in `catalog/`, run `python3 scripts/build_index.py`, and commit verified cohort additions directly to `main`.
+**[Catalog public datasets as you find them](AGENTS.md#catalog-public-datasets-as-you-find-them).** Check the live index for duplicates and shared cohorts. As soon as a missing source is verified, add its public metadata to `catalog/`, run `python3 scripts/build_index.py`, push the entry and generated indexes directly to `main`, and verify the remote record. Include the ID and commit in your handoff, even when the research result is negative.
 
 ## How datasets are organized
 Each dataset is tagged by:

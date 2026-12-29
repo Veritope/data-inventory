@@ -40,9 +40,13 @@ controlled = [d for d in data if d["access"] == "controlled-access"]
 3. **Respect `agent_access`.** Prefer bulk/API endpoints over scraping and honor rate limits.
 4. **Record provenance.** Keep the `id`, source URL, accession/DOI/PMID, and pull date so results remain reproducible and citable.
 
-## Adding verified cohorts on the fly (commit directly to `main`)
+## Catalog public datasets as you find them
 
-Do **not** open a PR just to add verified public cohorts to `catalog/*.yaml`. Once you have verified the live URL, accession/DOI/PMID, and conservative `license` (mark `unknown` whenever dataset redistribution terms are unverified — never guess permissive licensing), append the entry to the matching `catalog/<category>.yaml` (see [`SCHEMA.md`](SCHEMA.md) for all vocabularies):
+**Push each missing public dataset record as soon as you verify it.** Every research worker owns this step. This applies during discovery, analysis and review, including useful supplements and sources that yield negative results. A research submission does not update the inventory. When one coordinator handles publication, send verified metadata immediately and confirm the resulting commit together.
+
+1. **Check for reuse.** Fetch `origin/main` in a clean checkout of this repository before editing. Search its `index.json` for accessions, DOI or PMID, titles, aliases and file URLs. Reuse the existing ID for the same material. For distinct assays, tables or cohorts from the same study, cite the related IDs and document any overlap or uncertainty.
+2. **Verify the source.** Check the landing page, identifier and a file or API response where available. A challenge page can return HTTP 200. Check the species, sample counts, units, access terms and file-specific rights. Use `unknown` when permission to reuse the data is unclear. Article and dataset licenses can differ. Respect controlled access and blinded holds.
+3. **Publish public metadata only.** Keep participant identifiers, raw files, private results, credentials and signed URLs out of the repository. Append the verified entry to the matching `catalog/<category>.yaml`. Follow the [schema](SCHEMA.md). Verified catalog additions go directly to `main` without a pull request. Code and policy changes follow the review process.
 
 ```yaml
 - id: my-cohort-slug
@@ -69,14 +73,44 @@ Do **not** open a PR just to add verified public cohorts to `catalog/*.yaml`. On
   caveats: 'License limits, cohort overlaps (for N_eff deduplication), or compartment caveats.'
 ```
 
-Then validate, rebuild, and push directly to `main`:
+### Publish and verify the record
+
+Start with a clean checkout based on the current `origin/main`. Replace the example ID and category below. Rebuild the indexes, inspect the staged changes and verify that existing records are intact. Stop if any check fails.
+
 ```bash
-git pull origin main
-python3 scripts/build_index.py    # must exit 0; validates schema & regenerates all indexes
-git add catalog/ index.json index.csv stats.json by-category.md by-program.md README.md
-git commit -m "Add verified cohort: <id>"
-git push origin main
+dataset_id=my-cohort-slug
+category=cancer-genomics
+python3 scripts/build_index.py &&
+git add -- "catalog/$category.yaml" index.json index.csv stats.json by-category.md by-program.md README.md &&
+git -c core.whitespace=cr-at-eol diff --cached --check &&
+git diff --cached --stat &&
+git diff --cached -- "catalog/$category.yaml"
 ```
+
+After reviewing the diff, publish and compare the record with a fresh copy from GitHub.
+
+```bash
+git commit -m "Add verified dataset $dataset_id" &&
+git push origin HEAD:main &&
+git fetch origin main &&
+git merge-base --is-ancestor HEAD origin/main &&
+python3 - "$dataset_id" <<'PY'
+import json, subprocess, sys
+def record(ref):
+    rows = json.loads(subprocess.check_output(["git", "show", ref + ":index.json"]))
+    matches = [row for row in rows if row["id"] == sys.argv[1]]
+    if len(matches) != 1:
+        raise SystemExit(f"Expected one {sys.argv[1]} record on {ref}")
+    return matches[0]
+if record("HEAD") != record("origin/main"):
+    raise SystemExit("Remote record differs from the submitted record")
+print("Verified", sys.argv[1], subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip())
+PY
+```
+
+If another worker pushed first, refresh from `origin/main`, check again for duplicates and reapply only missing YAML entries in a clean checkout. Regenerate the indexes and retry. Never force-push or overwrite another worker’s generated files.
+
+Record the dataset ID and verified commit at handoff. If a source already exists, cite its ID. If verification or write access fails, record the source, blocker and remaining step. A local edit or an unverified push remains pending.
 
 See [comparative oncology references](collections/comparative-oncology/README.md) and [the ten-year bibliography](collections/literature-decade/README.md) for curated literature collections (keep discovery searches separate from reviewed imports).
 
