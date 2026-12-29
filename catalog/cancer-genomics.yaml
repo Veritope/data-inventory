@@ -94347,3 +94347,95 @@
     S6 prints 76.5% synchronous for LMS2, but the counts give 12 of 17 (70.6%). Treatment groups combine previously
     treated and untreated people. Classification and survival results concern surgically selected material.
     Article CC BY 4.0. Verify separate workbook and GEO reuse terms before redistribution or commercial use.
+
+- id: pmc-12000646-oslo-crlm-transplant-selection
+  name: Oslo liver transplant and resection clinical selection for colorectal metastases (Moosavi et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: Seven embedded supplemental tables cover clinical selection, mutation comparisons, prognostic
+    models and expression enrichment. S2 separates included and excluded transplant groups, offers prior chemotherapy
+    line counts and compares a selected liver resection group.
+  scale: 48 transplant and 99 resection participants before tumor content exclusions. The retained groups comprise
+    34 and 98 people.
+  modalities:
+  - clinical
+  - expression-array
+  - survival
+  - treatment-history
+  formats:
+  - xml
+  - docx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12000646.1/PMC12000646.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12000646.1/znaf072_supplementary_data.docx
+  accessions:
+  - PMC12000646
+  access: open
+  license: unknown
+  provenance:
+    maintainer: Moosavi et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1093/bjs/znaf072
+    - PMID:40235343
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29, G31 and EP-003-HUMAN-MSS-CRC. Separates prior treatment and tumor content selection when comparing
+      colorectal liver metastases at different surgical settings.
+  agent_access: Read the DOCX as a ZIP of data. In word/document.xml, S2 is the second embedded table, with
+    a two-row header for included and excluded transplant groups and a selected resection comparison. S3, S8
+    and S10 are in a separate Zenodo record, version 14982973.
+  caveats: Overlaps GSE282186, GSE159216 and Zenodo 14982973. The resection cohort was chosen for liver-only
+    disease and neoadjuvant exposure. Prior chemotherapy line counts are unavailable for this comparison arm.
+    Surgical groups differ in age and burden. The article is CC BY 4.0. Check separate reuse terms for supplements
+    before redistribution or commercial use.
+- id: zenodo-14982973-oslo-crlm-expression
+  name: Oslo colorectal liver metastasis transplant and resection mutation and expression tables (Moosavi et
+    al., Zenodo)
+  category: cancer-genomics
+  species:
+  - human
+  description: Workbook companion to the Oslo liver transplantation study. S3 records mutation calls, S8 reports
+    selected expression differences, and S10 compares gene sets across the full clinical groups and subgroups,
+    including a 40-person resection subset selected for similar age.
+  scale: 3 worksheets. S3 has 411 variant rows. S8 has 10,278 rows below FDR 0.05, covering 10,274 distinct
+    symbol strings. S10 covers 260 gene sets.
+  modalities:
+  - mutation-calls
+  - expression-array
+  - differential-expression
+  - gene-set-enrichment
+  formats:
+  - xlsx
+  - json
+  landing_url: https://zenodo.org/records/14982973
+  api: https://zenodo.org/api/records/14982973
+  download_url: https://zenodo.org/api/records/14982973/files/Supplementary%20Tables.xlsx/content
+  size_bytes: 2312161
+  accessions:
+  - 10.5281/zenodo.14982973
+  access: open
+  license: CC-BY-4.0
+  provenance:
+    maintainer: Moosavi et al. via Zenodo
+    key_refs:
+    - 10.5281/zenodo.14982973
+    - 10.5281/zenodo.14982972
+    - 10.1093/bjs/znaf072
+    - PMID:40235343
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29, G31 and EP-003-HUMAN-MSS-CRC. Compare tissue-selection patterns and age sensitivity among previously
+      treated surgical cohorts.
+  agent_access: Use the versioned record API and check the file checksum. S10 has two header rows and four
+    contrast groups. Retain only aggregate outputs. No individual linkage is needed. The PMC12000646 supplement
+    cites the concept DOI ending in 14982972.
+  caveats: Same cohorts as PMC12000646, GSE282186 and a subset of GSE159216. Variant rows omit cases without
+    listed variants. S8 is a filtered list from 18,765 tested protein-coding genes. Missing entries cannot
+    be set to zero. The repository declares CC BY 4.0. Verify third-party database annotations and exclusions
+    separately, especially OncoKB and STRING, before reuse.
