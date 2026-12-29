@@ -94296,3 +94296,49 @@
   caveats: Related GSE50760 includes 54 RNA samples from 18 participants. Do not assume all 19 exome trios
     have RNA or treat the two arms as independent. Public project metadata lacks an explicit file-level license.
     Verify consent, human data restrictions and reuse terms separately.
+
+- id: pmc-8411513-oslo-crlm-subtypes
+  name: Oslo colorectal liver metastasis subtypes, treatment and timing tables (Moosavi et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary tables link the five discovery subtypes to synchronous liver involvement, treatment
+    history, extrahepatic disease and other clinical factors. The workbook also includes gene-selection and
+    enrichment results, regression summaries and an external study summary. Table S6 has 169 classified samples
+    from a 171-person cohort.
+  scale: 10 worksheets, 169 discovery subtype assignments, 141 external assignments in S9, 514 selection entries
+    and 180 classifier feature rows
+  modalities:
+  - expression-array
+  - clinical
+  - molecular-subtypes
+  - microsatellite-instability
+  formats:
+  - xml
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8411513.1/PMC8411513.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8411513.1/13073_2021_956_MOESM2_ESM.xlsx
+  accessions:
+  - PMC8411513
+  access: open
+  license: unknown
+  provenance:
+    maintainer: Moosavi et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1186/s13073-021-00956-1
+    - PMID:34470666
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC, G29 and G31. Compare treatment and timing selection within human liver metastases.
+      Distinguish risk from timing and duplicated tissue sampling.
+  agent_access: Read the workbook as data. Trim the trailing space in the S3 sheet name, use the S6 count rows
+    and keep S9 separate. The XML supplies clinical denominators, timing within six months and a single reported
+    MSI-high case without a linkage key. The linked GSE159216 matrix supplies one row of specimen labels per
+    characteristic.
+  caveats: The discovery series reuses GSE159216 and S9 reuses GSE131418. No extra independent cohort is supplied.
+    S6 prints 76.5% synchronous for LMS2, but the counts give 12 of 17 (70.6%). Treatment groups combine previously
+    treated and untreated people. Classification and survival results concern surgically selected material.
+    Article CC BY 4.0. Verify separate workbook and GEO reuse terms before redistribution or commercial use.
