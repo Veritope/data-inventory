@@ -14209,3 +14209,157 @@
   caveats: Several processed tables have repeated barcodes or heterogeneous labels. The SDRF links one
     multi-line file to a single run. Gene dosage alone cannot establish a physical rearrangement or its
     transcription. Dataset redistribution and commercial use terms are unverified.
+- id: human-pulmonary-fibrosis-scrnaseq-gse135893
+  name: Human Pulmonary Fibrosis Epithelial and Mesenchymal Single-Cell Atlas (Habermann 2020 / GSE135893)
+  category: single-cell
+  species:
+  - human
+  description: Single-cell RNA-seq across 114,396 human lung cells from 20 pulmonary fibrosis (IPF and non-IPF ILD)
+    and 10 non-fibrotic control donor lungs (34 GEO samples), resolving KRT5-/KRT17+ aberrant basaloid cells,
+    ITGAV/ITGB6+ alveolar epithelial states, and ACTA2+/CTHRC1+ myofibroblasts in stiffened fibrotic parenchyma.
+  scale: 114,396 human lung single cells across 30 donors (34 GEO samples, 6 supplementary archives)
+  modalities:
+  - scrna-seq
+  formats:
+  - rds
+  - mtx
+  - csv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135893
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135893/suppl/GSE135893_ILD_annotated_fullsize.rds.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135893&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE135893
+  provenance:
+    maintainer: Banovich / Kropski Labs (TGen & Vanderbilt University Medical Center) via NCBI GEO
+    key_refs:
+    - 10.1126/sciadv.aba1972
+    - PMID:32832598
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Parameterizes diseased/fibrotic human lung parenchymal target expression and ITGAV/ITGB6->LAP-TGFB1
+      stiffness-gated ILD hazard for Spec 0053 Whole-Body Atlas Phase VI and EP-001-HUMAN-SCLC / ADC pneumonitis vetoes.
+  agent_access: Fetch series metadata via NCBI GEO brief SOFT endpoint and download annotated RDS/MTX supplementary
+    matrices directly over HTTPS from ftp.ncbi.nlm.nih.gov.
+  caveats: NCBI GEO series page does not state an explicit SPDX redistribution license (marked unknown; paper
+    published in Science Advances CC BY-NC). Keep commercial TIER_0 model weights limited to first-principles
+    biophysical constants or CC-BY/CC0 sources and audit donor overlap against GSE136831 ILD cohorts.
+- id: human-ipf-cell-atlas-gse136831
+  name: Human Idiopathic Pulmonary Fibrosis Cell Atlas (Adams 2020 / GSE136831)
+  category: single-cell
+  species:
+  - human
+  description: Single-cell RNA-seq profiling 312,928 cells from 32 idiopathic pulmonary fibrosis (IPF), 18 COPD,
+    and 28 control adult human donor lungs (78 GEO samples), capturing aberrant basaloid, vascular endothelial,
+    pericyte, and profibrotic macrophage/fibroblast remodeling across stiffened human alveolar septa.
+  scale: 312,928 human lung single cells across 78 donor lungs (5 supplementary matrix files)
+  modalities:
+  - scrna-seq
+  formats:
+  - mtx
+  - tsv
+  - txt
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136831/suppl/GSE136831_AllCells.GeneIDs.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE136831
+  provenance:
+    maintainer: Kaminski / Rosas Labs (Yale School of Medicine) via NCBI GEO
+    key_refs:
+    - 10.1126/sciadv.aba1983
+    - PMID:32832599
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Independent holdout replication cohort for fibrotic/COPD pre-treated human lung surfaceome shifts and
+      ADC/TCE interstitial lung disease risk modeling in EP-001-HUMAN-SCLC and Spec 0053 Phase VI.
+  agent_access: Download sparse MTX count matrix and cell/gene metadata directly over HTTPS from NCBI GEO
+    supplementary files.
+  caveats: NCBI GEO series page does not state an explicit SPDX redistribution license (marked unknown; paper
+    published in Science Advances CC BY-NC). Do not redistribute raw matrices in commercial TIER_0 bundles.
+- id: human-cirrhotic-liver-niche-gse136103
+  name: Human Cirrhotic vs Healthy Liver Single-Cell Fibrotic Niche Atlas (Ramachandran 2019 / GSE136103)
+  category: single-cell
+  species:
+  - human
+  description: Single-cell transcriptomics of >100,000 human non-parenchymal and parenchymal liver cells from
+    5 cirrhotic and 5 healthy adult human livers (plus validation samples, 26 GEO samples), resolving
+    defenestrated/capillarized CD34+/PLVAP+/VWF+ liver sinusoidal endothelial cells (LSECs), PDGFRB+ scar
+    mesenchyme, and TREM2+/CD9+ scar-associated macrophages.
+  scale: '>100,000 human liver single cells across 10+ donors (26 GEO samples)'
+  modalities:
+  - scrna-seq
+  formats:
+  - tar
+  - mtx
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136103
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136103/suppl/GSE136103_RAW.tar
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136103&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE136103
+  provenance:
+    maintainer: Henderson / Ramachandran Lab (University of Edinburgh) via NCBI GEO
+    key_refs:
+    - 10.1038/s41586-019-1631-3
+    - PMID:31597160
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Grounds post-oxaliplatin (FOLFOX) sinusoidal obstruction / cirrhotic LSEC capillarization (r_pore
+      collapse 120 nm -> 10 nm, VWF/SELP shear induction) for EP-003-HUMAN-MSS-CRC 2L/3L patients and Spec 0053.
+  agent_access: Retrieve GSE136103_RAW.tar over HTTPS from NCBI GEO and stream per-sample 10x MTX/barcode tables.
+  caveats: Non-parenchymal CD45+/CD45- sorting enriches endothelial/mesenchymal/immune fractions over fragile
+    hepatocytes; GEO redistribution license unverified (marked unknown).
+- id: human-osteoarthritis-cartilage-synovium-gse152805
+  name: Human Weight-Bearing Articular Cartilage and Synovium Single-Cell Atlas (Chou 2020 / GSE152805)
+  category: single-cell
+  species:
+  - human
+  description: Paired single-cell RNA-seq of 10,640 human synovial cells and 26,192 human articular chondrocytes
+    from intact outer lateral and damaged inner medial weight-bearing tibial plateaus across human knee joints
+    (9 GEO samples), profiling ACAN/COL2A1 fixed-charge matrix, TRPV4/PIEZO1/2 mechanosensors, MMP1/13/14, and
+    NGF/NTRK1 synovial-chondrocyte signaling.
+  scale: 36,832 human articular chondrocytes and synoviocytes (9 GEO samples)
+  modalities:
+  - scrna-seq
+  formats:
+  - tar
+  - mtx
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152805
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152805/suppl/GSE152805_RAW.tar
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152805&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE152805
+  provenance:
+    maintainer: Kraus Lab (Duke Molecular Physiology Institute) via NCBI GEO / Scientific Reports
+    key_refs:
+    - 10.1038/s41598-020-67730-y
+    - PMID:32616761
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Human weight-bearing MPa compressive articular cartilage and synovium reference for
+      Spec 0053 Gibbs-Donnan aggrecan partitioning and anti-NGF / MMP musculoskeletal toxicity vetoes.
+  agent_access: Download GSE152805_RAW.tar directly over HTTPS from NCBI GEO and load 10x MTX count matrices.
+  caveats: Osteoarthritic joint arthroplasty donors; pair intact outer-lateral weight-bearing cartilage against
+    medial-lesion chondrocytes when estimating baseline adult human chondrocyte copy numbers. Paper published
+    under CC-BY-4.0 in Scientific Reports, while NCBI GEO deposit page states no explicit SPDX redistribution license.
