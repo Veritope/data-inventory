@@ -6841,8 +6841,9 @@
   - human
   description: Public RNA-seq subset of the Cancer Cell Line Encyclopedia with GRCh38 intron-level counts
     served by Snaptron and per-gene coverage from recount3. The two views share SRA run identifiers and allow
-    local exon-inclusion versus exon-skipping contrasts.
-  scale: 1,009 Snaptron CCLE RNA-seq libraries
+    local exon-inclusion versus exon-skipping contrasts. The linked ENA manifest provides paired FASTQ
+    files for checking allele and splice evidence in the original reads.
+  scale: 1,009 processed libraries among 1,019 paired RNA-seq runs in PRJNA523380
   modalities:
   - bulk-rna-seq
   - splicing
@@ -6850,11 +6851,13 @@
   - tsv
   - gz
   - api
+  - fastq
   landing_url: https://www.ncbi.nlm.nih.gov/sra/?term=SRP186687
   download_url: https://duffel.rail.bio/recount3/human/data_sources/sra/gene_sums/87/SRP186687/sra.gene_sums.SRP186687.G026.gz
   api: https://snaptron.cs.jhu.edu/ccle/snaptron?regions=chr17:28960974-28963776&exact=1
   accessions:
   - SRP186687
+  - PRJNA523380
   license: unknown
   access: open
   provenance:
@@ -6862,7 +6865,7 @@
     key_refs:
     - 10.1038/s41586-019-1186-3
     - PMID:31068700
-    verified_on: '2026-12-27'
+    verified_on: '2026-12-29'
   relevance:
     programs:
     - presentation
@@ -6871,10 +6874,17 @@
       and control for competing canonical isoforms.
   agent_access: Query exact intron coordinates through the linked public Snaptron API. Join rail_id to run_acc
     and sample_name through https://snaptron.cs.jhu.edu/data/ccle/samples.tsv, then to the run-indexed G026
-    table. Discard the two initial metadata comments.
+    table. Discard the two initial metadata comments. For raw reads, query
+    https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA523380&result=read_run&fields=run_accession,experiment_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,sample_title,library_strategy,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+    and filter library_strategy to RNA-Seq. Split fastq_ftp, fastq_bytes and fastq_md5 on
+    semicolons in parallel. Prefix file hosts with https:// and check both mates. Join run_accession
+    to run_acc and recount3 external_id. Examples include NCI-H2066 (SRR8615253) and NCI-H209 (SRR8615604).
   caveats: These splice counts come from models in depmap-ccle. The two sources share cell lines. Reconcile
     old SRA labels with current DepMap lineage, deduplicate donor IDs, and flag disputed lines such as SBC-5.
-    Dataset redistribution terms unverified.
+    ENA lists 4,550 runs across six assays and 1,065 BioSamples. All 1,009 Snaptron and recount3
+    runs match the same RNA experiments by accession and cell-line name. Ten RNA runs lack those
+    processed rows. Keep missing values distinct from zero junction counts. Raw data and processed
+    views of one experiment provide no independent replication. Dataset redistribution terms unverified.
 - id: gse69091
   name: Mouse SCLC KP1 expression arrays from George et al. (2015)
   category: cancer-genomics
