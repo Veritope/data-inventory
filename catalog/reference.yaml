@@ -24554,3 +24554,52 @@
     or resolve an interval spanning the centromere. The dumps can change in place. Keep builds separate. No
     table-specific reuse license was verified. Check UCSC and upstream source terms before redistribution or
     commercial use.
+
+- id: pxd005143-pxd005232-nglycositeatlas-inputs
+  name: Overlapping human N-GlycositeAtlas acquisition and search archives (PRIDE)
+  category: reference
+  species:
+  - human
+  description: These two deposits share 365 raw files and 262 search files by exact filename, archive checksum
+    and size. They also share seven spreadsheet checksums. The second archive contains additional search files
+    and compressed packages.
+  scale: 365 distinct raw acquisitions, 689 files after matching archive checksums and lengths across both
+    deposits
+  size_bytes: 470270013811
+  modalities:
+  - mass-spectrometry
+  - glycoproteomics
+  formats:
+  - raw
+  - msf
+  - xlsx
+  - zip
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD005143
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD005143
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/11/PXD005143/PXD005143_community_annotated.sdrf.tsv
+  license: unknown
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  accessions:
+  - PXD005143
+  - PXD005232
+  provenance:
+    maintainer: EMBL-EBI PRIDE Archive and study depositors
+    key_refs:
+    - 10.1186/s12014-019-9254-0
+    - PMID:31516400
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - design
+    why: G32 can check historical site evidence against the archive that underlies a compiled reference while
+      avoiding duplicated support.
+  agent_access: Retrieve the SDRF run map at the download URL. List all file pages by appending /files?pageSize=100&page=0
+    to the project API and incrementing page until a short result. Match exact raw filenames and check archive
+    hashes where available. Repeat with the second accession substituted in the API to locate its distinct
+    public file list and metadata.
+  caveats: These upstream files overlap the publication represented by nglycositeatlas-2019-human-supplement.
+    The second archive uses the same description and has no separate article reference in PRIDE. Some filenames
+    indicate mixed human and mouse database searches. Restrict any human analysis to unambiguous evidence.
+    EBI terms leave project-specific reuse rights unverified.
