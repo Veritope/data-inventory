@@ -36688,3 +36688,87 @@
   caveats: Cell lines can be related. Treat the three matrices as transformations of the same screens.
     A whole-gene phenotype cannot assign dependence to an RNA junction. Copy gain can inflate uncorrected
     depletion. A row in the registry or a matrix does not guarantee a valid score for each gene.
+
+- id: pxd047672-crc-fluorouracil-protein-controls
+  name: Colorectal cancer fluorouracil resistance and passage controls (Ortega Duran et al. 2024, PRIDE PXD047672)
+  category: functional-assay
+  species:
+  - human
+  description: A label-based proteomic comparison of DLD-1 and HT-29 derivatives with short- and long-passage
+    controls. PRIDE provides six protein result tables, 216 instrument files and a community-annotated sample
+    and data relationship file (SDRF). The associated article provides two worksheets of protein contrasts.
+  scale: Two human cell lines, three conditions each, 223 files in the PRIDE record
+  size_bytes: 365235918269
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - drug-resistance
+  formats:
+  - raw
+  - tsv
+  - txt
+  - json
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD047672
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD047672
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  accessions:
+  - PXD047672
+  provenance:
+    maintainer: EMBL-EBI PRIDE and ProteomeXchange
+    key_refs:
+    - 10.3390/cells13040342
+    - PMID:38391955
+  relevance:
+    programs:
+    - design
+    why: Supports assessment of passage effects, technical replication and protein evidence for resistance
+      hypotheses in human colorectal cancer. HT-29 and DLD-1 have different microsatellite backgrounds.
+  agent_access: Retrieve the PRIDE project JSON and append /files with pageSize=200 and a zero-based page parameter.
+    On 2026-12-29 pages 0 through 3 returned 100, 100, 23 and zero entries. Check file categories, names and
+    sizes. The six SEARCH files are the protein tables.
+  caveats: Partial PRIDE submission. The SDRF labels technical repeats and one biological replicate per condition.
+    Do not count files or technical repeats as independent tumors. The project record lists CC0. The article
+    and its separate supporting workbook fall under the publisher's terms. Check cell-line overlap with DepMap.
+- id: paolella-2017-cyclops-copy-dependency-scores-v2
+  name: Tumor copy loss and cell-line dependency scores (Paolella et al. 2017, eLife supplementary file 1B)
+  category: functional-assay
+  species:
+  - human
+  description: Supplementary file 1B reports loss and non-loss cell-line counts, mean dependency scores, CYCLOPS
+    strength, significance statistics and chromosome annotations. It is one sheet of the version 2 supplementary
+    workbook. The numeric columns allow direct checks of direction and comparison with later dependency screens.
+  scale: 8129 scored rows and 7240 distinct historical gene symbols on sheet 1B
+  size_bytes: 1544665
+  modalities:
+  - copy-number
+  - gene-dependency
+  - rnai
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5357138/
+  download_url: https://cdn.elifesciences.org/articles/23268/elife-23268-supp1-v2.xlsx
+  api: https://api.elifesciences.org/articles/23268
+  license: unknown
+  access: open
+  accessions:
+  - 10.7554/eLife.23268
+  - PMC5357138
+  provenance:
+    maintainer: Paolella et al. and eLife
+    key_refs:
+    - 10.7554/eLife.23268
+    - PMID:28177281
+  relevance:
+    programs:
+    - design
+    why: Supplies historical comparison scores for assessing previously reported associations of copy state
+      with cell-line dependency in human cancer research.
+  agent_access: Read the version 2 workbook, sheet Supplementary file 1B, with field names in row four. Keep
+    rows with a numeric strength. The publisher and Europe PMC workbook bytes agreed on 2026-12-29. The byte
+    count refers to the entire workbook.
+  caveats: Retain row identifiers because symbols can recur. Check the numeric direction against both reported
+    means before using the strength column. Model overlap, assay choice and loss definitions limit comparisons
+    with DepMap. The article states CC BY 4.0. Separate downstream rights for all underlying measurements were
+    not verified.

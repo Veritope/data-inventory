@@ -92927,3 +92927,48 @@
   caveats: Hi-C contacts can span separate molecules. The nine models in the paper exceed the three in
     this run set. Keep repeated segments, coordinate conventions and reconstruction uncertainty explicit.
     Dataset redistribution and commercial use terms are unverified.
+
+- id: pdc000111-colorectal-cdap-r2-protein-assembly
+  name: TCGA colorectal tumor proteomes, harmonized CDAP r2 gene and peptide reports (PDC000111)
+  category: cancer-genomics
+  species:
+  - human
+  description: Four NCI Proteomic Data Commons Protein Assembly reports for the retrospective Vanderbilt TCGA
+    colorectal study. The tables contain precursor areas, spectral counts, a gene summary and a peptide summary.
+    The first two report all and unshared measurements separately for 95 tumor portions.
+  scale: 90 people, 95 portions, 5561 human gene rows and 114069 peptide rows
+  size_bytes: 60639478
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - protein-abundance
+  formats:
+  - tsv
+  - json
+  landing_url: https://pdc.cancer.gov/pdc/study/PDC000111
+  api: https://pdc.cancer.gov/graphql?query=%7BfilesPerStudy%28pdc_study_id%3A%22PDC000111%22%2Cdata_category%3A%22Protein+Assembly%22%29%7Bfile_id+file_name+file_size+md5sum+file_location%7D%7D
+  license: unknown
+  access: open
+  accessions:
+  - PDC000111
+  provenance:
+    maintainer: NCI Proteomic Data Commons and CPTAC
+    key_refs:
+    - 10.1038/sdata.2015.22
+    - PMID:26110064
+    - PMID:25043054
+    - PMID:26860878
+    - PMID:39225545
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Allows direct checks of protein detection and peptide support when integrating TCGA colorectal DNA
+      and RNA with bulk tissue protein measurements.
+  agent_access: Use the public filesPerStudy query for Protein Assembly. Request signedUrl {url} on the same
+    query for temporary download links, then verify file sizes and MD5. Use biospecimenPerStudy to map table
+    columns to aliquots, samples and cases. The four report files were checked on 2026-12-29.
+  caveats: The same cases appear in cptac-pdc000111-vanderbilt-colorectal-mass-spectra, pdc-tcga-colorectal-vanderbilt-search-archives
+    and TCGA. Five people have two portions each. Pooled peptide support does not imply coverage in every portion.
+    The counts table has a separate Total row. Reconcile historical locus annotations against coordinates.
+    The PDC resource paper describes CC BY generally. A license version specific to these files was not verified.
