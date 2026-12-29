@@ -254258,6 +254258,62 @@
     "commercial_use": true
   },
   {
+    "id": "bhardwaj-cell-2022-denovo-macrocycle-pampa",
+    "name": "De novo membrane-traversing 6-to-12-mer macrocycle structures and PAMPA permeability (Bhardwaj, Lokey & Baker, Cell 2022)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "De novo designed 6-to-12-residue cyclic peptides with explicit-hydrogen 3D Rosetta models (mmc6.zip, 186 PDB models) and triplicate parallel artificial membrane permeability assay (PAMPA) measurements (mmc7.zip, PAMPA_DATA_revision3.xlsx, P_app in cm/s across single-basin and multi-basin designs). Serves as an independent external blinded holdout cohort for macrocycle and cell-penetrant peptide passive membrane permeability calibration.",
+    "scale": "186 de novo 3D macrocycle models (6-to-12-mers) and triplicate PAMPA P_app tables",
+    "size_bytes": 1062657,
+    "modalities": [
+      "macrocycle-3d-models",
+      "pampa-permeability"
+    ],
+    "formats": [
+      "pdb",
+      "xlsx",
+      "zip"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9490236/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9490236.1/PMC9490236.1.tar.gz",
+    "api": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9490236.1/PMC9490236.1.json",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC9490236",
+      "PMID:36041435"
+    ],
+    "provenance": {
+      "maintainer": "Institute for Protein Design (UW) and UC Santa Cruz Lokey Lab via NCBI PMC Open Access Subset",
+      "key_refs": [
+        "10.1016/j.cell.2022.07.019",
+        "PMID:36041435"
+      ],
+      "verified_on": "2026-12-29"
+    },
+    "last_updated": "2022-09-15",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Provides commercial-clean CC-BY-4.0 6-to-12-mer macrocycle PAMPA measurements with <0.55 ECFP6 Tanimoto separation from CycPeptMPDB-4D for blinded calibration of OpenMM dual-dielectric peptide permeability tools supporting G32 intracellular PPI macrocycles and helical peptides in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC."
+    },
+    "agent_access": "Fetch PMC Open Access S3 manifest https://pmc-oa-opendata.s3.amazonaws.com/PMC9490236.1/PMC9490236.1.json (verifying license_code CC BY) and download media supplements mmc6.zip and mmc7.zip from the S3 media paths.",
+    "caveats": "BQL and ND entries in PAMPA_DATA_revision3.xlsx are below quantification limit and must be censored or excluded from quantitative log10(P_app) regression. Verify exact covalent bond orders from explicit-H PDBs via rdDetermineBonds(charge=0) and pass only 1D SMILES into prospective conformer benchmarks.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9490236.1/PMC9490236.1.json",
+    "commercial_use": true
+  },
+  {
     "id": "bmrb",
     "name": "Biological Magnetic Resonance Data Bank (BMRB)",
     "category": "structure",
@@ -256491,6 +256547,64 @@
       5
     ],
     "ingest_endpoint": "https://huggingface.co/facebook/OMol25",
+    "commercial_use": true
+  },
+  {
+    "id": "openff-protein-ligand-benchmark",
+    "name": "Open Force Field Protein-Ligand RBFE Benchmark (MIT, TYK2 / HIF2A / TNKS2 human congeneric series)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Curated human protein-ligand relative binding free energy (RBFE) benchmark sets prepared by the Open Force Field Initiative, providing AMBER-clean receptor PDB coordinates, 3D protonated ligand SDFs, experimental Ki/IC50/Kd binding affinities with literature DOIs, and LOMAP/Kartograf 3D atom-mapping perturbation networks across human oncology and immunology targets including TYK2 (4GIH), HIF2A (5TBM), and TNKS2 Tankyrase-2 (4UI5).",
+    "scale": "22 human protein-ligand target series (~500 congeneric ligands and perturbation networks)",
+    "modalities": [
+      "protein-ligand-co-crystal",
+      "binding-affinity",
+      "alchemical-perturbation-network"
+    ],
+    "formats": [
+      "pdb",
+      "sdf",
+      "yaml"
+    ],
+    "landing_url": "https://github.com/openforcefield/protein-ligand-benchmark",
+    "download_url": "https://github.com/openforcefield/protein-ligand-benchmark/archive/922df8e1c868f9597e8b562b92f463e83e3a45b7.tar.gz",
+    "api": "https://api.github.com/repos/openforcefield/protein-ligand-benchmark/contents/data",
+    "license": "MIT",
+    "license_url": "https://github.com/openforcefield/protein-ligand-benchmark/blob/main/LICENSE",
+    "access": "open",
+    "accessions": [
+      "4GIH",
+      "5TBM",
+      "4UI5"
+    ],
+    "provenance": {
+      "maintainer": "Open Force Field Initiative",
+      "key_refs": [
+        "10.1021/acs.jcim.2c00879",
+        "10.1016/j.ejmech.2013.03.070",
+        "10.1158/0008-5472.CAN-16-0473"
+      ],
+      "verified_on": "2026-12-29"
+    },
+    "last_updated": "2024-06-01",
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Commercial-clean MIT replacement for academic-only PDBbind, enabling live explicit-solvent OpenMM HREX RBFE calibration across human targets including HIF2A cryptic PAS-B and TNKS2 (G32 APC/Wnt/beta-catenin axis for EP-003-HUMAN-MSS-CRC)."
+    },
+    "agent_access": "Fetch pinned commit 922df8e1c868f9597e8b562b92f463e83e3a45b7 target directories (00_data/ligands.yml, 01_protein/crd/protein.pdb, 02_ligands/ligands.sdf, 03_edges/kartograf_mapper_lomap_network.yml).",
+    "caveats": "Filter mixed-charge series (such as TNKS2 +1 piperidines vs neutral q=0 quinazolinones) to isocharge subgraphs unless explicit alchemical co-ion charge-change corrections are enabled, and check target.yml for nonstandard PTM residues (e.g. TPO in CDK2).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://api.github.com/repos/openforcefield/protein-ligand-benchmark/contents/data",
     "commercial_use": true
   },
   {
