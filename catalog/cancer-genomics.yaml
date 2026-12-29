@@ -94539,3 +94539,174 @@
   caveats: Shares participants with PXD052391. Arm-level alterations cannot establish a specific gene's absolute
     allele count. The stated license covers the two named AACR Figshare deposits only. The paper has separate
     CC BY-NC-ND terms. Check raw archive permissions independently.
+
+- id: geo-gse347316-asan-crc-synchronous
+  name: Asan synchronous colorectal primary and liver metastasis RNA pairs (GEO GSE347316)
+  category: cancer-genomics
+  species:
+  - human
+  description: Human bulk RNA sequencing of resected colorectal tumors and synchronous liver metastases. The
+    six patient suffixes each occur once per site. The clinical table in PMC13703309 reports six MSS participants,
+    including one with prior chemotherapy.
+  scale: 12 RNA profiles from six paired participants
+  modalities:
+  - bulk-rna-seq
+  - clinical
+  - microsatellite-instability
+  formats:
+  - text
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE347316&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE347nnn/GSE347316/suppl/GSE347316_raw_count.txt.gz
+  size_bytes: 406324
+  accessions:
+  - GSE347316
+  - PRJNA1529485
+  access: open
+  license: unknown
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:42939571
+    - 10.3390/cimb48101033
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29 and EP-003-HUMAN-MSS-CRC. Separate liver tissue context and matched participant sampling from
+      clinical timing.
+  agent_access: Read the metadata-only series matrix and use the linked compressed raw-count file for expression.
+    Sample counts and patient suffixes were checked. File size was verified by HEAD. Confirm the column map
+    before analysis.
+  caveats: Same cohort as PMC13703309. Check overlap with older Asan cohorts before claiming independent replication.
+    The series contains no late-detection comparison. GEO reuse terms unverified.
+- id: geo-gse213402-crc-paired-rna-methylation
+  name: Matched colorectal and liver metastasis gene expression and methylation (GEO GSE213402)
+  category: cancer-genomics
+  species:
+  - human
+  description: Primary tumors and liver metastases have RNA and bisulfite sequencing records. Each of ten patient
+    suffixes occurs at both sites and in both assays. Processed RNA, TPM and reduced representation bisulfite
+    files are listed.
+  scale: 40 profiles, ten patient labels and four site by assay combinations per label
+  modalities:
+  - bulk-rna-seq
+  - dna-methylation
+  formats:
+  - csv
+  - text
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213402&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213402/suppl/GSE213402_CRCvsLM_RNASEQ_processed.csv.gz
+  size_bytes: 2299034
+  accessions:
+  - GSE213402
+  - PRJNA880812
+  access: open
+  license: unknown
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:37378317
+    - 10.1016/j.isci.2023.106986
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29 and EP-003-HUMAN-MSS-CRC. Separate liver tissue context and matched participant sampling from
+      clinical timing.
+  agent_access: The series matrix is metadata only. Select RNA-Seq and Bisulfite-Seq records by library strategy.
+    The direct URL is the processed RNA CSV. The SOFT metadata link the TPM and RRBS files. HEAD verified the
+    three compressed sizes. Check per-file identifiers before joining.
+  caveats: The 40 records cannot be counted as independent people. The study is reused in PMC13703309. Timing
+    and MSS status require independent verification. The companion paper carries CC BY-NC-ND terms and the
+    separate GEO reuse terms are unverified.
+- id: pmc-13703309-asan-crc-paired-clinical
+  name: Asan clinical and rank summaries for synchronous colorectal liver pairs (Lee et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: The clinical workbook gives metastatic site, timing, MSI testing, prior therapy and tissue type.
+    All six cases are reported as MSS with synchronous liver involvement. One had prior chemotherapy. A second
+    workbook contains three rank-aggregation sheets.
+  scale: Six cases in S1, one 11-row and two 37,539-row ranked sections in S2
+  modalities:
+  - clinical
+  - microsatellite-instability
+  - bulk-rna-seq
+  - differential-expression
+  formats:
+  - xml
+  - zip
+  - xlsx
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13703309.1/PMC13703309.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13703309.1/cimb-48-01033-s001.zip
+  size_bytes: 1906665
+  accessions:
+  - PMC13703309
+  access: open
+  license: unknown
+  provenance:
+    maintainer: Lee et al. via PubMed Central Open Access
+    key_refs:
+    - PMID:42939571
+    - 10.3390/cimb48101033
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29 and EP-003-HUMAN-MSS-CRC. Check whether profile counts, markers and eligibility correspond to
+      unique people in surgical liver metastasis series.
+  agent_access: Read both XLSX files in the supplementary ZIP. The clinical header is the second row of Table
+    S1. Keep individual rows private. Use the external ranking results separately from the original tissue
+    cohort.
+  caveats: The six participants overlap GSE347316. External comparisons reuse GSE213402, GSE159216 and older
+    primary and liver cohorts. The article cites both GSE17537 and GSE19537. Resolve this discrepancy before
+    assuming a survival cohort identity. Article CC BY 4.0. Confirm separate reuse terms before redistribution
+    or commercial use.
+- id: pmc-10417131-oslo-crlm-transcript-maps
+  name: Expression map and score tables for Oslo colorectal liver metastases (Ashekyan et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplementary workbooks provide six expression map regions, a gene set collection and a survival-informed
+    expression score. All 283 score keys in Table S4 match GSE159216 profiles under 171 patient labels.
+  scale: Three workbooks, nine worksheets including a 283-score sheet
+  modalities:
+  - expression-array
+  - clinical
+  - gene-expression-signatures
+  formats:
+  - xml
+  - zip
+  - xlsx
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10417131.1/PMC10417131.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10417131.1/cancers-15-03835-s001.zip
+  size_bytes: 11506938
+  accessions:
+  - PMC10417131
+  access: open
+  license: unknown
+  provenance:
+    maintainer: Ashekyan et al. via PubMed Central Open Access
+    key_refs:
+    - PMID:37568651
+    - 10.3390/cancers15153835
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29 and EP-003-HUMAN-MSS-CRC. Check whether profile counts, markers and eligibility correspond to
+      unique people in surgical liver metastasis series.
+  agent_access: Open the XLSX members of the ZIP as data. Table S4 sheet two carries the score and GEO profile
+    keys. Check each person, operation, lesion and region before aggregating. No movie or external software
+    is required.
+  caveats: Reuses GSE159216. Multiple regions and surgeries can share a person. The reported score is a survival-informed
+    expression difference. It cannot establish an independent hazard ratio or external prognostic validity.
+    Article CC BY 4.0. Confirm separate reuse terms before redistribution or commercial use.
