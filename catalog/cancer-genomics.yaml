@@ -51496,8 +51496,8 @@
   category: cancer-genomics
   species:
   - human
-  description: GSE108177 contains total RNA profiles. GSE108205 covers chromatin immunoprecipitation in a related
-    methylation study.
+  description: GSE108177 contains 30 total RNA profiles across HCT116, HL60, MCF7 and HepG2, including 18
+    HCT116 libraries. GSE108205 covers chromatin immunoprecipitation in the same methylation study.
   scale: 34 GEO sample records
   modalities:
   - bulk-rna-seq
@@ -51511,6 +51511,8 @@
   accessions:
   - GSE108210
   - GSE108177
+  - PRJNA422758
+  - SRP126925
   - GSE108205
   - GPL18573
   - PRJNA422822
@@ -93349,3 +93351,169 @@
     trial subsets are also reused. Do not add these counts to the parent trials. Screening assays, response
     confirmation and regimens differ. Whole-cohort MSS status is unestablished. Article license only, subject
     to separate credits.
+- id: crc-msi-u2af-splicing-tables-2024
+  name: CRC microsatellite instability and U2AF-binding tract splicing tables (2024)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study reports alternative splicing associated with microsatellite instability at U2AF-binding
+    tracts in colorectal cancer. Additional files 2 through 8 provide seven spreadsheet supplements, Tables S1
+    through S7.
+  scale: 7 published supplementary spreadsheets
+  modalities:
+  - alternative-splicing
+  - microsatellite-instability
+  formats:
+  - xlsx
+  landing_url: https://doi.org/10.1186/s13059-024-03340-5
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11304650.1/13059_2024_3340_MOESM2_ESM.xlsx
+  accessions:
+  - PMC11304650
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  access: open
+  provenance:
+    maintainer: Genome Biology and NCBI PMC Open Access
+    key_refs:
+    - 10.1186/s13059-024-03340-5
+    - PMID:39107855
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: The study identifies an MSI-related alternative explanation for splice changes in colorectal models.
+      It supplies prior art for G28 and helps distinguish MSI from MSS evidence.
+  agent_access: The direct link identifies Table S1. Use the article supplement list for the other six tables.
+    Review permissions before reuse.
+  caveats: The article is CC BY-NC-ND 4.0. This catalog record provides a citation only. No commercial reuse,
+    model training or sharing of adaptations under this license. Confirm separate permissions and overlap with
+    public cell lines. Check MSS status independently.
+- id: tcga-coad-ascat3-gene-copy-gdc
+  name: TCGA-COAD gene-level copy numbers from ASCAT3 (GDC)
+  category: cancer-genomics
+  species:
+  - human
+  description: The GDC distributes harmonized gene-level copy numbers from genotyping arrays in TCGA colon adenocarcinoma.
+    The query selects open Gene Level Copy Number files with the ASCAT3 workflow and returns size and checksum
+    fields.
+  scale: 422 open array-derived gene tables at verification
+  size_bytes: 1454224813
+  modalities:
+  - copy-number
+  - snp-array
+  formats:
+  - tsv
+  - json
+  landing_url: https://api.gdc.cancer.gov/projects/TCGA-COAD
+  api: https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TCGA-COAD%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Level+Copy+Number%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22analysis.workflow_type%22%2C%22value%22%3A%5B%22ASCAT3%22%5D%7D%7D%5D%7D&size=2000&fields=file_id%2Cfile_size%2Cmd5sum%2Caccess%2Cdata_type%2Cexperimental_strategy%2Canalysis.workflow_type%2Ccases.project.project_id
+  accessions:
+  - TCGA-COAD
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCI Genomic Data Commons
+    key_refs:
+    - 10.1038/nature11252
+    - PMID:22810696
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can compare a driver and a nearby transcript across measured copy-number states and reconcile gene
+      calls with the original segment boundaries.
+  agent_access: Use the public GDC files query and fetch each record by file_id through the data endpoint. Verify
+    the MD5 and file length. Join to sample and segment metadata by aliquot.
+  caveats: Gene tables derive from overlapping source arrays in tcga-coad-read-ascat3-snp6-gdc and tcga-gdc-ascat2-3-comparator-copy-segments.
+    File counts differ from donor counts. Gene assignment can change at breakpoints. Preserve missing values and
+    check GDC terms before reuse.
+- id: linkedomics-cptac-coad-genomic-release
+  name: LinkedOmics CPTAC colon mutation and copy-number files
+  category: cancer-genomics
+  species:
+  - human
+  description: The CPTAC prospective colon release includes an Oncotator MAF, the supplemental somatic and microsatellite
+    indel table and a segment file after sample-swap reconciliation. It also provides continuous and thresholded
+    CopywriteR gene matrices.
+  scale: 5 genomic files accompanying the prospective CPTAC colon study
+  modalities:
+  - mutation-calls
+  - somatic-indels
+  - copy-number
+  formats:
+  - maf
+  - tsv
+  - zip
+  - gzip
+  - cct
+  landing_url: https://www.linkedomics.org/data_download/CPTAC-COAD/
+  download_url: https://linkedomics.org/cptac-colon/final_oncotator_all.maf
+  accessions:
+  - CPTAC-COAD
+  - PDC000116
+  - PDC000117
+  license: unknown
+  access: open
+  provenance:
+    maintainer: LinkedOmics and CPTAC
+    key_refs:
+    - 10.1016/j.cell.2019.03.030
+    - PMID:31031003
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can cross-check indel reading frames and copy-number segments against measured protein or phosphosite
+      differences in molecularly annotated colon tumors.
+  agent_access: The direct file is the MAF. The release page links SupplementaryTable-S3-COAD-Somatic&MSIndel-Mutations.txt.zip,
+    colonPrspAfterSwapSegment.txt and the two VU SCNA matrices. Read compressed matrices as tab-delimited data.
+  caveats: These files share the prospective cases in linkedomics-cptac-coad-bcm-matched, PDC000116 and PDC000117.
+    Reconcile swaps, gene annotations and MSI labels before crossing assays. The processed tables have unverified
+    redistribution terms.
+- id: liu-2024-sclc-article-supplements
+  name: Liu SCLC proteogenomic study, public article supplements (2024)
+  category: cancer-genomics
+  species:
+  - human
+  description: Seven public publisher supplements accompany the paired small cell lung cancer study. The first
+    archive contains a binary Excel workbook with tumor and adjacent lung measurements, genomic calls, RNA abundances,
+    proteins and phosphosites. Six further workbooks accompany the analysis.
+  scale: 112 paired cases including 102 pure SCLC cases, 107 paired RNA profiles, 9,559 proteins and 26,979 phosphosite
+    rows
+  size_bytes: 154791193
+  modalities:
+  - mutation-calls
+  - copy-number
+  - bulk-rna-seq
+  - proteomics
+  - phosphoproteomics
+  - clinical
+  formats:
+  - zip
+  - xlsb
+  - xlsx
+  landing_url: https://api.crossref.org/works/10.1016/j.cell.2023.12.004
+  download_url: https://ars.els-cdn.com/content/image/1-s2.0-S0092867423013351-mmc1.zip
+  accessions:
+  - S0092867423013351
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Liu et al. and Cell Press
+    key_refs:
+    - 10.1016/j.cell.2023.12.004
+    - PMID:38181741
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can compare driver events with paired protein abundance and phosphorylation while distinguishing
+      pure SCLC from mixed histology in EP-001-HUMAN-SCLC.
+  agent_access: Use the linked publisher ZIP and a reader supporting Table S1.xlsb. The same publisher file prefix
+    provides mmc2.xlsx through mmc7.xlsx. The metadata link resolves the article DOI and publisher identifier.
+  caveats: These files cover the same cases as liu-2024-sclc-proteogenomics. The underlying OMIX002489 deposit
+    remains controlled. The open listing applies solely to the article supplements. Confirm publication and commercial
+    reuse rights. Adjacent lung cannot represent all healthy organs.

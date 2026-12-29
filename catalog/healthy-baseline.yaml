@@ -8218,3 +8218,82 @@
   caveats: HPA licenses its copyrightable material under CC BY 4.0. Source-specific terms may apply, so unrestricted
     redistribution of the combined resources is unverified. Overlaps hpa-v26-single-cell-type and its original
     atlases. Cluster nCPM and bulk nTPM use different scales. Cells are not independent participants.
+- id: hip-sci-healthy-ipsc-erp007111
+  name: HipSci RNA profiles from healthy volunteer-derived iPS cells (ERP007111)
+  category: healthy-baseline
+  species:
+  - human
+  description: The Wellcome Sanger Institute profiled induced pluripotent stem cells derived from skin biopsies
+    of healthy volunteers. The public ENA run manifest includes all 761 runs in the older recount3 metadata snapshot
+    plus 11 more.
+  scale: 772 ENA runs, 336 sample accessions, 761 recount3 runs. Size covers the ENA FASTQ files only.
+  size_bytes: 1322985058499
+  modalities:
+  - bulk-rna-seq
+  - ipsc
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ebi.ac.uk/ena/browser/api/xml/PRJEB7388
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/11/ERP007111/sra.sra.ERP007111.MD.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB7388&result=read_run&fields=run_accession,experiment_accession,experiment_title,study_title,sample_accession,library_name,library_strategy,library_source,library_layout,fastq_bytes,fastq_ftp,fastq_md5,read_count,base_count&format=tsv
+  accessions:
+  - PRJEB7388
+  - ERP007111
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Wellcome Sanger Institute and EMBL-EBI ENA
+    key_refs:
+    - PRJEB7388
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can check whether a junction absent from selected adult tissue panels occurs in cultured cells of
+      healthy donor origin.
+  agent_access: Use the public ENA run manifest for FASTQ locations, sizes and MD5 checksums. The download link
+    is the recount3 metadata snapshot. Join its external_id to the ENA run accession before comparing counts.
+  caveats: Cultured derivatives differ from intact primary tissue. Runs and sample accessions cannot be interpreted
+    as unique volunteers. The study XML carries a Sanger prepublication sharing notice. Check current publication
+    and reuse terms. Dataset redistribution and commercial terms are unverified.
+- id: gabay-human-coding-rna-editing-2022
+  name: Gabay human coding RNA editing reference (Supplementary Data 2)
+  category: healthy-baseline
+  species:
+  - human
+  description: The workbook reports adenosine-to-inosine RNA recoding across human tissues. Supplementary Data
+    2 lists strand-aware coding positions and consequences. It includes 1,036 nonsynonymous entries, 461 synonymous
+    entries and 20 stop-loss entries.
+  scale: 1,517 GRCh38 positions in Supplementary Data 2 of a 16-dataset workbook
+  size_bytes: 3618105
+  modalities:
+  - rna-editing
+  - bulk-rna-seq
+  formats:
+  - xlsx
+  landing_url: https://doi.org/10.1038/s41467-022-28841-4
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8897444.1/41467_2022_28841_MOESM3_ESM.xlsx
+  accessions:
+  - PMC8897444
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Gabay et al. and NCBI PMC Open Access
+    key_refs:
+    - 10.1038/s41467-022-28841-4
+    - PMID:35246538
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can use known coding edits to test rival sequence explanations and check normal-tissue evidence before
+      interpreting a tumor RNA mismatch.
+  agent_access: Read the sheet named Supplementary Data 2. Its second column is labeled Postion. Interpret GRCh38
+    positions as one-based and check the strand against the reference genome.
+  caveats: The article carries CC BY 4.0. Check third-party source and underlying cohort rights separately. Do
+    not count derivative GTEx evidence as a new cohort. An entry cannot establish editing in a different specimen.

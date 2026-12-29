@@ -36858,3 +36858,278 @@
   caveats: Unknown commercial and redistribution rights. Do not redistribute the table or individual records.
     NCT01605318 describes the same study. The difference between the article and registry counts does not establish
     attrition. Earlier irinotecan sensitivity, dates of progression and MSS status cannot be inferred for everyone.
+- id: goyal-nine-line-rna-gse209772
+  name: Goyal RNA profiles of nine cell lines under epigenetic treatment (GSE209772)
+  category: functional-assay
+  species:
+  - human
+  description: RNA sequencing compares vehicle and combined decitabine and SB939 treatment in nine human cell
+    lines, including SW480, HCT116 and NCI-H1299. NCI-H1299 also has single-agent arms. Each of 20 line and treatment
+    combinations has three libraries and one aggregate coverage track.
+  scale: 60 paired-end runs, 20 BigWig tracks. Size covers the ENA FASTQ files only.
+  size_bytes: 330543254963
+  modalities:
+  - bulk-rna-seq
+  - cell-lines
+  - drug-response
+  formats:
+  - fastq
+  - bigwig
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE209772&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE209nnn/GSE209772/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA862388&result=read_run&fields=run_accession,experiment_accession,experiment_title,study_title,sample_accession,library_name,library_strategy,library_source,library_layout,fastq_bytes,fastq_ftp,fastq_md5,read_count,base_count&format=tsv
+  accessions:
+  - GSE209772
+  - PRJNA862388
+  - GSE209777
+  - PRJNA862442
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/s41467-023-42417-w
+    - PMID:37872136
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can compare repeat-derived RNA and splice junctions with the H1299 footprint and HLA studies and
+      test whether responses extend to colorectal models.
+  agent_access: Use the public ENA run manifest for FASTQ locations, sizes and MD5 checksums. GEO supplies the
+    20 coverage tracks. Match the GSM in each ENA experiment title to the series before grouping replicates.
+  caveats: The 60 libraries are part of GSE209777. GSE209776 and PXD035750 share the H1299 model. The aggregate
+    tracks cannot estimate replicate variance. H1299 is NSCLC. Dataset redistribution and commercial terms are
+    unverified.
+- id: goyal-h1299-footprints-gse209776
+  name: Goyal H1299 ribosome footprints during epigenetic treatment (GSE209776)
+  category: functional-assay
+  species:
+  - human
+  description: Four NCI-H1299 libraries cover vehicle and combined decitabine and SB939 treatment. In each arm,
+    separate CHX and CHX plus harringtonine profiles have plus- and minus-strand coverage files.
+  scale: 4 single-end runs, 8 strand tracks. Size covers the ENA FASTQ files only.
+  size_bytes: 13844277618
+  modalities:
+  - ribo-seq
+  - cell-lines
+  - drug-response
+  formats:
+  - fastq
+  - bigwig
+  - tar
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE209776&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE209nnn/GSE209776/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA862448&result=read_run&fields=run_accession,experiment_accession,experiment_title,study_title,sample_accession,library_name,library_strategy,library_source,library_layout,fastq_bytes,fastq_ftp,fastq_md5,read_count,base_count&format=tsv
+  accessions:
+  - GSE209776
+  - PRJNA862448
+  - GSE209777
+  - PRJNA862442
+  - GSM6395335
+  - GSM6395336
+  - GSM6395337
+  - GSM6395338
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/s41467-023-42417-w
+    - PMID:37872136
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can compare initiation and elongation signals for alternative reading frames with RNA in GSE209772
+      and HLA spectra in PXD035750.
+  agent_access: Use the public ENA run manifest for FASTQ locations, sizes and MD5 checksums. GEO provides a tar
+    archive and file list. Use the GSM identifiers and filenames to identify the profiling condition. ENA lists
+    the strategy as OTHER.
+  caveats: The profiling conditions differ within each treatment arm. Counting them as biological replicates would
+    inflate support. GSE209777 contains both this study and GSE209772. H1299 is an NSCLC model. Dataset redistribution
+    and commercial terms are unverified.
+- id: h1299-cryptic-starts-gse81322
+  name: H1299 cryptic transcription starts and chromatin profiles (GSE81322)
+  category: functional-assay
+  species:
+  - human
+  description: The NCI-H1299 reporter model was profiled by CAGE, ChIP sequencing and bisulfite sequencing across
+    epigenetic treatments. The processed table contains 76,581 consensus clusters with coordinates, strand and
+    treatment summaries.
+  scale: 90 GEO samples, 94 ENA runs, 76,581 consensus clusters. Size covers the ENA FASTQ files only.
+  size_bytes: 393286957244
+  modalities:
+  - cage-seq
+  - chip-seq
+  - bisulfite-seq
+  - cell-lines
+  formats:
+  - fastq
+  - bigwig
+  - csv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE81322&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE81nnn/GSE81322/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA321329&result=read_run&fields=run_accession,experiment_accession,experiment_title,study_title,sample_accession,library_name,library_strategy,library_source,library_layout,fastq_bytes,fastq_ftp,fastq_md5,read_count,base_count&format=tsv
+  accessions:
+  - GSE81322
+  - PRJNA321329
+  - SRP074852
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/ng.3889
+    - PMID:28604729
+    - PMID:37872136
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can locate treatment-associated start sites upstream of candidate repeat-to-host splice junctions
+      and check the direction of transcription.
+  agent_access: Use the public ENA run manifest for FASTQ locations, sizes and MD5 checksums. GEO hosts the semicolon-delimited
+    GSE81322_consensus_clusters.csv.gz and the assay archive. Join run to sample before counting replicates.
+  caveats: The reporter cell model shares H1299 ancestry with GSE209772 and GSE209776. Confirm assembly and strand.
+    A start cluster alone cannot establish the full transcript or translation. Dataset redistribution and commercial
+    terms are unverified.
+- id: h1299-long-read-cage-prjna936447
+  name: H1299 long-read and short-read CAGE comparison (PRJNA936447)
+  category: functional-assay
+  species:
+  - human
+  description: The study compares H1299 cells under vehicle and combined epigenetic treatment using long-read
+    CAGE and nanoCAGE. A separate long-read random-primed library covers vehicle only.
+  scale: 5 runs from 2 BioSample records, including two long-read CAGE libraries. Size covers the ENA FASTQ files
+    only.
+  size_bytes: 12644486697
+  modalities:
+  - cage-seq
+  - long-read-rna-seq
+  - cell-lines
+  formats:
+  - fastq
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA936447
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA936447&result=read_run&fields=run_accession,experiment_accession,experiment_title,study_title,sample_accession,library_name,library_strategy,library_source,library_layout,fastq_bytes,fastq_ftp,fastq_md5,read_count,base_count&format=tsv
+  accessions:
+  - PRJNA936447
+  - SRR23517786
+  - SRR23517787
+  - SRR23517788
+  - SRR23517789
+  - SRR23517790
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI BioProject and EMBL-EBI ENA
+    key_refs:
+    - 10.1101/gr.277061.122
+    - PMID:38065624
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can ask whether an alternative promoter and a downstream transcript junction occur on the same molecule
+      in the H1299 system studied with PXD040265.
+  agent_access: Use the public ENA run manifest for FASTQ locations, sizes and MD5 checksums. Use library_name
+    to distinguish the two CAGE methods from LRhex. Long-read CAGE runs are SRR23517790 for vehicle and SRR23517787
+    for combined treatment.
+  caveats: Each long-read CAGE arm has one library. Related H1299 experiments, including PXD040265 and PXD035750,
+    do not establish patient replication. This is an NSCLC model. Dataset redistribution and commercial terms
+    are unverified.
+- id: hct116-vorinostat-response-gse57871
+  name: Vorinostat-resistant HCT116 time course and knockdowns (GSE57871)
+  category: functional-assay
+  species:
+  - human
+  description: RNA profiles cover a vorinostat-resistant HCT116 model with mock treatment or perturbations including
+    GLI1 and PSMD13 knockdown. The 18 mock samples compare vehicle and vorinostat at 4, 8 and 12 hours with three
+    replicates per condition.
+  scale: 42 paired-end RNA runs from 14 triplicate groups. Size covers the ENA FASTQ files only.
+  size_bytes: 79531131197
+  modalities:
+  - bulk-rna-seq
+  - cell-lines
+  - drug-response
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57871&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE57nnn/GSE57871/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA248301&result=read_run&fields=run_accession,experiment_accession,experiment_title,study_title,sample_accession,library_name,library_strategy,library_source,library_layout,fastq_bytes,fastq_ftp,fastq_md5,read_count,base_count&format=tsv
+  accessions:
+  - GSE57871
+  - PRJNA248301
+  - SRP042158
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/cdd.2015.175
+    - PMID:26868908
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can check time-dependent alternative junctions after HDAC inhibition while separating drug exposure
+      from gene knockdown.
+  agent_access: Use the public ENA run manifest for FASTQ locations, sizes and MD5 checksums. Match GSM and experiment
+    titles to the condition, time point and replicate before constructing contrasts.
+  caveats: HCT116 is an MSI model. The selected resistant derivative and its perturbation arms provide mechanistic
+    context only for MSS colorectal cancer. Dataset redistribution and commercial terms are unverified.
+- id: hspc-tet2-hydroxymethylation-gse198908
+  name: Human hematopoietic hydroxymethylation and TET2 perturbation (GSE198908)
+  category: functional-assay
+  species:
+  - human
+  description: The series combines hematopoietic cell profiles with a perturbation study of human stem and progenitor
+    cells. GEO describes 5-hydroxymethylcytosine enrichment and RNA sequencing. ENA lists 318 runs as OTHER and
+    eight as RNA-Seq.
+  scale: 326 sample records and 326 paired-end runs. Size covers the ENA FASTQ files only.
+  size_bytes: 650787444432
+  modalities:
+  - hydroxymethylation
+  - bulk-rna-seq
+  - hematopoiesis
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198908&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE198nnn/GSE198908/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA817283&result=read_run&fields=run_accession,experiment_accession,experiment_title,study_title,sample_accession,library_name,library_strategy,library_source,library_layout,fastq_bytes,fastq_ftp,fastq_md5,read_count,base_count&format=tsv
+  accessions:
+  - GSE198908
+  - PRJNA817283
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1158/2643-3230.BCD-21-0143
+    - PMID:35532363
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can assess whether an apparent blood comparator actually measures RNA in an appropriate cell and
+      perturbation context.
+  agent_access: Use the public ENA run manifest for FASTQ locations, sizes and MD5 checksums. Inspect GEO assay
+    annotations and isolate the eight transcriptomic libraries before an RNA comparison.
+  caveats: Separate primary cell types from the TET2 and AAVS1 perturbation arms. DNA enrichment counts cannot
+    establish expression. These arms do not supply a matched normal-marrow control for the H1299 drug combination.
+    Dataset redistribution and commercial terms are unverified.
