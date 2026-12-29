@@ -8171,3 +8171,50 @@
     before joining tables.
   caveats: Some inputs recur in the HPA consensus and other atlases. Keep units and tissue definitions distinct.
     HPA applies CC BY 4.0 to its own work. Review source-specific rights before redistribution.
+
+- id: hpa-v26-single-cell-cluster-rna
+  name: Human Protein Atlas v26.0 RNA by tissue and single-cell cluster
+  category: healthy-baseline
+  species:
+  - human
+  description: The expression table gives read counts and normalized counts per million per gene and tissue
+    cluster. Two companion tables describe cell counts, annotation reliability, inclusion in aggregation and
+    tissue sources. The cluster labels repeat across tissues.
+  scale: 24,328,960 rows, 20,162 Ensembl genes, 1,214 clusters, 36 tissue labels and 1,407,307 cells or nuclei
+  size_bytes: 203139627
+  modalities:
+  - single-cell-rna-seq
+  - single-nucleus-rna-seq
+  - cluster-expression
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/about/download
+  download_url: https://www.proteinatlas.org/download/tsv/rna_single_cell_cluster.tsv.zip
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  accessions:
+  - HPA v26.0 rna_single_cell_cluster.tsv.zip
+  - HPA v26.0 rna_single_cell_clusters.tsv.zip
+  - HPA v26.0 rna_single_cell_datasets.tsv.zip
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    - 10.1126/sciadv.abh2169
+    - PMID:34321199
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G31 and G32 can check whether a tissue mean masks expression in a rare normal cell population relevant
+      to an oncology selectivity claim.
+  agent_access: Use the same download path for rna_single_cell_clusters.tsv.zip and rna_single_cell_datasets.tsv.zip.
+    Join clusters by Tissue plus Cluster and sources by Tissue. Of 1,214 labels, 1,008 have high annotation
+    reliability and inclusion in aggregation. Preserve missing gene and cluster combinations.
+  caveats: HPA licenses its copyrightable material under CC BY 4.0. Source-specific terms may apply, so unrestricted
+    redistribution of the combined resources is unverified. Overlaps hpa-v26-single-cell-type and its original
+    atlases. Cluster nCPM and bulk nTPM use different scales. Cells are not independent participants.

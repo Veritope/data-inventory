@@ -92972,3 +92972,380 @@
     and TCGA. Five people have two portions each. Pooled peptide support does not imply coverage in every portion.
     The counts table has a separate Total row. Reconcile historical locus annotations against coordinates.
     The PDC resource paper describes CC BY generally. A license version specific to these files was not verified.
+
+- id: pmc-13771611-nest-pathology
+  name: NEST localized colon cancer pathology and molecular annotation (Shah et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: The neoadjuvant NEST study enrolled 26 people and included 24 eligible participants with 26
+    tumors. Table S4 records regression, molecular annotation and immune biomarkers. The pMMR group comprises
+    22 tumors from 20 people.
+  scale: 26 tumors in 24 eligible participants, seven clinical tables
+  modalities:
+  - clinical
+  - pathology
+  - somatic-variants
+  - treatment-response
+  formats:
+  - xml
+  - docx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13771611.1/PMC13771611.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13771611.1/ccr-26-0998_supplementary_table_s4_suppts4.docx
+  license: unknown
+  access: open
+  accessions:
+  - PMC13771611
+  provenance:
+    maintainer: Shah et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1158/1078-0432.CCR-26-0998
+    - PMID:42644724
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Compares baseline markers with surgical response and helps reconcile
+      tumor counts with posted participant outcomes.
+  agent_access: Read Table S4 as a DOCX table with external links disabled. Resolve Tables S1 through S7 from
+    the versioned XML. Use the published study keys within this trial only.
+  caveats: Overlaps NCT05571293 and GSE337193. The 17 imaging specimens are a selected subset. Two pMMR regressions
+    are printed as 50% with unknown underlying precision. At least 50% yields 13 of 22, while more than 50%
+    yields 11. Keep synchronous tumors grouped. The article carries CC BY 4.0. Check separate reuse terms for
+    the supplement before redistribution or commercial use.
+- id: pmc-13364656-botbal-transcriptome
+  name: MSS metastatic colorectal cancer biopsy RNA summaries (Konecny et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study analyzed 65 tumor specimens from 49 participants with microsatellite-stable metastatic
+    colorectal cancer, including primary and metastatic tissue. Two workbooks supply gene sets, differential-expression
+    summaries and thresholds.
+  scale: 49 participants, 65 specimens, 17,252 entries below the all_genes header
+  modalities:
+  - bulk-rna-seq
+  - gene-sets
+  - clinical
+  formats:
+  - xml
+  - xlsx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13364656.1/PMC13364656.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13364656.1/41388_2026_3861_MOESM3_ESM.xlsx
+  license: unknown
+  access: open
+  accessions:
+  - PMC13364656
+  provenance:
+    maintainer: Konecny et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1038/s41388-026-03861-2
+    - PMID:42298180
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Supports comparison of biopsy-site and immune-expression summaries during
+      checkpoint treatment.
+  agent_access: Read MOESM3 as XLSX with formulas and external links disabled. Resolve 41388_2026_3861_MOESM2_ESM.xlsx
+    from the same XML for spot descriptions and genes.
+  caveats: NCT03860272 also underlies the earlier clinical response table. Samples include different collection
+    times and treatment groups. The workbooks contain gene summaries and cannot supply a participant-level
+    response matrix. The article carries CC BY 4.0. Check separate reuse terms for the supplement before redistribution
+    or commercial use.
+- id: pmc-13725327-botbal-mss-expanded
+  name: MSS colorectal cancer response and biomarkers without active liver disease (Schlechter et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: The 13 December 2025 update of NCT03860272 reports 123 treated participants without active liver
+    metastases. Table S5 gives response status, central and local mutation burden, POLE, PD-L1 combined positive
+    score and a late-line subgroup indicator.
+  scale: 123 participants, 26 responses, 37 in the late-line subgroup
+  modalities:
+  - clinical
+  - treatment-response
+  - tumor-mutation-burden
+  - protein-expression
+  formats:
+  - xml
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13725327.1/PMC13725327.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13725327.1/ccr-26-1610_supplemental_appendix_1_suppsa_1.pdf
+  license: unknown
+  access: open
+  accessions:
+  - PMC13725327
+  provenance:
+    maintainer: Schlechter et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1158/1078-0432.CCR-26-1610
+    - PMID:42663536
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Enables a later-cutoff audit of response and biomarker missingness in
+      the no-active-liver population.
+  agent_access: Read Table S5 on pages 15 to 18 of the 25-page supplemental PDF. Check column positions on
+    each page and preserve blank assay fields. Check aggregate totals against the article.
+  caveats: Overlaps the earlier NCT03860272 report, including its 77 interim participants without active liver
+    disease. No updated active-liver comparator is supplied. Keep indeterminate observations separate from
+    nonresponse. The article carries CC BY 4.0. Check separate reuse terms for the supplement before redistribution
+    or commercial use.
+- id: pmc-8220067-oslo-comet-paired-tcells
+  name: OSLO-COMET matched colorectal primaries and liver metastasis T-cell densities (Dagenborg et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: A nested study evaluated 58 matched primary and hepatic metastatic colorectal cancers, 57 reported
+    as microsatellite stable. The pathology tables compare T-cell densities within the tumor, at its invasive
+    margin and in adjacent tissue.
+  scale: 58 matched participants after 13 exclusions for unavailable or insufficient tumor tissue
+  modalities:
+  - immunohistochemistry
+  - immune-cell-density
+  - clinical
+  formats:
+  - xml
+  - docx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8220067.1/PMC8220067.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8220067.1/Table_1.docx
+  license: unknown
+  access: open
+  accessions:
+  - PMC8220067
+  provenance:
+    maintainer: Dagenborg et al. via PubMed Central Open Access
+    key_refs:
+    - 10.3389/fonc.2021.671629
+    - PMID:34178659
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Tests whether a bulk immune difference persists across distinct histological
+      regions.
+  agent_access: Read Table 2 in the XML and Supplementary Table 1 in the linked DOCX. Inspect nested tables
+    to avoid reading the outer wrapper as an extra record.
+  caveats: Selected surgical cohort. Twenty-eight participants received neoadjuvant chemotherapy before liver
+    resection. Region-level medians cannot recover paired participant differences. Distinct from the COMET
+    imaging platform in NEST. The article carries CC BY 4.0. Check separate reuse terms for the supplement
+    before redistribution or commercial use.
+- id: pmc-8037224-pmmr-primary-liver-lung
+  name: MMR-proficient colorectal primary and matched liver or lung immune categories (Ahtiainen et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: The Finnish cohort includes 113 primary colorectal cancers with 105 liver and 59 lung metastases.
+    Supplementary Table S1 compares categorized CD3, CD8, PD-1 and PD-L1 measures in matched primary and metastatic
+    tissue.
+  scale: 113 primary tumors, 105 liver and 59 lung metastases
+  modalities:
+  - immunohistochemistry
+  - clinical
+  - protein-expression
+  formats:
+  - xml
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8037224.1/PMC8037224.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8037224.1/cancers-13-01530-s001.pdf
+  license: unknown
+  access: open
+  accessions:
+  - PMC8037224
+  provenance:
+    maintainer: Ahtiainen et al. via PubMed Central Open Access
+    key_refs:
+    - 10.3390/cancers13071530
+    - PMID:33810354
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Supports organ-specific checks in a cohort selected for proficient mismatch
+      repair.
+  agent_access: Read Table S1 in the single-page supplemental PDF with the assay cutoffs and tissue definitions
+    in the XML.
+  caveats: Some participants contributed more than one metastasis. Counts vary with the available tissues and
+    marker. Do not infer a molecular MSS assay from a pMMR label or treat surgically selected lesions as unselected
+    patients. The article carries CC BY 4.0. Check separate reuse terms for the supplement before redistribution
+    or commercial use.
+- id: pmc-11736993-colorectal-liver-timing
+  name: Paired colorectal and liver T-cell pathology by metastasis timing (Trailin et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: The retrospective study compared 55 synchronous and 44 metachronous colorectal liver metastasis
+    cases after resection of both tumors. The appendix reports clinical characteristics, recurrence sites,
+    survival estimates and T-cell measurements by tissue region.
+  scale: 99 evaluable people from 180 initially screened, 12-page appendix
+  modalities:
+  - immunohistochemistry
+  - clinical
+  - survival
+  formats:
+  - xml
+  - pdf
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11736993.1/PMC11736993.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11736993.1/IJC-156-1282-s001.pdf
+  license: unknown
+  access: open
+  accessions:
+  - PMC11736993
+  provenance:
+    maintainer: Trailin et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1002/ijc.35252
+    - PMID:39508720
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Distinguishes baseline stage from later recurrence and compares immune
+      associations across tissue regions.
+  agent_access: Read the supplemental PDF tables and the article inclusion flow. Preserve the time origin for
+    each survival measure.
+  caveats: The 80 synchronous and 100 metachronous initial groups narrowed to 55 and 44. The metachronous group
+    was defined by later disease and is unsuitable as a baseline risk set. MSI status requires separate verification.
+    The article carries CC BY 4.0. Check separate reuse terms for the supplement before redistribution or commercial
+    use.
+- id: pmc-13093549-colorectal-pulmonary-immune
+  name: Swedish colorectal pulmonary metastasectomy and paired organ immune tables (Kuznyecov et al.)
+  category: cancer-genomics
+  species:
+  - human
+  description: A retrospective series included 216 people undergoing 288 pulmonary metastasectomy procedures.
+    The supplement reports immune-marker correlations and outcomes in primary, lung and liver tissues. CD3
+    and CD20 assessment was available across all three organs for 44 people.
+  scale: 216 people, 161 evaluable primary and lung pairs and 44 complete three-organ sets for CD3 and CD20
+  modalities:
+  - immunohistochemistry
+  - clinical
+  - survival
+  formats:
+  - xml
+  - docx
+  landing_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13093549.1/PMC13093549.1.xml
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13093549.1/CAM4-15-e71739-s002.docx
+  license: unknown
+  access: open
+  accessions:
+  - PMC13093549
+  provenance:
+    maintainer: Kuznyecov et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1002/cam4.71739
+    - PMID:41858252
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Provides a lung comparison for liver-specific immune claims and quantifies
+      marker-dependent attrition.
+  agent_access: Read CAM4-15-e71739-s002.docx for the tables. The XML labels Data S1 as tables and Data S2
+    as figures, but the s001 document contains figures and s002 contains tables. Confirm embedded headings.
+  caveats: The cohort was selected for pulmonary metastasectomy. Repeated operations and marker-specific denominators
+    prevent pooling all specimens as independent participants. MMR status is incomplete. The article carries
+    CC BY 4.0. Check separate reuse terms for the supplement before redistribution or commercial use.
+- id: s-biad1315-crc-primary-liver-ihc
+  name: Colorectal primary and liver metastasis T-cell whole-slide images (BioImage Archive S-BIAD1315)
+  category: cancer-genomics
+  species:
+  - human
+  description: The archive lists whole-slide microscopy of colorectal primaries and liver metastases with CD3,
+    CD8 and CD45RO staining. Two file lists cover the same 511 paths and byte sizes, including 209 VSI files,
+    209 ETS files and 93 database files.
+  scale: 511 distinct paths totaling 211,059,502,248 bytes across both manifests
+  size_bytes: 211059502248
+  modalities:
+  - whole-slide-imaging
+  - immunohistochemistry
+  - digital-pathology
+  formats:
+  - json
+  - vsi
+  - ets
+  landing_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD1315/info
+  api: https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD1315
+  download_url: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/315/S-BIAD1315/Files/Dates_Folders_Files.json
+  accessions:
+  - S-BIAD1315
+  license: CC BY 4.0
+  license_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD1315
+  access: open
+  provenance:
+    maintainer: EMBL-EBI BioImage Archive
+    key_refs:
+    - 10.6019/S-BIAD1315
+    - 10.1002/ijc.35252
+    - PMID:39508720
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Provides images for region-specific T-cell analyses in paired colorectal
+      and liver tissue.
+  agent_access: Use the BioStudies API for study metadata and the linked JSON manifest for paths and sizes.
+    Preserve the source directory hierarchy when pairing VSI files and ETS components. Apply the License field
+    in the study metadata.
+  caveats: The project reports 1,022 file listings. Both manifests repeat all 511 paths, so count the bytes
+    once. File counts do not identify a participant count. This archive overlaps the Trailin et al. pathology
+    cohort. The public manifests alone do not establish subject-level pairings or MSI. Only metadata, directories
+    and both manifests were verified. The image payloads were not opened.
+- id: crc-ciardiello-2024-pooled-ctdna-rechallenge
+  name: Anti-EGFR rechallenge response by trial in metastatic CRC (Ciardiello et al. 2024)
+  category: cancer-genomics
+  species:
+  - human
+  description: Published aggregate results from four Italian trials in refractory metastatic colorectal cancer
+    with circulating tumor DNA wild type for RAS and BRAF. Tables 1 and 2 report baseline features and response
+    by contributing trial. The analysis pools selected participants treated with different rechallenge regimens.
+  scale: 114 people across CAVE (48), VELO (26), CRICKET (13) and CHRONOS (27)
+  modalities:
+  - clinical
+  - circulating-tumor-dna
+  - treatment-response
+  formats:
+  - html
+  - xml
+  landing_url: https://europepmc.org/articles/PMC11004834
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11004834.1/PMC11004834.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC11004834
+  - doi:10.1001/jamanetworkopen.2024.5635
+  - NCT04561336
+  - NCT05468892
+  - NCT02296203
+  - NCT03227926
+  provenance:
+    maintainer: Ciardiello et al. via NLM PubMed Central
+    key_refs:
+    - PMID:38592721
+    - 10.1001/jamanetworkopen.2024.5635
+    - NCT04561336
+    - NCT05468892
+    - NCT02296203
+    - NCT03227926
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G31. Check response denominators after anti-EGFR rechallenge and detect reuse
+      of trial participants across reports.
+  agent_access: Use the open article XML, especially Tables 1 and 2 and trial-specific eligibility in Methods.
+    The file contains published aggregate tables.
+  caveats: All 27 CHRONOS efficacy participants overlap crc-chronos-rechallenge-plasma-variants. The other
+    trial subsets are also reused. Do not add these counts to the parent trials. Screening assays, response
+    confirmation and regimens differ. Whole-cohort MSS status is unestablished. Article license only, subject
+    to separate credits.
