@@ -37617,3 +37617,92 @@
   caveats: The first map covers nine raw names and labels those rows 95D extracellular vesicles. The second
     maps one lung cancer acquisition. Do not assign the other 30 raw files from the map or count these deposits
     as independent studies. Vesicle recovery does not establish exposure on a living cell.
+
+- id: sclc-chiappori-2019-salvage-response
+  name: Salvage chemotherapy outcomes in recurrent SCLC (Chiappori et al. 2019)
+  category: functional-assay
+  species:
+  - human
+  description: Clinical response after progression and overall survival in a randomized three-arm small cell
+    lung cancer trial. The publication includes a clinical response chart and survival curves. The linked registry
+    posts response and survival by study group.
+  scale: 69 participants across groups of 18, 20 and 31. The article reports 21 deaths before salvage chemotherapy
+    over two stages.
+  modalities:
+  - clinical
+  - treatment-response
+  - survival
+  formats:
+  - html
+  - xml
+  - json
+  landing_url: https://europepmc.org/articles/PMC6426813
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6426813.1/PMC6426813.1.xml
+  size_bytes: 112093
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC6426813
+  - doi:10.1007/s00262-018-2287-9
+  - NCT00617409
+  - MCC-15206
+  provenance:
+    maintainer: Chiappori et al. via NLM PubMed Central
+    key_refs:
+    - PMID:30591959
+    - 10.1007/s00262-018-2287-9
+    - NCT00617409
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC and G31. Separate access to salvage treatment after progression from response among
+      the treated and check which denominators are verifiable.
+  agent_access: Use the article XML for clinical Table 1, Results and Figure 2 and 4 captions. The linked article
+    contains the graphics. ClinicalTrials.gov has participant flow and response summaries for the same study.
+    Use aggregate clinical outcomes only.
+  caveats: Not all participants received salvage treatment and regimens varied. Some responses were unverifiable.
+    Preserve both survival time origins. Registration MCC-15206 matches this 69-person report. A separate RNA
+    panel paper cites the same NCT number alongside a different study code. Do not infer tissue overlap. CC
+    BY applies to article content subject to separate credits. Check registry terms independently.
+- id: nct03406715-sclc-clinical-results
+  name: Moffitt SCLC clinical response and survival results (MCC-19163)
+  category: functional-assay
+  species:
+  - human
+  description: Posted clinical outcomes in a terminated small cell lung cancer study of combined immunotherapy.
+    The results include disease control, progression-free survival, overall survival and response.
+  scale: 14 participants enrolled. Both time-to-event outcomes list 14. Disease control and overall response
+    each list 11 evaluable participants.
+  modalities:
+  - clinical
+  - treatment-response
+  - survival
+  formats:
+  - json
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03406715?fields=NCTId,BriefTitle,OverallStatus,EnrollmentCount,EnrollmentType,LastUpdatePostDate,HasResults,OrgStudyId,ResultsFirstPostDate
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03406715?fields=NCTId,BriefTitle,OverallStatus,EnrollmentCount,EnrollmentType,LastUpdatePostDate,HasResults,OrgStudyId,ParticipantFlowModule,OutcomeMeasuresModule
+  license: unknown
+  access: open
+  accessions:
+  - NCT03406715
+  - MCC-19163
+  provenance:
+    maintainer: ClinicalTrials.gov, U.S. National Library of Medicine, via the study sponsor
+    key_refs:
+    - NCT03406715
+    - MCC-19163
+    - Results posted 2023-03-30
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - design
+    why: EP-001-HUMAN-SCLC and G31. Check response denominators after therapy and guard against mistaken linkage
+      between clinical outcomes and tissue assay cohorts.
+  agent_access: Read the clinical API participantFlowModule and outcomeMeasuresModule. Check denominator, percentage
+    precision and time units for each outcome. Preserve the registry identifier and update date.
+  caveats: Reuse rights unknown. The posted percentages 42.85% and 21.4% are inconsistent with simple fractions
+    out of 11. Do not infer exact responders from those rates. The study code matches one reported by Ozakinci
+    et al. but the NCT number in that paper differs. Tissue overlap is unresolved. No clinical or assay-level
+    linkage inferred.
