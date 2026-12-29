@@ -94723,3 +94723,205 @@
   caveats: Reuses GSE159216. Multiple regions and surgeries can share a person. The reported score is a survival-informed
     expression difference. It cannot establish an independent hazard ratio or external prognostic validity.
     Article CC BY 4.0. Confirm separate reuse terms before redistribution or commercial use.
+
+- id: geo-gse139170-crc-array-reanalysis
+  name: Colorectal transcript arrays reprocessed on two platforms (GEO GSE139170)
+  category: cancer-genomics
+  species:
+  - human
+  description: Two processed tables cover 126 tissue profiles. Their headers identify 123 reanalyzed accessions,
+    comprising 56 from GSE24550, three from GSE29638, 26 from GSE69182 and 38 from GSE96528. The GEO study
+    lists three new sample records.
+  scale: HTA has 39,378 rows by 41 profiles and HuEx has 44,183 rows by 85 profiles.
+  modalities:
+  - expression-array
+  - cross-platform-reanalysis
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139170&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139170/suppl/GSE139170_HTA_samples.txt.gz
+  size_bytes: 9034814
+  accessions:
+  - GSE139170
+  - PRJNA578686
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:31678167
+    - PMID:34262039
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29 and EP-003-HUMAN-MSS-CRC. Helps avoid counting a reused colorectal expression cohort twice.
+  agent_access: Read the two compressed platform tables linked from the series metadata. The URL and size shown
+    here cover the HTA table. GSE139170_HuEx_samples.txt.gz provides the second table. Headers and row widths
+    were checked. The number of GEO sample pages alone understates the release.
+  caveats: Only three HTA headers lack a reused GEO accession. Verify those links before person-level inference.
+    GSE24550 is a subseries of GSE24551. The platforms have different feature sets and require harmonization.
+    GEO does not establish separate commercial or redistribution rights for this material.
+- id: geo-gse178120-oslo-crc-primary
+  name: Oslo primary colorectal tumor expression arrays (GEO GSE178120)
+  category: cancer-genomics
+  species:
+  - human
+  description: The series covers an additional primary tumor subset from the Oslo colorectal molecular subtype
+    analysis. All records use GPL17586 and declare 70,523 rows per specimen.
+  scale: 105 primary colorectal tumor profiles
+  modalities:
+  - expression-array
+  - primary-tumor
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178120&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE178nnn/GSE178120/matrix/GSE178120_series_matrix.txt.gz
+  size_bytes: 24858273
+  accessions:
+  - GSE178120
+  - PRJNA737420
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:34262039
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29 and EP-003-HUMAN-MSS-CRC. Separates primary-site profiles from the liver and model releases used
+      in the same report.
+  agent_access: Read the compressed GEO series matrix. The study and sample SOFT records, platform and matrix
+    HEAD were verified. Confirm feature and specimen order in the file before analysis.
+  caveats: Part of PMID 34262039 alongside GSE159216, GSE139170 and prior Oslo datasets. The paper describes
+    14 matched primary and metastatic cases across the wider series. Pairing within this subset, timing and
+    individual MSS status require verification. GEO does not establish separate commercial or redistribution
+    rights for this material.
+- id: geo-gse97023-crc-cell-line-arrays
+  name: Human colorectal cancer cell line expression arrays (GEO GSE97023)
+  category: cancer-genomics
+  species:
+  - human
+  description: Affymetrix HTA 2.0 profiles represent 34 named colorectal cancer cell lines. The same panel
+    was used for model context in an Oslo primary and liver tissue report.
+  scale: 34 distinct cell line labels, 70,523 declared array rows each
+  modalities:
+  - expression-array
+  - cell-line
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97023&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97023/matrix/GSE97023_series_matrix.txt.gz
+  size_bytes: 8240230
+  accessions:
+  - GSE97023
+  - PRJNA380413
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:28683746
+    - PMID:34262039
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G20, G29 and EP-003-HUMAN-MSS-CRC. Tracks reused human models alongside clinical cohorts and prevents
+      counting a shared line as a new tumor donor.
+  agent_access: Use the GEO series matrix with the cell line and sample type metadata. Series and sample metadata
+    and matrix HEAD were checked. No expression analysis was performed.
+  caveats: DLD-1, HCT116 and HT29 occur in the metadata. Resolve model overlap and aliases before combining
+    with DepMap or proteomics cohorts. Cell lines do not supply human treatment outcomes. GEO does not establish
+    separate commercial or redistribution rights for this material.
+- id: geo-gse29638-crc-stage-msi
+  name: Colorectal biopsy expression with stage and MSI status (GEO GSE29638)
+  category: cancer-genomics
+  species:
+  - human
+  description: Stage and microsatellite fields describe 48 colorectal cancer biopsies, with two additional
+    normal mucosa records. Tumor stages I, II, III and IV occur in 28, four, three and 13 records. Tumor microsatellite
+    labels include 34 MSS, 10 MSI-H, one MSI-L and three unknown.
+  scale: 50 tissue records and 22,011 declared gene-level rows per profile
+  modalities:
+  - expression-array
+  - clinical
+  - microsatellite-instability
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE29638&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE29nnn/GSE29638/matrix/GSE29638_series_matrix.txt.gz
+  size_bytes: 3793528
+  accessions:
+  - GSE29638
+  - PRJNA141213
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:22213796
+    - PMID:29900672
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29 and EP-003-HUMAN-MSS-CRC. Supports stage ascertainment and treatment-window feasibility checks.
+  agent_access: Read the compressed series matrix and separate the tissue groups using GEO characteristics.
+    Sample labels, stage and microsatellite margins and matrix HEAD were verified. Check the file order before
+    joining.
+  caveats: GSE139170 directly reuses three sample accessions. The series description discusses stage II prognosis,
+    but only four records carry that stage label. Timing of prior systemic therapy and patient-level outcome
+    support require verification. GEO does not establish separate commercial or redistribution rights for this
+    material.
+- id: geo-gse69182-crc-exon-array
+  name: Colorectal biopsy exon-resolution array subset (GEO GSE69182)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study deposits 77 colorectal cancer biopsies on the GPL5188 platform. This is a subset of
+    a larger study of exon-level expression, whose other samples require separate provenance checks.
+  scale: 77 profiles and 287,329 declared rows per profile
+  modalities:
+  - expression-array
+  - exon-expression
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE69182&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69182/matrix/GSE69182_series_matrix.txt.gz
+  size_bytes: 75263491
+  accessions:
+  - GSE69182
+  - PRJNA284907
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:26474385
+    - PMID:29900672
+    - PMID:31321083
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: G29 and EP-003-HUMAN-MSS-CRC. Resolves reused primary tissue and assay-level coverage across the Oslo
+      studies.
+  agent_access: Read the compressed GEO series matrix. Sample metadata, platform, declared row counts and matrix
+    HEAD were verified. Inspect the feature key and column order before analysis.
+  caveats: GSE139170 directly reuses 26 accessions. The overall design refers to 202 cancers and 21 normal
+    mucosa samples, which exceed this deposited subset. Exon signal alone cannot establish protein isoform
+    abundance or treatment response. GEO does not establish separate commercial or redistribution rights for
+    this material.
