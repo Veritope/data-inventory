@@ -24647,3 +24647,45 @@
   caveats: Snapshot changes in place. Exclude the other two taxon codes from strict 9606 analyses. Aliases
     may map to several genes. Cytogenetic labels do not define build-specific boundaries. Confirm attribution
     and upstream reuse rights before commercial use or redistribution.
+
+- id: trial-nct00582660
+  name: Preoperative colorectal adenoma and carcinoma trial outcome units (NCT00582660)
+  category: reference
+  species:
+  - human
+  description: A randomized phase II registry compares celecoxib and placebo before surgery. It posts participant
+    flow and two primary endpoint tables. MMP and TIMP appear in the narrative, while the posted measures concern
+    COX-2 activity and an immunoblot.
+  scale: 40 participants, 20 per arm, two posted primary endpoint tables
+  modalities:
+  - clinical
+  - trial-outcomes
+  - participant-flow
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT00582660?fields=NCTId%2CBriefTitle%2COverallStatus%2CResultsFirstPostDate%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName
+  api: https://clinicaltrials.gov/api/v2/studies/NCT00582660?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CPhase%2CEnrollmentCount%2CEnrollmentType%2CInterventionName%2CCondition%2CPrimaryOutcomeMeasure%2CPrimaryOutcomeTimeFrame%2CStudyType%2CDesignAllocation%2CHasResults%2COutcomeMeasuresModule%2CParticipantFlowModule
+  license: unknown
+  access: open
+  accessions:
+  - NCT00582660
+  provenance:
+    maintainer: ClinicalTrials.gov, U.S. National Library of Medicine, sponsored by University of Alabama at
+      Birmingham
+    key_refs:
+    - NCT00582660
+    - ClinicalTrials.gov results first posted 2014-08-07
+    - Registry update 2017-06-15
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Checks whether a preoperative trial search hit contains a marker-specific
+      patient endpoint.
+  agent_access: Read the public v2 JSON. Compare outcomeMeasuresModule group denominators, descriptions, units
+    and time frames with participantFlowModule. The endpoint clocks are 7 days and 72 hours.
+  caveats: The immunoblot description mentions HT-29 and DLD-1 cells despite participant denominator fields.
+    Keep this endpoint out of patient response analyses. Neither outcome supplies a separate MMP2 or TIMP1
+    numeric table. No liver timing or verified MSS subgroup was established. Check registry terms before reuse.
