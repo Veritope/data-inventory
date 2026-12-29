@@ -8341,3 +8341,43 @@
   caveats: The study also deposited THP-1 data as PXD053647. Count the shared study once. Channel annotations
     do not determine donor count. Primary macrophages studied outside intact tissue do not establish organ
     safety.
+
+- id: h7-early-mesoderm-rna-prjna319573
+  name: Human H7 embryonic stem cells and early mesoderm progenitors (PRJNA319573)
+  category: healthy-baseline
+  species:
+  - human
+  description: Public sequencing from cultured human H7 cells and H7-derived early mesoderm progenitors. The project
+    collects many paired-end runs under a single BioSample, including a mixture of experiment strategies.
+  scale: 714 paired-end runs in 31 experiments, 1 BioSample. ENA lists 694 RNA-Seq and 20 OTHER runs.
+  modalities:
+  - rna-seq
+  - cell-lines
+  formats:
+  - fastq
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA319573
+  download_url: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA319573&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,library_strategy,library_layout,experiment_accession,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA319573&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,library_strategy,library_layout,experiment_accession,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - PRJNA319573
+  - SRP073808
+  - SRR3952933
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI SRA and EMBL-EBI ENA
+    key_refs:
+    - PRJNA319573
+    - SRP073808
+    verified_on: '2026-12-29'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 can use this developmental context to check the sequence support for rare splice junctions reported
+      in archived human RNA. SRR3952933 is a FOXM1 replay control.
+  agent_access: Read the ENA manifest, filter library_strategy and split the semicolon-delimited fastq_ftp and
+    fastq_md5 columns in parallel. Resolve cell state from experimental metadata before comparing groups.
+  caveats: Treat related runs as nested within experiments. One H7 cell line cannot estimate healthy donor prevalence,
+    mature organ safety or peptide presentation. Verify terms for raw data and cell-line materials separately.

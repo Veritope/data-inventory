@@ -189631,6 +189631,59 @@
     "commercial_use": null
   },
   {
+    "id": "h7-early-mesoderm-rna-prjna319573",
+    "name": "Human H7 embryonic stem cells and early mesoderm progenitors (PRJNA319573)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Public sequencing from cultured human H7 cells and H7-derived early mesoderm progenitors. The project collects many paired-end runs under a single BioSample, including a mixture of experiment strategies.",
+    "scale": "714 paired-end runs in 31 experiments, 1 BioSample. ENA lists 694 RNA-Seq and 20 OTHER runs.",
+    "modalities": [
+      "rna-seq",
+      "cell-lines"
+    ],
+    "formats": [
+      "fastq",
+      "tsv"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA319573",
+    "download_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA319573&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,library_strategy,library_layout,experiment_accession,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA319573&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,library_strategy,library_layout,experiment_accession,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
+    "accessions": [
+      "PRJNA319573",
+      "SRP073808",
+      "SRR3952933"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "PRJNA319573",
+        "SRP073808"
+      ],
+      "verified_on": "2026-12-29"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G28 can use this developmental context to check the sequence support for rare splice junctions reported in archived human RNA. SRR3952933 is a FOXM1 replay control."
+    },
+    "agent_access": "Read the ENA manifest, filter library_strategy and split the semicolon-delimited fastq_ftp and fastq_md5 columns in parallel. Resolve cell state from experimental metadata before comparing groups.",
+    "caveats": "Treat related runs as nested within experiments. One H7 cell line cannot estimate healthy donor prevalence, mature organ safety or peptide presentation. Verify terms for raw data and cell-line materials separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA319573&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,library_strategy,library_layout,experiment_accession,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
+    "commercial_use": null
+  },
+  {
     "id": "hca-dcp",
     "name": "Human Cell Atlas (HCA) Data Portal / DCP",
     "category": "healthy-baseline",
@@ -249138,6 +249191,63 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136103&targ=self&form=text&view=brief",
+    "commercial_use": null
+  },
+  {
+    "id": "human-esc-telomere-gse98644",
+    "name": "Single-cell RNA and telomere heterogeneity in human embryonic stem cells (GSE98644)",
+    "category": "single-cell",
+    "species": [
+      "human"
+    ],
+    "description": "Human embryonic stem cells profiled for telomere heterogeneity and transcriptional state. GEO provides a gene-by-cell TPM matrix and ENA provides the corresponding single-end read manifest.",
+    "scale": "121 GEO samples, 121 RNA-Seq runs, 25,611 rows in the processed expression matrix.",
+    "modalities": [
+      "scrna-seq",
+      "rna-seq",
+      "cell-lines"
+    ],
+    "formats": [
+      "fastq",
+      "tsv",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98644&targ=self&form=text&view=full",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE98nnn/GSE98644/suppl/GSE98644_121_hESCs_TPM.txt.gz",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA385809&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,library_strategy,library_layout,experiment_accession,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
+    "accessions": [
+      "GSE98644",
+      "PRJNA385809",
+      "SRP106627",
+      "SRR5515625"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI GEO, SRA and EMBL-EBI ENA",
+      "key_refs": [
+        "10.1186/s12915-017-0453-8",
+        "PMID:29216888"
+      ],
+      "verified_on": "2026-12-29"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G28 can distinguish transcription in pluripotent human cells from adult tissue evidence and replay rare splice calls against the reads, including SRR5515625 for FOXM1."
+    },
+    "agent_access": "Decompress the GEO text matrix. Cell_ID labels the first column, which contains gene names. Use the ENA manifest and checksums for read-level analyses. Confirm cell-to-run assignments before linking measures.",
+    "caveats": "The cells share a culture context. Do not count the cells as donors or pool them with adult reference tissue. Host-gene TPM cannot resolve a splice junction or an eluted ligand. Check dataset reuse terms separately from the article.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA385809&result=read_run&fields=run_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,library_strategy,library_layout,experiment_accession,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
     "commercial_use": null
   },
   {
