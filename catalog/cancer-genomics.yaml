@@ -95984,3 +95984,88 @@
     license assumed for raw data or supplements.
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9274164.1/PMC9274164.1.xml
   size_bytes: 75543
+
+- id: pmc-8591399-freiburg-crlm-protein-differences
+  category: cancer-genomics
+  species:
+  - human
+  formats:
+  - xml
+  - html
+  landing_url: https://europepmc.org/articles/PMC8591399
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8591399.1/PMC8591399.1.xml
+  accessions:
+  - PMC8591399
+  access: open
+  license: CC-BY-4.0
+  provenance:
+    maintainer: Fahrner et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1016/j.neo.2021.10.005
+    - PMID:34768110
+    verified_on: '2026-12-30'
+  name: Freiburg paired colorectal primary and liver metastasis protein differences (Fahrner et al.)
+  description: Article Table 2 reports the significant log2 protein differences between colorectal liver metastases
+    and paired primaries. Its columns give UniProt accession, log2 fold change, unadjusted and adjusted p values,
+    gene and protein name.
+  scale: Seven people with paired tissues. The public table reports 108 distinct protein entries, 57 enriched
+    and 51 depleted in liver metastasis.
+  modalities:
+  - proteomics
+  - differential-expression
+  - aggregate-statistics
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Supports tissue-site and protein-coverage checks in human colorectal
+      cancer.
+  agent_access: Read article XML table-wrap tbl0002. Keep six-column body rows with numeric log2 fold changes.
+    Exclude two repeated column headers and one section heading among the 111 body rows.
+  caveats: The article exposes a significance-selected aggregate list. A missing protein can be unmeasured
+    or fail selection. No paired intensities, complete target ratios or MSI-specific effect can be recovered
+    here. License applies to the article table with attribution. The separately governed EGA record EGAS00001005641
+    is outside this entry.
+- id: pmc-12070377-odin-crc-treatment-lag
+  category: cancer-genomics
+  species:
+  - human
+  formats:
+  - xml
+  - html
+  landing_url: https://europepmc.org/articles/PMC12070377
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12070377.1/PMC12070377.1.xml
+  accessions:
+  - PMC12070377
+  access: open
+  license: CC-BY-4.0
+  provenance:
+    maintainer: Odin et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1002/cam4.70895
+    - PMID:40357991
+    verified_on: '2026-12-30'
+  name: Swedish colorectal cancer response by stage at primary surgery (Odin et al.)
+  description: Article Table 1 reports aggregate baseline characteristics, treatment and palliative response
+    for metastatic colorectal cancer. The study separates relapsed stage I–III cases from those with stage
+    IV disease at primary surgery. The methods describe the delay between primary tissue sampling and palliative
+    treatment.
+  scale: 290 people with metastatic colorectal cancer at treatment. Stage at primary surgery was I–III for
+    142 and IV for 148. Response was evaluated for 142 and 147 respectively.
+  modalities:
+  - clinical
+  - treatment-response
+  - aggregate-statistics
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: EP-003-HUMAN-MSS-CRC and G29. Enables an aggregate comparison of response by timing of primary tissue
+      sampling, with explicit missing outcomes and checks on regimen margins.
+  agent_access: Read the article XML table-wrap cam470895-tbl-0001 and its two clock footnotes. The last five
+    body rows contain complete response, partial response, stable disease, progression and unevaluated status.
+    Use the stage columns and the final all-patient column.
+  caveats: Both groups received palliative treatment for metastatic disease. Initial stage and prior treatment
+    differ. The timing comparison is observational and has no MSS restriction. FLOX stage counts sum to 75
+    versus 102 reported overall. FLIRI sums to 102 versus 75 reported. Preserve the discrepancy and avoid reconstructing
+    a joint table. License applies to the article table with attribution.
