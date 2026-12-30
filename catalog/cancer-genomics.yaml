@@ -97566,3 +97566,87 @@
     ENA reports the FASTQ size. Metadata and file links were verified. No explicit dataset redistribution license
     was verified.
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99133/suppl/GSE99133_readCounts_noiseStablized_notNormalized.txt.gz
+
+- id: pmc-9381729-raxo-resection-groups
+  name: Finnish RAXO resectability and surgery summary tables (Uutela et al., 2022)
+  category: cancer-genomics
+  species:
+  - human
+  description: Prospective multicenter metastatic colorectal cancer series. The article compares published
+    clinical groups, resectability, surgery and follow-up. Table 1 gives the group denominators.
+  scale: 906 in the published comparison. The three groups contain 289, 529 and 88. The main demographic table
+    contains 53 body rows including subheadings.
+  modalities:
+  - clinical
+  - aggregate-statistics
+  - aggregate-clinical-outcomes
+  formats:
+  - xml
+  - html
+  landing_url: https://europepmc.org/articles/PMC9381729
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9381729.1/PMC9381729.1.xml
+  size_bytes: 161834
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC9381729
+  - NCT01531621
+  provenance:
+    maintainer: Uutela et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1038/s41416-022-01858-8
+    - PMID:35610367
+    - NCT01531621
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20 and G29. Separates the published analytic group from the registry population and the smaller MRI
+      report.
+  agent_access: Read table Tab1 and the population definitions in the article. Reconcile the column totals
+    before using the aggregate summaries. Only the main article was checked for this listing.
+  caveats: Same RAXO study as nct01531621-finnish-raxo and pmc-8332656-raxo-mri-response. Do not add their
+    counts. Mutation grouping does not provide a common MSS denominator. Article tables under CC BY 4.0 with
+    attribution, subject to separate credits. Check attachments and underlying data independently.
+- id: ahmed-2025-neuroendocrine-ihc-aggregates
+  name: Neuroendocrine neoplasm immunostaining counts by histology (Ahmed et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Published tissue staining counts for DLL3 and SEZ6 in human neuroendocrine and other neoplasms.
+    The indexed abstract reports both case counts by histology and semiquantitative H-scores on a scale of
+    0 to 300.
+  scale: Selected denominators include 11 medullary thyroid carcinomas and 18 pituitary neuroendocrine tumors.
+    Additional groups include 43 non-neuroendocrine digestive neoplasms and 10 non-neuroendocrine thyroid carcinomas.
+  modalities:
+  - immunohistochemistry
+  - protein-expression
+  - histopathology
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40699376&retmode=xml&rettype=abstract
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+%28EXT_ID%3A40699376%29&format=json&resultType=core&pageSize=1
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC12287120
+  provenance:
+    maintainer: Ahmed et al., Endocrine Pathology, indexed by PubMed and Europe PMC
+    key_refs:
+    - PMID:40699376
+    - DOI:10.1007/s12022-025-09873-0
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 and EP-001-HUMAN-SCLC can test the scope of published marker staining references across tumor
+      types and guard against counting tumor comparators as healthy tissue.
+  agent_access: Read the indexed aggregate abstract in Europe PMC JSON or PubMed XML. Verify PMID 40699376,
+    the tissue group and the case denominator for each comparison. Keep case positivity and H-scores separate.
+  caveats: Tumor and other neoplastic tissue groups cannot establish normal-organ expression or safety. Pituitary
+    neuroendocrine tumors differ from normal pituitary tissue. An H-score does not measure surface molecules
+    per cell or accessibility. The two endpoints expose the same article. No individual records or distinct
+    patient total are inferred.
