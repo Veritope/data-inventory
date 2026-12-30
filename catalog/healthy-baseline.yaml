@@ -4801,7 +4801,10 @@
     why: G31, G32. Verify whether bulk RNA claims are consistent with normal-cell protein staining.
   agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
     SHA-256 before reproducing the analysis. Verified archive d53cc1d677892359489528fd9ac733656a23f19106b0c975bd84b61b56d99846.
-    Use the companion normal_ihc_tissues.tsv.zip and normal_ihc_cell_types.tsv.zip for label mapping.
+    Use the companion normal_ihc_tissues.tsv.zip and normal_ihc_cell_types.tsv.zip for label mapping. The v26.0
+    colon observations include 12,104 Ensembl IDs with a glandular cell grade and 1,121 other IDs with an endocrine,
+    enterocyte or goblet cell grade. None has both kinds. The standard colon dictionary lists glandular cells
+    but omits these three specific labels. Check the extended dictionaries in hpa-v26-normal-ihc-panel-extensions.
   caveats: Negative calls are assay-specific. Some genes and organs lack measurements. A staining category does
     not establish accessible surface density. Related to the hpa parent entry. Data are from overlapping reference
     sources. Cite the original dataset URL and check third-party terms. A missing glandular cell row need not
@@ -4845,7 +4848,10 @@
     rows have a median. All match the rule of at least two nonblank replicates. Of 19,297 genes in the table,
     12,708 have a median in at least one tissue and 6,589 have none. The HPA methods link returns 13,573 because
     excluding the Not detected category also retains 865 genes outside this table. Use the four positive tissue
-    MS categories to reproduce the 12,708 count.
+    MS categories to reproduce the 12,708 count. Do not recode blank colon intensities as a negative staining
+    result. Of 14,691 blanks, the same Ensembl ID in hpa-v26-normal-ihc has a colon glandular grade of Not detected
+    for 2,606, Low to High for 5,779 and no glandular row for 6,306. The gene join does not establish that the
+    same specimens were used.
   caveats: A blank intensity is missing. Protein intensity does not establish surface accessibility, dosing
     or a therapeutic window. This summary and hpa-v26-tissue-ms-samples share the same source. The HPA 20-tissue
     MannLab series comes from one donor. The 60 sample labels represent three replicates per tissue. The methods
