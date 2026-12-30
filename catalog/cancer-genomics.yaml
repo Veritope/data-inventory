@@ -97422,3 +97422,48 @@
   - 3
   ingest_endpoint: https://pmc-oa-opendata.s3.amazonaws.com/PMC13102365.1/PMC13102365.1.xml
   commercial_use: true
+
+- id: pmc-12993694-seer-eocrc-rural-timing
+  category: cancer-genomics
+  species:
+  - human
+  formats:
+  - xml
+  - html
+  landing_url: https://europepmc.org/articles/PMC12993694
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12993694.1/PMC12993694.1.xml
+  size_bytes: 42224
+  accessions:
+  - PMC12993694
+  access: open
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  provenance:
+    maintainer: Tsai et al. via PubMed Central Open Access
+    key_refs:
+    - 10.1001/jamanetworkopen.2026.1980
+    - PMID:41838005
+    verified_on: '2026-12-30'
+  name: US SEER early-onset colorectal cancer timing by rurality (Tsai et al.)
+  description: Public article tables on treatment initiation by rurality, sex and race in SEER, 2006 to 2020.
+    The authors use nominal 30, 60 and 90 day horizons. Supplement 1 explains that they converted monthly values
+    to days.
+  scale: 79,090 included. 11,312 missing treatment times. Two main tables with four rurality categories and
+    60 adjusted HR estimates.
+  modalities:
+  - clinical
+  - aggregate-statistics
+  relevance:
+    programs:
+    - recognition
+    why: G29, EP-003-HUMAN-MSS-CRC. Distinguishes timing coverage, non-initiation censoring and unit conversion
+      in early-onset disease.
+  agent_access: Read zld260021t1 and zld260021t2 in the public JATS. Check population and missing counts in
+    Table 1 against Methods. The event in Table 2 is treatment initiation. Compare counts directly. Seven of
+    40 body percentages do not follow direct nearest rounding.
+  caveats: Likely shared cohort with pmc-12853325-seer-eocrc-timeliness. Total, sex, race and rurality margins
+    match. The reports differ on the age 40 to 49 count. Do not assign the 2,096 difference between missing
+    times and the other report’s 13,408 no/unknown to confirmed nonreceipt. No exact dates or conversion factor
+    reported. Table 2 gives HR 0.95 with 95% CI 0.99–1.10 for mostly urban Asian or Pacific Islander patients
+    at 60 days. Unresolved. No MSS denominator. CC BY 4.0 article tables only. Supplementary PDF and SEER microdata
+    excluded.
