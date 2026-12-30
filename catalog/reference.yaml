@@ -29632,3 +29632,142 @@
   caveats: Run count is not a participant count. No access to underlying observations was used or inferred.
     Article licensing does not establish rights for archive contents. Confirm all terms and consent requirements
     before any reuse.
+
+- id: ucsc-hg19-acembly
+  name: UCSC human AceView cDNA gene models on hg19 (GRCh37)
+  category: reference
+  species:
+  - human
+  description: Human transcripts assembled by Danielle and Jean Thierry-Mieg at NCBI using cDNA alignments,
+    including GenBank and expressed sequence tags. The UCSC acembly table records exon boundaries, strand and
+    optional coding spans.
+  scale: 259,440 distinct transcript names on 25 chromosomes, 211,871 multi-exon models, 1,400,158 exon records
+    and 189,616 nonempty coding spans.
+  size_bytes: 9439247
+  modalities:
+  - genome-reference
+  - gene-annotation
+  formats:
+  - tsv
+  - gz
+  - sql
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/acembly.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - hg19.acembly
+  provenance:
+    maintainer: NCBI AceView team and UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/acembly.sql
+    - https://raw.githubusercontent.com/ucscGenomeBrowser/kent/master/src/hg/makeDb/trackDb/human/hg19/acembly.html
+    - https://raw.githubusercontent.com/langmead-lab/recount-unify/26632ed655ceee542339d9385f0d4580f0f9f793/annotate/annotation/rip_annotated_junctions.py
+    - https://genome.ucsc.edu/license/
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/acemblyClass.txt.gz
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/acemblyPep.txt.gz
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Trace older splice annotations and alternative transcript starts before assigning a peptide to a newly
+      described open reading frame.
+  agent_access: Read the gzip TSV with the acembly.sql schema. Skip the initial bin field before parsing the
+    ten genePred fields. Coordinates are zero-based and end-exclusive. Ignore the trailing comma in each exon
+    list. Join acemblyClass (259,440 rows) and acemblyPep (187,692 rows) by name where available. A transcript
+    can lack an annotated protein.
+  caveats: The directory lists the primary table under 2011-05-11. This file date cannot establish a historical
+    annotation release. Byte size covers the primary table alone. The recount-unify source labels this table
+    aC19. A match establishes transcript-model overlap only. Check source-specific reuse terms before redistribution.
+- id: ucsc-hg19-sibgene
+  name: UCSC human SIB Genes transcript models on hg19 (GRCh37)
+  category: reference
+  species:
+  - human
+  description: Human coding and noncoding transcript predictions from the Swiss Institute of Bioinformatics.
+    Models use RefSeq, full-length RNA or spliced expressed sequence tags, with ESTScan predictions of coding
+    regions.
+  scale: 195,300 distinct transcript names on 25 chromosomes, 180,857 multi-exon models, 1,453,421 exon records
+    and 169,112 nonempty coding spans.
+  size_bytes: 6933229
+  modalities:
+  - genome-reference
+  - gene-annotation
+  formats:
+  - tsv
+  - gz
+  - sql
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/sibGene.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - hg19.sibGene
+  provenance:
+    maintainer: Swiss Institute of Bioinformatics and UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/sibGene.sql
+    - https://raw.githubusercontent.com/ucscGenomeBrowser/kent/master/src/hg/makeDb/trackDb/sibGene.html
+    - https://raw.githubusercontent.com/langmead-lab/recount-unify/26632ed655ceee542339d9385f0d4580f0f9f793/annotate/annotation/rip_annotated_junctions.py
+    - https://genome.ucsc.edu/license/
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check historical support for human introns and the reading frame of short open reading frames that
+      overlap longer coding models.
+  agent_access: Read the gzip TSV with the sibGene.sql schema. Skip the initial bin field before parsing the
+    ten genePred fields. Coordinates are zero-based and end-exclusive. Ignore the trailing comma in each exon
+    list. Use the hg19 identifiers and sequences here. Compare models on hg38 by checking both coordinates and
+    spliced sequence.
+  caveats: The directory lists the primary table under 2011-12-25. This file date cannot establish a historical
+    annotation release. Byte size covers the primary table alone. The recount-unify source labels this table
+    sG19. A match establishes transcript-model overlap only. Check source-specific reuse terms before redistribution.
+- id: ucsc-hg38-sibgene
+  name: UCSC human SIB Genes transcript models on hg38 (GRCh38)
+  category: reference
+  species:
+  - human
+  description: Human coding and noncoding transcript predictions from the Swiss Institute of Bioinformatics.
+    Models use RefSeq, full-length RNA or spliced expressed sequence tags, with ESTScan predictions of coding
+    regions.
+  scale: 208,508 distinct transcript names on 25 chromosomes, 194,462 multi-exon models, 1,584,198 exon records
+    and 180,155 nonempty coding spans.
+  size_bytes: 7284336
+  modalities:
+  - genome-reference
+  - gene-annotation
+  formats:
+  - tsv
+  - gz
+  - sql
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/sibGene.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - hg38.sibGene
+  provenance:
+    maintainer: Swiss Institute of Bioinformatics and UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/sibGene.sql
+    - https://raw.githubusercontent.com/ucscGenomeBrowser/kent/master/src/hg/makeDb/trackDb/sibGene.html
+    - https://raw.githubusercontent.com/langmead-lab/recount-unify/26632ed655ceee542339d9385f0d4580f0f9f793/annotate/annotation/rip_annotated_junctions.py
+    - https://genome.ucsc.edu/license/
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/sibTxGraph.txt.gz
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check historical support for human introns and the reading frame of short open reading frames that
+      overlap longer coding models.
+  agent_access: Read the gzip TSV with the sibGene.sql schema. Skip the initial bin field before parsing the
+    ten genePred fields. Coordinates are zero-based and end-exclusive. Ignore the trailing comma in each exon
+    list. The July 2022 sibTxGraph companion has 47,817 rows with 19 columns. Join by chromosome, strand and
+    typed graph edges at the exon boundaries. Model names differ across tables.
+  caveats: The directory lists the primary table under 2014-11-03. This file date cannot establish a historical
+    annotation release. Byte size covers the primary table alone. The recount-unify source labels this table
+    sG38. A match establishes transcript-model overlap only. Check source-specific reuse terms before redistribution.
