@@ -196349,6 +196349,58 @@
     "commercial_use": null
   },
   {
+    "id": "hpa-v26-tissue-ms-samples",
+    "name": "Human Protein Atlas v26.0 sample-level tissue protein intensities",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "The sample table includes Ensembl gene ID, gene symbol, sample label, tissue, replicate number and protein intensity for 20 normal human tissues. It retains replicate fields lost in the tissue summary. The data page cites Ensembl 109.\n",
+    "scale": "1,157,820 rows for 19,297 Ensembl identifiers and 60 sample labels across 20 tissues. Three replicate numbers per tissue.",
+    "size_bytes": 8796631,
+    "modalities": [
+      "mass-spectrometry",
+      "proteomics"
+    ],
+    "formats": [
+      "tsv",
+      "zip"
+    ],
+    "landing_url": "https://www.proteinatlas.org/humanproteome/tissue/data#normal_tissues_ms",
+    "download_url": "https://www.proteinatlas.org/download/tsv/ms_tissue_sample_data.tsv.zip",
+    "accessions": [
+      "HPA v26.0:ms_tissue_sample_data.tsv.zip"
+    ],
+    "access": "open",
+    "license": "unknown",
+    "license_url": "https://www.proteinatlas.org/about/licence",
+    "provenance": {
+      "maintainer": "Human Protein Atlas",
+      "key_refs": [
+        "10.1126/science.1260419",
+        "PMID:25613900"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G20 and G32 can audit replicate coverage and missingness behind normal colon and lung protein summaries before comparing them with other assays.\n"
+    },
+    "agent_access": "Read ms_tissue_sample_data.tsv inside the ZIP. Retain the sample_name and replicate_nr fields and group by Gene and Tissue. Confirm the v26.0 release on the source page and record an archive digest because the download link is unversioned. The tissue dictionary is ms_tissue_tissues.tsv.zip in the same directory.\n",
+    "caveats": "Related to hpa-v26-tissue-ms and the HPA parent. Shared reference data cannot establish replication. Sample labels do not establish distinct donors. The Intensity field is empty on 786,745 rows. Preserve these as missing. The general HPA attribution licence permits third-party exceptions. Confirm the data origin and applicable terms for this table before redistribution.\n",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://www.proteinatlas.org/download/tsv/ms_tissue_sample_data.tsv.zip",
+    "commercial_use": null
+  },
+  {
     "id": "hpa-v26-tissue-rna",
     "name": "Human Protein Atlas v26.0 consensus normal-tissue RNA",
     "category": "healthy-baseline",
@@ -219052,6 +219104,60 @@
       0
     ],
     "ingest_endpoint": "https://www.proteinatlas.org/download/tsv/subcellular_location.tsv.zip",
+    "commercial_use": true
+  },
+  {
+    "id": "hpa-v26-normal-ihc-panel-extensions",
+    "name": "Human Protein Atlas v26.0 additional tissue and extended cell type dictionaries",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Four downloadable tabular dictionaries describe the additional tissue profiling and extended annotation panels for normal tissue immunohistochemistry. Each panel maps tissues to organs and cell type labels to tissues and organs. For example, the extended panel separates several colon and rectum cell type and staining pattern labels.\n",
+    "scale": "Additional profiling covers 29 tissue rows and 95 cell type rows. Extended annotation covers 14 tissue rows and 118 cell type rows.",
+    "size_bytes": 3516,
+    "modalities": [
+      "annotation",
+      "immunohistochemistry"
+    ],
+    "formats": [
+      "tsv",
+      "zip"
+    ],
+    "landing_url": "https://www.proteinatlas.org/humanproteome/tissue/data#normal_tissues_ihc",
+    "download_url": "https://www.proteinatlas.org/download/tsv/normal_ihc_ea_cell_types.tsv.zip",
+    "accessions": [
+      "HPA v26.0:normal_ihc_ea_cell_types.tsv.zip",
+      "HPA v26.0:normal_ihc_ea_tissues.tsv.zip",
+      "HPA v26.0:normal_ihc_at_cell_types.tsv.zip",
+      "HPA v26.0:normal_ihc_at_tissues.tsv.zip"
+    ],
+    "access": "open",
+    "license": "CC-BY-4.0",
+    "license_url": "https://www.proteinatlas.org/about/licence",
+    "provenance": {
+      "maintainer": "Human Protein Atlas",
+      "key_refs": [
+        "10.1126/science.1260419",
+        "PMID:25613900"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "G20 and G32 can check which normal colorectal or lung cell labels were profiled before comparing tissue annotations with a cancer category.\n"
+    },
+    "agent_access": "Fetch all four named archives from https://www.proteinatlas.org/download/tsv/ using the filenames after the version prefix. Use cell type, tissue and organ together. Compare the separate standard panel dictionaries linked from hpa-v26-normal-ihc. Verify the v26.0 release on the tissue data page before reusing the live URLs.\n",
+    "caveats": "These are dictionaries for hpa-v26-normal-ihc. Coverage differs by gene. A label in one of these lists does not establish that any particular marker was assayed there. Tissue and cell type labels can recur across panels. The four ZIP files total 3,516 bytes. Cite the Human Protein Atlas and each file used. Check third-party terms.\n",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://www.proteinatlas.org/download/tsv/normal_ihc_ea_cell_types.tsv.zip",
     "commercial_use": true
   },
   {

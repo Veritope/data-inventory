@@ -8942,3 +8942,56 @@
   caveats: GSE73017 includes related GSE72712 stem-cell material. The workbooks compare groups across that parent.
     Eighteen culture libraries represent three placenta sources. Snaptron SRAv3h indexes 18 of 18 RNA runs in
     the checked snapshot. Check reuse terms before commercial use.
+
+- id: hpa-v26-tissue-ms-samples
+  name: Human Protein Atlas v26.0 sample-level tissue protein intensities
+  category: healthy-baseline
+  species:
+  - human
+  description: 'The sample table includes Ensembl gene ID, gene symbol, sample label, tissue, replicate number
+    and protein intensity for 20 normal human tissues. It retains replicate fields lost in the tissue summary.
+    The data page cites Ensembl 109.
+
+    '
+  scale: 1,157,820 rows for 19,297 Ensembl identifiers and 60 sample labels across 20 tissues. Three replicate
+    numbers per tissue.
+  size_bytes: 8796631
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data#normal_tissues_ms
+  download_url: https://www.proteinatlas.org/download/tsv/ms_tissue_sample_data.tsv.zip
+  accessions:
+  - HPA v26.0:ms_tissue_sample_data.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'G20 and G32 can audit replicate coverage and missingness behind normal colon and lung protein summaries
+      before comparing them with other assays.
+
+      '
+  agent_access: 'Read ms_tissue_sample_data.tsv inside the ZIP. Retain the sample_name and replicate_nr fields
+    and group by Gene and Tissue. Confirm the v26.0 release on the source page and record an archive digest
+    because the download link is unversioned. The tissue dictionary is ms_tissue_tissues.tsv.zip in the same
+    directory.
+
+    '
+  caveats: 'Related to hpa-v26-tissue-ms and the HPA parent. Shared reference data cannot establish replication.
+    Sample labels do not establish distinct donors. The Intensity field is empty on 786,745 rows. Preserve
+    these as missing. The general HPA attribution licence permits third-party exceptions. Confirm the data
+    origin and applicable terms for this table before redistribution.
+
+    '
