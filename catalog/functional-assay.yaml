@@ -40594,3 +40594,87 @@
     Table S3 (mmc3.xlsx), for site-level diversity and adjusted statistics. Its 876,280 bytes are outside this
     archive total. Only workbook metadata was checked. The article specifies CC BY 4.0. Check companion-file
     rights separately.
+
+- id: sun-2014-liver-glycosite-ratios
+  name: Human liver glycosite ratio tables from Sun et al. (2014)
+  category: functional-assay
+  species:
+  - human
+  description: Two public tables report aggregate glycosite measurements. Table S1 compares two aliquots of
+    one noncancerous liver extract. Table S2 compares hepatocellular carcinoma and noncancerous liver tissue.
+    The article identifies technical triplicates in the latter comparison.
+  scale: Table S1 contains 1,632 rows and 18 columns. Table S2 contains 2,329 rows and 30 columns. Counts exclude
+    the heading.
+  size_bytes: 1873920
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - glycosylation
+  formats:
+  - xls
+  landing_url: https://link.springer.com/article/10.1186/1559-0275-11-26
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+%28EXT_ID%3A25097464%29&format=json&pageSize=1&resultType=core
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC4112855.1/1559-0275-11-26-S1.xls
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  access: open
+  accessions:
+  - PMC4112855
+  provenance:
+    maintainer: Sun et al. via PubMed Central and Europe PMC
+    key_refs:
+    - 10.1186/1559-0275-11-26
+    - PMID:25097464
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can check the technical stability of reported liver glycosite labels and aggregate measurements
+      against a same-extract control.
+  agent_access: The direct link is Table S1 in Additional file 1. Table S2 is 1559-0275-11-26-S3.xls in the
+    same public directory, Additional file 3. Read the first worksheet of each legacy XLS. Columns A, D and
+    E hold IPI accession, Swiss-Prot and position. Do not assume unique labels.
+  caveats: The authors describe noncancerous tissue from people with cancer. Healthy donor comparisons remain
+    unavailable. Table S1 has 1,629 distinct literal IPI and position pairs and Table S2 has 2,319. The Swiss-Prot
+    field contains a dash in 40 and 88 rows respectively. Technical repeats cannot establish biological replication.
+    The article is CC BY 2.0 and dedicates its data to CC0 unless otherwise stated.
+- id: li-2013-liver-model-glycosite-table
+  name: Human liver cancer model glycosite labels from Li et al. (2013)
+  category: functional-assay
+  species:
+  - human
+  description: Published Table S2 links glycosite labels to GI identifiers in two related human hepatocellular
+    carcinoma cell lines, MHCC97L and HCCLM3. Both derive from the same parental line. The publication reports
+    611 glycoproteins.
+  scale: 1,213 data rows, 612 distinct numeric GI values and four columns
+  size_bytes: 76480
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - glycosylation
+  formats:
+  - xlsx
+  landing_url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0081921
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+%28EXT_ID%3A24324730%29&format=json&pageSize=1&resultType=core
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC3852754.1/pone.0081921.s002.xlsx
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC3852754
+  provenance:
+    maintainer: Li et al. via PubMed Central and Europe PMC
+    key_refs:
+    - 10.1371/journal.pone.0081921
+    - PMID:24324730
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can audit how older public identifier labels transfer to integrated human glycosite references.
+  agent_access: Read the only worksheet. Rows 1 and 467 are identical headings. Exclude both before counting.
+    Every data cell in column A consists of two positive integers separated by a hyphen. The leading number
+    matches column D in all 1,213 records.
+  caveats: GI identifiers and reported proteins are different units. Do not equate the 612 GI values with a
+    protein count. These models share ancestry. The publication also appears as reference 40 in the N-GlycositeAtlas
+    workbook, so cross-check for reused evidence. A model annotation alone cannot establish tissue specificity.
