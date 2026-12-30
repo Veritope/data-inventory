@@ -8510,12 +8510,12 @@
     frame or HLA ligand. Snaptron SRAv3h indexes 163 of 165 RNA runs in the checked snapshot. Check reuse terms
     before commercial use.
 - id: decidua-first-trimester-e-mtab-8181
-  name: Early pregnancy decidual RNA profiles (E-MTAB-8181)
+  name: Placenta and decidua RNA profiles in early pregnancy (E-MTAB-8181)
   category: healthy-baseline
   species:
   - human
-  description: The public decidua study contains five RNA libraries for review of developmental tissue expression
-    in early pregnancy.
+  description: The public sample sheet identifies four placenta libraries and one decidua library. All five
+    have paired RNA-seq reads and a normal disease label.
   scale: 5 runs, 5 experiments, 5 sample accessions and 10 FASTQ files. Size covers the ENA FASTQ links.
   size_bytes: 21088364682
   modalities:
@@ -8544,12 +8544,14 @@
     programs:
     - presentation
     - design
-    why: Check whether transcripts associated with placental tissue can be assigned to a maternal compartment.
-  agent_access: Read the sample and tissue labels in BioStudies before linking each library to its ENA run. The
-    ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
-  caveats: The project description discusses twelve villus and decidua specimens. BioStudies lists five samples
-    with five ENA runs here. Resolve tissue identity per sample before comparison. Snaptron SRAv3h indexes 5
-    of 5 RNA runs in the checked snapshot. Check reuse terms before commercial use.
+    why: Use the four placenta libraries and the single decidua library separately when checking for normal
+      transcription. The labels do not establish cell type or maternal versus fetal origin.
+  agent_access: Join E-MTAB-8181.sdrf.txt to ENA by run accession and organism part. Match submitted R1 to
+    standardized _1 and R2 to _2. The ENA API supplies the standardized FASTQ files, byte sizes and MD5 checksums.
+  caveats: The description discusses twelve specimens. The public files cover five libraries. Four runs pair
+    opposite mate numbers on the same SDRF row. For each of ten files the first 1,000 reads and quality strings
+    agreed with the same-numbered mate in the other archive representation. This prefix check does not verify
+    the full files. Snaptron SRAv3h indexes all five runs. Check reuse terms before commercial use.
 - id: roadmap-uw-stanford-srp001371
   name: Roadmap Epigenomics UW and Stanford sequencing collection (SRP001371)
   category: healthy-baseline
