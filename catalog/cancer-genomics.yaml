@@ -108752,3 +108752,50 @@
   caveats: Do not treat 272 libraries as 272 patients or silently drop control labels. The supplement does not
     supply a nuclear expression matrix. Adjacent tissue on one platform supplies no normal RNA or HLA measurement.
     No MSS status was established here. Verify study terms before reuse or redistribution.
+
+- id: bonn-aml-blood-meta-gse122517
+  category: cancer-genomics
+  species:
+  - human
+  name: Bonn AML blood and marrow transcriptome meta-analysis (GSE122517)
+  description: The investigators assembled three platform-specific expression tables for acute myeloid leukemia
+    classification. The Affymetrix arms GSE122505 and GSE122511 report RMA-normalized values. The RNA-seq arm
+    GSE122515 reports a gene count matrix.
+  scale: The three public sample lists contain 11,908 different GSM accessions. They describe 2,379 arrays at
+    22,283 probes, 8,348 arrays at 54,675 probes and 1,181 RNA profiles at 37,045 genes.
+  modalities:
+  - gene-expression-microarray
+  - bulk-rna-seq
+  formats:
+  - txt
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122517&targ=self&form=text&view=full
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122517&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE122nnn/GSE122515/suppl/
+  accessions:
+  - GSE122517
+  - PRJNA505442
+  - GSE122505
+  - GSE122511
+  - GSE122515
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and study investigators
+    key_refs:
+    - PMID:31918046
+    - 10.1016/j.isci.2019.100780
+    - PMID:34040261
+    - 10.1038/s41586-021-03583-3
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Detect reuse of reference libraries and assess hematopoietic expression context before combining tumor
+      and normal evidence.
+  agent_access: Use the three child GEO supplementary directories. Each lists a compressed matrix and a README
+    of source GSMs. The parent has no working supplementary folder. All three README lists were verified against
+    the reported dimensions. The large matrices were listed only.
+  caveats: Distinct GSMs can share participants, processing or studies. GSE122515 includes six zero-hour libraries
+    from four GSE58335 donors. Four of the six reappear in the GSE138691 reanalysis links. Do not reuse source
+    arms as independent validation. Check the source studies for terms and subgroup labels.
