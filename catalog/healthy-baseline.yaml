@@ -10266,3 +10266,92 @@
   caveats: Collapse repeated libraries before counting samples. This historical series overlaps the HPA resource.
     It has no thymus samples. Bulk gene expression cannot resolve a specific junction, marrow lineage or peptide.
     FASTQ byte totals refer to the ENA file report. Public access does not resolve commercial reuse rights.
+
+- id: pediatric-ibd-rectal-rna-gse117993
+  name: Rectal biopsy RNA in pediatric inflammatory bowel disease and controls (GSE117993)
+  category: healthy-baseline
+  species:
+  - human
+  description: The GEO sample labels identify 92 Crohn disease, 43 ulcerative colitis and 55 control rectal biopsies
+    obtained at diagnostic colonoscopy.
+  scale: 190 samples with one single-end run each on the Illumina HiSeq 2500. ENA lists 190 FASTQ files. Each
+    of 190 compressed TPM tables contains 58,524 data rows.
+  size_bytes: 178940561487
+  modalities:
+  - bulk-rna-seq
+  - inflammation
+  formats:
+  - tar
+  - gzip
+  - tsv
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117993
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE117nnn/GSE117993/suppl/GSE117993_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA483949&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - GSE117993
+  - PRJNA483949
+  - SRP155976
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and ENA
+    verified_on: '2026-12-30'
+    key_refs:
+    - PMID:30604764
+    - PMID:34325702
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 challenge for inflammatory expression in colorectal tissue. The reanalysis in PMC11536906
+      reuses these data.
+  agent_access: Link the GEO sample to the SRA experiment and BioSample, then to the ENA run. The tar archive
+    holds exactly one gzipped table per GSM. Match the sample supplementary filename within the tar and check
+    the expression column label against its suffix. Use the published symbol labels and preserve duplicates.
+  caveats: The processing text names both GENCODE v24 for Kallisto and GENCODE v12 in Genome_build. The described
+    filter to 14,085 coding transcripts is distinct from the archived table length. Pediatric diagnostic controls
+    have limited relevance for normal adult tissue. Size covers the ENA FASTQ links. Confirm reuse terms separately.
+    Bulk RNA does not measure presentation.
+- id: ibd-intact-colon-wall-rna-gse227747
+  name: Intact surgical colon wall RNA from inflamed and non-inflamed regions (GSE227747)
+  category: healthy-baseline
+  species:
+  - human
+  description: An RNA study of resected bowel wall in inflammatory bowel disease. The released data contain five
+    samples labeled Crohn disease, five labeled ulcerative colitis and five labeled non-inflamed colon.
+  scale: 15 samples with one paired-end run each on the HiSeq X Ten. ENA lists 30 FASTQ files. The count and
+    FPKM matrices each contain 20,030 distinct gene identifiers and 15 matched sample columns.
+  size_bytes: 83636172659
+  modalities:
+  - bulk-rna-seq
+  - inflammation
+  formats:
+  - gzip
+  - tsv
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227747
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227747/suppl/GSE227747_counts_allsamples.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA946747&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - GSE227747
+  - PRJNA946747
+  - SRP428280
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and ENA
+    verified_on: '2026-12-30'
+    key_refs:
+    - PMID:37727374
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 challenge for inflammatory expression in colorectal tissue. The reanalysis in PMC11536906
+      reuses these data.
+  agent_access: Link the GEO sample to the SRA experiment and BioSample, then to the ENA run. Use the CD, UC
+    and CTR codes in the sample description to map both processed matrices. Match exact suffixes, including CD5
+    and CD6. Obtain the FPKM table alongside the count file.
+  caveats: The design describes three groups of six. The GEO sample list, processed tables and ENA runs contain
+    three groups of five. Prepare comparisons using intact bowel wall, including the non-inflamed surgical group.
+    These controls cannot establish healthy expression in purified epithelium. Size covers the ENA FASTQ links.
+    Confirm reuse terms separately. Bulk RNA does not measure presentation.
