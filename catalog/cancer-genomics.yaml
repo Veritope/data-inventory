@@ -96873,3 +96873,51 @@
     requires attribution. The two years may overlap. Exposure groups can overlap. First dispensing after a
     one-year gap does not establish a first-line chemotherapy cycle, timing of addition, RAS status or MSS.
     Counts of all users cannot serve as denominators for new-user survival estimates.
+
+- id: lung-polysome-fastq-srp125001
+  name: Lung tumor, adjacent tissue and COPD controls, total and polysome RNA reads (SRP125001)
+  category: cancer-genomics
+  species:
+  - human
+  description: Raw RNA sequencing from lung tumors, adjacent lung and disease controls without lung cancer. Each
+    group has 11 total RNA and 11 heavy polyribosome-bound libraries. This record covers the archived read files
+    only.
+  scale: 66 runs, 66 experiments, 66 BioSample accessions and 66 single-end FASTQ files. The size covers compressed
+    reads.
+  size_bytes: 105116656123
+  modalities:
+  - bulk-rna-seq
+  - polysome-profiling
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ebi.ac.uk/ena/browser/api/xml/SRP125001
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP125001&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - SRP125001
+  - GSE106899
+  - PRJNA418402
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ENA and NCBI GEO
+    key_refs:
+    - 10.1183/13993003.02665-2017
+    - PMID:29794131
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check splice and transcript evidence in lung and polysome fractions when evaluating proposed tumor restriction.
+      COPD is a disease comparator. Polysome occupancy cannot establish a reading frame or a presented peptide.
+  agent_access: Use the ENA manifest for FASTQ paths, sizes and MD5 values. Match sample aliases and experiments
+    to GSE106899 for group and fraction. Confirm each file and remap with human references. Assess ribosomal
+    content and unique alignment by library.
+  caveats: Exclude the GEO count and FPKM products pending resolution of a mouse-style gene namespace despite
+    human metadata. ENA supplies single-end 51-base reads while GEO processing describes pairs. A limited check
+    of the first 10,000 reads per run favored human sequence at the level of distinct central 31-mers. It cannot
+    certify purity. Mapping quality varies widely. SRAv3h indexes these same 66 runs. Link fractions and matched
+    tissues before counting donors. Histology, treatment and healthy status cannot be inferred from group names.
+    Verify reuse rights before commercial use.
