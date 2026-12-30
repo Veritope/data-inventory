@@ -118316,8 +118316,8 @@
       ],
       "why": "G20 and EP-003-HUMAN-MSS-CRC. Check the tissue source, assay coverage and repeated measurements in public colorectal proteomics. The published meta-analysis cites this project."
     },
-    "agent_access": "The direct link is a community SDRF sample map. Append /files?pageSize=100&page=0 to the project API and increment page until the last page. Compare comment[data file] with RAW fileName exactly. Size covers the full archive listing. Preserve project and publication attribution.",
-    "caveats": "Reconcile pairs and any repeated acquisitions against the study. The paired tissue measurements alone cannot establish an outcome association or a clinical threshold. CC0 applies to the deposited data. Article and third-party terms may differ. The proteinGroups.txt table has 46 measurement labels across eight fields. Only 44 match the raw files and SDRF after normalizing numeric padding, giving 22 tumor and mucosa pairs. Exclude the two extra T labels from paired analyses. Their origin is unresolved.",
+    "agent_access": "The direct link is a community SDRF sample map. Append /files?pageSize=100&page=0 to the project API and increment page until the last page. Compare comment[data file] with RAW fileName exactly. Size covers the full archive listing. Preserve project and publication attribution. The proteinGroups.txt file contains 7,314 rows. Removing the union of site-only, reverse and potential contaminant flags leaves 6,638 groups.",
+    "caveats": "Reconcile pairs and any repeated acquisitions against the study. The paired tissue measurements alone cannot establish an outcome association or a clinical threshold. CC0 applies to the deposited data. Article and third-party terms may differ. The proteinGroups.txt table has 46 measurement labels across eight fields. The fourth underscore-delimited token in each of the 44 raw filenames matches a measurement label exactly, giving 22 tumor and mucosa pairs. Exclude the two extra T labels from paired analyses. Their origin is unresolved.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -160803,13 +160803,13 @@
   },
   {
     "id": "perseida-serial-plasma-ras-crc",
-    "name": "PERSEIDA serial plasma mutation testing in colorectal cancer",
+    "name": "PERSEIDA serial plasma mutation testing in colorectal cancer (cohort 2)",
     "category": "functional-assay",
     "species": [
       "human"
     ],
     "description": "Multicenter monitoring of initially tissue RAS wild-type disease during first-line therapy and at progression.",
-    "scale": "117 evaluable patients, including 103 treated with panitumumab and chemotherapy.",
+    "scale": "117 evaluable patients, including 103 treated with panitumumab and chemotherapy. Blood samples were available for 83 at week 20 and 50 at progression. Table 2 gives 42 wild-type and 7 mutant RAS calls at progression, leaving one sample unclassified by subtraction.",
     "modalities": [
       "clinical",
       "drug-response",
@@ -160826,7 +160826,8 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "access": "open",
     "accessions": [
-      "PMC11410833"
+      "PMC11410833",
+      "NCT02792478"
     ],
     "provenance": {
       "maintainer": "Study authors via PubMed Central",
@@ -160834,7 +160835,7 @@
         "10.1007/s12094-024-03487-4",
         "PMID:38642257"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-29"
     },
     "relevance": {
       "programs": [
@@ -160844,7 +160845,7 @@
       "why": "G31. Comparator for emerging plasma mutations during therapy."
     },
     "agent_access": "Read Tables 1 to 5 and the timing definitions for plasma samples. The direct link opens the article XML with embedded tables or figure captions. Additional study materials include https://pmc-oa-opendata.s3.amazonaws.com/PMC11410833.1/12094_2024_3487_MOESM3_ESM.docx, https://pmc-oa-opendata.s3.amazonaws.com/PMC11410833.1/12094_2024_3487_MOESM4_ESM.docx, https://pmc-oa-opendata.s3.amazonaws.com/PMC11410833.1/12094_2024_3487_MOESM5_ESM.docx, https://pmc-oa-opendata.s3.amazonaws.com/PMC11410833.1/12094_2024_3487_MOESM6_ESM.docx, https://pmc-oa-opendata.s3.amazonaws.com/PMC11410833.1/12094_2024_3487_MOESM7_ESM.docx, https://pmc-oa-opendata.s3.amazonaws.com/PMC11410833.1/12094_2024_3487_MOESM8_ESM.docx.",
-    "caveats": "Prospective observational groups differ in treatment. Samples at progression are a selected subset. Check separate attribution for third-party material and distinguish the paper summaries from individual clinical histories.",
+    "caveats": "Prospective observational groups differ in treatment. Samples at progression are a selected subset. Check separate attribution for third-party material and distinguish the paper summaries from individual clinical histories. The registry NCT02792478 also covers crc-perseida-cohort1-serial-ras. The cohorts used different assays and had overlapping recruitment periods. Do not assume independent participants or combine their counts. The 45 with baseline plasma and tissue RAS wild-type status and a classifiable progression sample include 40 who received panitumumab. Six had new detections at progression. A separate week 20 detection occurred without recorded progression.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -168605,47 +168606,55 @@
   },
   {
     "id": "pride-pxd026002",
-    "name": "Human kidney glomerular and tubulointerstitial cell and matrix fractions (PXD026002)",
+    "name": "Human kidney glomerular and tubulointerstitial cell and matrix fractions (PXD026002 and PXD022219)",
     "category": "functional-assay",
     "species": [
       "human"
     ],
-    "description": "Mass spectrometry of six human kidneys with cellular and extracellular matrix preparations. Public workbooks identify the glomerular and tubulointerstitial fractions.",
-    "scale": "28 public files in PRIDE, including metadata",
-    "size_bytes": 15255508000,
+    "description": "These two public deposits reuse all 24 raw human kidney acquisitions. PXD026002 provides four search workbooks. PXD022219 provides one Scaffold result and a community sample map. The source describes six kidneys and multiple cellular and matrix preparations.",
+    "scale": "24 raw acquisitions and 30 distinct listed files across 54 entries after collapsing shared raw files",
+    "size_bytes": 16031390285,
     "modalities": [
       "proteomics"
     ],
     "formats": [
       "raw",
       "xlsx",
+      "sf3",
+      "tsv",
       "json",
       "api"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD026002",
-    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026002/files?pageSize=100&page=0",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD026002/files?pageSize=100&page=0",
     "license": "CC0-1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "access": "open",
     "accessions": [
-      "PXD026002"
+      "PXD026002",
+      "PXD022219"
     ],
     "provenance": {
       "maintainer": "EMBL-EBI PRIDE Archive",
       "key_refs": [
-        "PRIDE:PXD026002"
+        "PRIDE:PXD026002",
+        "PRIDE:PXD022219",
+        "PMID:35076391",
+        "10.7554/eLife.73486",
+        "PMID:34049963"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-29"
     },
-    "last_updated": "2021-10-13",
+    "last_updated": "2022-02-22",
     "relevance": {
       "programs": [
         "design"
       ],
-      "why": "G32. Challenge kidney compartment assumptions with cellular and matrix-enriched measurements."
+      "why": "G32 can compare cellular and matrix-enriched kidney measurements while accounting for shared raw files."
     },
-    "agent_access": "Public PRIDE v2 JSON verified 2026-12-28. Increment page from 0 until fewer than 100 files return. Use publicFileLocations for downloads.",
-    "caveats": "This broad age series includes one participant younger than 18. Separate fractions are processed differently. A tubulointerstitial sample includes several cell types and is not a pure epithelial sample. Verify kidney source and donor linkage. The project record supplies no linked publication or DOI.",
+    "agent_access": "Use the public PRIDE v3 file listing. Replace PXD026002 with PXD022219 for the second list. The download URL points to the latter sample map. Match each raw file by deposited digest and byte count before processing the separate result formats.",
+    "caveats": "The age range includes a person under 18. Tubulointerstitial material contains several cell types and separate fractions were processed differently. Clinical status is unavailable in the sample map. All 24 raw checksums and byte counts match, with 23 matching filenames. Count one source series. PMID 35076391 describes reprocessing PXD022219 and lists PXD026002. Its human organoid and mouse archives are separate. PXD026002 itself lists no publication or DOI. Confirm donor linkage before combining fractions.",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD022219/PXD022219_community_annotated.sdrf.tsv",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -168653,7 +168662,7 @@
       2,
       3
     ],
-    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026002/files?pageSize=100&page=0",
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD026002/files?pageSize=100&page=0",
     "commercial_use": true
   },
   {
