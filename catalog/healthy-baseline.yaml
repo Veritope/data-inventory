@@ -10272,8 +10272,8 @@
   category: healthy-baseline
   species:
   - human
-  description: The GEO sample labels identify 92 Crohn disease, 43 ulcerative colitis and 55 control rectal biopsies
-    obtained at diagnostic colonoscopy.
+  description: The GEO sample labels identify 92 Crohn disease, 43 ulcerative colitis and 55 control rectal
+    biopsies obtained at diagnostic colonoscopy.
   scale: 190 samples with one single-end run each on the Illumina HiSeq 2500. ENA lists 190 FASTQ files. Each
     of 190 compressed TPM tables contains 58,524 data rows.
   size_bytes: 178940561487
@@ -10311,14 +10311,16 @@
   caveats: The processing text names both GENCODE v24 for Kallisto and GENCODE v12 in Genome_build. The described
     filter to 14,085 coding transcripts is distinct from the archived table length. Pediatric diagnostic controls
     have limited relevance for normal adult tissue. Size covers the ENA FASTQ links. Confirm reuse terms separately.
-    Bulk RNA does not measure presentation.
+    Bulk RNA does not measure presentation. All 11,119,560 reported values across 190 rectal tables are positive.
+    Exactly 5,925,864 equal 0.01, including 1,715,297 of 3,218,820 values in controls. A threshold above zero
+    cannot distinguish expression. The origin of the observed minimum remains unverified.
 - id: ibd-intact-colon-wall-rna-gse227747
   name: Intact surgical colon wall RNA from inflamed and non-inflamed regions (GSE227747)
   category: healthy-baseline
   species:
   - human
-  description: An RNA study of resected bowel wall in inflammatory bowel disease. The released data contain five
-    samples labeled Crohn disease, five labeled ulcerative colitis and five labeled non-inflamed colon.
+  description: An RNA study of resected bowel wall in inflammatory bowel disease. The released data contain
+    five samples labeled Crohn disease, five labeled ulcerative colitis and five labeled non-inflamed colon.
   scale: 15 samples with one paired-end run each on the HiSeq X Ten. ENA lists 30 FASTQ files. The count and
     FPKM matrices each contain 20,030 distinct gene identifiers and 15 matched sample columns.
   size_bytes: 83636172659
@@ -10349,9 +10351,11 @@
     why: EP-003 and G28 challenge for inflammatory expression in colorectal tissue. The reanalysis in PMC11536906
       reuses these data.
   agent_access: Link the GEO sample to the SRA experiment and BioSample, then to the ENA run. Use the CD, UC
-    and CTR codes in the sample description to map both processed matrices. Match exact suffixes, including CD5
-    and CD6. Obtain the FPKM table alongside the count file.
+    and CTR codes in the sample description to map both processed matrices. Match exact suffixes, including
+    CD5 and CD6. Obtain the FPKM table alongside the count file.
   caveats: The design describes three groups of six. The GEO sample list, processed tables and ENA runs contain
     three groups of five. Prepare comparisons using intact bowel wall, including the non-inflamed surgical group.
     These controls cannot establish healthy expression in purified epithelium. Size covers the ENA FASTQ links.
-    Confirm reuse terms separately. Bulk RNA does not measure presentation.
+    Confirm reuse terms separately. Bulk RNA does not measure presentation. In each of the five non-inflamed
+    wall records, EPCAM, KRT8 and PTPRC all reach 1 FPKM with at least five counts. This co-occurrence is consistent
+    with a mixed tissue sample. It does not resolve cell proportions or define a healthy population.

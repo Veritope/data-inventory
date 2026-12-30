@@ -470,9 +470,8 @@
   category: presentation
   species:
   - human
-  description: 'Proteogenomic immunopeptidomics of melanoma and lung cancer identifying non-canonical
-    (non-coding-derived) HLA-I peptides, with the NewAnce FDR pipeline. Includes matched sequencing under
-    controlled access.
+  description: 'Proteogenomic immunopeptidomics of melanoma and lung cancer identifying non-canonical (non-coding-derived)
+    HLA-I peptides, with the NewAnce FDR pipeline. Includes matched sequencing under controlled access.
 
     '
   scale: 7 melanoma cell lines + 2 lung tumor/normal pairs; canonical + non-canonical HLA-I peptides
@@ -497,17 +496,18 @@
   relevance:
     programs:
     - presentation
-    why: 'Non-canonical antigens are a frontier target class; NewAnce is a reusable noncanonical-HLAp
-      discovery pipeline.
+    why: 'Non-canonical antigens are a frontier target class; NewAnce is a reusable noncanonical-HLAp discovery
+      pipeline.
 
       '
-  agent_access: 'MS + NewAnce jar: PRIDE PXD013649 (open, bulk). Code: github.com/bassanilab/NewAnce.
-    Matched sequence data: EGA EGAS00001003723 / EGAS00001003724 - CONTROLLED (requires Data Access Committee
-    approval; not agent-fetchable without a DUA).
+  agent_access: 'MS + NewAnce jar: PRIDE PXD013649 (open, bulk). Code: github.com/bassanilab/NewAnce. Matched
+    sequence data: EGA EGAS00001003723 / EGAS00001003724 - CONTROLLED (requires Data Access Committee approval;
+    not agent-fetchable without a DUA).
 
     '
-  caveats: 'RED FLAG (access): the paired sequencing is EGA controlled-access (DUA, human subjects). The
-    immunopeptidomics (PXD013649) itself is open CC0. Human only.
+  caveats: 'RED FLAG (access): the paired sequencing is EGA controlled-access (DUA, human subjects). The immunopeptidomics
+    (PXD013649) itself is open CC0. Human only. In PXD013649 all 12 C3N-02671 filenames disagree with the original
+    sample table tissue column. See chong-2020-public-hla-psms before assigning lung compartment.
 
     '
 - id: compare-allergen-db
@@ -3177,29 +3177,52 @@
 - id: chong-2020-public-hla-psms
   name: Public human melanoma and matched lung HLA peptide identifications from NewAnce (Chong et al., 2020)
   category: presentation
-  species: [human]
-  description: >-
-    Supplementary Data 1 includes sample HLA-I typing and file names. Supplementary Data 3 records noncanonical PSMs with scan, charge and search scores. The public PRIDE archive supplies additional NewAnce target and decoy PSM tables, including paired normal and tumor lung searches.
-  scale: Seven melanoma cell lines and two lung cancer pairs in the study
-  modalities: [immunopeptidomics, peptide-spectrum-matches, hla-typing]
-  formats: [xlsx, tsv, zip]
+  species:
+  - human
+  description: Supplementary Data 1 includes sample HLA-I typing and file names. Supplementary Data 3 records
+    noncanonical PSMs with scan, charge and search scores. The public PRIDE archive supplies additional NewAnce
+    target and decoy PSM tables, including paired normal and tumor lung searches.
+  scale: Seven melanoma cell lines and two lung tumor and normal pairs. The original sample table links all
+    85 RAW filenames, 64 for melanoma lines and 21 for lung. Ten lung files are HLA-I and eleven are HLA-II.
+    The nine search archives include 28 NewAncePSMs tables.
+  modalities:
+  - immunopeptidomics
+  - peptide-spectrum-matches
+  - hla-typing
+  formats:
+  - xlsx
+  - tsv
+  - zip
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD013649
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7064602.1/41467_2020_14968_MOESM5_ESM.xlsx
   api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013649/files?pageSize=100&page=0
   license: unknown
   access: open
-  accessions: [PXD013649, PMC7064602]
+  accessions:
+  - PXD013649
+  - PMC7064602
   provenance:
     maintainer: Chong et al., PRIDE and PubMed Central
-    key_refs: ['10.1038/s41467-020-14968-9', 'PMID:32157095']
+    key_refs:
+    - 10.1038/s41467-020-14968-9
+    - PMID:32157095
   relevance:
-    programs: [presentation]
-    why: >-
-      Provides prior uORF identifications and a matched lung comparator for G28 human cancer searches.
-  agent_access: >-
-    Use the linked public spreadsheet and replace MOESM5 with MOESM3 for Supplementary Data 1. In PXD013649 use the SDRF for lung and the NewAncePSMs text members of the search ZIP archives. The PRIDE files API returns project file metadata. Use the spreadsheet for scan-level searches.
-  caveats: >-
-    Same cohort as chong-2020-noncanonical. Restrict this record to public immunopeptidomic metadata and search results. Matched sequencing data remain controlled at EGA. PRIDE identifies the deposit as CC0 and the article states CC BY 4.0, with third-party exceptions. Verify applicable terms for combined redistribution. Cross-reference filenames to the SDRF before assigning lung compartment. Repeated injections and alternate analyses do not add donors.
+    programs:
+    - presentation
+    why: Provides prior uORF identifications and a matched lung comparator for G28 human cancer searches.
+  agent_access: Use the linked public spreadsheet and replace MOESM5 with MOESM3 for Supplementary Data 1. In
+    PXD013649 use the SDRF for lung and the NewAncePSMs text members of the search ZIP archives. The PRIDE files
+    API returns project file metadata. Use the spreadsheet for scan-level searches. Match the 85 stems to Supplementary
+    Data 1 column Q, including the 21 files with community SDRF entries. Resolve the class separately. The PRIDE
+    API lists README.txt at 3,339 bytes. The retrieved README at that path was a 16,242-byte generated listing.
+    Use the individual archive file hashes.
+  caveats: Same cohort as chong-2020-noncanonical. Restrict this record to public immunopeptidomic metadata
+    and search results. Matched sequencing data remain controlled at EGA. PRIDE identifies the deposit as CC0
+    and the article states CC BY 4.0, with third-party exceptions. Verify applicable terms for combined redistribution.
+    For C3N-02671 the twelve lung filenames agree with the SDRF and conflict with the tissue labels in Supplementary
+    Data 1. B76:B81 says lung tumor for normC3N02671 files. B82:B87 says lung normal for tumC3N02671 files.
+    Treat the direction as unresolved pending independent specimen evidence. The nine C3N-02289 labels agree.
+    Repeated injections and alternate analyses do not add donors.
 - id: de-beijer-2022-hepatocyte-hla
   name: Human primary hepatocyte HLA-I ligandome with six non-tumor controls (de Beijer et al., 2022)
   category: presentation
@@ -9104,3 +9127,46 @@
     melanoma replication. CC0 applies to the PRIDE deposit. Collapse duplicate RAW content before counting spectra
     or replicates. The five PBMC008 names supply only three distinct byte streams. Confirm report-to-file mappings
     by native scan and time before assigning fractions.
+
+- id: pmc11536906-iec-proteomics
+  name: Intestinal short ORF models, Caco-2 proteomics and pooled HLA reanalysis (PMC11536906)
+  category: presentation
+  species:
+  - human
+  description: Published short ORF tables from intestinal models and mass spectrometry results for Caco-2 proteins
+    and a secondary search of public human HLA data from PXD013649.
+  scale: Six supplementary files include 24,199 RibORF models, 28 Caco-2 peptide rows and 586 pooled HLA peptide
+    rows with 4,607 reported count units.
+  size_bytes: 85805087
+  modalities:
+  - proteomics
+  - immunopeptidomics
+  - ribosome-profiling
+  formats:
+  - xlsx
+  - docx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11536906/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11536906.1/12864_2024_10948_MOESM6_ESM.xlsx
+  license: unknown
+  access: open
+  accessions:
+  - PMC11536906
+  provenance:
+    maintainer: BMC Genomics via PubMed Central
+    verified_on: '2026-12-30'
+    key_refs:
+    - PMID:39497054
+    - 10.1186/s12864-024-10948-1
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 context for short ORF source ambiguity and reported HLA ligands.
+  agent_access: Download MOESM6 for Table S5. Replace MOESM6 with MOESM5 for Caco-2 and MOESM2 for the caller
+    tables. Keep forward and reverse labels separate in all alternate protein columns. Related RNA and ribosome
+    profiling series belong to GSE269376. Use chong-2020-public-hla-psms for original scan-level evidence.
+  caveats: HLA Table S5 lacks raw scan, tissue and sample identifiers and per-peptide q-values. The stated count
+    of 70 microproteins with unique peptides cannot be recovered directly from the supplied fields. The later
+    methods refer to HB95 and HB145 as sample sources. The original study (PMC7064602) identifies them as sources
+    of antibody supernatants. Avoid cell, tissue or donor attribution from this table. The reanalysis adds no
+    independent donor to PXD013649. Size is for all six supplements. The article states CC BY 4.0 with third-party
+    exceptions. Check rights for individual files.
