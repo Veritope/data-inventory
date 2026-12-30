@@ -177939,6 +177939,64 @@
     "commercial_use": true
   },
   {
+    "id": "sarkizova-hla-c-expressed-isoforms-gse131267",
+    "name": "B721.221 HLA-C control RNA and transcript estimates (GSE131267)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "RNA profiles of human B721.221 cells expressing HLA-C*04:01 or HLA-C*07:01. The processed archive contains eight compressed isoform tables with the same 82,960 ordered UCSC transcript IDs, expected counts, TPM, FPKM and isoform percentages.",
+    "scale": "Eight RNA libraries, four per allele. Eight paired-end runs, 16 FASTQ files and eight expression tables.",
+    "modalities": [
+      "bulk-rna-seq",
+      "isoform-expression",
+      "cell-lines"
+    ],
+    "formats": [
+      "tar",
+      "gz",
+      "tsv",
+      "fastq",
+      "api"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131267",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131267/suppl/GSE131267_RAW.tar",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA543098&result=read_run&fields=run_accession,experiment_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,sample_title,library_strategy,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
+    "accessions": [
+      "GSE131267",
+      "PRJNA543098",
+      "SRP198497"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Sarkizova and colleagues via GEO, SRA and ENA",
+      "key_refs": [
+        "10.1038/s41587-019-0322-9",
+        "PMID:31844290"
+      ],
+      "verified_on": "2026-12-29"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "For G28 in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC, compare transcript availability in the HLA-C reference background when interpreting the absence of a peptide in single-allele ligand lists."
+    },
+    "agent_access": "Read GSE131267_RAW.tar as eight gzipped tab-separated files (9,840,640 compressed archive bytes). Match GSM3768244 through GSM3768251 to the ENA experiment and sample accessions via https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131267&targ=gsm&form=text&view=full. Split file URLs and MD5 values in parallel for each read pair. Keep versioned UCSC transcript identifiers.",
+    "caveats": "This is the RNA companion to sarkizova-2020-monoallelic. It is also cited by ouspenskaia-2022-nuorfdb. Count the eight libraries once across these entries. The two conditions share a parental cell line. They cannot establish ligand presentation or tumor specificity. Dataset redistribution terms unverified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA543098&result=read_run&fields=run_accession,experiment_accession,sample_accession,study_accession,secondary_study_accession,scientific_name,sample_title,library_strategy,library_layout,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
+    "commercial_use": null
+  },
+  {
     "id": "sasaki-2026-crc-radiation-persister-organoid-phenotype",
     "name": "Radiation-persistent colorectal organoid response phenotypes (Sasaki 2026)",
     "category": "functional-assay",
@@ -201522,6 +201580,58 @@
     "commercial_use": true
   },
   {
+    "id": "iedb-sarkizova-single-allele-31844290",
+    "name": "IEDB human single-allele class I ligand measurements from Sarkizova et al. (PMID 31844290)",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "IEDB curation of positive human mass-spectrometry elution assays. The linked query requires human host and source, linear peptide, class I and single-allele evidence. Some records still carry only the generic HLA class I label.",
+    "scale": "249,406 IEDB assay rows. Filtering to explicit two-field HLA-A/B/C, no listed modification and 8 to 14 standard residues retained 178,822 rows across 92 alleles.",
+    "modalities": [
+      "mhc-ligand-elution",
+      "immunopeptidomics",
+      "mass-spectrometry"
+    ],
+    "formats": [
+      "api",
+      "csv",
+      "json"
+    ],
+    "landing_url": "https://doi.org/10.1038/s41587-019-0322-9",
+    "api": "https://query-api.iedb.org/mhc_export?reference__pmid=eq.31844290&epitope__source_organism=eq.Homo+sapiens&host__name=eq.Homo+sapiens+%28human%29&assay__method=eq.mass+spectrometry&assay__response_measured=eq.ligand+presentation&assay__qualitative_measurement=eq.Positive&epitope__object_type=eq.Linear+peptide&mhc_restriction__class=eq.I&mhc_restriction__evidence_code=eq.Single+allele+present&select=assay_id%2Cepitope__name%2Cepitope__modifications%2Cmhc_restriction__name&order=assay_id.asc&limit=10000&offset=0",
+    "license": "CC BY 4.0",
+    "license_url": "https://www.iedb.org/citation_v3.php",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Immune Epitope Database and Sarkizova et al.",
+      "key_refs": [
+        "10.1038/s41587-019-0322-9",
+        "PMID:31844290"
+      ],
+      "verified_on": "2026-12-29"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "For G28 in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC, cross-check model HLA labels against measured ligands and remove exact reference overlaps from motif comparisons."
+    },
+    "agent_access": "GET the mhc_export URL with Accept text/csv. Use Prefer count=exact for the first and final Content-Range. Advance offset by the number returned in each page and require strictly increasing assay_id. The verified snapshot used 25 pages. Preserve allele, modification and assay fields before collapsing sequences.",
+    "caveats": "Derived view of sarkizova-2020-monoallelic, also accessible through iedb. Assay rows can share sequences and source experiments. The single-allele deposit includes 16 older search exports from the 2017 panel. Never count these as independent replication. An empty modification field cannot prove an unmodified analyte. CC BY 4.0 covers the IEDB data. Attribute IEDB and the original investigators. Do not extend this license to publisher supplements or other archives.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://query-api.iedb.org/mhc_export?reference__pmid=eq.31844290&epitope__source_organism=eq.Homo+sapiens&host__name=eq.Homo+sapiens+%28human%29&assay__method=eq.mass+spectrometry&assay__response_measured=eq.ligand+presentation&assay__qualitative_measurement=eq.Positive&epitope__object_type=eq.Linear+peptide&mhc_restriction__class=eq.I&mhc_restriction__evidence_code=eq.Single+allele+present&select=assay_id%2Cepitope__name%2Cepitope__modifications%2Cmhc_restriction__name&order=assay_id.asc&limit=10000&offset=0",
+    "commercial_use": true
+  },
+  {
     "id": "immunoverse-human-normal-references",
     "name": "ImmunoVerse human normal HLA and translated ORF reference tables (Li et al., NYU)",
     "category": "presentation",
@@ -204789,8 +204899,10 @@
     "provenance": {
       "maintainer": "Broad Institute (Keskin/Carr/Wu); MassIVE + GEO",
       "key_refs": [
-        "10.1038/s41587-019-0322-9"
-      ]
+        "10.1038/s41587-019-0322-9",
+        "PMID:31844290"
+      ],
+      "verified_on": "2026-12-29"
     },
     "last_updated": "2020",
     "relevance": {
@@ -204800,9 +204912,13 @@
       ],
       "why": "Per-allele mono-allelic ligand data is the cleanest substrate for training HLA-I presentation/binding models (powering HLAthena) — high-value for a presentation program.\n"
     },
-    "agent_access": "MassIVE MSV000084172 (PSM tables for all 95 alleles + raw spectra for 79) and a companion MSV000084442; GEO GSE131267. HLAthena predictions via hlathena.tools. Bulk-downloadable, CC0.\n",
-    "caveats": "license: unknown (MassIVE/ProteomeXchange open). Companion mono-allelic sets in MSV000080527 (see abelin-2017). Cell-line mono-allelic motifs may not fully capture tissue co-regulation.\n",
+    "agent_access": "Browse https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=77080ee96db0484d9cf6abf5856b5b66 for the single-allele deposit. It lists 95 allele-labeled PSM exports (79 new and 16 under Immunity_2017), five blank exports and a Jurkat QC export. https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000084442 contains patient samples. For versioned assay rows use iedb-sarkizova-single-allele-31844290. For the eight companion HLA-C expression tables use sarkizova-hla-c-expressed-isoforms-gse131267.",
+    "caveats": "Both MassIVE pages display CC0 1.0. The linked RNA and IEDB data have separate terms. The 16 older allele exports overlap abelin-2017-monoallelic. Two optional summary.tsv entries in the mono-allelic manifest list zero bytes. Use the search exports. The patient page shows PXD015761, which ProteomeCentral reported as reserved at verification. Use MSV000084442 for discovery.",
     "cross_listed": true,
+    "accessions": [
+      "MSV000084172",
+      "MSV000084442"
+    ],
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
