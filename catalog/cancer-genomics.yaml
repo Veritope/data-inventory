@@ -103822,3 +103822,118 @@
     The article displays 59.3% for 95 of 160, an exact 59.375%. Use counts and retain the original percentage
     separately. The same passage lists 105 men and 56 women, totaling 161 for 160 patients. No count has been
     corrected here.
+
+- id: kinzler-2022-frankfurt-cca-histology-coverage
+  name: Frankfurt cholangiocarcinoma array coverage and staining denominators (Kinzler et al., 2022)
+  category: cancer-genomics
+  species:
+  - human
+  description: Human surgical cholangiocarcinoma series at Frankfurt University Hospital from August 2005 through
+    December 2021. Group counts distinguish the broad cohort, the tissue array group and a staining classification.
+  scale: 260 patients analyzed, 180 eligible for the tissue array. The reported two staining categories contain
+    111 and 57 observations, totaling 168.
+  modalities:
+  - immunohistochemistry
+  - histopathology
+  - protein-expression
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36230626&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC9563928.1/PMC9563928.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC9563928
+  provenance:
+    maintainer: Kinzler et al., Cancers / PubMed Central
+    key_refs:
+    - PMID:36230626
+    - DOI:10.3390/cancers14194703
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can distinguish shared tissue series from separate measurement denominators and avoid double counting
+      related cohorts.
+  agent_access: No login is required. Verify version 1 and the XML checksum at https://pmc-oa-opendata.s3.amazonaws.com/PMC9563928.1/PMC9563928.1.json.
+    Use sections 2.1 and 3.1. Check the three denominators separately. The article describes surgical patients
+    despite the lack of a Humans descriptor in the PubMed response.
+  caveats: The counts of 180 and 168 serve different analyses. Do not assign the remaining 12 to either staining
+    category. The tissue series is cited as a source in PMIDs 37686598 and 39731204. The latter leads to a
+    selected whole-section comparison in PMID 43173419. No independent replication is implied.
+- id: bankov-2023-frankfurt-cca-array-classification
+  name: Frankfurt cholangiocarcinoma tissue array classification totals (Bankov et al., 2023)
+  category: cancer-genomics
+  species:
+  - human
+  description: Human surgical tissue array series with published counts for the study classification of staining.
+    The study identifies a previously established patient population and a separate classification reference.
+  scale: 172 patients suitable for analysis. The reported staining-based categories contain 40 and 132 patients.
+  modalities:
+  - immunohistochemistry
+  - histopathology
+  - protein-expression
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37686598&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC10486413.1/PMC10486413.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC10486413
+  provenance:
+    maintainer: Bankov et al., Cancers / PubMed Central
+    key_refs:
+    - PMID:37686598
+    - DOI:10.3390/cancers15174322
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can distinguish shared tissue series from separate measurement denominators and avoid double counting
+      related cohorts.
+  agent_access: No login is required. Verify version 1 and the XML checksum at https://pmc-oa-opendata.s3.amazonaws.com/PMC10486413.1/PMC10486413.1.json.
+    Check sections 2.1 and 3.1 and citations 27 and 28. The article describes surgical patients and identifies
+    the Frankfurt source despite the lack of a Humans descriptor in the PubMed response.
+  caveats: The article identifies the earlier tissue population in PMID 36230626 and cites a subtype reference
+    in PMID 36137398. PMID 39731204 cites this study in turn. These articles use different classification rules.
+    The exact overlap is unknown. Do not pool them as independent evidence.
+- id: kinzler-2022-frankfurt-icca-subtype-index
+  name: Indexed Frankfurt intrahepatic cholangiocarcinoma subtype denominators (Kinzler et al., 2022)
+  category: cancer-genomics
+  species:
+  - human
+  description: Published aggregate histologic subtype counts from a human surgical series at University Hospital
+    Frankfurt, December 2005 through December 2021. This record is limited to accessible abstract metadata.
+  scale: 116 patients with intrahepatic cholangiocarcinoma, including 85 classified as small-duct and 31 as
+    large-duct.
+  modalities:
+  - histopathology
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36137398&retmode=xml&rettype=abstract
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+%28EXT_ID%3A36137398%29&format=json&resultType=core&pageSize=1
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Kinzler et al., Pathology, Research and Practice, indexed by PubMed and Europe PMC
+    key_refs:
+    - PMID:36137398
+    - DOI:10.1016/j.prp.2022.154126
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can identify the earlier subtype reference cited in several array reports without transferring
+      the larger subtype denominators to a selected subset.
+  agent_access: No login is needed for the indexed summary. Match PMID 36137398, the hospital and both subtype
+    counts between PubMed XML and Europe PMC JSON. The abstract names surgical patients. The checked PubMed
+    response lacks a Humans descriptor.
+  caveats: This classification reference is cited in PMIDs 37686598, 39731204 and 43173419. Shared dates and
+    institution do not establish identical observation sets. No transfer of subgroup denominators or survival
+    analysis is implied. No permission for full-text access or redistribution of article material is inferred.
