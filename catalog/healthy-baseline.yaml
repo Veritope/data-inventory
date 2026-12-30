@@ -9511,3 +9511,96 @@
     links and metadata were checked without downloading the raw reads. The 316,449-run srav3h snapshot contains
     none of these runs. Missing records cannot establish absence of expression. Culture expression alone cannot
     establish peptide presentation in native crypts. Donor overlap with other organoid studies is unknown.
+
+- id: e-mtab-5015-intestinal-epithelium-and-organoids
+  name: Purified intestinal epithelial cells and organoids in human development (E-MTAB-5015)
+  category: healthy-baseline
+  species:
+  - human
+  description: Paired-end RNA sequencing profiles purified cells and organoids from the juvenile terminal ileum
+    and sigmoid colon and from fetal proximal and distal gut. The study links source and culture state to intestinal
+    region.
+  scale: 50 experiments, 27 individual labels and 100 FASTQ files. The sample sheet assigns 30 experiments to
+    purified cells and 20 to organoids. There are 32 juvenile and 18 fetal experiments.
+  size_bytes: 87643025046
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - fastq.gz
+  - json
+  landing_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-5015
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP016816&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - E-MTAB-5015
+  - ERP016816
+  - PRJEB15114
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ArrayExpress in BioStudies and ENA
+    key_refs:
+    - 10.1136/gutjnl-2017-314817
+    - PMID:29141958
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 and EP-003 can challenge a suggested colon-specific RNA signal against intestinal regions and developmental
+      states. The culture contrast helps identify signals that differ from primary epithelium.
+  agent_access: The BioStudies record links the sample sheet. Join Comment[ENA_RUN] and Comment[ENA_EXPERIMENT]
+    to the ENA report. Match the BioSample to Comment[BioSD_SAMPLE]. The recount3 sample key uses Comment[ENA_SAMPLE]
+    instead. The 100 rows in the SDRF represent mate files. Check both FASTQ_URI values per paired run. Filter
+    by biosource type, developmental stage and sampling site.
+  caveats: Keep the four site groups and two cell sources separate. Only 49 of the 50 RNA runs appear in the
+    checked recount3 SRA metadata. One purified juvenile sigmoid sample is absent. Do not infer adult coverage
+    or donor independence from culture or lane counts. ENA reports the FASTQ size. Metadata and file links were
+    verified. No explicit dataset redistribution license was verified.
+  download_url: https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/015/E-MTAB-5015/Files/E-MTAB-5015.sdrf.txt
+- id: e-mtab-6516-intestinal-organoids-biopsy-storage
+  name: Intestinal organoids derived from fresh or frozen human biopsies (E-MTAB-6516)
+  category: healthy-baseline
+  species:
+  - human
+  description: Single-end RNA sequencing measures organoids derived from biopsies of colon, ileum and duodenum.
+    The study compares fresh and frozen source material. The sample sheet labels the preparations normal.
+  scale: 129 FASTQ files and runs across 26 experiments and nine individual labels. Colon contributes 75 runs
+    from 15 experiments, duodenum 35 from seven and ileum 19 from four.
+  size_bytes: 19918937465
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - fastq.gz
+  - json
+  landing_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-6516
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP106996&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - E-MTAB-6516
+  - ERP106996
+  - PRJEB25108
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ArrayExpress in BioStudies and ENA
+    key_refs:
+    - 10.1016/j.jcmgh.2018.04.008
+    - PMID:30105282
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 and EP-003 can check a candidate transcript in additional non-tumor intestinal models while guarding
+      against technical replication.
+  agent_access: The BioStudies record links the sample sheet. Join Comment[ENA_RUN] and Comment[ENA_EXPERIMENT]
+    to the ENA report. Match the BioSample to Comment[BioSD_SAMPLE]. The recount3 sample key uses Comment[ENA_SAMPLE]
+    instead. All 129 RNA runs match the recount3 SRA metadata. Aggregate by experiment before modeling storage
+    state. Keep the individual labels as the blocking variable.
+  caveats: Twenty-five experiments have five runs each and one has four. The colon subset has 11 fresh-source
+    and four frozen-source experiments. These cultures cannot establish expression in native crypts. ENA reports
+    the FASTQ size. Metadata and file links were verified. No explicit dataset redistribution license was verified.
+  download_url: https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/516/E-MTAB-6516/Files/E-MTAB-6516.sdrf.txt

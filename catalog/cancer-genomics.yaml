@@ -97469,3 +97469,100 @@
     reported. Table 2 gives HR 0.95 with 95% CI 0.99–1.10 for mostly urban Asian or Pacific Islander patients
     at 60 days. Unresolved. No MSS denominator. CC BY 4.0 article tables only. Supplementary PDF and SEER microdata
     excluded.
+
+- id: gse77737-crc-enhancers-and-cell-line-rna
+  name: Human colorectal cancer enhancer profiles, normal crypt chromatin and cell-line RNA (GSE77737)
+  category: cancer-genomics
+  species:
+  - human
+  description: The study compares colorectal cancer cell lines, primary tumors and normal colon crypts. It combines
+    chromatin immunoprecipitation and DNase hypersensitivity data with cell-line RNA sequencing.
+  scale: 139 GEO samples and experiments, 145 ENA runs and 181 FASTQ files. There are 103 ChIP-seq runs, six
+    DNase runs and 36 paired-end RNA runs from 30 RNA experiments.
+  size_bytes: 307506785986
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  - chip-seq
+  - dnase-seq
+  formats:
+  - tsv
+  - fastq.gz
+  - soft
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77737&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP069828&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE77737
+  - SRP069828
+  - PRJNA311329
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/ncomms14400
+    - PMID:28169291
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 and EP-003 can use the chromatin data as regulatory context for unusual CRC transcription. Only
+      the RNA arm measures transcript evidence.
+  agent_access: Match GEO BioSample and SRA experiment identifiers to sample_accession and experiment_accession
+    in the ENA report. Combine the three series matrices for GPL9052, GPL15456 and GPL16791. The matrix directory
+    is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE77nnn/GSE77737/matrix/. Split fastq_ftp, fastq_bytes and fastq_md5
+    together. Six RNA experiments have two runs each.
+  caveats: All 16 normal crypt samples in GEO are chromatin assays, comprising 13 ChIP-seq and three DNase experiments.
+    The 36 RNA runs in recount3 are from CRC cell lines. They cannot establish normal crypt RNA status or primary
+    MSS status. ENA reports the FASTQ size. Metadata and file links were verified. No explicit dataset redistribution
+    license was verified.
+- id: gse99133-colorectal-organoid-star-sorts
+  name: ASCL2 reporter fractions in colorectal organoids (GSE99133)
+  category: cancer-genomics
+  species:
+  - human
+  description: Human colorectal organoids were sorted for high and low reporter signal. GEO records nine STAR-positive
+    and nine STAR-negative libraries across seven organoid line descriptions. The series includes wild-type and
+    mutant contexts.
+  scale: 18 paired RNA-seq runs, 18 experiments and 36 FASTQ files. The processed matrix has 17,078 rows, 18
+    expression columns and four annotation fields.
+  size_bytes: 8258831784
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - fastq.gz
+  - soft
+  - txt.gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99133&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP107747&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE99133
+  - SRP107747
+  - PRJNA387402
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1016/j.celrep.2018.01.033
+    - PMID:29425513
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: A model for exploring driver and cell-state dependence of CRC RNA signals in G28 and EP-003. Sorted
+      organoids cannot establish safety in intact intestine.
+  agent_access: Match GEO BioSample and SRA experiment identifiers to sample_accession and experiment_accession
+    in the ENA report. Read https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99133/matrix/GSE99133_series_matrix.txt.gz
+    for sort, line, mutation labels and xenotransplantation status. The 18 experiments match the recount3 SRA
+    metadata. The deposited expression table is tab-separated and gzipped.
+  caveats: Four libraries carry wild-type medium labels. Fourteen have APC-containing labels and two are marked
+    xenotransplanted. Sort pairs and organoid lines are dependent. The noise-stabilized export has only 14,335
+    distinct gene symbols. Its name indicates no normalization. Check individual identifiers before using counts.
+    ENA reports the FASTQ size. Metadata and file links were verified. No explicit dataset redistribution license
+    was verified.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99133/suppl/GSE99133_readCounts_noiseStablized_notNormalized.txt.gz
