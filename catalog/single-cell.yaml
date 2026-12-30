@@ -14914,3 +14914,36 @@
   caveats: A normal field in historical metadata occurs in a disease study. Check cell identity and donor grouping.
     Run totals can include repeated specimens. These metadata cannot establish normal tissue safety, HLA presentation
     or clinical subtype.
+- id: human-srp215251-transcript-context
+  name: Single-cell expression and DNMT3A/B loss in human embryonic stem cells (GSE134483)
+  category: single-cell
+  species:
+  - human
+  description: Public RNA sequencing records from a human embryonic stem cell study of methyltransferase loss
+    and cell-to-cell expression variability.
+  scale: 1,188 human-labelled ENA run records
+  modalities:
+  - scrna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/SRP215251
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP215251&result=read_run&fields=study_accession,secondary_study_accession,tax_id,scientific_name,library_strategy,library_source,library_layout,read_count,base_count&format=tsv&limit=0
+  access: open
+  license: unknown
+  accessions:
+  - GSE134483
+  - SRP215251
+  - PRJNA555321
+  provenance:
+    maintainer: European Nucleotide Archive via INSDC and NCBI GEO
+    key_refs:
+    - https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP215251&result=study&fields=all&format=tsv&limit=0
+  relevance:
+    programs:
+    - presentation
+    why: Check the source and context of transcripts before interpreting evidence for alternative antigen expression.
+  agent_access: Read the ENA metadata for PRJNA555321 and SRP215251. Filter tax_id to 9606 and review sample labels,
+    library strategy and usage rights before analysis.
+  caveats: Check cell, library and culture labels before analysis. Run counts cannot establish the numbers of
+    independent cells, clones or donors. The catalogue covers public metadata. RNA measurements alone cannot establish
+    HLA presentation or normal tissue safety.
