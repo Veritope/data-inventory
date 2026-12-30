@@ -986,10 +986,9 @@
   species:
   - human
   description: 'Integrated Ribo-seq (translation initiation + elongation), RNA-seq and MHC-I immunopeptidome
-    MS for three human diffuse large B-cell lymphoma lines (HBL-1, DoHH2, SU-DHL-4), used to catalogue
-    2,503 new non-canonical proteins (1,842 cryptic proteins + 661 novel isoforms) and assess how few
-    reach the immunopeptidome. Primary data + the custom proteogenomic databases are deposited (PRIDE
-    + SRA).
+    MS for three human diffuse large B-cell lymphoma lines (HBL-1, DoHH2, SU-DHL-4), used to catalogue 2,503
+    new non-canonical proteins (1,842 cryptic proteins + 661 novel isoforms) and assess how few reach the immunopeptidome.
+    Primary data + the custom proteogenomic databases are deposited (PRIDE + SRA).
 
     '
   scale: 3 DLBCL lines; 2,503 non-canonical proteins catalogued
@@ -1003,32 +1002,34 @@
   - fastq
   landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8040094
   download_url: https://www.ebi.ac.uk/pride/archive/projects/PXD020620
-  license: CC BY-NC-ND 4.0
+  license: Mixed by source (PRIDE CC0-1.0, article CC BY-NC-ND 4.0, sequencing terms unverified)
   license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
   access: open
   accessions:
   - 'PRIDE: PXD020620'
   - 'SRA/BioProject: PRJNA647736'
+  - SRP273033
   provenance:
     maintainer: IRIC, Universite de Montreal (Perreault lab) with Yewdell (NIAID)
     key_refs:
     - 10.1016/j.celrep.2021.108815
+    - PMID:33691108
   last_updated: 2021-03
   relevance:
     programs:
     - presentation
     - design
-    why: 'Quantifies the gap between non-canonical translation and actual HLA presentation — directly
-      relevant to prioritising which cryptic ORFs are worth proving as antigens. Code: lemieux-lab/Ribo-db.
+    why: 'Quantifies the gap between non-canonical translation and actual HLA presentation — directly relevant
+      to prioritising which cryptic ORFs are worth proving as antigens. Code: lemieux-lab/Ribo-db.
 
       '
-  agent_access: 'PRIDE + SRA bulk download, no auth; analysis code on GitHub (lemieux-lab/Ribo-db).
-
-    '
-  caveats: 'Article is CC BY-NC-ND (no derivatives / non-commercial) — note for any derived redistribution.
-    Human lymphoma cell lines only.
-
-    '
+  agent_access: The paper links PRIDE PXD020620 and BioProject PRJNA647736. ENA SRP273033 lists 12 paired RNA-Seq
+    runs and 12 single-end runs labeled OTHER. The experiment descriptions and library names identify all 12
+    OTHER runs as ribosome profiling. HBL-1, DoHH2 and SU-DHL-4 have four runs each in each assay. Analysis code
+    is in lemieux-lab/Ribo-db. Check PRIDE independently at https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD020620.
+  caveats: Three human lymphoma cell lines. PRIDE lists CC0 for the MS deposit and no article reference. The
+    article itself identifies the deposit and has CC BY-NC-ND 4.0 terms. The article license URL applies to that
+    version of record only. Check sequencing, code and third-party materials separately.
 - id: shah-2023-te-antigens
   name: Pan-cancer transposable-element-derived tumor antigens (Shah et al. 2023, TEProf2)
   category: neoantigen
