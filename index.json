@@ -213092,25 +213092,26 @@
   },
   {
     "id": "kraemer-2023-nsclc-hla",
-    "name": "Primary Human NSCLC Tumor HLA-I & HLA-II Immunopeptidome Landscape (PXD034772)",
+    "name": "Human lung tumors and adjacent tissue, HLA class I and II immunopeptidomes (PXD034772)",
     "category": "presentation",
     "species": [
       "human"
     ],
-    "description": "Large primary human non-small cell lung cancer (NSCLC) tumor HLA class I and class II Q Exactive HF FTMS/HCD immunopeptidomics compendium profiling T-cell-inflamed vs non-inflamed lung tumors across 354 Thermo .raw acquisitions spanning both DDA and DIA modes (HLAIp and HLAIIp).\n",
-    "scale": "Primary human NSCLC tumors (354 Thermo .raw files spanning DDA/DIA and HLA-I/II)",
+    "description": "Multiregion lung cancer study of eight people with tumor and adjacent lung samples. PRIDE holds the original mass spectra plus canonical, nuORF and personalized search files. The article links immune infiltration to peptide presentation.",
+    "scale": "354 raw acquisitions, one search ZIP and one community SDRF. Class I has 78 DDA and 93 DIA runs. Class II has 79 DDA and 104 DIA runs. Of the 197 DIA files, the SDRF labels 12 class I and 16 class II files as normal.",
     "modalities": [
       "mhc-ligand-elution",
       "immunopeptidomics"
     ],
     "formats": [
       "raw-ms",
-      "tsv"
+      "tsv",
+      "zip"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD034772",
-    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/03/PXD034772/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/03/PXD034772/SEARCH.zip",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD034772",
     "access": "open",
     "accessions": [
       "PRIDE: PXD034772"
@@ -213120,7 +213121,8 @@
       "key_refs": [
         "10.1038/s43018-023-00548-5",
         "PMID:37127787"
-      ]
+      ],
+      "verified_on": "2026-12-30"
     },
     "last_updated": "2023-03",
     "relevance": {
@@ -213128,10 +213130,12 @@
         "presentation",
         "design"
       ],
-      "why": "High-resolution primary human lung tumor Q Exactive HF FTMS/HCD HLA-I cohort for disjoint donor custom-FASTA dark-genome open search and thoracic-oncology cross-indication replication alongside EP-001-HUMAN-SCLC.\n"
+      "why": "Check whether peptides in lung tumors also appear in adjacent regions. Compare sequence assignments across search databases using the same technical files. This is a separate lung cohort from the small cell lung cancer program."
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/03/PXD034772/ with no auth; filter filenames and PXD034772_community_annotated.sdrf.tsv to isolate DDA -HLAIp_ runs vs DIA_ runs vs -HLAIIp_ runs before searching.\n",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown). NSCLC primary tumors (not SCLC). Mixes DDA and DIA acquisitions as well as HLA-I (HLAIp) and HLA-II (HLAIIp) enrichments — strictly separate by filename and SDRF before open search. Human only.\n",
+    "agent_access": "Read Raw_files_list_DIA_DDA.xlsx in SEARCH.zip for all 354 stems and acquisition modes. Append .raw to each stem. Enumerate the PRIDE project files endpoint in pages of 100. Join PXD034772_community_annotated.sdrf.tsv by exact file name for DIA tissue labels. For 15 class I columns in Table S2a of PMC10212769, restore DIA_ after the date and underscore to match the file list.",
+    "caveats": "The SDRF covers only the 197 DIA runs. Use the author file list for all 157 DDA runs. The article and SDRF specify Q Exactive HF-X while project metadata lists Q Exactive HF. One measurement label combines two adjacent regions. Adjacent tissue is from people with lung cancer. Technical repeats, multiple regions and overlapping searches do not provide additional independent donors.",
+    "size_bytes": 831282570127,
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD034772",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -213140,8 +213144,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/03/PXD034772/",
-    "commercial_use": null
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD034772",
+    "commercial_use": true
   },
   {
     "id": "laumont-2016-human-cryptic-maps",
