@@ -108837,9 +108837,13 @@
   agent_access: Match the two rows per run in the ArrayExpress SDRF to ENA by Comment[ENA_RUN] and Comment[ENA_EXPERIMENT].
     Check both standardized FASTQ paths, byte lengths and MD5 values. Sample 1 is COR-L303 and Sample 2 is NCI-H69.
     Use the cell line field and the run accessions. The BioSD_SAMPLE column corresponds to ENA sample_accession.
+    In recount3 human SRA project ERP112217, COR-L303 is ERR2920409 (rail_id 282662) and NCI-H69 is ERR2920410
+    (rail_id 282690).
   caveats: There is one run per line. Reuse of NCI-H69 across studies does not create an independent patient.
     There is no matched normal arm, HLA result or accompanying peptide-level measurement in this record. FASTQ
-    byte totals refer to the ENA file report. Public access does not resolve commercial reuse rights.
+    byte totals refer to the ENA file report. Public access does not resolve commercial reuse rights. The NCI-H69
+    SDRF gives SPOT_LENGTH and READ_INDEX_1_BASE_COORD as 150 and 76 on the first mate row and 152 and 77 on
+    the second. Verify read lengths in the reads before applying a fixed-length assumption.
 - id: colon-polyp-methylation-e-mtab-6952
   name: Paired colon methylation in serrated polyps and adenomas (E-MTAB-6952)
   category: cancer-genomics

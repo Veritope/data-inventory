@@ -9058,11 +9058,12 @@
   species:
   - human
   description: Bichmann and colleagues benchmarked HLA-I search workflows in peripheral blood mononuclear cells
-    and JY extracts. The study describes 66 isotope-labeled peptide standards at four concentrations in JY. Search
-    reports allow comparison of identification methods on shared material.
-  scale: 121 PRIDE records totaling 21,318,376,356 bytes. The 38 RAW acquisitions comprise 26 files under nine
+    and JY extracts. The study describes 66 isotope-labeled peptide standards at four concentrations in JY.
+    Search reports allow comparison of identification methods on shared material.
+  scale: 121 PRIDE records totaling 21,318,376,356 bytes. The 38 RAW filenames comprise 26 files under nine
     PBMC labels and 12 JY files. Also listed are 66 mzTab and 13 CSV search reports, three synthetic mzML files
-    and a community SDRF.
+    and a community SDRF. There are 36 distinct RAW byte streams by file length and comparison of the two equal-length
+    pairs.
   size_bytes: 21318376356
   modalities:
   - immunopeptidomics
@@ -9093,8 +9094,13 @@
       one spectrum do not increase the biological sample count.
   agent_access: The PRIDE API and directory agree on 121 objects. The directory also has README.txt, whose 120
     mappings match after 12 hash signs and 13 plus signs are removed from filenames. Use the current filenames.
-    The SDRF describes only the three synthetic mzML files.
+    The SDRF describes only the three synthetic mzML files. In PBMC008 the complete files PBMC008_msms21.raw
+    and PBMC008_msms25.raw both yield SHA-256 628a2724c2f3c6f04d56296a6cf6c186350c67a036877f686bc07abb2765e286.
+    PBMC008_msms22.raw and PBMC008_msms24.raw both yield 049be24879d84314a1b826cd05f125865207602f4a32d8b2d96587e4ce2ad4e7.
+    These digests were computed from downloaded bytes.
   caveats: PRIDE mentions ten volunteers. The RAW names identify only PBMC001 through PBMC009. For PBMC004 the
     MS-GF report maps to file indices 6 and 7 while five other reports also map to 8. Resolve coverage before
     comparing engines. The melanoma reanalysis links PXD004894 and EGAS00001002050 and cannot serve as independent
-    melanoma replication. CC0 applies to the PRIDE deposit.
+    melanoma replication. CC0 applies to the PRIDE deposit. Collapse duplicate RAW content before counting spectra
+    or replicates. The five PBMC008 names supply only three distinct byte streams. Confirm report-to-file mappings
+    by native scan and time before assigning fractions.
