@@ -102879,3 +102879,84 @@
     III reports overlap. The later Swedish 2016–2020 cohort PMID 42868087 also uses the national registry.
     Individual data require a request. Attribute the CC BY 4.0 article and check third-party terms separately.
   license_url: https://creativecommons.org/licenses/by/4.0/
+
+- id: le-page-2006-prostate-array-core-eligibility
+  name: Prostate tissue array eligibility and core counts (Le Page et al., 2006)
+  category: cancer-genomics
+  species:
+  - human
+  description: A human prostate tissue array report gives initial specimen count, nominal observations by tissue,
+    excluded cores, final core count and represented patients. It distinguishes cancerous tissue from adjacent
+    non-neoplastic tissue.
+  scale: 64 starting specimens. The two arrays together describe six cores per patient. The report excludes
+    11 cores and lists 373 retained cores representing 63 patients. Each represented patient had at least two
+    cores.
+  modalities:
+  - immunohistochemistry
+  - histopathology
+  - protein-expression
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16721361&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC2361354.1/PMC2361354.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC2361354
+  provenance:
+    maintainer: Le Page et al., British journal of cancer / PubMed Central
+    key_refs:
+    - PMID:16721361
+    - DOI:10.1038/sj.bjc.6603184
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can test the distinction between tissue cores, evaluable cases and paired tissue denominators.
+  agent_access: No login is required. Verify version 1 and the XML checksum at https://pmc-oa-opendata.s3.amazonaws.com/PMC2361354.1/PMC2361354.1.json.
+    Read Patient cohort and Tissue arrays, immunohistochemistry and scoring for aggregate counts only. Compare
+    64 initial specimens with the final 373 cores and 63 represented patients. No case table or image is required.
+  caveats: The article does not assign each excluded core to a tissue group in these counts. Do not infer that
+    every represented person supplies both tissues. Gannon et al. PMID 19025630 cite this earlier array description
+    in reference 15. Overlap is possible and not quantified.
+- id: diallo-2007-prostate-array-denominator-index
+  name: Indexed prostate tissue microarray populations (Diallo et al., 2007)
+  category: cancer-genomics
+  species:
+  - human
+  description: The public abstract identifies a human prostate tissue microarray series with normal, precursor
+    lesion and two cancer tissue labels. It gives a combined patient total and an expression percentage for
+    a cancer subgroup.
+  scale: 135 patients overall. The abstract reports increased staining in 68% of the hormone-sensitive cancer
+    subgroup. That percentage uses a subgroup denominator.
+  modalities:
+  - immunohistochemistry
+  - protein-expression
+  - histopathology
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18056181&retmode=xml&rettype=abstract
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+%28EXT_ID%3A18056181%29&format=json&resultType=core&pageSize=1
+  license: unknown
+  access: open
+  provenance:
+    maintainer: 'Diallo et al., Clinical cancer research : an official journal of the American Association
+      for Cancer Research, indexed by PubMed and Europe PMC'
+    key_refs:
+    - PMID:18056181
+    - DOI:10.1158/1078-0432.ccr-07-1224
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can distinguish a full array series from its subgroup denominators and check earlier citations
+      for possible data reuse.
+  agent_access: No login is needed for the abstract. Verify the PMID and compare the PubMed XML and Europe
+    PMC JSON summaries for the overall count and named tissue groups. Only published counting facts are in
+    scope. Check rights independently for any article material.
+  caveats: The underlying article license was not confirmed. This index entry does not include article tables,
+    images or individual records. Gannon et al. PMID 19025630 cite this report in reference 16. The citation
+    alone does not establish identical or independent samples.
