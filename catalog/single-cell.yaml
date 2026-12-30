@@ -2762,12 +2762,15 @@
       maps PLCG2+ metastasis-initiating and myeloid-suppressive compartments.
 
       '
-  agent_access: 'All 11 curated AnnData (.h5ad) objects and collection metadata are openly downloadable
-    without authentication via the CZ CELLxGENE Discover Curation REST API (collection
-    62e8f058-9c37-48bc-9200-e767f318a8ec) or cellxgene-census Python API. Raw FASTQs live under HTAN
-    dbGaP controlled access.
-
-    '
+  agent_access: Use the public CELLxGENE Curation API for the 11 H5AD objects in collection version 8ce8079e-322a-4cef-a8a3-61c84c98a71a.
+    Raw FASTQs require HTAN dbGaP approval. The SCLC immune subset 76347874 labels all 16,475 cells is_primary_data=false.
+    Its 23 biospecimen IDs span 21 contributor-site groups and 19 contributors, seven lung only, ten non-lung
+    only and two mixed. PMID 34653364 reports 21 clinical samples and 16,475 pooled SCLC immune cells. The Methods
+    separately describe a 16,098-cell CD45+ subset. The relationship between those two cell counts is unresolved.
+    The contributor-site groups and clinical samples lack a verified one-to-one mapping. Of 16,475 cell keys,
+    16,474 match Combined samples 576f193c. Tissue labels differ for 375 matches across two biospecimen IDs
+    without changing the three contributor groups. Avoid counting the same cells twice. The obs total_counts
+    field exceeds the distributed raw count row sum for 16,467 cells. State which denominator is used for normalization.
   caveats: 'Processed counts and cell-type annotations are CC BY 4.0 on CELLxGENE; raw FASTQs require
     HTAN dbGaP approval. SCLC biopsies are predominantly extensive-stage/metastatic; check treatment
     status metadata per donor before pooling naive vs treated tumors.
@@ -3730,8 +3733,11 @@
   agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
     and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
     for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
-  caveats: Immune enrichment precludes estimates of malignant-cell prevalence. Match biospecimen and donor
-    before treating tissues or subsets as independent.
+  caveats: Immune enrichment precludes estimates of malignant-cell prevalence. Match biospecimen and donor before
+    treating tissues or subsets as independent. The immune file has 3,640 cells from 12 contributors on 41 plates,
+    each with one contributor label. The separate γδ T-cell file has 450 cells from two contributors. Disease
+    labels mark 153 thoracic node cells as SCLC and 297 cells as normal (195 blood and 102 node). Keep the two
+    files and disease labels separate.
 - id: cellxgene-crc-liver-perfusion
   name: Colorectal liver metastasis and adjacent tissue during ex vivo perfusion (Trebo et al., 2025, CELLxGENE)
   category: single-cell
@@ -3772,8 +3778,10 @@
   agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
     and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
     for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
-  caveats: Check the authors’ filters before reproducing the paper. Adjacent liver is a disease-context
-    control. Verify microsatellite status separately.
+  caveats: The release contains 75,104 observations from six donors. All six contribute both metastasis and
+    adjacent liver before and after ex vivo perfusion. PMID 41121208 reports 75,075 high-quality cells, six
+    pMMR/MSS primaries and five primaries resected after neoadjuvant therapy. The 29-cell difference is unresolved.
+    Check the authors’ filters and keep the time points separate. Adjacent liver is a disease-context control.
 - id: cellxgene-crc-cms-visium
   name: Replicate spatial sections of colorectal molecular subtypes (Valdeolivas et al., 2024, CELLxGENE)
   category: single-cell
@@ -4934,7 +4942,10 @@
     and raw image objects and verify MD5 values. Retain batch, ImageNumber and ObjectNumber within the coordinate
     table.
   caveats: Image numbers repeat across batches. Both control tissue identifiers also occur in Cancer. Labels
-    are nested within tissue. Confirm MSI from independent annotations before any MSS subgroup use.
+    are nested within tissue. The CSV has 882,369 Cancer cells in 163 image keys and 20,756 Control cells in
+    seven. PMID 40189697 reports 162 cancer regions, so keep image and region counts distinct. For clinical
+    labels see pmc-11973205-crc-imc-clinical. Ten of 52 tumors lack an MSI_any result. Confirm status from the
+    clinical annotations before selecting an MSS subgroup.
 - id: pmc-11336901-sclc-spatial-regions
   name: SCLC spatial region and subtype heterogeneity tables (Zhang et al., 2024)
   category: single-cell
@@ -5003,8 +5014,10 @@
     - presentation
     - design
     why: EP-003 early disease follow-up. Of 33 cases with negative MSI_any, 31 have a known recurrence label.
-  agent_access: Direct link to 41698_2025_853_MOESM2_ESM.xlsx. Read as data with external links and active
-    content disabled.
+  agent_access: Direct link to 41698_2025_853_MOESM2_ESM.xlsx. Read as data with external links and active content
+    disabled. Use row 2 as the header in Supplementray_Table2 (spelled this way in the workbook). Join Patient
+    ID to alt_identifier for Cancer in zenodo-13901180-stage-iii-crc-imc. All 520 cell fractions agree for 52
+    tumors. MSI_any is false in 33, true in nine and missing in ten.
   caveats: Exclude Control rows for the fraction check. Keep MSI_WES, IHC and PCR distinct. A missing flag
     is unresolved. This is the clinical companion of zenodo-13901180-stage-iii-crc-imc. The article is CC
     BY 4.0. Verify supplement and third-party rights separately.
@@ -8046,7 +8059,10 @@
     under the study terms.
   caveats: The three assays come from different cohorts. The spatial H5AD contains the RCTD intersection only.
     Confirm subtype support and the reference filtering version before treating weights as purity. Patients
-    are the units of inference. No evidence of longitudinal progression pairs.
+    are the units of inference. No evidence of longitudinal progression pairs. FDZS1_ROI_cell_composition.tsv.gz
+    matches all 311 tissue regions in Supplementary_Tables_public.xlsx. Core and margin cover 35 people each,
+    peritumoral liver 34. Table 1 has no individual MSI field. PMID 43156891 reports no preoperative treatment
+    as an inclusion criterion and zero MSI alterations at cohort level.
   license_url: https://creativecommons.org/licenses/by/4.0/
 - id: figshare-eapen-crlm-sequential-imaging
   name: Sequential spatial RNA and imaging mass cytometry workflow in fixed CRC liver metastasis
@@ -14544,3 +14560,216 @@
   caveats: The cells share a culture context. Do not count the cells as donors or pool them with adult reference
     tissue. Host-gene TPM cannot resolve a splice junction or an eluted ligand. Check dataset reuse terms separately
     from the article.
+
+- id: cellxgene-kidney-atlas-v1-v15-human
+  name: Human kidney atlas, versions 1 and 1.5 (CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: Version 1 lists 107,344 cell profiles, 172,847 nuclear profiles and 304,652 integrated observations.
+    Version 1.5 lists 225,177 cell and 304,989 nuclear profiles. Both cover reference, acute injury and chronic
+    kidney disease annotations.
+  scale: 5 human H5AD files with 1,115,009 recorded observations, 0 marked primary
+  size_bytes: 11571082627
+  modalities:
+  - single-cell-rna-seq
+  - single-nucleus-rna-seq
+  formats:
+  - h5ad
+  - api
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/bcb61471-2a44-4d00-a0af-ff085512674c
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/bcb61471-2a44-4d00-a0af-ff085512674c
+  license: unknown
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - bcb61471-2a44-4d00-a0af-ff085512674c
+  - 0f528c8a-a25c-4840-8fa3-d156fa11086f
+  provenance:
+    maintainer: CZ CELLxGENE Discover and the contributing investigators
+    key_refs:
+    - 10.1038/s41586-023-05769-3
+    - PMID:37468583
+    - 10.48698/3z31-8924
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can check whether apparent renal cell specificity depends on single-cell versus single-nucleus
+      profiling, injury state or atlas version.
+  agent_access: Read the public CELLxGENE collection JSON. Match each current dataset version and require NCBITaxon:9606.
+    Verify access conditions before downloading. Only archive metadata and eight file header bytes were checked.
+    Substitute the second accession in the API URL to fetch version 1.5.
+  caveats: All five datasets are marked non-primary. The integrated dataset and two releases overlap. Do not
+    sum them as independent observations. Version 1 links the Lake et al. publication. Version 1.5 has no collection
+    DOI. The HPA kidney cluster table cites the same article. Match releases before comparing with version
+    2. Current contribution terms specify CC BY 4.0. Verify the applicable source version and third-party rights.
+    Controlled sequencing data follow separate access rules.
+- id: cellxgene-9c9d04c4-8899-417f-bb6f-6107dcadf14f-human
+  name: Human kidney atlas, version 2 human subset (CELLxGENE)
+  category: single-cell
+  species:
+  - human
+  description: The collection lists 348,984 human cell and 1,388,643 human nuclear profiles spanning reference,
+    acute injury and chronic kidney disease labels. The two selected files are marked primary.
+  scale: 2 human H5AD files with 1,737,627 recorded observations, 1,737,627 marked primary
+  size_bytes: 18210906683
+  modalities:
+  - single-cell-rna-seq
+  - single-nucleus-rna-seq
+  formats:
+  - h5ad
+  - api
+  - json
+  landing_url: https://cellxgene.cziscience.com/collections/9c9d04c4-8899-417f-bb6f-6107dcadf14f
+  api: https://api.cellxgene.cziscience.com/curation/v1/collections/9c9d04c4-8899-417f-bb6f-6107dcadf14f
+  license: unknown
+  license_url: https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data
+  access: open
+  accessions:
+  - 9c9d04c4-8899-417f-bb6f-6107dcadf14f
+  provenance:
+    maintainer: CZ CELLxGENE Discover and the contributing investigators
+    key_refs:
+    - 10.1101/2025.09.26.678707
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can compare cell state and assay coverage before assigning a kidney safety signal to a particular
+      renal compartment.
+  agent_access: Read the public CELLxGENE collection JSON. Match each current dataset version and require NCBITaxon:9606.
+    Verify access conditions before downloading. Only archive metadata and eight file header bytes were checked.
+  caveats: Exclude the additional 315,764 mouse nuclei. A primary flag identifies a canonical observation and
+    cannot establish independent donors. This collection extends versions 1 and 1.5. The linked DOI is posted
+    content. Current contribution terms specify CC BY 4.0. Verify the applicable source version and third-party
+    rights. Controlled sequencing data follow separate access rules.
+- id: zenodo-7120941-kidney-3d-cytometry
+  name: Three-dimensional tissue cytometry analysis of human kidney niches (Lake et al., Zenodo)
+  category: single-cell
+  species:
+  - human
+  description: A separate imaging analysis deposit for the human kidney atlas links tissue cytometry, neighborhood
+    analysis and cell classifications. The record lists 18 ZIP archives and one text file, each with a deposited
+    checksum.
+  scale: 19 files for one imaging analysis deposit
+  size_bytes: 57589977784
+  modalities:
+  - spatial-proteomics
+  - tissue-cytometry
+  formats:
+  - zip
+  - txt
+  - json
+  landing_url: https://zenodo.org/records/7120941
+  api: https://zenodo.org/api/records/7120941
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.5281/zenodo.7120941
+  provenance:
+    maintainer: Zenodo and study depositors
+    key_refs:
+    - 10.5281/zenodo.7120941
+    - 10.1038/s41586-023-05769-3
+    - PMID:37468583
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can compare spatial context with transcript-based compartment calls where a relevant marker was
+      assayed.
+  agent_access: Read the public record metadata, check version DOI and size, then verify the listed checksums
+    on any permitted file acquisition. This check covered the file manifest only.
+  caveats: Part of the study that underlies the early human kidney atlas. The imaging deposit is a different
+    modality and is not independent cohort validation. Files and image neighborhoods are not donor counts.
+    Marker coverage limits absence claims. The deposit license does not grant access to restricted sequencing
+    data.
+
+- id: placenta-trophoblast-single-cell-gse89497
+  name: Placental stromal and trophoblast single-cell RNA profiles (GSE89497)
+  category: single-cell
+  species:
+  - human
+  description: The deposit covers placental stromal and trophoblast populations at eight weeks (564 libraries)
+    and 24 weeks (200 libraries). The archive provides individual RNA libraries and a processed matrix.
+  scale: 764 runs, 764 experiments, 764 sample accessions and 1,528 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 470118124352
+  modalities:
+  - scrna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE89497&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE89nnn/GSE89497/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP092548&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE89497
+  - SRP092548
+  - PRJNA352390
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/s41422-018-0066-y
+    - PMID:30042384
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Localize expression in developmental cell populations when bulk placenta contains a candidate source
+      transcript.
+  agent_access: Read the Human_Placenta_TMP_V2 file and reconcile identifiers with the archive and cell annotations
+    before aggregation. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: The study summary discusses 1,567 cells while this accession has 764 GEO samples. Resolve that denominator
+    before merging. Cells from the same specimen are dependent. Snaptron SRAv3h indexes 760 of 764 RNA runs in
+    the checked snapshot. Check reuse terms before commercial use.
+- id: early-maternal-fetal-smartseq2-e-mtab-6678
+  name: Early maternal and fetal interface Smart-seq2 libraries (E-MTAB-6678)
+  category: single-cell
+  species:
+  - human
+  description: The Smart-seq2 component of a human first-trimester single-cell study profiles the maternal and
+    fetal interface. The run manifest links 7,598 RNA libraries.
+  scale: 7,598 runs, 7,598 experiments, 7,598 sample accessions and 15,196 FASTQ files. Size covers the ENA FASTQ
+    links.
+  size_bytes: 392590750507
+  modalities:
+  - scrna-seq
+  - smart-seq2
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - json
+  landing_url: https://www.ebi.ac.uk/ena/browser/api/xml/ERP107748
+  download_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-6678
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP107748&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - E-MTAB-6678
+  - ERP107748
+  - PRJEB25794
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI BioStudies and ENA
+    key_refs:
+    - 10.1038/s41586-018-0698-6
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Resolve which maternal or fetal cell types may contribute a candidate transcript to bulk tissue RNA.
+  agent_access: Link BioStudies sample annotations to the ENA manifest and group cells by donor and compartment
+    before calculating detection rates. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: The publication covers additional platforms and cells. Use the Smart-seq2 accession as one component
+    of that study. Multiple cells from one donation share the same biological source. Snaptron SRAv3h indexes
+    7,598 of 7,598 RNA runs in the checked snapshot. Check reuse terms before commercial use.

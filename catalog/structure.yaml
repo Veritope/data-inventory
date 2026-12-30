@@ -10867,8 +10867,8 @@
   category: structure
   species:
   - human
-  description: The PRIDE record describes structural measurements of the human TEAD1 DNA-binding domain. It
-    includes 100 mzML files classified as raw runs, two PDF search outputs, a CSV result and one metadata table.
+  description: The PRIDE record describes structural measurements of the human TEAD1 DNA-binding domain. It includes
+    100 mzML files classified as raw runs, two PDF search outputs, a CSV result and one metadata table.
   scale: 100 raw run files, 104 archive files including sample metadata
   size_bytes: 903592335
   modalities:
@@ -10891,14 +10891,355 @@
     maintainer: EMBL-EBI PRIDE Archive and study depositors
     key_refs:
     - PXD012127
-    verified_on: '2026-12-29'
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - design
-    why: G32 can check domain coverage when assessing whether a structural source resolves a proposed protein
-      attribution.
-  agent_access: Start with the public SDRF table at the download URL. Append /files?pageSize=100&page=0 to
-    the project API, increment page until the last short list and match run records before counting acquisitions.
-  caveats: The measurement concerns an isolated DNA-binding domain. Do not extend it to other domains, cell
-    expression or tumor restriction. The 100 runs are technical records. The project reports a dataset DOI
-    without a publication citation.
+    why: G32 can check domain coverage when assessing whether a structural source resolves a proposed protein attribution.
+  agent_access: Start with the public SDRF table at the download URL. Append /files?pageSize=100&page=0 to the project
+    API, increment page until the last short list and match run records before counting acquisitions. Read TEAD-DBD_ctrl_DSAmix.csv
+    as semicolon-delimited text. Preserve position because From and To are repeated. Its 25-field header precedes
+    1,406 rows of 26 fields each. Do not infer an FDR threshold from column 26.
+  caveats: The measurement concerns an isolated DNA-binding domain. Do not extend it to other domains, cell expression
+    or tumor restriction. The 100 runs are technical records. The project API has an empty DOI field and lists no
+    publication. The field labeled local False discovery rate contains text in every data row. The trailing numeric
+    field has no header. Its meaning is unresolved.
+
+- id: rcsb-human-bsg-cd276-disulfide-coverage
+  name: Human BSG and CD276 structures with variable coverage of disulfide annotations
+  category: structure
+  species:
+  - human
+  description: PDBe maps eight entries to BSG and two to CD276. Published spans include the selected reviewed
+    cysteine pairs, but some models omit the corresponding sulfur atoms. The mapping is useful for comparing
+    reference annotations with deposited linkage records and coordinate coverage.
+  scale: 10 entries from 5 papers. Seven cryo-EM, two X-ray and one solution NMR structure.
+  size_bytes: 1958629
+  modalities:
+  - cryo-em
+  - x-ray-crystallography
+  - solution-nmr
+  - post-translational-modifications
+  formats:
+  - mmcif
+  - gzip
+  - json
+  landing_url: https://www.rcsb.org/search?request=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%223B5H%22%2C%225XF0%22%2C%226LYY%22%2C%226LZ0%22%2C%227CKO%22%2C%227CKR%22%2C%227DA5%22%2C%227DAA%22%2C%229LY5%22%2C%229LY6%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D
+  api: https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_id%22%2C%22operator%22%3A%22in%22%2C%22value%22%3A%5B%223B5H%22%2C%225XF0%22%2C%226LYY%22%2C%226LZ0%22%2C%227CKO%22%2C%227CKR%22%2C%227DA5%22%2C%227DAA%22%2C%229LY5%22%2C%229LY6%22%5D%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22return_all_hits%22%3Atrue%7D%7D
+  license: CC0-1.0
+  license_url: https://www.rcsb.org/pages/policies
+  access: open
+  accessions:
+  - 3B5H
+  - 5XF0
+  - 6LYY
+  - 6LZ0
+  - 7CKO
+  - 7CKR
+  - 7DA5
+  - 7DAA
+  - 9LY5
+  - 9LY6
+  provenance:
+    maintainer: wwPDB and RCSB PDB
+    key_refs:
+    - 10.2210/pdb3B5H/pdb
+    - 10.2210/pdb5XF0/pdb
+    - 10.2210/pdb6LYY/pdb
+    - 10.2210/pdb6LZ0/pdb
+    - 10.2210/pdb7CKO/pdb
+    - 10.2210/pdb7CKR/pdb
+    - 10.2210/pdb7DA5/pdb
+    - 10.2210/pdb7DAA/pdb
+    - 10.2210/pdb9LY5/pdb
+    - 10.2210/pdb9LY6/pdb
+    - 10.1074/jbc.m802694200
+    - PMID:18430721
+    - 10.1007/s13238-017-0443-1
+    - PMID:28822092
+    - 10.1016/j.cell.2020.11.043
+    - PMID:33333023
+    - 10.1038/s41594-021-00665-8
+    - PMID:34625749
+    - 10.1038/s41467-026-69703-7
+    - PMID:41735305
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can check whether a structural label on a protein from a retinal cell model and colorectal studies
+      has an alternative modeled linkage or remains unresolved.
+  agent_access: Use the fixed RCSB query and retrieve https://files.rcsb.org/download/{PDB_ID}.cif.gz for each
+    entry. Check source taxonomy, _struct_ref, SIFTS mappings, exact polymer sequence, _struct_conn and the
+    resolved atoms separately.
+  caveats: The PDB source taxon is human for all polypeptide entities. Expression hosts can differ. 3B5H lists
+    Q54A51, an unreviewed entry whose sequence equals reviewed isoform P35613-2. SIFTS maps it to parent P35613.
+    Some constructs differ locally from the canonical sequence. The panel overlaps the indexed PDB resource.
+    Repeated deposits and chain copies do not supply independent biological evidence. Archive records cannot
+    establish native occupancy, accessibility or tissue selectivity. CC0 applies to PDB archive data. Separate
+    reference annotations retain their own terms.
+
+- id: rcsb-1z68-fap
+  name: Human Fibroblast Activation Protein alpha (FAP) Crystal Structure (PDB 1Z68)
+  category: structure
+  species:
+  - human
+  description: X-ray crystal structure of human Fibroblast Activation Protein alpha (FAP, 2.6 A resolution, 12,600 deposited atoms) deposited by Aertgeerts et al. (2005), defining the endopeptidase/dipeptidyl-peptidase active site pocket used for selective masked-linker design.
+  scale: 1 structure entry (2.6 A resolution, 12,600 atoms)
+  modalities:
+  - xray-crystallography
+  - structural-proteomics
+  formats:
+  - pdb
+  - mmcif
+  landing_url: https://www.rcsb.org/structure/1Z68
+  download_url: https://files.rcsb.org/download/1Z68.pdb
+  api: https://data.rcsb.org/rest/v1/core/entry/1Z68
+  accessions:
+  - 1Z68
+  license: CC0-1.0
+  license_url: https://www.rcsb.org/pages/usage-policy
+  access: open
+  provenance:
+    maintainer: RCSB Protein Data Bank (wwPDB)
+    key_refs:
+    - PMID:15809306
+    - 10.1074/jbc.C500092200
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: Reference receptor pocket for FAP-cleavable masked-biologic linker selectivity against PREP (3DDU) and DPP4 (1N1M) under EP-003-HUMAN-MSS-CRC (G12/G32).
+  agent_access: Direct HTTP GET PDB/mmCIF from files.rcsb.org or JSON metadata from data.rcsb.org/rest/v1/core/entry/1Z68 (no auth).
+  caveats: Apo/crystallized extracellular dimer; evaluate alongside protonation state and dynamic loop sampling (Boltz-2 / OpenMM) before making affinity claims.
+- id: rcsb-3ddu-prep
+  name: Prolyl Oligopeptidase (PREP/POP) with GSK552 Crystal Structure (PDB 3DDU)
+  category: structure
+  species:
+  - human
+  description: X-ray crystal structure of prolyl oligopeptidase (PREP) in complex with GSK552 (1.56 A resolution, 6,931 deposited atoms) deposited by Haffner et al. (2008), serving as the primary off-target plasma protease pocket counter-screen for FAP-cleavable linkers.
+  scale: 1 structure entry (1.56 A resolution, 6,931 atoms)
+  modalities:
+  - xray-crystallography
+  - structural-proteomics
+  formats:
+  - pdb
+  - mmcif
+  landing_url: https://www.rcsb.org/structure/3DDU
+  download_url: https://files.rcsb.org/download/3DDU.pdb
+  api: https://data.rcsb.org/rest/v1/core/entry/3DDU
+  accessions:
+  - 3DDU
+  license: CC0-1.0
+  license_url: https://www.rcsb.org/pages/usage-policy
+  access: open
+  provenance:
+    maintainer: RCSB Protein Data Bank (wwPDB)
+    key_refs:
+    - PDB:3DDU
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: Primary off-target selectivity counter-screen against plasma PREP cleavage of FAP-targeted masked-biologic linkers (VTP-L3b) under EP-003-HUMAN-MSS-CRC (G12/G32).
+  agent_access: Direct HTTP GET PDB/mmCIF from files.rcsb.org or JSON metadata from data.rcsb.org/rest/v1/core/entry/3DDU (no auth).
+  caveats: Check species annotation inside PDB HEADER/SOURCE records before direct human residue numbering transfers; verify publication citation externally if needed.
+- id: rcsb-1n1m-dpp4
+  name: Human Dipeptidyl Peptidase IV (DPP4/CD26) Crystal Structure (PDB 1N1M)
+  category: structure
+  species:
+  - human
+  description: X-ray crystal structure of human dipeptidyl peptidase IV (DPP4/CD26) in complex with an inhibitor (2.5 A resolution, 13,270 deposited atoms) deposited by Rasmussen et al. (2003), serving as the plasma DPP4 counter-screen for FAP-cleavable masked linkers.
+  scale: 1 structure entry (2.5 A resolution, 13,270 atoms)
+  modalities:
+  - xray-crystallography
+  - structural-proteomics
+  formats:
+  - pdb
+  - mmcif
+  landing_url: https://www.rcsb.org/structure/1N1M
+  download_url: https://files.rcsb.org/download/1N1M.pdb
+  api: https://data.rcsb.org/rest/v1/core/entry/1N1M
+  accessions:
+  - 1N1M
+  license: CC0-1.0
+  license_url: https://www.rcsb.org/pages/usage-policy
+  access: open
+  provenance:
+    maintainer: RCSB Protein Data Bank (wwPDB)
+    key_refs:
+    - PDB:1N1M
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: Off-target plasma DPP4/CD26 structural counter-screen against premature N-terminal dipeptidyl cleavage of FAP-cleavable masked linkers under EP-003-HUMAN-MSS-CRC (G12/G32).
+  agent_access: Direct HTTP GET PDB/mmCIF from files.rcsb.org or JSON metadata from data.rcsb.org/rest/v1/core/entry/1N1M (no auth).
+  caveats: Co-crystal with small-molecule inhibitor; model extended peptide substrates (P4-P4') with explicit loop flexibility and pH-aware scoring.
+
+- id: emdb-human-chain-validation-summaries
+  name: EMDB aggregate validation scores and fitted model IDs for 41 maps linked to human proteins
+  category: structure
+  species:
+  - human
+  description: Public EMDB search extract of map ID, fitted PDB ID, release date, resolution and average Q-score.
+    The 41 maps correspond to production links for 40 PDB entries previously selected for coverage of human
+    protein chains. Global validation metadata only. Other components and expression hosts can be nonhuman.
+  scale: 41 distinct EMDB records. The CSV has 40 nonempty average scores and 38 distinct nonempty fitted PDB
+    IDs. RCSB lists 42 production links between the 40 PDB entries and 41 maps.
+  size_bytes: 1951
+  modalities:
+  - structure-validation
+  - structural-biology
+  formats:
+  - csv
+  - json
+  landing_url: https://www.ebi.ac.uk/emdb/api/
+  download_url: https://www.ebi.ac.uk/emdb/api/search/emdb_id:EMD-10110%20OR%20emdb_id:EMD-10112%20OR%20emdb_id:EMD-11732%20OR%20emdb_id:EMD-18453%20OR%20emdb_id:EMD-18455%20OR%20emdb_id:EMD-19699%20OR%20emdb_id:EMD-21929%20OR%20emdb_id:EMD-21930%20OR%20emdb_id:EMD-21931%20OR%20emdb_id:EMD-22422%20OR%20emdb_id:EMD-27173%20OR%20emdb_id:EMD-28262%20OR%20emdb_id:EMD-30614%20OR%20emdb_id:EMD-32336%20OR%20emdb_id:EMD-32582%20OR%20emdb_id:EMD-35907%20OR%20emdb_id:EMD-37108%20OR%20emdb_id:EMD-37166%20OR%20emdb_id:EMD-37167%20OR%20emdb_id:EMD-37168%20OR%20emdb_id:EMD-44386%20OR%20emdb_id:EMD-44387%20OR%20emdb_id:EMD-46902%20OR%20emdb_id:EMD-48537%20OR%20emdb_id:EMD-49171%20OR%20emdb_id:EMD-50252%20OR%20emdb_id:EMD-50841%20OR%20emdb_id:EMD-50842%20OR%20emdb_id:EMD-52977%20OR%20emdb_id:EMD-53221%20OR%20emdb_id:EMD-53224%20OR%20emdb_id:EMD-61190%20OR%20emdb_id:EMD-61206%20OR%20emdb_id:EMD-62252%20OR%20emdb_id:EMD-62254%20OR%20emdb_id:EMD-67656%20OR%20emdb_id:EMD-67657%20OR%20emdb_id:EMD-69776%20OR%20emdb_id:EMD-72694%20OR%20emdb_id:EMD-78289%20OR%20emdb_id:EMD-9751?format=csv&fl=emdb_id%2Cfitted_pdbs%2Crelease_date%2Cresolution%2Caverage_qscore_value&rows=100&page=1
+  api: https://data.rcsb.org/graphql?query=%7Bentries%28entry_ids%3A%5B%2221GL%22%2C%2221GM%22%2C%2224RC%22%2C%2237LU%22%2C%226IYC%22%2C%226S7O%22%2C%226S7T%22%2C%226WW7%22%2C%227ADO%22%2C%227D8X%22%2C%227JPT%22%2C%227W72%22%2C%227WLD%22%2C%228D43%22%2C%228EMR%22%2C%228J0O%22%2C%228KCS%22%2C%228KES%22%2C%228KET%22%2C%228KEV%22%2C%228QJX%22%2C%228QK3%22%2C%228S3O%22%2C%229B9J%22%2C%229B9K%22%2C%229DIA%22%2C%229FX2%22%2C%229FX3%22%2C%229J6Z%22%2C%229J7L%22%2C%229KCI%22%2C%229KCK%22%2C%229MQR%22%2C%229N9J%22%2C%229QAW%22%2C%229QKT%22%2C%229QKZ%22%2C%229QL1%22%2C%229QU3%22%2C%229Y9D%22%5D%29%7Brcsb_id+rcsb_entry_container_identifiers%7Bemdb_ids+related_emdb_ids%7D%7D%7D
+  license: EMBL-EBI Terms of Use
+  license_url: https://www.ebi.ac.uk/about/terms-of-use/
+  access: open
+  accessions:
+  - EMD-10110
+  - EMD-10112
+  - EMD-11732
+  - EMD-18453
+  - EMD-18455
+  - EMD-19699
+  - EMD-21929
+  - EMD-21930
+  - EMD-21931
+  - EMD-22422
+  - EMD-27173
+  - EMD-28262
+  - EMD-30614
+  - EMD-32336
+  - EMD-32582
+  - EMD-35907
+  - EMD-37108
+  - EMD-37166
+  - EMD-37167
+  - EMD-37168
+  - EMD-44386
+  - EMD-44387
+  - EMD-46902
+  - EMD-48537
+  - EMD-49171
+  - EMD-50252
+  - EMD-50841
+  - EMD-50842
+  - EMD-52977
+  - EMD-53221
+  - EMD-53224
+  - EMD-61190
+  - EMD-61206
+  - EMD-62252
+  - EMD-62254
+  - EMD-67656
+  - EMD-67657
+  - EMD-69776
+  - EMD-72694
+  - EMD-78289
+  - EMD-9751
+  provenance:
+    maintainer: EMDB at EMBL-EBI and RCSB PDB
+    key_refs:
+    - 10.1093/nar/gkad1019
+    - 10.1038/s41592-020-0731-1
+    - 10.1107/S2059798325005923
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G32 can check whether a public archive summary corresponds to the reported model and whether multiple
+      records refer to the same measurement.
+  agent_access: 'Send the exact header Accept: text/csv. Reject JSON responses without reading the body. The
+    format=csv parameter alone returned JSON. Expect text/plain with the five-column CSV header and exactly
+    41 distinct requested map IDs. Do not append a slash before the query parameters. That variant returned
+    only 40 records. No login is required. Use emdb_id as a map key and retain blank fields. Compare fitted_pdbs
+    against emdb_ids in the accompanying RCSB GraphQL query. Keep related_emdb_ids separate. The size covers
+    only the EMDB CSV. Live rows and ordering may change. Cite the primary depositors and underlying services.
+    The EMDB endpoint is recorded under EMBL-EBI terms. PDB archive records have separate CC0 terms.'
+  caveats: EMD-53221 is linked to 9QKT and 9QL1 in RCSB. The EMDB CSV lists only 9QKT. EMD-50252 is linked
+    to 9QU3 in RCSB but has blank fitted_pdbs and average_qscore_value in this extract. Three maps list 6WW7.
+    Keep the report-specific map and model IDs together. A blank cannot establish a missing model or zero quality.
+    Average scores describe whole entries and do not guarantee local accuracy, independent measurements or
+    human tissue specificity.
+- id: crick-gsk-2025-dia-covalent-cysteine-atlas
+  name: Crick/GSK Label-Free DIA Covalent Cysteine Fragment Atlas (PMC11697256)
+  category: structure
+  species:
+  - human
+  description: 'Label-free DIA chemoproteomics profiling of cysteine-reactive chloroacetamide
+    fragments in HEK293T and Jurkat human proteomes (MOESM3_ESM.xlsx: 836 liganding events;
+    MOESM6_ESM.xlsx: 262,515 proteome-wide cysteine structural/pLDDT/pPSE/disulfide annotations;
+    PRIDE PXD054127, PXD054105, PXD054145).'
+  scale: '836 liganded cysteine events (MOESM3) and 262,515 residue structural annotations (MOESM6) across HEK293T and Jurkat'
+  modalities:
+  - proteomics
+  - chemoproteomics
+  - structure
+  formats:
+  - xlsx
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11697256/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11697256.1/41467_2024_55057_MOESM3_ESM.xlsx
+  accessions:
+  - PMC11697256
+  - PMID:39746958
+  - PXD054127
+  - PXD054105
+  - PXD054145
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Francis Crick Institute / GSK / PMC OA Open Data
+    key_refs:
+    - 10.1038/s41467-024-55057-5
+    - PMID:39746958
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: 'G32 structural selectivity & covalent cysteine pocket discovery for EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.'
+  agent_access: 'Direct HTTPS download from PMC OA Open Data S3 (MOESM3_ESM.xlsx 71 KB liganded hits; MOESM6_ESM.xlsx 13.0 MB full Residue_properties sheet).'
+  caveats: 'Fragment competition measured at 50 uM in HEK293T/Jurkat cell lysates; does not prove functional enzyme inhibition or in vivo selectivity without k_inact/K_I kinetics and paralog counter-screening.'
+- id: natchem-2025-diverse-electrophile-chemoproteomics
+  name: Proteome-Wide Selectivity of Diverse Non-Cysteine and Cysteine Electrophiles (PMC12580327)
+  category: structure
+  species:
+  - human
+  description: 'Site-localized amino acid selectivity (MOESM6_ESM.xlsx) and quantitative Heavy/Light
+    isoTOP-ABPP chemoproteomics (MOESM7_ESM.xlsx) across 19 Homo sapiens (HS) electrophile probe
+    sheets targeting Cys, Lys, Tyr, Arg, Asp/Glu, Met, and His/Trp in human MDA-MB-231 cancer lysates
+    (3,124 unique UniProt proteins / 19,376 sites in HS MOESM6; 3,812 proteins / 38,125 sites in HS MOESM7).'
+  scale: '19 Homo sapiens (HS) probe worksheets; 19,376 curated HS sites (MOESM6) and 38,125 quantified HS sites (MOESM7)'
+  modalities:
+  - proteomics
+  - chemoproteomics
+  formats:
+  - xlsx
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12580327/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12580327.1/41557_2025_1902_MOESM7_ESM.xlsx
+  accessions:
+  - PMC12580327
+  - PMID:41168333
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Nature Chemistry / PMC OA Open Data
+    key_refs:
+    - 10.1038/s41557-025-01902-z
+    - PMID:41168333
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: 'G32 direct-residue covalent reactivity holdout across Cys, Lys, Tyr, Arg, Asp/Glu, Met, and His/Trp electrophiles for EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.'
+  agent_access: 'Direct HTTPS download from PMC OA Open Data S3 (MOESM6_ESM.xlsx 3.5 MB; MOESM7_ESM.xlsx 24.6 MB). Filter strictly to HS-prefixed worksheets for human (NCBITaxon:9606); exclude SA (S. aureus) sheets.'
+  caveats: 'Workbooks interleave S. aureus (SA) and human MDA-MB-231 (HS) sheets—always enforce strict HS-only species filtering. Broad reactive probe labeling does not establish drug-like functional inhibition without mutagenesis and kinetics.'

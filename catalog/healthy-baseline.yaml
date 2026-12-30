@@ -571,14 +571,22 @@
 
       '
   agent_access: 'Programmatic JSON/TSV queries via `https://www.proteinatlas.org/api/search_download.php?search=<GENE_OR_ENSG>&format=json&columns=g,eg,rnatsm,rnablm&compress=no`
-    (verified HTTP 200 on HPA v26.0), per-gene `proteinatlas.org/ENSG...json`, and current bulk TSV archives
-    listed on `https://www.proteinatlas.org/about/download` (no auth). NOTE: legacy versioned subdomain
-    bulk paths (`v24.proteinatlas.org/download/*.tsv.zip`) now return HTTP 403/404 — always query
-    `proteinatlas.org/api/search_download.php` or current v26.0 download URLs.
+    (verified HTTP 200 on HPA v26.0), per-gene `https://www.proteinatlas.org/<ENSG>.json`, and current bulk
+    TSV archives listed on `https://www.proteinatlas.org/about/download` (no auth). Some legacy bulk paths previously
+    returned HTTP 403 or 404. Consult the download links on the relevant release site. The archived normal
+    IHC ZIP is available at /download/normal_tissue.tsv.zip on v22 and v23, and at
+    /download/tsv/normal_ihc_data.tsv.zip on v24 and v25. Verify the actual release, checksum and license
+    before reuse.
+
+    For per-gene JSON, eight v26 checks found `RNA tissue specific nTPM` and `RNA single cell type specific
+    nCPM`. None contained `RNA single cell type specific nTPM`. A missing key or null specificity field does
+    not establish absent expression. Use hpa-v26-tissue-rna and hpa-v26-single-cell-type for the corresponding
+    full tables. Keep nTPM and nCPM separate.
 
     '
-  caveats: 'Current license is CC BY 4.0 (older versions were CC BY-SA 3.0 / CC BY-NC-ND 4.0 — pin the
-    version you cite). A few embedded third-party datasets carry their own terms (e.g. CC BY-SA). Antibody-based
+  caveats: 'HPA 25.1 and 26.0 list CC BY 4.0. Releases 22.0 and 23.0 list CC BY-SA 3.0. Release 24.1 lists
+    CC BY-SA 4.0. Pin the release and check its terms. Other versions may use different licenses.
+    A few embedded third-party datasets carry their own terms (e.g. CC BY-SA). Antibody-based
     IHC has specificity caveats; use reliability scores. CRITICAL RNA MAPPING ARTIFACT HYGIENE: HPA exhibits
     severe `<1.0 nTPM` transcript-mapping dropouts on certain multi-isoform essential housekeeping genes —
     most notably **`POLR2A` (`chr17p13.1`, RNA polymerase II largest subunit) reports `<1.0 nTPM` in HPA
@@ -2711,12 +2719,11 @@
   category: healthy-baseline
   species:
   - human
-  description: 'Coding and noncoding RNA-seq profiling primary human colonic crypts and matched lesions
-    (n=31 samples/runs, PRJNA376161; Hanley et al., Oncogene 2017): 5 matching normal colon crypts from
-    healthy individuals, 10 adjacent normal colon mucosa, 6 KRAS-mutated aberrant crypt foci (ACF), and
-    10 KRAS-mutated colorectal tumors. Directly samples normal colon crypt epithelium rather than bulk
-    whole-wall mucosa.'
-  scale: '31 single-end RNA-seq samples (5 healthy normal crypts, 10 adjacent normal, 6 ACF, 10 CRC)'
+  description: Hanley et al. measured RNA in laser-captured colonic crypts, aberrant crypt foci and primary
+    colorectal cancer. Five normal crypts have matching foci. Ten tumors and ten adjacent samples form a separate
+    group.
+  scale: 31 single-end Illumina HiSeq 2500 libraries from 30 samples. The six aberrant focus libraries represent
+    five foci with a duplicate library preparation for one focus.
   modalities:
   - bulk-rna-seq
   - splicing
@@ -2725,37 +2732,38 @@
   - gzip
   - fastq
   - sra
-  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95132
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95132&targ=self&form=text&view=full
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95132/suppl/GSE95132_RNAseq_read_counts.txt.gz
-  api: https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession=PRJNA376161&fields=run_accession,sample_title,library_layout,read_count,fastq_ftp&format=tsv
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA376161&result=read_run&fields=run_accession,secondary_study_accession,study_accession,experiment_accession,sample_accession,sample_alias,scientific_name,library_name,library_layout,library_strategy,library_selection,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp,instrument_model,sample_title&format=tsv&limit=0
   license: unknown
   access: open
   accessions:
   - GSE95132
   - PRJNA376161
+  - SRP100445
   provenance:
     maintainer: Daniel W. Rosenberg Lab (UConn Health) via NCBI GEO / ENA
     key_refs:
     - 10.1038/onc.2017.130
     - PMID:28459462
-    verified_on: '2026-12-28'
-  last_updated: '2018-01-23'
+    verified_on: '2026-12-30'
+  last_updated: '2019-05-15'
   relevance:
     programs:
     - presentation
     - design
-    why: 'Closes GTEx v8''s whole-mucosa dilution of colonic crypt stem/progenitor compartments for
-      EP-003-HUMAN-MSS-CRC GI-toxicity vetting and Planet X G28 cryptic-junction subtraction. Includes
-      both healthy-donor normal crypts and pre-malignant ACF alongside matched CRC.'
-  agent_access: 'All endpoints verified HTTP 200 (2026-12-28): GEO raw read counts matrix
-    (`GSE95132_RNAseq_read_counts.txt.gz`) and unauthenticated single-end FASTQ retrieval via ENA portal
-    API (PRJNA376161, 31 runs). Filter `sample_title` to isolate healthy-donor normal crypts (n=5) from
-    tumor-adjacent normal mucosa (n=10), ACF (n=6), and CRC (n=10).'
-  caveats: 'GEO/ENA deposit carries no machine-readable SPDX dataset license (marked `unknown`
-    conservatively). Single-end sequencing (less splice-junction phasing power than long paired-end reads)
-    and small healthy-donor crypt subset (n=5) — complement with paired-end normal colon crypt organoid
-    controls (e.g., GSE150027, 34 CTL runs; GSE230067, 15 normal organoid stem-cell runs) when junction
-    power is limiting.'
+    why: The five microdissected normal crypts allow a compartment-specific check for G28 and EP-003 when bulk
+      colon data suggest little or no expression.
+  agent_access: The ENA report lists 31 single-end FASTQ files. All GEO samples match a BioSample and an SRA
+    experiment in https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95132/matrix/GSE95132_series_matrix.txt.gz.
+    Select the five normal colonic crypt libraries by tissue. Keep the ten adjacent samples separate. The five
+    crypt libraries contain 172,836,393 reads in total. All 31 runs occur in the 316,449-run srav3h snapshot.
+  caveats: No explicit dataset redistribution license was verified. GSE95132 is the RNA subseries of GSE95656.
+    Keep the RRBS arm separate. The 48 or 51 nt crypt reads have limited power to distinguish related genes.
+    The published hg19 table has 23,698 rows with 54 repeated gene symbols and is described as normalized by
+    edgeR. Only 29 of 31 filename labels match GEO case and tissue tokens. One normal crypt column and one
+    focus column are unresolved. Use the run identifiers for splicing. GSE150027 and GSE230067 provide separate
+    organoid controls.
 - id: encode-mesenteric-fat-long-read-gse175039
   name: ENCODE long-read RNA from mesenteric fat pad, ENCSR648QZP (GSE175039)
   category: healthy-baseline
@@ -4718,6 +4726,10 @@
   agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
     SHA-256 before reproducing the analysis. Verified archive 1238e89fb1094c031db0b44cba9ed97e69f2465bdcc9065d13771fd05414108b.
     Companion https://www.proteinatlas.org/download/tsv/rna_tissue_hpa.tsv.zip contains the HPA-specific estimates.
+    In v26.0 the colon consensus is the maximum available nTPM from HPA colon and the GTEx sigmoid and transverse
+    colon rows in hpa-v26-gtex-tissue-subtypes. This reproduces all 20,162 reported colon values. Replacing
+    these GTEx rows with grouped intestine changes 3,908 of 19,965 shared values and moves 284 from below 1
+    to at least 1 nTPM. The 197 additional IDs have HPA data only.
   caveats: Tissue averages can obscure proliferating subpopulations. Consensus uses HPA and GTEx, which are
     not independent replications. Dataset rights depend on source terms. Related to the hpa parent entry. Data
     are from overlapping reference sources. Cite the original dataset URL and check third-party terms.
@@ -4792,10 +4804,19 @@
     why: G31, G32. Verify whether bulk RNA claims are consistent with normal-cell protein staining.
   agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
     SHA-256 before reproducing the analysis. Verified archive d53cc1d677892359489528fd9ac733656a23f19106b0c975bd84b61b56d99846.
-    Use the companion normal_ihc_tissues.tsv.zip and normal_ihc_cell_types.tsv.zip for label mapping.
+    Use the companion normal_ihc_tissues.tsv.zip and normal_ihc_cell_types.tsv.zip for label mapping. The v26.0
+    colon observations include 12,104 Ensembl IDs with a glandular cell grade and 1,121 other IDs with an endocrine,
+    enterocyte or goblet cell grade. None has both kinds. The standard colon dictionary lists glandular cells
+    but omits these three specific labels. Check the extended dictionaries in hpa-v26-normal-ihc-panel-extensions.
+    Keep Gene, Tissue, IHC tissue name and Cell type together. Omitting IHC tissue name merges 76,403 distinct
+    row pairs. In 7,464 of those pairs one Level is Not detected and the other is Low, Medium or High.
   caveats: Negative calls are assay-specific. Some genes and organs lack measurements. A staining category does
     not establish accessible surface density. Related to the hpa parent entry. Data are from overlapping reference
-    sources. Cite the original dataset URL and check third-party terms.
+    sources. Cite the original dataset URL and check third-party terms. A missing glandular cell row need not
+    mean absent staining. Of 13,277 genes in the v26.0 colorectal cancer table, 1,123 lacked a glandular cell
+    row in both colon and rectum. For 1,117 of those genes, at least one of enterocytes, goblet cells or endocrine
+    cells had a grade at both sites. These counts use matching Ensembl IDs and symbols and all reliability grades.
+    Keep specific labels distinct. See hpa-v26-normal-ihc-panel-extensions.
 - id: hpa-v26-tissue-ms
   name: Human Protein Atlas v26.0 normal-tissue mass spectrometry
   category: healthy-baseline
@@ -4828,10 +4849,22 @@
     why: G31, G32. Provides a separate protein readout for high-risk normal tissues where assayed.
   agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
     SHA-256 before reproducing the analysis. Verified archive d501c5bf55e6cfd54fce6e4cdfa1231938d4cd000af6d2ef5c75687744e27178.
-    The companion tissue dictionary is ms_tissue_tissues.tsv.zip.
+    The companion tissue dictionary is ms_tissue_tissues.tsv.zip. In v26.0, 125,125 of 385,940 gene by tissue
+    rows have a median. All match the rule of at least two nonblank replicates. Of 19,297 genes in the table,
+    12,708 have a median in at least one tissue and 6,589 have none. The HPA methods link returns 13,573 because
+    excluding the Not detected category also retains 865 genes outside this table. Use the four positive tissue
+    MS categories to reproduce the 12,708 count. Do not recode blank colon intensities as a negative staining
+    result. Of 14,691 blanks, the same Ensembl ID in hpa-v26-normal-ihc has a colon glandular grade of Not detected
+    for 2,606, Low to High for 5,779 and no glandular row for 6,306. The gene join does not establish that the
+    same specimens were used.
   caveats: A blank intensity is missing. Protein intensity does not establish surface accessibility, dosing
-    or therapeutic window. Related to the hpa parent entry. Data are from overlapping reference sources. Cite
-    the original dataset URL and check third-party terms.
+    or a therapeutic window. This summary and hpa-v26-tissue-ms-samples share the same source. The HPA 20-tissue
+    MannLab series comes from one donor. The 60 sample labels represent three replicates per tissue. The methods
+    overview calls them technical and the detailed page calls them biological. Neither description supports
+    60 independent donors. The summary uses the median with at least two observed values. Fourteen tissue types
+    overlap with the HPA cell type DVP series. The raw accession PXD074522 was reserved and inaccessible at
+    ProteomeXchange on 2026-12-30. Keep the separate 43-tissue ProteinTalks-DB series distinct. See https://www.proteinatlas.org/humanproteome/tissue/method
+    and https://www.proteinatlas.org/humanproteome/tissue/method/MS+based. Check third-party terms before reuse.
 
 - id: human-drg-proteome-rank-2018
   name: Human dorsal root ganglion protein abundance ranks, Supplementary Table 1
@@ -8136,8 +8169,11 @@
     programs:
     - design
     why: Provides normal tissue or cell group context with the measurement unit preserved.
-  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers
-    before joining tables.
+  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers before
+    joining tables. The 28 labels in rna_tissue_gtex_tissues.tsv.zip include intestine. In the 19,965 shared
+    genes its nTPM matches the maximum of sigmoid colon, transverse colon and terminal ileum in hpa-v26-gtex-tissue-subtypes.
+    Use the two colon rows alone for colon. Keep the 36 labels of hpa-v26-gtex-tissue-isoforms separate from
+    this table.
   caveats: Some inputs recur in the HPA consensus and other atlases. Keep units and tissue definitions distinct.
     HPA applies CC BY 4.0 to its own work. Review source-specific rights before redistribution.
 - id: hpa-v26-rna-tissue-hpa
@@ -8167,8 +8203,11 @@
     programs:
     - design
     why: Provides normal tissue or cell group context with the measurement unit preserved.
-  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers
-    before joining tables.
+  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers before
+    joining tables. The 40 tissue labels in rna_tissue_hpa_tissues.tsv.zip include separate colon and rectum
+    rows. In the related hpa-v26-tissue-rna consensus, 939 additional colon genes meet the 1 nTPM threshold
+    compared with this HPA-only table. The printed rectum values agree for all 20,162 IDs. The 186 sample rows
+    in rna_tissue_hpa_samples.tsv.zip are not a count of independent donors.
   caveats: Some inputs recur in the HPA consensus and other atlases. Keep units and tissue definitions distinct.
     HPA applies CC BY 4.0 to its own work. Review source-specific rights before redistribution.
 
@@ -8381,3 +8420,1559 @@
     fastq_md5 columns in parallel. Resolve cell state from experimental metadata before comparing groups.
   caveats: Treat related runs as nested within experiments. One H7 cell line cannot estimate healthy donor prevalence,
     mature organ safety or peptide presentation. Verify terms for raw data and cell-line materials separately.
+
+- id: lung-fibrosis-regions-gse99621
+  name: Regional lung RNA profiles in fibrosis and controls (GSE99621)
+  category: healthy-baseline
+  species:
+  - human
+  description: Profiles cover affected and normal-appearing regions from lungs with idiopathic pulmonary fibrosis
+    and eight healthy comparisons. The deposit has eighteen disease samples.
+  scale: 26 runs, 26 experiments, 26 sample accessions and 52 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 106313516161
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99621&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99621/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP108496&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE99621
+  - SRP108496
+  - PRJNA388978
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1016/j.cellimm.2018.01.002
+    - PMID:29329637
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Distinguish expression in fibrotic tissue, regional controls and donor lungs before estimating background
+      in lung cancer programs.
+  agent_access: Use the datamatrix supplement for gene profiles and the sample metadata for region and disease
+    labels. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: Regions from the same lung are dependent. A normal-appearing region in a diseased lung belongs in
+    a separate stratum from the healthy comparison group. The eight missing SRAv3h runs all come from the fibrosis
+    arm. Snaptron SRAv3h indexes 18 of 26 RNA runs in the checked snapshot. Check reuse terms before commercial
+    use.
+- id: healthy-marrow-solid-rna-gse120795
+  name: Normal tissue RNA atlas with blood and CD138-enriched marrow (GSE120795)
+  category: healthy-baseline
+  species:
+  - human
+  description: The study covers 148 postmortem specimens from 20 solid organs, six nucleated blood cell samples
+    and eleven CD138-enriched marrow samples from living volunteers. The series includes a gene count matrix.
+  scale: 165 runs, 165 experiments, 165 sample accessions and 165 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 131008244825
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120795&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120795/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP163252&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE120795
+  - SRP163252
+  - PRJNA494560
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/s41597-019-0043-4
+    - PMID:31015567
+    - 10.3390/cancers17040658
+    - PMID:40002253
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check the tissue distribution of proposed transcript sources and flag expression in healthy marrow for
+      direct locus review.
+  agent_access: Read the total_norms_raw_counts table and map column labels through GEO. Preserve tissue, preservation
+    method and repeated donor structure. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: Postmortem and preservation effects vary. All 11 marrow runs appear in SRAv3h. CD138 enrichment cannot
+    substitute for direct CD34 progenitor coverage. Gene counts cannot establish the precise junction, translated
+    frame or HLA ligand. Snaptron SRAv3h indexes 163 of 165 RNA runs in the checked snapshot. Check reuse terms
+    before commercial use.
+- id: decidua-first-trimester-e-mtab-8181
+  name: Placenta and decidua RNA profiles in early pregnancy (E-MTAB-8181)
+  category: healthy-baseline
+  species:
+  - human
+  description: The public sample sheet identifies four placenta libraries and one decidua library. All five
+    have paired RNA-seq reads and a normal disease label.
+  scale: 5 runs, 5 experiments, 5 sample accessions and 10 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 21088364682
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - json
+  landing_url: https://www.ebi.ac.uk/ena/browser/api/xml/ERP116475
+  download_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-8181
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP116475&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - E-MTAB-8181
+  - ERP116475
+  - PRJEB33665
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI BioStudies and ENA
+    key_refs:
+    - E-MTAB-8181
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Use the four placenta libraries and the single decidua library separately when checking for normal
+      transcription. The labels do not establish cell type or maternal versus fetal origin.
+  agent_access: Join E-MTAB-8181.sdrf.txt to ENA by run accession and organism part. Match submitted R1 to
+    standardized _1 and R2 to _2. The ENA API supplies the standardized FASTQ files, byte sizes and MD5 checksums.
+  caveats: The description discusses twelve specimens. The public files cover five libraries. Four runs pair
+    opposite mate numbers on the same SDRF row. For each of ten files the first 1,000 reads and quality strings
+    agreed with the same-numbered mate in the other archive representation. This prefix check does not verify
+    the full files. Snaptron SRAv3h indexes all five runs. Check reuse terms before commercial use.
+- id: roadmap-uw-stanford-srp001371
+  name: Roadmap Epigenomics UW and Stanford sequencing collection (SRP001371)
+  category: healthy-baseline
+  species:
+  - human
+  description: This human archive contains 1,383 DNase hypersensitivity, 243 ChIP, 167 RNA, seven bisulfite and
+    two whole-genome sequencing runs. The RNA subset spans 128 sample accessions.
+  scale: 1,802 runs, 642 experiments, 350 sample accessions and 1,855 FASTQ files. Size covers the ENA FASTQ
+    links.
+  size_bytes: 2231692419989
+  modalities:
+  - bulk-rna-seq
+  - dnase-seq
+  - chip-seq
+  - bisulfite-seq
+  - wgs
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - xml
+  landing_url: https://www.ebi.ac.uk/ena/browser/api/xml/SRP001371
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP001371&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - SRP001371
+  - PRJNA34535
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NIH Roadmap Epigenomics and EMBL-EBI ENA
+    key_refs:
+    - SRP001371
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare RNA support with regulatory activity in relevant reference tissues, preserving assay and source
+      labels.
+  agent_access: Filter the ENA run report by library strategy before fetching files. Resolve run, experiment
+    and sample identifiers before joining assays. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: This project represents part of the larger Roadmap effort. Sample accessions can span assays. Cell
+    lines and tissue samples require separate interpretation and processed browser tracks can reuse the same
+    reads. Snaptron SRAv3h indexes 167 of 167 RNA runs in the checked snapshot. Check reuse terms before commercial
+    use.
+- id: term-villous-placenta-gse87708
+  name: Term villous placental RNA reference (GSE87708)
+  category: healthy-baseline
+  species:
+  - human
+  description: Villous placental tissue from two uncomplicated term pregnancies was profiled by paired-end RNA
+    sequencing. GEO includes a Cufflinks table.
+  scale: 2 runs, 2 experiments, 2 sample accessions and 4 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 3831673565
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE87708&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87708/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP090942&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE87708
+  - SRP090942
+  - PRJNA345611
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1101/gr.207597.116
+    - PMID:28174237
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check a developmental tissue source of repeat-associated transcription when reviewing proposed tumor-specific
+      loci.
+  agent_access: Read the humanplacenta_cufflinks table or use the paired run records for splice-specific checks.
+    The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: The two tissue samples sit inside GSE87726. Other subseries may share material. Term villi cannot
+    represent early pregnancy or provide an adult organ baseline. Snaptron SRAv3h indexes 2 of 2 RNA runs in
+    the checked snapshot. Check reuse terms before commercial use.
+- id: placenta-growth-restriction-gse114691
+  name: Placental RNA profiles across growth restriction and preeclampsia (GSE114691)
+  category: healthy-baseline
+  species:
+  - human
+  description: The collection includes 21 controls, 18 growth-restriction, 20 preeclampsia and 20 combined cases
+    sampled at birth. GEO distributes four count tables.
+  scale: 79 runs, 79 experiments, 79 sample accessions and 81 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 85165733853
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE114691&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE114nnn/GSE114691/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP148556&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE114691
+  - SRP148556
+  - PRJNA472249
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1186/s12920-019-0548-x
+    - PMID:31248403
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether a transcript associated with tumor stress also appears in placental controls or pathology.
+  agent_access: Retain the file-specific group labels from the MasterCount tables. Verify coordinates against
+    the original hg19 analysis and consult ENA for raw reads. The ENA TSV supplies FASTQ paths, sizes and MD5
+    checksums.
+  caveats: Control and pathology groups require separate interpretation. One nominally single-end run has three
+    FASTQ links. Check file roles before alignment. Snaptron SRAv3h indexes 79 of 79 RNA runs in the checked
+    snapshot. Check reuse terms before commercial use.
+- id: ipf-lung-splicing-gse52463
+  name: Lung RNA sequencing for differential splicing in pulmonary fibrosis (GSE52463)
+  category: healthy-baseline
+  species:
+  - human
+  description: Eight idiopathic pulmonary fibrosis specimens and seven lung controls have paired-end RNA sequencing.
+    GEO distributes gene summaries and a supplementary archive.
+  scale: 15 runs, 15 experiments, 15 sample accessions and 30 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 56424258696
+  modalities:
+  - bulk-rna-seq
+  - alternative-splicing
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52463&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE52nnn/GSE52463/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP033095&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE52463
+  - SRP033095
+  - PRJNA229054
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1371/journal.pone.0092111
+    - PMID:24647608
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Test if a candidate lung splice junction also occurs under nonmalignant remodeling or in the reference
+      group.
+  agent_access: Use the gene summary for coverage. Revisit splice alignments using the run manifest and retain
+    the disease groups. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: The reference group is small. The gene summary cannot exclude a rare isoform. Keep this comparison
+    separate from other lung fibrosis series until donor overlap is resolved. Snaptron SRAv3h indexes 15 of 15
+    RNA runs in the checked snapshot. Check reuse terms before commercial use.
+- id: copd-spirometry-lung-gse57148
+  name: Lung RNA profiles in COPD and normal spirometry (GSE57148)
+  category: healthy-baseline
+  species:
+  - human
+  description: The cohort contains 98 subjects with chronic obstructive pulmonary disease and 91 with normal
+    spirometry. A normalized gene expression table accompanies the raw data.
+  scale: 189 runs, 189 experiments, 189 sample accessions and 567 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 449004994847
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57148&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE57nnn/GSE57148/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP041538&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE57148
+  - SRP041538
+  - PRJNA245811
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1155/2015/206937
+    - PMID:25834810
+    - 10.1186/s12931-018-0795-y
+    - PMID:29871630
+    - 10.2147/COPD.S166812
+    - PMID:30214182
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Assess nonmalignant lung expression across respiratory impairment strata before interpreting a transcript
+      as tumor restricted.
+  agent_access: Use the FPKM table for within-study summaries. Inspect all three FASTQ filenames and read structure
+    per run before processing. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: Normal spirometry alone cannot establish healthy histology. ENA marks the layout as single while listing
+    three files per run. Multiple articles share these data. SRAv3h lacks ten COPD and nine reference runs. Snaptron
+    SRAv3h indexes 170 of 189 RNA runs in the checked snapshot. Check reuse terms before commercial use.
+- id: ltrc-ipf-lung-gse92592
+  name: Lung Tissue Research Consortium fibrosis and control RNA profiles (GSE92592)
+  category: healthy-baseline
+  species:
+  - human
+  description: The LTRC series includes 20 idiopathic pulmonary fibrosis samples and 19 control lung samples
+    with a shared gene count table.
+  scale: 39 runs, 39 experiments, 39 sample accessions and 78 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 239095298857
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92592&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE92nnn/GSE92592/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP095361&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE92592
+  - SRP095361
+  - PRJNA358081
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/ncomms14532
+    - PMID:28230051
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Challenge lung tumor transcript specificity in nonmalignant pathology and lung controls.
+  agent_access: Read the gene.counts supplement and join the two groups through GEO. Pair FASTQ mates by run
+    for splice-level review. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: This is a cross-sectional series. Keep LTRC accessions together across releases until shared tissue
+    donors can be ruled out. Bulk tissue obscures rare cell types. Snaptron SRAv3h indexes 39 of 39 RNA runs
+    in the checked snapshot. Check reuse terms before commercial use.
+- id: airway-epithelium-regional-gse83492
+  name: Small and large airway epithelial RNA profiles (GSE83492)
+  category: healthy-baseline
+  species:
+  - human
+  description: Epithelial cells from the small and large airways of three human lungs span six preparations with
+    three samples each. GEO provides gene counts and an archive.
+  scale: 18 runs, 18 experiments, 18 sample accessions and 18 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 38156801588
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE83492&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE83nnn/GSE83492/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP076732&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE83492
+  - SRP076732
+  - PRJNA326129
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1371/journal.pbio.2000731
+    - PMID:28125611
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Resolve epithelial background that can be diluted in whole-lung mixtures when checking a candidate transcript.
+  agent_access: Use the GeneCounts file with the sample annotations. Keep lung of origin, airway region and the
+    cell preparation together. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: Eighteen libraries come from three lungs. Regional samples and preparations share source material.
+    Cell isolation can shift the expression profile. Snaptron SRAv3h indexes 18 of 18 RNA runs in the checked
+    snapshot. Check reuse terms before commercial use.
+- id: placenta-within-subject-gse66622
+  name: Paired placental sampling and within-person RNA variation (GSE66622)
+  category: healthy-baseline
+  species:
+  - human
+  description: Two placental samples from each of 40 individuals allow within-person and between-person comparisons.
+    The deposit has raw and normalized counts with sample information.
+  scale: 80 runs, 80 experiments, 80 sample accessions and 80 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 29768232828
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66622&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE66nnn/GSE66622/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP055918&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE66622
+  - SRP055918
+  - PRJNA277473
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1186/s13059-015-0627-z
+    - PMID:25887593
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Test whether background RNA detection is reproducible across sampling sites within one placenta.
+  agent_access: Use SampleInfo to pair libraries before analyzing raw_library_counts or filtered_normalized_library_counts.
+    The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: The eighty samples represent forty individuals. Sampling location, group and RNA composition can influence
+    the measured signal. Snaptron SRAv3h indexes 80 of 80 RNA runs in the checked snapshot. Check reuse terms
+    before commercial use.
+- id: placenta-deep-total-rna-gse77085
+  name: Deep total RNA sequencing of placental villi (GSE77085)
+  category: healthy-baseline
+  species:
+  - human
+  description: Sixteen human placental villous samples were profiled with ribosomal RNA depletion and ERCC spike-ins.
+    The processed gene counts use hg19 annotations.
+  scale: 16 runs, 16 experiments, 16 sample accessions and 32 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 195747896670
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - csv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77085&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE77nnn/GSE77085/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP068721&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE77085
+  - SRP068721
+  - PRJNA309411
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1186/s12864-016-3384-9
+    - PMID:28049421
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Find low-abundance noncoding transcripts that polyadenylated RNA surveys may miss in a developmental
+      reference.
+  agent_access: Use the hg19_ucsc_gene_counts table after verifying the gene namespace. Use paired reads for
+    splice review. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: Library preparation differs from polyadenylated RNA studies. Remove spike-ins from human counts and
+    harmonize assemblies before joining loci. Snaptron SRAv3h indexes 16 of 16 RNA runs in the checked snapshot.
+    Check reuse terms before commercial use.
+- id: primary-term-trophoblast-gse73016
+  name: Primary human term trophoblast cultures (GSE73016)
+  category: healthy-baseline
+  species:
+  - human
+  description: Primary trophoblast cultures from three term placentas have RNA sequencing and comparative Cuffdiff
+    workbooks.
+  scale: 18 runs, 18 experiments, 18 sample accessions and 18 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 39997384551
+  modalities:
+  - bulk-rna-seq
+  - cell-culture
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73016&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE73nnn/GSE73016/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP063885&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE73016
+  - SRP063885
+  - PRJNA296107
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1073/pnas.1601630113
+    - PMID:27051068
+    - 10.3390/ijms22041767
+    - PMID:33578919
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Distinguish a trophoblast-associated RNA signal from a putative cancer-specific repeat or noncoding
+      transcript.
+  agent_access: Use GEO sample metadata and ENA runs to group preparations by placenta. Read workbook contrasts
+    with the companion design. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: GSE73017 includes related GSE72712 stem-cell material. The workbooks compare groups across that parent.
+    Eighteen culture libraries represent three placenta sources. Snaptron SRAv3h indexes 18 of 18 RNA runs in
+    the checked snapshot. Check reuse terms before commercial use.
+
+- id: hpa-v26-tissue-ms-samples
+  name: Human Protein Atlas v26.0 sample-level tissue protein intensities
+  category: healthy-baseline
+  species:
+  - human
+  description: 'The sample table includes Ensembl gene ID, gene symbol, sample label, tissue, replicate number
+    and protein intensity for 20 normal human tissues. It retains replicate fields lost in the tissue summary.
+    The data page cites Ensembl 109.
+
+    '
+  scale: 1,157,820 rows for 19,297 Ensembl identifiers and 60 sample labels across 20 tissues. Three replicate
+    numbers per tissue.
+  size_bytes: 8796631
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data#normal_tissues_ms
+  download_url: https://www.proteinatlas.org/download/tsv/ms_tissue_sample_data.tsv.zip
+  accessions:
+  - HPA v26.0:ms_tissue_sample_data.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'G20 and G32 can audit replicate coverage and missingness behind normal colon and lung protein summaries
+      before comparing them with other assays.
+
+      '
+  agent_access: 'Read ms_tissue_sample_data.tsv inside the ZIP. Retain the sample_name and replicate_nr fields
+    and group by Gene and Tissue. Confirm the v26.0 release on the source page and record an archive digest
+    because the download link is unversioned. The tissue dictionary is ms_tissue_tissues.tsv.zip in the same
+    directory. Of 125,125 nonblank tissue medians, only 39 exactly match arithmetic on the printed replicates.
+    All are within half a unit of the last printed place of the summary. Use a precision check instead of exact
+    string equality. A singleton observation is insufficient for a reported median on 5,507 gene by tissue rows.
+
+    '
+  caveats: 'The Intensity field is empty on 786,745 rows. Preserve blanks as missing. This table and hpa-v26-tissue-ms
+    describe the same source. The HPA 20-tissue MannLab series comes from one donor. The 60 sample labels represent
+    three replicates per tissue. The methods overview calls them technical and the detailed page calls them
+    biological. Neither description supports 60 independent donors. The summary uses the median with at least
+    two observed values. Fourteen tissue types overlap with the HPA cell type DVP series. The raw accession
+    PXD074522 was reserved and inaccessible at ProteomeXchange on 2026-12-30. Keep the separate 43-tissue ProteinTalks-DB
+    series distinct. See https://www.proteinatlas.org/humanproteome/tissue/method and https://www.proteinatlas.org/humanproteome/tissue/method/MS+based.
+    The general HPA attribution licence permits third-party exceptions. Verify applicable terms before redistribution.
+
+    '
+
+- id: hpa-v26-full-proteinatlas-blood-plasma
+  name: Human Protein Atlas v26.0 Full Table & Blood Plasma Concentrations (IM/MS)
+  category: healthy-baseline
+  species:
+  - human
+  description: Complete HPA v26.0 proteinatlas.tsv.zip table including Immunoassay (PEA/Olink) and Mass Spectrometry (MS) blood plasma concentration measurements across human proteins, including soluble FAP (sFAP 58-113 ng/mL, ~0.66-1.35 nM dimer) and protease/inhibitor baselines.
+  scale: ~20,000+ human genes/proteins with bulk, single-cell, pathology, and blood plasma concentration columns
+  modalities:
+  - proteomics
+  - plasma-proteomics
+  - reference-atlas
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/about/download
+  download_url: https://www.proteinatlas.org/download/proteinatlas.tsv.zip
+  license: CC BY 4.0
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas (KTH Royal Institute of Technology / SciLifeLab)
+    key_refs:
+    - https://www.proteinatlas.org/about/download
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Anchors physiological human blood plasma protease concentrations (notably sFAP 0.66-1.35 nM vs legacy 0.10 nM modeling prior) for EP-003-HUMAN-MSS-CRC masked-biologic PK/PD safety gates (crml-masked-linker-pkpd-gate@1.0.0) and Pushback B clearance.
+  agent_access: Direct HTTP GET zip download from proteinatlas.org (7.2 MB, no auth); unzip proteinatlas.tsv and parse 'Blood concentration - Conc. blood IM [pg/L]' and 'MS [pg/L]'.
+  caveats: HPA states CC BY 4.0 for copyrightable database parts; check third-party source constraints noted on the licence page before commercial redistribution.
+
+- id: hpa-v26-gtex-tissue-subtypes
+  name: Human Protein Atlas v26.0 GTEx v10 gene RNA by tissue subtype
+  category: healthy-baseline
+  species:
+  - human
+  description: Normalized gene expression by source tissue. The data and sample table include 49 source labels.
+    Colon is divided into sigmoid and transverse sites. The tissue summary in hpa-v26-rna-tissue-gtex groups
+    sites differently.
+  scale: 978,482 rows across 49 source labels, 19,965 to 20,162 rows per label
+  size_bytes: 5284076
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data#gtex_tissue_groups_rna
+  download_url: https://www.proteinatlas.org/download/tsv/rna_tissue_detail_gtex.tsv.zip
+  accessions:
+  - HPA v26.0:rna_tissue_detail_gtex.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas using GTEx v10
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: G20 can audit the effect of pooling anatomically distinct normal sites when interpreting colorectal
+      references.
+  agent_access: Read Gene, Gene name, Source tissue and nTPM. The companion rna_tissue_detail_gtex_samples.tsv.zip
+    has 16,179 sample rows. In the same directory rna_tissue_detail_gtex_tissues.tsv.zip covers only 46 source
+    labels and 14,748 sample rows. Pin the archive digest and verify version 26.0, Ensembl 109, before reusing
+    the live download.
+  caveats: An inner join to the tissue dictionary drops Artery - Aorta, Artery - Coronary and Artery - Tibial.
+    Their sample counts are 472, 268 and 691. Count unique donors separately where documented. This overlaps
+    the grouped GTEx reference. The HPA attribution licence has third-party exceptions. Check source-specific
+    permission before redistribution.
+- id: hpa-v26-fantom5-tissue-subtypes
+  name: Human Protein Atlas v26.0 FANTOM5 CAGE by tissue subtype
+  category: healthy-baseline
+  species:
+  - human
+  description: CAGE gene summaries by source tissue in scaled tags per million. The tissue subtype table has
+    a different schema from hpa-v26-rna-tissue-fantom, which groups the same source by 46 tissue labels.
+  scale: 1,207,272 data rows, 18,292 gene IDs across 66 source tissue labels
+  size_bytes: 6610835
+  modalities:
+  - cage
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data#fantom_tissue_groups_rna
+  download_url: https://www.proteinatlas.org/download/tsv/rna_tissue_detail_fantom.tsv.zip
+  accessions:
+  - HPA v26.0:rna_tissue_detail_fantom.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas using FANTOM5
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: G20 can compare the anatomical coverage of normal colon references across CAGE and RNA sequencing.
+  agent_access: Read Gene, Gene name, Source tissue and Scaled Tags Per Million. The same directory contains
+    rna_tissue_detail_fantom_tissues.tsv.zip for all 66 labels and rna_tissue_detail_fantom_samples.tsv.zip
+    with 77 sample rows. Pin the archive digest and verify version 26.0, Ensembl 109, before reusing the live
+    download.
+  caveats: This detailed file contains no nTPM column. Preserve scaled tag units. The grouped FANTOM5 reference
+    overlaps these data. Sample rows do not establish the number of distinct donors. The HPA attribution licence
+    has third-party exceptions. Check source-specific permission before redistribution.
+- id: hpa-v26-gtex-tissue-isoforms
+  name: Human Protein Atlas v26.0 GTEx v10 transcript RNA by tissue
+  category: healthy-baseline
+  species:
+  - human
+  description: Transcript-level nTPM with Ensembl transcript and gene identifiers, gene symbols and tissue
+    labels. The related gene summary hpa-v26-rna-tissue-gtex uses the same source.
+  scale: 3,026,952 data rows, 84,082 transcript IDs and 19,965 gene IDs across 36 tissue labels
+  size_bytes: 14443360
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data#gtex_tissue_transcript_rna
+  download_url: https://www.proteinatlas.org/download/tsv/rna_isoform_tissue_gtex.tsv.zip
+  accessions:
+  - HPA v26.0:rna_isoform_tissue_gtex.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas using GTEx v10
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: G20 and G32 can check whether normal colon and lung references report the same tissue definitions
+      and gene coverage at transcript and gene levels.
+  agent_access: Use Transcript and Tissue as the row key. Keep the Ensembl Gene column for annotation. The
+    public description says 28 tissues. The file contains 36 labels. Only 25 match the 28 entries in rna_tissue_gtex_tissues.tsv.zip,
+    and colon occurs only on the transcript side of this comparison. Pin the archive digest and verify version
+    26.0, Ensembl 109, before reusing the live download.
+  caveats: These are processed RNA abundances. A transcript row cannot establish a protein isoform measurement.
+    Transcript counts are not participant counts. The HPA attribution licence has third-party exceptions. Check
+    source-specific permission before redistribution.
+- id: hpa-v26-hpa-tissue-isoforms
+  name: Human Protein Atlas v26.0 HPA transcript RNA by tissue
+  category: healthy-baseline
+  species:
+  - human
+  description: Transcript-level nTPM with Ensembl transcript and gene identifiers, gene symbols and tissue
+    labels. The related gene summary hpa-v26-rna-tissue-hpa uses the same source.
+  scale: 3,594,640 data rows, 89,866 transcript IDs and 20,162 gene IDs across 40 tissue labels
+  size_bytes: 17156051
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/tissue/data#hpa_tissue_transcript_rna
+  download_url: https://www.proteinatlas.org/download/tsv/rna_isoform_tissue_hpa.tsv.zip
+  accessions:
+  - HPA v26.0:rna_isoform_tissue_hpa.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: G20 and G32 can check whether normal colon and lung references report the same tissue definitions
+      and gene coverage at transcript and gene levels.
+  agent_access: Use Transcript and Tissue as the row key. Keep the Ensembl Gene column for annotation. All
+    40 labels occur in rna_tissue_hpa_tissues.tsv.zip in the same directory. Pin the archive digest and verify
+    version 26.0, Ensembl 109, before reusing the live download.
+  caveats: These are processed RNA abundances. A transcript row cannot establish a protein isoform measurement.
+    Transcript counts are not participant counts. The HPA attribution licence has third-party exceptions. Check
+    source-specific permission before redistribution.
+
+- id: hpa-v26-dvp-cell-type
+  name: Human Protein Atlas v26.0 deep visual proteomics by cell type
+  category: healthy-baseline
+  species:
+  - human
+  description: Protein intensities for the 27 anatomically defined cell types in the HPA deep visual proteomics
+    (DVP) release. A companion table maps each label to a group, class and tissue.
+  scale: 521,019 rows for 19,297 Ensembl gene IDs and 27 cell types spanning 14 tissues.
+  size_bytes: 3104067
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - spatial-proteomics
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/single+cell/dvp/data#cell_type_data
+  download_url: https://www.proteinatlas.org/download/tsv/dvp_cell_type.tsv.zip
+  accessions:
+  - HPA v26.0:dvp_cell_type.tsv.zip
+  - HPA v26.0:dvp_cell_types.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G20 and G32 can check normal reference coverage at the cell level and test whether a tissue of interest
+      was represented.
+  agent_access: Read Gene, Gene name, Cell type and Intensity. Map Cell type to Cell type name in dvp_cell_types.tsv.zip
+    in the same directory. Preserve blank intensities. Confirm the live release before reuse. ZIP SHA-256 5279d41af74474442325fc2f7603df0f7c55a8d6d8235073b8ebb515d24468ab.
+  caveats: The v26.0 DVP files cover 14 tissues from one donor. Neither colon nor rectum appears in the tissue
+    dictionary. The cell, group and sample products share source measurements. The cell types represent selected
+    regions. A missing value does not establish absence in other cells or tissues. Cite the Human Protein Atlas
+    and specific files. HPA copyrightable content is CC BY 4.0. Separate source terms may apply. Exactly 184,506
+    of the 521,019 cell type and gene combinations have a summary value. Every reported value has measurements
+    in strictly more than half the listed slots. All 1,099 combinations with exactly half measured are blank.
+    The methods statement about more than half missing leaves this boundary unclear.
+- id: hpa-v26-dvp-cell-group
+  name: Human Protein Atlas v26.0 deep visual proteomics and matched RNA by cell type group
+  category: healthy-baseline
+  species:
+  - human
+  description: The group table pairs a protein intensity field with a matched RNA nCPM field. The 24 groups
+    use 21 names unchanged and combine six remaining cell types into three pairs. A companion dictionary gives
+    each group and class.
+  scale: 463,128 rows for 19,297 Ensembl gene IDs and 24 cell type groups.
+  size_bytes: 3637701
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - spatial-proteomics
+  - rna-expression
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/single+cell/dvp/data#cell_type_group_data
+  download_url: https://www.proteinatlas.org/download/tsv/dvp_cell_type_group_data.tsv.zip
+  accessions:
+  - HPA v26.0:dvp_cell_type_group_data.tsv.zip
+  - HPA v26.0:dvp_cell_type_group_cell_type_groups.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G20 and G32 can assess what evidence the two grouped fields share and which observations are missing
+      from either source.
+  agent_access: Use the downloaded column headers. Cell type name matches Cell type group in dvp_cell_type_group_cell_type_groups.tsv.zip.
+    The RNA column is Matched nCPM. The 27-to-24 mapping is in dvp_cell_types.tsv.zip alongside hpa-v26-dvp-cell-type.
+    ZIP SHA-256 0c41fe06198b293a8a0dd1e838e1a9a89448769d72120ada274c29291cb1bdbd.
+  caveats: The v26.0 DVP files cover 14 tissues from one donor. Neither colon nor rectum appears in the tissue
+    dictionary. The cell, group and sample products share source measurements. The RNA clusters were selected
+    for anatomical correspondence. They do not establish paired donor measurements. See https://www.proteinatlas.org/humanproteome/single+cell/dvp/method.
+    Cite the Human Protein Atlas and specific files. HPA copyrightable content is CC BY 4.0. Separate source
+    terms may apply. A group has a value exactly when at least one member does. All 164,515 nonblank group values
+    equal the maximum available member intensity. The fallopian tube group is classified as ciliated and includes
+    secretory cells assigned a different class in the cell dictionary. Do not propagate the group class to all
+    members. The matched RNA column contains 5,271 blanks and 85,294 numeric zeros.
+- id: hpa-v26-dvp-samples
+  name: Human Protein Atlas v26.0 deep visual proteomics sample intensities
+  category: healthy-baseline
+  species:
+  - human
+  description: The sample table retains protein intensity and replicate fields for the same 27 cell types summarized
+    in hpa-v26-dvp-cell-type. Sample labels and cell type plus replicate combinations each have 19,297 gene
+    rows.
+  scale: 2,470,016 rows for 19,297 Ensembl gene IDs across 128 sample labels and 27 cell types. Two, four or
+    five replicate slots per cell type.
+  size_bytes: 20017555
+  modalities:
+  - mass-spectrometry
+  - proteomics
+  - spatial-proteomics
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/single+cell/dvp/data#sample_data
+  download_url: https://www.proteinatlas.org/download/tsv/dvp_sample_data.tsv.zip
+  accessions:
+  - HPA v26.0:dvp_sample_data.tsv.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G20 and G32 can audit missing measurements and replicate requirements behind the reported protein
+      summaries.
+  agent_access: The fields are Gene, Gene name, Sample name, Cell type, Replicate and Intensity. Retain replicate
+    availability within cell type. Preserve blanks separately from numerical zeros. ZIP SHA-256 c4e85daa198bd34b0517a6e415268fd9bf16139c2c8f849835d304b30ac3bd1f.
+  caveats: The v26.0 DVP files cover 14 tissues from one donor. Neither colon nor rectum appears in the tissue
+    dictionary. The cell, group and sample products share source measurements. The 128 sample labels cannot
+    be counted as 128 donors. See https://www.proteinatlas.org/humanproteome/single+cell/dvp/method. Cite the
+    Human Protein Atlas and specific files. HPA copyrightable content is CC BY 4.0. Separate source terms may
+    apply. The 128 slots consist of 24 cell types with five each, one with four and two with two. The 2,470,016
+    rows include 856,557 nonblank intensities. The cell summary is blank for 786 one-of-two and 313 two-of-four
+    measurements. Use the actual number of slots per label.
+- id: hpa-v26-single-cell-read-counts
+  name: Human Protein Atlas v26.0 single-cell and single-nucleus RNA read count matrices
+  category: healthy-baseline
+  species:
+  - human
+  description: The release page describes a gene-by-cell count matrix and a corresponding cell metadata table
+    for each of 36 source datasets. The ZIP directory confirms 36 folders each containing two TSV files.
+  scale: 36 source directories and 72 TSV files, totaling 55,366,782,822 uncompressed bytes according to the
+    ZIP directory.
+  size_bytes: 3631591573
+  modalities:
+  - single-cell-rna-seq
+  - single-nucleus-rna-seq
+  - read-counts
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/humanproteome/single+cell/single+cell+type/data#datasets
+  download_url: https://www.proteinatlas.org/download/tsv/rna_single_cell_read_count.zip
+  accessions:
+  - HPA v26.0:rna_single_cell_read_count.zip
+  access: open
+  license: unknown
+  license_url: https://www.proteinatlas.org/about/licence
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    - 10.1126/sciadv.abh2169
+    - PMID:34321199
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G20 and G32 can trace the denominators of normal single-cell reference summaries to the underlying
+      data sources.
+  agent_access: Check available storage before download. The public release page also links rna_single_cell_datasets.tsv.zip
+    and rna_single_cell_clusters.tsv.zip, cataloged under hpa-v26-single-cell-cluster-rna. Check the source-specific
+    tissue and technique before comparing matrices.
+  caveats: The public page and ZIP directory were verified. Individual matrix contents were not audited. This
+    archive overlaps the HPA single-cell summaries. Cell and nucleus counts are not independent donor counts.
+    Check the underlying study terms before reuse. Cite the Human Protein Atlas and specific files. HPA copyrightable
+    content is CC BY 4.0. Separate source terms may apply.
+
+- id: gse150027-colon-crypt-organoid-ethanol
+  name: Normal colon crypt organoids with paired ethanol and control RNA sequencing (Devall et al., 2021)
+  category: healthy-baseline
+  species:
+  - human
+  description: The same 34 human colon organoid lines were measured under control and ethanol exposure. GEO treatment
+    and tissue fields identify 18 proximal and 16 distal pairs.
+  scale: 68 paired-end RNA-seq libraries in 34 pairs. ENA lists 136 FASTQ files and 6,946,992,449 read pairs.
+    GEO lists 57,839 distinct Ensembl gene rows.
+  size_bytes: 261900690001
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - csv.gz
+  - fastq.gz
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150027&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE150nnn/GSE150027/suppl/GSE150027_Etoh_counts.csv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA630954&result=read_run&fields=run_accession,secondary_study_accession,study_accession,experiment_accession,sample_accession,sample_alias,scientific_name,library_name,library_layout,library_strategy,library_selection,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp,instrument_model,sample_title&format=tsv&limit=0
+  accessions:
+  - GSE150027
+  - PRJNA630954
+  - SRP260420
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/s41598-020-80240-1
+    - PMID:33432071
+    verified_on: '2026-12-30'
+  last_updated: '2021-03-25'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 and EP-003 can use this epithelial model to check expression of candidate source genes. Splice-specific
+      checks require the sequencing reads.
+  agent_access: Read the gzipped count table and https://ftp.ncbi.nlm.nih.gov/geo/series/GSE150nnn/GSE150027/matrix/GSE150027_series_matrix.txt.gz.
+    Match both BioSample and experiment identifiers to the tab-separated ENA report. Split fastq_ftp, fastq_bytes
+    and fastq_md5 together in mate order. Match the two conditions by the numeric suffix of the title. The part
+    before the colon identifies the count column. Treat the 34 control and 34 ethanol libraries as paired. Analyze
+    proximal and distal cultures separately.
+  caveats: No explicit dataset redistribution license was verified. Size covers the linked FASTQ files. File
+    links and metadata were checked without downloading the raw reads. The 316,449-run srav3h snapshot contains
+    none of these runs. Missing records cannot establish absence of expression. Culture expression alone cannot
+    establish peptide presentation in native crypts. Donor overlap with other organoid studies is unknown.
+- id: gse230067-right-colon-stem-enriched-organoids
+  name: Stem-cell-enriched human right colon organoids and RNA sequencing (Devall et al., 2023)
+  category: healthy-baseline
+  species:
+  - human
+  description: This study profiled 15 organoid preparations from healthy right colon collected at colonoscopy.
+    The cultures enrich for stem cells. The paper examined variation in colorectal cancer risk factors.
+  scale: 15 paired-end RNA-seq libraries. ENA lists 30 FASTQ files and 725,701,857 read pairs. GEO lists 60,664
+    distinct Ensembl gene rows.
+  size_bytes: 60021158280
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - csv.gz
+  - fastq.gz
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE230067&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE230nnn/GSE230067/suppl/GSE230067_counts.csv.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA957299&result=read_run&fields=run_accession,secondary_study_accession,study_accession,experiment_accession,sample_accession,sample_alias,scientific_name,library_name,library_layout,library_strategy,library_selection,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp,instrument_model,sample_title&format=tsv&limit=0
+  accessions:
+  - GSE230067
+  - PRJNA957299
+  - SRP433405
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.3390/cancers15143550
+    - PMID:37509213
+    verified_on: '2026-12-30'
+  last_updated: '2023-08-08'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 and EP-003 can use this epithelial model to check expression of candidate source genes. Splice-specific
+      checks require the sequencing reads.
+  agent_access: Read the gzipped count table and https://ftp.ncbi.nlm.nih.gov/geo/series/GSE230nnn/GSE230067/matrix/GSE230067_series_matrix.txt.gz.
+    Match both BioSample and experiment identifiers to the tab-separated ENA report. Split fastq_ftp, fastq_bytes
+    and fastq_md5 together in mate order. Prefix the deposited sample title with P to match count columns. The
+    authors call the file raw counts, but 60,771 entries across 6,805 genes are fractional. Check quantification
+    before using models that require integers.
+  caveats: No explicit dataset redistribution license was verified. Size covers the linked FASTQ files. File
+    links and metadata were checked without downloading the raw reads. The 316,449-run srav3h snapshot contains
+    none of these runs. Missing records cannot establish absence of expression. Culture expression alone cannot
+    establish peptide presentation in native crypts. Donor overlap with other organoid studies is unknown.
+
+- id: e-mtab-5015-intestinal-epithelium-and-organoids
+  name: Purified intestinal epithelial cells and organoids in human development (E-MTAB-5015)
+  category: healthy-baseline
+  species:
+  - human
+  description: Paired-end RNA sequencing profiles purified cells and organoids from the juvenile terminal ileum
+    and sigmoid colon and from fetal proximal and distal gut. The study links source and culture state to intestinal
+    region.
+  scale: 50 experiments, 27 individual labels and 100 FASTQ files. The sample sheet assigns 30 experiments to
+    purified cells and 20 to organoids. There are 32 juvenile and 18 fetal experiments.
+  size_bytes: 87643025046
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - fastq.gz
+  - json
+  landing_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-5015
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP016816&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - E-MTAB-5015
+  - ERP016816
+  - PRJEB15114
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ArrayExpress in BioStudies and ENA
+    key_refs:
+    - 10.1136/gutjnl-2017-314817
+    - PMID:29141958
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 and EP-003 can challenge a suggested colon-specific RNA signal against intestinal regions and developmental
+      states. The culture contrast helps identify signals that differ from primary epithelium.
+  agent_access: The BioStudies record links the sample sheet. Join Comment[ENA_RUN] and Comment[ENA_EXPERIMENT]
+    to the ENA report. Match the BioSample to Comment[BioSD_SAMPLE]. The recount3 sample key uses Comment[ENA_SAMPLE]
+    instead. The 100 rows in the SDRF represent mate files. Check both FASTQ_URI values per paired run. Filter
+    by biosource type, developmental stage and sampling site.
+  caveats: Keep the four site groups and two cell sources separate. Only 49 of the 50 RNA runs appear in the
+    checked recount3 SRA metadata. One purified juvenile sigmoid sample is absent. Do not infer adult coverage
+    or donor independence from culture or lane counts. ENA reports the FASTQ size. Metadata and file links were
+    verified. No explicit dataset redistribution license was verified.
+  download_url: https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/015/E-MTAB-5015/Files/E-MTAB-5015.sdrf.txt
+- id: e-mtab-6516-intestinal-organoids-biopsy-storage
+  name: Intestinal organoids derived from fresh or frozen human biopsies (E-MTAB-6516)
+  category: healthy-baseline
+  species:
+  - human
+  description: Single-end RNA sequencing measures organoids derived from biopsies of colon, ileum and duodenum.
+    The study compares fresh and frozen source material. The sample sheet labels the preparations normal.
+  scale: 129 FASTQ files and runs across 26 experiments and nine individual labels. Colon contributes 75 runs
+    from 15 experiments, duodenum 35 from seven and ileum 19 from four.
+  size_bytes: 19918937465
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - fastq.gz
+  - json
+  landing_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-6516
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP106996&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - E-MTAB-6516
+  - ERP106996
+  - PRJEB25108
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ArrayExpress in BioStudies and ENA
+    key_refs:
+    - 10.1016/j.jcmgh.2018.04.008
+    - PMID:30105282
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 and EP-003 can check a candidate transcript in additional non-tumor intestinal models while guarding
+      against technical replication.
+  agent_access: The BioStudies record links the sample sheet. Join Comment[ENA_RUN] and Comment[ENA_EXPERIMENT]
+    to the ENA report. Match the BioSample to Comment[BioSD_SAMPLE]. The recount3 sample key uses Comment[ENA_SAMPLE]
+    instead. All 129 RNA runs match the recount3 SRA metadata. Aggregate by experiment before modeling storage
+    state. Keep the individual labels as the blocking variable.
+  caveats: Twenty-five experiments have five runs each and one has four. The colon subset has 11 fresh-source
+    and four frozen-source experiments. These cultures cannot establish expression in native crypts. ENA reports
+    the FASTQ size. Metadata and file links were verified. No explicit dataset redistribution license was verified.
+  download_url: https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/516/E-MTAB-6516/Files/E-MTAB-6516.sdrf.txt
+
+- id: hpa-v22-normal-ihc
+  name: Human Protein Atlas v22.0 archived normal-tissue protein grades
+  category: healthy-baseline
+  species:
+  - human
+  description: Archived human immunohistochemistry annotations for normal tissue, indexed by Ensembl gene,
+    tissue and cell type with expression and reliability categories. The six fields omit a separate IHC tissue
+    name. The source identifies Ensembl 103.38.
+  scale: 1,194,479 annotation rows across 15,318 distinct Ensembl gene IDs in the main file. Counts exclude
+    the header.
+  size_bytes: 5606031
+  modalities:
+  - immunohistochemistry
+  - protein-expression
+  formats:
+  - tsv
+  - zip
+  landing_url: https://v22.proteinatlas.org/about/download
+  download_url: https://v22.proteinatlas.org/download/normal_tissue.tsv.zip
+  license: CC-BY-SA-3.0
+  license_url: https://v22.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G32 can test whether a normal tissue reference persists when the published atlas changes. Keep earlier
+      annotations separate from the current release.
+  agent_access: Public ZIP without login. Verify version 22.0 and main archive SHA-256 8453c46c6f4690428c029cf1d7e8dba289ae33b288f874b00105a008dbe62ff7
+    before joining by Ensembl ID and exact tissue and cell labels.
+  caveats: Rows are annotations. Versions can reuse specimens, images and antibodies. Missing entries and labels
+    such as N/A do not count as Not detected. Verify panel coverage and distinguish grade from reliability.
+    A normal reference does not establish safety. Preserve attribution and applicable ShareAlike terms when
+    sharing adaptations.
+- id: hpa-v23-normal-ihc
+  name: Human Protein Atlas v23.0 archived normal-tissue protein grades
+  category: healthy-baseline
+  species:
+  - human
+  description: Archived human immunohistochemistry annotations for normal tissue, indexed by Ensembl gene,
+    tissue and cell type with expression and reliability categories. The six fields omit a separate IHC tissue
+    name. The source identifies Ensembl 109.
+  scale: 1,197,500 annotation rows across 15,303 distinct Ensembl gene IDs in the main file. Counts exclude
+    the header.
+  size_bytes: 5615221
+  modalities:
+  - immunohistochemistry
+  - protein-expression
+  formats:
+  - tsv
+  - zip
+  landing_url: https://v23.proteinatlas.org/about/download
+  download_url: https://v23.proteinatlas.org/download/normal_tissue.tsv.zip
+  license: CC-BY-SA-3.0
+  license_url: https://v23.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G32 can test whether a normal tissue reference persists when the published atlas changes. Keep earlier
+      annotations separate from the current release.
+  agent_access: Public ZIP without login. Verify version 23.0 and main archive SHA-256 11f1c10095ac4ced74a38faf1257ae924d623139b9d80f4585c8d685c36213f6
+    before joining by Ensembl ID and exact tissue and cell labels.
+  caveats: Rows are annotations. Versions can reuse specimens, images and antibodies. Missing entries and labels
+    such as N/A do not count as Not detected. Verify panel coverage and distinguish grade from reliability.
+    A normal reference does not establish safety. Preserve attribution and applicable ShareAlike terms when
+    sharing adaptations.
+- id: hpa-v24-normal-ihc
+  name: Human Protein Atlas v24.1 archived normal-tissue protein grades
+  category: healthy-baseline
+  species:
+  - human
+  description: Archived human immunohistochemistry annotations for normal tissue, indexed by Ensembl gene,
+    tissue and cell type with expression and reliability categories. The seven fields include both Tissue and
+    IHC tissue name. The source identifies Ensembl 109.
+  scale: 1,198,185 annotation rows across 15,302 distinct Ensembl gene IDs in the main file. Counts exclude
+    the header.
+  size_bytes: 5721486
+  modalities:
+  - immunohistochemistry
+  - protein-expression
+  formats:
+  - tsv
+  - zip
+  landing_url: https://v24.proteinatlas.org/humanproteome/tissue/data
+  download_url: https://v24.proteinatlas.org/download/tsv/normal_ihc_data.tsv.zip
+  license: CC-BY-SA-4.0
+  license_url: https://v24.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G32 can test whether a normal tissue reference persists when the published atlas changes. Keep earlier
+      annotations separate from the current release.
+  agent_access: Public ZIP without login. Verify version 24.1 and main archive SHA-256 71dd993e032ad40f91dd2885dd65a59f522fad008fcfe6affb0862056ad818c6
+    before joining by Ensembl ID and exact tissue and cell labels. The same directory contains normal_ihc_tissues.tsv.zip
+    and normal_ihc_cell_types.tsv.zip for the standard panel.
+  caveats: Rows are annotations. Versions can reuse specimens, images and antibodies. Missing entries and labels
+    such as N/A do not count as Not detected. Verify panel coverage and distinguish grade from reliability.
+    A normal reference does not establish safety. Preserve attribution and applicable ShareAlike terms when
+    sharing adaptations.
+- id: hpa-v25-normal-ihc
+  name: Human Protein Atlas v25.1 archived normal-tissue protein grades
+  category: healthy-baseline
+  species:
+  - human
+  description: Archived human immunohistochemistry annotations for normal tissue, indexed by Ensembl gene,
+    tissue and cell type with expression and reliability categories. The seven fields include both Tissue and
+    IHC tissue name. The source identifies Ensembl 109.
+  scale: 1,199,675 annotation rows across 15,312 distinct Ensembl gene IDs in the main file. Counts exclude
+    the header.
+  size_bytes: 5732831
+  modalities:
+  - immunohistochemistry
+  - protein-expression
+  formats:
+  - tsv
+  - zip
+  landing_url: https://v25.proteinatlas.org/humanproteome/tissue/data
+  download_url: https://v25.proteinatlas.org/download/tsv/normal_ihc_data.tsv.zip
+  license: CC-BY-4.0
+  license_url: https://v25.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas
+    key_refs:
+    - 10.1126/science.1260419
+    - PMID:25613900
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G32 can test whether a normal tissue reference persists when the published atlas changes. Keep earlier
+      annotations separate from the current release.
+  agent_access: Public ZIP without login. Verify version 25.1 and main archive SHA-256 fa2315e5a53ecffd9427a5bfe219c8cc41b54089ef6f6be7b5d79b5455e0677f
+    before joining by Ensembl ID and exact tissue and cell labels. The same directory contains normal_ihc_tissues.tsv.zip
+    and normal_ihc_cell_types.tsv.zip for the standard panel. The four files with normal_ihc_at_ or normal_ihc_ea_
+    prefixes list additional tissues and extended annotations. The two standard dictionaries expand to the
+    same bytes as in 26.0.
+  caveats: Rows are annotations. Versions can reuse specimens, images and antibodies. Missing entries and labels
+    such as N/A do not count as Not detected. Verify panel coverage and distinguish grade from reliability.
+    A normal reference does not establish safety. Preserve attribution. Of 2,050 gene IDs present in 25.1 but
+    missing from 26.0, 1,821 had only N/A in the earlier Level column. Of the remaining 229, 227 had at least
+    one Low, Medium or High grade.
+
+- id: richs-placenta-srp068290
+  name: Rhode Island Child Health Study term placental RNA sequencing
+  category: healthy-baseline
+  species:
+  - human
+  description: The Rhode Island Child Health Study (RICHS) describes healthy term human placentas. All 20 RNA
+    libraries in ENA are labeled term placenta and use paired reads on HiSeq 2000.
+  scale: 20 runs with distinct sample accessions and 40 FASTQ files. Size covers the selected ENA FASTQ files.
+  size_bytes: 82113310607
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA308450
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP068290&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - SRP068290
+  - PRJNA308450
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI BioProject and EMBL-EBI ENA
+    key_refs:
+    - PRJNA308450
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether sequences proposed as cancer-restricted occur in term placenta, a tissue rarely represented
+      in adult reference panels.
+  agent_access: The ENA table supplies FASTQ links, byte counts and MD5 checksums. All 20 RNA runs matched Snaptron
+    SRAv3h by run, experiment, spot count and base count. Select RNA-Seq by library_strategy.
+  caveats: The project describes 19 placentas while ENA lists 20 distinct sample accessions. Keep the donor
+    count unresolved. Placental RNA supports a tissue exposure check only. Verify reuse terms before commercial
+    analysis.
+- id: placenta-diabetes-srp145663
+  name: Placental RNA sequencing in a study of gestational and pregestational diabetes
+  category: healthy-baseline
+  species:
+  - human
+  description: The study compares placentas in gestational diabetes, pregestational diabetes and control pregnancies.
+    The paired HiSeq 2000 runs average 200 bases per spot in 45 runs and 186 in 20 runs.
+  scale: 65 runs with distinct sample accessions and 130 FASTQ files. Size covers the selected ENA FASTQ files.
+  size_bytes: 402348380411
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA471333
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP145663&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - SRP145663
+  - PRJNA471333
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI BioProject and EMBL-EBI ENA
+    key_refs:
+    - PRJNA471333
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Assess the presence of candidate transcript segments in a maternal health cohort and identify possible
+      expression outside the tumor.
+  agent_access: The ENA table supplies FASTQ links, byte counts and MD5 checksums. All 65 RNA runs matched Snaptron
+    SRAv3h by run, experiment, spot count and base count. Select RNA-Seq by library_strategy.
+  caveats: This panel mixes clinical groups. The checked run table does not assign each run to a group. Avoid
+    treating all 65 as healthy controls or inferring condition from read length. Verify reuse terms before commercial
+    analysis.
+- id: placenta-obesity-rna-srp151615
+  name: Placental RNA subset of a human pregravid obesity study
+  category: healthy-baseline
+  species:
+  - human
+  description: The RNA subset comprises 13 single-end NextSeq 500 runs with 101 bases per spot. Sample labels
+    identify placentas from six lean and seven obese participants.
+  scale: 13 runs with distinct sample accessions and 13 FASTQ files. Size covers the selected ENA FASTQ files.
+  size_bytes: 31673200754
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA478464
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP151615&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - SRP151615
+  - PRJNA478464
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI BioProject and EMBL-EBI ENA
+    key_refs:
+    - PRJNA478464
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Extend normal-tissue RNA checks for candidate noncanonical peptides to a placental study with two maternal
+      weight groups.
+  agent_access: The ENA table supplies FASTQ links, byte counts and MD5 checksums. All 13 RNA runs matched Snaptron
+    SRAv3h by run, experiment, spot count and base count. Select RNA-Seq by library_strategy.
+  caveats: The project title also mentions blood and the study describes a larger cohort. The 13 RNA runs have
+    placental labels. Exclude the 16 AMPLICON runs from the RNA panel and keep the two groups distinguishable.
+    Verify reuse terms before commercial analysis.
+
+- access: open
+  accessions:
+  - GSE86064
+  - SRP082973
+  - PRJNA340161
+  agent_access: Read the ENA run report as TSV and group the human RNA-seq rows by sample and experiment. Use
+    the FASTQ links with their byte counts and MD5 values.
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP082973&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  category: healthy-baseline
+  caveats: Preserve airway compartment, smoking and culture labels. A sample accession need not represent a distinct
+    donor. No study-specific reuse license was verified. Check terms before commercial reuse.
+  description: The series compares epithelial and basal cells from large and small airways in a study of HMGA1
+    and airway differentiation. The archive includes samples with different smoking histories.
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86064/suppl/
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  id: airway-basal-hmga1-gse86064
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86064&targ=self&form=text&view=full
+  license: unknown
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  name: Human airway epithelial and basal cell RNA profiles (GSE86064)
+  provenance:
+    key_refs:
+    - 10.18632/oncotarget.24511
+    - PMID:29581847
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether candidate lung RNA junctions also occur in human airway cell populations.
+  scale: 77 human RNA-seq runs across 77 experiment accessions and 77 sample accessions, with 154 FASTQ files.
+    The size covers these compressed FASTQs.
+  size_bytes: 347715418962
+  species:
+  - human
+- access: open
+  accessions:
+  - GSE30708
+  - SRP007481
+  - PRJNA144369
+  agent_access: Read the ENA run report as TSV and group the human RNA-seq rows by sample and experiment. Use
+    the FASTQ links with their byte counts and MD5 values.
+  api: https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession%3D%22PRJNA144369%22+AND+tax_eq%289606%29+AND+library_strategy%3D%22RNA-Seq%22&fields=study_accession%2Csecondary_study_accession%2Cstudy_title%2Cstudy_alias%2Crun_accession%2Cexperiment_accession%2Csample_accession%2Csample_alias%2Clibrary_strategy%2Clibrary_source%2Clibrary_layout%2Cinstrument_model%2Cscientific_name%2Cread_count%2Cbase_count%2Cfastq_bytes%2Cfastq_md5%2Cfastq_ftp&format=tsv&limit=0
+  category: healthy-baseline
+  caveats: Use only the two human experiments SRX083159 and SRX083160. The other nine runs have a different organism
+    label. No study-specific reuse license was verified. Check terms before commercial reuse.
+  description: Two human RNA libraries from endometrial stromal cells form the selected view. The parent project
+    contains eleven runs across several species.
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  id: endometrial-stroma-human-rna-gse30708
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30708&targ=self&form=text&view=full
+  license: unknown
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  name: Human endometrial stromal RNA subset (GSE30708)
+  provenance:
+    key_refs:
+    - 10.1038/ng.917
+    - 10.1016/j.celrep.2014.12.052
+    - PMID:21946353
+    - PMID:25640180
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check human reproductive tissue expression as a possible source of low-frequency RNA signals.
+  scale: 2 human RNA-seq runs across 2 experiment accessions and 2 sample accessions, with 2 FASTQ files. The
+    size covers these compressed FASTQs.
+  size_bytes: 3441001249
+  species:
+  - human
