@@ -97032,3 +97032,56 @@
     why: 'Orthogonal Norwegian CC-BY-4.0 cohort for EP-003-HUMAN-MSS-CRC and G29 directly quantifying RNA-vs-protein discordance (rho=+0.093 across 1,472 shared genes; direct FAP protein -1.92 log2 vs flat RNA +0.06) between primary CRC and liver metastasis biopsies.'
   agent_access: 'Direct open HTTPS downloads of mmc1.xlsx, mmc3.xlsx, mmc4.xlsx, and mmc5.xlsx from PMC OA S3 bucket (no authentication required).'
   caveats: 'Supplementary mmc3.xlsx provides gene-level limma differential expression tables rather than per-biopsy expression matrices; filter strictly to CRC sheets/rows when analyzing EP-003-HUMAN-MSS-CRC (exclude PDAC).'
+
+- id: gse227059-glioblastoma-epigenetic
+  category: cancer-genomics
+  species:
+  - human
+  name: Epigenetic treatment in glioblastoma, dermal fibroblast and astrocyte cultures (GSE227059)
+  description: Human B36, B49 and B66 glioblastoma stem cell models and four fibroblast or astrocyte culture
+    labels (hFB, qhFB, NHA and qNHA) under vehicle or combined decitabine plus panobinostat. Each design includes
+    two replicate labels for each of mRNA sequencing, nanoCAGE, ATAC and bisulfite sequencing.
+  scale: 112 paired runs across two GEO platforms, 28 per assay and 224 compressed FASTQ files. Size covers the
+    ENA FASTQ manifest only. GEO links 98 processed tracks, including combined methylation replicates.
+  size_bytes: 961728749406
+  modalities:
+  - bulk-rna-seq
+  - CAGE
+  - atac-seq
+  - dna-methylation
+  - drug-response
+  formats:
+  - fastq
+  - gzip
+  - tsv
+  - bigwig
+  - bedgraph
+  - bed
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227059
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA942972&result=read_run&fields=run_accession,secondary_study_accession,study_accession,experiment_accession,sample_accession,sample_alias,scientific_name,library_name,library_layout,library_strategy,library_selection,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227059/matrix/
+  accessions:
+  - GSE227059
+  - PRJNA942972
+  - SRP426514
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO, EMBL-EBI ENA and the study authors
+    key_refs:
+    - 10.1038/s41588-024-01880-x
+    - PMID:39223316
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare transcription start and regional RNA signals in treated tumor and non-tumor cultures when checking
+      G28 source assignments. The measurements do not resolve translation or HLA display.
+  agent_access: Fetch the ENA file report for paired FASTQ locations, sizes and MD5. Join both GEO platform matrices
+    by sample alias, BioSample and experiment. Use title fields to split the 56 RNA-Seq runs equally between
+    mRNA and nanoCAGE and to distinguish culture states. Sample records link hg38 tracks.
+  caveats: The seven labels do not represent seven independent donors. Combine technical material only within
+    a verified assay and model. Linked to PXD039893 in the same glioblastoma study. No direct SCLC or MSS CRC
+    cohort. Control cultures cannot establish normal tissue safety. Separate controlled-access resources discussed
+    in the article are excluded. Verify commercial and redistribution rights.
