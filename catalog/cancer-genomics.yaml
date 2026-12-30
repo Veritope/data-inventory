@@ -105339,3 +105339,46 @@
   caveats: CC BY-NC-ND 4.0. Obtain separate rights for commercial use or distribution of adaptations. No extraction
     of outcomes, treatment planning values, individual observations or supplements here. Retrospective grading
     and prospective assessments can have different coverage.
+
+- id: wang-2018-gastric-staining-aggregate-parent
+  name: Gastric carcinoma compartment staining counts in the source series (Wang et al., 2018)
+  category: cancer-genomics
+  species:
+  - human
+  description: Public aggregate staining classifications from a consecutive series of gastric cancer cases
+    at Fudan University Shanghai Cancer Center in 2010–2012. The patient counts distinguish tumor cells, infiltrating
+    immune cells and either compartment.
+  scale: 550 cases. Results report 95 positive in tumor cells, 190 in immune cells and 205 in either. The implied
+    overlap is 80 if the three counts concern the same 550 cases.
+  modalities:
+  - immunohistochemistry
+  - histopathology
+  - protein-expression
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29673110&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC6010739.1/PMC6010739.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC6010739
+  provenance:
+    maintainer: Wang et al., Cancer medicine / PubMed Central
+    key_refs:
+    - PMID:29673110
+    - DOI:10.1002/cam4.1502
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can audit compartment overlap, missing comparator denominators and selection into a later comparison
+      using prior material.
+  agent_access: No login is required. Verify version 1 and the XML checksum at https://pmc-oa-opendata.s3.amazonaws.com/PMC6010739.1/PMC6010739.1.json.
+    Use the abstract, Results (XML cam41502-sec-0008) and Table 1 header for aggregate counting facts. Check
+    the linked later selection via PMID 32489322, XML Sec4 and reference 17.
+  caveats: The non-neoplastic epithelial statement in the Results paragraph lacks its own frequency denominator
+    there. PMID 32489322 reports selection of 152 cases from this earlier study and gives 114 positive and
+    38 negative whole sections. Do not count these reports as independent or assume unchanged classifications
+    across the two readings.
