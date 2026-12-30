@@ -75,7 +75,9 @@ controlled = [d for d in data if d["access"] == "controlled-access"]
 
 ### Publish and verify the record
 
-Start with a clean checkout based on the current `origin/main`. Replace the example ID and category below. Rebuild the indexes, inspect the staged changes and verify that existing records are intact. Stop if any check fails.
+Start with a clean checkout based on the current `origin/main`. Replace the example ID and category below. Put quotes around YAML text that contains a colon followed by a space, including continuation lines. For example, use `description: 'Biopsies: 100 limited-stage and 261 extensive-stage samples.'` A single malformed field can prevent every worker from rebuilding the index.
+
+**Build before pushing.** Commit the YAML and its generated files together. If a check fails, correct the source and repeat the build before publishing. The example checks a single new record. For a batch, stage each changed category and compare the full set of expected new IDs.
 
 ```bash
 dataset_id=my-cohort-slug
@@ -83,8 +85,29 @@ category=cancer-genomics
 python3 scripts/build_index.py &&
 git add -- "catalog/$category.yaml" index.json index.csv stats.json by-category.md by-program.md README.md &&
 git -c core.whitespace=cr-at-eol diff --cached --check &&
+git diff --quiet -- catalog/ index.json index.csv stats.json by-category.md by-program.md README.md &&
 git diff --cached --stat &&
-git diff --cached -- "catalog/$category.yaml"
+git diff --cached -- "catalog/$category.yaml" &&
+python3 - "$dataset_id" "$category" <<'PY'
+import json, subprocess, sys, yaml
+def staged(path):
+    return subprocess.check_output(["git", "show", ":" + path])
+def by_id(raw):
+    rows = json.loads(raw)
+    result = {row["id"]: row for row in rows}
+    if len(result) != len(rows):
+        raise SystemExit("Duplicate ID in the index")
+    return result
+key, category = sys.argv[1:]
+before = by_id(subprocess.check_output(["git", "show", "HEAD:index.json"]))
+after = by_id(staged("index.json"))
+if after.keys() - before.keys() != {key} or any(after.get(k) != v for k, v in before.items()):
+    raise SystemExit("Unexpected additions, removals or changes in the staged index")
+matches = [r for r in yaml.safe_load(staged(f"catalog/{category}.yaml")) if r["id"] == key]
+if len(matches) != 1 or any(after[key].get(k) != v for k, v in matches[0].items()):
+    raise SystemExit("Staged YAML and index disagree")
+print("Ready for review", key, "with", len(before), "earlier entries unchanged")
+PY
 ```
 
 After reviewing the diff, publish and compare the record with a fresh copy from GitHub.
