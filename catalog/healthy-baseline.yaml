@@ -9270,14 +9270,18 @@
   caveats: The v26.0 DVP files cover 14 tissues from one donor. Neither colon nor rectum appears in the tissue
     dictionary. The cell, group and sample products share source measurements. The cell types represent selected
     regions. A missing value does not establish absence in other cells or tissues. Cite the Human Protein Atlas
-    and specific files. HPA copyrightable content is CC BY 4.0. Separate source terms may apply.
+    and specific files. HPA copyrightable content is CC BY 4.0. Separate source terms may apply. Exactly 184,506
+    of the 521,019 cell type and gene combinations have a summary value. Every reported value has measurements
+    in strictly more than half the listed slots. All 1,099 combinations with exactly half measured are blank.
+    The methods statement about more than half missing leaves this boundary unclear.
 - id: hpa-v26-dvp-cell-group
   name: Human Protein Atlas v26.0 deep visual proteomics and matched RNA by cell type group
   category: healthy-baseline
   species:
   - human
-  description: The group table pairs a protein intensity field with a matched RNA nCPM field. The 24 group
-    names are distinct from the 27 source cell types. A companion dictionary gives each group and class.
+  description: The group table pairs a protein intensity field with a matched RNA nCPM field. The 24 groups
+    use 21 names unchanged and combine six remaining cell types into three pairs. A companion dictionary gives
+    each group and class.
   scale: 463,128 rows for 19,297 Ensembl gene IDs and 24 cell type groups.
   size_bytes: 3637701
   modalities:
@@ -9315,7 +9319,10 @@
     dictionary. The cell, group and sample products share source measurements. The RNA clusters were selected
     for anatomical correspondence. They do not establish paired donor measurements. See https://www.proteinatlas.org/humanproteome/single+cell/dvp/method.
     Cite the Human Protein Atlas and specific files. HPA copyrightable content is CC BY 4.0. Separate source
-    terms may apply.
+    terms may apply. A group has a value exactly when at least one member does. All 164,515 nonblank group values
+    equal the maximum available member intensity. The fallopian tube group is classified as ciliated and includes
+    secretory cells assigned a different class in the cell dictionary. Do not propagate the group class to all
+    members. The matched RNA column contains 5,271 blanks and 85,294 numeric zeros.
 - id: hpa-v26-dvp-samples
   name: Human Protein Atlas v26.0 deep visual proteomics sample intensities
   category: healthy-baseline
@@ -9359,7 +9366,9 @@
     dictionary. The cell, group and sample products share source measurements. The 128 sample labels cannot
     be counted as 128 donors. See https://www.proteinatlas.org/humanproteome/single+cell/dvp/method. Cite the
     Human Protein Atlas and specific files. HPA copyrightable content is CC BY 4.0. Separate source terms may
-    apply.
+    apply. The 128 slots consist of 24 cell types with five each, one with four and two with two. The 2,470,016
+    rows include 856,557 nonblank intensities. The cell summary is blank for 786 one-of-two and 313 two-of-four
+    measurements. Use the actual number of slots per label.
 - id: hpa-v26-single-cell-read-counts
   name: Human Protein Atlas v26.0 single-cell and single-nucleus RNA read count matrices
   category: healthy-baseline
