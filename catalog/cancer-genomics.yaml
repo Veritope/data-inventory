@@ -98561,3 +98561,128 @@
     and counts do not show individual coexpression or tumor specificity. Preserve attribution. Carcinoid, Head
     and neck cancer, and Thyroid cancer each have only one to four people scored per available row. All three
     pairs missing from the 20-label grid are in Carcinoid.
+
+- id: zannoni-2025-ovarian-reader-agreement
+  name: Ovarian cancer folate receptor alpha scoring agreement among twelve readers (Zannoni et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: The published human ovarian carcinoma series reports aggregate interobserver agreement for control
+    adequacy and staining intensity. The four-person reference panel and twelve readers have different roles.
+    Counts and Fleiss coefficients are available in the main article.
+  scale: 37 cases assessed by 12 observers. For control adequacy, 35 cases were unanimously adequate and one
+    unanimously inadequate. For binary staining intensity, 31 cases had unanimous calls and six had mixed calls.
+  modalities:
+  - immunohistochemistry
+  - histopathology
+  - protein-expression
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40869006&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC12387075.1/PMC12387075.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC12387075
+  provenance:
+    maintainer: Zannoni et al., International journal of molecular sciences / PubMed Central
+    key_refs:
+    - PMID:40869006
+    - DOI:10.3390/ijms26167687
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can test whether reported reader agreement can be reconstructed from published aggregate counts.
+      This does not establish diagnostic truth or tumor selectivity.
+  agent_access: No login is required. Verify version 1 and the XML checksum in https://pmc-oa-opendata.s3.amazonaws.com/PMC12387075.1/PMC12387075.1.json
+    before comparing. Read aggregate Results 2.1 and 2.2 and observer definitions in 4.3.
+  caveats: Use separate denominators for unanimity, agreement between readers and agreement with the reference
+    panel. The continuous percentage endpoint uses a different statistic. Europe PMC links PPR1044966 (DOI
+    10.20944/preprints202506.2392.v1) by title and first author. Do not treat the preprint as independent.
+    Underlying study data require an author request.
+- id: deng-2026-gastric-reader-agreement
+  name: Gastric cancer CLDN18.2 interpretation on two different case sets (Deng et al., 2026)
+  category: cancer-genomics
+  species:
+  - human
+  description: A public gastric cancer study reports aggregate scoring accuracy and three-category reader agreement
+    before and after training. Forty-one participating professionals assessed different sets of cases at the
+    two stages.
+  scale: Five cases before and ten after training. Thirteen of 205 possible initial readings were unanswered.
+    All 410 later readings were complete. Agreement used 37 complete readers before and 41 after.
+  modalities:
+  - immunohistochemistry
+  - histopathology
+  - protein-expression
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=43200843&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC13878457.1/PMC13878457.1.xml
+  license: CC-BY-NC-4.0
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/
+  access: open
+  accessions:
+  - PMC13878457
+  provenance:
+    maintainer: Deng et al., Cancer medicine / PubMed Central
+    key_refs:
+    - PMID:43200843
+    - DOI:10.1002/cam4.72588
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can examine how the number of readers and missing readings affect aggregate agreement comparisons
+      without treating the labels as ground truth.
+  agent_access: No login is required. Verify version 1 and the XML checksum in https://pmc-oa-opendata.s3.amazonaws.com/PMC13878457.1/PMC13878457.1.json
+    before comparing. Use aggregate Table 2 and its Results narrative only. Follow the noncommercial license.
+  caveats: The accuracy calculation counts unanswered readings as incorrect. Fleiss agreement uses complete
+    readers at each stage. Participants are paired but the cases differ. A change does not isolate a training
+    effect. Underlying study data require an author request. The case-specific table and supplement are outside
+    this record.
+- id: scheiter-2025-ovarian-proficiency-aggregates
+  name: Ovarian cancer folate receptor alpha proficiency trial participation totals (Scheiter et al., 2025)
+  category: cancer-genomics
+  species:
+  - human
+  description: Published counts distinguish registrations, participating centers and proficiency outcomes across
+    two rounds in human ovarian carcinoma pathology. The source identifies repeat participation and centers
+    involved only in the internal assessment.
+  scale: 70 registrations across two open rounds, 22 and 48 respectively. There were 63 distinct external institutes
+    and five internal-only institutes. The article reports 41 successes among 68 institutes overall.
+  modalities:
+  - immunohistochemistry
+  - histopathology
+  - protein-expression
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41301065&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC12651003.1/PMC12651003.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC12651003
+  provenance:
+    maintainer: Scheiter et al., Cancers / PubMed Central
+    key_refs:
+    - PMID:41301065
+    - DOI:10.3390/cancers17223703
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can track the effect of repeated participation on measurement agreement denominators. These institutional
+      counts cannot estimate tumor prevalence or establish structural specificity.
+  agent_access: No login is required. Verify version 1 and the XML checksum in https://pmc-oa-opendata.s3.amazonaws.com/PMC12651003.1/PMC12651003.1.json
+    before comparing. Use section 3.2 participation totals and the overall count. Individual laboratory results
+    and technical procedures fall outside this record.
+  caveats: A submission can represent a returning institute. The combined outcome denominator includes internal-only
+    institutes. Keep it separate from external submission totals. Institutional study data require an author
+    request. PMID 40869006 is cited in the paper and describes a reader study. Cohort independence cannot be
+    inferred from the citation.
