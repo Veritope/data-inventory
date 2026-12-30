@@ -25219,8 +25219,8 @@
   - human
   description: The series lists seven source labels spanning H69, H196, H69M, H82, H82R, H209 and H209A. The
     four listed count tables contain H69 versus H196 and H69 versus H69M comparisons by RNA fraction.
-  scale: 40 human libraries split evenly between two RNA fractions. Four supplied count tables contain 24
-    columns across both fractions.
+  scale: 40 human libraries, 20 per fraction. Four supplied count tables contain 24 sample columns across both
+    fractions. ENA lists 40 paired runs, 80 FASTQ files and 908,624,747 read pairs.
   modalities:
   - RNA-seq
   - polysome-profiling
@@ -25228,6 +25228,7 @@
   formats:
   - tsv.gz
   - soft
+  - fastq.gz
   landing_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262593/
   api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262593&targ=self&form=text&view=full
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262593/suppl/
@@ -25236,26 +25237,34 @@
   accessions:
   - GSE262593
   - PRJNA1092617
+  - SRP498771
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - GSE262593
     - PMID:41735293
     - 10.1038/s41467-026-69899-8
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - design
     why: EP-001-HUMAN-SCLC G31. Compare shifts in cytoplasmic abundance and polysome association in the same
-      named cell states. H82 and H82R metadata identify a separate resistant comparison.
+      named cell states. H82 and H82R metadata identify a separate resistant comparison. G28 can use the archived
+      reads to distinguish splice events that are absent from the gene count tables.
   agent_access: Use the four files in the supplemental directory. Verify the source labels in the series matrix
     and keep the two H69 reference sets distinct. The FTP directory links the series matrix, and the API supplies
     the public SOFT record. The related publication reports additional H82R and H209A summary contrasts in
     Supplementary Data 1 at https://pmc-oa-opendata.s3.amazonaws.com/PMC12946193.1/41467_2026_69899_MOESM3_ESM.xlsx.
+    For raw reads, join the BioSample and SRA experiment identifiers in https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262593/matrix/GSE262593_series_matrix.txt.gz
+    to sample_accession and experiment_accession in https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1092617&result=read_run&fields=run_accession,study_accession,secondary_study_accession,sample_accession,scientific_name,library_strategy,library_layout,experiment_accession,sample_title,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp,instrument_model&format=tsv.
+    All 40 joined one to one. Split fastq_ftp, fastq_bytes and fastq_md5 together, retaining mate order. H209,
+    H209A, H82 and H82R each have two runs per fraction. Treat both polysome and polysomal as fraction labels.
   caveats: H82, H82R, H209 and H209A do not appear in the four supplied matrices. Replicate suffixes differ
-    between some count tables and GEO titles. Polysome association is an indirect measure of translation.
-    GSE262596 is a distinct sister study under GSE262597. GEO access is public. Dataset reuse terms remain
-    unverified. Summary log-fold changes are distinct from the deposited raw count tables.
+    between some count tables and GEO titles. Polysome association is an indirect measure of translation. GSE262596
+    is a distinct sister study under GSE262597. GEO access is public. Dataset reuse terms remain unverified.
+    Summary log-fold changes are distinct from the deposited raw count tables. The run metadata and FASTQ links
+    were checked. The read content requires a separate review. Count each library once across GEO, ENA and
+    the publication.
 - id: geo-gse269636-sclc-h526-onvansertib
   name: H526 parental and onvansertib-resistant SCLC expression (GSE269636)
   category: cancer-genomics
