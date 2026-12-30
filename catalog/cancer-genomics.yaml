@@ -33592,14 +33592,16 @@
     why: EP-003 compare staining coverage with normal colorectal tissues. Retain the number scored for each
       protein.
   agent_access: Direct ZIP containing cancer_data.tsv. Preserve the original headers and Ensembl identifiers
-    where provided. Companion files are linked in the same data section. Cite the Human Protein Atlas, the
-    study and the specific file URL.
+    where provided. Companion files are linked in the same data section. Cite the Human Protein Atlas, the study
+    and the specific file URL. The Cancer field is lowercase. Lowercase the 20 dictionary cancer names to match
+    all rows. Unlike in 25.1, Head and neck cancer has its own organ group, Proximal digestive tract.
   caveats: The lung category does not distinguish SCLC. The colorectal label does not give MSI status. Patients
     can recur across markers. Counts alone are insufficient for patient-level coexpression. When linking the
     13,277 colorectal cancer rows to hpa-v26-normal-ihc by Ensembl ID and gene symbol, 12,044 genes have a glandular
     cell grade at both colon and rectum, 110 at one site and 1,123 at neither site. Counts include all reliability
     grades. Normal annotations and tumor counts are unpaired. The highest staining category cannot establish
-    a fold change.
+    a fold change. Carcinoid, Head and neck cancer, and Thyroid cancer each have only one to four people scored
+    per available row. Both pairs missing from the 20-label grid are in Carcinoid.
 - id: hpa-v26-cptac-contrasts
   name: Human Protein Atlas v26.0 CPTAC protein abundance contrasts
   category: cancer-genomics
@@ -98502,11 +98504,12 @@
     Retrieve the cancer_cancers.tsv.zip dictionary in the same directory. Size covers both ZIP files. The main
     table uses lowercase cancer labels. A literal dictionary join gives no matches. Lowercasing dictionary
     cancer labels yields a unique mapping for all 20.
-  caveats: The 11 organ groups include Head and neck cancer in Gastrointestinal tract. HPA 26.0 lists that
-    cancer separately under Proximal digestive tract for 12 groups in total. Keep versions separate. The same
-    people or antibodies can recur. Retain the four-category total for each row. Missing rows cannot establish
-    absence, and counts do not show individual coexpression or tumor specificity. Preserve attribution and
-    applicable ShareAlike requirements for adaptations.
+  caveats: The 11 organ groups include Head and neck cancer in Gastrointestinal tract. HPA 26.0 lists that cancer
+    separately under Proximal digestive tract for 12 groups in total. Keep versions separate. The same people
+    or antibodies can recur. Retain the four-category total for each row. Missing rows cannot establish absence,
+    and counts do not show individual coexpression or tumor specificity. Preserve attribution and applicable
+    ShareAlike requirements for adaptations. Carcinoid, Head and neck cancer, and Thyroid cancer each have only
+    one to four people scored per available row. All three pairs missing from the 20-label grid are in Carcinoid.
 - id: hpa-v25-cancer-ihc
   name: Human Protein Atlas v25.1 archived cancer staining counts and organ groups
   category: cancer-genomics
@@ -98547,7 +98550,9 @@
     Retrieve the cancer_cancers.tsv.zip dictionary in the same directory. Size covers both ZIP files. The main
     table uses lowercase cancer labels. A literal dictionary join gives no matches. Lowercasing dictionary
     cancer labels yields a unique mapping for all 20.
-  caveats: The 11 organ groups include Head and neck cancer in Gastrointestinal tract. HPA 26.0 lists that
-    cancer separately under Proximal digestive tract for 12 groups in total. Keep versions separate. The same
-    people or antibodies can recur. Retain the four-category total for each row. Missing rows cannot establish
-    absence, and counts do not show individual coexpression or tumor specificity. Preserve attribution.
+  caveats: The 11 organ groups include Head and neck cancer in Gastrointestinal tract. HPA 26.0 lists that cancer
+    separately under Proximal digestive tract for 12 groups in total. Keep versions separate. The same people
+    or antibodies can recur. Retain the four-category total for each row. Missing rows cannot establish absence,
+    and counts do not show individual coexpression or tumor specificity. Preserve attribution. Carcinoid, Head
+    and neck cancer, and Thyroid cancer each have only one to four people scored per available row. All three
+    pairs missing from the 20-label grid are in Carcinoid.
