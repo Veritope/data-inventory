@@ -5674,3 +5674,52 @@
     protocol specifies an unspecific MaxQuant search with 5% peptide FDR and filenames label replicates 1 through
     3. Keep acquisition dates, reverse hits and contaminants visible. Linked to GSE227059 in one study. This
     is a different cancer model from SCLC and MSS CRC. No healthy HLA control arm.
+
+- id: pxd056426-hap1-hla-processing-panel
+  category: presentation
+  species:
+  - human
+  name: HAP1 HLA class I ligand and proteome panel across antigen processing backgrounds (PXD056426)
+  description: Paired immunopeptidomics and proteomics of the human HAP1 parental line and 11 isogenic derivatives.
+    The PRIDE archive contains two search exports for overlapping spectra. One uses a canonical database and
+    the other includes alternative and repeat-derived sequences.
+  scale: 167 files including 61 HLA library DDA runs, 67 HLA DIA runs, 36 proteome runs, two search ZIP files
+    and a partial community SDRF. The linked paper reports 20,696 and 27,184 peptide-table rows from the two
+    searches and 6,437 protein-table rows before filtering.
+  size_bytes: 309503672700
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  - proteomics
+  formats:
+  - raw-ms
+  - tsv
+  - zip
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD056426
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD056426
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/04/PXD056426/
+  accessions:
+  - PXD056426
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD056426
+  access: open
+  provenance:
+    maintainer: PRIDE and the study authors
+    key_refs:
+    - 10.1016/j.mcpro.2025.100951
+    - PMID:40113210
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Check peptide source ambiguity, expression context and dependence of HLA observations on the assay background.
+      Replicate labels and reference database choices matter for reanalysis of noncanonical assignments.
+  agent_access: Read the PRIDE file manifest and use Table S1 (mmc5.xlsx) of PMC12090245 for the three run maps.
+    Match the 128 HLA file stems literally. For the 36 proteome files substitute underscores for hyphens in archive
+    stems. The paper supplies mmc6.csv, mmc7.csv and mmc8.csv. Search.zip and NonCanonical_search.zip are on
+    PRIDE.
+  caveats: The community SDRF covers 98 of 164 raw files and labels all as DDA with trypsin, including 41 DIA
+    files. Use the paper for assay and replicate assignments. The expanded-search table lacks the wt_1 density
+    column present in the other two tables. The archive checksum list covers only NonCanonical_search.zip. Overlapping
+    searches and technical runs cannot serve as independent validation. HAP1 is a cell line, unsuitable as a
+    healthy tissue comparator.
