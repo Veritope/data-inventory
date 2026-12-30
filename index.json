@@ -26364,6 +26364,61 @@
     "commercial_use": null
   },
   {
+    "id": "ccle-broad-2019",
+    "name": "Cancer Cell Line Encyclopedia coding mutations (Broad 2019, cBioPortal)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The cBioPortal view of the 2019 Cancer Cell Line Encyclopedia reports coding mutation calls in human cell lines. It links the hg19 mutation profile to sample and disease annotations.",
+    "scale": "1,570 mutation-profiled samples among 1,739 study samples",
+    "modalities": [
+      "whole-exome-sequencing",
+      "mutation-calls",
+      "cell-line-annotation"
+    ],
+    "formats": [
+      "json",
+      "api",
+      "maf"
+    ],
+    "landing_url": "https://www.cbioportal.org/study/summary?id=ccle_broad_2019",
+    "api": "https://www.cbioportal.org/api/studies/ccle_broad_2019",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "ccle_broad_2019",
+      "ccle_broad_2019_mutations",
+      "ccle_broad_2019_sequenced"
+    ],
+    "provenance": {
+      "maintainer": "Broad Institute, Novartis and cBioPortal",
+      "key_refs": [
+        "10.1038/s41586-019-1186-3",
+        "PMID:31068700"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Supports EP-001-HUMAN-SCLC, EP-003-HUMAN-MSS-CRC and G28 comparisons of reported coding alleles against independently profiled human cell line RNA and peptide records."
+    },
+    "agent_access": "Retrieve ccle_broad_2019_sequenced and the ccle_broad_2019_mutations profile from the cBioPortal study API. Match stable sample and gene IDs, recording the reference genome and passage when available.",
+    "caveats": "Samples can share donors or differ in passage. Missing calls may reflect coverage. Phase is unresolved. Check commercial and redistribution rights separately because the study-specific license was not verified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.cbioportal.org/api/studies/ccle_broad_2019",
+    "commercial_use": null
+  },
+  {
     "id": "ccle-gygi-normalized-378",
     "name": "CCLE normalized protein matrix and TMT channels",
     "category": "cancer-genomics",
@@ -32526,6 +32581,58 @@
     "commercial_use": true
   },
   {
+    "id": "depmap-24q4-microsatellite-repeats-profile",
+    "name": "DepMap 24Q4 microsatellite repeat matrix",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The matrix links chromosome, repeat and flanking bases to numerical repeat measurements by profile. It retains missing entries.",
+    "scale": "2,828 data rows and 2,828 unique profile IDs in OmicsMicrosatelliteRepeatsProfile.csv.",
+    "size_bytes": 92995434,
+    "formats": [
+      "csv"
+    ],
+    "modalities": [
+      "microsatellite-instability",
+      "repeat-length"
+    ],
+    "accessions": [
+      "figshare:27993248.v1:file:51065720"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/27993248/versions/1",
+    "download_url": "https://ndownloader.figshare.com/files/51065720",
+    "api": "https://api.figshare.com/v2/articles/27993248/files/51065720",
+    "license": "CC-BY-4.0",
+    "license_url": "https://api.figshare.com/v2/articles/27993248/versions/1",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Broad Institute DepMap via Figshare",
+      "key_refs": [
+        "10.25452/figshare.plus.27993248.v1"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check whether archived colorectal cell models support a reported microsatellite classification."
+    },
+    "agent_access": "Use Figshare file 51065720 and check its MD5 ad8c498cf0979bcfdef95ff16386ed61. Join the profile identifier to OmicsProfiles in the same release before mapping to ModelID.",
+    "caveats": "These measurements require a separately validated classifier. Avoid treating them as categorical MSS or MSI labels. Cite the pinned DepMap 24Q4 release. This file is one component of that release.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/27993248/files/51065720",
+    "commercial_use": true
+  },
+  {
     "id": "depmap-24q4-model-copy",
     "name": "DepMap 24Q4 gene copy-number matrix",
     "category": "cancer-genomics",
@@ -32853,6 +32960,111 @@
       3
     ],
     "ingest_endpoint": "https://api.figshare.com/v2/articles/27993248",
+    "commercial_use": true
+  },
+  {
+    "id": "depmap-24q4-somatic-maf-profile",
+    "name": "DepMap 24Q4 somatic mutation MAF",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The mutation profile records reference and alternate alleles, gene annotations, classification and sample profile barcodes. The genomic build is provided in the file.",
+    "scale": "1,066,869 data rows and 2,828 unique profile IDs in OmicsSomaticMutationsMAFProfile.maf.",
+    "size_bytes": 98439503,
+    "formats": [
+      "maf",
+      "tsv"
+    ],
+    "modalities": [
+      "mutation-calls",
+      "somatic-variants"
+    ],
+    "accessions": [
+      "figshare:27993248.v1:file:51065741"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/27993248/versions/1",
+    "download_url": "https://ndownloader.figshare.com/files/51065741",
+    "api": "https://api.figshare.com/v2/articles/27993248/files/51065741",
+    "license": "CC-BY-4.0",
+    "license_url": "https://api.figshare.com/v2/articles/27993248/versions/1",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Broad Institute DepMap via Figshare",
+      "key_refs": [
+        "10.25452/figshare.plus.27993248.v1"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check whether apparent transcript differences coincide with a reported cell-line DNA variant."
+    },
+    "agent_access": "Use Figshare file 51065741 and check its MD5 84a4f416449abe9b54b87c47210fbb43. Join the profile identifier to OmicsProfiles in the same release before mapping to ModelID.",
+    "caveats": "Profiles and model IDs can have a many-to-one relationship. Missing calls may reflect coverage. Phase and specimen correspondence require separate evidence. Cite the pinned DepMap 24Q4 release. This file is one component of that release.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/27993248/files/51065741",
+    "commercial_use": true
+  },
+  {
+    "id": "depmap-24q4-unfiltered-fusion-profile",
+    "name": "DepMap 24Q4 unfiltered fusion calls",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "RNA fusion calls include partner and breakpoint labels, split and spanning read counts and annotation flags. The unfiltered profile retains possible mapping artifacts.",
+    "scale": "392,792 data rows and 1,689 unique profile IDs in OmicsFusionUnfilteredProfile.csv.",
+    "size_bytes": 93332985,
+    "formats": [
+      "csv"
+    ],
+    "modalities": [
+      "rna-fusion",
+      "bulk-rna-seq"
+    ],
+    "accessions": [
+      "figshare:27993248.v1:file:51065696"
+    ],
+    "landing_url": "https://api.figshare.com/v2/articles/27993248/versions/1",
+    "download_url": "https://ndownloader.figshare.com/files/51065696",
+    "api": "https://api.figshare.com/v2/articles/27993248/files/51065696",
+    "license": "CC-BY-4.0",
+    "license_url": "https://api.figshare.com/v2/articles/27993248/versions/1",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Broad Institute DepMap via Figshare",
+      "key_refs": [
+        "10.25452/figshare.plus.27993248.v1"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Compare proposed splice or fusion junctions with original line-level calls and the filtered series."
+    },
+    "agent_access": "Use Figshare file 51065696 and check its MD5 50e631c5de5d125ff30847d8c9c04865. Join the profile identifier to OmicsProfiles in the same release before mapping to ModelID.",
+    "caveats": "An unfiltered call can be ambiguous. Verify breakpoints and independent RNA support. This view overlaps the filtered fusion release. Cite the pinned DepMap 24Q4 release. This file is one component of that release.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/27993248/files/51065696",
     "commercial_use": true
   },
   {
@@ -131229,6 +131441,58 @@
     ],
     "ingest_endpoint": "https://api.datacite.org/dois/10.7910/DVN/RDIPUV",
     "commercial_use": true
+  },
+  {
+    "id": "recount3-tcga-crc-all-junctions",
+    "name": "recount3 TCGA colon and rectal adenocarcinoma ALL junction matrices",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The ALL splice-junction view covers TCGA-COAD and TCGA-READ. Each project has a Matrix Market array, a row coordinate file and a library key.",
+    "scale": "COAD has 2,794,316 rows by 546 libraries and READ has 1,589,633 by 177. The size covers all six ALL files.",
+    "size_bytes": 585141991,
+    "modalities": [
+      "bulk-rna-seq",
+      "rna-splicing",
+      "exon-junction-counts"
+    ],
+    "formats": [
+      "matrix-market",
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "api": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/junctions/AD/COAD/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/junctions/AD/COAD/tcga.junctions.COAD.ALL.MM.gz",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "recount3 via AWS Open Data",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check the sensitivity of colorectal RNA splice support to inclusion of ambiguous alignments."
+    },
+    "agent_access": "Select the ALL files from each listing. Use RR and ID in their stored order to identify the one-based matrix rows and columns. READ listing https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/junctions/AD/READ/.",
+    "caveats": "The UNIQUE and ALL views share source libraries. Rows can include stored zeros and multiple placements. Use separate metadata for tissue and microsatellite status. Verify study and platform reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/junctions/AD/COAD/",
+    "commercial_use": null
   },
   {
     "id": "recount3-tcga-crc-unique-junctions",
@@ -249001,6 +249265,53 @@
     "commercial_use": true
   },
   {
+    "id": "recount3-sra-human-base-sums-all-bigwig",
+    "name": "recount3 human SRA per-run ALL base coverage tracks",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "The public human SRA base_sums tree contains per-run BigWig coverage. Study and run identifiers link the ALL.bw tracks to RNA metadata.",
+    "scale": "Archive tree with a checked subset of 137 run tracks from seven studies and 85 BioSamples. Counts cover the subset only.",
+    "modalities": [
+      "bulk-rna-seq",
+      "base-coverage"
+    ],
+    "formats": [
+      "bigwig",
+      "xml"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "api": "https://recount-opendata.s3.amazonaws.com/?list-type=2&delimiter=/&prefix=recount3/release/human/data_sources/sra/base_sums/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/sra/base_sums/14/ERP111914/",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "recount3 via AWS Open Data",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check coding interval coverage in marrow progenitors, thymic epithelium and other normal compartments while keeping runs linked to BioSamples."
+    },
+    "agent_access": "Enumerate S3 prefixes under base_sums and then by study and run suffix. The download URL lists one study as an example. Use byte ranges on the desired ALL.bw files.",
+    "caveats": "Unstranded coverage at a primary placement does not uniquely resolve a transcript, peptide or HLA. Aggregate technical runs within BioSamples and verify study-specific terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/?list-type=2&delimiter=/&prefix=recount3/release/human/data_sources/sra/base_sums/",
+    "commercial_use": null
+  },
+  {
     "id": "refseq",
     "name": "NCBI RefSeq (Reference Sequence Collection)",
     "category": "reference",
@@ -249767,6 +250078,53 @@
       0
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP050971&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
+    "commercial_use": null
+  },
+  {
+    "id": "snaptron-gtexv2-base-coverage",
+    "name": "Snaptron GTEx v2 base coverage blocks",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "The public GTEx v2 bases directory lists 50 compressed signal blocks with index files. A separate sample table links the 19,214 columns to library annotations.",
+    "scale": "50 gtex_*.tsv.bgzs blocks and 19,214 metadata rows including cell-line controls. Selected intervals in five blocks were checked.",
+    "modalities": [
+      "bulk-rna-seq",
+      "base-coverage"
+    ],
+    "formats": [
+      "bgzip",
+      "tsv"
+    ],
+    "landing_url": "https://snaptron.cs.jhu.edu/data/gtexv2/",
+    "download_url": "https://snaptron.cs.jhu.edu/data/gtexv2/bases/",
+    "api": "https://snaptron.cs.jhu.edu/data/gtexv2/bases/",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Snaptron and recount3",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Compare exon-flank and coding interval depth with junction evidence in the same normal RNA libraries."
+    },
+    "agent_access": "Use the bases directory and its companion indexes for range queries. Verify column identity against https://snaptron.cs.jhu.edu/data/gtexv2/samples.tsv.",
+    "caveats": "Exclude cell-line controls for tissue analysis. Coverage is unstranded and subject to mapping ambiguity. Libraries can share donors. Verify source terms before reuse.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://snaptron.cs.jhu.edu/data/gtexv2/bases/",
     "commercial_use": null
   },
   {
@@ -263658,6 +264016,53 @@
     "commercial_use": null
   },
   {
+    "id": "ucsc-hg19-refgene-transcripts",
+    "name": "UCSC hg19 refGene transcript table",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Historical RefSeq transcript alignments include exon starts and ends, coding sequence bounds, strand and gene labels. This UCSC refGene table differs from the separate ncbiRefSeq track.",
+    "scale": "81,407 alignment rows with 76,482 distinct accession labels in the checked table.",
+    "size_bytes": 8043766,
+    "modalities": [
+      "transcript-annotation",
+      "exon-coordinates"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "sql"
+    ],
+    "landing_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/",
+    "download_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "UCSC Genome Browser",
+      "key_refs": [
+        "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.sql"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Reconstruct the transcript context of historical peptide assignments on hg19 and check alternative exon combinations."
+    },
+    "agent_access": "Read the gzipped headerless table using https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.sql. Exon starts use zero-based coordinates and exon ends are exclusive.",
+    "caveats": "The live UCSC table can change. Pin its checksum and assembly. Multiple placements and unversioned transcript labels require reconciliation. Verify track and third-party terms before commercial reuse.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "ucsc-hg19-repeatmasker",
     "name": "UCSC RepeatMasker annotations for GRCh37 on hg19",
     "category": "reference",
@@ -263857,6 +264262,53 @@
     "commercial_use": null
   },
   {
+    "id": "ucsc-hg38-dbsnp151-common",
+    "name": "UCSC hg38 dbSNP build 151 common variants",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "The snp151Common track provides an archived common-variant subset on hg38. The table includes alleles, intervals and rs identifiers.",
+    "scale": "15,175,044 compressed-table data rows in the checked release.",
+    "size_bytes": 804963492,
+    "modalities": [
+      "germline-variants",
+      "variant-annotation"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "sql"
+    ],
+    "landing_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/",
+    "download_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151Common.txt.gz",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "UCSC Genome Browser and NCBI dbSNP",
+      "key_refs": [
+        "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151Common.sql"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Replay a historical population variant filter when auditing apparent differences between translated sequences and the genomic reference."
+    },
+    "agent_access": "Read the tab-delimited archive with https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151Common.sql. Normalize allele and strand representations before comparison.",
+    "caveats": "An older common subset misses rare and population-specific alleles. Absence cannot establish somatic origin or RNA editing. Verify third-party reuse terms.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151Common.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "ucsc-hg38-dbsnp155",
     "name": "UCSC dbSNP build 155 short human variants on GRCh38",
     "category": "reference",
@@ -263901,6 +264353,53 @@
       0
     ],
     "ingest_endpoint": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/snp/dbSnp155.bb",
+    "commercial_use": null
+  },
+  {
+    "id": "ucsc-hg38-refgene-transcripts",
+    "name": "UCSC hg38 refGene transcript table",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Historical RefSeq transcript alignments include exon starts and ends, coding sequence bounds, strand and gene labels. This UCSC refGene table differs from the separate ncbiRefSeq track.",
+    "scale": "88,819 alignment rows with 76,501 distinct accession labels in the checked table.",
+    "size_bytes": 8668756,
+    "modalities": [
+      "transcript-annotation",
+      "exon-coordinates"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "sql"
+    ],
+    "landing_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/",
+    "download_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "UCSC Genome Browser",
+      "key_refs": [
+        "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.sql"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Reconstruct the transcript context of historical peptide assignments on hg38 and check alternative exon combinations."
+    },
+    "agent_access": "Read the gzipped headerless table using https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.sql. Exon starts use zero-based coordinates and exon ends are exclusive.",
+    "caveats": "The live UCSC table can change. Pin its checksum and assembly. Multiple placements and unversioned transcript labels require reconciliation. Verify track and third-party terms before commercial reuse.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz",
     "commercial_use": null
   },
   {

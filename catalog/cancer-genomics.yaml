@@ -103366,3 +103366,192 @@
   caveats: License unresolved. The archive says CC BY and the XML gives a CC BY 4.0 address, but the article
     license paragraph excludes commercial use. Apply the more restrictive interpretation. Paired agreement
     is conditional on evaluability.
+
+- id: ccle-broad-2019
+  name: Cancer Cell Line Encyclopedia coding mutations (Broad 2019, cBioPortal)
+  category: cancer-genomics
+  species:
+  - human
+  description: The cBioPortal view of the 2019 Cancer Cell Line Encyclopedia reports coding mutation calls in
+    human cell lines. It links the hg19 mutation profile to sample and disease annotations.
+  scale: 1,570 mutation-profiled samples among 1,739 study samples
+  modalities:
+  - whole-exome-sequencing
+  - mutation-calls
+  - cell-line-annotation
+  formats:
+  - json
+  - api
+  - maf
+  landing_url: https://www.cbioportal.org/study/summary?id=ccle_broad_2019
+  api: https://www.cbioportal.org/api/studies/ccle_broad_2019
+  license: unknown
+  access: open
+  accessions:
+  - ccle_broad_2019
+  - ccle_broad_2019_mutations
+  - ccle_broad_2019_sequenced
+  provenance:
+    maintainer: Broad Institute, Novartis and cBioPortal
+    key_refs:
+    - 10.1038/s41586-019-1186-3
+    - PMID:31068700
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports EP-001-HUMAN-SCLC, EP-003-HUMAN-MSS-CRC and G28 comparisons of reported coding alleles against
+      independently profiled human cell line RNA and peptide records.
+  agent_access: Retrieve ccle_broad_2019_sequenced and the ccle_broad_2019_mutations profile from the cBioPortal
+    study API. Match stable sample and gene IDs, recording the reference genome and passage when available.
+  caveats: Samples can share donors or differ in passage. Missing calls may reflect coverage. Phase is unresolved.
+    Check commercial and redistribution rights separately because the study-specific license was not verified.
+- id: depmap-24q4-unfiltered-fusion-profile
+  name: DepMap 24Q4 unfiltered fusion calls
+  category: cancer-genomics
+  species:
+  - human
+  description: RNA fusion calls include partner and breakpoint labels, split and spanning read counts and annotation
+    flags. The unfiltered profile retains possible mapping artifacts.
+  scale: 392,792 data rows and 1,689 unique profile IDs in OmicsFusionUnfilteredProfile.csv.
+  size_bytes: 93332985
+  formats:
+  - csv
+  modalities:
+  - rna-fusion
+  - bulk-rna-seq
+  accessions:
+  - figshare:27993248.v1:file:51065696
+  landing_url: https://api.figshare.com/v2/articles/27993248/versions/1
+  download_url: https://ndownloader.figshare.com/files/51065696
+  api: https://api.figshare.com/v2/articles/27993248/files/51065696
+  license: CC-BY-4.0
+  license_url: https://api.figshare.com/v2/articles/27993248/versions/1
+  access: open
+  provenance:
+    maintainer: Broad Institute DepMap via Figshare
+    key_refs:
+    - 10.25452/figshare.plus.27993248.v1
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare proposed splice or fusion junctions with original line-level calls and the filtered series.
+  agent_access: Use Figshare file 51065696 and check its MD5 50e631c5de5d125ff30847d8c9c04865. Join the profile
+    identifier to OmicsProfiles in the same release before mapping to ModelID.
+  caveats: An unfiltered call can be ambiguous. Verify breakpoints and independent RNA support. This view overlaps
+    the filtered fusion release. Cite the pinned DepMap 24Q4 release. This file is one component of that release.
+- id: depmap-24q4-microsatellite-repeats-profile
+  name: DepMap 24Q4 microsatellite repeat matrix
+  category: cancer-genomics
+  species:
+  - human
+  description: The matrix links chromosome, repeat and flanking bases to numerical repeat measurements by profile.
+    It retains missing entries.
+  scale: 2,828 data rows and 2,828 unique profile IDs in OmicsMicrosatelliteRepeatsProfile.csv.
+  size_bytes: 92995434
+  formats:
+  - csv
+  modalities:
+  - microsatellite-instability
+  - repeat-length
+  accessions:
+  - figshare:27993248.v1:file:51065720
+  landing_url: https://api.figshare.com/v2/articles/27993248/versions/1
+  download_url: https://ndownloader.figshare.com/files/51065720
+  api: https://api.figshare.com/v2/articles/27993248/files/51065720
+  license: CC-BY-4.0
+  license_url: https://api.figshare.com/v2/articles/27993248/versions/1
+  access: open
+  provenance:
+    maintainer: Broad Institute DepMap via Figshare
+    key_refs:
+    - 10.25452/figshare.plus.27993248.v1
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether archived colorectal cell models support a reported microsatellite classification.
+  agent_access: Use Figshare file 51065720 and check its MD5 ad8c498cf0979bcfdef95ff16386ed61. Join the profile
+    identifier to OmicsProfiles in the same release before mapping to ModelID.
+  caveats: These measurements require a separately validated classifier. Avoid treating them as categorical MSS
+    or MSI labels. Cite the pinned DepMap 24Q4 release. This file is one component of that release.
+- id: depmap-24q4-somatic-maf-profile
+  name: DepMap 24Q4 somatic mutation MAF
+  category: cancer-genomics
+  species:
+  - human
+  description: The mutation profile records reference and alternate alleles, gene annotations, classification
+    and sample profile barcodes. The genomic build is provided in the file.
+  scale: 1,066,869 data rows and 2,828 unique profile IDs in OmicsSomaticMutationsMAFProfile.maf.
+  size_bytes: 98439503
+  formats:
+  - maf
+  - tsv
+  modalities:
+  - mutation-calls
+  - somatic-variants
+  accessions:
+  - figshare:27993248.v1:file:51065741
+  landing_url: https://api.figshare.com/v2/articles/27993248/versions/1
+  download_url: https://ndownloader.figshare.com/files/51065741
+  api: https://api.figshare.com/v2/articles/27993248/files/51065741
+  license: CC-BY-4.0
+  license_url: https://api.figshare.com/v2/articles/27993248/versions/1
+  access: open
+  provenance:
+    maintainer: Broad Institute DepMap via Figshare
+    key_refs:
+    - 10.25452/figshare.plus.27993248.v1
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether apparent transcript differences coincide with a reported cell-line DNA variant.
+  agent_access: Use Figshare file 51065741 and check its MD5 84a4f416449abe9b54b87c47210fbb43. Join the profile
+    identifier to OmicsProfiles in the same release before mapping to ModelID.
+  caveats: Profiles and model IDs can have a many-to-one relationship. Missing calls may reflect coverage. Phase
+    and specimen correspondence require separate evidence. Cite the pinned DepMap 24Q4 release. This file is
+    one component of that release.
+- id: recount3-tcga-crc-all-junctions
+  name: recount3 TCGA colon and rectal adenocarcinoma ALL junction matrices
+  category: cancer-genomics
+  species:
+  - human
+  description: The ALL splice-junction view covers TCGA-COAD and TCGA-READ. Each project has a Matrix Market
+    array, a row coordinate file and a library key.
+  scale: COAD has 2,794,316 rows by 546 libraries and READ has 1,589,633 by 177. The size covers all six ALL
+    files.
+  size_bytes: 585141991
+  modalities:
+  - bulk-rna-seq
+  - rna-splicing
+  - exon-junction-counts
+  formats:
+  - matrix-market
+  - tsv
+  - gzip
+  landing_url: https://rna.recount.bio/
+  api: https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/junctions/AD/COAD/
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/junctions/AD/COAD/tcga.junctions.COAD.ALL.MM.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: recount3 via AWS Open Data
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check the sensitivity of colorectal RNA splice support to inclusion of ambiguous alignments.
+  agent_access: Select the ALL files from each listing. Use RR and ID in their stored order to identify the one-based
+    matrix rows and columns. READ listing https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/junctions/AD/READ/.
+  caveats: The UNIQUE and ALL views share source libraries. Rows can include stored zeros and multiple placements.
+    Use separate metadata for tissue and microsatellite status. Verify study and platform reuse terms.

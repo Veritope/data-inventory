@@ -31855,3 +31855,180 @@
   size_bytes: 139489570541
   species:
   - human
+
+- id: ucsc-hg19-refgene-transcripts
+  name: UCSC hg19 refGene transcript table
+  category: reference
+  species:
+  - human
+  description: Historical RefSeq transcript alignments include exon starts and ends, coding sequence bounds,
+    strand and gene labels. This UCSC refGene table differs from the separate ncbiRefSeq track.
+  scale: 81,407 alignment rows with 76,482 distinct accession labels in the checked table.
+  size_bytes: 8043766
+  modalities:
+  - transcript-annotation
+  - exon-coordinates
+  formats:
+  - tsv
+  - gzip
+  - sql
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.sql
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Reconstruct the transcript context of historical peptide assignments on hg19 and check alternative exon
+      combinations.
+  agent_access: Read the gzipped headerless table using https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.sql.
+    Exon starts use zero-based coordinates and exon ends are exclusive.
+  caveats: The live UCSC table can change. Pin its checksum and assembly. Multiple placements and unversioned
+    transcript labels require reconciliation. Verify track and third-party terms before commercial reuse.
+- id: ucsc-hg38-refgene-transcripts
+  name: UCSC hg38 refGene transcript table
+  category: reference
+  species:
+  - human
+  description: Historical RefSeq transcript alignments include exon starts and ends, coding sequence bounds,
+    strand and gene labels. This UCSC refGene table differs from the separate ncbiRefSeq track.
+  scale: 88,819 alignment rows with 76,501 distinct accession labels in the checked table.
+  size_bytes: 8668756
+  modalities:
+  - transcript-annotation
+  - exon-coordinates
+  formats:
+  - tsv
+  - gzip
+  - sql
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.sql
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Reconstruct the transcript context of historical peptide assignments on hg38 and check alternative exon
+      combinations.
+  agent_access: Read the gzipped headerless table using https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.sql.
+    Exon starts use zero-based coordinates and exon ends are exclusive.
+  caveats: The live UCSC table can change. Pin its checksum and assembly. Multiple placements and unversioned
+    transcript labels require reconciliation. Verify track and third-party terms before commercial reuse.
+- id: ucsc-hg38-dbsnp151-common
+  name: UCSC hg38 dbSNP build 151 common variants
+  category: reference
+  species:
+  - human
+  description: The snp151Common track provides an archived common-variant subset on hg38. The table includes
+    alleles, intervals and rs identifiers.
+  scale: 15,175,044 compressed-table data rows in the checked release.
+  size_bytes: 804963492
+  modalities:
+  - germline-variants
+  - variant-annotation
+  formats:
+  - tsv
+  - gzip
+  - sql
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151Common.txt.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: UCSC Genome Browser and NCBI dbSNP
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151Common.sql
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Replay a historical population variant filter when auditing apparent differences between translated
+      sequences and the genomic reference.
+  agent_access: Read the tab-delimited archive with https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151Common.sql.
+    Normalize allele and strand representations before comparison.
+  caveats: An older common subset misses rare and population-specific alleles. Absence cannot establish somatic
+    origin or RNA editing. Verify third-party reuse terms.
+- id: snaptron-gtexv2-base-coverage
+  name: Snaptron GTEx v2 base coverage blocks
+  category: reference
+  species:
+  - human
+  description: The public GTEx v2 bases directory lists 50 compressed signal blocks with index files. A separate
+    sample table links the 19,214 columns to library annotations.
+  scale: 50 gtex_*.tsv.bgzs blocks and 19,214 metadata rows including cell-line controls. Selected intervals
+    in five blocks were checked.
+  modalities:
+  - bulk-rna-seq
+  - base-coverage
+  formats:
+  - bgzip
+  - tsv
+  landing_url: https://snaptron.cs.jhu.edu/data/gtexv2/
+  download_url: https://snaptron.cs.jhu.edu/data/gtexv2/bases/
+  api: https://snaptron.cs.jhu.edu/data/gtexv2/bases/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Snaptron and recount3
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Compare exon-flank and coding interval depth with junction evidence in the same normal RNA libraries.
+  agent_access: Use the bases directory and its companion indexes for range queries. Verify column identity against
+    https://snaptron.cs.jhu.edu/data/gtexv2/samples.tsv.
+  caveats: Exclude cell-line controls for tissue analysis. Coverage is unstranded and subject to mapping ambiguity.
+    Libraries can share donors. Verify source terms before reuse.
+- id: recount3-sra-human-base-sums-all-bigwig
+  name: recount3 human SRA per-run ALL base coverage tracks
+  category: reference
+  species:
+  - human
+  description: The public human SRA base_sums tree contains per-run BigWig coverage. Study and run identifiers
+    link the ALL.bw tracks to RNA metadata.
+  scale: Archive tree with a checked subset of 137 run tracks from seven studies and 85 BioSamples. Counts cover
+    the subset only.
+  modalities:
+  - bulk-rna-seq
+  - base-coverage
+  formats:
+  - bigwig
+  - xml
+  landing_url: https://rna.recount.bio/
+  api: https://recount-opendata.s3.amazonaws.com/?list-type=2&delimiter=/&prefix=recount3/release/human/data_sources/sra/base_sums/
+  download_url: https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/sra/base_sums/14/ERP111914/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: recount3 via AWS Open Data
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check coding interval coverage in marrow progenitors, thymic epithelium and other normal compartments
+      while keeping runs linked to BioSamples.
+  agent_access: Enumerate S3 prefixes under base_sums and then by study and run suffix. The download URL lists
+    one study as an example. Use byte ranges on the desired ALL.bw files.
+  caveats: Unstranded coverage at a primary placement does not uniquely resolve a transcript, peptide or HLA.
+    Aggregate technical runs within BioSamples and verify study-specific terms.
