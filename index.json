@@ -32694,6 +32694,61 @@
     "commercial_use": null
   },
   {
+    "id": "e-mtab-14219-hap1-rpe1-u2os-exomes",
+    "name": "HAP1, RPE-1 and U2OS whole-exome sequencing (E-MTAB-14219)",
+    "description": "Human cell line exomes from the TDP1 splice-site study. The ArrayExpress design and ENA submission records identify one paired library each for HAP1, RPE-1 and U2OS.",
+    "scale": "Three paired NovaSeq 6000 runs across three BioSamples. Six submitted FASTQ files contain 343,276,586 read pairs in total. Size reflects submitted files only.",
+    "modalities": [
+      "whole-exome-seq"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-14219",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP161608&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp,submitted_ftp,submitted_bytes,submitted_md5&format=tsv&limit=0",
+    "accessions": [
+      "E-MTAB-14219",
+      "ERP161608",
+      "PRJEB77127"
+    ],
+    "download_url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/219/E-MTAB-14219/Files/E-MTAB-14219.sdrf.txt",
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check cell line sequence context and potential differences in reference transcripts when interpreting HAP1 peptide assignments."
+    },
+    "agent_access": "Match Comment[ENA_RUN] and Comment[SUBMITTED_FILE_NAME] from the SDRF to submitted_ftp, submitted_bytes and submitted_md5 in the ENA run report. ERR13341168, ERR13341169 and ERR13341170 correspond to HAP1, RPE-1 and U2OS.",
+    "caveats": "The standardized fastq_ftp field is empty for U2OS in the checked ENA export. Both original submitted reads are listed for that sample. The publication used pre-existing RNA data. This accession covers exomes only. Each line has one library and there is no matched immunopeptidome aliquot. Check source terms before redistribution.",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "size_bytes": 26494481428,
+    "formats": [
+      "fastq",
+      "gzip",
+      "tsv"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "The study authors and the International Nucleotide Sequence Database Collaboration",
+      "key_refs": [
+        "10.1093/nar/gkae1163",
+        "PMID:39660638"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP161608&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp,submitted_ftp,submitted_bytes,submitted_md5&format=tsv&limit=0",
+    "commercial_use": null
+  },
+  {
     "id": "e-mtab-4065-colorectal-buds",
     "name": "E-MTAB-4065 — Colorectal tumor bud and main tumor RNA profiles",
     "category": "cancer-genomics",
@@ -130406,6 +130461,59 @@
       3
     ],
     "ingest_endpoint": "https://duffel.rail.bio/recount3/human/data_sources/sra/junctions/63/SRP211963/sra.junctions.SRP211963.ALL.MM.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "srp465226-hap1-usp21-rna",
+    "name": "HAP1 parental and USP21 knockout cell line RNA sequencing (PRJNA1026098)",
+    "description": "Public bulk RNA sequencing of parental and USP21 knockout human HAP1 cultures. The ENA sample records distinguish four wild-type and four knockout libraries. The parental subset was also analyzed in the TDP1 splice-site study.",
+    "scale": "Eight paired NovaSeq 6000 runs across eight BioSamples. The 16 FASTQ files cover 248,512,585 read pairs. Each run averages 202 bases per pair.",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA1026098",
+    "api": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP465226&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
+    "accessions": [
+      "SRP465226",
+      "PRJNA1026098"
+    ],
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Trace the lineage of transcript-based peptide searches and look for conventional transcript explanations for HAP1 assignments."
+    },
+    "agent_access": "Use the ENA run report for FASTQ paths, sizes, MD5 and sample accessions. Join the eight sample aliases to the BioSample treatment field. SRR26324376 through SRR26324379 are the four parental RNA runs reused by PMID 39660638.",
+    "caveats": "The reanalysis of the four parental runs supplies no additional biological replication. These are HAP1 cultures. Shared cell line names across studies do not imply matched aliquots or an identical genotype. Check the original terms before redistribution.",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "size_bytes": 20874095625,
+    "formats": [
+      "fastq",
+      "gzip",
+      "tsv"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "The study authors and the International Nucleotide Sequence Database Collaboration",
+      "key_refs": [
+        "10.1016/j.jbc.2024.107793",
+        "PMID:39305962"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP465226&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0",
     "commercial_use": null
   },
   {
