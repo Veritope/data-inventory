@@ -35528,16 +35528,18 @@
     This SuperSeries includes the listed SubSeries. Count the underlying samples once. Dataset reuse terms
     unverified.
 - id: geo-gse95656-colon-early-neoplasia-rrbs
-  name: DNA methylation in early colonic neoplasia (GSE95656)
+  name: Early colonic neoplasia methylation and RNA series (GSE95656)
   category: cancer-genomics
   species:
   - human
-  description: Sequencing-based methylation data from early colonic lesions and comparison tissues. The GSE95654
-    arm includes tumor and crypt samples with matched normal tissue.
-  scale: 71 GEO sample records
+  description: The parent series groups two assay arms. GSE95654 contains reduced representation bisulfite
+    sequencing profiles of colorectal tumors, early lesions and comparison tissues. GSE95132 contains RNA profiles
+    from crypts, lesions, tumors and adjacent tissue.
+  scale: 71 GEO sample records across two subseries, with 40 bisulfite profiles and 31 RNA libraries
   modalities:
   - dna-methylation
   - bisulfite-sequencing
+  - bulk-rna-seq
   formats:
   - tsv
   - gzip
@@ -35550,6 +35552,8 @@
   - GSE95654
   - GPL16791
   - PRJNA377844
+  - PRJNA377851
+  - SRP101332
   license: unknown
   access: open
   provenance:
@@ -35562,10 +35566,12 @@
     - design
     why: G31. Checks whether methylation markers predate metastatic treatment.
   agent_access: Read the public gzipped GEO series matrix by sample accession. Resolve individual assay tables
-    through the linked SubSeries.
+    through the linked SubSeries. GSE95654 maps to PRJNA377851 and SRP101332. ENA lists 34 paired and six single-end
+    runs with 74 FASTQ files. For the 31 RNA columns use the separate gse95132-human-colon-crypt-rnaseq entry.
   caveats: CpG coverage differs from methylation arrays. Preserve the lesion, tissue and participant pairings.
     This SuperSeries includes the listed SubSeries. Count the underlying samples once. Dataset reuse terms
-    unverified.
+    unverified. The RNA arm contains a technical repeat. Cross-assay sample matching requires individual specimen
+    checks. Exclude the child RNA series from any additive total that already includes this parent.
 - id: geo-gse174570-hcc-adjacent-liver-expression
   name: Hepatocellular carcinoma and adjacent liver expression pairs (GSE174570)
   category: cancer-genomics
@@ -40216,6 +40222,8 @@
   - GPL11154
   - GPL13534
   - PRJNA396728
+  - PRJNA396733
+  - SRP114518
   license: unknown
   access: open
   provenance:
@@ -40232,7 +40240,8 @@
   agent_access: The download points to the first of 2 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE102nnn/GSE102120/matrix/
     and keep each platform distinct. Resolve individual assay tables through the linked SubSeries. See GSE102118
     for the RNA contrast and GSE102119 for the processed 450K table. NCBI computed RNA counts may cover only
-    part of the series.
+    part of the series. GSE102118 maps to PRJNA396733 and SRP114518 with 92 RNA runs. Keep the methylation
+    arm separate.
   caveats: The RNA design mentions 93 samples while GEO lists 92 RNA records. Multiple aliquots can share a
     visit. The 146 methylation profiles use a distinct labeling format. Check inclusion and pairing separately
     by assay. This SuperSeries includes the listed SubSeries. Count the underlying samples once. Dataset reuse
@@ -60262,6 +60271,8 @@
   - GPL13534
   - GPL18573
   - PRJNA485485
+  - PRJNA485494
+  - SRP157074
   license: unknown
   access: open
   provenance:
@@ -60274,7 +60285,8 @@
     - design
     why: G31. Check whether an ovarian expression shift also tracks epithelial state across culture models.
   agent_access: The download points to the first of 3 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE118nnn/GSE118408/matrix/
-    and keep each platform distinct. Resolve individual assay tables through the linked SubSeries.
+    and keep each platform distinct. Resolve individual assay tables through the linked SubSeries. The GSE118407
+    arm maps to PRJNA485494 and SRP157074 with eight RNA runs.
   caveats: The four arms differ in model coverage. Duplicate arrays and focused comparisons do not supply additional
     independent lines. This SuperSeries includes the listed SubSeries. Count the underlying samples once. Dataset
     reuse terms unverified.
@@ -64622,6 +64634,10 @@
   - GPL18573
   - GPL24676
   - PRJNA1145261
+  - PRJNA1145268
+  - SRP524695
+  - PRJNA1145270
+  - SRP524702
   license: unknown
   access: open
   provenance:
@@ -64635,7 +64651,8 @@
     why: G31. Separate preservation, sample timing and eventual progression group in metastatic breast cancer.
   agent_access: The download points to the first of 2 platform-specific files. List https://ftp.ncbi.nlm.nih.gov/geo/series/GSE274nnn/GSE274142/matrix/
     and keep each platform distinct. Resolve individual assay tables through the linked SubSeries. Inspect
-    the fresh-tissue archive and the separate 54-column fixed-tissue count file.
+    the fresh-tissue archive and the separate 54-column fixed-tissue count file. Resolve GSE274139 through
+    PRJNA1145268 and SRP524695 for 35 runs. GSE274141 maps to PRJNA1145270 and SRP524702 for 54 runs.
   caveats: GSE274139 and GSE274141 require separate mappings. A shared publication links GSE262288 to this
     study. Do not infer 35 matched people or treat the fixed specimens as progression visits. This SuperSeries
     includes the listed SubSeries. Count the underlying samples once. Dataset reuse terms unverified.

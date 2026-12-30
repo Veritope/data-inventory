@@ -5435,11 +5435,13 @@
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response.
   caveats: Mixed cell populations limit sensitivity to rare progenitors. Presence of RNA does not establish
-    peptide presentation. Dataset redistribution and commercial terms have not been verified.
+    peptide presentation. Dataset redistribution and commercial terms have not been verified. GSE58335 is a
+    companion peripheral blood study under PRJNA252189 and SRP043080. Only GSE61410 supplies the four marrow
+    records here.
 - id: human-srp098651-rna
   name: Leucegene normal marrow reference (SRP098651)
   category: healthy-baseline
@@ -5517,8 +5519,8 @@
   category: healthy-baseline
   species:
   - human
-  description: AIRE-associated cells are profiled alongside antigen-presenting cells. Three samples are
-    normal thymic medullary epithelium.
+  description: AIRE-associated cells are profiled alongside antigen-presenting cells. Three samples are normal
+    thymic medullary epithelium.
   scale: 11 human RNA runs across 11 biosamples represented in recount3
   modalities:
   - bulk-rna-seq
@@ -5534,6 +5536,7 @@
   accessions:
   - ERP111914
   - PRJEB29599
+  - E-MTAB-7383
   provenance:
     maintainer: ENA, public SRA, recount3 and Snaptron
     verified_on: '2026-12-28'
@@ -5542,11 +5545,12 @@
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
-  caveats: Separate normal thymus from tonsil populations and clinical contexts. Presence of RNA does not
-    establish peptide presentation. Dataset redistribution and commercial terms have not been verified.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. The ArrayExpress study E-MTAB-7383 maps
+    to this same project in ENA.
+  caveats: Separate normal thymus from tonsil populations and clinical contexts. Presence of RNA does not establish
+    peptide presentation. Dataset redistribution and commercial terms have not been verified.
 - id: human-srp186903-rna
   name: Sorted primary human thymic epithelial subsets (SRP186903)
   category: healthy-baseline
@@ -5645,6 +5649,7 @@
   accessions:
   - ERP106487
   - PRJEB24645
+  - E-MTAB-5464
   provenance:
     maintainer: ENA, public SRA, recount3 and Snaptron
     verified_on: '2026-12-28'
@@ -5653,9 +5658,10 @@
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. The ArrayExpress study E-MTAB-5464 maps
+    to this same project in ENA.
   caveats: Preserve segment and disease labels. Multiple segments may come from one donor. Presence of RNA
     does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.
 - id: human-srp075806-rna
@@ -10023,3 +10029,85 @@
   caveats: The article specifies CC BY 4.0. Separate workbook redistribution terms were not verified. Reanalysis
     of hla-ligand-atlas-dda (PXD019643). Do not count another cohort or treat predicted HLA as measured restriction.
     The T and B codes and all scores need their source definitions.
+
+- id: pbmc-gse58335-handling-rna
+  name: Peripheral blood RNA across sample handling conditions (GSE58335)
+  category: healthy-baseline
+  species:
+  - human
+  description: Human peripheral blood mononuclear cells from four healthy individuals were profiled under different
+    handling and storage conditions. The companion marrow study is GSE61410.
+  scale: 24 paired-end RNA runs from four participants, 48 listed FASTQ files
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - txt
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE58335&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE58nnn/GSE58335/matrix/GSE58335_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE58335
+  - GPL16791
+  - PRJNA252189
+  - SRP043080
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:25385641
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Test whether apparent alternative transcripts depend on preanalytical handling of blood samples.
+  agent_access: Read the GEO matrix for sample metadata. Use the ENA API for FASTQ links and MD5 values. Join
+    the 24 run identifiers to recount3 SRP043080 for sample labels. Keep the handling groups and participant
+    codes.
+  caveats: The series matrix provides metadata. The design varies by participant. Avoid treating handling conditions
+    as independent people. SRP047126 is the separate marrow study. An RNA signal alone cannot establish HLA presentation.
+    Verify reuse rights before redistribution.
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA252189&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+- id: hesc-gse72712-trophoblast-rna
+  name: Stem cell and trophoblast-like RNA profiles across size fractions (GSE72712)
+  category: healthy-baseline
+  species:
+  - human
+  description: Human embryonic stem cells and three size fractions from a differentiation experiment. These model
+    profiles share a parent series with the GSE73016 primary culture profiles.
+  scale: Four GEO sample records and four ENA experiments, each with three single-end runs
+  modalities:
+  - bulk-rna-seq
+  - cell-lines
+  formats:
+  - txt
+  - gzip
+  - fastq
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72712&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE72nnn/GSE72712/matrix/GSE72712_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE72712
+  - GPL16791
+  - PRJNA294733
+  - SRP063333
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:27051068
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Distinguish a developmental expression context from primary adult tissue evidence when reviewing candidate
+      antigens.
+  agent_access: Resolve GSE72712 by PRJNA294733 and SRP063333. The series matrix identifies four groups. Join
+    ENA runs by experiment and sample accession. Review GEO supplementary workbook labels before combining fractions.
+  caveats: The parent GSE73017 groups this model and the separate GSE73016 culture study. Twelve runs do not
+    imply twelve donors. Keep treatment, size fraction and cell origin explicit. Model RNA cannot establish healthy
+    adult presentation. Verify reuse rights before redistribution.
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA294733&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0

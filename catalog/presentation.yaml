@@ -2151,20 +2151,17 @@
 
     '
 - id: dias-2024-crc-lb100-splicing-hla
-  name: Human MSS Colorectal Cancer (HT-29/SW-480) LB-100 Splicing-Modulated HLA-I Immunopeptidome & Matched RNA-seq (PXD043658 / GSE236625)
+  name: HT-29 HLA-I, SW-480 proteomics and colorectal RNA after LB-100 exposure (PXD043658 and GSE236625)
   category: presentation
   species:
   - human
-  description: 'Orbitrap Exploris 480 FTMS/HCD HLA class I immunoprecipitation (ImmunoIP) of verified
-    microsatellite-stable (MSS) human colorectal adenocarcinoma HT-29 cells treated for 24h with the
-    PP2A/PP5 phosphatase inhibitor LB-100 versus untreated control (n=3 biological replicates each; 6
-    compact Thermo .raw files totaling ~2.49 GB plus HT29_LB100_peptides.txt), paired with global
-    proteomics/phosphoproteomics in PXD043658 and matched splicing RNA-seq of LB-100-treated MSS CRC
-    lines SW-480 and HT-29 in GSE236625.
-
-    '
-  scale: 6 HT-29 HLA-I ImmunoIP .raw files (~2.49 GB) + 32 proteome/phospho .raw files (156.79 GB raw, 160.28 GB all 52 PRIDE files) + 8 RNA-seq samples (GSE236625)
-  size_bytes: 160276623568
+  description: HT-29 HLA class I measurements cover two conditions with three study-reported biological replicates
+    each. The proteome and phosphoproteome files cover SW-480. GEO has two RNA libraries per condition for
+    each of HT-29 and SW-480. The model and condition connect the assays. No one-to-one aliquot mapping is
+    established.
+  scale: 53 PRIDE files including 38 RAW files. Six HT-29 HLA files total 2,489,026,852 bytes. The other 32
+    RAW files total 154,302,547,520 bytes. GEO contains eight RNA libraries.
+  size_bytes: 160276628899
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2183,33 +2180,33 @@
   accessions:
   - 'PRIDE: PXD043658'
   - 'GEO: GSE236625'
+  - PRJNA991917
+  - SRP447719
   provenance:
     maintainer: Netherlands Cancer Institute (NKI) Proteomics Facility / Bernards & Agami labs (PRIDE / GEO)
     key_refs:
     - 10.1038/s44319-024-00128-3
     - PMID:38600345
-  last_updated: '2024-06'
+  last_updated: 2024-06
   relevance:
     programs:
     - presentation
     - design
-    why: 'Directly tests pharmacologic splicing-perturbation (LB-100 PP2A/PP5 inhibition) unmasking of
-      cryptic splice-junction HLA-I neopeptides in verified MSS human colorectal cancer (HT-29 / SW-480)
-      for EP-003-HUMAN-MSS-CRC G28 dark-target discovery.
+    why: 'Directly tests pharmacologic splicing-perturbation (LB-100 PP2A/PP5 inhibition) unmasking of cryptic
+      splice-junction HLA-I neopeptides in verified MSS human colorectal cancer (HT-29 / SW-480) for EP-003-HUMAN-MSS-CRC
+      G28 dark-target discovery.
 
       '
-  agent_access: Direct open HTTPS download from https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD043658/
-    (6 HT-29 HLA-I files named *ImmunoIP_HT29_{Ctrl,LB10024hrs}_0{1,2,3}.raw + HT29_LB100_peptides.txt);
-    matched RNA-seq at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236625. Filter collections/g28/splicing-runs.tsv
-    to GSE236625 for eight RNA libraries with BioSample, experiment, run, paired FASTQ URLs and MD5
-    values from ENA.
-  caveats: 'PRIDE v3 marks PXD043658 CC0. GEO reuse terms were not verified, so the joint entry
-    remains unknown. Size covers PRIDE only. HT29_Ctrl_03.raw is smaller
-    (53.3 MB vs 455-549 MB for replicates 01/02) — audit TIC/PSM depth per replicate before pooling.
-    HT-29 carries APC/TP53/BRAF-V600E (MSS); validate candidate splicing neopeptides across primary MSS
-    CRC and normal colon/vital organs (GTEx v8 / HPA v24 / Snaptron gtexv2 / PXD019643). Human only.
-
-    '
+  agent_access: Use the PRIDE directory to locate the six ImmunoIP_HT29 RAW files and HT29_LB100_peptides.txt.
+    Check replicate identities against PXD043658_community_annotated.sdrf.tsv, a 5,331-byte addition to the
+    original 52 files. For the RNA arm use the GSE236625 rows of collections/g28/splicing-runs.tsv or query
+    ENA for PRJNA991917 and SRP447719. Keep the two cell lines separate.
+  caveats: Size covers PRIDE only. PRIDE identifies its deposit as CC0. GEO reuse terms remain unverified,
+    so the combined license remains unknown. HT29_Ctrl_03.raw is substantially smaller than the other controls.
+    Compare depth before pooling. RNA timing differs between the paper methods (8 h) and the GEO treatment
+    field (12 h). The HLA comparison uses 24 h. Preserve this discrepancy and avoid assuming matched exposure
+    times. The time-course results separately cited by the paper are outside this entry. A repeated measurement
+    in one model cannot establish prevalence in primary tumors.
 - id: loffler-2019-mcrc-liver-met-hla
   name: Primary Human Metastatic Colorectal Cancer Liver Metastases vs Autologous Normal Liver HLA-I & HLA-II Immunopeptidome (PXD015947)
   category: presentation
