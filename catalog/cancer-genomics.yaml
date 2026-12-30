@@ -108627,3 +108627,77 @@
   caveats: Each condition has one labelled sample. The count columns contain fractional values. This hg19 gene-level
     table cannot identify an alternative reading frame or establish a replicated treatment effect. The catalogue
     covers public metadata. RNA measurements alone cannot establish HLA presentation or normal tissue safety.
+
+- id: ega-egad00001002731-melanoma-exome
+  name: Melanoma tumor and peripheral blood exomes for HLA ligand analysis
+  category: cancer-genomics
+  species:
+  - human
+  description: Controlled whole-exome data from tumor and peripheral blood mononuclear cell DNA of five melanoma
+    patients. The archive links this dataset to identification of patient-specific neoepitopes presented on melanoma
+    tissue.
+  scale: 10 sample records, 20 compressed FASTQ files and 33.6 GB displayed in EGA. Illumina HiSeq 2000.
+  modalities:
+  - wes
+  formats:
+  - fastq
+  - html
+  landing_url: https://ega-archive.org/datasets/EGAD00001002731
+  accessions:
+  - EGAS00001002050
+  - EGAD00001002731
+  access: controlled-access
+  license: unknown
+  provenance:
+    maintainer: European Genome-phenome Archive and the study investigators
+    key_refs:
+    - PMID:27869121
+    - 10.1038/ncomms13404
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Provides the matched DNA context for the melanoma HLA analysis linked from PXD004894. The study and
+      subsequent reuse by MHCquant share source material.
+  agent_access: Only the public study, dataset and committee metadata were checked. Access to controlled files
+    requires the data access process supervised by EGAC00001000546 and the applicable agreement.
+  caveats: The five-person DNA subset cannot stand for the entire proteomics cohort. Individual pairings and
+    HLA assignments require authorized manifests. PRIDE licensing does not cover EGA data.
+- id: ovarian-prjna398141-carcinoma-tube-rna
+  name: Epithelial ovarian carcinoma and benign fallopian tube RNA sequencing (PRJNA398141)
+  category: cancer-genomics
+  species:
+  - human
+  description: The Schuster ovarian immunopeptidome project links this transcriptome comparison. ENA sample titles
+    distinguish 15 OvCa libraries and 15 OvN libraries. The study record describes epithelial ovarian carcinoma
+    and benign fallopian tube tissue.
+  scale: 30 single-end RNA-seq runs, 30 experiments and 30 sample accessions on Illumina HiSeq 2500. ENA lists
+    2,173,431,054 reads and 47,290,267,267 compressed FASTQ bytes.
+  size_bytes: 47290267267
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA398141
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA398141&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+  accessions:
+  - PRJNA398141
+  - SRP115446
+  access: open
+  license: unknown
+  provenance:
+    maintainer: NCBI BioProject and EMBL-EBI ENA
+    key_refs:
+    - PMID:29093164
+    - 10.1073/pnas.1707658114
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Ovarian and fallopian transcript context for PXD007635. The Zhou RNA-editing analysis reuses these data.
+      Account for that reuse when assessing validation.
+  agent_access: The public study XML and BioProject link the article. Both ENA reports agree on all run, experiment
+    and sample accessions. Each run has one FASTQ path, byte count and archive MD5. Only metadata were checked.
+  caveats: Sample identifiers alone do not prove donor independence or an aliquot match to HLA measurements.
+    Benign fallopian tissue differs anatomically from a healthy ovary. Verify applicable terms before reuse.
