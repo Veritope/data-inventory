@@ -32476,6 +32476,64 @@
     "commercial_use": null
   },
   {
+    "id": "e-prot-106-crc-msk-reanalysis",
+    "name": "Expression Atlas reanalysis of two MSK colorectal cancer proteome projects (E-PROT-106)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Expression Atlas combines archived human colorectal tumor and benign mucosa measurements from two PRIDE projects. The release provides experimental design, analysis methods and normalized gene-mapped protein abundance data. The methods describe iBAQ values normalized per sample in parts per billion.",
+    "scale": "74 assays across two projects, 37 labeled tumor and 37 labeled normal tissue adjacent to tumor in the Atlas design.",
+    "modalities": [
+      "proteomics",
+      "mass-spectrometry",
+      "paired-tissues",
+      "sample-annotations"
+    ],
+    "formats": [
+      "tsv",
+      "txt",
+      "json"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/gxa/experiments/E-PROT-106/Results",
+    "api": "https://www.ebi.ac.uk/gxa/json/experiments/E-PROT-106",
+    "download_url": "https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-PROT-106/E-PROT-106.sdrf.txt",
+    "license": "CC-BY-4.0",
+    "license_url": "https://www.ebi.ac.uk/gxa/licence.html",
+    "access": "open",
+    "accessions": [
+      "E-PROT-106"
+    ],
+    "provenance": {
+      "maintainer": "EMBL-EBI Expression Atlas",
+      "key_refs": [
+        "10.1093/nar/gkaf1238",
+        "PMID:32166002",
+        "PMID:32587829",
+        "PMID:38252632"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "G20 can reconcile different sample counts and distinguish reprocessing of existing runs from replication in new participants."
+    },
+    "agent_access": "The download is the design file. Read E-PROT-106.idf.txt in the same directory for both related experiments and E-PROT-106-analysis-methods.tsv for processing details. The last three underscore-delimited assay tokens uniquely match tokens two through four of the PRIDE raw names across the two source maps, with 44 matches to PXD019504 and 30 to PXD019103. Check tissue labels as well.",
+    "caveats": "The Atlas individual field contains 74 distinct values. Use the two original maps to define pairs within project. Robles et al. Table 1 names only PXD019504 on the 74-sample row. Both original articles describe benign mucosa harvested away from cancer despite the Atlas sampling-site terminology. Do not count the reanalysis as additional cases or equate its normalization with deposited LFQ.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/gxa/json/experiments/E-PROT-106",
+    "commercial_use": true
+  },
+  {
     "id": "ec3d-hic-h2170-gbm39-prjna1259562",
     "name": "Hi-C for ec3D in H2170, GBM39 and GBM39HSR (PRJNA1259562)",
     "category": "cancer-genomics",
@@ -118374,6 +118432,62 @@
     "commercial_use": true
   },
   {
+    "id": "pxd019103-crc-colon-maspin",
+    "name": "Colon tumor and paired benign mucosa discovery proteomics at MSK (Tanaka et al., maspin study)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Public PRIDE submission from a colorectal cancer discovery study at Memorial Sloan Kettering. It includes an annotated sample map, raw runs and a MaxQuant protein-group export. The article reports selection for high tumor content with minimal necrosis and blood contamination.",
+    "scale": "15 matched pairs. The project lists 30 raw files, a 100899000-byte proteinGroups.txt and a sample map.",
+    "size_bytes": 71962063828,
+    "modalities": [
+      "proteomics",
+      "mass-spectrometry",
+      "paired-tissues"
+    ],
+    "formats": [
+      "tsv",
+      "raw",
+      "txt"
+    ],
+    "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD019103",
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD019103",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/09/PXD019103/PXD019103_community_annotated.sdrf.tsv",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "access": "open",
+    "accessions": [
+      "PXD019103"
+    ],
+    "provenance": {
+      "maintainer": "Tanaka et al. via EMBL-EBI PRIDE",
+      "key_refs": [
+        "10.3389/fonc.2020.00945",
+        "PMID:32587829"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "G20 can check the number of matched observations behind a bulk tumor and benign tissue comparison and trace their reuse in public reanalyses."
+    },
+    "agent_access": "The download is the sample map. Append /files?pageSize=100&page=0 to the project API for the 32-file manifest. All 30 raw file names match the map. Each individual has one normal colon and one colorectal cancer record. Total size covers all listed files.",
+    "caveats": "The paper describes benign mucosa harvested away from tumor. Separate immunohistochemistry cohorts in pmc7297950-msk-maspin-tables do not supply clinical labels for these samples. Expression Atlas E-PROT-106 also uses all 30 runs alongside PXD019504. Distinct file identifiers cannot establish participant independence between projects.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD019103",
+    "commercial_use": true
+  },
+  {
     "id": "pxd019419-sclc-balf-glycoproteins",
     "name": "Human lung cancer lavage N-glycoproteomics including SCLC (MassIVE MSV000085469)",
     "category": "cancer-genomics",
@@ -165005,6 +165119,61 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7055541.1/PMC7055541.1.xml",
     "commercial_use": null
+  },
+  {
+    "id": "pmc7297950-msk-maspin-tables",
+    "name": "Colorectal maspin staining and survival tables at MSK (Tanaka et al. 2020)",
+    "category": "functional-assay",
+    "species": [
+      "human"
+    ],
+    "description": "The article reports clinical and pathology characteristics by cytoplasmic or nuclear maspin staining and survival models for early-stage MSI colorectal cancer. The second supplemental table covers advanced disease. The first supplemental table lists twenty upregulated proteins from the separate discovery analysis.",
+    "scale": "628 stage I or II cancers including 483 MSS and 145 MSI in Table 1. Supplementary Table 2 reports 115 stage III or IV cancers.",
+    "modalities": [
+      "immunohistochemistry",
+      "survival",
+      "clinical-annotations",
+      "microsatellite-instability"
+    ],
+    "formats": [
+      "xml",
+      "xlsx"
+    ],
+    "landing_url": "https://europepmc.org/article/MED/32587829",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7297950.1/PMC7297950.1.xml",
+    "size_bytes": 113604,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC7297950"
+    ],
+    "provenance": {
+      "maintainer": "Tanaka et al. via Frontiers and PubMed Central Open Access",
+      "key_refs": [
+        "10.3389/fonc.2020.00945",
+        "PMID:32587829"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "G20 and G29 can check how tissue selection, staining compartment and stage affect which cases contribute to a published summary."
+    },
+    "agent_access": "Read table-wrap elements T1 and T2 in the article XML. Tables Table_1.XLSX and Table_2.XLSX are in the same directory. Size includes XML and both spreadsheets. Keep the two staining classifications of the same cases separate.",
+    "caveats": "The 743 clinical cases do not supply a patient-level bridge to the 15 paired discovery cases in pxd019103-crc-colon-maspin. Overlap with the single-institution material in pmc7055541-msk-crc-ihc-outcomes is unknown. Article attribution required. Check separate credits and supplementary file terms before reuse.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7297950.1/PMC7297950.1.xml",
+    "commercial_use": true
   },
   {
     "id": "pmc8999409-assay-supplements",
@@ -227105,6 +227274,115 @@
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?id=XP_341119.3&db=protein&report=fasta&retmode=text",
     "commercial_use": null
+  },
+  {
+    "id": "robles-crc-proteomics-protein-lists",
+    "name": "SEC6 panel and additional reported colorectal proteomics candidates (Robles et al. 2024)",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Public supplementary tables S1 and S2 from a secondary analysis of colorectal proteomics studies. Each lists gene symbols, protein names, UniProt accessions, molecular masses and amino acid counts.",
+    "scale": "Two DOCX tables with five columns each. Six rows in S1 and five in S2 with no shared gene symbol.",
+    "size_bytes": 27412,
+    "modalities": [
+      "proteomics",
+      "gene-annotations"
+    ],
+    "formats": [
+      "docx",
+      "json"
+    ],
+    "landing_url": "https://europepmc.org/articles/PMC10833860",
+    "api": "https://api.figshare.com/v2/articles/25043169",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10833860.1/pcbi.1011828.s001.docx",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1371/journal.pcbi.1011828.s001",
+      "10.1371/journal.pcbi.1011828.s002"
+    ],
+    "provenance": {
+      "maintainer": "Robles et al. via PLOS, Figshare and PubMed Central Open Access",
+      "key_refs": [
+        "10.1371/journal.pcbi.1011828",
+        "PMID:38252632"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "G20 can verify the identifiers in a published comparison and trace its dependence on previously cataloged projects."
+    },
+    "agent_access": "The API and download refer to S1. Get S2 metadata at https://api.figshare.com/v2/articles/25043172 and its file at https://pmc-oa-opendata.s3.amazonaws.com/PMC10833860.1/pcbi.1011828.s002.docx. Both PubMed Central files match the publisher checksums. Read the first table in each document.",
+    "caveats": "These published lists do not contain sample measurements, diagnostic performance by patient or an independent validation cohort. See robles-crc-proteomics-study-tables for the underlying study inventory. Check any separately credited material before reuse.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/25043169",
+    "commercial_use": true
+  },
+  {
+    "id": "robles-crc-proteomics-study-tables",
+    "name": "Colorectal proteomics study crosswalk and aggregate clinical features (Robles et al. 2024)",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Table 1 maps original proteomics identifiers to Expression Atlas experiments and reports run, sample and patient totals. Table 2 presents published percentages for clinical features of adenoma and adenocarcinoma cases. The paper distinguishes solid tissue from secreted samples including cell models.",
+    "scale": "12 analysis entries. The authors report 2458 runs, 440 samples and 299 patients. Two XLS files of 9728 bytes each.",
+    "size_bytes": 19456,
+    "modalities": [
+      "study-metadata",
+      "proteomics",
+      "clinical-annotations"
+    ],
+    "formats": [
+      "xls",
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://europepmc.org/article/MED/38252632",
+    "api": "https://api.figshare.com/v2/articles/25043220",
+    "download_url": "https://ndownloader.figshare.com/files/44183490",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "10.1371/journal.pcbi.1011828.t001",
+      "10.1371/journal.pcbi.1011828.t002"
+    ],
+    "provenance": {
+      "maintainer": "Robles et al. via PLOS and Figshare",
+      "key_refs": [
+        "10.1371/journal.pcbi.1011828",
+        "PMID:38252632",
+        "PMC10833860"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "G20 can inspect sample reuse and the limits of aggregate clinical denominators before comparing proteomics studies."
+    },
+    "agent_access": "API and download refer to Table 1. Get Table 2 metadata at https://api.figshare.com/v2/articles/25043223 and the file at https://ndownloader.figshare.com/files/44362585. Both XLS files match publisher checksums. Column headings and citations contain HTML markup. Read blank continuation cells with the article table.",
+    "caveats": "These are aggregate tables. The E-PROT-106 row lists PXD019504 but the Atlas release also includes PXD019103. Several percentages fail to total 100. For instance the three microsatellite categories sum to 102.13 percent in both Table 2 and the article XML. Do not infer individual labels, unique patient counts or a consistent denominator from these summaries.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://api.figshare.com/v2/articles/25043220",
+    "commercial_use": true
   },
   {
     "id": "scop3p-human-phosphosite-context",

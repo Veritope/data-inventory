@@ -24731,3 +24731,94 @@
     citation is not a clinical results module. The publication classifies response using a 24-month PFS cutoff
     and has a separate radiological response definition. Check reuse terms separately. Related entries include
     pmc-13439765-abfolfox-crlm-tables and geo-gse330465-mss-crc-abfolfox-liver.
+
+- id: robles-crc-proteomics-study-tables
+  name: Colorectal proteomics study crosswalk and aggregate clinical features (Robles et al. 2024)
+  category: reference
+  species:
+  - human
+  description: Table 1 maps original proteomics identifiers to Expression Atlas experiments and reports run,
+    sample and patient totals. Table 2 presents published percentages for clinical features of adenoma and
+    adenocarcinoma cases. The paper distinguishes solid tissue from secreted samples including cell models.
+  scale: 12 analysis entries. The authors report 2458 runs, 440 samples and 299 patients. Two XLS files of
+    9728 bytes each.
+  size_bytes: 19456
+  modalities:
+  - study-metadata
+  - proteomics
+  - clinical-annotations
+  formats:
+  - xls
+  - xml
+  - json
+  landing_url: https://europepmc.org/article/MED/38252632
+  api: https://api.figshare.com/v2/articles/25043220
+  download_url: https://ndownloader.figshare.com/files/44183490
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1371/journal.pcbi.1011828.t001
+  - 10.1371/journal.pcbi.1011828.t002
+  provenance:
+    maintainer: Robles et al. via PLOS and Figshare
+    key_refs:
+    - 10.1371/journal.pcbi.1011828
+    - PMID:38252632
+    - PMC10833860
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: G20 can inspect sample reuse and the limits of aggregate clinical denominators before comparing proteomics
+      studies.
+  agent_access: API and download refer to Table 1. Get Table 2 metadata at https://api.figshare.com/v2/articles/25043223
+    and the file at https://ndownloader.figshare.com/files/44362585. Both XLS files match publisher checksums.
+    Column headings and citations contain HTML markup. Read blank continuation cells with the article table.
+  caveats: These are aggregate tables. The E-PROT-106 row lists PXD019504 but the Atlas release also includes
+    PXD019103. Several percentages fail to total 100. For instance the three microsatellite categories sum
+    to 102.13 percent in both Table 2 and the article XML. Do not infer individual labels, unique patient counts
+    or a consistent denominator from these summaries.
+- id: robles-crc-proteomics-protein-lists
+  name: SEC6 panel and additional reported colorectal proteomics candidates (Robles et al. 2024)
+  category: reference
+  species:
+  - human
+  description: Public supplementary tables S1 and S2 from a secondary analysis of colorectal proteomics studies.
+    Each lists gene symbols, protein names, UniProt accessions, molecular masses and amino acid counts.
+  scale: Two DOCX tables with five columns each. Six rows in S1 and five in S2 with no shared gene symbol.
+  size_bytes: 27412
+  modalities:
+  - proteomics
+  - gene-annotations
+  formats:
+  - docx
+  - json
+  landing_url: https://europepmc.org/articles/PMC10833860
+  api: https://api.figshare.com/v2/articles/25043169
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10833860.1/pcbi.1011828.s001.docx
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - 10.1371/journal.pcbi.1011828.s001
+  - 10.1371/journal.pcbi.1011828.s002
+  provenance:
+    maintainer: Robles et al. via PLOS, Figshare and PubMed Central Open Access
+    key_refs:
+    - 10.1371/journal.pcbi.1011828
+    - PMID:38252632
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: G20 can verify the identifiers in a published comparison and trace its dependence on previously cataloged
+      projects.
+  agent_access: The API and download refer to S1. Get S2 metadata at https://api.figshare.com/v2/articles/25043172
+    and its file at https://pmc-oa-opendata.s3.amazonaws.com/PMC10833860.1/pcbi.1011828.s002.docx. Both PubMed
+    Central files match the publisher checksums. Read the first table in each document.
+  caveats: These published lists do not contain sample measurements, diagnostic performance by patient or an
+    independent validation cohort. See robles-crc-proteomics-study-tables for the underlying study inventory.
+    Check any separately credited material before reuse.
