@@ -100360,3 +100360,88 @@
     Peak counts differ substantially between replicates. Binding alone cannot establish regulation or peptide
     presentation. GSE86959 groups the three assays from this study. The parent supplies no additional cohort.
     Verify reuse terms before commercial analysis.
+
+- id: oshima-2013-gastric-claudin-compartment-aggregates
+  name: Gastric tissue categories and compartment-specific staining correlations (Oshima et al., 2013)
+  category: cancer-genomics
+  species:
+  - human
+  description: Public tissue summaries distinguish non-metaplastic mucosa, intestinal metaplasia and differentiated
+    gastric cancer. The article separately reports rank correlations in mucosa and submucosa.
+  scale: Table 1 reports 75 lesions in 74 patients. The submucosal category includes 31 lesions in 30 patients.
+    Two aggregate correlations appear in the human tissue Results.
+  modalities:
+  - immunohistochemistry
+  - histopathology
+  - protein-expression
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24073219&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC3779237.1/PMC3779237.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC3779237
+  provenance:
+    maintainer: Oshima et al., PloS one / PubMed Central
+    key_refs:
+    - PMID:24073219
+    - DOI:10.1371/journal.pone.0074757
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can test whether comparison tissue and the lesion versus patient count change the interpretation
+      of reported staining correlations.
+  agent_access: No login is required. Verify version 1 and the XML checksum at https://pmc-oa-opendata.s3.amazonaws.com/PMC3779237.1/PMC3779237.1.json.
+    Restrict this entry to the human aggregates in Table 1 and Results s3a and s3c. Check the Spearman label
+    in the statistical analysis. Other experimental components are outside this entry.
+  caveats: The nested submucosal subgroup contributes no independent replication. Units and missingness for
+    each correlation need separate verification. The publication uses the broad claudin-18 label. Do not equate
+    different mucosal compartments or infer clinical safety.
+- id: miyashiro-2026-gastric-impedance-staining-aggregates
+  name: Gastric tumor and surrounding mucosa comparisons with aggregate staining scores (Miyashiro et al.,
+    online 2026)
+  category: cancer-genomics
+  species:
+  - human
+  description: Published measurements from early gastric cancers include tumor and non-neoplastic mucosal comparisons,
+    grouped staining scores, and six reported score correlations with two impedance measures.
+  scale: The article reports 78 lesions in 73 people. The enrollment diagram shows 72 lesions in the comparison
+    with non-neoplastic mucosa. Tables 4 and 5 use 67 and 66 observations in the depth and ulcer groupings
+    respectively.
+  modalities:
+  - histopathology
+  - immunohistochemistry
+  - protein-expression
+  - impedance
+  formats:
+  - xml
+  - json
+  landing_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42781318&retmode=xml&rettype=abstract
+  api: https://pmc-oa-opendata.s3.amazonaws.com/PMC13598800.1/PMC13598800.1.xml
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  accessions:
+  - PMC13598800
+  provenance:
+    maintainer: Miyashiro et al., DEN open / PubMed Central
+    key_refs:
+    - PMID:42781318
+    - DOI:10.1002/deo2.70434
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: G32 can check which units and reference tissues underlie the published comparisons and whether the
+      available summaries support a claim about healthy tissue.
+  agent_access: No login is required. Verify version 1 and the XML checksum at https://pmc-oa-opendata.s3.amazonaws.com/PMC13598800.1/PMC13598800.1.json.
+    Read the human aggregate Results and Tables 1 to 6. The XML maps the Figure 4 enrollment diagram to DEO2-7-e70434-g001.webp.
+    The online date is 2026-09-23 and the issue date is April 2027. Use public aggregate numbers only.
+  caveats: Track analysis denominators separately. Table 1 lists U, M and L as 24, 42 and 12, while Table 4
+    lists 12, 42 and 24. Avoid silently choosing a label order. The surrounding mucosa is from the same series,
+    and background atrophy and intestinal metaplasia each occur for 76 of 78 lesions. It cannot be assumed
+    to represent healthy volunteers.
