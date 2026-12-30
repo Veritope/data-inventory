@@ -465,7 +465,7 @@
       '
   agent_access: The portal at https://hla-ligand-atlas.org/ and its /data page both returned HTTP 503
     on 2026-12-27. For a stable fallback, use the paper supplements or the verified PXD019643 API and
-    archive for DDA. See hla-ligand-atlas-dia for the DIA release.
+    archive for DDA. See hla-ligand-atlas-dia for the DIA release. Linked article files at https://pmc-oa-opendata.s3.amazonaws.com/PMC8054196.1/ include jitc-2020-002071supp001.pdf and the same stem with 002.xlsx through 006.xlsx. The first three workbooks cover sample annotations, population coverage and tissue-exclusive IDs. For the other two see marcu-hla-cryptic-peptides-2021 and marcu-gbm-antigen-tables-2021.
   caveats: Umbrella record. Do not count the portal, papers, PRIDE, MassIVE or the DDA and DIA acquisitions
     as independent cohorts. Portal-specific data terms could not be verified. The PRIDE deposits have
     separate explicit CC0 terms. PXD020186 is the glioblastoma example and must be excluded from benign
@@ -9976,3 +9976,44 @@
   size_bytes: 3441001249
   species:
   - human
+- id: marcu-hla-cryptic-peptides-2021
+  name: Marcu 2021 HLA Ligand Atlas cryptic peptides and synthetic spectra comparisons
+  category: healthy-baseline
+  species:
+  - human
+  description: The Cryptic Peptides table includes peptide strings, genome locations, annotations, HLA predictions,
+    scores and tissue labels from the supplementary noncanonical search. A separate tab records comparisons with
+    synthetic standards.
+  scale: 1,407 distinct I/L-normalized classes, 1,397 with code T and 10 with code B. 36 entries occur on the
+    synthetic comparison tab.
+  size_bytes: 324589
+  modalities:
+  - mhc-ligand-elution
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8054196/#SP5
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8054196.1/jitc-2020-002071supp005.xlsx
+  access: open
+  license: unknown
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8054196/
+  accessions:
+  - 10.1136/jitc-2020-002071.supp5
+  provenance:
+    maintainer: Marcu et al. via BMJ and PubMed Central
+    key_refs:
+    - 10.1136/jitc-2020-002071
+    - PMID:33858848
+    - PMC8054196
+  last_updated: '2021'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Checks whether an apparent tumor-associated sequence also appears in the separate benign cryptic search.
+      Conventional HLA reports can omit these calls.
+  agent_access: Read Cryptic Peptides and Synthetic Spectral Validation. Keep Q, best.Q, modified and Decoy fields
+    distinct. Inspect allele predictions separately. Direct XLSX download verified against the article XML and
+    cached bytes on 2026-12-30.
+  caveats: The article specifies CC BY 4.0. Separate workbook redistribution terms were not verified. Reanalysis
+    of hla-ligand-atlas-dda (PXD019643). Do not count another cohort or treat predicted HLA as measured restriction.
+    The T and B codes and all scores need their source definitions.

@@ -14611,7 +14611,7 @@
   - gzip
   landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/
   download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz
-  license: unknown
+  license: UCSC Chain Files EULA (restricted non-commercial use)
   access: open
   accessions:
   - hg19ToHg38.over.chain.gz
@@ -14619,15 +14619,19 @@
     maintainer: UCSC Genome Browser
     key_refs:
     - hg19ToHg38.over.chain.gz
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - design
     why: Tests whether chromosome 3p dosage disagreements in G28 reflect changes in reference coordinates.
-  agent_access: Download the gzip archive and require unambiguous aligned bases for coordinate-critical intervals.
-    Verify the zero-based chain boundaries against the source and target reference. SHA256 3830230bea2d5850e61b088edb25ec667eeb08df555a53ec3ac25c2a3542302d.
-  caveats: Unmapped bases, repeated blocks and rearrangements limit coordinate-only comparisons. Check UCSC reuse
-    terms, especially in commercial work.
+  agent_access: Check the directory README and licensing before use. Download the gzip archive and require unambiguous
+    aligned bases for coordinate-critical intervals. Verify the zero-based chain boundaries against the source
+    and target reference. SHA256 3830230bea2d5850e61b088edb25ec667eeb08df555a53ec3ac25c2a3542302d.
+  caveats: Unmapped bases, repeated blocks and rearrangements limit coordinate-only comparisons. Free non-commercial
+    use is limited to independent researchers and nonprofit organizations as defined by UCSC. Other uses, including
+    work for a for-profit organization, require a commercial license. Redistribution requires the directory README
+    with the chain files.
+  license_url: https://genome.ucsc.edu/license/EULA.pdf
 - id: epdnew-human-promoters-v006
   name: EPDnew curated human promoters, release 006 on GRCh38
   category: reference
@@ -15835,7 +15839,7 @@
   landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg18/liftOver/
   download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg18/liftOver/hg18ToHg19.over.chain.gz
   size_bytes: 140346
-  license: unknown
+  license: UCSC Chain Files EULA (restricted non-commercial use)
   access: open
   accessions:
   - hg18ToHg19.over.chain.gz
@@ -15843,16 +15847,19 @@
     maintainer: UCSC Genome Browser
     key_refs:
     - hg18ToHg19.over.chain.gz
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - design
     - comparative
     why: G31. Supports alignment checks across older tumor copy-number platforms.
-  agent_access: Download the compressed UCSC chain. Interpret coordinates in the declared source assembly
-    and use the reciprocal chain to assess ambiguity.
-  caveats: Multi-mapping, assembly gaps and nonreciprocal positions can affect probe comparisons. Check UCSC
-    licensing before redistribution or commercial use.
+  agent_access: Check the directory README and licensing before use. Download the compressed UCSC chain. Interpret
+    coordinates in the declared source assembly and use the reciprocal chain to assess ambiguity.
+  caveats: Multi-mapping, assembly gaps and nonreciprocal positions can affect probe comparisons. Free non-commercial
+    use is limited to independent researchers and nonprofit organizations as defined by UCSC. Other uses, including
+    work for a for-profit organization, require a commercial license. Redistribution requires the directory README
+    with the chain files.
+  license_url: https://genome.ucsc.edu/license/EULA.pdf
 - id: ucsc-hg19-to-hg18-chain
   name: UCSC human genome alignment chain from hg19 to hg18
   category: reference
@@ -15868,7 +15875,7 @@
   landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/
   download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg18.over.chain.gz
   size_bytes: 225973
-  license: unknown
+  license: UCSC Chain Files EULA (restricted non-commercial use)
   access: open
   accessions:
   - hg19ToHg18.over.chain.gz
@@ -15876,17 +15883,19 @@
     maintainer: UCSC Genome Browser
     key_refs:
     - hg19ToHg18.over.chain.gz
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - design
     - comparative
     why: G31. Supports alignment checks across older tumor copy-number platforms.
-  agent_access: Download the compressed UCSC chain. Interpret coordinates in the declared source assembly
-    and use the reciprocal chain to assess ambiguity.
-  caveats: Multi-mapping, assembly gaps and nonreciprocal positions can affect probe comparisons. Check UCSC
-    licensing before redistribution or commercial use.
-
+  agent_access: Check the directory README and licensing before use. Download the compressed UCSC chain. Interpret
+    coordinates in the declared source assembly and use the reciprocal chain to assess ambiguity.
+  caveats: Multi-mapping, assembly gaps and nonreciprocal positions can affect probe comparisons. Free non-commercial
+    use is limited to independent researchers and nonprofit organizations as defined by UCSC. Other uses, including
+    work for a for-profit organization, require a commercial license. Redistribution requires the directory README
+    with the chain files.
+  license_url: https://genome.ucsc.edu/license/EULA.pdf
 - id: pxd000275-human-phosphoproteomics
   name: Phosphoproteome of MCF7 breast cancer cells treated with estradiol and BI2536 (PXD000275)
   category: reference
@@ -32239,3 +32248,1673 @@
     and available checksums.
   caveats: The publication also links PXD023044. Verify acquisition and assay type before joining these series.
   download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/05/PXD023038/
+
+- id: trial-nct03446157
+  name: LCCC1717 US study by prior EGFR treatment history (NCT03446157)
+  category: reference
+  species:
+  - human
+  description: Completed metastatic colorectal cancer study with two history groups reported under one registration.
+    The US registry includes participant flow and posted aggregate results.
+  scale: One phase II study. Actual enrollment 24. US status COMPLETED, updated 2026-03-10. US results first
+    posted 2024-08-07. In cohorts A and B, 13 and 11 started. For outcomes 1 through 4 the counts in A and
+    B were (12, 11), (5, 1), (12, 11) and (12, 11), respectively.
+  modalities:
+  - clinical
+  - trial-registry
+  - drug-response
+  - survival
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03446157?fields=NCTId%2CBriefTitle%2COverallStatus%2CResultsFirstPostDate%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03446157?fields=NCTId%2COrgStudyId%2CEnrollmentCount%2CEnrollmentType%2CResultsFirstPostDate%2CLastUpdatePostDate%2CHasResults%2CParticipantFlowModule%2COutcomeMeasuresModule
+  accessions:
+  - NCT03446157
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  provenance:
+    maintainer: ClinicalTrials.gov and study investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT03446157
+    - LCCC1717
+    - PMID:36288238
+    - PMID:40990835
+    - PMID:35843546
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G31. Distinguish enrollment from outcome denominators and previously treated participants from those
+      without prior EGFR treatment.
+  agent_access: Check current US status, study identity, analysis population and observation window separately.
+    Read the aggregate participant flow and first four posted outcomes. A had no previous EGFR therapy. B had
+    received it.
+  caveats: The flow displays zero completed in each group, despite reported outcomes. Outcome 1 concerns disease
+    control and outcome 2 objective response. Do not transfer the denominator between them. PMID 36288238 reports
+    a rechallenge cohort and PMID 40990835 a previously unexposed cohort. The registry also names PMID 35843546.
+    A linked citation is not an additional enrollment group. Verify registry terms and third-party rights before
+    reuse. The first two four-month measures have identical descriptions despite different class labels. Measure
+    1 reports disease control in 5 of 12 and 1 of 11, and zero in both progression rows. These classes leave
+    7 and 10 unclassified. Measure 2 reports objective response in 3 of 5 and 0 of 1. Its population note attributes
+    18 exclusions to withdrawal or nonsurvival without dating the exclusions.
+- id: trial-nct04787341
+  name: PARERE US randomized colorectal treatment sequence study (NCT04787341)
+  category: reference
+  species:
+  - human
+  description: Italian phase II randomized study of clinical treatment order in refractory metastatic colorectal
+    cancer. The US registration, legacy EU entry and CTIS record concern one trial.
+  scale: One phase II study. Actual enrollment 213. US status COMPLETED, updated 2026-08-28. No result tables
+    posted to the US record at verification. The linked EU CTIS record contains results entries.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT04787341?fields=NCTId%2CBriefTitle%2COverallStatus%2CResultsFirstPostDate%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04787341?fields=NCTId%2COrgStudyId%2CBriefTitle%2COfficialTitle%2CStatusModule%2CEnrollmentCount%2CEnrollmentType%2CHasResults%2CDesignAllocation%2CDesignInterventionModel%2CPhase%2CCondition%2CReferencePMID%2CSecondaryId%2CAcronym%2CArmGroupType%2CLocationCountry
+  accessions:
+  - NCT04787341
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  provenance:
+    maintainer: ClinicalTrials.gov and study investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT04787341
+    - EUDRACT 2019-002834-35
+    - PMID:41115464
+    - PMID:38406172
+    - CTIS:2024-513296-41-00
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G31. Keep the US enrollment and randomization count distinct from the initial screening group and
+      subsequent crossover.
+  agent_access: Check current US status, study identity, analysis population and observation window separately.
+    Follow the legacy EU alias to CTIS 2024-513296-41-00. The linked article appeared before the US completion
+    date was updated.
+  caveats: Legacy EudraCT 2019-002834-35 marks a transition. CTIS https://euclinicaltrials.eu/ctis-public-api/retrieve/2024-513296-41-00
+    contains summaryResults and laypersonResults. The authorized Italian application lists a recruitment count
+    of 214. Distinguish it from the 213 randomized in the article. The US result flag applies only to ClinicalTrials.gov.
+    PMID 41115464 is the randomized report. The preliminary screening article PMID 38406172 cites the trial
+    in its abstract. Do not add these reports or registries as independent cohorts. Verify registry terms and
+    third-party rights before reuse.
+- id: trial-nct02316496
+  name: REGAIN C13-2 colorectal rechallenge registration (NCT02316496)
+  category: reference
+  species:
+  - human
+  description: Terminated French phase II study of rechallenge after earlier response and subsequent progression.
+    The title specifies the clinical history. The record gives actual enrollment.
+  scale: One phase II study. Actual enrollment 2. US status TERMINATED, updated 2017-08-01. No posted US results
+    at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT02316496?fields=NCTId%2CBriefTitle%2COverallStatus%2CResultsFirstPostDate%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02316496?fields=NCTId%2COrgStudyId%2CBriefTitle%2COfficialTitle%2CStatusModule%2CEnrollmentCount%2CEnrollmentType%2CHasResults%2CDesignAllocation%2CDesignInterventionModel%2CPhase%2CCondition%2CReferencePMID%2CSecondaryId%2CAcronym%2CArmGroupType%2CLocationCountry
+  accessions:
+  - NCT02316496
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  provenance:
+    maintainer: ClinicalTrials.gov and study investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT02316496
+    - REGAIN C13-2
+    - PMID:26474549
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G31. Distinguish historical references to an ongoing study from a later terminated study and from
+      published clinical results.
+  agent_access: Check current US status, study identity, analysis population and observation window separately.
+    Status is terminated. The current record does not state the reason in the whyStopped field. Do not infer
+    an outcome or reason from the small enrollment count.
+  caveats: PMID 26474549 named REGAIN and CRICKET as external trials in its Conclusions. Neither identifier
+    maps to the retrospective cohort in that article. The US registration alone does not establish enrollment
+    outcomes. A limited legacy EU register search returned no verified alias. Verify registry terms and third-party
+    rights before reuse.
+
+- id: ctis-2024-513296-41-00-parere-results
+  name: PARERE European result filings and screening flow (CTIS 2024-513296-41-00)
+  category: reference
+  species:
+  - human
+  description: European public result filings for an Italian colorectal cancer study. CTIS links a technical
+    summary and a lay summary, each submitted as final on 16 July 2026. The technical filing is the published
+    article.
+  scale: One study, two public result documents. Figure 1 accounts for 428 screened, 387 with detectable circulating
+    cell-free DNA, 240 meeting the molecular criterion and 213 randomized (106 and 107). The lay summary also
+    reports 213.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - pdf
+  - api
+  landing_url: https://euclinicaltrials.eu/ctis-public/view/2024-513296-41-00
+  api: https://euclinicaltrials.eu/ctis-public-api/retrieve/2024-513296-41-00
+  accessions:
+  - 2024-513296-41-00
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EU Clinical Trials Information System and reporting sponsor
+    key_refs:
+    - CTIS:2024-513296-41-00
+    - EudraCT:2019-002834-35
+    - ClinicalTrials.gov:NCT04787341
+    - PMID:41115464
+    - DOI:10.1016/j.annonc.2025.10.002
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: G20 and G31 can distinguish the count on an application from observed randomization and verify European
+      filings when the US result flag is false.
+  agent_access: Use the CTIS trial results section. In the public API join results.summaryResults and results.laypersonResults
+    to documents by id and associatedEntityId. Result IDs 7346 and 7347 identify the 13-page article and the
+    one-page lay report. Read page 4, Figure 1. Of 240 meeting the molecular criterion, 27 were not randomized.
+    Use the portal for current document links.
+  caveats: CTIS search totalNumberEnrolled and the authorized Italian application recruitmentSubjectCount both
+    show 214. The US actual enrollment field and the two EU filings report 213. The sources do not explain
+    the difference. This is the same trial as NCT04787341, and the technical filing reproduces PMID 41115464.
+    Count each population once. The article bears CC BY-NC-ND 4.0. Verify separate rights for the registry
+    and lay summary before reuse.
+
+- id: dr15-blood-apc-prjeb34207
+  name: Peripheral B cell and monocyte RNA profiles in a DR15 study (PRJEB34207)
+  category: reference
+  species:
+  - human
+  description: Human blood B cells and monocytes from healthy donors and patients with multiple sclerosis are
+    profiled separately.
+  scale: 18 ENA runs across 18 sample accessions. The size covers 18 listed FASTQ files.
+  modalities:
+  - rna-seq
+  - sorted-cells
+  formats:
+  - fastq
+  - gzip
+  accessions:
+  - PRJEB34207
+  - ERP117081
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJEB34207
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB34207&result=read_run&fields=study_accession,secondary_study_accession,run_accession,experiment_accession,sample_accession,library_strategy,library_source,library_layout,instrument_model,tax_id,scientific_name,read_count,base_count,fastq_bytes,fastq_ftp&format=tsv&limit=0
+  size_bytes: 49007649044
+  access: open
+  license: unknown
+  provenance:
+    maintainer: EMBL-EBI European Nucleotide Archive
+    key_refs:
+    - PMID:33091337
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Helps identify transcript signals arising from circulating immune cells in tissue mixtures.
+  agent_access: Read the ENA file report as TSV. Keep the study, sample and run accessions together. Split the
+    FASTQ path and size fields in parallel and check each file before use.
+  caveats: Group by donor, cell type and clinical stratum. The project cannot establish ligand display on its
+    own. Dataset-specific redistribution and commercial reuse terms remain unverified.
+- id: dr15-thymus-apc-prjeb34209
+  name: Human thymic antigen-presenting cell transcriptomes in DR15 carriers (PRJEB34209)
+  category: reference
+  species:
+  - human
+  description: Paired-end RNA libraries describe antigen-presenting cells from human HLA-DR15 positive thymus.
+  scale: 13 ENA runs across 13 sample accessions. The size covers 26 listed FASTQ files.
+  modalities:
+  - rna-seq
+  - thymus
+  formats:
+  - fastq
+  - gzip
+  accessions:
+  - PRJEB34209
+  - ERP117083
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJEB34209
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB34209&result=read_run&fields=study_accession,secondary_study_accession,run_accession,experiment_accession,sample_accession,library_strategy,library_source,library_layout,instrument_model,tax_id,scientific_name,read_count,base_count,fastq_bytes,fastq_ftp&format=tsv&limit=0
+  size_bytes: 125724006913
+  access: open
+  license: unknown
+  provenance:
+    maintainer: EMBL-EBI European Nucleotide Archive
+    key_refs:
+    - PMID:33091337
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supplies transcript-level context for thymic expression of candidate sources and for interpreting tolerance
+      hypotheses.
+  agent_access: Read the ENA file report as TSV. Keep the study, sample and run accessions together. Split the
+    FASTQ path and size fields in parallel and check each file before use.
+  caveats: An HLA-selected series does not represent the population. Cell types and repeated donors require separate
+    accounting. Dataset-specific redistribution and commercial reuse terms remain unverified.
+- id: sibling-genome-dsp008-prjna210790
+  name: Genomic libraries from two HLA-identical siblings (PRJNA210790)
+  category: reference
+  species:
+  - human
+  description: The human sibling study links genomic libraries from B lymphoblasts with a study of class I peptide
+    polymorphism. ENA reports both WGA and WXS strategies.
+  scale: 2 ENA runs across 2 sample accessions. The size covers 4 listed FASTQ files.
+  modalities:
+  - genomics
+  - exome
+  formats:
+  - fastq
+  - gzip
+  accessions:
+  - PRJNA210790
+  - SRP028371
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/PRJNA210790
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA210790&result=read_run&fields=study_accession,secondary_study_accession,run_accession,experiment_accession,sample_accession,library_strategy,library_source,library_layout,instrument_model,tax_id,scientific_name,read_count,base_count,fastq_bytes,fastq_ftp&format=tsv&limit=0
+  size_bytes: 6705531797
+  access: open
+  license: unknown
+  provenance:
+    maintainer: EMBL-EBI European Nucleotide Archive
+    key_refs:
+    - PMID:24714562
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Helps distinguish genomic variants from alternate translation hypotheses for the related human ligand
+      study.
+  agent_access: Read the ENA file report as TSV. Keep the study, sample and run accessions together. Split the
+    FASTQ path and size fields in parallel and check each file before use.
+  caveats: Check the strategy on each run and the overlap with GSE48918. The two records cannot be assumed to
+    have equivalent exome coverage. Dataset-specific redistribution and commercial reuse terms remain unverified.
+- id: beta-cell-donor-rna-gse255255
+  name: Human beta cell RNA profiles by type 1 diabetes status (GSE255255)
+  category: reference
+  species:
+  - human
+  description: Human islet beta cells enriched by insulin staining are profiled from donors with and without
+    type 1 diabetes.
+  scale: 24 GEO sample records. The series-level supplementary directory lists 1 file.
+  modalities:
+  - rna-seq
+  - sorted-cells
+  formats:
+  - tar
+  accessions:
+  - GSE255255
+  - PRJNA1074280
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255255
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255255&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE255nnn/GSE255255/suppl/
+  access: open
+  license: unknown
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:40684438
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Checks the presence of candidate source transcripts in a small endocrine compartment that bulk tissue
+      can dilute.
+  agent_access: Use the series SOFT query for sample and platform accessions. Retrieve supplementary files from
+    the series directory and retain the sample mapping.
+  caveats: Account for library preparation and disease status. A negative RNA result does not establish absence
+    of presentation. Dataset-specific redistribution and commercial reuse terms remain unverified.
+- id: hla-sibling-rna-gse48918
+  name: B lymphoblast transcriptomes from two HLA-identical siblings (GSE48918)
+  category: reference
+  species:
+  - human
+  description: The study pairs RNA measurements from two related individuals with an analysis of human class
+    I peptide variation.
+  scale: 2 GEO sample records. The series-level supplementary directory lists 1 file.
+  modalities:
+  - rna-seq
+  - cell-lines
+  formats:
+  - tar
+  accessions:
+  - GSE48918
+  - PRJNA212311
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE48918
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE48918&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE48nnn/GSE48918/suppl/
+  access: open
+  license: unknown
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:24714562
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides a small comparison for distinguishing differences in source transcripts from differences in
+      HLA genotype.
+  agent_access: Use the series SOFT query for sample and platform accessions. Retrieve supplementary files from
+    the series directory and retain the sample mapping.
+  caveats: These two records appear again in GSE67174. A family pair supplies no population frequency estimate.
+    Dataset-specific redistribution and commercial reuse terms remain unverified.
+- id: b-lymphoblast-rna-gse67174
+  name: Human B lymphoblast RNA series linked to class I proteogenomics (GSE67174)
+  category: reference
+  species:
+  - human
+  description: RNA profiles of human B lymphoblasts provide transcript context for a class I ligand repertoire
+    study.
+  scale: 4 GEO sample records. The series-level supplementary directory lists 1 file.
+  modalities:
+  - rna-seq
+  - cell-lines
+  formats:
+  - tar
+  accessions:
+  - GSE67174
+  - PRJNA279172
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE67174
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE67174&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67174/suppl/
+  access: open
+  license: unknown
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - PMID:26728094
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides an explicit test of sample reuse across successive human proteogenomics studies.
+  agent_access: Use the series SOFT query for sample and platform accessions. Retrieve supplementary files from
+    the series directory and retain the sample mapping.
+  caveats: GSM1641204 and GSM1641205 reanalyze GSM1186811 and GSM1186812 from GSE48918. Group these pairs together
+    across splits. Dataset-specific redistribution and commercial reuse terms remain unverified.
+
+- id: trial-umin000010638
+  name: JACCRO CC-08 clinical rechallenge study (UMIN000010638)
+  category: reference
+  species:
+  - human
+  description: Japanese phase II clinical study of cetuximab rechallenge in third-line metastatic colorectal
+    cancer.
+  scale: One registration, first disclosed 2013-05-07 and last modified 2019-03-08. Target 35. Recruitment
+    status Completed. UMIN lists results as Partially published.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - html
+  landing_url: https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000012439
+  accessions:
+  - UMIN000010638
+  - JPRN-UMIN000010638
+  license: unknown
+  access: open
+  provenance:
+    maintainer: University Hospital Medical Information Network (UMIN) Clinical Trials Registry
+    key_refs:
+    - UMIN000010638
+    - R000012439
+    - JPRN-UMIN000010638
+    - PMID:32863385
+    - 10.1038/s41416-020-01042-w
+    - PMID:35050760
+    - 10.1200/po.20.00109
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G31. Distinguish clinical trial registration, subsequent screening and the secondary study.
+  agent_access: Public registration metadata only. Match the UMIN ID, receipt R000012439 and complete scientific
+    acronym against https://rctportal.mhlw.go.jp/en/detail?trial_id=UMIN000010638 and https://trialsearch.who.int/Trial2.aspx?TrialID=JPRN-UMIN000010638.
+  caveats: PMID 32863385 directly identifies this study and reports 36 enrolled. PMID 35050760 names CC-08
+    and the separate CC-09 as parent trials. Avoid duplicate participant counts. The UMIN actual enrollment
+    field is blank. Do not assign the target as the observed count or infer publication coverage from status.
+    Check reuse terms before use.
+- id: trial-umin000011440
+  name: JACCRO CC-09 clinical rechallenge study (UMIN000011440)
+  category: reference
+  species:
+  - human
+  description: Japanese phase II clinical study of panitumumab rechallenge in third-line metastatic colorectal
+    cancer.
+  scale: One registration, first disclosed 2013-08-12 and last modified 2019-03-08. Target 35. Recruitment
+    status Completed. UMIN lists results as Partially published.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - html
+  landing_url: https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000013393
+  accessions:
+  - UMIN000011440
+  - JPRN-UMIN000011440
+  license: unknown
+  access: open
+  provenance:
+    maintainer: University Hospital Medical Information Network (UMIN) Clinical Trials Registry
+    key_refs:
+    - UMIN000011440
+    - R000013393
+    - JPRN-UMIN000011440
+    - PMID:34718946
+    - 10.1007/s11523-021-00845-y
+    - PMID:35050760
+    - 10.1200/po.20.00109
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G31. Identify the clinical parent registration separately from a later ancillary study.
+  agent_access: Public registration metadata only. Match the UMIN ID, receipt R000013393 and complete scientific
+    acronym against https://rctportal.mhlw.go.jp/en/detail?trial_id=UMIN000011440 and https://trialsearch.who.int/Trial2.aspx?TrialID=JPRN-UMIN000011440.
+  caveats: The CC-09 clinical report PMID 34718946 describes 25 enrolled but cites UMIN000015916. The latter
+    is CC-09AR, which identifies UMIN000011440 as the parent. PMID 35050760 names CC-09 and CC-08. Avoid adding
+    secondary participants. The UMIN actual enrollment field is blank. Do not assign the target as the observed
+    count or infer publication coverage from status. Check reuse terms before use.
+- id: trial-umin000015916
+  name: JACCRO CC-09AR ancillary study (UMIN000015916)
+  category: reference
+  species:
+  - human
+  description: Japanese ancillary registration restricted to people registered in the JACCRO CC-09 clinical
+    study. It explicitly names the parent UMIN000011440.
+  scale: One registration, first disclosed 2014-12-12 and last modified 2025-05-30. Target 35. Recruitment
+    status Completed. UMIN lists results as Unpublished.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - html
+  landing_url: https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000018523
+  accessions:
+  - UMIN000015916
+  - JPRN-UMIN000015916
+  license: unknown
+  access: open
+  provenance:
+    maintainer: University Hospital Medical Information Network (UMIN) Clinical Trials Registry
+    key_refs:
+    - UMIN000015916
+    - R000018523
+    - JPRN-UMIN000015916
+    - PMID:34718946
+    - 10.1007/s11523-021-00845-y
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G31. Distinguish an ancillary registration from a separately enrolled clinical cohort.
+  agent_access: Public registration metadata only. Match the UMIN ID, receipt R000018523 and complete scientific
+    acronym against https://rctportal.mhlw.go.jp/en/detail?trial_id=UMIN000015916 and https://trialsearch.who.int/Trial2.aspx?TrialID=JPRN-UMIN000015916.
+  caveats: The title contains the name of the parent study. Preserve the AR suffix. The CC-09 clinical report
+    PMID 34718946 and PubMed cite this ancillary UMIN ID. Its presence does not make the enrollment groups
+    identical or independent. No secondary article is assigned to this registration by inference. The UMIN
+    actual enrollment field is blank. Do not assign the target as the observed count or infer publication coverage
+    from status. Check reuse terms before use.
+
+- id: trial-nct04075305
+  name: MOMENTUM multicancer observational registry, including Dutch rectal follow-up
+  category: reference
+  species:
+  - human
+  description: Prospective cohort of people receiving MR-guided radiotherapy for several tumor types. Registry
+    design, eligibility and outcome definitions include follow-up over time. The enrollment target covers all
+    cancers.
+  scale: One registration. Enrollment 8000 (estimated). Last update 2026-03-05. Status RECRUITING. No posted
+    results.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT04075305?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04075305?format=json&fields=NCTId%2COrgStudyId%2CSecondaryId%2CBriefTitle%2COfficialTitle%2CAcronym%2CDesignModule%2CStatusModule%2CPrimaryOutcomeMeasure%2CPrimaryOutcomeTimeFrame%2CSecondaryOutcomeMeasure%2CSecondaryOutcomeTimeFrame%2CCondition%2CLocationCountry%2CHasResults%2CLeadSponsorName%2CReferencePMID%2CReferenceType%2CArmGroupType%2CArmGroupLabel%2CArmGroupDescription%2CEligibilityCriteria
+  accessions:
+  - NCT04075305
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov, U.S. National Library of Medicine
+    key_refs:
+    - ClinicalTrials.gov:NCT04075305
+    - NL66650.041.18
+    - PMID:33014774
+    - PMID:38274389
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G29, human colorectal cancer. Separate broad recruitment metadata from nested colorectal symptom reporting,
+      where resection censors follow-up.
+  agent_access: Use the protocol fields and distinguish planned enrollment from the 172 included in the Dutch
+    rectal report PMID 38274389 (PMC10808928). Its Methods explicitly name NCT04075305. The registry links
+    design paper PMID 33014774 as DERIVED.
+  caveats: The rectal paper is absent from the registry DERIVED list checked here. It describes 112 in the
+    primary analysis and 96 consenting to questionnaires. No posted registry results. Clinical reporting from
+    the broader registry can overlap substudies. Check registry and linked publication rights separately.
+- id: trial-nct03729687
+  name: Swedish LARCT-US study of high-risk rectal cancer
+  category: reference
+  species:
+  - human
+  description: Single-group study with a primary measure listing pathological response after surgery and clinical
+    complete response 12 months after treatment ends without surgery. Study start 4 July 2016, first posting
+    5 November 2018. The primary outcome report PMID 39568777 (PMC11577565) identifies this registration in
+    the full text.
+  scale: One registration. Enrollment 280 (actual). Last update 2023-11-30. Status UNKNOWN. No posted results.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03729687?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03729687?format=json&fields=NCTId%2COrgStudyId%2CSecondaryId%2CBriefTitle%2COfficialTitle%2CAcronym%2CDesignModule%2CStatusModule%2CPrimaryOutcomeMeasure%2CPrimaryOutcomeTimeFrame%2CSecondaryOutcomeMeasure%2CSecondaryOutcomeTimeFrame%2CCondition%2CLocationCountry%2CHasResults%2CLeadSponsorName%2CReferencePMID%2CReferenceType%2CArmGroupType%2CArmGroupLabel%2CArmGroupDescription%2CEligibilityCriteria
+  accessions:
+  - NCT03729687
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov, U.S. National Library of Medicine
+    key_refs:
+    - ClinicalTrials.gov:NCT03729687
+    - LARCT-US v1.3
+    - PMID:39568777
+    - PMID:41319717
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G29, human colorectal cancer. Audit endpoint timing, shifts in eligibility and distinct prospective
+      and register denominators.
+  agent_access: Check the version of the eligibility and outcome fields against the paper. Figure 1 shows 282
+    consented entries, nine excluded including a duplicate and 273 evaluable in the prospective series. The
+    200 identified through the Swedish register yield 189 analyzed in a separate series. DERIVED citation PMID
+    41319717 is a quality-of-life follow-up.
+  caveats: The paper defines sustained clinical complete response by no regrowth for one year from radiotherapy
+    start, a different clock. Keep 280 actual in the registry, 282 consented entries and the 273 evaluable
+    distinct. Do not count the two articles independently. No posted registry results. UNKNOWN status does
+    not resolve final follow-up. LARCT-US differs from RAPIDO NCT01558921. Check registry and linked publication
+    rights separately.
+- id: trial-nct03125343
+  name: Swedish watch-and-wait registry reference for rectal cancer after clinical response
+  category: reference
+  species:
+  - human
+  description: Single-group, nonrandomized study in people with a clinical complete response. Three-year disease-free
+    survival is the registered primary outcome. The LARCT-US report PMID 39568777 refers to this as a national
+    protocol.
+  scale: One registration. Enrollment 400 (estimated). Last update 2023-11-07. Status RECRUITING. No posted
+    results.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03125343?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03125343?format=json&fields=NCTId%2COrgStudyId%2CSecondaryId%2CBriefTitle%2COfficialTitle%2CAcronym%2CDesignModule%2CStatusModule%2CPrimaryOutcomeMeasure%2CPrimaryOutcomeTimeFrame%2CSecondaryOutcomeMeasure%2CSecondaryOutcomeTimeFrame%2CCondition%2CLocationCountry%2CHasResults%2CLeadSponsorName%2CReferencePMID%2CReferenceType%2CArmGroupType%2CArmGroupLabel%2CArmGroupDescription%2CEligibilityCriteria
+  accessions:
+  - NCT03125343
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov, U.S. National Library of Medicine
+    key_refs:
+    - ClinicalTrials.gov:NCT03125343
+    - WoW
+    - PMID:39568777
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G29, human colorectal cancer. Identify selection at clinical response and avoid duplicate follow-up
+      counts across linked protocol references.
+  agent_access: Check protocolSection for response-based selection. Keep this identifier separate from NCT03729687,
+    the LARCT-US registration. Table 2 of PMID 39568777 reports 39 and 23 entering watch-and-wait across its
+    prospective and register series.
+  caveats: The protocol reference does not prove that those 62 were enrolled in this registration. Enrollment
+    is estimated. No posted results. The recruitment label reflects a November 2023 update, not independently
+    verified current activity. Check registry and linked publication rights separately.
+
+- id: ucsc-hg38-to-hg19-chain
+  name: UCSC hg38 to hg19 human genome assembly liftOver chain
+  category: reference
+  species:
+  - human
+  description: This genome-wide alignment maps positions from the human hg38 assembly back to hg19. It complements
+    the separate hg19 to hg38 chain.
+  scale: One compressed genome-wide chain archive
+  size_bytes: 1246411
+  modalities:
+  - genome-annotation
+  formats:
+  - chain
+  - gzip
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz
+  license: UCSC Chain Files EULA (restricted non-commercial use)
+  license_url: https://genome.ucsc.edu/license/EULA.pdf
+  access: open
+  accessions:
+  - hg38ToHg19.over.chain.gz
+  provenance:
+    maintainer: UCSC Genome Browser
+    key_refs:
+    - hg38ToHg19.over.chain.gz
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    why: Supports reciprocal coordinate checks for alternate reading frames reported against different human
+      assemblies.
+  agent_access: Check the directory README and licensing before use. Verify the compressed archive against the
+    UCSC md5sum.txt and SHA256 14a712e8e147d9fc8e9d87d51977b46f6f8ddb93efbe5d0843d86b6205f587b1. Check the full
+    interval and strand in each direction.
+  caveats: Rearranged and repeated regions can have multiple mappings or fail the round trip. Free non-commercial
+    use is limited to independent researchers and nonprofit organizations as defined by UCSC. Other uses, including
+    work for a for-profit organization, require a commercial license. Redistribution requires the directory README
+    with the chain files.
+
+- id: trial-nct02060188
+  name: CheckMate 142 colorectal enrollment and subgroup reporting (NCT02060188)
+  category: reference
+  species:
+  - human
+  description: Public US registration for a human colorectal cancer study cited in Table 2 of Liu et al. (PMID
+    42683268).
+  scale: One study. Enrollment 385 (actual). Status COMPLETED. Last update 2025-11-06. US results posted.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT02060188?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02060188?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT02060188
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT02060188
+    - PMID:42683268
+    - PMID:38821718
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the denominator of a review table against the registered population
+      and any posted participant groups.
+  agent_access: Read the enrollment type, registry status, result flag and aggregate outcome denominators.
+    Compare with review Table 2, row 4. The US registration also cites PMID 38821718. Check updates before
+    reuse.
+  caveats: The review lists 50. The first registry outcome has nine group denominators including one of 50.
+    Matching counts alone cannot establish participant identity. The linked sources may describe the same participants.
+    The result flag applies only to this registry. Verify registry and article rights separately.
+- id: trial-nct02260440
+  name: Colorectal study 14-118 enrollment and outcome coverage (NCT02260440)
+  category: reference
+  species:
+  - human
+  description: Public US registration for a human colorectal cancer study cited in Table 2 of Liu et al. (PMID
+    42683268).
+  scale: One study. Enrollment 31 (actual). Status COMPLETED. Last update 2019-09-17. US results posted.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT02260440?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02260440?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT02260440
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT02260440
+    - PMID:42683268
+    - PMID:34991708
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the denominator of a review table against the registered population
+      and any posted participant groups.
+  agent_access: Read the enrollment type, registry status, result flag and aggregate outcome denominators.
+    Compare with review Table 2, row 11. The US registration also cites PMID 34991708. Check updates before
+    reuse.
+  caveats: The review reports 30 treated. The first posted outcome uses 30. A registry enrollment of 31 does
+    not identify which observation was unavailable. The linked sources may describe the same participants.
+    The result flag applies only to this registry. Verify registry and article rights separately.
+- id: trial-nct02851004
+  name: EPOC1503 colorectal enrollment and registry status (NCT02851004)
+  category: reference
+  species:
+  - human
+  description: Public US registration for a human colorectal cancer study cited in Table 2 of Liu et al. (PMID
+    42683268).
+  scale: One study. Enrollment 55 (actual). Status TERMINATED. Last update 2021-09-05. No US results posted
+    at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT02851004?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02851004?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT02851004
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT02851004
+    - PMID:42683268
+    - PMID:32694160
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the denominator of a review table against the registered population
+      and any posted participant groups.
+  agent_access: Read the enrollment type, registry status, result flag and aggregate outcome denominators.
+    Compare with review Table 2, row 10. Check updates before reuse.
+  caveats: The review and registry each report 55. The review associates the paper with this identifier and
+    the article title includes EPOC1503. Neither a US result posting nor a linked article field was present.
+    The termination note describes a provider request. The linked sources may describe the same participants.
+    The result flag applies only to this registry. Verify registry and article rights separately.
+- id: trial-nct02873195
+  name: Colorectal study RU021416I enrollment and analysis sets (NCT02873195)
+  category: reference
+  species:
+  - human
+  description: Public US registration for a human colorectal cancer study cited in Table 2 of Liu et al. (PMID
+    42683268).
+  scale: One study. Enrollment 133 (actual). Status COMPLETED. Last update 2024-08-23. US results posted.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT02873195?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02873195?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT02873195
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT02873195
+    - PMID:42683268
+    - PMID:35179586
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the denominator of a review table against the registered population
+      and any posted participant groups.
+  agent_access: Read the enrollment type, registry status, result flag and aggregate outcome denominators.
+    Compare with review Table 2, row 3. The US registration also cites PMID 35179586. Check updates before
+    reuse.
+  caveats: The review gives 128 in the modified intention-to-treat set. The first posted outcome shows 82 and
+    46 participants, also totaling 128. Distinguish these from the 133 enrolled. The linked sources may describe
+    the same participants. The result flag applies only to this registry. Verify registry and article rights
+    separately.
+- id: trial-nct03122509
+  name: Colorectal study 17-139 enrollment and reported analysis size (NCT03122509)
+  category: reference
+  species:
+  - human
+  description: Public US registration for a human colorectal cancer study cited in Table 2 of Liu et al. (PMID
+    42683268).
+  scale: One study. Enrollment 25 (actual). Status COMPLETED. Last update 2022-07-06. US results posted.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03122509?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03122509?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT03122509
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT03122509
+    - PMID:42683268
+    - PMID:33504552
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the denominator of a review table against the registered population
+      and any posted participant groups.
+  agent_access: Read the enrollment type, registry status, result flag and aggregate outcome denominators.
+    Compare with review Table 2, row 14. Check updates before reuse.
+  caveats: Table 2 of the review links PMID 33504552 with 24 reported, versus 25 enrolled and 25 in the first
+    registry outcome. This match relies on the review. Neither the registry references nor the indexed abstract
+    provided the reverse identifier. Do not infer why the numbers differ. The linked sources may describe the
+    same participants. The result flag applies only to this registry. Verify registry and article rights separately.
+- id: trial-nct03202758
+  name: MEDITREME colorectal enrollment and stable-status subgroup (NCT03202758)
+  category: reference
+  species:
+  - human
+  description: Public US registration for a human colorectal cancer study cited in Table 2 of Liu et al. (PMID
+    42683268).
+  scale: One study. Enrollment 57 (actual). Status COMPLETED. Last update 2023-02-10. No US results posted
+    at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03202758?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03202758?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT03202758
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT03202758
+    - PMID:42683268
+    - PMID:37563240
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the denominator of a review table against the registered population
+      and any posted participant groups.
+  agent_access: Read the enrollment type, registry status, result flag and aggregate outcome denominators.
+    Compare with review Table 2, row 5. The US registration also cites PMID 37563240. Check updates before
+    reuse.
+  caveats: The review reports 57 overall, including 48 in the stable-status group. The subgroup does not provide
+    a paired primary and metastatic classification. The linked sources may describe the same participants.
+    The result flag applies only to this registry. Verify registry and article rights separately.
+- id: trial-nct03206073
+  name: Colorectal study 170092 enrollment and assessment denominators (NCT03206073)
+  category: reference
+  species:
+  - human
+  description: Public US registration for a human colorectal cancer study cited in Table 2 of Liu et al. (PMID
+    42683268).
+  scale: One study. Enrollment 34 (actual). Status COMPLETED. Last update 2023-10-24. US results posted.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03206073?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03206073?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT03206073
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT03206073
+    - PMID:42683268
+    - PMID:36754451
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the denominator of a review table against the registered population
+      and any posted participant groups.
+  agent_access: Read the enrollment type, registry status, result flag and aggregate outcome denominators.
+    Compare with review Table 2, row 12. The US registration also cites PMID 36754451. Check updates before
+    reuse.
+  caveats: The review reports 34 overall and 25 evaluable. The first registry outcome groups contain 4, 12,
+    4 and 14 participants. Preserve the endpoint and population boundaries. The linked sources may describe
+    the same participants. The result flag applies only to this registry. Verify registry and article rights
+    separately.
+- id: trial-nct03374254
+  name: KEYNOTE-651 colorectal enrollment and cohort coverage (NCT03374254)
+  category: reference
+  species:
+  - human
+  description: Public US registration for a human colorectal cancer study cited in Table 2 of Liu et al. (PMID
+    42683268).
+  scale: One study. Enrollment 116 (actual). Status COMPLETED. Last update 2024-11-21. US results posted.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03374254?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03374254?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT03374254
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT03374254
+    - PMID:42683268
+    - PMID:38653648
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the denominator of a review table against the registered population
+      and any posted participant groups.
+  agent_access: Read the enrollment type, registry status, result flag and aggregate outcome denominators.
+    Compare with review Table 2, row 13. The US registration also cites PMID 38653648. Check updates before
+    reuse.
+  caveats: The review lists 51 for a report on selected cohorts. The registration also cites another paper.
+    Distinct posted outcomes use different participant groups. The 116 enrolled cannot replace the denominator
+    of the selected report. The linked sources may describe the same participants. The result flag applies
+    only to this registry. Verify registry and article rights separately.
+
+- id: trial-chictr2000035642
+  name: Clinical study target and published cohort in metastatic colorectal cancer (ChiCTR2000035642)
+  category: reference
+  species:
+  - human
+  description: WHO International Clinical Trials Registry Platform listing of a Chinese Clinical Trial Registry
+    study. The same identifier appears in the study abstract and in a separate evidence review.
+  scale: First registered 15 August 2020. The WHO entry refreshed on 26 February 2023 shows a target of 33
+    and recruitment status Completed.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - html
+  landing_url: https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2000035642
+  license: unknown
+  access: open
+  accessions:
+  - ChiCTR2000035642
+  provenance:
+    maintainer: WHO ICTRP and Chinese Clinical Trial Registry
+    key_refs:
+    - ChiCTR:ChiCTR2000035642
+    - PMID:39179622
+    - PMID:42683268
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Separate target fields from observed counts in a secondary clinical table.
+  agent_access: Read the main identifier, refresh date, registration date, target and recruitment fields. Compare
+    the public abstract of PMID 39179622 with Table 2, row 7 of PMID 42683268. The US registry coverage tool
+    excludes these identifiers.
+  caveats: The design target alone cannot establish observed enrollment. PMID 39179622 reports 33 patients.
+    The linked article data and this registration can refer to the same participants. Check the original registry
+    for updates and verify third-party rights before reuse.
+- id: trial-chictr2100046768
+  name: Colorectal study with zero targets in an older WHO listing (ChiCTR2100046768)
+  category: reference
+  species:
+  - human
+  description: WHO International Clinical Trials Registry Platform listing of a Chinese Clinical Trial Registry
+    study. The same identifier appears in the study abstract and in a separate evidence review.
+  scale: First registered 28 May 2021. The WHO entry refreshed on 10 January 2022 shows zero for both target
+    groups and recruitment status Recruiting.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - html
+  landing_url: https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2100046768
+  license: unknown
+  access: open
+  accessions:
+  - ChiCTR2100046768
+  provenance:
+    maintainer: WHO ICTRP and Chinese Clinical Trial Registry
+    key_refs:
+    - ChiCTR:ChiCTR2100046768
+    - PMID:38024475
+    - PMID:42683268
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Separate target fields from observed counts in a secondary clinical table.
+  agent_access: Read the main identifier, refresh date, registration date, target and recruitment fields. Compare
+    the public abstract of PMID 38024475 with Table 2, row 8 of PMID 42683268. The US registry coverage tool
+    excludes these identifiers.
+  caveats: PMID 38024475 explicitly names this registration and reports 20 enrolled. The zeros in the public
+    target field do not establish that nobody enrolled. The refresh date predates the paper. The listing does
+    not establish current recruitment. Check the original registry for updates and verify third-party rights
+    before reuse.
+
+- id: trial-nct02070146
+  name: Dutch PLCRC prospective observational registration
+  category: reference
+  species:
+  - human
+  description: Broad prospective infrastructure for longitudinal clinical follow-up. The registry explicitly
+    allows simultaneous studies and includes eligibility beyond colorectal cancer.
+  scale: One registration. Enrollment 50000 (estimated). Last update 2026-06-04. Status RECRUITING. No posted
+    results.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT02070146?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02070146?format=json&fields=NCTId%2COrgStudyId%2CSecondaryId%2CBriefTitle%2COfficialTitle%2CAcronym%2CDesignModule%2CStatusModule%2CPrimaryOutcomeMeasure%2CPrimaryOutcomeTimeFrame%2CSecondaryOutcomeMeasure%2CSecondaryOutcomeTimeFrame%2CCondition%2CLocationCountry%2CHasResults%2CLeadSponsorName%2CReferencePMID%2CReferenceType%2CArmGroupType%2CArmGroupLabel%2CArmGroupDescription%2CEligibilityCriteria
+  accessions:
+  - NCT02070146
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov, U.S. National Library of Medicine
+    key_refs:
+    - ClinicalTrials.gov:NCT02070146
+    - 12-510
+    - PMID:27560599
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G29, human colorectal cancer. Check changing registry eligibility, follow-up clocks and potential
+      shared sources across substudies.
+  agent_access: Use eligibilityModule and designModule together with the Burbach et al. description, PMID 27560599.
+    The registry lists a May 2013 start and progression-free survival over up to ten years. The report explicitly
+    gives this registration on PDF pp. 1 and 3.
+  caveats: Enrollment is estimated. Eligibility also names small bowel and anal cancers. No registry outcomes
+    posted. PMIDs 39358881, 38700376 and 38079324 are DERIVED links, each requiring independent linkage verification.
+    Do not assume identical participants or use substudies as independent validation. Check registry and linked
+    publication rights separately.
+
+- id: skin-psoriasis-controls-gse54456
+  name: Lesional psoriasis and normal skin RNA sequencing (GSE54456)
+  category: reference
+  species:
+  - human
+  accessions:
+  - GSE54456
+  - PRJNA236547
+  - SRP035988
+  description: Human skin RNA profiles from a psoriasis case-control study. The GEO series lists lesional psoriasis
+    and normal samples. A supplementary list identifies samples also assayed by microarray.
+  scale: 92 psoriatic and 82 normal skin samples. ENA lists 179 single-end runs for 174 samples. Five samples
+    have two runs each. Size covers the 179 compressed FASTQ files.
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - txt
+  size_bytes: 435276031294
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE54456
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA236547&result=read_run&fields=study_accession,secondary_study_accession,run_accession,experiment_accession,sample_accession,library_strategy,library_source,library_layout,instrument_model,tax_id,scientific_name,read_count,base_count,fastq_bytes,fastq_ftp,experiment_title,sample_alias&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE54nnn/GSE54456/suppl/
+  access: open
+  license: unknown
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:24441097
+    - 10.1038/jid.2014.28
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check whether a candidate transcript appears in normal or inflamed skin before interpreting its tissue
+      specificity.
+  agent_access: Read the ENA report and join sample_alias to the GEO sample accession. Use fastq_ftp and fastq_bytes
+    for sequencing files. The GEO supplementary directory contains the microarray overlap list.
+  caveats: GSE63980 (PRJNA269684) also contains GSE63979. The two children have distinct GEO sample accessions.
+    Donor overlap is unresolved. The 42 entries in the microarray list do not identify the 42-sample sibling
+    study. Skin RNA cannot establish peptide presentation. Verify redistribution and commercial rights before
+    reuse.
+
+- id: monoallelic-rna-gse93315
+  name: B721.221 cell RNA profiles paired to a monoallelic HLA study (GSE93315)
+  category: reference
+  species:
+  - human
+  accessions:
+  - GSE93315
+  - PRJNA360601
+  - SRP096329
+  description: RNA sequencing and transcript-level expression estimates from four B721.221 preparations in the
+    monoallelic HLA study linked to MSV000080527.
+  scale: Four GEO samples, four paired-end runs and eight FASTQ files. Each compressed results table contains
+    82,960 transcript rows. The byte count covers sequencing files only.
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tar
+  - txt
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE93315
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:28228285
+    - 10.1016/j.immuni.2017.02.007
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check expression context and sample labeling alongside source peptide assignments. RNA alone cannot
+      establish peptide presentation.
+  agent_access: Join the ENA sample_alias field to the GEO sample accession. The supplementary directory contains
+    the four expression files in one tar archive.
+  caveats: For GSM2450856 through GSM2450858, the titles and genotype fields use A5101, A5401 and A5701 while
+    the filenames use B51_01, B54_01 and B57_01. Resolve the labels before allele-specific analyses. The RNA
+    and spectra derive from the same study. Verify commercial and redistribution rights.
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA360601&result=read_run&fields=study_accession,secondary_study_accession,run_accession,experiment_accession,sample_accession,library_strategy,library_source,library_layout,instrument_model,tax_id,scientific_name,read_count,base_count,fastq_bytes,fastq_ftp,experiment_title,sample_alias&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE93nnn/GSE93315/suppl/
+  size_bytes: 10533562387
+
+- id: trial-nct02291289
+  name: MODUL colorectal cancer registration and cohort 2 (NCT02291289)
+  category: reference
+  species:
+  - human
+  description: A colorectal study with separate cohort counts.
+  scale: One registration. Enrollment 1044 (actual). Status COMPLETED. Last update 2024-05-06. US results posted.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT02291289?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02291289?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT02291289
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT02291289
+    - PMID:36029653
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the boundaries between registry enrollment and an article analysis
+      group.
+  agent_access: Read the registry metadata and any aggregate outcome group counts. Compare the condition, study
+    identifier and enrollment type with PMID 36029653. The article names this identifier in its introduction
+    and methods.
+  caveats: The registration lists 1044 enrolled across the study. For one posted outcome, group counts include
+    297 and 148, the two randomized groups in the 445-person report on cohort 2. Do not transfer those 445
+    to every cohort. The results flag is specific to the US registry. Check updates and terms at source.
+- id: trial-nct02912559
+  name: ATOMIC colon cancer registration and group counts (NCT02912559)
+  category: reference
+  species:
+  - human
+  description: A colon cancer study cited in the discussion of a colorectal series.
+  scale: One registration. Enrollment 712 (actual). Status ACTIVE_NOT_RECRUITING. Last update 2026-11-18. US
+    results posted.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT02912559?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02912559?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT02912559
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT02912559
+    - PMID:35958603
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Distinguish registrations cited for context from the population studied
+      in the citing article.
+  agent_access: Read the registry metadata and any aggregate outcome group counts. Compare the condition, study
+    identifier and enrollment type with PMID 35958603. This identifier occurs in the Discussion.
+  caveats: The first posted outcome with participant counts gives groups of 355 and 357. These refer to this
+    registration. The paper that cites it describes a separate series. The results flag is specific to the
+    US registry. Check updates and terms at source.
+- id: trial-nct03827044
+  name: POLEM colon cancer registration and status (NCT03827044)
+  category: reference
+  species:
+  - human
+  description: A colon cancer study cited in the discussion of a colorectal series.
+  scale: One registration. Enrollment 30 (actual). Status TERMINATED. Last update 2022-10-07. No US results
+    posted at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03827044?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03827044?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT03827044
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT03827044
+    - PMID:35958603
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Distinguish registrations cited for context from the population studied
+      in the citing article.
+  agent_access: Read the registry metadata and any aggregate outcome group counts. Compare the condition, study
+    identifier and enrollment type with PMID 35958603. This identifier occurs in the Discussion.
+  caveats: The registry reports recruitment difficulties and 30 participants. Its termination and the absence
+    of a US results posting do not establish clinical results. The results flag is specific to the US registry.
+    Check updates and terms at source.
+- id: trial-nct03926338
+  name: PICC colorectal cancer registration and enrollment estimate (NCT03926338)
+  category: reference
+  species:
+  - human
+  description: A colorectal cancer registration cited by Cao and colleagues.
+  scale: One registration. Enrollment 270 (estimated). Status RECRUITING. Last update 2025-11-20. No US results
+    posted at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03926338?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03926338?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT03926338
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT03926338
+    - PMID:37409565
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Check the boundaries between registry enrollment and an article analysis
+      group.
+  agent_access: Read the registry metadata and any aggregate outcome group counts. Compare the condition, study
+    identifier and enrollment type with PMID 37409565. The public abstract includes this identifier.
+  caveats: The paper reports 36 tumors from 34 participants. The registry estimate of 270 is a different quantity.
+    Neither tumors nor the projected enrollment can supply a patient denominator for that analysis. The results
+    flag is specific to the US registry. Check updates and terms at source.
+- id: trial-nct04636047
+  name: ShanghaiChest0016 lung cancer registration (NCT04636047)
+  category: reference
+  species:
+  - human
+  description: A lung cancer reference cited in the discussion of a separate rectal cancer paper.
+  scale: One registration. Enrollment 450 (estimated). Status UNKNOWN. Last update 2020-11-19. No US results
+    posted at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT04636047?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04636047?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT04636047
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT04636047
+    - PMID:37441082
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Distinguish registrations cited for context from the population studied
+      in the citing article.
+  agent_access: Read the registry metadata and any aggregate outcome group counts. Compare the condition, study
+    identifier and enrollment type with PMID 37441082. This identifier occurs in the Discussion.
+  caveats: The registration concerns lung cancer. A mention in the rectal paper cannot identify the source
+    of its cohort. The 2020 registry update and unknown status do not establish current recruitment. The results
+    flag is specific to the US registry. Check updates and terms at source.
+- id: trial-nct04761783
+  name: BESPOKE multicancer registry coverage (NCT04761783)
+  category: reference
+  species:
+  - human
+  description: A registration covering more than one diagnosis, cited in the discussion of a rectal cancer
+    study.
+  scale: One registration. Enrollment 290 (actual). Status COMPLETED. Last update 2024-08-15. No US results
+    posted at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT04761783?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04761783?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT04761783
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT04761783
+    - PMID:37441082
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Distinguish registrations cited for context from the population studied
+      in the citing article.
+  agent_access: Read the registry metadata and any aggregate outcome group counts. Compare the condition, study
+    identifier and enrollment type with PMID 37441082. This identifier occurs in the Discussion.
+  caveats: The registration includes colorectal cancer, melanoma and lung cancer. Do not assign the full enrollment
+    to one diagnosis or to the citing paper. The results flag is specific to the US registry. Check updates
+    and terms at source.
+- id: trial-nct05198154
+  name: XYEYY20211024 lung cancer registration (NCT05198154)
+  category: reference
+  species:
+  - human
+  description: A lung cancer study mentioned in the discussion of a separate rectal cancer paper.
+  scale: One registration. Enrollment 100 (estimated). Status ACTIVE_NOT_RECRUITING. Last update 2026-08-31.
+    No US results posted at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT05198154?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05198154?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT05198154
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT05198154
+    - PMID:37441082
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Distinguish registrations cited for context from the population studied
+      in the citing article.
+  agent_access: Read the registry metadata and any aggregate outcome group counts. Compare the condition, study
+    identifier and enrollment type with PMID 37441082. This identifier occurs in the Discussion.
+  caveats: The registration specifies advanced non-small cell lung cancer. Do not use the study as a source
+    of rectal cancer observations or count estimated enrollment as observed. The results flag is specific to
+    the US registry. Check updates and terms at source.
+- id: trial-nct05504252
+  name: METIMMOX-2 colorectal cancer registration (NCT05504252)
+  category: reference
+  species:
+  - human
+  description: A colorectal cancer study mentioned as a subsequent trial in the discussion of the earlier METIMMOX
+    report.
+  scale: One registration. Enrollment 80 (estimated). Status ACTIVE_NOT_RECRUITING. Last update 2026-01-07.
+    No US results posted at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT05504252?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05504252?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT05504252
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT05504252
+    - PMID:36229579
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Distinguish registrations cited for context from the population studied
+      in the citing article.
+  agent_access: Read the registry metadata and any aggregate outcome group counts. Compare the condition, study
+    identifier and enrollment type with PMID 36229579. This identifier occurs in the Discussion.
+  caveats: The citing report describes METIMMOX, NCT03388190. The new study and earlier registration both list
+    80, estimated in this entry and actual in the earlier registration. Do not join by count. The results flag
+    is specific to the US registry. Check updates and terms at source.
+- id: trial-nct03191110
+  name: COLON prospective colorectal cancer registration in the Netherlands
+  category: reference
+  species:
+  - human
+  description: Dutch observational cohort of newly diagnosed colorectal cancer. Registered primary measures
+    include survival, recurrence and quality of life with average follow-up of at least five years.
+  scale: One registration. Enrollment 2000 (estimated). Last update 2025-04-01. Status ACTIVE_NOT_RECRUITING.
+    No posted results.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03191110?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03191110?format=json&fields=NCTId%2COrgStudyId%2CSecondaryId%2CBriefTitle%2COfficialTitle%2CAcronym%2CDesignModule%2CStatusModule%2CPrimaryOutcomeMeasure%2CPrimaryOutcomeTimeFrame%2CSecondaryOutcomeMeasure%2CSecondaryOutcomeTimeFrame%2CCondition%2CLocationCountry%2CHasResults%2CLeadSponsorName%2CReferencePMID%2CReferenceType%2CArmGroupType%2CArmGroupLabel%2CArmGroupDescription%2CEligibilityCriteria
+  accessions:
+  - NCT03191110
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov, U.S. National Library of Medicine
+    key_refs:
+    - ClinicalTrials.gov:NCT03191110
+    - NL30446.091.09
+    - PMID:38079324
+    - PMID:38700376
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G29, human colorectal cancer. Distinguish registration time, included populations and longitudinal
+      follow-up across overlapping Dutch cohorts.
+  agent_access: Review enrollmentInfo and statusModule. The registered start was 3 August 2010, first posting
+    19 June 2017. Sponsor ID NL30446.091.09. The second listed identifier is CMO number 2009/349. PMIDs 38079324
+    and 38700376 are DERIVED in both this record and PLCRC NCT02070146. Both articles explicitly cite both
+    identifiers.
+  caveats: Recruitment in the studies predates first posting. The estimated 2000 is neither a verified total
+    nor an upper bound. Keep the two source cohorts and their distinct study-specific filters separate. Do
+    not count studies drawing from both as independent. Check registry and linked publication rights separately.
+
+- id: trial-nct03026140
+  name: N16NCI colon cancer registry estimate (NCT03026140)
+  category: reference
+  species:
+  - human
+  description: US registration with a corresponding clinical report cited in the colorectal review by Xie et
+    al.
+  scale: One registration. Enrollment 353 (estimated). Status RECRUITING. Last update 2026-09-30. No US results
+    posted at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT03026140?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03026140?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT03026140
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT03026140
+    - PMID:38838311
+    - PMID:41737205
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Compare registration estimates and reported clinical denominators before
+      counting studies or people.
+  agent_access: Compare status, enrollment type and the reference to PMID 38838311. The clinical paper has
+    115 enrolled and 111 in the efficacy set. The current registration estimates 353.
+  caveats: Later groups or differing eligibility may affect the denominator. Do not add 115 to the estimate
+    or use the estimate as an observed count. Check source updates and rights. A US posting flag does not determine
+    publication status.
+- id: trial-nct04304209
+  name: B2019-149 colorectal cancer registry estimate (NCT04304209)
+  category: reference
+  species:
+  - human
+  description: US registration with a corresponding clinical report cited in the colorectal review by Xie et
+    al.
+  scale: One registration. Enrollment 195 (estimated). Status UNKNOWN. Last update 2023-02-01. No US results
+    posted at verification.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT04304209?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CReferencePMID%2CSecondaryId%2COrgStudyId%2CWhyStopped%2CCondition
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04304209?fields=NCTId%2CBriefTitle%2COrgStudyId%2CAcronym%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CResultsFirstPostDate%2COutcomeMeasureType%2COutcomeDenomCountValue%2COutcomeDenomUnits%2CPhase%2CReferencePMID%2COutcomeDenomCountGroupId
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT04304209
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT04304209
+    - PMID:36870360
+    - PMID:41737205
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20, EP-003-HUMAN-MSS-CRC. Compare registration estimates and reported clinical denominators before
+      counting studies or people.
+  agent_access: Compare status, enrollment type and the reference to PMID 36870360. The clinical summary describes
+    17 enrolled, while the registration estimates 195.
+  caveats: Registry status is unknown and the verified update dates to 2023. The estimate does not establish
+    current accrual or outcomes. Check source updates and rights. A US posting flag does not determine publication
+    status.
+
+- id: trial-nct05946213
+  name: NRG-GU013 High Five prostate cancer study registration (NCT05946213)
+  category: reference
+  species:
+  - human
+  description: Human prostate cancer trial registration. The Introduction of a rectal cancer article cites
+    this separate study.
+  scale: One US registration with an estimated enrollment of 1,500. Recruiting in the 23 October 2026 registry
+    update. The US registry results flag was false.
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT05946213?fields=NCTId%2CBriefTitle%2COverallStatus%2CHasResults%2CLastUpdatePostDate%2COrgStudyId%2CSecondaryId%2COfficialTitle%2CAcronym%2CStudyType%2CEnrollmentCount%2CEnrollmentType%2CStartDate%2CCompletionDate%2CStudyFirstPostDate%2CCondition%2CStudyFirstPostDateType%2CLeadSponsorName%2CReferencePMID
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05946213?fields=NCTId%2CBriefTitle%2COverallStatus%2CHasResults%2CLastUpdatePostDate
+  license: unknown
+  access: open
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  accessions:
+  - NCT05946213
+  provenance:
+    maintainer: ClinicalTrials.gov and reporting investigators
+    key_refs:
+    - ClinicalTrials.gov:NCT05946213
+    - PMID:42110210
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G20 and G29. Check the condition before associating a registry mention with a colorectal cohort.
+  agent_access: Read the registry identifiers, condition and estimated enrollment. Confirm NRG-GU013 and NCI-2023-04142.
+    In PMID 42110210, check the Introduction for the context of this reference.
+  caveats: This identifier does not describe the rectal cancer series in PMID 42110210. The enrollment is a
+    projection. The results flag covers the US registry only. Check the source for updates and reuse terms.
