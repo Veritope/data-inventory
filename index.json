@@ -244372,6 +244372,54 @@
     "commercial_use": true
   },
   {
+    "id": "uniprot-reviewed-human-refseq-links",
+    "name": "Reviewed human UniProtKB links to RefSeq protein versions and GeneID",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "A seven-column metadata table links reviewed UniProtKB entries to RefSeq protein versions, optional isoform labels and GeneIDs. It includes the primary gene name, review status, taxon and entry length. The checked release was 2026_04.",
+    "scale": "20,429 reviewed human entries, 74,381 RefSeq links and 74,309 distinct versioned RefSeq protein IDs",
+    "size_bytes": 2404594,
+    "modalities": [
+      "protein-annotation",
+      "identifier-mapping",
+      "isoforms"
+    ],
+    "formats": [
+      "tsv"
+    ],
+    "landing_url": "https://www.uniprot.org/uniprotkb?query=%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29",
+    "api": "https://rest.uniprot.org/uniprotkb/search?query=%28organism_id%3A9606%29+AND+%28reviewed%3Atrue%29&format=tsv&fields=accession%2Creviewed%2Corganism_id%2Cgene_primary%2Cxref_refseq%2Cxref_geneid%2Clength&size=1",
+    "download_url": "https://rest.uniprot.org/uniprotkb/stream?query=%28organism_id%3A9606%29+AND+%28reviewed%3Atrue%29&format=tsv&fields=accession%2Creviewed%2Corganism_id%2Cgene_primary%2Cxref_refseq%2Cxref_geneid%2Clength",
+    "license": "CC-BY-4.0",
+    "license_url": "https://rest.uniprot.org/help/license",
+    "access": "open",
+    "provenance": {
+      "maintainer": "UniProt Consortium",
+      "key_refs": [
+        "10.1093/nar/gkae1010",
+        "10.1093/nar/gkag1225"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G32 can check version and isoform ambiguity when comparing archival human site labels to current reference metadata."
+    },
+    "agent_access": "The download URL streams all seven fields as TSV. The API address returns one row and the release and result count in response headers. Capture the release and file digest for reproducibility. Split the RefSeq column on semicolons while retaining the version and any bracketed isoform suffix.",
+    "caveats": "In the checked release 1,271 entries lack a RefSeq link. Of the versioned RefSeq IDs, 55 map to more than one reviewed entry. Of the 74,381 links, 49,574 specify an isoform in brackets. Entry length need not equal isoform length. Identifier agreement alone cannot transfer a position or show expression in a tissue. Counts can change between releases.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://rest.uniprot.org/uniprotkb/search?query=%28organism_id%3A9606%29+AND+%28reviewed%3Atrue%29&format=tsv&fields=accession%2Creviewed%2Corganism_id%2Cgene_primary%2Cxref_refseq%2Cxref_geneid%2Clength&size=1",
+    "commercial_use": true
+  },
+  {
     "id": "uniprot-reviewed-human-subcellular-locations",
     "name": "Reviewed human subcellular-location comments in UniProtKB",
     "category": "reference",
