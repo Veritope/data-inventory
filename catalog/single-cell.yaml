@@ -14671,3 +14671,89 @@
     modality and is not independent cohort validation. Files and image neighborhoods are not donor counts.
     Marker coverage limits absence claims. The deposit license does not grant access to restricted sequencing
     data.
+
+- id: placenta-trophoblast-single-cell-gse89497
+  name: Placental stromal and trophoblast single-cell RNA profiles (GSE89497)
+  category: single-cell
+  species:
+  - human
+  description: The deposit covers placental stromal and trophoblast populations at eight weeks (564 libraries)
+    and 24 weeks (200 libraries). The archive provides individual RNA libraries and a processed matrix.
+  scale: 764 runs, 764 experiments, 764 sample accessions and 1,528 FASTQ files. Size covers the ENA FASTQ links.
+  size_bytes: 470118124352
+  modalities:
+  - scrna-seq
+  - gene-expression
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE89497&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE89nnn/GSE89497/suppl/
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP092548&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE89497
+  - SRP092548
+  - PRJNA352390
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - 10.1038/s41422-018-0066-y
+    - PMID:30042384
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Localize expression in developmental cell populations when bulk placenta contains a candidate source
+      transcript.
+  agent_access: Read the Human_Placenta_TMP_V2 file and reconcile identifiers with the archive and cell annotations
+    before aggregation. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: The study summary discusses 1,567 cells while this accession has 764 GEO samples. Resolve that denominator
+    before merging. Cells from the same specimen are dependent. Snaptron SRAv3h indexes 760 of 764 RNA runs in
+    the checked snapshot. Check reuse terms before commercial use.
+- id: early-maternal-fetal-smartseq2-e-mtab-6678
+  name: Early maternal and fetal interface Smart-seq2 libraries (E-MTAB-6678)
+  category: single-cell
+  species:
+  - human
+  description: The Smart-seq2 component of a human first-trimester single-cell study profiles the maternal and
+    fetal interface. The run manifest links 7,598 RNA libraries.
+  scale: 7,598 runs, 7,598 experiments, 7,598 sample accessions and 15,196 FASTQ files. Size covers the ENA FASTQ
+    links.
+  size_bytes: 392590750507
+  modalities:
+  - scrna-seq
+  - smart-seq2
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - json
+  landing_url: https://www.ebi.ac.uk/ena/browser/api/xml/ERP107748
+  download_url: https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-6678
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP107748&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - E-MTAB-6678
+  - ERP107748
+  - PRJEB25794
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI BioStudies and ENA
+    key_refs:
+    - 10.1038/s41586-018-0698-6
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Resolve which maternal or fetal cell types may contribute a candidate transcript to bulk tissue RNA.
+  agent_access: Link BioStudies sample annotations to the ENA manifest and group cells by donor and compartment
+    before calculating detection rates. The ENA TSV supplies FASTQ paths, sizes and MD5 checksums.
+  caveats: The publication covers additional platforms and cells. Use the Smart-seq2 accession as one component
+    of that study. Multiple cells from one donation share the same biological source. Snaptron SRAv3h indexes
+    7,598 of 7,598 RNA runs in the checked snapshot. Check reuse terms before commercial use.
