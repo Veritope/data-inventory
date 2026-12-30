@@ -54466,37 +54466,51 @@
   category: cancer-genomics
   species:
   - human
-  description: Public human lung transcriptome study with paired tissue sources from six people. This project
-    was cited by a later PLEKHA6 study. Only the public series and platform metadata were checked.
-  scale: 12 sample links on Illumina HiSeq 2500 (Homo sapiens)
+  description: Paired tumor and adjacent lung specimens from six people yield twelve HiSeq 2500 libraries. All
+    GEO sample accessions match the ENA run table and the archive contains twelve processed FPKM files.
+  scale: 12 runs with distinct sample accessions and 36 FASTQ files. Size covers the selected ENA FASTQ files.
+  size_bytes: 37077543382
   modalities:
   - bulk-rna-seq
   formats:
+  - fastq
+  - tsv
+  - gzip
   - soft
   - text
+  - tar
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86958
-  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86958&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86958/suppl/GSE86958_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP089923&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
   accessions:
   - GSE86958
   - GPL16791
   - PRJNA343087
+  - SRP089923
   license: unknown
-  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
   access: open
   provenance:
-    maintainer: NCBI Gene Expression Omnibus
+    maintainer: NCBI Gene Expression Omnibus and EMBL-EBI ENA
     key_refs:
+    - 10.15252/emmm.201606711
     - PMID:28255028
     - GSE86958
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - presentation
-    why: Identify source species and sample context behind published cell and tissue expression comparisons.
-  agent_access: Use the GEO series brief for metadata only. Confirm the linked platform and BioProject, and
-    consult the original paper for source definitions and reuse conditions.
-  caveats: This is a transcriptome study in mucinous adenocarcinoma. It cannot establish a small-cell or other
-    cancer phosphosite event. Linked biosamples may be reused across publications.
+    why: Check regional transcription in a defined lung adenocarcinoma subtype and distinguish it from small-cell
+      lung cancer and A549 models.
+  agent_access: The ENA table supplies FASTQ links, byte counts and MD5 checksums. All 12 RNA runs matched Snaptron
+    SRAv3h by run, experiment, spot count and base count. Download the processed FPKM archive from GEO. Keep
+    the unsuffixed file separate in each run. In the first 1,000 records per file, the numbered mates agreed
+    on all spot IDs and the third file shared none with them.
+  caveats: Adjacent lung comes from people with cancer. The processed files have two feature sets of 39,420
+    and 37,839 rows. Only 25,779 matched one-to-one after removing tracking ID versions and chromosome prefixes
+    and requiring agreement on gene, locus and length. Resolve the Case2_Nomal filename with GSM2311011 metadata.
+    GSE86959 groups the three assays from this study. The parent supplies no additional cohort. Verify reuse
+    terms before commercial analysis.
+  license_url: https://www.ncbi.nlm.nih.gov/home/about/policies/
 
 - id: geo-gse281305-pamix-dna
   name: PaMIX pancreatic tumor mixtures and pure sources on EPIC (GSE281305)
@@ -100253,3 +100267,96 @@
     Some count percentages do not agree. For example 10/38 is 26.3%, while the negative entry prints 16%. The
     same 19.84 ± 18.64 score summary is described using SD and SEM. The binary joint table and score covariance
     are unreported. Keep the two normal panels distinct and do not infer organ safety.
+
+- id: a549-rna-gse86956
+  name: A549 RNA sequencing under FOXA3 or SPDEF expression (GSE86956)
+  category: cancer-genomics
+  species:
+  - human
+  description: Nine single-end HiSeq 2500 runs come from A549 lung carcinoma cells expressing NKX2-1 with pGK
+    control, FOXA3 or SPDEF. Three replicates per condition match the nine columns in a 26,390-row count table.
+  scale: 9 runs with distinct sample accessions and 9 FASTQ files. Size covers the selected ENA FASTQ files.
+  size_bytes: 2026881596
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - soft
+  - text
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86956&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86956/suppl/GSE86956_26390genes_9samples_count.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP089922&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE86956
+  - GPL16791
+  - PRJNA343086
+  - SRP089922
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and EMBL-EBI ENA
+    key_refs:
+    - 10.15252/emmm.201606711
+    - PMID:28255028
+    - GSE86956
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check lineage-linked RNA effects in a lung carcinoma model alongside factor occupancy in GSE86957.
+  agent_access: The ENA table supplies FASTQ links, byte counts and MD5 checksums. Download the processed count
+    matrix from GEO.
+  caveats: These are A549 cell replicates. They cannot establish a small-cell lung cancer effect, translation
+    or peptide presentation. GSE86959 groups the three assays from this study. The parent supplies no additional
+    cohort. Verify reuse terms before commercial analysis.
+- id: a549-chip-gse86957
+  name: NKX2-1 and SPDEF binding in A549 lung carcinoma cells (GSE86957)
+  category: cancer-genomics
+  species:
+  - human
+  description: Two ChIP-seq replicates per factor and corresponding input libraries comprise eight HiSeq 2500
+    runs. The four hg19 peak files list 111,053 and 21,568 intervals for NKX2-1 and 6,507 and 4,278 for SPDEF.
+  scale: 8 runs with distinct sample accessions and 10 FASTQ files. Size covers the selected ENA FASTQ files.
+  size_bytes: 5943257770
+  modalities:
+  - chip-seq
+  formats:
+  - fastq
+  - tsv
+  - gzip
+  - soft
+  - text
+  - tar
+  - bed
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86957&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86957/suppl/GSE86957_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP089921&result=read_run&fields=study_accession,secondary_study_accession,study_title,study_alias,run_accession,experiment_accession,sample_accession,sample_alias,library_strategy,library_source,library_layout,instrument_model,scientific_name,read_count,base_count,fastq_bytes,fastq_md5,fastq_ftp&format=tsv&limit=0
+  accessions:
+  - GSE86957
+  - GPL16791
+  - PRJNA343085
+  - SRP089921
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and EMBL-EBI ENA
+    key_refs:
+    - 10.15252/emmm.201606711
+    - PMID:28255028
+    - GSE86957
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Test the proximity of alternative transcript starts to replicated binding sites in a lung model. Compare
+      with the separate RNA assay in GSE86956.
+  agent_access: The ENA table supplies FASTQ links, byte counts and MD5 checksums. Download the processed peak
+    archive from GEO.
+  caveats: Only the second NKX2-1 ChIP and input pair use paired reads. The other six libraries use single reads.
+    Peak counts differ substantially between replicates. Binding alone cannot establish regulation or peptide
+    presentation. GSE86959 groups the three assays from this study. The parent supplies no additional cohort.
+    Verify reuse terms before commercial analysis.
