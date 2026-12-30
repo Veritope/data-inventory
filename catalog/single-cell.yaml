@@ -2762,12 +2762,12 @@
       maps PLCG2+ metastasis-initiating and myeloid-suppressive compartments.
 
       '
-  agent_access: 'All 11 curated AnnData (.h5ad) objects and collection metadata are openly downloadable
-    without authentication via the CZ CELLxGENE Discover Curation REST API (collection
-    62e8f058-9c37-48bc-9200-e767f318a8ec) or cellxgene-census Python API. Raw FASTQs live under HTAN
-    dbGaP controlled access.
-
-    '
+  agent_access: Use the public CELLxGENE Curation API for the 11 H5AD objects in collection version 8ce8079e-322a-4cef-a8a3-61c84c98a71a.
+    Raw FASTQs require HTAN dbGaP approval. The SCLC immune subset 76347874 labels all 16,475 cells is_primary_data=false.
+    Its 23 specimens represent 19 contributors, seven lung only, ten non-lung only and two mixed. Of 16,475
+    cell keys, 16,474 match Combined samples 576f193c. Tissue labels differ for 375 matches across two specimens
+    without changing the three contributor groups. Avoid counting the same cells twice. The obs total_counts
+    field exceeds the distributed raw count row sum for 16,467 cells. State which denominator is used for normalization.
   caveats: 'Processed counts and cell-type annotations are CC BY 4.0 on CELLxGENE; raw FASTQs require
     HTAN dbGaP approval. SCLC biopsies are predominantly extensive-stage/metastatic; check treatment
     status metadata per donor before pooling naive vs treated tumors.
@@ -3730,8 +3730,11 @@
   agent_access: Read the public collection JSON. Check collection_version_id, then select H5AD in datasets[].assets
     and verify filesize and dataset_version_id. Group by donor within study and restrict to is_primary_data
     for counts. Cite the study and dataset versions. Size covers the listed H5AD files.
-  caveats: Immune enrichment precludes estimates of malignant-cell prevalence. Match biospecimen and donor
-    before treating tissues or subsets as independent.
+  caveats: Immune enrichment precludes estimates of malignant-cell prevalence. Match biospecimen and donor before
+    treating tissues or subsets as independent. The immune file has 3,640 cells from 12 contributors on 41 plates,
+    each with one contributor label. The separate γδ T-cell file has 450 cells from two contributors. Disease
+    labels mark 153 thoracic node cells as SCLC and 297 cells as normal (195 blood and 102 node). Keep the two
+    files and disease labels separate.
 - id: cellxgene-crc-liver-perfusion
   name: Colorectal liver metastasis and adjacent tissue during ex vivo perfusion (Trebo et al., 2025, CELLxGENE)
   category: single-cell
