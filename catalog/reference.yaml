@@ -28036,3 +28036,47 @@
   caveats: Public metadata only. The target is neither actual enrollment nor a response denominator. The UMIN,
     WHO and Japanese portal records are aliases for one study. Link the HiSCO-01 publication to the same cohort.
     The registry does not establish an MSS-specific effect. Review registry terms before reuse.
+
+- id: trial-nct01189227
+  name: NSABP C-11 randomized colorectal liver metastasis study flow and reporting status (NCT01189227)
+  category: reference
+  species:
+  - human
+  description: Terminated randomized phase 3 trial comparing perioperative and postoperative treatment for
+    potentially resectable colorectal liver metastases. The full outcome module distinguishes an empty primary
+    analysis from five unposted secondary endpoints.
+  scale: 9 actual enrollees. Baseline and study starts agree on 6 postoperative and 3 perioperative. All 9
+    recorded as not completing the study because of low accrual. Results first posted 2013-03-15, last updated
+    2013-05-10. Both posting dates have estimated type.
+  modalities:
+  - clinical
+  - trial-outcomes
+  - participant-flow
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/api/v2/studies/NCT01189227?fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults
+  api: https://clinicaltrials.gov/api/v2/studies/NCT01189227?format=json&fields=NCTId%2CHasResults%2CParticipantFlowModule%2COutcomeMeasuresModule
+  accessions:
+  - NCT01189227
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov and NSABP Foundation Inc
+    key_refs:
+    - ClinicalTrials.gov:NCT01189227
+    - Sponsor study ID NSABP C-11
+    - NSABP-C-11
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - recognition
+    why: G29, EP-003-HUMAN-MSS-CRC. Verifies which endpoints can support a direct timing comparison in a public
+      randomized trial.
+  agent_access: Inspect participantFlowModule and the complete outcomeMeasuresModule. Outcome 1 recurrence-free
+    survival is POSTED with both participant denominators equal to zero. Outcomes 2 through 6 are NOT_POSTED
+    and lack denominators, including outcome 4 on resection margins. All six omit classes, class denominators
+    and measured values.
+  caveats: The results flag is true. Study termination does not establish nonresponse or absence of surgery.
+    No evaluable time-to-event or resection comparison, and no MSS-specific effect. Distinct from JACCRO CC-11
+    and HiSCO-01. Review registry and third-party terms before reuse.
