@@ -239881,6 +239881,53 @@
     "commercial_use": true
   },
   {
+    "id": "uniprot-reviewed-human-disulfide-and-lipidation",
+    "name": "Reviewed human disulfide bond and lipidation features from UniProtKB",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "A Swiss-Prot export pairs disulfide bond and lipidation annotations with accession, primary gene name, taxonomy ID, length, entry version and sequence version. It preserves entries where one or both feature fields are empty.",
+    "scale": "20,429 reviewed human entries in release 2026_04. Of these, 3,813 list disulfide bonds, 812 list lipidation and 267 list both features on the same entry.",
+    "size_bytes": 442821,
+    "modalities": [
+      "protein-annotation",
+      "post-translational-modifications"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://www.uniprot.org/help/disulfid",
+    "api": "https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Corganism_id%2Clength%2Cft_disulfid%2Cft_lipid%2Cversion%2Csequence_version&compressed=true",
+    "download_url": "https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Corganism_id%2Clength%2Cft_disulfid%2Cft_lipid%2Cversion%2Csequence_version&compressed=true",
+    "license": "CC-BY-4.0",
+    "license_url": "https://rest.uniprot.org/help/license",
+    "access": "open",
+    "provenance": {
+      "maintainer": "UniProt Consortium via UniProtKB",
+      "key_refs": [
+        "10.1093/nar/gkae1010"
+      ],
+      "verified_on": "2026-12-30"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "G32 can check whether a structural or peptide annotation has a previously documented linkage at the same position and whether that annotation has direct experimental support."
+    },
+    "agent_access": "Use the gzip TSV stream with ft_disulfid and ft_lipid. Save X-UniProt-Release and the checksum. The uncompressed SHA-256 for 2026_04 is 4954164808d933501c0d1e1d1edf93d28530f4e9c9ea434b4b30e98351a843f6. Match the exact sequence version and isoform before comparing positions. Consult https://rest.uniprot.org/help/lipid for field definitions.",
+    "caveats": "This is a live field export of the indexed UniProtKB resource. It overlaps other UniProt references and may reuse published experiments. Some positions are uncertain or isoform-specific and some evidence is inferred. Both features on one entry need not share a position. The fields cannot establish modification occupancy, tissue specificity, accessibility or safety.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A9606%29&fields=accession%2Cgene_primary%2Corganism_id%2Clength%2Cft_disulfid%2Cft_lipid%2Cversion%2Csequence_version&compressed=true",
+    "commercial_use": true
+  },
+  {
     "id": "uniprot-reviewed-human-modified-residues",
     "name": "Reviewed human modified-residue features from UniProtKB",
     "category": "reference",
