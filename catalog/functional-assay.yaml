@@ -40537,8 +40537,8 @@
   species:
   - human
   description: The study reports 32 paired renal tumors and adjacent tissues. The public PRIDE file list has
-    512 raw acquisition files, of which 510 have matching exported workbooks and spectrum files. One additional
-    workbook has a different filename stem.
+    512 raw acquisition files, of which 510 have exported workbooks and spectrum files sharing the same acquisition
+    prefix. One additional workbook has a different prefix.
   scale: 2,046 files including 512 raw acquisitions from a study of 32 tissue pairs
   size_bytes: 1364357847066
   modalities:
@@ -40572,10 +40572,15 @@
     programs:
     - design
     why: G32 can check glycosylation coverage and denominator assumptions in a paired renal tissue study.
-  agent_access: Use the public community map URL for the archive design. Append /files?pageSize=100&page=0
-    to the project API and increment page until a short response. Classify files by suffix. PRIDE labels all
-    2,045 files outside the design table as OTHER. No file-list checksums were supplied.
+  agent_access: Use the public community map URL for the archive design. Append /files?pageSize=100&page=0 to
+    the project API and increment page until a short response. Classify files by suffix. PRIDE labels all 2,045
+    files outside the design table as OTHER. No file-list checksums were supplied. Match acquisitions using
+    the filename before its first period. Removing just the last extension gives zero matches between acquisition
+    and export filenames.
   caveats: The publication reports two incomplete acquisitions excluded from analysis and one additional acquisition
     with only the native result file missing. There are 509 native result files. File counts are not biological
     replicates. Adjacent tissue cannot establish normal-organ safety. The same publication cites RNA series
-    GSE325575. Treat sample overlap as unresolved.
+    GSE325575. Treat sample overlap as unresolved. The article links a separate workbook, PMC13814091 Supplemental
+    Table S3 (mmc3.xlsx), for site-level diversity and adjusted statistics. Its 876,280 bytes are outside this
+    archive total. Only workbook metadata was checked. The article specifies CC BY 4.0. Check companion-file
+    rights separately.
