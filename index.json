@@ -222448,8 +222448,8 @@
     "species": [
       "human"
     ],
-    "description": "Proteogenomic and de novo W6/32 HLA class I immunopeptidomics study (Qi et al., Mol Cell Proteomics 2021, PMID:34391887, PMC8724932; 231 PRIDE files) profiling melanoma and EGFR-mutant lung adenocarcinoma (H1975 +/- treatment, etc.) to identify 44 non-canonical lncRNA-derived HLA-I peptides and 58 post-translationally modified (PTM) HLA-I ligands alongside matched proteomes.",
-    "scale": "231 PRIDE files covering melanoma & EGFR-mutant lung adenocarcinoma HLA-I + proteome (44 lncRNA peptides, 58 PTMs)",
+    "description": "Qi et al. studied human HLA class I ligands in melanoma and EGFR-mutant lung adenocarcinoma. The authors combined database and de novo searches and reported 44 peptides attributed to long noncoding RNA and 58 modified ligands. The archive also contains proteome acquisitions.",
+    "scale": "224 files in the PRIDE API, including 60 RAW files. The community SDRF maps 24 W6/32 acquisitions to 24 MGF files across H1975 (3), PC9 (6), NCI_3784Mel (5), NCI_3795Mel (5) and NCI_RA007 tissue (5).",
     "modalities": [
       "immunopeptidomics",
       "mhc-ligand-elution",
@@ -222457,12 +222457,16 @@
     ],
     "formats": [
       "raw-ms",
-      "tsv"
+      "mgf",
+      "tsv",
+      "fasta",
+      "mzid.gz",
+      "txt"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD022949",
-    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD022949/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD022949/PXD022949_community_annotated.sdrf.tsv",
+    "license": "CC0-1.0",
+    "license_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022949",
     "access": "open",
     "accessions": [
       "PRIDE: PXD022949"
@@ -222474,7 +222478,7 @@
         "PMID:34391887",
         "PMC8724932"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-30"
     },
     "last_updated": "2021-08",
     "relevance": {
@@ -222482,10 +222486,12 @@
         "presentation",
         "design"
       ],
-      "why": "Direct raw MS/MS benchmark for de novo sequencing, lncRNA-derived non-canonical HLA-I peptides, and PTM-modified HLA-I ligands in human lung cancer and melanoma (indexed in NeoOmni Atlas Table S1) for G28/G32 verification."
+      "why": "The five human sources permit direct spectrum checks of reported noncanonical and modified HLA ligands. Preserve sample identity and test alternative coding proteins, modifications and normal-tissue presentation."
     },
-    "agent_access": "Direct open HTTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD022949/ with no auth (prefer http:// to avoid EBI port-443 resets).",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown). Includes lung adenocarcinoma (H1975) and melanoma cell lines rather than primary SCLC; re-audit reported lncRNA/PTM calls against 42,545-isoform Swiss-Prot + PXD019643 benign HLA + GTEx/HPA before clinical extrapolation. Human only.",
+    "agent_access": "Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022949/files?pageSize=100&page=0. Match SDRF comment[data file] to the RAW name and replace .raw with .mgf for the corresponding peak list. The sizes and PRIDE SHA-1 values were checked for all 24 MGF files.",
+    "caveats": "The SDRF covers only the 24 immunopeptidome acquisitions. It omits HLA types. The supplementary tables report HLA profiles and inferred assignments. Replicate labels do not count independent donors. Four sources are cell lines and RA007 is lung adenocarcinoma tissue. No SCLC cohort is present. The PRIDE license applies to the deposited project.",
+    "size_bytes": 52295316687,
+    "api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022949",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -222494,8 +222500,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD022949/",
-    "commercial_use": null
+    "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022949",
+    "commercial_use": true
   },
   {
     "id": "racle-2019-hla2-deconvolution",
