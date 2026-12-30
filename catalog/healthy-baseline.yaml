@@ -4723,6 +4723,10 @@
   agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
     SHA-256 before reproducing the analysis. Verified archive 1238e89fb1094c031db0b44cba9ed97e69f2465bdcc9065d13771fd05414108b.
     Companion https://www.proteinatlas.org/download/tsv/rna_tissue_hpa.tsv.zip contains the HPA-specific estimates.
+    In v26.0 the colon consensus is the maximum available nTPM from HPA colon and the GTEx sigmoid and transverse
+    colon rows in hpa-v26-gtex-tissue-subtypes. This reproduces all 20,162 reported colon values. Replacing
+    these GTEx rows with grouped intestine changes 3,908 of 19,965 shared values and moves 284 from below 1
+    to at least 1 nTPM. The 197 additional IDs have HPA data only.
   caveats: Tissue averages can obscure proliferating subpopulations. Consensus uses HPA and GTEx, which are
     not independent replications. Dataset rights depend on source terms. Related to the hpa parent entry. Data
     are from overlapping reference sources. Cite the original dataset URL and check third-party terms.
@@ -8154,8 +8158,11 @@
     programs:
     - design
     why: Provides normal tissue or cell group context with the measurement unit preserved.
-  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers
-    before joining tables.
+  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers before
+    joining tables. The 28 labels in rna_tissue_gtex_tissues.tsv.zip include intestine. In the 19,965 shared
+    genes its nTPM matches the maximum of sigmoid colon, transverse colon and terminal ileum in hpa-v26-gtex-tissue-subtypes.
+    Use the two colon rows alone for colon. Keep the 36 labels of hpa-v26-gtex-tissue-isoforms separate from
+    this table.
   caveats: Some inputs recur in the HPA consensus and other atlases. Keep units and tissue definitions distinct.
     HPA applies CC BY 4.0 to its own work. Review source-specific rights before redistribution.
 - id: hpa-v26-rna-tissue-hpa
@@ -8185,8 +8192,11 @@
     programs:
     - design
     why: Provides normal tissue or cell group context with the measurement unit preserved.
-  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers
-    before joining tables.
+  agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers before
+    joining tables. The 40 tissue labels in rna_tissue_hpa_tissues.tsv.zip include separate colon and rectum
+    rows. In the related hpa-v26-tissue-rna consensus, 939 additional colon genes meet the 1 nTPM threshold
+    compared with this HPA-only table. The printed rectum values agree for all 20,162 IDs. The 186 sample rows
+    in rna_tissue_hpa_samples.tsv.zip are not a count of independent donors.
   caveats: Some inputs recur in the HPA consensus and other atlases. Keep units and tissue definitions distinct.
     HPA applies CC BY 4.0 to its own work. Review source-specific rights before redistribution.
 
