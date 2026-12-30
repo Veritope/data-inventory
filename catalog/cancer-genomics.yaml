@@ -96976,6 +96976,8 @@
   formats:
   - xml
   - html
+  - docx
+  - pdf
   landing_url: https://europepmc.org/articles/PMC12853325
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12853325.1/PMC12853325.1.xml
   size_bytes: 122863
@@ -96994,8 +96996,9 @@
   description: Public article-level summaries of treatment timing and survival among adults aged 20 to 49 with
     colorectal cancer in SEER, 2006–2020. Tables distinguish recorded timing categories from a combined group
     with no or unknown treatment timing.
-  scale: 79,090 people. The displayed groups have 57,676 timely, 5,725 delayed, 2,281 severely delayed and
-    13,408 no or unknown timing entries. Three main article tables.
+  scale: 79,090 people. The displayed groups have 57,676 timely, 5,725 delayed, 2,281 severely delayed and 13,408
+    no or unknown timing entries. Three main article tables. One supplementary flow diagram and three supplementary
+    tables. Table S1 and the heading of S2 identify 65,682 with recorded timing.
   modalities:
   - clinical
   - survival
@@ -97005,13 +97008,17 @@
     - recognition
     why: G29, EP-003-HUMAN-MSS-CRC. Audits treatment timing, stage-specific denominators and selection on early
       survival in a population series.
-  agent_access: Read tbl1, tbl2 and tbl3 in the public JATS XML. Preserve timing fields exactly. The Methods
-    section reports a 30-day survival exclusion among those lacking treatment timing. Check timing definitions
-    before assigning categories to exact boundary values.
-  caveats: The study excluded 4,832 people with survival below 30 days and no timing information. The no or
-    unknown category can include people without treatment and people with unrecorded treatment dates. Timing
-    is separate from therapy line or initiation cycle. No MSS-specific denominator. CC BY applies to article
-    tables with attribution. Underlying SEER records and separate attachments are outside this entry.
+  agent_access: Read tbl1 to tbl3 in the public JATS XML. Resolve the four supplementary-material links relative
+    to the XML URL. Render the PDF for the flow counts because its embedded text misreads digits. Each DOCX
+    contains one Word table, with 47, 17 and 16 rows including headers. S1 compares timing coverage, S2 restricts
+    to known timing and S3 reports a competing-risk model. The 34 S1 category count pairs match Table 1. Treat
+    printed counts as primary when checking percentages.
+  caveats: All files describe one study. The study excluded 4,832 people with survival below 30 days and no
+    timing information. Figure S1 says treatment duration and SES quartile. Methods say treatment time and SES
+    quintile. The no or unknown group mixes possible nonreceipt with absent dates. Published month labels leave
+    boundary ambiguities. Diagnosis timing differs from line or initiation cycle. No MSS-specific denominator.
+    Article CC BY 4.0 with attribution. No conflicting attachment notice identified. Underlying SEER data are
+    outside this entry.
 
 - id: ntnu-2026-crc-pdac-biopsy-rna-proteomics
   name: RNA-seq and LC-MS/MS Proteomics of Human CRC and PDAC Diagnostic Biopsies (NTNU 2026 / PMC13745044)
