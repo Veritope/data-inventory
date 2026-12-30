@@ -41618,8 +41618,9 @@
   - human
   description: The open article gives patient-level clinical and assay context in Tables 1 and 2 and candidate-gene
     summaries in Table 3. Two linked workbooks accompany the paper.
-  scale: 16 primary-metastatic pairs with purity and mismatch repair fields. The GEO array study GSE100787 contains
-    the corresponding profiles.
+  scale: 16 primary and liver metastasis pairs, including 13 labeled MSS at both sites in Table 2. Supplementary
+    Table 1 reports signed differences for 188 genes across 16 pairs. Supplementary Table 2 reports chromosome
+    fractions for 32 specimens. GSE100787 contains the corresponding profiles.
   modalities:
   - clinical-metadata
   - copy-number
@@ -41638,16 +41639,22 @@
     key_refs:
     - 10.18632/oncotarget.23277
     - PMID:29423054
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - design
     why: EP-003-HUMAN-MSS-CRC / G31. Clinical annotation for copy-number and specimen quality controls in a
       small MSS-defined subset.
   agent_access: The article tables and both workbook endpoints were verified. The second workbook is https://pmc-oa-opendata.s3.amazonaws.com/PMC5790471.1/oncotarget-09-3394-s003.xlsx.
-    Consult the article methods for variable definitions.
+    Consult the article methods for variable definitions. In the first workbook use F9:U196 for signed differences,
+    V for categories, W:X for gene counts and rows 199 to 201 for pair counts. In the second use rows 10 to
+    31 for the autosomes and 34 to 35 for counts and flags.
   caveats: Same 16 participants as GSE100787. Exposures in the clinical table may occur after sample collection.
-    The article is CC BY 3.0. Confirm any separate terms for supplementary data.
+    The article is CC BY 3.0. Confirm any separate terms for supplementary data. The article describes a genome-wide
+    adjustment. The signed entries do not give separate absolute copy counts by site. The grid has 117 nonzero
+    entries matching the gene totals. The pair totals sum to 111. There are 119 fully zero rows and 123 labeled
+    unchanged. Counting only absolute differences of at least two reproduces the 188 category labels but leaves
+    some pair totals unmatched. Check the chosen definition before reuse.
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5790471.1/oncotarget-09-3394-s002.xlsx
   size_bytes: 33513
   license_url: https://creativecommons.org/licenses/by/3.0/
