@@ -572,9 +572,11 @@
       '
   agent_access: 'Programmatic JSON/TSV queries via `https://www.proteinatlas.org/api/search_download.php?search=<GENE_OR_ENSG>&format=json&columns=g,eg,rnatsm,rnablm&compress=no`
     (verified HTTP 200 on HPA v26.0), per-gene `https://www.proteinatlas.org/<ENSG>.json`, and current bulk
-    TSV archives listed on `https://www.proteinatlas.org/about/download` (no auth). NOTE: legacy versioned subdomain
-    bulk paths (`v24.proteinatlas.org/download/*.tsv.zip`) now return HTTP 403/404 — always query `proteinatlas.org/api/search_download.php`
-    or current v26.0 download URLs.
+    TSV archives listed on `https://www.proteinatlas.org/about/download` (no auth). Some legacy bulk paths previously
+    returned HTTP 403 or 404. Consult the download links on the relevant release site. The archived normal
+    IHC ZIP is available at /download/normal_tissue.tsv.zip on v22 and v23, and at
+    /download/tsv/normal_ihc_data.tsv.zip on v24 and v25. Verify the actual release, checksum and license
+    before reuse.
 
     For per-gene JSON, eight v26 checks found `RNA tissue specific nTPM` and `RNA single cell type specific
     nCPM`. None contained `RNA single cell type specific nTPM`. A missing key or null specificity field does
@@ -582,8 +584,9 @@
     full tables. Keep nTPM and nCPM separate.
 
     '
-  caveats: 'Current license is CC BY 4.0 (older versions were CC BY-SA 3.0 / CC BY-NC-ND 4.0 — pin the
-    version you cite). A few embedded third-party datasets carry their own terms (e.g. CC BY-SA). Antibody-based
+  caveats: 'HPA 25.1 and 26.0 list CC BY 4.0. Releases 22.0 and 23.0 list CC BY-SA 3.0. Release 24.1 lists
+    CC BY-SA 4.0. Pin the release and check its terms. Other versions may use different licenses.
+    A few embedded third-party datasets carry their own terms (e.g. CC BY-SA). Antibody-based
     IHC has specificity caveats; use reliability scores. CRITICAL RNA MAPPING ARTIFACT HYGIENE: HPA exhibits
     severe `<1.0 nTPM` transcript-mapping dropouts on certain multi-isoform essential housekeeping genes —
     most notably **`POLR2A` (`chr17p13.1`, RNA polymerase II largest subunit) reports `<1.0 nTPM` in HPA
