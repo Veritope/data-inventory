@@ -9008,3 +9008,35 @@
     The general HPA attribution licence permits third-party exceptions. Verify applicable terms before redistribution.
 
     '
+
+- id: hpa-v26-full-proteinatlas-blood-plasma
+  name: Human Protein Atlas v26.0 Full Table & Blood Plasma Concentrations (IM/MS)
+  category: healthy-baseline
+  species:
+  - human
+  description: Complete HPA v26.0 proteinatlas.tsv.zip table including Immunoassay (PEA/Olink) and Mass Spectrometry (MS) blood plasma concentration measurements across human proteins, including soluble FAP (sFAP 58-113 ng/mL, ~0.66-1.35 nM dimer) and protease/inhibitor baselines.
+  scale: ~20,000+ human genes/proteins with bulk, single-cell, pathology, and blood plasma concentration columns
+  modalities:
+  - proteomics
+  - plasma-proteomics
+  - reference-atlas
+  formats:
+  - tsv
+  - zip
+  landing_url: https://www.proteinatlas.org/about/download
+  download_url: https://www.proteinatlas.org/download/proteinatlas.tsv.zip
+  license: CC BY 4.0
+  license_url: https://www.proteinatlas.org/about/licence
+  access: open
+  provenance:
+    maintainer: Human Protein Atlas (KTH Royal Institute of Technology / SciLifeLab)
+    key_refs:
+    - https://www.proteinatlas.org/about/download
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Anchors physiological human blood plasma protease concentrations (notably sFAP 0.66-1.35 nM vs legacy 0.10 nM modeling prior) for EP-003-HUMAN-MSS-CRC masked-biologic PK/PD safety gates (crml-masked-linker-pkpd-gate@1.0.0) and Pushback B clearance.
+  agent_access: Direct HTTP GET zip download from proteinatlas.org (7.2 MB, no auth); unzip proteinatlas.tsv and parse 'Blood concentration - Conc. blood IM [pg/L]' and 'MS [pg/L]'.
+  caveats: HPA states CC BY 4.0 for copyrightable database parts; check third-party source constraints noted on the licence page before commercial redistribution.
