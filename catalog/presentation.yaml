@@ -2366,15 +2366,11 @@
   category: presentation
   species:
   - human
-  description: 'Q Exactive HLA class I immunopeptidomics (70 .raw/.mgf acquisitions, 36.49 GB, plus Byonic
-    .mzid results) demonstrating how oncogenic SUMOylation restricts the targetable cancer immunopeptidome
-    via immunoproteasome/TAP1 suppression, and how pharmacological SUMO inhibition (subasumstat/TAK-981)
-    alone or with IFN-gamma unmasks novel HLA-I ligands across human cancer cell lines (OCI-Ly1, SU-DHL-4,
-    DB, Hodgkin/PEL lines, plus companion solid-tumor data).
-
-    '
-  scale: 70 Q Exactive .raw/.mgf files (36.49 GB) + Byonic .mzid files
-  size_bytes: 36490000000
+  description: Human HLA class I immunopeptidomics across 13 cell line labels in the community SDRF, including
+    lymphoma models. The exposure series compares SUMO inhibition and interferon gamma in OCI-Ly1 and SU-DHL-4.
+  scale: 184 files covering 61 raw acquisitions, each with a matching MGF and mzIdentML file, plus one community
+    SDRF. Of 61 acquisitions, 22 carry treatment labels and 39 are marked not applicable.
+  size_bytes: 69033927864
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2382,10 +2378,11 @@
   - raw-ms
   - mgf
   - mzid
+  - tsv
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD061196
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD061196/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD061196/
+  license: CC0 1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061196
   access: open
   accessions:
   - 'PRIDE: PXD061196'
@@ -2394,26 +2391,20 @@
     key_refs:
     - 10.1002/advs.202511449
     - PMID:41566667
-  last_updated: '2026-01'
+    verified_on: '2026-12-30'
+  last_updated: 2026-01
   relevance:
     programs:
     - presentation
     - design
-    why: 'Tests post-translational antigen-processing unmasking (SUMOi TAK-981 + IFN-gamma restoring
-      immunoproteasome/TAP1 hydrophilic peptide transport) for G28/G31 dark-genome target rescue.
-
-      '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD061196/
-    with no auth; includes both Thermo .raw and pre-extracted .mgf files per DMSO/SUMOi/IFNg/IFNgSUMOi
-    replicate.
-
-    '
-  caveats: 'PRIDE assigns no SPDX license (marked unknown). Companion whole-cell TMTpro proteomics is in
-    PXD060641. Core cell lines in PXD061196 are predominantly lymphoma (OCI-Ly1, SU-DHL-4, L1236, L428,
-    BC-3) — verify cell-line lineage and solid-tumor generalizability before extrapolating to SCLC or MSS
-    CRC. Human only.
-
-    '
+    why: Evaluate changes in HLA class I ligand recovery across exposure conditions and compare with whole-cell
+      proteomics in PXD060641.
+  agent_access: Page through the PRIDE files API. Join the community SDRF by the complete raw filename and retain
+    the acquisition-specific suffix in the Byonic peak and result filenames.
+  caveats: The SDRF lists one subasumstat-only acquisition for SU-DHL-4 and three for OCI-Ly1. Rows marked not
+    applicable are not additional vehicle controls. The companion PXD060641 concerns the same study. Cell-line
+    spectra cannot establish patient efficacy or solid-tumor selectivity.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061196
 - id: yarmarkovich-2021-neuroblastoma-hla
   name: Human Neuroblastoma Primary Tumors & PDX Core-Regulatory-Circuit W6/32 HLA-I Immunopeptidome (PXD027182)
   category: presentation
@@ -7138,8 +7129,8 @@
     both human filters, the reference and the two assay filters, then page by assay_id in ascending order. Use
     Prefer: count=exact for the row total.'
   caveats: A peptide sequence may map to several repeat loci. Attribution requires source-specific evidence.
-    The cited PXD038140 could not be verified in PRIDE. Attribute IEDB and the source study. The IEDB data license
-    does not cover third-party articles or raw archives.
+    The source data are at jPOST JPST001927 (PXD038140). The IEDB and jPOST entries represent the same study.
+    Attribute IEDB and the source study. The IEDB data license does not cover third-party articles or raw archives.
 - id: b27-lysine-anchor-iedb-1033511
   name: HLA-B27 ligands with unusual anchors (PMID 29393594)
   category: presentation
