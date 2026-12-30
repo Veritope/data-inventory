@@ -226676,23 +226676,21 @@
   },
   {
     "id": "merlotti-2023-te-splicejunction",
-    "name": "Exon-TE splice-junction neoantigens in lung cancer (Merlotti/Burbage 2023, Institut Curie)",
+    "name": "Exon–transposable element splice junctions in human NSCLC lines H1395 and H1650 (Merlotti et al., PXD034820)",
     "category": "neoantigen",
     "species": [
       "human"
     ],
-    "description": "HLA-I immunopeptidomics and matched transcriptomics identifying immunogenic, patient-shared neoantigens encoded by non-canonical splice junctions between coding exons and transposable elements in non-small-cell lung cancer and lung tumor lines. Companion study (Burbage et al.) shows these junction antigens are epigenetically (DNA-methylation) controlled. The PRIDE deposit is released under CC0.\n",
-    "scale": "NSCLC primary samples + lung tumor cell lines; recurrent junction-derived peptides",
+    "description": "The article covers human lung tumors, cell lines and exon–transposable element splice junctions. The PXD034820 mass spectrometry deposit maps every RAW file to the H1395 or H1650 lung cancer model. The two targeted PRM acquisitions have class I community SDRF annotations.",
+    "scale": "Seven RAW files from two NSCLC lines, five discovery files and two targeted PRM files",
     "modalities": [
-      "mhc-ligand-elution",
-      "rna-seq"
+      "mhc-ligand-elution"
     ],
     "formats": [
-      "raw-ms",
-      "fastq"
+      "raw-ms"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD034820",
-    "download_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD034820",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/02/PXD034820/",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "access": "open",
@@ -226713,10 +226711,10 @@
         "recognition",
         "design"
       ],
-      "why": "Recurrent exon-TE junction antigens are candidate shared targets; CC0 licensing makes the immunopeptidome fully reusable for training and for proving recurrence across patients.\n"
+      "why": "The cell-line files can test analytical support for nominated junctions. Primary tumor recurrence requires separate source data."
     },
-    "agent_access": "PRIDE bulk download, no auth. CC0 permits unrestricted reuse including ML training.\n",
-    "caveats": "Companion Burbage (abm6360) deposit accession not individually verified here — cite the Merlotti PXD034820 for the released immunopeptidome. Human lung cancer only.\n",
+    "agent_access": "Open PRIDE HTTPS archive. Join raw_file_description.xlsx to the seven RAW names. The community SDRF covers only the two targeted files. SHA-1 digests are available in the PRIDE file API for all seven RAW files.",
+    "caveats": "H2705BL.raw maps to H1650 discovery v1. Its filename cannot establish HLA-B*27:05. Neither primary tumor RAW files nor FASTQ appear here. Burbage et al. (10.1126/sciimmunol.abm6360) is a companion publication with no separate deposit established here.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -226724,7 +226722,7 @@
       2,
       4
     ],
-    "ingest_endpoint": "https://www.ebi.ac.uk/pride/archive/projects/PXD034820",
+    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/02/PXD034820/",
     "commercial_use": true
   },
   {
@@ -228572,8 +228570,8 @@
     "species": [
       "human"
     ],
-    "description": "Patient-matched HLA class I and class II Orbitrap Fusion LC-MS/MS immunopeptidomics across 24 human non-small cell lung cancer patients (15 lung adenocarcinoma, 9 squamous cell carcinoma) paired with WES, RNA-seq, and donor PBMC functional ELISPOT validation (median 5,422 LUAD and 2,998 LUSC HLA-I ligands).\n",
-    "scale": "24 human NSCLC patients (15 LUAD, 9 LUSC; paired HLA-I/II MS + WES/RNA-seq)",
+    "description": "Human NSCLC tumor immunopeptidomes from 15 adenocarcinomas and nine squamous tumors. The SDRF links 96 W6/32 class I and 96 HB-145 class II files to these 24 specimens. The article reports companion sequencing and functional assays.",
+    "scale": "24 NSCLC tumors, 192 SDRF-linked RAW files plus one unlinked digest RAW, 49 pepXML and 49 compressed mzIdentML reports",
     "modalities": [
       "mhc-ligand-elution",
       "immunopeptidomics"
@@ -228583,19 +228581,20 @@
       "tsv"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD028990",
-    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "access": "open",
     "accessions": [
       "PRIDE: PXD028990"
     ],
     "provenance": {
-      "maintainer": "University of Southampton / Bailey & Elliott labs (PRIDE)",
       "key_refs": [
-        "10.1038/s41698-026-01362-x",
-        "PMID:42270771"
-      ]
+        "10.1038/s41698-026-01539-2",
+        "PMID:42270771",
+        "PMCID:PMC13601597"
+      ],
+      "maintainer": "University of Southampton / Bailey & Elliott labs (PRIDE)"
     },
     "last_updated": "2026-07",
     "relevance": {
@@ -228605,8 +228604,8 @@
       ],
       "why": "High-depth primary human lung cancer HLA-I/II raw MS/MS resource for custom-FASTA dark-genome open search (alt-ORFs and lung ERV/LTR chimeras) and cross-indication transfer auditing alongside EP-001-HUMAN-SCLC.\n"
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/ with no auth.\n",
-    "caveats": "NSCLC (LUAD/LUSC), not SCLC — use as thoracic-oncology cross-indication benchmark or open-search reference rather than an EP-001 SCLC primary cohort. PRIDE assigns no SPDX license (marked unknown). Human only.\n",
+    "agent_access": "Open PRIDE HTTPS archive. Use the community SDRF class, fraction and technical replicate fields. Join the tissue labels to Supplementary Data S1 for HLA typing and Data S4 for predicted allele loss. Search result filenames use both M1 and MHC1 labels for class I. The only TSV in this deposit is the SDRF. Inspect pepXML or compressed mzIdentML for peptide assignments.",
+    "caveats": "These are NSCLC tumors with four instrument files per specimen and class. There is no paired adjacent tissue RAW label. The publication reports UniProt plus individual mutanome and contaminant searches. Missing noncanonical peptides in those exports are inconclusive. Supplementary Data S3 lists missense variants. CC0 describes PRIDE, and the article and supplement have their own terms. Class II and SCLC require separate analyses. Fraction and technical replicates share the specimen.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -228615,8 +228614,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/",
-    "commercial_use": null
+    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/",
+    "commercial_use": true
   },
   {
     "id": "barczak-blaszczak-2023-2026-prmt5i-hct116-hla",
@@ -229001,8 +229000,8 @@
     "species": [
       "human"
     ],
-    "description": "Label-free W6/32 HLA class I FTMS/HCD DDA immunopeptidomics across nine human non-small cell lung cancer (NSCLC) cell lines (HCC1171, H1792, H2122, Calu6, HCC78, H1975 +/- IFN-gamma/HLA-A*02:01/FOXM1, A549, H460, HCC15) acquired on Orbitrap Ascend and Orbitrap Exploris 480 instruments (18 Thermo .raw files plus 15 FragPipe .psm.tsv search outputs and SDRF).\n",
-    "scale": "9 human NSCLC cell lines (18 Thermo .raw DDA files + 15 .psm.tsv)",
+    "description": "Label-free W6/32 HLA-I DDA on Orbitrap Ascend and Exploris 480 instruments for immunopeptidomics in an NSCLC model panel. Community SDRF labels nine cell lines. The author acquisition list maps 18 RAW files to 15 search reports. Seven H1975 acquisitions include the earlier AJ815 screen and the six AJ1385–1390 series conditions.",
+    "scale": "18 RAW files, 15 FragPipe .psm.tsv search outputs and nine community cell-line labels",
     "modalities": [
       "mhc-ligand-elution",
       "immunopeptidomics"
@@ -229012,9 +229011,9 @@
       "tsv"
     ],
     "landing_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD073612",
-    "download_url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/",
-    "license": "unknown",
-    "license_url": "https://www.ebi.ac.uk/pride/markdownpage/aboutpride",
+    "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "access": "open",
     "accessions": [
       "PRIDE: PXD073612"
@@ -229034,8 +229033,8 @@
       ],
       "why": "High-resolution Orbitrap Ascend/Exploris 480 FTMS/HCD human lung cancer HLA-I DDA resource for custom-FASTA dark-genome open search and cross-engine FragPipe vs Sage spectral-similarity benchmarking in thoracic oncology alongside EP-001-HUMAN-SCLC.\n"
     },
-    "agent_access": "Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/ with no auth; includes SDRF and AcquisitionList.xlsx.\n",
-    "caveats": "PRIDE assigns no SPDX license (marked unknown). NSCLC cell lines (not primary SCLC tumors); use as thoracic cross-indication / open-search benchmark rather than an EP-001 SCLC primary cohort. H1975 runs include IFN-gamma and HLA-A*02:01/FOXM1 overexpression perturbations (filter via SDRF). Human only.\n",
+    "agent_access": "Open PRIDE HTTPS archive. Read AcquisitionList.xlsx and the community SDRF together. The author CSV puts RAW names in source name and search outputs in comment[data file]. PRIDE lists no RAW file checksums in this snapshot.",
+    "caveats": "These are NSCLC cell lines. AJ1390 labels H1975 plus HLA-A*02:01, FOXM1 and IFN-gamma. AJ1388 shares the HLA and IFN-gamma labels without added FOXM1. Basal H1975 lacks experiment-specific HLA typing. Pan-HLA capture cannot establish restriction. For AJ827 the author list says H115 and the community SDRF says HCC15. Resolve the discrepancy before line-specific inference. The archive provides a thoracic model comparison. It supplies no primary SCLC samples.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -229044,8 +229043,8 @@
       2,
       3
     ],
-    "ingest_endpoint": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/",
-    "commercial_use": null
+    "ingest_endpoint": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/",
+    "commercial_use": true
   },
   {
     "id": "c0401-constitutive-iedb-1027303",
