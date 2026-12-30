@@ -571,10 +571,15 @@
 
       '
   agent_access: 'Programmatic JSON/TSV queries via `https://www.proteinatlas.org/api/search_download.php?search=<GENE_OR_ENSG>&format=json&columns=g,eg,rnatsm,rnablm&compress=no`
-    (verified HTTP 200 on HPA v26.0), per-gene `proteinatlas.org/ENSG...json`, and current bulk TSV archives
-    listed on `https://www.proteinatlas.org/about/download` (no auth). NOTE: legacy versioned subdomain
-    bulk paths (`v24.proteinatlas.org/download/*.tsv.zip`) now return HTTP 403/404 — always query
-    `proteinatlas.org/api/search_download.php` or current v26.0 download URLs.
+    (verified HTTP 200 on HPA v26.0), per-gene `https://www.proteinatlas.org/<ENSG>.json`, and current bulk
+    TSV archives listed on `https://www.proteinatlas.org/about/download` (no auth). NOTE: legacy versioned subdomain
+    bulk paths (`v24.proteinatlas.org/download/*.tsv.zip`) now return HTTP 403/404 — always query `proteinatlas.org/api/search_download.php`
+    or current v26.0 download URLs.
+
+    For per-gene JSON, eight v26 checks found `RNA tissue specific nTPM` and `RNA single cell type specific
+    nCPM`. None contained `RNA single cell type specific nTPM`. A missing key or null specificity field does
+    not establish absent expression. Use hpa-v26-tissue-rna and hpa-v26-single-cell-type for the corresponding
+    full tables. Keep nTPM and nCPM separate.
 
     '
   caveats: 'Current license is CC BY 4.0 (older versions were CC BY-SA 3.0 / CC BY-NC-ND 4.0 — pin the
@@ -4832,7 +4837,11 @@
     why: G31, G32. Provides a separate protein readout for high-risk normal tissues where assayed.
   agent_access: Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare
     SHA-256 before reproducing the analysis. Verified archive d501c5bf55e6cfd54fce6e4cdfa1231938d4cd000af6d2ef5c75687744e27178.
-    The companion tissue dictionary is ms_tissue_tissues.tsv.zip.
+    The companion tissue dictionary is ms_tissue_tissues.tsv.zip. In v26.0, 125,125 of 385,940 gene by tissue
+    rows have a median. All match the rule of at least two nonblank replicates. Of 19,297 genes in the table,
+    12,708 have a median in at least one tissue and 6,589 have none. The HPA methods link returns 13,573 because
+    excluding the Not detected category also retains 865 genes outside this table. Use the four positive tissue
+    MS categories to reproduce the 12,708 count.
   caveats: A blank intensity is missing. Protein intensity does not establish surface accessibility, dosing
     or a therapeutic window. This summary and hpa-v26-tissue-ms-samples share the same source. The HPA 20-tissue
     MannLab series comes from one donor. The 60 sample labels represent three replicates per tissue. The methods
@@ -8995,7 +9004,9 @@
   agent_access: 'Read ms_tissue_sample_data.tsv inside the ZIP. Retain the sample_name and replicate_nr fields
     and group by Gene and Tissue. Confirm the v26.0 release on the source page and record an archive digest
     because the download link is unversioned. The tissue dictionary is ms_tissue_tissues.tsv.zip in the same
-    directory.
+    directory. Of 125,125 nonblank tissue medians, only 39 exactly match arithmetic on the printed replicates.
+    All are within half a unit of the last printed place of the summary. Use a precision check instead of exact
+    string equality. A singleton observation is insufficient for a reported median on 5,507 gene by tissue rows.
 
     '
   caveats: 'The Intensity field is empty on 786,745 rows. Preserve blanks as missing. This table and hpa-v26-tissue-ms

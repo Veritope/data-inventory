@@ -10867,8 +10867,8 @@
   category: structure
   species:
   - human
-  description: The PRIDE record describes structural measurements of the human TEAD1 DNA-binding domain. It
-    includes 100 mzML files classified as raw runs, two PDF search outputs, a CSV result and one metadata table.
+  description: The PRIDE record describes structural measurements of the human TEAD1 DNA-binding domain. It includes
+    100 mzML files classified as raw runs, two PDF search outputs, a CSV result and one metadata table.
   scale: 100 raw run files, 104 archive files including sample metadata
   size_bytes: 903592335
   modalities:
@@ -10891,17 +10891,19 @@
     maintainer: EMBL-EBI PRIDE Archive and study depositors
     key_refs:
     - PXD012127
-    verified_on: '2026-12-29'
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - design
-    why: G32 can check domain coverage when assessing whether a structural source resolves a proposed protein
-      attribution.
-  agent_access: Start with the public SDRF table at the download URL. Append /files?pageSize=100&page=0 to
-    the project API, increment page until the last short list and match run records before counting acquisitions.
-  caveats: The measurement concerns an isolated DNA-binding domain. Do not extend it to other domains, cell
-    expression or tumor restriction. The 100 runs are technical records. The project reports a dataset DOI
-    without a publication citation.
+    why: G32 can check domain coverage when assessing whether a structural source resolves a proposed protein attribution.
+  agent_access: Start with the public SDRF table at the download URL. Append /files?pageSize=100&page=0 to the project
+    API, increment page until the last short list and match run records before counting acquisitions. Read TEAD-DBD_ctrl_DSAmix.csv
+    as semicolon-delimited text. Preserve position because From and To are repeated. Its 25-field header precedes
+    1,406 rows of 26 fields each. Do not infer an FDR threshold from column 26.
+  caveats: The measurement concerns an isolated DNA-binding domain. Do not extend it to other domains, cell expression
+    or tumor restriction. The 100 runs are technical records. The project API has an empty DOI field and lists no
+    publication. The field labeled local False discovery rate contains text in every data row. The trailing numeric
+    field has no header. Its meaning is unresolved.
 
 - id: rcsb-human-bsg-cd276-disulfide-coverage
   name: Human BSG and CD276 structures with variable coverage of disulfide annotations

@@ -196526,7 +196526,7 @@
       ],
       "why": "Protein- and cell-type-level normal expression and subcellular localization — directly informs whether a target is tumor-restricted and whether it is surface/presented. Pathology section links normal vs tumor expression for the same gene.\n"
     },
-    "agent_access": "Programmatic JSON/TSV queries via `https://www.proteinatlas.org/api/search_download.php?search=<GENE_OR_ENSG>&format=json&columns=g,eg,rnatsm,rnablm&compress=no` (verified HTTP 200 on HPA v26.0), per-gene `proteinatlas.org/ENSG...json`, and current bulk TSV archives listed on `https://www.proteinatlas.org/about/download` (no auth). NOTE: legacy versioned subdomain bulk paths (`v24.proteinatlas.org/download/*.tsv.zip`) now return HTTP 403/404 — always query `proteinatlas.org/api/search_download.php` or current v26.0 download URLs.\n",
+    "agent_access": "Programmatic JSON/TSV queries via `https://www.proteinatlas.org/api/search_download.php?search=<GENE_OR_ENSG>&format=json&columns=g,eg,rnatsm,rnablm&compress=no` (verified HTTP 200 on HPA v26.0), per-gene `https://www.proteinatlas.org/<ENSG>.json`, and current bulk TSV archives listed on `https://www.proteinatlas.org/about/download` (no auth). NOTE: legacy versioned subdomain bulk paths (`v24.proteinatlas.org/download/*.tsv.zip`) now return HTTP 403/404 — always query `proteinatlas.org/api/search_download.php` or current v26.0 download URLs.\nFor per-gene JSON, eight v26 checks found `RNA tissue specific nTPM` and `RNA single cell type specific nCPM`. None contained `RNA single cell type specific nTPM`. A missing key or null specificity field does not establish absent expression. Use hpa-v26-tissue-rna and hpa-v26-single-cell-type for the corresponding full tables. Keep nTPM and nCPM separate.\n",
     "caveats": "Current license is CC BY 4.0 (older versions were CC BY-SA 3.0 / CC BY-NC-ND 4.0 — pin the version you cite). A few embedded third-party datasets carry their own terms (e.g. CC BY-SA). Antibody-based IHC has specificity caveats; use reliability scores. CRITICAL RNA MAPPING ARTIFACT HYGIENE: HPA exhibits severe `<1.0 nTPM` transcript-mapping dropouts on certain multi-isoform essential housekeeping genes — most notably **`POLR2A` (`chr17p13.1`, RNA polymerase II largest subunit) reports `<1.0 nTPM` in HPA despite ubiquitous high expression across all vital organs in GTEx v8** — ALWAYS cross-check HPA nTPM against GTEx v8 TPM (`engine.planet_x.dark_genome` / Whole-Body Atlas) before claiming vital-organ absence or `chr17p` collateral-lethality therapeutic index!\n",
     "agent_automatable": true,
     "open_access": true,
@@ -197225,7 +197225,7 @@
       ],
       "why": "G31, G32. Provides a separate protein readout for high-risk normal tissues where assayed."
     },
-    "agent_access": "Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare SHA-256 before reproducing the analysis. Verified archive d501c5bf55e6cfd54fce6e4cdfa1231938d4cd000af6d2ef5c75687744e27178. The companion tissue dictionary is ms_tissue_tissues.tsv.zip.",
+    "agent_access": "Use Ensembl gene IDs. Download links are live, so confirm v26.0 in the source page and compare SHA-256 before reproducing the analysis. Verified archive d501c5bf55e6cfd54fce6e4cdfa1231938d4cd000af6d2ef5c75687744e27178. The companion tissue dictionary is ms_tissue_tissues.tsv.zip. In v26.0, 125,125 of 385,940 gene by tissue rows have a median. All match the rule of at least two nonblank replicates. Of 19,297 genes in the table, 12,708 have a median in at least one tissue and 6,589 have none. The HPA methods link returns 13,573 because excluding the Not detected category also retains 865 genes outside this table. Use the four positive tissue MS categories to reproduce the 12,708 count.",
     "caveats": "A blank intensity is missing. Protein intensity does not establish surface accessibility, dosing or a therapeutic window. This summary and hpa-v26-tissue-ms-samples share the same source. The HPA 20-tissue MannLab series comes from one donor. The 60 sample labels represent three replicates per tissue. The methods overview calls them technical and the detailed page calls them biological. Neither description supports 60 independent donors. The summary uses the median with at least two observed values. Fourteen tissue types overlap with the HPA cell type DVP series. The raw accession PXD074522 was reserved and inaccessible at ProteomeXchange on 2026-12-30. Keep the separate 43-tissue ProteinTalks-DB series distinct. See https://www.proteinatlas.org/humanproteome/tissue/method and https://www.proteinatlas.org/humanproteome/tissue/method/MS+based. Check third-party terms before reuse.",
     "agent_automatable": true,
     "open_access": true,
@@ -197277,7 +197277,7 @@
       ],
       "why": "G20 and G32 can audit replicate coverage and missingness behind normal colon and lung protein summaries before comparing them with other assays.\n"
     },
-    "agent_access": "Read ms_tissue_sample_data.tsv inside the ZIP. Retain the sample_name and replicate_nr fields and group by Gene and Tissue. Confirm the v26.0 release on the source page and record an archive digest because the download link is unversioned. The tissue dictionary is ms_tissue_tissues.tsv.zip in the same directory.\n",
+    "agent_access": "Read ms_tissue_sample_data.tsv inside the ZIP. Retain the sample_name and replicate_nr fields and group by Gene and Tissue. Confirm the v26.0 release on the source page and record an archive digest because the download link is unversioned. The tissue dictionary is ms_tissue_tissues.tsv.zip in the same directory. Of 125,125 nonblank tissue medians, only 39 exactly match arithmetic on the printed replicates. All are within half a unit of the last printed place of the summary. Use a precision check instead of exact string equality. A singleton observation is insufficient for a reported median on 5,507 gene by tissue rows.\n",
     "caveats": "The Intensity field is empty on 786,745 rows. Preserve blanks as missing. This table and hpa-v26-tissue-ms describe the same source. The HPA 20-tissue MannLab series comes from one donor. The 60 sample labels represent three replicates per tissue. The methods overview calls them technical and the detailed page calls them biological. Neither description supports 60 independent donors. The summary uses the median with at least two observed values. Fourteen tissue types overlap with the HPA cell type DVP series. The raw accession PXD074522 was reserved and inaccessible at ProteomeXchange on 2026-12-30. Keep the separate 43-tissue ProteinTalks-DB series distinct. See https://www.proteinatlas.org/humanproteome/tissue/method and https://www.proteinatlas.org/humanproteome/tissue/method/MS+based. The general HPA attribution licence permits third-party exceptions. Verify applicable terms before redistribution.\n",
     "agent_automatable": true,
     "open_access": true,
@@ -273100,7 +273100,7 @@
       "key_refs": [
         "PXD012127"
       ],
-      "verified_on": "2026-12-29"
+      "verified_on": "2026-12-30"
     },
     "relevance": {
       "programs": [
@@ -273108,8 +273108,8 @@
       ],
       "why": "G32 can check domain coverage when assessing whether a structural source resolves a proposed protein attribution."
     },
-    "agent_access": "Start with the public SDRF table at the download URL. Append /files?pageSize=100&page=0 to the project API, increment page until the last short list and match run records before counting acquisitions.",
-    "caveats": "The measurement concerns an isolated DNA-binding domain. Do not extend it to other domains, cell expression or tumor restriction. The 100 runs are technical records. The project reports a dataset DOI without a publication citation.",
+    "agent_access": "Start with the public SDRF table at the download URL. Append /files?pageSize=100&page=0 to the project API, increment page until the last short list and match run records before counting acquisitions. Read TEAD-DBD_ctrl_DSAmix.csv as semicolon-delimited text. Preserve position because From and To are repeated. Its 25-field header precedes 1,406 rows of 26 fields each. Do not infer an FDR threshold from column 26.",
+    "caveats": "The measurement concerns an isolated DNA-binding domain. Do not extend it to other domains, cell expression or tumor restriction. The 100 runs are technical records. The project API has an empty DOI field and lists no publication. The field labeled local False discovery rate contains text in every data row. The trailing numeric field has no header. Its meaning is unresolved.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
