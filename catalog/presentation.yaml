@@ -1806,6 +1806,10 @@
   formats:
   - raw-ms
   - tsv
+  - mgf
+  - pepxml
+  - mzid.gz
+  - fasta
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD028990
   download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/
   license: CC0 1.0
@@ -1819,6 +1823,7 @@
     - PMID:42270771
     - PMCID:PMC13601597
     maintainer: University of Southampton / Bailey & Elliott labs (PRIDE)
+    verified_on: '2026-12-30'
   last_updated: 2026-07
   relevance:
     programs:
@@ -1829,9 +1834,12 @@
 
       '
   agent_access: Open PRIDE HTTPS archive. Use the community SDRF class, fraction and technical replicate fields.
-    Join the tissue labels to Supplementary Data S1 for HLA typing and Data S4 for predicted allele loss.
-    Search result filenames use both M1 and MHC1 labels for class I. The only TSV in this deposit is the SDRF.
-    Inspect pepXML or compressed mzIdentML for peptide assignments.
+    Join the tissue labels to Supplementary Data S1 for HLA typing and Data S4 for predicted allele loss. Search
+    result filenames use both M1 and MHC1 labels for class I. The only TSV in this deposit is the SDRF. Inspect
+    pepXML or compressed mzIdentML for peptide assignments. The 511-file inventory contains 193 MGF exports,
+    193 RAW files, 26 FASTA files, 49 pepXML files, 49 mzid.gz files and the SDRF. The class I subset has 96
+    MGF exports across 24 tumors. Keep source file, block ordinal, retention time and precursor together. Scan
+    start numbers can repeat within a file.
   caveats: These are NSCLC tumors with four instrument files per specimen and class. There is no paired adjacent
     tissue RAW label. The publication reports UniProt plus individual mutanome and contaminant searches. Missing
     noncanonical peptides in those exports are inconclusive. Supplementary Data S3 lists missense variants.
@@ -1908,6 +1916,8 @@
   formats:
   - raw-ms
   - tsv
+  - csv
+  - xlsx
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD073612
   download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/
   license: CC0 1.0
@@ -1920,6 +1930,7 @@
     key_refs:
     - 10.1158/2326-6066.cir-25-0605
     - PMID:41854516
+    verified_on: '2026-12-30'
   last_updated: 2026-02
   relevance:
     programs:
@@ -1932,11 +1943,13 @@
       '
   agent_access: Open PRIDE HTTPS archive. Read AcquisitionList.xlsx and the community SDRF together. The author
     CSV puts RAW names in source name and search outputs in comment[data file]. PRIDE lists no RAW file checksums
-    in this snapshot.
+    in this snapshot. For H1975 the no-IFNg pair is AJ1389 with a FOXM1 label and AJ1387 without. With IFNg
+    the corresponding IDs are AJ1390 and AJ1388. All four have the introduced A*02:01 label. Keep AJ1385, AJ1386
+    and the earlier AJ815 screen distinct. These are model conditions and do not identify independent patients.
   caveats: These are NSCLC cell lines. AJ1390 labels H1975 plus HLA-A*02:01, FOXM1 and IFN-gamma. AJ1388 shares
     the HLA and IFN-gamma labels without added FOXM1. Basal H1975 lacks experiment-specific HLA typing. Pan-HLA
-    capture cannot establish restriction. For AJ827 the author list says H115 and the community SDRF says
-    HCC15. Resolve the discrepancy before line-specific inference. The archive provides a thoracic model comparison.
+    capture cannot establish restriction. For AJ827 the author list says H115 and the community SDRF says HCC15.
+    Resolve the discrepancy before line-specific inference. The archive provides a thoracic model comparison.
     It supplies no primary SCLC samples.
 - id: kraemer-2023-nsclc-hla
   name: Human lung tumors and adjacent tissue, HLA class I and II immunopeptidomes (PXD034772)

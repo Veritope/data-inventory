@@ -1837,8 +1837,8 @@
   species:
   - human
   description: The retinal proteogenomic study deposits native Bruker timsTOF data, a hybrid search library
-    and reported identifications. Three sample labels have trypsin, chymotrypsin and sequential AspN/LysC
-    data. This is bulk protein mass spectrometry.
+    and reported identifications. Three sample labels have trypsin, chymotrypsin and sequential AspN/LysC data.
+    This is bulk protein mass spectrometry.
   scale: 9 raw acquisitions across 3 samples and 3 digestion conditions, 103,744 non-reverse library records
   modalities:
   - proteomics
@@ -1850,6 +1850,9 @@
   - mzidentml
   - fasta
   - json
+  - tsv
+  - pepxml
+  - params
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD045187
   api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD045187
   license: CC0 1.0
@@ -1861,17 +1864,20 @@
     key_refs:
     - 10.3389/fgene.2024.1451024
     - PMID:39371417
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - presentation
-    why: EP-001 G28 normal-tissue protein check with complementary cleavage patterns and a verifiable
-      search-space denominator.
+    why: EP-001 G28 normal-tissue protein check with complementary cleavage patterns and a verifiable search-space
+      denominator.
   agent_access: PRIDE project and files API checked 2026-12-27. Append /files to the API path and paginate.
     Verify checksums, distinguish the three digests and inspect the actual FASTA before interpreting filtered
-    results.
-  caveats: Same retinal study as Zenodo 10371395. Repeated digests are technical conditions. Bulk peptide
-    evidence does not establish HLA presentation. Database omission prevents a negative inference. CC0
-    is the PRIDE project field. Other resources have their own terms.
+    results. The public file list contains the three digest-specific PSM tables aspnlysc_psm.tsv, chymotrypsin_psm.tsv
+    and trypsin_psm.tsv, one SDRF, nine pepXML files and three parameter files. This is a digested proteome.
+    A peptide missing from its FASTA cannot be excluded by checking reported PSMs.
+  caveats: Same retinal study as Zenodo 10371395. Repeated digests are technical conditions. Bulk peptide evidence
+    does not establish HLA presentation. Database omission prevents a negative inference. CC0 is the PRIDE project
+    field. Other resources have their own terms.
 - id: encode-aorta-long-read-gse175246
   name: Adult aorta long-read RNA and transcript assignments, ENCSR425HFS (GSE175246)
   category: healthy-baseline
@@ -10214,3 +10220,49 @@
   caveats: The thymus tissue in this study is mouse. It supplies no human thymus measurements. Whole blood and
     PBMCs differ in composition. Four reused sample identifiers also occur in GSE122515. Do not count these reanalyses
     as additional normal donors. Verify terms for the human source data before reuse.
+
+- id: hpa-27-tissue-rnaseq-e-mtab-1733
+  name: Human Protein Atlas bulk RNA across 27 normal tissues (E-MTAB-1733)
+  category: healthy-baseline
+  species:
+  - human
+  description: Adult frozen tissues profiled by paired RNA sequencing. The original expression matrix links all
+    95 sample labels to the SDRF individual field. Bone marrow has four samples and eight runs, lung five samples
+    and eight runs, and colon five samples and six runs.
+  scale: 95 samples, 171 experiments, 171 paired runs and 342 FASTQ files. The published FPKM table has 20,050
+    distinct Ensembl gene rows and 95 sample columns.
+  size_bytes: 350047524542
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - fastq.gz
+  - json
+  - txt
+  landing_url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-1733
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP003613&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  download_url: https://www.ebi.ac.uk/biostudies/files/E-MTAB-1733/E-MTAB-1733.sdrf.txt
+  accessions:
+  - E-MTAB-1733
+  - ERP003613
+  - PRJEB4337
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ArrayExpress in BioStudies and ENA
+    verified_on: '2026-12-30'
+    key_refs:
+    - 10.1074/mcp.M113.035600
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 normal-tissue comparison for EP-001 and EP-003. Retain the specific tissue source when tracing historical
+      RNA evidence.
+  agent_access: Match the two rows per run in the ArrayExpress SDRF to ENA by Comment[ENA_RUN] and Comment[ENA_EXPERIMENT].
+    Check both standardized FASTQ paths, byte lengths and MD5 values. The suffix following the period in each
+    processed FPKM column matches Characteristics[individual]. The processed table is at https://www.ebi.ac.uk/biostudies/files/E-MTAB-1733/FPKM_allsamples.txt.
+  caveats: Collapse repeated libraries before counting samples. This historical series overlaps the HPA resource.
+    It has no thymus samples. Bulk gene expression cannot resolve a specific junction, marrow lineage or peptide.
+    FASTQ byte totals refer to the ENA file report. Public access does not resolve commercial reuse rights.

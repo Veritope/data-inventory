@@ -108799,3 +108799,84 @@
   caveats: Distinct GSMs can share participants, processing or studies. GSE122515 includes six zero-hour libraries
     from four GSE58335 donors. Four of the six reappear in the GSE138691 reanalysis links. Do not reuse source
     arms as independent validation. Check the source studies for terms and subgroup labels.
+
+- id: sclc-h69-cor-l303-e-mtab-7410
+  name: RNA sequencing of two human small cell lung cancer lines (E-MTAB-7410)
+  category: cancer-genomics
+  species:
+  - human
+  description: One directional RNA library from COR-L303 and one from NCI-H69. The two MYCN-labeled small cell
+    lung cancer models are separately identified in the sample sheet.
+  scale: Two cell lines, two paired runs, four FASTQ files on the HiSeq 4000.
+  size_bytes: 9452568302
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - fastq.gz
+  - json
+  landing_url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-7410
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP112217&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  download_url: https://www.ebi.ac.uk/biostudies/files/E-MTAB-7410/E-MTAB-7410.sdrf.txt
+  accessions:
+  - E-MTAB-7410
+  - ERP112217
+  - PRJEB29867
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ArrayExpress in BioStudies and ENA
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: An EP-001 and G28 source for checking the cell-line attribution of RNA fragments in retrospective SCLC
+      screens.
+  agent_access: Match the two rows per run in the ArrayExpress SDRF to ENA by Comment[ENA_RUN] and Comment[ENA_EXPERIMENT].
+    Check both standardized FASTQ paths, byte lengths and MD5 values. Sample 1 is COR-L303 and Sample 2 is NCI-H69.
+    Use the cell line field and the run accessions. The BioSD_SAMPLE column corresponds to ENA sample_accession.
+  caveats: There is one run per line. Reuse of NCI-H69 across studies does not create an independent patient.
+    There is no matched normal arm, HLA result or accompanying peptide-level measurement in this record. FASTQ
+    byte totals refer to the ENA file report. Public access does not resolve commercial reuse rights.
+- id: colon-polyp-methylation-e-mtab-6952
+  name: Paired colon methylation in serrated polyps and adenomas (E-MTAB-6952)
+  category: cancer-genomics
+  species:
+  - human
+  description: Bisulfite sequencing in colon samples with paired normal and pre-lesion sampling labels. The released
+    set contains 16 pairs in the sessile serrated adenoma or polyp group and 15 in the conventional adenoma group.
+  scale: 31 individual labels, 62 specimens, 62 paired runs and 124 FASTQ files on the HiSeq 2500.
+  size_bytes: 526933911051
+  modalities:
+  - methylation
+  formats:
+  - tsv
+  - fastq.gz
+  - json
+  landing_url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-6952
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP109610&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  download_url: https://www.ebi.ac.uk/biostudies/files/E-MTAB-6952/E-MTAB-6952.sdrf.txt
+  accessions:
+  - E-MTAB-6952
+  - ERP109610
+  - PRJEB27521
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ArrayExpress in BioStudies and ENA
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 and G28 context for colorectal regulatory changes and interpretation of normal mucosal comparisons.
+  agent_access: Match the two rows per run in the ArrayExpress SDRF to ENA by Comment[ENA_RUN] and Comment[ENA_EXPERIMENT].
+    Check both standardized FASTQ paths, byte lengths and MD5 values. Use Characteristics[individual] as the
+    pairing key and Factor Value[sampling site] to distinguish the normal and pre-lesion samples. Verify the
+    disease stratum within each pair.
+  caveats: The narrative mentions 17 serrated and 15 conventional pairs, 64 tissues in total. The SDRF and ENA
+    contain 16 and 15 pairs. The reason for the discrepancy is unresolved. This is a methylation assay. It provides
+    no direct transcript, HLA or MSS status. FASTQ byte totals refer to the ENA file report. Public access does
+    not resolve commercial reuse rights.
