@@ -75,7 +75,10 @@ controlled = [d for d in data if d["access"] == "controlled-access"]
 
 ### Publish and verify the record
 
-Start with a clean checkout based on the current `origin/main`. Replace the example ID and category below. Put quotes around YAML text that contains a colon followed by a space, including continuation lines. For example, use `description: 'Biopsies: 100 limited-stage and 261 extensive-stage samples.'` A single malformed field can prevent every worker from rebuilding the index.
+Start with a clean checkout based on the current `origin/main`. Replace the example ID and category below. Two common YAML errors can block the entire build.
+
+- Quote text containing a colon followed by a space, including continuation lines. For example, use `description: 'Biopsies: 100 limited-stage and 261 extensive-stage samples.'`
+- When appending machine-generated YAML, write repeated lists in full. An anchor such as `&id001` and its alias `*id001` may already appear in the category file. Two snippets can each parse successfully and fail when combined. Expand aliases in the new entries and leave existing entries intact.
 
 **Build before pushing.** Commit the YAML and its generated files together. If a check fails, correct the source and repeat the build before publishing. The example checks a single new record. For a batch, stage each changed category and compare the full set of expected new IDs.
 
