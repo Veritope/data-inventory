@@ -93829,7 +93829,9 @@
   - human
   description: All 16 raw archive names match the community map. Eight acquisitions carry colon cancer labels
     and eight carry normal colon labels. PRIDE also lists 16 search and 16 peak files.
-  scale: 16 raw acquisitions among 49 listed archive files. 16 raw names match the map exactly.
+  scale: 16 raw acquisitions among 49 listed archive files. 16 raw names match the map exactly. The map has
+    eight biological replicate groups, each with one normal and one colon cancer file. All eight groupings agree
+    with the E-PROT-103 design.
   size_bytes: 15794888602
   modalities:
   - mass-spectrometry
@@ -93872,7 +93874,9 @@
   - human
   description: The community map matches all 192 raw files. It labels 96 acquisitions colorectal adenoma, 48
     carcinoma and 48 normal colon. A separate compressed search result is present.
-  scale: 192 raw acquisitions among 194 listed archive files. 192 raw names match the map exactly.
+  scale: 192 raw acquisitions among 194 listed archive files. 192 raw names match the map exactly. Six distinct
+    fraction identifiers recur for each of 32 source names. All 32 align with E-PROT-104 by specimen prefix
+    and numeric suffix.
   size_bytes: 552453546023
   modalities:
   - mass-spectrometry
@@ -93905,9 +93909,10 @@
   agent_access: The direct link is a community SDRF sample map. Append /files?pageSize=100&page=0 to the project
     API and increment page until the last page. Compare comment[data file] with RAW fileName exactly. Size
     covers the full archive listing. Preserve project and publication attribution.
-  caveats: Keep benign precursor lesions separate from invasive disease. The three annotation groups count
-    acquisitions and may contain repeated measurements. The project lists EBI terms of use. Verify commercial
-    and redistribution rights separately.
+  caveats: Keep benign precursor lesions separate from invasive disease. The community individual field equals
+    source name on all 192 rows. It separates tissue specimens and cannot independently link the tumor and adjacent
+    samples. See crc-wisniewski-acs-proteome-supplements for the separate publication files. The project lists
+    EBI terms of use. Verify commercial and redistribution rights separately.
 - id: pxd005693-colon-soluble-proteins
   name: Soluble protein measurements in colon tissue (PRIDE PXD005693)
   category: cancer-genomics
@@ -94080,8 +94085,11 @@
     why: G20 and EP-003-HUMAN-MSS-CRC. Check the tissue source, assay coverage and repeated measurements in
       public colorectal proteomics. The published meta-analysis cites this project.
   agent_access: The direct link is a community SDRF sample map. Append /files?pageSize=100&page=0 to the project
-    API and increment page until the last page. Compare comment[data file] with RAW fileName exactly. Size
-    covers the full archive listing. Preserve project and publication attribution.
+    API and increment page until the last page. Compare comment[data file] with RAW fileName exactly. Size covers
+    the full archive listing. Preserve project and publication attribution. In summary.txt the 310 rows with
+    a nonempty Experiment field match all raw file stems. Each of 62 experiments has fractions 1 through 5.
+    The proteinGroups.txt header repeats those 62 codes in seven field groups. See e-prot-105-crc-adenoma-archive
+    for a compound label in the reanalysis.
   caveats: The community disease label is colon cancer for every row. Resolve specific histology and sample
     structure with the primary source before classifying lesions. Do not count all acquisitions as invasive
     tumors. CC0 applies to the deposited data. Article and third-party terms may differ.
@@ -95438,10 +95446,13 @@
     - comparative
     - design
     why: G20. Compare study-defined tissue contrasts using explicit matching and a consistent processing scale.
-  agent_access: The download is the sample design. In the same directory read E-PROT-103.idf.txt for study
-    links, E-PROT-103-analysis-methods.tsv for normalization and E-PROT-103-MappedToGeneID.txt for the gene
-    matrix. The matrix header matches 16 of 16 assay names exactly. Abundances use normalized iBAQ in parts
-    per billion.
+  agent_access: The download is the sample design. In the same directory read E-PROT-103.idf.txt for study links,
+    E-PROT-103-analysis-methods.tsv for normalization and E-PROT-103-MappedToGeneID.txt for the gene matrix.
+    The matrix header matches 16 of 16 assay names exactly. Abundances use normalized iBAQ in parts per billion.
+    For PXD001676, remove the trailing _raw.zip from comment[data file], replace hyphens with periods and prepend
+    ppb.iBAQ. This matches all 16 assay names. The eight pairings by Atlas individual agree with the community
+    biological replicate groups. The source individual field is unavailable. Use sampling site to distinguish
+    tumor and adjacent tissue.
   caveats: The Atlas measurements reuse the archived specimens in pxd001676-crc-tissue. Paired bulk abundance
     cannot establish cellular localization or clinical outcome. Microsatellite status should be verified separately.
     Cite the original study and Expression Atlas. Separate terms can apply to source archives.
@@ -95482,10 +95493,12 @@
     - comparative
     - design
     why: G20. Check which tumor and adjacent measurements are eligible for unambiguous paired analysis.
-  agent_access: The download is the sample design. In the same directory read E-PROT-104.idf.txt for study
-    links, E-PROT-104-analysis-methods.tsv for normalization and E-PROT-104-MappedToGeneID.txt for the gene
-    matrix. The matrix header matches 32 of 32 assay names exactly. Abundances use normalized iBAQ in parts
-    per billion.
+  agent_access: The download is the sample design. In the same directory read E-PROT-104.idf.txt for study links,
+    E-PROT-104-analysis-methods.tsv for normalization and E-PROT-104-MappedToGeneID.txt for the gene matrix.
+    The matrix header matches 32 of 32 assay names exactly. Abundances use normalized iBAQ in parts per billion.
+    The PXD002137 map has six fractions per source name. Its individual field repeats that name. Matching the
+    eight tumors to adjacent tissue by numeric suffix agrees with the Atlas individual field in seven cases,
+    including one ambiguous group. A suffix match alone cannot establish pairing.
   caveats: Six labels have one tumor and one adjacent sample. One has a tumor and two adjacent rows, and one
     tumor lacks an adjacent row under this field. Robles et al. Table 1 lists 25 people. Resolve against the
     source before pairing or counting donors. This is a reanalysis. Cite the original study and Expression
@@ -95530,10 +95543,11 @@
     links, E-PROT-105-analysis-methods.tsv for normalization and E-PROT-105-MappedToGeneID.txt for the gene
     matrix. The matrix header matches 61 of 62 assay names exactly. Abundances use normalized iBAQ in parts
     per billion.
-  caveats: Only 61 assay names match the 62 assay columns exactly. The unmatched matrix name extends the unmatched
-    design name by six characters. Leave it unresolved until the source establishes identity. The Atlas has
-    62 individual labels while Robles et al. Table 1 reports 52 people. Reprocessing adds no new participants.
-    Cite the original study and Expression Atlas. Separate terms can apply to source archives.
+  caveats: Only 61 assay names match the 62 assay columns exactly. The unmatched matrix name appends an underscore
+    and another valid PXD014511 experiment code. That second code already has an exact column. The 62 leading
+    codes match the source summary, but leave the compound name unresolved until the source establishes identity.
+    The Atlas has 62 individual labels while Robles et al. Table 1 reports 52 people. Reprocessing adds no new
+    participants. Cite the original study and Expression Atlas. Separate terms can apply to source archives.
 
 - id: e-prot-107-crc-serum-reanalysis
   name: Expression Atlas colorectal cancer serum groups by disease stage (E-PROT-107)
@@ -95764,8 +95778,11 @@
     why: G20. Check whether gene-level coverage under a second processing method can be reconciled with the
       original retrospective TCGA material.
   agent_access: The download is the sample design. In the same directory read E-PROT-23.idf.txt for study links,
-    E-PROT-23-analysis-methods.tsv for normalization and E-PROT-23-MappedToGeneID.txt for the gene matrix.
-    The matrix header matches 90 of 90 assay names exactly. Abundances use normalized iBAQ in parts per billion.
+    E-PROT-23-analysis-methods.tsv for normalization and E-PROT-23-MappedToGeneID.txt for the gene matrix. The
+    matrix header matches 90 of 90 assay names exactly. Abundances use normalized iBAQ in parts per billion.
+    In the Zhang subset of pmc8065022-cancer-proteomics-sample-annotations, 89 of 90 names match exactly. The
+    remaining name differs in colon versus rectal wording and a suffix. Removing the suffix would collide with
+    an existing exact match. Neither column involved in that collision carries the repeated individual label.
   caveats: One individual string occurs twice with different disease staging labels. Resolve this against source
     keys before joining clinical records or counting donors. The original paper reports 90 tumors. Treat E-PROT-23
     as reuse of historical TCGA material alongside pdc000111-colorectal-cdap-r2-protein-assembly. Do not substitute
@@ -95906,10 +95923,11 @@
     - design
     why: G20 can identify which assays are shared between processing stages and distinguish a measured value
       from a model-based imputation.
-  agent_access: The direct URL points to the tab-separated sample map. Preserve the filename spelling. Read
+  agent_access: 'The direct URL points to the tab-separated sample map. Preserve the filename spelling. Read
     the paths and sizes under data in the pinned tree, distinguishing the four cellLines files from the three
     tumours files. Checked the seven headers against the sample map and all 587 assay names against the published
-    workbook.
+    workbook. The TSV leaves Tumour individual blank for 341 cell line rows where the workbook uses #N/A. All
+    other fields agree as text. Preserve those missing values.'
   caveats: All seven tables reuse samples described in pmc8065022-cancer-proteomics-sample-annotations. Count
     each assay once across versions. The repository tree has no explicit license file. The article license
     alone cannot establish rights for code and derivative files. Verify permission for commercial use or redistribution.
