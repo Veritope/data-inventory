@@ -32,6 +32,7 @@ data-inventory/
   AGENTS.md         how an agent/pipeline consumes and updates this repo
   scripts/
     build_index.py  validates the catalog and regenerates the files below
+    check_catalog_publish.py  checks planned IDs before commit and verifies the remote copy after push
   index.json        flat, normalized index of every dataset (load this)
   index.csv         spreadsheet view
   stats.json        counts by category / program / access / species
@@ -59,8 +60,9 @@ without re-reading every source.
 ```bash
 python3 scripts/build_index.py
 ```
-Validation fails loudly (non-zero exit) on a missing required field, an unknown
-category, or a duplicate id, so the generated indexes never drift from the schema.
+The build checks required fields, category names and duplicate IDs. Before publishing,
+[check the staged changes](AGENTS.md#publish-and-verify-the-record) for unintended edits
+to existing records. The same command can verify one or several IDs after a push.
 
 ## Scope and honesty
 - **Public data only.** Controlled-access resources are listed and marked; we do not

@@ -75,64 +75,41 @@ controlled = [d for d in data if d["access"] == "controlled-access"]
 
 ### Publish and verify the record
 
-Start with a clean checkout based on the current `origin/main`. Replace the example ID and category below. Two common YAML errors can block the entire build.
+Start with a clean checkout based on the current `origin/main`. Replace the example ID and category file below. Two common YAML errors can block the entire build.
 
 - Quote text containing a colon followed by a space, including continuation lines. For example, use `description: 'Biopsies: 100 limited-stage and 261 extensive-stage samples.'`
 - When appending machine-generated YAML, write repeated lists in full. An anchor such as `&id001` and its alias `*id001` may already appear in the category file. Two snippets can each parse successfully and fail when combined. Expand aliases in the new entries and leave existing entries intact.
 
-**Build before pushing.** Commit the YAML and its generated files together. If a check fails, correct the source and repeat the build before publishing. The example checks a single new record. For a batch, stage each changed category and compare the full set of expected new IDs.
+**Build and check the proposed change.** Keep each verified record and its generated files together. The build checks the schema. A successful build can still include older copies of other workers’ records. The [publication check](scripts/check_catalog_publish.py) compares all staged IDs and fields with the fetched main branch and rebuilds the six outputs in a temporary directory. It reports unexpected edits by ID.
+
+For one new record, use the following Bash commands after editing the category file. Keep the same shell for the verification step.
 
 ```bash
-dataset_id=my-cohort-slug
-category=cancer-genomics
+catalog_files=(catalog/cancer-genomics.yaml)
+catalog_changes=(--add my-cohort-slug)
+
+git fetch origin main &&
 python3 scripts/build_index.py &&
-git add -- "catalog/$category.yaml" index.json index.csv stats.json by-category.md by-program.md README.md &&
+git add -- "${catalog_files[@]}" index.json index.csv stats.json by-category.md by-program.md README.md &&
 git -c core.whitespace=cr-at-eol diff --cached --check &&
-git diff --quiet -- catalog/ index.json index.csv stats.json by-category.md by-program.md README.md &&
+python3 scripts/check_catalog_publish.py "${catalog_changes[@]}" &&
 git diff --cached --stat &&
-git diff --cached -- "catalog/$category.yaml" &&
-python3 - "$dataset_id" "$category" <<'PY'
-import json, subprocess, sys, yaml
-def staged(path):
-    return subprocess.check_output(["git", "show", ":" + path])
-def by_id(raw):
-    rows = json.loads(raw)
-    result = {row["id"]: row for row in rows}
-    if len(result) != len(rows):
-        raise SystemExit("Duplicate ID in the index")
-    return result
-key, category = sys.argv[1:]
-before = by_id(subprocess.check_output(["git", "show", "HEAD:index.json"]))
-after = by_id(staged("index.json"))
-if after.keys() - before.keys() != {key} or any(after.get(k) != v for k, v in before.items()):
-    raise SystemExit("Unexpected additions, removals or changes in the staged index")
-matches = [r for r in yaml.safe_load(staged(f"catalog/{category}.yaml")) if r["id"] == key]
-if len(matches) != 1 or any(after[key].get(k) != v for k, v in matches[0].items()):
-    raise SystemExit("Staged YAML and index disagree")
-print("Ready for review", key, "with", len(before), "earlier entries unchanged")
-PY
+git diff --cached -- "${catalog_files[@]}"
 ```
 
-After reviewing the diff, publish and compare the record with a fresh copy from GitHub.
+For a batch, list each changed file in `catalog_files` and every new ID after `--add`. For example, use `catalog_changes=(--add first-id second-id)`. A verified correction to an existing record uses `--amend existing-id` and can be combined with additions. Only name corrections you intended and verified. If you see unexpected changes, inspect the listed IDs and recover the latest source records before retrying. Never add an unexpected ID to the list just to pass the check.
+
+After the checks pass, review the diff and replace the sample commit message. If you change the files, rebuild and check again. Push only the verified metadata and generated files.
 
 ```bash
-git commit -m "Add verified dataset $dataset_id" &&
+git commit -m "Add verified dataset my-cohort-slug" &&
 git push origin HEAD:main &&
 git fetch origin main &&
-git merge-base --is-ancestor HEAD origin/main &&
-python3 - "$dataset_id" <<'PY'
-import json, subprocess, sys
-def record(ref):
-    rows = json.loads(subprocess.check_output(["git", "show", ref + ":index.json"]))
-    matches = [row for row in rows if row["id"] == sys.argv[1]]
-    if len(matches) != 1:
-        raise SystemExit(f"Expected one {sys.argv[1]} record on {ref}")
-    return matches[0]
-if record("HEAD") != record("origin/main"):
-    raise SystemExit("Remote record differs from the submitted record")
-print("Verified", sys.argv[1], subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip())
-PY
+python3 scripts/check_catalog_publish.py --published "${catalog_changes[@]}"
 ```
+
+The last command checks that the commit is on the fetched branch and that every declared record still matches all its submitted fields. Another update may have changed a record even if the original commit remains in the history. Keep the publication pending until you can verify the current remote copy.
+
 
 If another worker pushed first, refresh from `origin/main`, check again for duplicates and reapply only missing YAML entries in a clean checkout. Regenerate the indexes and retry. Never force-push or overwrite another worker’s generated files.
 
