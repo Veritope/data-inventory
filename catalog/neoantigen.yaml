@@ -1641,3 +1641,39 @@
   caveats: PeptideAtlas builds carry ISB/CC BY-NC terms on several hosted artifacts (marked unknown
     conservatively; verify commercial reuse terms with ISB before commercial training/redistribution).
     Companion coordinate/FASTA catalog is gencode-riboseq-orfs-phase1-2. Human only.
+- id: nci-gastrointestinal-neoantigen-study-prjna554806
+  name: NCI gastrointestinal cancer neoantigen study registration (SRP215017)
+  category: neoantigen
+  species:
+  - human
+  description: Public study metadata for a National Cancer Institute project on somatic neoantigens in patients
+    with gastrointestinal cancers. Historical human Snaptron SRAv3h metadata include seven RNA-seq run labels
+    for this accession.
+  scale: One public study registration. No run rows returned by either accession on 2026-12-30.
+  modalities:
+  - metadata
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/SRP215017
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP215017&result=study&fields=all&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - SRP215017
+  - PRJNA554806
+  provenance:
+    maintainer: European Nucleotide Archive via INSDC
+    key_refs:
+    - https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP215017&result=study&fields=study_accession,secondary_study_accession,study_title,study_alias,first_public&format=tsv&limit=0
+    - https://snaptron.cs.jhu.edu/data/srav3h/samples.tsv
+    - https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP215017&result=read_run&fields=study_accession,secondary_study_accession,tax_id,scientific_name,library_strategy,library_source,library_layout,read_count,base_count&format=tsv&limit=0
+    - https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA554806&result=read_run&fields=study_accession,secondary_study_accession,tax_id,scientific_name,library_strategy,library_source,library_layout,read_count,base_count&format=tsv&limit=0
+  relevance:
+    programs:
+    - presentation
+    why: Check study identity and sample context before using transcript evidence to assess antigen sources or
+      exclude normal expression.
+  agent_access: Use the study endpoint for project metadata. Both public run reports contained headers only. Check
+    the source for any access requirements before seeking sequence files.
+  caveats: Only the registration is catalogued as open. Current sequencing availability, donor count, tumor subtype,
+    specimen linkage and reuse rights are unresolved. Blood-labelled data were excluded as a healthy tissue comparator.
