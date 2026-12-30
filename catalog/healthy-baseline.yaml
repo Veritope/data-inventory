@@ -10111,3 +10111,62 @@
     imply twelve donors. Keep treatment, size fraction and cell origin explicit. Model RNA cannot establish healthy
     adult presentation. Verify reuse rights before redistribution.
   api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA294733&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+
+- id: gse115218-primary-hematopoietic-lineage
+  name: Primary hematopoietic colony and cell lineage profiles from GSE115218
+  category: healthy-baseline
+  species:
+  - human
+  description: One arm of GSE115218 (PRJNA474183). The primary hematopoietic arm covers colonies and expanded
+    cells across bulk ATAC, single-cell ATAC and single-cell RNA profiles. It shares a publication and parent
+    series with distinct TF1 and colorectal material.
+  scale: Five child series contain 1,496 RNA and 234 ATAC runs. The sample titles include ten pos and ten neg
+    tokens. ENA lists 1,730 paired runs, 3,460 FASTQs and 166,476,568,905 compressed bytes.
+  size_bytes: 166476568905
+  modalities:
+  - single-cell-rna-seq
+  - atac-seq
+  formats:
+  - fastq
+  - tsv
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115218&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA474189&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE115nnn/GSE115213/matrix/GSE115213-GPL15520_series_matrix.txt.gz
+  accessions:
+  - GSE115213
+  - PRJNA474189
+  - SRP149539
+  - GSE115214
+  - PRJNA474198
+  - SRP149541
+  - GSE115215
+  - PRJNA474197
+  - SRP149540
+  - GSE115216
+  - PRJNA474196
+  - SRP149542
+  - GSE115217
+  - PRJNA474195
+  - SRP149545
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:30827679
+    - 10.1016/j.cell.2019.01.022
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Check lineage and processing context for expression in hematopoietic cells. Keep expanded descendants
+      separate from independent donor observations.
+  agent_access: Use GSE115213 through GSE115217 only. GSE115213 requires both platform matrices, GPL15520 and
+    GPL18573. Its unsuffixed matrix URL returned 404. GEO sample and platform tables agree with both ENA reports
+    on experiment and BioSample identifiers. ENA lists two FASTQ paths with sizes and MD5 values per run. No
+    FASTQ reads were inspected. Each accession triplet identifies one child series, BioProject and sequence study.
+    The API below covers the first child. Query other children separately.
+  caveats: The experiments include expansion and repeated measurements of related material. Donor counts and
+    matching to marrow require separate evidence. The other study arms have separate inventory entries. Verify
+    study terms before reuse or redistribution.

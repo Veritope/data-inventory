@@ -108701,3 +108701,54 @@
     and sample accessions. Each run has one FASTQ path, byte count and archive MD5. Only metadata were checked.
   caveats: Sample identifiers alone do not prove donor independence or an aliquot match to HLA measurements.
     Benign fallopian tissue differs anatomically from a healthy ovary. Verify applicable terms before reuse.
+
+- id: gse122582-gse122583-crc-lineage-rna-atac
+  name: Single-cell RNA and chromatin profiles in colorectal cancer (GSE122582 and GSE122583)
+  category: cancer-genomics
+  species:
+  - human
+  description: One arm of GSE115218 (PRJNA474183). GSE122582 contains RNA libraries from the single-cell experiment.
+    GSE122583 contains three separate ATAC-seq samples from the tumor and two adjacent sites. The GEO design
+    describes one person with colorectal adenocarcinoma.
+  scale: 272 RNA sample records include three titles marked neg and two marked pos. Three ATAC records cover
+    the tumor and adjacent tissue. ENA lists 275 paired runs, 550 FASTQs and 20,912,989,129 compressed bytes.
+  size_bytes: 20912989129
+  modalities:
+  - single-cell-rna-seq
+  - atac-seq
+  formats:
+  - fastq
+  - tsv
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115218&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA505670&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE122nnn/GSE122582/matrix/GSE122582_series_matrix.txt.gz
+  accessions:
+  - GSE122582
+  - PRJNA505670
+  - SRP168821
+  - GSE122583
+  - PRJNA505668
+  - SRP168762
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:30827679
+    - 10.1016/j.cell.2019.01.022
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Source context for transcription and chromatin accessibility in one tumor. Separate the two adjacent
+      chromatin assays from tumor RNA.
+  agent_access: The RNA matrix lists sample metadata. The public processed RNA-arm supplement has 238 rows with
+    cluster and mitochondrial annotations. Its scope and dimensions were checked without processing individual
+    variant calls. GEO sample and platform tables agree with both ENA reports on experiment and BioSample identifiers.
+    ENA lists two FASTQ paths with sizes and MD5 values per run. No FASTQ reads were inspected. Each accession
+    triplet identifies one child series, BioProject and sequence study. The API below covers the first child.
+    Query other children separately.
+  caveats: Do not treat 272 libraries as 272 patients or silently drop control labels. The supplement does not
+    supply a nuclear expression matrix. Adjacent tissue on one platform supplies no normal RNA or HLA measurement.
+    No MSS status was established here. Verify study terms before reuse or redistribution.

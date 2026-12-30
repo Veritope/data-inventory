@@ -46616,3 +46616,114 @@
   caveats: GSE41588 groups both platforms. All nine sample titles match those in GSE41586 under different accessions.
     Do not count the two platforms as independent biological replication. Probe intensity cannot resolve a peptide
     or establish its presentation. Verify reuse rights before redistribution.
+
+- id: gse116936-colon-organoid-inflammatory-rna
+  name: Human colon epithelial organoid RNA under inflammatory conditions (GSE116936)
+  category: functional-assay
+  species:
+  - human
+  description: Human colonic epithelial organoids profiled under control, TNF, PGE2 and combined conditions.
+    The sample records describe passage seven. The deposit provides individual gene count tables.
+  scale: Four conditions with three libraries each. All 12 tables contain 34,700 distinct labels including 92
+    ERCC controls and 28 ENSGR identifiers. ENA lists 12 paired runs, 24 FASTQs and 44,294,481,648 compressed
+    bytes.
+  size_bytes: 44294481648
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - tsv
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116936&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA480657&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116936/matrix/GSE116936_series_matrix.txt.gz
+  accessions:
+  - GSE116936
+  - PRJNA480657
+  - SRP153049
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:30190207
+    - 10.1016/j.ebiom.2018.08.040
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Assess host gene expression in an inflamed epithelial model alongside separate colon crypt and tumor
+      cohorts.
+  agent_access: GEO lists a sample matrix and a tar archive of 12 compressed tables. Each member maps to a GEO
+    sample. Series metadata describe RSEM abundance counts with GENCODE v19. Preserve the diagnostic rows and
+    historical gene names. GEO sample and platform tables agree with both ENA reports on experiment and BioSample
+    identifiers. ENA lists two FASTQ paths with sizes and MD5 values per run. No FASTQ reads were inspected.
+  caveats: Three source labels per condition do not establish independent donors. The organoids represent a model.
+    Transcript abundance cannot identify an alternative translated frame or an HLA ligand. Verify study terms
+    before reuse or redistribution.
+- id: gse115218-tf1-clones-lineage
+  name: TF1 cell model lineage and transcriptome controls from GSE115218
+  category: functional-assay
+  species:
+  - human
+  description: One arm of GSE115218 (PRJNA474183). Seven series cover the TF1 clone and barcoding arms. Five
+    had clone-level bulk or single-cell RNA, chromatin and mitochondrial measurements. Two additional series
+    cover related bulk ATAC and single-cell RNA from a barcoding experiment.
+  scale: The child series contain 468 RNA runs, 166 ATAC runs and 94 runs labeled OTHER in the single-cell mitochondrial
+    arm. Eight sample titles carry pos or neg tokens. ENA lists 728 paired runs, 1,456 FASTQs and 140,228,292,821
+    compressed bytes.
+  size_bytes: 140228292821
+  modalities:
+  - bulk-rna-seq
+  - single-cell-rna-seq
+  - atac-seq
+  formats:
+  - fastq
+  - tsv
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115218&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA474186&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE115nnn/GSE115208/matrix/GSE115208_series_matrix.txt.gz
+  accessions:
+  - GSE115208
+  - PRJNA474186
+  - SRP149534
+  - GSE115209
+  - PRJNA474188
+  - SRP149538
+  - GSE115210
+  - PRJNA474187
+  - SRP149535
+  - GSE115211
+  - PRJNA474191
+  - SRP149536
+  - GSE115212
+  - PRJNA474190
+  - SRP149537
+  - GSE118202
+  - PRJNA484872
+  - SRP156531
+  - GSE118203
+  - PRJNA484873
+  - SRP156532
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:30827679
+    - 10.1016/j.cell.2019.01.022
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Evaluate modality coverage and technical structure in a hematopoietic cell model. This is a comparator
+      for transcriptome analysis.
+  agent_access: Use GSE115208 through GSE115212 and GSE118202 through GSE118203 only. GEO labels GSE115212 as
+    the mitochondrial arm. Its ENA strategy is OTHER. GEO sample and platform tables agree with both ENA reports
+    on experiment and BioSample identifiers. ENA lists two FASTQ paths with sizes and MD5 values per run. No
+    FASTQ reads were inspected. Each accession triplet identifies one child series, BioProject and sequence study.
+    The API below covers the first child. Query other children separately.
+  caveats: The model does not provide independent tumor subjects. Do not add the sibling primary hematopoietic
+    or colorectal samples to this count. These data cannot establish peptide presentation. Verify study terms
+    before reuse or redistribution.
