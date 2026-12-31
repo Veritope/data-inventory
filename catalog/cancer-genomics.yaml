@@ -114700,3 +114700,155 @@
     why: 'Multi-histology LUAD/LUSC/SCLC/LCNEC + OS cohort enabling direct cross-histology lineage-inversion and immune-permissive survival validation for EP-001-HUMAN-SCLC and G29.'
   agent_access: 'Open NCBI GEO HTTPS FTP series matrix (.txt.gz), GPL7015 annotation, and supplementary patient clinical metadata table.'
   caveats: 'GEO archive without explicit SPDX license tag (set to unknown); small normal lung control arm (n=5) and modest high-grade neuroendocrine subset (n=11).'
+
+- id: nlmt-ceralasertib-durvalumab-2026-ccr-pmc13771608
+  name: NLMT Ceralasertib Plus Durvalumab KRAS-Mutant vs WT Phase II Trial Dataset (Clin Cancer Res 2026 / PMC13771608)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Open-access Clinical Cancer Research Nov 2026 report of National Lung Matrix Trial (NCT02664935) Cohorts J1 (KRAS-mut, n=19 evaluable) and NAJ (KRAS-WT, n=18 evaluable) evaluating oral ATR inhibitor ceralasertib (240 mg BID days 15-28) plus durvalumab (1,500 mg Q4W) in anti-PD-(L)1-resistant NSCLC (ORR 2/37=5.4%, Bayesian 24w DCB 37.7% vs 29.3%, mPFS 6.4 vs 3.9 mo, mOS 15.7 vs 14.2 mo; 115 Grade >=3 AEs dominated by thrombocytopenia; 34 SAEs in 20/43 patients) alongside Phase III LATIFY (NCT05450692) termination context and paired GSE322525 BJ-hTERT fibroblast RNA-seq.'
+  scale: '43 registered / 37 evaluable post-ICB NSCLC patients (19 J1, 18 NAJ) + supplementary genomics & RORgT IHC tables'
+  modalities:
+  - clinical
+  - bulk-rna-seq
+  - immunohistochemistry
+  formats:
+  - xml
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13771608/
+  download_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13771608
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13771608
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: University of Birmingham / CRUK / Clinical Cancer Research
+    key_refs:
+    - 10.1158/1078-0432.CCR-26-1365
+    - PMID:42714874
+    - PMC13771608
+    - NCT02664935
+    - GSE322525
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: 'Clinical-failure autopsy for G31/G27/G33 and EP-003-HUMAN-MSS-CRC: refutes KRAS-driven ATRi+ICB sensitization and anchors megakaryocyte-sparing CDH17 topo-I ADC + pulsed low-dose ATRi redesign.'
+  agent_access: 'Open CC-BY-4.0 full text via NCBI E-utilities PMC XML and paired GEO GSE322525 raw counts.'
+  caveats: 'Accrual stopped early at 43/60 planned patients due to funding end; EuropePMC/PMC direct xlsx download may require browser/session headers while full XML and GSE322525 FTP counts are programmatically open.'
+
+- id: geo-gse322525-bj-htert-kras-hras-rnaseq
+  name: BJ-hTERT Human Foreskin Fibroblast KRAS^G12V vs HRAS^G12V Time-Course RNA-Seq (GEO GSE322525)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Bulk RNA-seq raw gene-count matrix (GSE322525_Raw_counts.txt.gz, n=18 samples: biological triplicates at 0h, 24h, and 48h ER-TAM induction of HRAS^G12V and KRAS^G12V in BJ-hTERT human foreskin fibroblasts) accompanying PMC13771608 (PMID:42714874). Raw analysis shows CXCL10/11=0.0 CPM, non-significant KRAS^G12V IFN suppression at 48h (STAT1 p=0.16, ISG15 p=0.21; driven by non-clinical HRAS^G12V), and KRAS^G12V upregulation of TOP1 (+0.64 p=0.018), VEGFA (+1.08 p=0.013), CD274 (+1.62 p=0.040), and DUSP6 (+2.11 p=4.8e-3).'
+  scale: '18 bulk RNA-seq samples (6 conditions x 3 replicates)'
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - txt
+  - gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322525
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322525/suppl/GSE322525_Raw_counts.txt.gz
+  api: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322525/matrix/GSE322525_series_matrix.txt.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO / University of Birmingham (Middleton / Petermann)
+    key_refs:
+    - GSE322525
+    - PMID:42714874
+    - PMC13771608
+  relevance:
+    programs:
+    - design
+    why: 'Key G33/G31 dish-translation failure benchmark proving foreskin fibroblast ER-TAM KRAS overexpression lacks epithelial chemokine biology (CXCL10=0) and contains zero ceralasertib-treated RNA-seq arms.'
+  agent_access: 'Open NCBI GEO HTTPS FTP raw counts matrix and series matrix.'
+  caveats: 'Non-epithelial foreskin fibroblast model (not lung or colorectal carcinoma); contains zero ceralasertib-treated samples; GEO archive without explicit SPDX license tag (set to unknown).'
+
+- id: nct02664935-nlmt-phase2-nsclc
+  name: National Lung Matrix Trial (NLMT) Multi-Drug Stratified Phase II Trial in NSCLC (NCT02664935)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Completed multi-arm Phase II umbrella trial (N=423 actual enrollment) sponsored by University of Birmingham testing genotype-matched targeted and IO combinations including ceralasertib plus durvalumab (Cohorts J1 KRAS-mutant and NAJ KRAS-WT, PMC13771608) in advanced NSCLC.'
+  scale: '423 patients (actual enrollment)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT02664935
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT02664935?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02664935?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: University of Birmingham / ClinicalTrials.gov
+    key_refs:
+    - NCT02664935
+    - PMID:42714874
+  relevance:
+    programs:
+    - design
+    why: 'Primary clinical evidence anchor for post-ICB ATRi+durvalumab efficacy and thrombocytopenia DLT benchmarking (G31/G27).'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown).'
+
+- id: nct05450692-latify-ceralasertib-durvalumab-phase3
+  name: LATIFY Phase III Study of Ceralasertib Plus Durvalumab vs Docetaxel in Post-ICB NSCLC (NCT05450692)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Phase III randomized trial (N=594 actual enrollment) sponsored by AstraZeneca comparing oral ATR inhibitor ceralasertib plus durvalumab against docetaxel in patients with advanced NSCLC progressing on prior anti-PD-(L)1 and platinum chemotherapy; clinical development terminated after failing to show sufficient OS benefit over docetaxel (reported in PMC13771608).'
+  scale: '594 patients (actual enrollment)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT05450692
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT05450692?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05450692?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: AstraZeneca / ClinicalTrials.gov
+    key_refs:
+    - NCT05450692
+    - PMID:42714874
+  relevance:
+    programs:
+    - design
+    why: 'Definitive Phase III clinical failure benchmark for systemic ATRi + anti-PD-L1 post-ICB reversal (G27/G31).'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown); registry status remains ACTIVE_NOT_RECRUITING during post-termination follow-up.'
+
+- id: nct03334617-hudson-durvalumab-umbrella-phase2
+  name: HUDSON Phase II Umbrella Study of Durvalumab Combinations in Post-ICB NSCLC (NCT03334617)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Phase II biomarker-directed umbrella study (N=528 actual enrollment) sponsored by AstraZeneca evaluating durvalumab combined with ATR inhibitor ceralasertib, olaparib, danvatirsen, or oleclumab in patients with advanced NSCLC progressing after anti-PD-(L)1 therapy.'
+  scale: '528 patients (actual enrollment)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT03334617
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT03334617?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03334617?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: AstraZeneca / ClinicalTrials.gov
+    key_refs:
+    - NCT03334617
+    - PMID:42714874
+  relevance:
+    programs:
+    - design
+    why: 'Primary Phase II post-ICB umbrella benchmark for ATRi/PARPi + anti-PD-L1 combination efficacy across ATM/KRAS/STK11/KEAP1 subgroups (G31/G27).'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown).'
