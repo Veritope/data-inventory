@@ -110846,6 +110846,64 @@
     "commercial_use": null
   },
   {
+    "id": "nci-pdmr-2026-pan-cancer-models-pmc13893604",
+    "name": "NCI Patient-Derived Models Repository (PDMR) Genomic & Drug-Response Atlas (Das et al. 2026 / PMC13893604)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Comprehensive genomic, transcriptomic, and preclinical drug-response benchmark of the NCI Patient-Derived Models Repository (Das et al., Nature Cancer Dec 4 2026, CC-BY-4.0) spanning 1,027 patient-derived models and 6,272 PDX/PDC/PDOrg/Originator specimens (including 186 COADREAD models / 942 CRC PDX and 21 small-cell models). Includes 28 Excel supplementary tables (MOESM3, 3.14 MB: specimen metadata, OncoKB drivers, passage PPA/CNV/gLOH/MSI concordance, 79-PDX multi-agent EFSx4 table, 40-pair PDMR-vs-clinical ORR benchmark, 39-model erlotinib study, 17,920-gene DESeq2 table, organoid media/Cmax table) plus 27.31 MB MOESM4 source data (Fig 7 & Ext Data Fig 10E BRAF+EGFR PDOrg Bliss matrices).",
+    "scale": "1,027 models / 6,272 specimens / 28 supplementary tables + 52 source-data sheets",
+    "size_bytes": 30448117,
+    "modalities": [
+      "wes",
+      "wgs",
+      "bulk-rna-seq",
+      "drug-response",
+      "organoid",
+      "pdx"
+    ],
+    "formats": [
+      "xlsx",
+      "xml"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13893604/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13893604.1/43018_2026_1248_MOESM3_ESM.xlsx",
+    "accessions": [
+      "PMC13893604",
+      "PMID:43139886"
+    ],
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "last_updated": "2026-12-04",
+    "provenance": {
+      "maintainer": "Nature Cancer / NCI PDMR / PMC OA Open Data (Das et al., 2026)",
+      "key_refs": [
+        "10.1038/s43018-026-01248-6",
+        "PMID:43139886",
+        "PMC13893604"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Flagship preclinical translation-fidelity benchmark for G29/G33/EP-003-HUMAN-MSS-CRC and EP-001-HUMAN-SCLC documenting PDX-vs-clinical ORR discordance (N=40 pairs rho=-0.080), CRC same-patient pseudoreplication (Pt 172845 = 4/12 models), unadjusted HNSC/squamous erlotinib DEG confounding, and total-vs-unbound Cmax PDOrg Bliss inflation."
+    },
+    "agent_access": "Direct public HTTPS download of MOESM3 (3.14 MB) and MOESM4 (27.31 MB) Excel supplements from PMC OA Open Data S3.",
+    "caveats": "ST21 lists CRC Gemcitabine as 33% (4/12) vs ST20 actual 3/12 (25.0%, 945468-187-T=1.49<1.50); Fig 7 caption states 3 technical replicates while MOESM4 records Replicates=2 across all 432 cells; Suppl_Table_28 reports total plasma Cmax without PPB unbound correction and includes 50 ng/mL exogenous hEGF.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13893604.1/43018_2026_1248_MOESM3_ESM.xlsx",
+    "commercial_use": true
+  },
+  {
     "id": "nci-sclc-corrected-microrna",
     "name": "NCI lung cancer cell lines, corrected NanoString microRNA expression",
     "category": "cancer-genomics",
@@ -111332,6 +111390,54 @@
     "commercial_use": null
   },
   {
+    "id": "nct00154102-crystal-cetuximab-folfiri-phase3",
+    "name": "CRYSTAL Cetuximab + FOLFIRI First-Line mCRC Phase 3 Trial (NCT00154102)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed randomized Phase 3 clinical trial (NCT00154102, Merck KGaA, N=1,221 enrolled, hasResults=true) evaluating first-line cetuximab plus FOLFIRI versus FOLFIRI alone in metastatic colorectal cancer.",
+    "scale": "1,221 patients",
+    "modalities": [
+      "clinical"
+    ],
+    "formats": [
+      "api",
+      "json"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT00154102",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT00154102",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT00154102",
+    "accessions": [
+      "NCT00154102"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Merck KGaA",
+      "key_refs": [
+        "NCT00154102"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Pivotal Phase 3 human clinical ceiling benchmark with posted results for anti-EGFR antibody therapy in RAS/BRAF-WT mCRC (EP-003-HUMAN-MSS-CRC)."
+    },
+    "agent_access": "Direct public JSON including posted trial results via ClinicalTrials.gov REST API v2.",
+    "caveats": "Summary trial-level results on ClinicalTrials.gov; KRAS/NRAS/BRAF biomarker subgroup outcomes reported in follow-up publications.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT00154102",
+    "commercial_use": null
+  },
+  {
     "id": "nct01072175-braf-crc-pairs",
     "name": "Part B paired colorectal tumor p-ERK and p-AKT H-scores (NCT01072175)",
     "category": "cancer-genomics",
@@ -111565,6 +111671,54 @@
     "commercial_use": null
   },
   {
+    "id": "nct02164916-swog-s1406-braf-crc-phase2",
+    "name": "SWOG S1406 Vemurafenib + Irinotecan + Cetuximab in BRAF-Mutant mCRC Phase 2 Trial (NCT02164916)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed randomized Phase 2 clinical trial (NCT02164916, SWOG Cancer Research Network, N=106 enrolled, hasResults=true) evaluating irinotecan and cetuximab with or without vemurafenib in patients with BRAF V600E-mutant metastatic colorectal cancer.",
+    "scale": "106 patients",
+    "modalities": [
+      "clinical"
+    ],
+    "formats": [
+      "api",
+      "json"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT02164916",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT02164916",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT02164916",
+    "accessions": [
+      "NCT02164916"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / SWOG Cancer Research Network",
+      "key_refs": [
+        "NCT02164916"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Randomized clinical efficacy benchmark with posted ClinicalTrials.gov results for BRAF V600E + EGFR blockade in EP-003-HUMAN-MSS-CRC (G29/G31/G33)."
+    },
+    "agent_access": "Direct public JSON including posted trial results via ClinicalTrials.gov REST API v2.",
+    "caveats": "Summary trial-level results on ClinicalTrials.gov; individual patient molecular profiles not included.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT02164916",
+    "commercial_use": null
+  },
+  {
     "id": "nct02208375-vistusertib-capivasertib-olaparib",
     "name": "Vistusertib (AZD2014) or Capivasertib (AZD5363) + Olaparib Trial (NCT02208375)",
     "category": "cancer-genomics",
@@ -111699,6 +111853,54 @@
       3
     ],
     "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT02446704",
+    "commercial_use": null
+  },
+  {
+    "id": "nct02465060-nci-match-basket-phase2",
+    "name": "NCI-MATCH Precision Oncology Basket Phase 2 Trial (NCT02465060)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Multi-arm Phase 2 precision oncology basket clinical trial (NCT02465060, NCI / ECOG-ACRIN, N=6,452 enrolled, ACTIVE_NOT_RECRUITING) matching patients with refractory solid tumors and lymphomas to targeted therapies directed by tumor genetic testing.",
+    "scale": "6,452 patients",
+    "modalities": [
+      "clinical"
+    ],
+    "formats": [
+      "api",
+      "json"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT02465060",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT02465060",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT02465060",
+    "accessions": [
+      "NCT02465060"
+    ],
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / National Cancer Institute (NCI)",
+      "key_refs": [
+        "NCT02465060"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Foundational NCI clinical comparator paired with NCI PDMR (PMC13893604) OncoKB actionable biomarker subprotocols across CRC, lung, and solid tumors."
+    },
+    "agent_access": "Direct public JSON via ClinicalTrials.gov REST API v2.",
+    "caveats": "Protocol metadata only on ClinicalTrials.gov (hasResults=false); arm-level clinical outcomes are published separately per subprotocol.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT02465060",
     "commercial_use": null
   },
   {
