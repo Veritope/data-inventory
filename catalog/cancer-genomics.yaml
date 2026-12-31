@@ -6709,29 +6709,47 @@
 - id: coadread-dfci-2016
   name: Colorectal Adenocarcinoma Exomes (DFCI, Giannakis et al. 2016)
   category: cancer-genomics
-  species: [human]
-  description: >-
-    Whole-exome sequencing of 619 colorectal cancers with matched normal samples and clinicopathologic annotations. The portal reports microsatellite status for 529 tumors, including 438 marked MSS and 91 marked MSI-high.
+  species:
+  - human
+  description: Whole-exome sequencing of 619 colorectal cancers with matched normal samples and clinicopathologic
+    annotations. The portal reports microsatellite status for 529 tumors, including 438 marked MSS and 91 marked
+    MSI-high.
   scale: 619 sequenced patients, 438 explicitly microsatellite stable
-  modalities: [wes, mutation-calls, clinical]
-  formats: [json, api]
+  modalities:
+  - wes
+  - mutation-calls
+  - clinical
+  formats:
+  - json
+  - api
   landing_url: https://www.cbioportal.org/study/summary?id=coadread_dfci_2016
   api: https://www.cbioportal.org/api/studies/coadread_dfci_2016
   license: unknown
   access: open
-  accessions: [coadread_dfci_2016]
+  accessions:
+  - coadread_dfci_2016
   provenance:
     maintainer: Dana-Farber Cancer Institute and cBioPortal
-    key_refs: ['10.1016/j.celrep.2016.03.075', 'PMID:27149842']
-    verified_on: '2026-12-27'
+    key_refs:
+    - 10.1016/j.celrep.2016.03.075
+    - PMID:27149842
+    - 10.1158/2159-8290.22532702.v1
+    - 10.1158/2159-8290.CD-17-1327
+    verified_on: '2026-12-31'
   relevance:
-    programs: [presentation, design]
-    why: >-
-      Gives EP-003-HUMAN-MSS-CRC and G28 an exome cohort outside TCGA to check recurrence of frameshift and splice variants that predict altered proteins.
-  agent_access: >-
-    Use the public cBioPortal API with the coadread_dfci_2016_sequenced sample list and coadread_dfci_2016_mutations profile. Page through calls by Entrez gene ID and join MSI_STATUS by sample. Verified on 2026-12-27.
-  caveats: >-
-    Do not infer MSS in the 90 samples missing MSI_STATUS. Calls use GRCh37. Check overlap with other releases of these cohorts. Mutation calls give no direct evidence of translation or HLA presentation. Verify commercial use and redistribution separately.
+    programs:
+    - presentation
+    - design
+    why: Gives EP-003-HUMAN-MSS-CRC and G28 an exome cohort outside TCGA to check recurrence of frameshift and
+      splice variants that predict altered proteins.
+  agent_access: Use the public cBioPortal API with the coadread_dfci_2016_sequenced sample list and coadread_dfci_2016_mutations
+    profile. Page through calls by Entrez gene ID and join MSI_STATUS by sample. Verified on 2026-12-27.
+  caveats: Do not infer MSS in the 90 samples missing MSI_STATUS. Calls use GRCh37. Check overlap with other
+    releases of these cohorts. Mutation calls give no direct evidence of translation or HLA presentation. Verify
+    commercial use and redistribution separately. Grasso Table S6 labels historical results MSS (488) and MSI-high
+    (133). They sum to 621 and cannot partition the 619 cases. Grasso S4 lists 104 MSI-high. Giannakis Results
+    sec2.2 calls 488 tumors non-hypermutated. Preserve the explicit portal fields of 438 MSS, 91 MSI-high and
+    90 missing.
 - id: crc-sysucc-2022
   name: ChangKang Project Colorectal Cancer Exomes (SYSUCC, Zhao et al. 2022)
   category: cancer-genomics
@@ -21585,9 +21603,9 @@
   category: cancer-genomics
   species:
   - human
-  description: AACR Supplementary Table 3 reports tissue H-scores for SLFN11, MHC-I, ASCL1, NEUROD1, YAP1 and POU2F3
-    with biopsy site and timing. The corresponding phase I/II study reports response categories and paired protein
-    trajectories.
+  description: AACR Supplementary Table 3 reports tissue H-scores for SLFN11, MHC-I, ASCL1, NEUROD1, YAP1 and
+    POU2F3 with biopsy site and timing. The corresponding phase I/II study reports response categories and paired
+    protein trajectories.
   scale: 22 specimen rows from 15 participants. Seven participants have two rows, including six with an on-treatment
     specimen and one with a substituted post-treatment biopsy.
   modalities:
@@ -21614,17 +21632,21 @@
     key_refs:
     - 10.1158/1078-0432.CCR-23-3383
     - 10.1158/1078-0432.26926122.v1
-    verified_on: '2026-12-28'
+    - 10.1158/1078-0432.c.7429389.v1
+    - PMID:38940666
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - design
-    why: EP-001-HUMAN-SCLC G31. Check within-person changes in DNA-damage response and lineage markers under a topoisomerase
-      I regimen.
-  agent_access: Use the Figshare API to check file identity. The linked DOCX contains one table. Preserve the distinction
-    between missing, qualitative, numerical zero and post-treatment values.
+    why: EP-001-HUMAN-SCLC G31. Check within-person changes in DNA-damage response and lineage markers under
+      a topoisomerase I regimen.
+  agent_access: Use the Figshare API to check file identity. The linked DOCX contains one table. Preserve the
+    distinction between missing, qualitative, numerical zero and post-treatment values.
   caveats: CC BY 4.0 applies to the linked Figshare table. The article has separate terms. One baseline specimen
-    is squamous histology. Figure 2 and Table S3 differ at small H-scores. Marker-specific paired counts vary and
-    the combination treatment precludes attribution to either component.
+    is squamous histology. Figure 2 and Table S3 differ at small H-scores. Marker-specific paired counts vary
+    and the combination treatment precludes attribution to either component. The AACR collection lists five
+    supplements. Tables 1, 2 and 4 and Figure 1 address dose reductions, pharmacokinetics or representativeness.
+    The serial immunohistochemistry data are in Table 3.
 - id: sclc-kuempers-2021-paired-dll3-ihc
   name: SCLC paired DLL3 membrane staining before chemotherapy and at relapse (Kuempers et al. 2021)
   category: cancer-genomics
@@ -38849,8 +38871,8 @@
   species:
   - human
   description: Table S1 covers 619 individuals in the Nurses’ Health Study and Health Professionals Follow-up
-    Study. Table S2 supplies 619 tumor and 619 normal sample labels with coverage metrics. The MSI field
-    records 438 MSS, 91 MSI-high and 90 NA.
+    Study. Table S2 supplies 619 tumor and 619 normal sample labels with coverage metrics. The MSI field records
+    438 MSS, 91 MSI-high and 90 NA.
   scale: 1 selected supplement file, 11 worksheets indexed
   modalities:
   - whole-exome-sequencing
@@ -38870,17 +38892,22 @@
     key_refs:
     - 10.1016/j.celrep.2016.03.075
     - PMID:27149842
-    verified_on: '2026-12-28'
+    - 10.1158/2159-8290.22532702.v1
+    - 10.1158/2159-8290.CD-17-1327
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     - design
-    why: G25 and G29. Resolve tumor and normal sample IDs and compare coverage before using the published
-      immune-cell analyses.
+    why: G25 and G29. Resolve tumor and normal sample IDs and compare coverage before using the published immune-cell
+      analyses.
   agent_access: Direct link to mmc2.xlsx. Read as data with external links and active content disabled.
   caveats: Same underlying study as coadread-dfci-2016. Adding the literal portal study prefix to the individual
-    IDs reproduces all 619 patient IDs and every MSI status or missing value. A matched normal sample is
-    a within-person comparator. The article is CC BY 4.0. Verify supplement and third-party rights separately.
+    IDs reproduces all 619 patient IDs and every MSI status or missing value. A matched normal sample is a within-person
+    comparator. The article is CC BY 4.0. Verify supplement and third-party rights separately. Grasso Table
+    S6 labels historical results MSS (488) and MSI-high (133). They sum to 621 and cannot partition the 619
+    cases. Grasso S4 lists 104 MSI-high. Giannakis Results sec2.2 calls 488 tumors non-hypermutated. Preserve
+    the explicit portal fields of 438 MSS, 91 MSI-high and 90 missing.
 - id: pmc-5552251-rectal-ct-texture-response
   name: Rectal cancer CT texture features, regression grade and disease-free interval (Chee et al., 2017)
   category: cancer-genomics
@@ -112187,3 +112214,412 @@
     from 79 patient labels, including repeat visits. Count the EGA entries as sample records. Patient-level correspondence
     to the controlled files is unverified. The paired index format adds no specimens. See geo-gse330465-mss-crc-abfolfox-liver
     and pmc-13439765-abfolfox-crlm-tables for the same study. These RNA records cannot establish peptide presentation.
+
+- id: grasso-crc-immune-evasion-figshare-22532696
+  name: Grasso colorectal cancer, NHS/HPFS immunohistochemistry models (Tables S16–S19)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the study of immune evasion in human colorectal cancer. Six PDF pages report 16
+    models across eight endpoints. The eight stratified models combine MSS with MSI-low and share a nuclear-negative
+    MSS/MSI-low reference.
+  scale: One PDF file in collection 10.1158/2159-8290.c.6546803.v1.
+  modalities:
+  - immunohistochemistry
+  - clinical
+  - aggregate-statistics
+  formats:
+  - pdf
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 99618
+  accessions:
+  - Figshare:22532696
+  landing_url: https://aacr.figshare.com/articles/journal_contribution/Supp_Tables_S16-S19_from_Genetic_Mechanisms_of_Immune_Evasion_in_Colorectal_Cancer/22532696
+  api: https://api.figshare.com/v2/articles/22532696
+  download_url: https://ndownloader.figshare.com/files/39995936
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/2159-8290.22532696.v1
+    - 10.1158/2159-8290.c.6546803.v1
+    - 10.1158/2159-8290.CD-17-1327
+    - PMID:29510987
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Check the denominators for immune escape and antigen presentation in colorectal cancer. The release
+      overlaps the Giannakis NHS/HPFS series and TCGA.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 39995936 with the provider MD5 a35375e8419f188c988743a915c5972e.
+    Original file SHA-256 b42d3c98758ecd6655622a3d9f8b490406906af447fd9bf7ec966c551ba2eaa4. Only selected aggregate
+    fields were audited.
+  caveats: A model denominator cannot stand in for a stratum or a patient-level cross-tabulation. Check the printed
+    S16 and S17 intervals and the S18 adjusted CD3 P value before reusing summary statistics. Attribute the supplementary
+    item under CC BY 4.0. Article and third-party materials may have different terms.
+- id: grasso-crc-immune-evasion-figshare-22532702
+  name: Grasso colorectal cancer, study cohorts and genomic counts (Tables S1, S3–S15, S20 and S23)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the study of immune evasion in human colorectal cancer. The S3 sheet covers 18,588
+    gene labels. S4 lists 592 TCGA and 619 NHS/HPFS exomes. The 1,150 NHS/HPFS immunohistochemistry observations
+    overlap other study material.
+  scale: One XLSX file in collection 10.1158/2159-8290.c.6546803.v1.
+  modalities:
+  - whole-exome-sequencing
+  - copy-number
+  - clinical
+  - aggregate-statistics
+  formats:
+  - xlsx
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 1769498
+  accessions:
+  - Figshare:22532702
+  landing_url: https://aacr.figshare.com/articles/dataset/Supp_Tables_S1_S3-S15_S20_and_S23_from_Genetic_Mechanisms_of_Immune_Evasion_in_Colorectal_Cancer/22532702
+  api: https://api.figshare.com/v2/articles/22532702
+  download_url: https://ndownloader.figshare.com/files/39995939
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/2159-8290.22532702.v1
+    - 10.1158/2159-8290.c.6546803.v1
+    - 10.1158/2159-8290.CD-17-1327
+    - PMID:29510987
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Check the denominators for immune escape and antigen presentation in colorectal cancer. The release
+      overlaps the Giannakis NHS/HPFS series and TCGA.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 39995939 with the provider MD5 b1855868e341d5ce53eef5e2d0cda40b.
+    Original file SHA-256 940a2fe4fabec65aaee1fe665c448c9ee120afe2656e6864034ce165500f65ec. Only selected aggregate
+    fields were audited.
+  caveats: Do not convert S3 loss counts to prevalence without an assay denominator. Grasso Table S6 labels historical
+    results MSS (488) and MSI-high (133). They sum to 621 and cannot partition the 619 cases. Grasso S4 lists
+    104 MSI-high. Giannakis Results sec2.2 calls 488 tumors non-hypermutated. Preserve the explicit portal fields
+    of 438 MSS, 91 MSI-high and 90 missing. Attribute the supplementary item under CC BY 4.0. Article and third-party
+    materials may have different terms.
+- id: grasso-crc-immune-evasion-figshare-22532705
+  name: Grasso colorectal cancer, segmented B-allele deficits (Table S22)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the study of immune evasion in human colorectal cancer. One text file listed as
+    segmented B-allele deficits.
+  scale: One TXT file in collection 10.1158/2159-8290.c.6546803.v1.
+  modalities:
+  - copy-number
+  formats:
+  - txt
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 4120548
+  accessions:
+  - Figshare:22532705
+  landing_url: https://aacr.figshare.com/articles/dataset/Supp_Table_S22_from_Genetic_Mechanisms_of_Immune_Evasion_in_Colorectal_Cancer/22532705
+  api: https://api.figshare.com/v2/articles/22532705
+  download_url: https://ndownloader.figshare.com/files/39995942
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/2159-8290.22532705.v1
+    - 10.1158/2159-8290.c.6546803.v1
+    - 10.1158/2159-8290.CD-17-1327
+    - PMID:29510987
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Check the denominators for immune escape and antigen presentation in colorectal cancer. The release
+      overlaps the Giannakis NHS/HPFS series and TCGA.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 39995942 with the provider MD5 d945730c7e78e6b61d3010cd5e66b6ee.
+    Only the public file listing and description were verified. Check permissions and data sensitivity before
+    accessing contents.
+  caveats: A segmented deficit alone cannot resolve allele-specific HLA loss. Check sample keys, reference build,
+    purity and ploidy before interpretation. Attribute the supplementary item under CC BY 4.0. Article and third-party
+    materials may have different terms.
+- id: grasso-crc-immune-evasion-figshare-22532708
+  name: Grasso colorectal cancer, segmented copy-number ratios (Table S21)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the study of immune evasion in human colorectal cancer. One text file listed as
+    segmented copy-number ratios.
+  scale: One TXT file in collection 10.1158/2159-8290.c.6546803.v1.
+  modalities:
+  - copy-number
+  formats:
+  - txt
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 12622621
+  accessions:
+  - Figshare:22532708
+  landing_url: https://aacr.figshare.com/articles/dataset/Supp_Table_S21_from_Genetic_Mechanisms_of_Immune_Evasion_in_Colorectal_Cancer/22532708
+  api: https://api.figshare.com/v2/articles/22532708
+  download_url: https://ndownloader.figshare.com/files/39995945
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/2159-8290.22532708.v1
+    - 10.1158/2159-8290.c.6546803.v1
+    - 10.1158/2159-8290.CD-17-1327
+    - PMID:29510987
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Check the denominators for immune escape and antigen presentation in colorectal cancer. The release
+      overlaps the Giannakis NHS/HPFS series and TCGA.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 39995945 with the provider MD5 c5fe9b663c76bfe815f9a93653a658d0.
+    Only the public file listing and description were verified. Check permissions and data sensitivity before
+    accessing contents.
+  caveats: Distinguish continuous segment ratios from the aggregate gene counts in Table S3. Confirm coordinates,
+    normalization and sample coverage. Attribute the supplementary item under CC BY 4.0. Article and third-party
+    materials may have different terms.
+- id: grasso-crc-immune-evasion-figshare-22532711
+  name: Grasso colorectal cancer, somatic mutation data (Table S2)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the study of immune evasion in human colorectal cancer. One text file listed as
+    somatic mutations.
+  scale: One TXT file in collection 10.1158/2159-8290.c.6546803.v1.
+  modalities:
+  - mutation-calls
+  formats:
+  - txt
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 72636007
+  accessions:
+  - Figshare:22532711
+  landing_url: https://aacr.figshare.com/articles/dataset/Supp_Table_S2_from_Genetic_Mechanisms_of_Immune_Evasion_in_Colorectal_Cancer/22532711
+  api: https://api.figshare.com/v2/articles/22532711
+  download_url: https://ndownloader.figshare.com/files/39995948
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/2159-8290.22532711.v1
+    - 10.1158/2159-8290.c.6546803.v1
+    - 10.1158/2159-8290.CD-17-1327
+    - PMID:29510987
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Check the denominators for immune escape and antigen presentation in colorectal cancer. The release
+      overlaps the Giannakis NHS/HPFS series and TCGA.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 39995948 with the provider MD5 4d0a8e4ba220584a35f5edbcedbc498c.
+    Only the public file listing and description were verified. Check permissions and data sensitivity before
+    accessing contents.
+  caveats: A mutation table alone cannot establish retained HLA expression, an observed peptide or a treatment
+    response. Confirm call and sample definitions in the study. Attribute the supplementary item under CC BY
+    4.0. Article and third-party materials may have different terms.
+- id: grasso-crc-immune-evasion-figshare-22532714
+  name: Grasso colorectal cancer, supplementary figures and legends (S1–S12)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the study of immune evasion in human colorectal cancer. One PDF listed with twelve
+    supplementary figures and legends.
+  scale: One PDF file in collection 10.1158/2159-8290.c.6546803.v1.
+  modalities:
+  - aggregate-statistics
+  formats:
+  - pdf
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 22391429
+  accessions:
+  - Figshare:22532714
+  landing_url: https://aacr.figshare.com/articles/journal_contribution/Supp_Figures_and_Legends_from_Genetic_Mechanisms_of_Immune_Evasion_in_Colorectal_Cancer/22532714
+  api: https://api.figshare.com/v2/articles/22532714
+  download_url: https://ndownloader.figshare.com/files/39995951
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/2159-8290.22532714.v1
+    - 10.1158/2159-8290.c.6546803.v1
+    - 10.1158/2159-8290.CD-17-1327
+    - PMID:29510987
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Check the denominators for immune escape and antigen presentation in colorectal cancer. The release
+      overlaps the Giannakis NHS/HPFS series and TCGA.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 39995951 with the provider MD5 714182d9948fcef85bd1a109c6abbf44.
+    Only the public file listing and description were verified. Check permissions and data sensitivity before
+    accessing contents.
+  caveats: Read figure-specific denominators before combining observations from the different cohorts. Attribute
+    the supplementary item under CC BY 4.0. Article and third-party materials may have different terms.
+- id: choudhury-sclc-nct03879798-figshare-26926110
+  name: Valemetostat with irinotecan in recurrent SCLC, participant representativeness (Table 4)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the phase I/II human study NCT03879798 in recurrent small-cell lung cancer. One
+    DOCX table on the representativeness of the study population.
+  scale: One DOCX file in collection 10.1158/1078-0432.c.7429389.v1.
+  modalities:
+  - clinical
+  formats:
+  - docx
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 15421
+  accessions:
+  - Figshare:26926110
+  landing_url: https://aacr.figshare.com/articles/journal_contribution/Supplementary_Table_4_from_A_Phase_I_II_Study_of_Valemetostat_DS-3201b_an_EZH1_2_Inhibitor_in_Combination_with_Irinotecan_in_Patients_with_Recurrent_Small-Cell_Lung_Cancer/26926110
+  api: https://api.figshare.com/v2/articles/26926110
+  download_url: https://ndownloader.figshare.com/files/48972726
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/1078-0432.26926110.v1
+    - 10.1158/1078-0432.c.7429389.v1
+    - 10.1158/1078-0432.CCR-23-3383
+    - PMID:38940666
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Interpret the clinical context for serial immunohistochemistry in NCT03879798. All five supplements
+      refer to one combination study.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 48972726 with the provider MD5 266548625b19d8c7ec199d8439d83cbb.
+    Only the public file listing and description were verified. Check permissions and data sensitivity before
+    accessing contents.
+  caveats: Keep enrollment separate from the much smaller serial immunohistochemistry subset. Attribute the supplementary
+    item under CC BY 4.0. Article and third-party materials may have different terms.
+- id: choudhury-sclc-nct03879798-figshare-26926113
+  name: Valemetostat with irinotecan in recurrent SCLC, pharmacokinetic data (Table 2)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the phase I/II human study NCT03879798 in recurrent small-cell lung cancer. One
+    DOCX table of pharmacokinetic data.
+  scale: One DOCX file in collection 10.1158/1078-0432.c.7429389.v1.
+  modalities:
+  - clinical
+  - pharmacokinetics
+  formats:
+  - docx
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 14699
+  accessions:
+  - Figshare:26926113
+  landing_url: https://aacr.figshare.com/articles/journal_contribution/Supplementary_Table_2_from_A_Phase_I_II_Study_of_Valemetostat_DS-3201b_an_EZH1_2_Inhibitor_in_Combination_with_Irinotecan_in_Patients_with_Recurrent_Small-Cell_Lung_Cancer/26926113
+  api: https://api.figshare.com/v2/articles/26926113
+  download_url: https://ndownloader.figshare.com/files/48972732
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/1078-0432.26926113.v1
+    - 10.1158/1078-0432.c.7429389.v1
+    - 10.1158/1078-0432.CCR-23-3383
+    - PMID:38940666
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Interpret the clinical context for serial immunohistochemistry in NCT03879798. All five supplements
+      refer to one combination study.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 48972732 with the provider MD5 fc875afd1fbbd855d9f51e9187f2248b.
+    Only the public file listing and description were verified. Check permissions and data sensitivity before
+    accessing contents.
+  caveats: Exposure measurements cannot be interpreted as longitudinal antigen or HLA expression. The study also
+    has a separate pharmacokinetics figure. Attribute the supplementary item under CC BY 4.0. Article and third-party
+    materials may have different terms.
+- id: choudhury-sclc-nct03879798-figshare-26926116
+  name: Valemetostat with irinotecan in recurrent SCLC, dose reductions (Table 1)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the phase I/II human study NCT03879798 in recurrent small-cell lung cancer. One
+    DOCX table on dose reductions.
+  scale: One DOCX file in collection 10.1158/1078-0432.c.7429389.v1.
+  modalities:
+  - clinical
+  formats:
+  - docx
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 15896
+  accessions:
+  - Figshare:26926116
+  landing_url: https://aacr.figshare.com/articles/journal_contribution/Supplementary_Table_1_from_A_Phase_I_II_Study_of_Valemetostat_DS-3201b_an_EZH1_2_Inhibitor_in_Combination_with_Irinotecan_in_Patients_with_Recurrent_Small-Cell_Lung_Cancer/26926116
+  api: https://api.figshare.com/v2/articles/26926116
+  download_url: https://ndownloader.figshare.com/files/48972735
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/1078-0432.26926116.v1
+    - 10.1158/1078-0432.c.7429389.v1
+    - 10.1158/1078-0432.CCR-23-3383
+    - PMID:38940666
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Interpret the clinical context for serial immunohistochemistry in NCT03879798. All five supplements
+      refer to one combination study.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 48972735 with the provider MD5 f0aafa7cca3ce0695ae372be4d73ac51.
+    Only the public file listing and description were verified. Check permissions and data sensitivity before
+    accessing contents.
+  caveats: Dose modifications and actual serial biopsy timing address different questions. Do not infer a treatment
+    effect from the dose table. Attribute the supplementary item under CC BY 4.0. Article and third-party materials
+    may have different terms.
+- id: choudhury-sclc-nct03879798-figshare-26926119
+  name: Valemetostat with irinotecan in recurrent SCLC, pharmacokinetics (Figure 1)
+  category: cancer-genomics
+  species:
+  - human
+  description: Supplement to the phase I/II human study NCT03879798 in recurrent small-cell lung cancer. One
+    PDF containing the supplementary pharmacokinetics figure.
+  scale: One PDF file in collection 10.1158/1078-0432.c.7429389.v1.
+  modalities:
+  - clinical
+  - pharmacokinetics
+  formats:
+  - pdf
+  - json
+  access: open
+  license: CC-BY-4.0
+  size_bytes: 2185374
+  accessions:
+  - Figshare:26926119
+  landing_url: https://aacr.figshare.com/articles/journal_contribution/Supplementary_Figure_1_from_A_Phase_I_II_Study_of_Valemetostat_DS-3201b_an_EZH1_2_Inhibitor_in_Combination_with_Irinotecan_in_Patients_with_Recurrent_Small-Cell_Lung_Cancer/26926119
+  api: https://api.figshare.com/v2/articles/26926119
+  download_url: https://ndownloader.figshare.com/files/48972738
+  provenance:
+    maintainer: AACR Figshare
+    key_refs:
+    - 10.1158/1078-0432.26926119.v1
+    - 10.1158/1078-0432.c.7429389.v1
+    - 10.1158/1078-0432.CCR-23-3383
+    - PMID:38940666
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28. Interpret the clinical context for serial immunohistochemistry in NCT03879798. All five supplements
+      refer to one combination study.
+  agent_access: Use the AACR Figshare item API. Confirm version 1 and file 48972738 with the provider MD5 896f63137e66c82264bfe5dadf3606c8.
+    Only the public file listing and description were verified. Check permissions and data sensitivity before
+    accessing contents.
+  caveats: A separate Table 2 is linked in the same collection. The figure and table may describe the same measurements.
+    Attribute the supplementary item under CC BY 4.0. Article and third-party materials may have different terms.
