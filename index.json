@@ -103433,6 +103433,61 @@
     "commercial_use": null
   },
   {
+    "id": "hepatocyte-ire1a-xbp1s-crlm-2026-natcommun-pmc13731655",
+    "name": "Hepatocyte IRE1a-XBP1s Liver Metastatic Niche & CRLM Cohort (Nat Commun 2026 / PMC13731655)",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Open-access Nature Communications 2026 study (PMC13731655, PMID:42977746, doi:10.1038/s41467-026-78812-2) containing raw metabolomics (MOESM3 71 features, MOESM4 513 features), glutamine-replete vs restricted monocyte (499 DEGs) and macrophage (236 DEGs) RNA-seq (MOESM5; PRJNA1322094), clinicopathological table of 38 neoadjuvant-treated human CRLM resection patients from SYSUCC (MOESM6), and 98-sheet figure source data (MOESM9) covering MKC8866 (ORIN1001), DRP-104, RS102895, and human XBP1s IHC/survival.",
+    "scale": "38 human CRLM patients + mouse Ern1/Xbp1 KO liver metabolomics (584 features) & myeloid RNA-seq (735 DEGs)",
+    "modalities": [
+      "bulk-rna-seq",
+      "scrna-seq",
+      "metabolomics",
+      "clinical",
+      "immunohistochemistry"
+    ],
+    "formats": [
+      "csv",
+      "xlsx",
+      "xml"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13731655/",
+    "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-78812-2/MediaObjects/41467_2026_78812_MOESM9_ESM.xlsx",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13731655/fullTextXML",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Sun Yat-sen University Cancer Center / Nature Communications",
+      "key_refs": [
+        "10.1038/s41467-026-78812-2",
+        "PMID:42977746",
+        "PMC13731655",
+        "PRJNA1322094"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Directly informs EP-003-HUMAN-MSS-CRC and G29 early-window CRLM interception; unread MOESM5 myeloid RNA-seq surfaces ENPP1, GAS6, MERTK, ENPP2, SIGLEC1, IL4R, and CD55 checkpoints while exposing systemic UPR/glutamine translation failures."
+    },
+    "agent_access": "Direct open HTTPS downloads via EuropePMC fullTextXML API and Springer Nature static MediaObjects CDN (MOESM3-MOESM9 CSV/XLSX); zero auth required.",
+    "caveats": "Forensic audit identified 10/38 (26.3%) impossible PFS>OS rows and 38/38 identical PFS/OS event flags in MOESM9 Fig.7d/7e/Supp8h (collapsing Fig.7d Hephi PFS to p=0.070 on clean n=28), 0/584 MOESM3/MOESM4 metabolites surviving BH-FDR<0.10, 8 empty MOESM9 sheets, AJCC N0 typo in MOESM6 (3.68% vs 36.84%), 100% neoadjuvant chemo exposure with 0 MSS/MSI/KRAS genotypes, and hypermutated MSI-like murine MC38 preclinical models.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13731655/fullTextXML",
+    "commercial_use": true
+  },
+  {
     "id": "hgsoc-survival-mutation-burden-tables",
     "name": "Ovarian cancer survival study mutation and neoantigen tables",
     "category": "cancer-genomics",
@@ -112300,6 +112355,53 @@
     "commercial_use": null
   },
   {
+    "id": "nct03950570-orin1001-ire1a-inhibitor-phase1-2",
+    "name": "ORIN1001 (MKC8866) IRE1a RNase Inhibitor Phase 1/2 Solid Tumors & MBC (NCT03950570)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed Phase 1/2 open-label clinical trial (NCT03950570, sponsor Orinove, Inc.) evaluating the selective IRE1a RNase inhibitor ORIN1001 (MKC8866) alone and with Abraxane in 58 patients with advanced solid tumors and relapsed/refractory metastatic breast cancer (2019-2023).",
+    "scale": "58 patients (actual enrollment)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT03950570",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT03950570",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT03950570",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Orinove, Inc.",
+      "key_refs": [
+        "NCT03950570",
+        "PMID:42977746"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Clinical landscape anchor for G29/G27 and EP-003-HUMAN-MSS-CRC auditing systemic IRE1a blockade efficacy and liver-metastasis niche escape."
+    },
+    "agent_access": "Direct open JSON via ClinicalTrials.gov REST API v2 (https://clinicaltrials.gov/api/v2/studies/NCT03950570); no auth.",
+    "caveats": "Completed Jan 2023 with hasResults=false (no summary efficacy/safety results posted on ClinicalTrials.gov); PMC13731655 Fig.1b/3h report null liver-metastasis monotherapy activity in mice.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT03950570",
+    "commercial_use": null
+  },
+  {
     "id": "nct04092673-zotatifin-eif4a1-solid-tumors",
     "name": "Zotatifin (eFT226) eIF4A1 Inhibitor Phase 1/2 Solid Tumors Trial (NCT04092673)",
     "category": "cancer-genomics",
@@ -112391,6 +112493,53 @@
       3
     ],
     "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04137289",
+    "commercial_use": null
+  },
+  {
+    "id": "nct04471415-drp104-glutamine-antagonist-phase1-2-terminated",
+    "name": "DRP-104 (Sirpiglenastat) Glutamine Antagonist Phase 1/2 Terminated Trial (NCT04471415)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Terminated Phase 1/2 study (NCT04471415, sponsor Dracen Pharmaceuticals, Inc.) evaluating the tumor-targeted glutamine antagonist prodrug DRP-104 alone and with atezolizumab in 61 adults with advanced solid tumors and metastatic NSCLC.",
+    "scale": "61 patients (actual enrollment; terminated)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT04471415",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT04471415",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT04471415",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Dracen Pharmaceuticals, Inc.",
+      "key_refs": [
+        "NCT04471415",
+        "PMID:42977746"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Clinical graveyard benchmark for G29/G27 and EP-003-HUMAN-MSS-CRC/EP-001-HUMAN-SCLC: directly constrains preclinical glutamine-antagonist rescue claims in PMC13731655."
+    },
+    "agent_access": "Direct open JSON via ClinicalTrials.gov REST API v2 (https://clinicaltrials.gov/api/v2/studies/NCT04471415); no auth.",
+    "caveats": "Terminated by sponsor (whyStopped: Company decision to closing study and discontinue further patient enrollment); hasResults=false.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04471415",
     "commercial_use": null
   },
   {
@@ -112531,6 +112680,53 @@
       3
     ],
     "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04774952?format=json",
+    "commercial_use": null
+  },
+  {
+    "id": "nct04834778-hc5404fu-perk-inhibitor-phase1",
+    "name": "HC-5404-FU PERK Inhibitor Phase 1 MTD Trial in Solid Tumors & SCLC (NCT04834778)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed Phase 1 first-in-human dose-escalation study (NCT04834778, sponsor HiberCell, Inc.) establishing MTD of the PERK inhibitor HC-5404-FU in 23 patients with RCC, gastric cancer, metastatic breast cancer, and small-cell lung cancer (2021-2023).",
+    "scale": "23 patients (actual enrollment)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT04834778",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT04834778",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT04834778",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / HiberCell, Inc.",
+      "key_refs": [
+        "NCT04834778",
+        "PMID:42977746"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Clinical UPR-pathway benchmark spanning SCLC (EP-001-HUMAN-SCLC) and GI solid tumors cited alongside ORIN1001 in PMC13731655."
+    },
+    "agent_access": "Direct open JSON via ClinicalTrials.gov REST API v2 (https://clinicaltrials.gov/api/v2/studies/NCT04834778); no auth.",
+    "caveats": "Completed Dec 2023 with hasResults=false (no ClinicalTrials.gov summary results posted).",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04834778",
     "commercial_use": null
   },
   {
