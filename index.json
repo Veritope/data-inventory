@@ -27358,6 +27358,60 @@
     "commercial_use": true
   },
   {
+    "id": "ceacam1-homophilic-phagocytosis-2026-jci-pmc13819687",
+    "name": "CEACAM1 Homophilic Phagocytosis Checkpoint Multi-Model Study & Murine E0771 RNA-seq (Zhou et al. 2026 / JCI / GSE346947)",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Open-access JCI study (PMID:43116561, PMC13819687, Dec 2026) reporting homophilic CEACAM1 IgV macrophage phagocytosis inhibition using human/murine CRC (SW480, SW620, HT29, MC38, CT26) and TNBC (E0771, MDA-MB-231, MDA-MB-468) models plus murine E0771 CtrlKO vs Ceacam1KO RNA-seq (GSE346947, n=2, Mus musculus, GPL34328) and NSG anti-CEACAM1 (CM24) xenograft experiments.",
+    "scale": "2 murine RNA-seq samples (GSE346947) + Supporting Data Values workbook (jci-136-206555-s282.xlsx)",
+    "modalities": [
+      "bulk-rna-seq",
+      "functional-assay",
+      "clinical"
+    ],
+    "formats": [
+      "xml",
+      "xlsx",
+      "tar"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13819687/",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346947/suppl/GSE346947_RAW.tar",
+    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13819687",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "City of Hope / Journal of Clinical Investigation / NCBI GEO",
+      "key_refs": [
+        "10.1172/JCI206555",
+        "PMID:43116561",
+        "PMC13819687",
+        "GSE346947",
+        "PRJNA1527187"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "Primary G32/G30 source audited for EP-003-HUMAN-MSS-CRC: exposes a classic mouse-to-human paralog-cluster blind spot (mCeacam1 shares only 4.3% 1/23 identity across the 4QXW GFCC'C' interface and mice lack CEACAM3/5/6/8)."
+    },
+    "agent_access": "Full-text XML via NCBI E-utilities efetch (db=pmc&id=13819687); murine E0771 raw counts via NCBI GEO FTP GSE346947_RAW.tar.",
+    "caveats": "GSE346947 is strictly Mus musculus (taxid 10090, n=2); in vivo CM24 experiments used NSG mice lacking human CEACAM3/5/6/8 paralog sink and murine Ceacam1 cross-reactivity.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13819687",
+    "commercial_use": true
+  },
+  {
     "id": "cell-model-passports-human-model-and-copy-number-metadata",
     "name": "Cell Model Passports, human model identities, growth annotations and copy-number releases (Sanger)",
     "category": "cancer-genomics",
@@ -94913,6 +94967,54 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse9348-early-stage-crc-vs-healthy-colon",
+    "name": "Early-Stage Human Colorectal Cancer vs Healthy Colonic Biopsies Microarray Cohort (Hong et al. / Singapore General Hospital / GSE9348)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Affymetrix HG-U133 Plus 2.0 (GPL570) gene expression profiles of 70 early-stage primary colorectal cancer tumors and 12 age- and ethnicity-matched healthy colonic biopsies collected at Singapore General Hospital (n=82 total).",
+    "scale": "82 human samples (70 early-stage CRC tumors + 12 healthy colon biopsies)",
+    "modalities": [
+      "microarray",
+      "clinical"
+    ],
+    "formats": [
+      "tsv",
+      "gz"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9348",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE9nnn/GSE9348/matrix/GSE9348_series_matrix.txt.gz",
+    "api": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE9nnn/GSE9348/matrix/GSE9348_series_matrix.txt.gz",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Singapore General Hospital / NCBI GEO",
+      "key_refs": [
+        "GSE9348",
+        "GPL570"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "presentation"
+      ],
+      "why": "Independent Asian human CRC vs healthy colon cohort used in G32 #249 Holdout B proving 5.9x CEACAM1 tumor-suppressor loss (d=-3.28, q=2.3e-7) and CEACAM6 upregulation (d=+0.82, q=9.8e-4) in early human CRC."
+    },
+    "agent_access": "Direct HTTPS download of gzipped series matrix from NCBI GEO FTP.",
+    "caveats": "Raw Affymetrix MAS5 linear scale (max ~66,708) requiring log2(x+1) transformation; no explicit SPDX license on GEO.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE9nnn/GSE9348/matrix/GSE9348_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse93722-simultaneous-enumeration-of-cancer-and-immune-cell",
     "name": "Simultaneous enumeration of cancer and immune cell types from tumor gene expression data (GSE93722)",
     "category": "cancer-genomics",
@@ -112124,6 +112226,52 @@
     "commercial_use": null
   },
   {
+    "id": "nct02346955-cm24-mk6018-anti-ceacam1-phase1-terminated",
+    "name": "CM-24 (MK-6018) Anti-CEACAM1 IgV mAb Alone & With Pembrolizumab Phase 1 Trial (NCT02346955, Terminated)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Terminated Phase 1 dose-escalation and expansion trial of anti-CEACAM1 IgV monoclonal antibody CM-24 (MK-6018) alone and in combination with pembrolizumab across advanced solid tumors (NSCLC, melanoma, bladder cancer; N=27 enrolled, Feb 2015 - Feb 2017, Famewave Ltd.).",
+    "scale": "27 patients (Phase 1, TERMINATED)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT02346955",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT02346955",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT02346955",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Famewave Ltd.",
+      "key_refs": [
+        "NCT02346955"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Clinical graveyard benchmark for G32/EP-003-HUMAN-MSS-CRC auditing anti-CEACAM1 IgV blockade (CM24 tested in PMC13819687 Fig 6F)."
+    },
+    "agent_access": "Direct JSON fetch via ClinicalTrials.gov v2 REST API without authentication.",
+    "caveats": "No tabular study results posted on ClinicalTrials.gov; license not explicitly declared on CT.gov metadata.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT02346955",
+    "commercial_use": null
+  },
+  {
     "id": "nct02446704-olaparib-temozolomide-recurrent-sclc",
     "name": "Olaparib + Temozolomide in Recurrent Small Cell Lung Cancer (NCT02446704)",
     "category": "cancer-genomics",
@@ -112409,6 +112557,52 @@
     "commercial_use": null
   },
   {
+    "id": "nct03596372-bay1834942-anti-ceacam6-phase1",
+    "name": "BAY1834942 Anti-CEACAM6 mAb First-in-Human Phase 1 Trial in Solid & CRC Tumors (NCT03596372, Completed)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed Phase 1 dose-escalation and colorectal/gastric expansion trial of Bayer anti-CEACAM6 monoclonal antibody BAY1834942 in advanced CEACAM6-expressing solid tumors (N=30, Jun 2018 - Feb 2021).",
+    "scale": "30 patients (Phase 1, COMPLETED)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT03596372",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT03596372",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT03596372",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Bayer",
+      "key_refs": [
+        "NCT03596372"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Clinical precedent for targeting the CEACAM6 paralog (87% IgV identical to CEACAM1; 171.4 nTPM bone marrow, 270.1 nTPM lung) in CRC (G32/EP-003)."
+    },
+    "agent_access": "Direct JSON fetch via ClinicalTrials.gov v2 REST API.",
+    "caveats": "Discontinued after Phase 1 without posted CT.gov tabular results; license unspecified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT03596372",
+    "commercial_use": null
+  },
+  {
     "id": "nct03950570-orin1001-ire1a-inhibitor-phase1-2",
     "name": "ORIN1001 (MKC8866) IRE1a RNase Inhibitor Phase 1/2 Solid Tumors & MBC (NCT03950570)",
     "category": "cancer-genomics",
@@ -112550,6 +112744,98 @@
     "commercial_use": null
   },
   {
+    "id": "nct04154956-sar408701-tusamitamab-ravtansine-phase3-terminated",
+    "name": "SAR408701 (Tusamitamab Ravtansine, CEACAM5 A3-B3 DM4 ADC) vs Docetaxel Phase 3 Trial (NCT04154956, Terminated With Results)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Terminated Phase 3 randomized trial (CARMEN-LC03) comparing CEACAM5 A3-B3 targeting DM4 ADC tusamitamab ravtansine (100 mg/m2) vs docetaxel (75 mg/m2) in previously treated metastatic NSCLC (N=389, Sanofi). Posted CT.gov results show median PFS 5.39 vs 5.85 mo, OS 12.81 vs 11.53 mo, ORR 21.7% vs 24.1%, and SAEs 55/194 vs 68/177; stopped by sponsor decision not related to safety.",
+    "scale": "389 patients (Phase 3, TERMINATED with posted efficacy & AE results)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT04154956",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT04154956",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT04154956",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Sanofi",
+      "key_refs": [
+        "NCT04154956"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Critical clinical outcome & safety benchmark for CEACAM5 A3-B3 (PDB 8BW0) ADC targeting across EP-003-HUMAN-MSS-CRC and G32/G31, isolating DM4 payload futility from A3-B3 target tolerability."
+    },
+    "agent_access": "Direct JSON fetch including full resultsSection outcomes and adverseEventsModule via ClinicalTrials.gov v2 REST API.",
+    "caveats": "NSCLC indication rather than MSS CRC; license unspecified on CT.gov.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04154956",
+    "commercial_use": null
+  },
+  {
+    "id": "nct04394624-tusamitamab-ravtansine-ramucirumab-phase2-terminated",
+    "name": "Tusamitamab Ravtansine (SAR408701) Plus Ramucirumab Phase 2 Trial (NCT04394624, Terminated With Results)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Terminated Phase 2 trial (CARMEN-LC04) of CEACAM5 A3-B3 ADC tusamitamab ravtansine combined with ramucirumab (+/- pembrolizumab) in metastatic NSCLC (N=31, Sanofi). Posted CT.gov results document TEAEs in 31/31 and SAEs in 7/31 participants; stopped by non-safety sponsor decision.",
+    "scale": "31 patients (Phase 2, TERMINATED with posted AE results)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT04394624",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT04394624",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT04394624",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Sanofi",
+      "key_refs": [
+        "NCT04394624"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Companion posted-results CEACAM5 A3-B3 ADC clinical safety/futility benchmark for G32/EP-003."
+    },
+    "agent_access": "Direct JSON fetch including resultsSection via ClinicalTrials.gov v2 REST API.",
+    "caveats": "Small cohort (N=31) in NSCLC; license unspecified on CT.gov.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04394624",
+    "commercial_use": null
+  },
+  {
     "id": "nct04471415-drp104-glutamine-antagonist-phase1-2-terminated",
     "name": "DRP-104 (Sirpiglenastat) Glutamine Antagonist Phase 1/2 Terminated Trial (NCT04471415)",
     "category": "cancer-genomics",
@@ -112639,6 +112925,52 @@
       3
     ],
     "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04644068",
+    "commercial_use": null
+  },
+  {
+    "id": "nct04731467-cm24-nivolumab-solid-tumors-phase1-2",
+    "name": "CM24 Anti-CEACAM1 mAb Plus Nivolumab and Chemotherapy Phase 1/2 Trial (NCT04731467, Completed)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed Phase 1/2 clinical trial evaluating anti-CEACAM1 IgV antibody CM24 combined with nivolumab and chemotherapy (nab-paclitaxel/gemcitabine or Nal-IRI/5-FU/LV) in adults with advanced solid tumors including NSCLC and pancreatic cancer (N=79, Mar 2021 - Sep 2024, Famewave Ltd.).",
+    "scale": "79 patients (Phase 1/2, COMPLETED)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT04731467",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT04731467",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT04731467",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Famewave Ltd.",
+      "key_refs": [
+        "NCT04731467"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Competitive clinical benchmark for anti-CEACAM1 IgV antibody development (G32/EP-003-HUMAN-MSS-CRC)."
+    },
+    "agent_access": "Direct JSON fetch via ClinicalTrials.gov v2 REST API.",
+    "caveats": "No ClinicalTrials.gov results section posted as of Dec 2026; license unspecified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04731467",
     "commercial_use": null
   },
   {
@@ -113578,6 +113910,52 @@
       3
     ],
     "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT06625320",
+    "commercial_use": null
+  },
+  {
+    "id": "nct06663839-nilk2301-ceacam5-cd47-bispecific-phase1",
+    "name": "NILK-2301 Anti-CEACAM5 x CD47 Bispecific Phase 1 Trial in Metastatic Colorectal Cancer (NCT06663839)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Phase 1 clinical study of NILK-2301 (anti-CEACAM5 x CD47 bispecific macrophage checkpoint inhibitor) in patients with locally advanced or metastatic low-tumor-volume colorectal cancer (N=25, Light Chain Bioscience - Novimmune SA).",
+    "scale": "25 patients (Phase 1 mCRC)",
+    "modalities": [
+      "clinical",
+      "trial-protocol"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT06663839",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT06663839",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT06663839",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov / Light Chain Bioscience - Novimmune SA",
+      "key_refs": [
+        "NCT06663839"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Direct clinical comparator for CEACAM5-anchored macrophage phagocytosis modulation in human CRC (G32/EP-003-HUMAN-MSS-CRC)."
+    },
+    "agent_access": "Direct JSON fetch via ClinicalTrials.gov v2 REST API.",
+    "caveats": "Status UNKNOWN on CT.gov as of Dec 2026 with no posted results; license unspecified.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT06663839",
     "commercial_use": null
   },
   {
@@ -332683,6 +333061,60 @@
       5
     ],
     "ingest_endpoint": "https://data.rcsb.org/",
+    "commercial_use": true
+  },
+  {
+    "id": "rcsb-pdb-human-ceacam1-3-5-6-8-igv-and-a3b3-panel",
+    "name": "Human CEACAM1/3/5/6/8 IgV Dimer & CEACAM5 A3-B3 Tusamitamab Fab Experimental Crystal Structure Panel (RCSB PDB: 4QXW, 7MU8, 2QSQ, 4Y8A, 4Y88, 6AW1, 8BW0)",
+    "category": "structure",
+    "species": [
+      "human"
+    ],
+    "description": "Curated panel of 12 experimental X-ray crystal structures from RCSB PDB spanning all 5 human CEACAM IgV paralogs and the membrane-proximal CEACAM5 A3-B3 Fab complex: CEACAM1 IgV homodimers (4QXW 2.04A, 4WHD 2.50A, glycosylated 7MU8 1.70A, 7RPP 2.20A, interface mutants 6XNW/6XO1), CEACAM5 IgV (2QSQ 1.95A) & A3-B3:Tusamitamab Fab (8BW0 3.11A, 13 resolved N-glycans), CEACAM6 IgV (4Y8A 1.83A) & CEACAM6:CEACAM8 heterodimer (4YIQ 1.85A), CEACAM8 IgV (4Y88 1.45A), and neutrophil CEACAM3 IgV (6AW1 2.10A).",
+    "scale": "12 experimental X-ray crystal structures (1.45-3.11 A resolution)",
+    "modalities": [
+      "x-ray-crystallography",
+      "3d-structure"
+    ],
+    "formats": [
+      "pdb",
+      "mmcif",
+      "api"
+    ],
+    "landing_url": "https://www.rcsb.org/structure/4QXW",
+    "download_url": "https://files.rcsb.org/download/8BW0.pdb",
+    "api": "https://data.rcsb.org/graphql",
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "RCSB Protein Data Bank",
+      "key_refs": [
+        "PDB:4QXW",
+        "PDB:7MU8",
+        "PDB:2QSQ",
+        "PDB:8BW0",
+        "PDB:4Y8A",
+        "PDB:4Y88",
+        "PDB:6AW1",
+        "PDB:4YIQ"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Atomic 3D benchmark for G32 & EP-003-HUMAN-MSS-CRC proving 87-91.3% GFCC'C' interface identity (<0.57A RMSD) across human CEACAM1/3/5/6 vs 4.3% in mouse mCeacam1, contrasted with 40-50% divergence and ~35-55A juxtamembrane height (<220A CD45) in 8BW0 CEACAM5 A3-B3."
+    },
+    "agent_access": "Direct HTTPS download via files.rcsb.org/download/<PDB>.pdb or GraphQL metadata via data.rcsb.org/graphql.",
+    "caveats": "PDB 4Y8A and 4Y88 carry a +1 N-terminal cloning Ala residue numbering offset relative to mature 4QXW numbering; always align by sequence prior to Kabsch RMSD.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      5
+    ],
+    "ingest_endpoint": "https://data.rcsb.org/graphql",
     "commercial_use": true
   },
   {
