@@ -8740,8 +8740,8 @@
   category: reference
   species:
   - human
-  description: The primary safety lead-in and response outcomes use denominators of six and 40. Phase 2
-    study. Registry status on 2026-12-28 is completed.
+  description: The primary safety lead-in and response outcomes use denominators of six and 40. Phase 2 study.
+    Registry status on 2026-12-28 is completed.
   scale: 44 enrolled, 2 primary of 6 total outcome definitions, 6 marked posted, 6 measurement rows
   modalities:
   - clinical
@@ -8764,17 +8764,20 @@
     - NCT03396926
     - ClinicalTrials.gov results first posted 2025-02-28
     - Registry update 2025-02-28
-    verified_on: '2026-12-28'
+    - PMID:41826077
+    - 10.1016/j.clcc.2026.02.003
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     - recognition
     why: EP-003 and G27 aggregate clinical outcome and safety benchmark.
-  agent_access: Read the v2 JSON resultsSection. Resolve group IDs within each outcome. Use eventGroups
-    for safety and participantFlowModule for attrition. Cite ClinicalTrials.gov with NCT ID and retrieval
-    date.
+  agent_access: Read the v2 JSON resultsSection. Resolve group IDs within each outcome. Use eventGroups for
+    safety and participantFlowModule for attrition. Cite ClinicalTrials.gov with NCT ID and retrieval date.
   caveats: The two outcomes can share participants. Summing their denominators gives more than total enrollment.
-    Aggregate results only. Check registry terms and third-party rights before reuse.
+    Aggregate results only. Check registry terms and third-party rights before reuse. The publication reports
+    40 evaluable. GSE307398 contains 12 GEO records representing six nominal liver pairs. Verify timing before
+    linking response.
 - id: trial-nct04607668
   name: PRESERVE 1 metastatic colorectal cancer severe neutropenia outcomes (NCT04607668)
   category: reference
@@ -35904,3 +35907,83 @@
     filename. Keep the complete versioned identifier.
   caveats: Annotation changes can move a gene between feature classes. Exon coordinates can recur across records.
     Verify row identity before collapsing intervals. Confirm study-specific and platform reuse rights.
+
+- id: trial-nct02837263
+  name: Colorectal liver metastases treated with pembrolizumab and stereotactic radiotherapy (NCT02837263)
+  category: reference
+  species:
+  - human
+  description: The registry reports a completed study with posted results. The blood series GSE316301 contains
+    24 records, including 11 nominal pairs.
+  scale: 15 enrolled
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT02837263
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02837263?format=json&fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType
+  accessions:
+  - NCT02837263
+  access: open
+  license: unknown
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  provenance:
+    maintainer: ClinicalTrials.gov and study sponsor
+    key_refs:
+    - NCT02837263
+    - PMID:41671077
+    - 10.1158/1078-0432.ccr-25-2780
+    - Registry update 2026-05-01
+    - 10.1158/1078-0432.c.8542445
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28, EP-003-HUMAN-MSS-CRC. Audit clinical eligibility, assay denominators and overlap before testing
+      driver-linked RNA findings in patients.
+  agent_access: Read public registry metadata through the API. Verify molecular access and sample pairing separately
+    in GSE316301.
+  caveats: The GEO description uses MSS. Eligibility also allowed low instability or a repair-based alternative.
+    The supplementary clinical table reports 15 of 15 repair proficient. No participant-level linkage to the
+    blood measurements was established. Aggregate registry fields only. Check study-specific rights.
+- id: trial-nct03832621
+  name: MAYA study in MGMT-silenced metastatic MSS colorectal cancer (NCT03832621)
+  category: reference
+  species:
+  - human
+  description: The trial studied temozolomide, nivolumab and ipilimumab. A linked spatial series has eight GEO
+    records. The registry header did not flag posted results on the verification date.
+  scale: 135 enrolled
+  modalities:
+  - clinical
+  - trial-registry
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT03832621
+  api: https://clinicaltrials.gov/api/v2/studies/NCT03832621?format=json&fields=NCTId%2CBriefTitle%2COverallStatus%2CLastUpdatePostDate%2CHasResults%2CEnrollmentCount%2CEnrollmentType
+  accessions:
+  - NCT03832621
+  access: open
+  license: unknown
+  license_url: https://clinicaltrials.gov/about-site/terms-conditions
+  provenance:
+    maintainer: ClinicalTrials.gov and study sponsor
+    key_refs:
+    - NCT03832621
+    - PMID:42034603
+    - 10.1038/s41467-026-72204-2
+    - Registry update 2022-04-04
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: G28, EP-003-HUMAN-MSS-CRC. Audit clinical eligibility, assay denominators and overlap before testing
+      driver-linked RNA findings in patients.
+  agent_access: Read public registry metadata through the API. Verify molecular access and sample pairing separately
+    in GSE326101.
+  caveats: Enrollment does not give a treatment-stage denominator or the size of the tissue and blood subsets.
+    Recheck eligibility, progression and timing against the publication. Aggregate registry fields only. Check
+    study-specific rights.
