@@ -12215,9 +12215,9 @@
   category: cancer-genomics
   species:
   - human
-  description: Two cohorts contribute 60 and 44 RNA libraries. The clinical workbook lists 104 unique RNA
-    IDs and 79 patient labels, all with stable microsatellite status. Ten patient labels have three records
-    and five have two.
+  description: Two cohorts contribute 60 and 44 RNA libraries. The clinical workbook lists 104 unique RNA IDs
+    and 79 patient labels, all with stable microsatellite status. Ten patient labels have three records and
+    five have two.
   scale: 104 liver records, 79 patient labels
   modalities:
   - bulk-rna-seq
@@ -12254,7 +12254,8 @@
     label is censored before month 24. Among 20 enrolled, 19 have RNA data, including 16 baseline, 17 post-monotherapy
     and 11 final specimens. Ten have all three. The 11 final specimens include eight resections and three biopsies.
     All 104 RNA keys match Table S7 in pmc-13439765-abfolfox-crlm-tables. See trial-nct03698461 for prospective
-    registration.
+    registration. The linked EGA dataset EGAD50000000954 lists 104 sample records. Its patient count wording
+    is inconsistent with the 79 RNA patient labels. Treat the archive as an overlapping source.
 - id: geo-gse318268-rectal-galunisertib-biopsies
   name: Paired rectal tumor biopsies in a galunisertib trial (GEO GSE318268)
   category: cancer-genomics
@@ -95183,16 +95184,17 @@
     programs:
     - recognition
     - design
-    why: EP-003-HUMAN-MSS-CRC and G29. Distinguish a 24-month progression label, radiological response and
-      biopsy availability across visits.
+    why: EP-003-HUMAN-MSS-CRC and G29. Distinguish a 24-month progression label, radiological response and biopsy
+      availability across visits.
   agent_access: Metadata and source checks only. The PMC caption associates the first file with methods. The
     verified 13073_2026_1680_MOESM1_ESM.xlsx actually contains Tables S1 to S9. Table S7 ends with a footnote.
   caveats: Restricted license. No commercial use or sharing of adaptations under the article license. Verify
     any separate third-party terms. Table S7 and GSE330465 overlap exactly on all 104 RNA keys. The prospective
-    arm has 19 RNA patient labels among 20 enrolled. Age and sex are NA in S7. The response label tracks a
-    PFS cutoff, with at least one early censor. No controlled EGA access or trial efficacy inference. See geo-gse330465-mss-crc-abfolfox-liver
-    and trial-nct03698461 for the overlapping series and prospective registration.
-
+    arm has 19 RNA patient labels among 20 enrolled. Age and sex are NA in S7. The response label tracks a PFS
+    cutoff, with at least one early censor. No controlled EGA access or trial efficacy inference. See geo-gse330465-mss-crc-abfolfox-liver
+    and trial-nct03698461 for the overlapping series and prospective registration. The linked EGA dataset EGAD50000000954
+    lists 104 sample records. Its patient count wording is inconsistent with the 79 RNA patient labels. Treat
+    the archive as an overlapping source.
 - id: crc-osumi-2023-neoras-multicenter
   name: Multicenter study of apparent plasma RAS conversion after chemotherapy (Osumi et al. 2023)
   category: cancer-genomics
@@ -112118,3 +112120,44 @@
   caveats: Public metadata only. Individual item records indicate CC BY 4.0. The collection and the clinical
     article have separate terms. The figure contents were not checked. The repository identifies these as supplementary
     items despite a preprint relation in Crossref.
+
+- id: ega-egad50000000954-abfolfox-crlm
+  name: Asan colorectal liver metastasis RNA alignments from the ABFOLFOX study (EGA)
+  category: cancer-genomics
+  species:
+  - human
+  description: The archive lists RNA sequencing from colorectal liver metastases in a study of neoadjuvant treatment.
+    Reads were aligned to GRCh37. The public count matrix and clinical tables are available separately under
+    GSE330465 and PMC13439765.
+  scale: 104 sample records, 104 CRAM files and 104 CRAI indexes (263.9 GB displayed)
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - cram
+  - crai
+  - html
+  landing_url: https://ega-archive.org/datasets/EGAD50000000954
+  license: unknown
+  access: controlled-access
+  accessions:
+  - EGAS50000000677
+  - EGAD50000000954
+  provenance:
+    maintainer: European Genome-phenome Archive and Asan Medical Center
+    key_refs:
+    - PMID:42218533
+    - 10.1186/s13073-026-01680-4
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: EP-003 can use the public archive metadata to track RNA coverage across treatment visits and avoid counting
+      overlapping reports twice.
+  agent_access: The EGA study, dataset and committee pages are public. Individual files require authorization
+    from Asan Medical Center committee EGAC50000000439. Review the current data use conditions before seeking
+    access.
+  caveats: The EGA description calls the 104 units patients. The linked clinical workbook has 104 RNA identifiers
+    from 79 patient labels, including repeat visits. Count the EGA entries as sample records. Patient-level correspondence
+    to the controlled files is unverified. The paired index format adds no specimens. See geo-gse330465-mss-crc-abfolfox-liver
+    and pmc-13439765-abfolfox-crlm-tables for the same study. These RNA records cannot establish peptide presentation.
