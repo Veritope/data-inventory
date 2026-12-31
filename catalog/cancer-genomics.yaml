@@ -114852,3 +114852,97 @@
     why: 'Primary Phase II post-ICB umbrella benchmark for ATRi/PARPi + anti-PD-L1 combination efficacy across ATM/KRAS/STK11/KEAP1 subgroups (G31/G27).'
   agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
   caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown).'
+
+- id: bitopic-kinase-design-2026-nature-pmc13781784
+  name: Bitopic Kinase Inhibitor Design (PonatiLink-2 & OsimertiLink-2) Selectivity, PRISM, Resistance & PK Dataset (Nature 2026 / PMC13781784)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: 'Open-access Nature Sep 2026 dataset (MOESM8_ESM.zip, 36.2 MB) characterizing bitopic ABL1 (PonatiLink-2-7-10, MW 1,840 Da) and EGFR (OsimertiLink-2-PEG10) kinase inhibitors across 385-kinase SelectScreen (Fig 4b: PonatiLink-2 tested at 3.5 nM vs 14 nM ponatinib+asciminib), human bone marrow CFU (Fig 4c), 2,661-row PRISM viability screen (Fig 4d-e), HUVEC vs K562 selectivity (Fig 4f), EGFR H1975/A549 potency & labeling kinetics (Fig 2b/2e: OsimertiLink-2-PEG10 IC50 120.9 vs 10.8 nM osimertinib), 8,405-variant ABL1 mutagenesis & V468F compound-mutant resistance (Fig 3a/3d: PonatiLink-2 6.0x-12.6x worse than ponatinib on V468F compound mutants), and mouse xenograft efficacy & 100 mg/kg IP PK (Fig 5, ext9e-f: Cmax 8,818 nM mean, 12,500 nM peak, Cmin 4,832 nM).'
+  scale: '385-kinase SelectScreen; 2,661 PRISM cell-line records; 8,405 ABL1 saturation variants; mouse PK & xenograft arms'
+  modalities:
+  - functional-screen
+  - pharmacology
+  - mutagenesis
+  formats:
+  - zip
+  - xlsx
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13781784/
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-11056-8/MediaObjects/41586_2026_11056_MOESM8_ESM.zip
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13781784
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: UCSF / Nature
+    key_refs:
+    - 10.1038/s41586-026-11056-8
+    - PMID:42778601
+    - PMC13781784
+    - PDB:5MO4
+    - PDB:7K1H
+  relevance:
+    programs:
+    - design
+    why: 'Defines hard structural boundary conditions for G32 and EP-001-HUMAN-SCLC: quantifies permeability loss (11.2x), 2,519x PK-to-SelectScreen gap, allosteric V468F escape, and CNS/BBB exclusion of >1,000 Da PEG-linked bitopics.'
+  agent_access: 'Open CC-BY-4.0 PMC XML via NCBI E-utilities and Springer Nature ESM MOESM8_ESM.zip containing Excel source tables and Sanger .ab1 traces.'
+  caveats: 'Zero CNS/brain penetration, ABCB1/P-gp, or ABCG2 efflux data reported; SelectScreen used asymmetric 4x lower concentration for PonatiLink-2 (3.5 nM) than ponatinib+asciminib (14 nM); requires 100 mg/kg parenteral IP dosing.'
+
+- id: nct04774952-rmc5552-bitopic-mtorc1-phase1
+  name: RMC-5552 Parenteral Bitopic mTORC1 Inhibitor Phase 1 Dose-Escalation Study in Solid Tumors (NCT04774952)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Completed Phase 1 first-in-human dose-escalation study (N=58 actual enrollment) sponsored by Revolution Medicines, Inc. evaluating parenteral bi-steric/bitopic mTORC1 inhibitor RMC-5552 monotherapy in patients with relapsed or refractory solid tumors; primary clinical bitopic kinase inhibitor precedent cited in PMC13781784.'
+  scale: '58 patients (actual enrollment)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT04774952
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT04774952?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04774952?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Revolution Medicines, Inc. / ClinicalTrials.gov
+    key_refs:
+    - NCT04774952
+    - PMID:42778601
+  relevance:
+    programs:
+    - design
+    why: 'Clinical translational precedent for parenteral >1,000 Da bitopic kinase inhibitors in G32 TPP benchmarking.'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown).'
+
+- id: nct05557292-rmc5552-gbm-phase1-terminated
+  name: RMC-5552 Parenteral Bitopic mTORC1 Inhibitor Phase 1 Study in Recurrent Glioblastoma (NCT05557292)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Terminated Phase 1 study (N=7 actual enrollment; terminated because drug was no longer provided by sponsor) evaluating parenteral bi-steric/bitopic mTORC1 inhibitor RMC-5552 monotherapy in adult subjects with recurrent glioblastoma.'
+  scale: '7 patients (actual enrollment, terminated)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT05557292
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT05557292?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05557292?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: UCSF (Nicholas Butowski) / ClinicalTrials.gov
+    key_refs:
+    - NCT05557292
+    - PMID:42778601
+  relevance:
+    programs:
+    - design
+    why: 'Critical CNS translational warning for G32 and EP-001-HUMAN-SCLC documenting termination of parenteral bitopic kinase inhibitor RMC-5552 in CNS malignancy at N=7.'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown); terminated due to sponsor discontinuing drug supply.'
