@@ -117800,3 +117800,92 @@
     why: 'Active EZH2i + checkpoint clinical comparator in lung cancer audited in G32 (#261) alongside mevrometostat (NCT03460977) and terminated XNW5004 (NCT06022757).'
   agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
   caveats: 'Early recruiting trial; no tabular results posted.'
+- id: pmc-13487178-crc-epidermal-wound-dtc-2026
+  name: Colorectal Cancer Co-Opts an Epidermal Wound Healing Program During Metastasis (Nature Communications 2026 / PMC13487178)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: 'Open-access Nature Communications 2026 study (PMC13487178, PMID:42436119) with 20 source-data Excel tables (MOESM3/MOESM6) covering orthotopic MSS CRC PDO metastasis, GSK126 (EZH2i) + PY-60 (YAP activator) in vivo liver metastasis induction (Fig.5e: 5/5 vs 1/5 control, p=0.0079), and clinical human CRC KRT17/KRT6A/KRT20 IHC across 36 patients (Fig.6c: KRT17+ median 3.56% of tumor cells).'
+  scale: '5 human CRC PDO lines, orthotopic mouse cohorts, 36 clinical CRC IHC pairs (20 MOESM6 sheets)'
+  modalities:
+  - bulk-rna-seq
+  - single-cell-rna-seq
+  - imaging
+  - perturbation
+  formats:
+  - xlsx
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13487178/
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75296-y/MediaObjects/41467_2026_75296_MOESM6_ESM.xlsx
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13487178/fullTextXML
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Nature Communications / Europe PMC
+    key_refs:
+    - '10.1038/s41467-026-75296-y'
+    - 'PMID:42436119'
+    - 'PMC13487178'
+    - 'GSE270765'
+  relevance:
+    programs:
+    - design
+    why: 'Primary G31 discovery source (#262) for EP-003-HUMAN-MSS-CRC: establishes EZH2i+YAP iatrogenic liver metastasis & ABCB1/ABCG2 payload-efflux shock while MOESM6 Fig.6c 3.56% KRT17+ cell rarity explains bulk KRT17 biomarker failure.'
+  agent_access: 'Open CC-BY-4.0 Europe PMC fullTextXML and direct Springer Nature MOESM3/MOESM6 XLSX downloads.'
+  caveats: 'GSK126+PY-60 perturbation RNA-seq (GSE270765) uses a single MSS PDO (HCT26-1T, n=2/arm); direct KRT17 targeting fails HPA v26 extra-GI normal skin/esophagus/bladder safety.'
+- id: geo-gse270765-crc-pdo-dtc-gsk126-py60-rnaseq
+  name: Human MSS CRC PDO Disseminated Tumor Cell & EZH2i (GSK126) + YAP (PY-60) Bulk RNA-seq (NCBI GEO GSE270765)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Raw gene-level RNA-seq count matrices (56,981 genes) from orthotopic MSS CRC PDO primary tumors vs liver/lung metastases (n=9 across M145/M214/M51) and 4-arm GSK126 (EZH2i) +/- PY-60 (YAP activator) perturbations in HCT26-1T (n=8, 2 replicates/arm), revealing ABCB1 (+4.66 log2CPM), ABCG2 (+1.55), SLFN11 (+3.17), and state-invariant MUC13/CDH17/CEACAM5.'
+  scale: '17 human CRC PDO RNA-seq samples (9 DTC/Primary/Met + 8 GSK126/PY-60) x 56,981 genes'
+  modalities:
+  - bulk-rna-seq
+  - perturbation
+  formats:
+  - csv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE270765
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE270nnn/GSE270765/suppl/GSE270765_row_counts_GSKPY.csv.gz
+  api: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE270nnn/GSE270765/suppl/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO (linked to PMC13487178)
+    key_refs:
+    - 'GSE270765'
+    - 'PMC13487178'
+    - 'PMID:42436119'
+  relevance:
+    programs:
+    - design
+    why: 'Direct raw-count perturbation substrate audited in G31 (#262) uncovering the EZH2i+YAP ABCB1/ABCG2 payload-escape shock and SLFN11/TDP1 DDRi vulnerability in MSS CRC.'
+  agent_access: 'Open NCBI GEO FTP direct gzipped CSV downloads (GSE270765_row_count_DTC.csv.gz and GSE270765_row_counts_GSKPY.csv.gz).'
+  caveats: 'Small replicate counts (n=2/arm in a single PDO HCT26-1T for GSKPY; 3 xenograft mice for DTC); requires multi-donor MSS CRC PDO validation.'
+- id: trial-nct04705818-tazemetostat-durvalumab-crc-completed
+  name: Phase 2 Tazemetostat (EZH2 Inhibitor) Plus Durvalumab in Advanced Solid Tumors Including Colorectal Cancer (ClinicalTrials.gov NCT04705818, Completed)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Completed multi-cohort Phase 2 trial (n=164 actual) evaluating oral EZH2 inhibitor tazemetostat combined with anti-PD-L1 durvalumab across advanced colorectal carcinoma, pancreatic cancer, and soft-tissue sarcoma.'
+  scale: '164 human participants (Phase 2, COMPLETED)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT04705818
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04705818
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Institut Bergonie
+    key_refs:
+    - 'NCT04705818'
+  relevance:
+    programs:
+    - design
+    why: 'Direct clinical EZH2i comparator in CRC audited in G31 (#262) alongside GSE270765 GSK126 iatrogenic metastasis & efflux-induction findings.'
+  agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
+  caveats: 'Completed without CRC approval; tabular results not posted on ClinicalTrials.gov.'
