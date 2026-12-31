@@ -5569,8 +5569,8 @@
   category: cancer-genomics
   species:
   - human
-  description: 'Longitudinal multi-region whole-genome and whole-exome sequencing of 160 human small cell
-    lung cancer (SCLC) tumor samples with matched normals across 65 patients spanning pre-treatment, chemotherapy/immunotherapy
+  description: 'Longitudinal multi-region whole-genome and whole-exome sequencing of 160 human small cell lung
+    cancer (SCLC) tumor samples with matched normals across 65 patients spanning pre-treatment, chemotherapy/immunotherapy
     response, and relapse/autopsy (cBioPortal sclc_uc_2024). Maps clonal evolutionary trajectories, platinum-induced
     hypermutation, and antigen-presentation escape under therapy.
 
@@ -5597,7 +5597,7 @@
     key_refs:
     - 10.1038/s41586-024-07177-7
     - PMID:38480884
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   last_updated: '2024'
   relevance:
     programs:
@@ -5618,15 +5618,16 @@
     and `mrna_seq_fpkm` only). Shares institutional lineage with sclc-ucologne-2015 — verify patient overlap
     when counting independent cohorts (N_eff). CRITICAL RNA-SEQ HYGIENE: 24/62 (38.7%) of cBioPortal RNA-seq
     samples (22 CTC-PDX + 2 metastasis-PDX; 20/52 patients PDX-only) are mouse-passaged xenografts where loss
-    of human stroma/leukocytes artificially depresses human B2M (1093.6 -> 174.1 FPKM) and HLA-A (45.8 ->
-    12.2 FPKM) while inflating EZH2/DLL3/ SEZ6/SLFN11 — always filter out PDX ACQUISITION_SITE entries (leaving
-    32 direct human patients) before tumor-microenvironment, MHC-I, or target-coverage analyses. Mutation
-    coverage requires a separate check. The public study lists 160 sequenced samples but returns mutation
-    calls on only 65 sample records. Consult the patient-level union in George et al. Supplementary Table
-    6. A zero count with missing mutation burden cannot be read as specimen-level wild type. Do not infer
-    longitudinal mutation losses from these portal records. Use the publication for longitudinal analyses
-    and distinguish direct human samples from passaged material.'
-
+    of human stroma/leukocytes artificially depresses human B2M (1093.6 -> 174.1 FPKM) and HLA-A (45.8 -> 12.2
+    FPKM) while inflating EZH2/DLL3/ SEZ6/SLFN11 — always filter out PDX ACQUISITION_SITE entries (leaving 32
+    direct human patients) before tumor-microenvironment, MHC-I, or target-coverage analyses. Mutation coverage
+    requires a separate check. The public study lists 160 sequenced samples but returns mutation calls on only
+    65 sample records. Consult the patient-level union in George et al. Supplementary Table 6. A zero count
+    with missing mutation burden cannot be read as specimen-level wild type. Do not infer longitudinal mutation
+    losses from these portal records. Use the publication for longitudinal analyses and distinguish direct human
+    samples from passaged material. Across all 21,145 portal mutation rows, the only specimen labels with calls
+    are the 65 labels listed first for each patient in Supplementary Table 2 of PMC10972747. Zero of the 95
+    other labels has a row. Listed order cannot establish sampling time or the origin of a variant.'
 - id: asclc-msk-2024
   name: Atypical Small Cell Lung Cancer — Rekhtman et al. 2024/2025 (MSK, Cancer Discovery / cBioPortal asclc_msk_2024)
   category: cancer-genomics
@@ -19452,8 +19453,8 @@
   category: cancer-genomics
   species:
   - human
-  description: The paper reports 160 tumors from 65 patients studied under therapy. The workbook starts
-    with clinical and sample tables and provides ten further sheets for the trajectory analyses.
+  description: The paper reports 160 tumors from 65 patients studied under therapy. The workbook starts with
+    clinical and sample tables and provides ten further sheets for the trajectory analyses.
   scale: 1 selected supplement file, 12 worksheets indexed
   modalities:
   - clinical
@@ -19473,7 +19474,7 @@
     key_refs:
     - 10.1038/s41586-024-07177-7
     - PMID:38480884
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
@@ -19482,8 +19483,10 @@
   agent_access: Direct link to 41586_2024_7177_MOESM4_ESM.xlsx. Read as data with external links and active
     content disabled.
   caveats: Companion of the George et al. cohort. Reconcile with sclc-uc-2024 before pooling. Neither tumor
-    count nor sheet count measures independent patients. The article is CC BY 4.0. Verify supplement and
-    third-party rights separately.
+    count nor sheet count measures independent patients. The article is CC BY 4.0. Verify supplement and third-party
+    rights separately. Table 6 contains 28,805 somatic records keyed by PAT across 65 patients. No literal Table
+    2 specimen label appears in Mut_ID. Do not distribute patient-level variants across collection dates. The
+    portal and workbook represent the same patients.
 - id: pmc-11217175-sclc-blood-rna
   name: SCLC blood transcriptome and clinical biomarker tables (Yang et al., 2024)
   category: cancer-genomics
@@ -108884,3 +108887,88 @@
     contain 16 and 15 pairs. The reason for the discrepancy is unresolved. This is a methylation assay. It provides
     no direct transcript, HLA or MSS status. FASTQ byte totals refer to the ENA file report. Public access does
     not resolve commercial reuse rights.
+
+- id: siddiqui-mcrc-passenger-treatment-pairs
+  name: Paired primary and metastatic colorectal cancer under chemotherapy, cohort table and mutation summaries
+    (PMC12936430)
+  category: cancer-genomics
+  species:
+  - human
+  description: Siddiqui et al. report paired whole-exome sequencing of primary and metastatic colorectal cancer
+    with normal tissue. The public record provides clinicopathological summaries and figures on passenger mutations.
+  scale: 22 patients, 14 with at least one untreated and one treated specimen. One aggregate table with 25 body
+    rows and four main figures.
+  size_bytes: 794747
+  modalities:
+  - clinical
+  - wxs
+  - longitudinal
+  formats:
+  - xml
+  - jpg
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12936430/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12936430.1/PMC12936430.1.xml
+  accessions:
+  - PMC12936430
+  license: CC BY 4.0
+  access: open
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  provenance:
+    maintainer: Siddiqui et al. via PubMed Central Open Access
+    verified_on: '2026-12-31'
+    key_refs:
+    - 10.1002/1878-0261.70154
+    - PMID:41189511
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 can check whether an MSS-specific treatment comparison is supported and identify missing
+      specimen-level data.
+  agent_access: Extract Table 1 and the treatment and sampling definitions from the XML. See the methods for
+    the 14-patient analysis. Raw and processed sequences are available on reasonable request to the authors.
+  caveats: The article classifies 21 patients as MSS and one as MSI-H. A different patient had two MSI-low specimens
+    before therapy and one MSS specimen afterward. Verify status for each specimen. The separate TCGA analysis
+    cannot supply matched follow-up samples. Open access and size refer to the public article and associated
+    files only. Article text is CC BY 4.0. Check separate rights for accompanying material and third-party images.
+- id: kanemura-es-sclc-frameshift-neoantigen-tables
+  name: Baseline extensive-stage SCLC, clinical groups and predicted frameshift neoantigen load (PMC9356091)
+  category: cancer-genomics
+  species:
+  - human
+  description: Kanemura et al. compare chemotherapy with chemotherapy plus immune checkpoint blockade. Table
+    2 gives aggregate predictions for SCLC with lung adenocarcinoma as a comparison.
+  scale: 135 baseline SCLC patients across groups of 71 and 64. The SCLC exome analysis includes 85 tumors. Two
+    main tables, five supplementary slide files, methods and two supplementary tables.
+  size_bytes: 2085828
+  modalities:
+  - clinical
+  - wxs
+  formats:
+  - xml
+  - jpg
+  - docx
+  - pptx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9356091/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9356091.1/PMC9356091.1.xml
+  accessions:
+  - PMC9356091
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Kanemura et al. via PubMed Central Open Access
+    verified_on: '2026-12-31'
+    key_refs:
+    - 10.1016/j.jtocrr.2022.100373
+    - PMID:35941997
+  relevance:
+    programs:
+    - presentation
+    why: EP-001 and G28 can compare baseline frameshift estimates while keeping them separate from evidence of
+      treatment-associated changes.
+  agent_access: Read Tables 1 and 2 from the XML. Resolve the eight mmc links in the same PMC open data directory.
+    Supplementary Tables S1 and S2 are mmc7.docx and mmc8.docx with 29 rows each including headers. Open as data
+    with external links disabled.
+  caveats: The clinical denominator differs from the exome subset. Predicted binding and outcomes cannot establish
+    presentation or within-patient change after therapy. No serial specimen-level call set is supplied. Open
+    access and size refer to the public article and associated files only. Article text is CC BY 4.0. Check separate
+    rights for accompanying material and third-party images.
