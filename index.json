@@ -80034,8 +80034,8 @@
     "species": [
       "human"
     ],
-    "description": "The study has 35 subject labels and 56 libraries. There are 33 pretreatment tumors, 13 post-radiotherapy tumors and ten baseline normal samples. Twelve subject labels span both tumor visits. Final response labels are consistent within subjects, with 18 good and 17 bad.",
-    "scale": "35 subject labels, 12 paired tumor time courses",
+    "description": "The study has 35 subject labels and 56 libraries. There are 33 pre-radiotherapy tumors, 13 post-radiotherapy tumors and ten baseline normal samples. Twelve subject labels span both tumor visits. Final response labels are consistent within subjects, with 18 good and 17 bad.",
+    "scale": "35 participant labels across 56 RNA libraries. Twelve tumor time courses and nine baseline tumor–normal pairs. No label covers all three specimens.",
     "modalities": [
       "bulk-rna-seq",
       "longitudinal",
@@ -80052,14 +80052,15 @@
     "access": "open",
     "accessions": [
       "GSE339362",
-      "PRJNA1498518"
+      "PRJNA1498518",
+      "SRP719929"
     ],
     "provenance": {
       "maintainer": "NCBI Gene Expression Omnibus",
       "key_refs": [
         "GSE339362"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -80068,8 +80069,8 @@
       ],
       "why": "EP-003 early treatment and response contrast with an explicit paired subset and normal tissue controls."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match its columns or member names to GEO sample metadata.",
-    "caveats": "Only nine labels span baseline tumor and normal. Response is a study-defined endpoint. Exomes mentioned in the summary are outside this expression table. Dataset reuse terms unverified.",
+    "agent_access": "Match the exact TNT_RNA_ token and decimal suffix in each GEO title to the count, FPKM and TPM headers, preserving zeros and case. All 56 tokens occur once in each block. A join by position would misassign 55 of 56 slots per block and leave none of the 12 tumor pairs with both slots correct. PRJNA1498518 and SRP719929 list the same transcriptomic study.",
+    "caveats": "Radiotherapy defines the visits. Earlier treatment is possible. No baseline normal label overlaps a post-radiotherapy tumor label. Response is study-defined. Treat external cohorts separately. The linked run manifest lists RNA sequencing only. Exomes mentioned in the summary were not verified here. Dataset reuse terms unverified.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -178655,7 +178656,7 @@
       "human"
     ],
     "description": "The public trial appendix reports exposure by previous treatment and chemotherapy-free interval, adverse events and response for the SCLC dose expansion. Article figures report paired pharmacodynamic biopsy measurements and longitudinal circulating tumor DNA.",
-    "scale": "21 treated in the SCLC expansion, 20 with paired biopsies obtained and 12 pairs evaluable for pharmacodynamic immunohistochemistry.",
+    "scale": "21 treated in the SCLC expansion, 20 paired biopsies obtained, 12 pairs evaluable for CC3 and pHH3, 7 expression pairs meeting the tumor content threshold and 20 serial plasma contributors.",
     "modalities": [
       "clinical",
       "immunohistochemistry",
@@ -178677,9 +178678,11 @@
       "maintainer": "NCBI PubMed Central",
       "key_refs": [
         "10.1038/s41416-026-03414-0",
-        "PMID:41933194"
+        "PMID:41933194",
+        "10.1038/s41416-023-02185-2",
+        "PMID:36871042"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -178687,8 +178690,8 @@
       ],
       "why": "G27 and G31. Compare evidence of pharmacodynamic changes against observed response and hematologic toxicity after platinum therapy."
     },
-    "agent_access": "Read the six DOCX appendix tables, including chemotherapy-free interval, safety and response. Biomarker measurements are illustrated in article figures. The trial record includes additional cohorts.",
-    "caveats": "Single-arm, selected expansion. The tables provide aggregate data and lack joint biomarker-response labels for full replay. The article uses CC BY 4.0. Verify supplemental reuse rights.",
+    "agent_access": "Read the six DOCX tables for exposure, safety and response. See PMC13184323 sections 3, 7, 10, 11, 14 and 20 for assays and timing. Additional immunohistochemistry, in situ hybridization and expression involve 38, 26 and 34 specimens, respectively, including archival material. The expression analysis required at least 20% tumor content. The earlier dose escalation in PMC10147685 involved 51 people with advanced solid tumors. NCT02579226 includes both phases.",
+    "caveats": "Single-arm expansion with distinct assay subsets. Joint biomarker and response data are incomplete. The text gives 3–7 days versus 72–120 hours for biopsy timing. Supplementary Table 3 lists a minimum of one cycle despite 11 of 11 at two or more without prior immunotherapy. Table 4 prints 5.0% for 4 of 8 at four or more cycles in the group with an interval below 90 days. The fraction is 50%. Preserve both source values. Verify supplemental rights separately from article CC BY 4.0 and respect sponsor data access requirements.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
