@@ -114518,3 +114518,154 @@
     why: 'Second clinical B7-H3 Topo1-ADC comparator benchmarking SCLC competitive landscape and cross-resistance risk in EP-001-HUMAN-SCLC and G31.'
   agent_access: 'Direct public JSON via ClinicalTrials.gov REST API v2.'
   caveats: 'Protocol metadata only on ClinicalTrials.gov (hasResults=false).'
+
+- id: mettl1-stm9005-2026-nature-pmc13851596
+  name: METTL1 Inhibitor STM9005 Multi-Omics, Ribo-Seq, Safety & PK Dataset (Nature 2026 / PMC13851596)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: 'Open-access Nature 2026 study characterizing first-in-class METTL1 catalytic inhibitor STM9005 (PDB 9RYL) across 49 methyltransferases (ST1), 97-kinase KINOMEScan (ST2: PIK3C2B 8.9% Ctrl, BMPR2 12.0% Ctrl at 10 uM), 77-assay SAFETYScan 47 (ST3: CNR1 81.2%, SERT 76.7%, NAV1.5 76.1%, DAT -60.1%, PDE3A 59.7%, ADRB2 49.8% at 3.33 uM, hERG 27.1%), mim-tRNAseq/tRNA-seq (ST4-ST5), Ribo-seq vs RNA-seq (ST6, 15,012 genes), LoVo MSI-H CRC and OE21 DESeq2/GSEA (ST9-ST14), mouse PK (MOESM5 Fig 1g, 30 mg/kg IP Cmax 52,545-59,296 ng/mL), and mouse xenograft/hematology source data (MOESM6-MOESM8; GEO GSE302586, GSE303386).'
+  scale: '15,012 Ribo-seq genes; 22,292 LoVo RNA-seq genes; 97 KINOMEScan kinases; 77 SAFETYScan assays; 49 MTases; mouse PK & PDX cohorts'
+  modalities:
+  - bulk-rna-seq
+  - ribo-seq
+  - functional-screen
+  - pharmacology
+  formats:
+  - zip
+  - xlsx
+  - tsv
+  - csv
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13851596/
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-11178-z/MediaObjects/41586_2026_11178_MOESM3_ESM.zip
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13851596
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: University of Cambridge / STORM Therapeutics / Nature
+    key_refs:
+    - 10.1038/s41586-026-11178-z
+    - PMID:42951963
+    - PMC13851596
+    - GSE302586
+    - GSE303386
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: 'Directly informs EP-003-HUMAN-MSS-CRC and G32/G31/G33 by exposing hidden cardiac/PAH off-target liabilities (NAV1.5, PDE3A, hERG, BMPR2) vs 122.9 uM total plasma Cmax, ATF4 ISR activation, and ABCG2/ABCB1 suppression with CDH17/CEACAM5 induction in CRC.'
+  agent_access: 'Open CC-BY-4.0 PMC XML via NCBI E-utilities and Springer Nature ESM MOESM3 zip + MOESM5-MOESM8 xlsx files.'
+  caveats: 'Sole colorectal model tested is MSI-H LoVo (zero MSS CRC lines); plasma protein binding / unbound fu is unreported; MOESM8 mouse hematology source data labels 50 mg/kg whereas main-text legend states 30 mg/kg.'
+
+- id: nct05584111-stc15-mettl3-phase1
+  name: Oral STC-15 (METTL3 Inhibitor) Phase 1 First-in-Human Study in Advanced Malignancies (NCT05584111)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Completed Phase 1 first-in-human study (N=42 actual) sponsored by STORM Therapeutics LTD evaluating oral RNA methyltransferase METTL3 inhibitor STC-15 in subjects with advanced solid malignancies; primary clinical RNA-MTase comparator for METTL1 inhibitor benchmarking.'
+  scale: '42 patients (actual enrollment)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT05584111
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT05584111?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05584111?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: STORM Therapeutics LTD / ClinicalTrials.gov
+    key_refs:
+    - NCT05584111
+  relevance:
+    programs:
+    - design
+    why: 'Closest clinical RNA-methyltransferase inhibitor benchmark for EP-003/EP-001 G32 competitive TPP benchmarking.'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown); trial targets METTL3 rather than METTL1.'
+
+- id: nct06975293-stc15-toripalimab-phase1-2
+  name: STC-15 Plus Toripalimab or Monotherapy Phase 1/2 Study in Advanced Cancers (NCT06975293)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Recruiting Phase 1/2 study (N=107 estimated) sponsored by STORM Therapeutics LTD evaluating oral METTL3 inhibitor STC-15 in combination with PD-1 inhibitor toripalimab in selected advanced solid cancers and as monotherapy in selected sarcomas.'
+  scale: '107 patients (estimated enrollment)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT06975293
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT06975293?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT06975293?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: STORM Therapeutics LTD / ClinicalTrials.gov
+    key_refs:
+    - NCT06975293
+  relevance:
+    programs:
+    - design
+    why: 'Active Phase 1/2 clinical comparator for RNA-modifying enzyme inhibition combined with checkpoint blockade.'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown); study still recruiting.'
+
+- id: nct06806046-precemtabart-tocentecan-m9140-phase1
+  name: Anti-CEACAM5 ADC Precemtabart Tocentecan (M9140) Phase 1 Study in Solid Tumors & CRC (NCT06806046)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Completed Phase 1 study (N=12 actual) sponsored by Merck Healthcare KGaA evaluating anti-CEACAM5 exatecan-payload ADC precemtabart tocentecan (M9140) in Chinese participants with advanced solid tumors and colorectal cancer.'
+  scale: '12 patients (actual enrollment)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT06806046
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT06806046?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT06806046?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Merck Healthcare KGaA / ClinicalTrials.gov
+    key_refs:
+    - NCT06806046
+  relevance:
+    programs:
+    - design
+    why: 'Active CEACAM5 topoisomerase-I ADC clinical comparator for EP-003-HUMAN-MSS-CRC combination and TPP benchmarking.'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown); regional PK/safety Phase 1 cohort.'
+
+- id: nct07545356-kivu305-ceacam5-adc-phase1
+  name: KIVU-305 Anti-CEACAM5 ADC Phase 1 Study in Advanced Solid Tumors (NCT07545356)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Recruiting Phase 1 study (N=76 estimated) sponsored by Kivu Bioscience Inc. evaluating KIVU-305 (anti-CEACAM5 ADC) in participants with locally advanced or metastatic solid tumors including colorectal cancer.'
+  scale: '76 patients (estimated enrollment)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT07545356
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT07545356?format=json
+  api: https://clinicaltrials.gov/api/v2/studies/NCT07545356?format=json
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Kivu Bioscience Inc. / ClinicalTrials.gov
+    key_refs:
+    - NCT07545356
+  relevance:
+    programs:
+    - design
+    why: 'Next-generation CEACAM5 ADC clinical comparator for EP-003-HUMAN-MSS-CRC TPP differentiation.'
+  agent_access: 'Public ClinicalTrials.gov REST API v2 JSON endpoint without authentication.'
+  caveats: 'ClinicalTrials.gov registry record; reuse license terms unverified (set to unknown); early Phase 1 recruiting.'
