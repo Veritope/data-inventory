@@ -79,13 +79,16 @@
       tumor target discovery and presentation-model realism.
 
       '
-  agent_access: 'PRIDE PXD004894 via API/FTP; bulk-downloadable, no auth.
-
-    '
+  agent_access: Use the PRIDE project API and paged file listings for PXD004894. The archive has 140 RAW files,
+    one annotated SDRF and Search.zip. The SDRF labels 88 class I and 52 class II acquisitions. The Human HLA
+    PeptideAtlas 2023-11 supplement lists 87 class I and 52 class II runs for this accession. Match by project
+    and run before comparing them.
   caveats: PRIDE lists EBI terms of use for PXD004894. Confirm applicable reuse rights before redistribution
     or commercial use. PXD004894 also appears in bassani-sternberg-2016-melanoma. Count this study once. Tumor
     tissue immunopeptidomes are noisier/lower-yield than cell lines. Neoepitope calling needs matched patient
     genomics. Human only.
+  accessions:
+  - PXD004894
 - id: cad
   name: CAD v1.0 (Cancer Antigens Database)
   category: neoantigen
@@ -1606,11 +1609,12 @@
   category: neoantigen
   species:
   - human
-  description: Community MS/MS evidence synthesis (Deutsch et al., Nature Jun 2026, PMID:42092140,
-    PMC13275300) evaluating all 7,264 GENCODE Phase I Ribo-seq non-canonical ORFs across both the
-    PeptideAtlas Human Non-HLA and Human HLA immunopeptidomics builds (THISP tiers), distinguishing
-    proteome-supported microproteins from HLA-only peptideins with strict decoy/variant FDR control.
-  scale: 7,264 GENCODE Phase I ncORFs evaluated across Human Non-HLA and Human HLA PeptideAtlas MS/MS builds
+  description: Community MS/MS evidence synthesis (Deutsch et al., Nature Jun 2026, PMID:42092140, PMC13275300)
+    evaluating all 7,264 GENCODE Phase I Ribo-seq non-canonical ORFs across both the PeptideAtlas Human Non-HLA
+    and Human HLA immunopeptidomics builds (THISP tiers), distinguishing proteome-supported microproteins from
+    HLA-only peptideins with strict decoy/variant FDR control.
+  scale: 7,264 GENCODE Phase I ncORFs. Human HLA PeptideAtlas 2023-11 covers 118 project labels and 9,776 run
+    rows, including 6,479 class I and 3,297 class II. Table S6 lists 3,116 distinct HLA sequences.
   modalities:
   - proteomics
   - immunopeptidomics
@@ -1618,6 +1622,7 @@
   formats:
   - tsv
   - fasta
+  - xlsx
   landing_url: https://peptideatlas.org/builds/human/#ncORFs
   download_url: https://peptideatlas.org/builds/human/non-hla/
   license: unknown
@@ -1628,20 +1633,26 @@
     key_refs:
     - PMID:42092140
     - PMC13275300
-    verified_on: '2026-12-28'
-  last_updated: '2026-06'
+    - 10.1038/s41586-026-10459-x
+    verified_on: '2026-12-31'
+  last_updated: 2026-06
   relevance:
     programs:
     - presentation
     - design
-    why: Authoritative MS/MS-level separation of genuine translated microproteins vs HLA-only
-      peptideins across 7,264 ncORFs, directly informing G28 dark-genome prior-art, false-positive
-      pruning, and non-HLA vs HLA observability floors in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.
-  agent_access: Open HTTPS access at https://peptideatlas.org/builds/human/#ncORFs,
-    https://peptideatlas.org/builds/human/non-hla/, and https://peptideatlas.org/builds/human/hla/.
-  caveats: PeptideAtlas builds carry ISB/CC BY-NC terms on several hosted artifacts (marked unknown
-    conservatively; verify commercial reuse terms with ISB before commercial training/redistribution).
-    Companion coordinate/FASTA catalog is gencode-riboseq-orfs-phase1-2. Human only.
+    why: Authoritative MS/MS-level separation of genuine translated microproteins vs HLA-only peptideins across
+      7,264 ncORFs, directly informing G28 dark-genome prior-art, false-positive pruning, and non-HLA vs HLA
+      observability floors in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.
+  agent_access: Access the builds via https://peptideatlas.org/builds/human/#ncORFs and the publication workbooks
+    at https://pmc.ncbi.nlm.nih.gov/articles/PMC13275300/. The non-HLA analysis uses the 2023-06 build. Join
+    HLA Table S6 representatives to S8 by repository accession and run name. Only 672 S6 rows carry a public
+    spectrum identifier in this table.
+  caveats: Build, article and originating project reuse terms differ. Check them individually. Shared runs are
+    reanalyses. Table S8 sums to 28,102,178 passing spectrum matches. Table S16 uses 28,089,642 in the pooled
+    error calculation. Preserve both scopes. Pooled error rates do not establish sequence-specific confidence.
+    A missing representative gives no evidence of absence.
+  accessions:
+  - PMC13275300
 - id: nci-gastrointestinal-neoantigen-study-prjna554806
   name: NCI gastrointestinal cancer neoantigen study registration (SRP215017)
   category: neoantigen

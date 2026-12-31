@@ -231447,8 +231447,11 @@
       ],
       "why": "Native-tissue (not cell-line) presentation plus validated neoepitopes - directly relevant to real tumor target discovery and presentation-model realism.\n"
     },
-    "agent_access": "PRIDE PXD004894 via API/FTP; bulk-downloadable, no auth.\n",
+    "agent_access": "Use the PRIDE project API and paged file listings for PXD004894. The archive has 140 RAW files, one annotated SDRF and Search.zip. The SDRF labels 88 class I and 52 class II acquisitions. The Human HLA PeptideAtlas 2023-11 supplement lists 87 class I and 52 class II runs for this accession. Match by project and run before comparing them.",
     "caveats": "PRIDE lists EBI terms of use for PXD004894. Confirm applicable reuse rights before redistribution or commercial use. PXD004894 also appears in bassani-sternberg-2016-melanoma. Count this study once. Tumor tissue immunopeptidomes are noisier/lower-yield than cell lines. Neoepitope calling needs matched patient genomics. Human only.",
+    "accessions": [
+      "PXD004894"
+    ],
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -232520,7 +232523,7 @@
       "human"
     ],
     "description": "Community MS/MS evidence synthesis (Deutsch et al., Nature Jun 2026, PMID:42092140, PMC13275300) evaluating all 7,264 GENCODE Phase I Ribo-seq non-canonical ORFs across both the PeptideAtlas Human Non-HLA and Human HLA immunopeptidomics builds (THISP tiers), distinguishing proteome-supported microproteins from HLA-only peptideins with strict decoy/variant FDR control.",
-    "scale": "7,264 GENCODE Phase I ncORFs evaluated across Human Non-HLA and Human HLA PeptideAtlas MS/MS builds",
+    "scale": "7,264 GENCODE Phase I ncORFs. Human HLA PeptideAtlas 2023-11 covers 118 project labels and 9,776 run rows, including 6,479 class I and 3,297 class II. Table S6 lists 3,116 distinct HLA sequences.",
     "modalities": [
       "proteomics",
       "immunopeptidomics",
@@ -232528,7 +232531,8 @@
     ],
     "formats": [
       "tsv",
-      "fasta"
+      "fasta",
+      "xlsx"
     ],
     "landing_url": "https://peptideatlas.org/builds/human/#ncORFs",
     "download_url": "https://peptideatlas.org/builds/human/non-hla/",
@@ -232539,9 +232543,10 @@
       "maintainer": "Institute for Systems Biology (ISB; Deutsch / Moritz / GENCODE Ribo-seq consortium)",
       "key_refs": [
         "PMID:42092140",
-        "PMC13275300"
+        "PMC13275300",
+        "10.1038/s41586-026-10459-x"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "last_updated": "2026-06",
     "relevance": {
@@ -232551,8 +232556,11 @@
       ],
       "why": "Authoritative MS/MS-level separation of genuine translated microproteins vs HLA-only peptideins across 7,264 ncORFs, directly informing G28 dark-genome prior-art, false-positive pruning, and non-HLA vs HLA observability floors in EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC."
     },
-    "agent_access": "Open HTTPS access at https://peptideatlas.org/builds/human/#ncORFs, https://peptideatlas.org/builds/human/non-hla/, and https://peptideatlas.org/builds/human/hla/.",
-    "caveats": "PeptideAtlas builds carry ISB/CC BY-NC terms on several hosted artifacts (marked unknown conservatively; verify commercial reuse terms with ISB before commercial training/redistribution). Companion coordinate/FASTA catalog is gencode-riboseq-orfs-phase1-2. Human only.",
+    "agent_access": "Access the builds via https://peptideatlas.org/builds/human/#ncORFs and the publication workbooks at https://pmc.ncbi.nlm.nih.gov/articles/PMC13275300/. The non-HLA analysis uses the 2023-06 build. Join HLA Table S6 representatives to S8 by repository accession and run name. Only 672 S6 rows carry a public spectrum identifier in this table.",
+    "caveats": "Build, article and originating project reuse terms differ. Check them individually. Shared runs are reanalyses. Table S8 sums to 28,102,178 passing spectrum matches. Table S16 uses 28,089,642 in the pooled error calculation. Preserve both scopes. Pooled error rates do not establish sequence-specific confidence. A missing representative gives no evidence of absence.",
+    "accessions": [
+      "PMC13275300"
+    ],
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -233481,8 +233489,12 @@
       "why": "Clean mono-allelic positives for HLA-I presentation model training/benchmarking; the dataset that showed MS-trained predictors beat affinity-trained ones.\n"
     },
     "agent_access": "Use the file browser linked from the MassIVE deposit for MSV000080527. The Q Exactive raw files are large. Use the monoallelic-rna-gse93315 record separately for RNA data.",
-    "caveats": "CC0 applies to the MassIVE deposit. The related RNA series GSE93315 has separate reuse terms. Check allele and source overlap with Sarkizova 2020 before combining the studies.",
+    "caveats": "CC0 applies to the MassIVE deposit. The related RNA series GSE93315 has separate reuse terms. Check allele and source overlap with Sarkizova 2020 before combining the studies. The 83 class I runs attributed to this deposit in Human HLA PeptideAtlas 2023-11 Table S8 reuse these data. Count the study once.",
     "cross_listed": true,
+    "accessions": [
+      "MSV000080527"
+    ],
+    "api": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000080527",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -233491,7 +233503,7 @@
       2,
       3
     ],
-    "ingest_endpoint": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000080527",
+    "ingest_endpoint": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000080527",
     "commercial_use": true
   },
   {
@@ -234478,8 +234490,11 @@
       ],
       "why": "Gold-standard tumor-tissue ligandome with directly-detected neoepitopes — direct presentation evidence for melanoma neoantigens and a core training/benchmark set.\n"
     },
-    "agent_access": "PRIDE bulk download, no auth (~176 GB). Automatable.\n",
+    "agent_access": "Use the PRIDE project API and paged file listings for PXD004894. The archive has 140 RAW files, one annotated SDRF and Search.zip. The SDRF labels 88 class I and 52 class II acquisitions. The Human HLA PeptideAtlas 2023-11 supplement lists 87 class I and 52 class II runs for this accession. Match by project and run before comparing them.",
     "caveats": "PRIDE lists EBI terms of use for PXD004894. Confirm applicable reuse rights before redistribution or commercial use. PXD004894 also appears in bassani-2016-melanoma-neoepitopes. Count this study once. Presentation alone does not establish immunogenicity. Peptide tables and primary spectra have different roles.",
+    "accessions": [
+      "PXD004894"
+    ],
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -242276,6 +242291,60 @@
       3
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD035324",
+    "commercial_use": true
+  },
+  {
+    "id": "nanaware-lg2-class-ii-msv000082570",
+    "name": "Human LG2 HLA-DR1 self-peptidome in the HLA-DO comparison",
+    "category": "presentation",
+    "species": [
+      "human"
+    ],
+    "description": "Mass spectrometry of HLA-DR1-bound peptides from human LG2 cells. The human subset covers wild-type cells and two HLA-DO knockout clones. It provides a class II reference for changes in peptide presentation.",
+    "scale": "The deposit describes comparisons with five and three biological replicates, each with three technical replicates. PeptideAtlas 2023-11 Table S8 includes 26 class II runs from this project.",
+    "modalities": [
+      "mhc-ligand-elution",
+      "immunopeptidomics"
+    ],
+    "formats": [
+      "raw-ms",
+      "json"
+    ],
+    "accessions": [
+      "MSV000082570",
+      "PXD010301"
+    ],
+    "landing_url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082570",
+    "api": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000082570",
+    "license": "CC0-1.0",
+    "license_url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082570",
+    "access": "open",
+    "provenance": {
+      "maintainer": "MassIVE, University of California San Diego",
+      "key_refs": [
+        "10.1074/mcp.RA118.000956",
+        "PMID:30573663",
+        "PMC6398211"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "Human class II reference for checking assay specificity and recognizing reused source data in cross-study HLA evidence."
+    },
+    "agent_access": "Resolve MSV000082570 or PXD010301 at MassIVE PROXI. Use the MassIVE file browser and verify LG2 and HLA-DR1 sample metadata individually. Keep the biological and technical replicates distinct.",
+    "caveats": "Only the human LG2 subset is catalogued here. PROXI lists human taxonomy alone, while the deposit description also includes mouse material. Exclude those files and any ambiguous species assignments. The 26 S8 rows reuse this accession and are a partial sample. No class I or clinical tumor inference follows. CC0 applies to the MassIVE deposit.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000082570",
     "commercial_use": true
   },
   {

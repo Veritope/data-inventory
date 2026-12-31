@@ -80,8 +80,12 @@
   agent_access: Use the file browser linked from the MassIVE deposit for MSV000080527. The Q Exactive raw files
     are large. Use the monoallelic-rna-gse93315 record separately for RNA data.
   caveats: CC0 applies to the MassIVE deposit. The related RNA series GSE93315 has separate reuse terms. Check
-    allele and source overlap with Sarkizova 2020 before combining the studies.
+    allele and source overlap with Sarkizova 2020 before combining the studies. The 83 class I runs attributed
+    to this deposit in Human HLA PeptideAtlas 2023-11 Table S8 reuse these data. Count the study once.
   cross_listed: true
+  accessions:
+  - MSV000080527
+  api: https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000080527
 - id: abelin-2019-monoallelic-hla2
   name: Abelin 2019 mono-allelic HLA-II immunopeptidome
   category: presentation
@@ -295,13 +299,15 @@
       for melanoma neoantigens and a core training/benchmark set.
 
       '
-  agent_access: 'PRIDE bulk download, no auth (~176 GB). Automatable.
-
-    '
+  agent_access: Use the PRIDE project API and paged file listings for PXD004894. The archive has 140 RAW files,
+    one annotated SDRF and Search.zip. The SDRF labels 88 class I and 52 class II acquisitions. The Human HLA
+    PeptideAtlas 2023-11 supplement lists 87 class I and 52 class II runs for this accession. Match by project
+    and run before comparing them.
   caveats: PRIDE lists EBI terms of use for PXD004894. Confirm applicable reuse rights before redistribution
-    or commercial use. PXD004894 also appears in bassani-2016-melanoma-neoepitopes. Count this study once.
-    Presentation alone does not establish immunogenicity. Peptide tables and primary spectra have different
-    roles.
+    or commercial use. PXD004894 also appears in bassani-2016-melanoma-neoepitopes. Count this study once. Presentation
+    alone does not establish immunogenicity. Peptide tables and primary spectra have different roles.
+  accessions:
+  - PXD004894
 - id: caatlas
   name: caAtlas (immunopeptidome atlas of human cancer)
   category: presentation
@@ -10709,3 +10715,45 @@
   caveats: Keep malignant plasma cells distinct from comparator material. The study cannot establish normal marrow
     safety for a particular peptide.
   download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD035324/
+
+- id: nanaware-lg2-class-ii-msv000082570
+  name: Human LG2 HLA-DR1 self-peptidome in the HLA-DO comparison
+  category: presentation
+  species:
+  - human
+  description: Mass spectrometry of HLA-DR1-bound peptides from human LG2 cells. The human subset covers wild-type
+    cells and two HLA-DO knockout clones. It provides a class II reference for changes in peptide presentation.
+  scale: The deposit describes comparisons with five and three biological replicates, each with three technical
+    replicates. PeptideAtlas 2023-11 Table S8 includes 26 class II runs from this project.
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  formats:
+  - raw-ms
+  - json
+  accessions:
+  - MSV000082570
+  - PXD010301
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082570
+  api: https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000082570
+  license: CC0-1.0
+  license_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082570
+  access: open
+  provenance:
+    maintainer: MassIVE, University of California San Diego
+    key_refs:
+    - 10.1074/mcp.RA118.000956
+    - PMID:30573663
+    - PMC6398211
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Human class II reference for checking assay specificity and recognizing reused source data in cross-study
+      HLA evidence.
+  agent_access: Resolve MSV000082570 or PXD010301 at MassIVE PROXI. Use the MassIVE file browser and verify LG2
+    and HLA-DR1 sample metadata individually. Keep the biological and technical replicates distinct.
+  caveats: Only the human LG2 subset is catalogued here. PROXI lists human taxonomy alone, while the deposit
+    description also includes mouse material. Exclude those files and any ambiguous species assignments. The
+    26 S8 rows reuse this accession and are a partial sample. No class I or clinical tumor inference follows.
+    CC0 applies to the MassIVE deposit.
