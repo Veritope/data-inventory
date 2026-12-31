@@ -11519,3 +11519,43 @@
     why: 'Atomic 3D benchmark for G32 & EP-003-HUMAN-MSS-CRC proving 87-91.3% GFCC''C'' interface identity (<0.57A RMSD) across human CEACAM1/3/5/6 vs 4.3% in mouse mCeacam1, contrasted with 40-50% divergence and ~35-55A juxtamembrane height (<220A CD45) in 8BW0 CEACAM5 A3-B3.'
   agent_access: 'Direct HTTPS download via files.rcsb.org/download/<PDB>.pdb or GraphQL metadata via data.rcsb.org/graphql.'
   caveats: 'PDB 4Y8A and 4Y88 carry a +1 N-terminal cloning Ala residue numbering offset relative to mature 4QXW numbering; always align by sequence prior to Kabsch RMSD.'
+
+- id: rcsb-pdb-human-rpa1-polr3d-polr2a-ligand-panel
+  name: Human RPA1 Fragment Co-Crystals (4IJH/4IJL/4LUO), Pol III POLR3D Cryo-EM (7A6H/7AE1) & POLR2A Alpha-Amanitin (2VUM) Panel (RCSB PDB)
+  category: structure
+  species:
+  - human
+  description: 'Verified RCSB PDB structural panel for hemizygous 1N collateral-lethality chemical tractability auditing: human RPA1 (P27694, 48 PDB entries including PPI fragment co-crystals 4IJH, 4IJL, 4LUO), human RNA Pol III subunit POLR3D (P05423, 29 cryo-EM entries including apo 7A6H and elongation complex 7AE1, zero drug co-crystals), and RNA Pol II POLR2A (P24928, 59 entries including alpha-amanitin complex 2VUM).'
+  scale: 6 anchor experimental structures across 136 UniProt-linked PDB entries (48 RPA1, 29 POLR3D, 59 POLR2A)
+  modalities:
+  - protein-structure
+  - cryo-em
+  - x-ray-crystallography
+  formats:
+  - mmcif
+  - pdb
+  - json
+  - api
+  landing_url: https://www.rcsb.org/structure/4LUO
+  download_url: https://data.rcsb.org/rest/v1/core/entry/4LUO
+  api: https://data.rcsb.org/rest/v1/core/entry/4LUO
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: RCSB Protein Data Bank
+    key_refs:
+    - PDB:4IJH
+    - PDB:4IJL
+    - PDB:4LUO
+    - PDB:7A6H
+    - PDB:7AE1
+    - PDB:2VUM
+    - UniProt:P27694
+    - UniProt:P05423
+    - UniProt:P24928
+  relevance:
+    programs:
+    - design
+    why: Directly benchmarks chemical warhead tractability for G20/G32 1N collateral-lethality degraders in EP-003-HUMAN-MSS-CRC and EP-001-HUMAN-SCLC (fragment-only uM RPA1 binders, zero POLR3D ligands, picomolar POLR2A amanitin).
+  agent_access: GET https://data.rcsb.org/rest/v1/core/entry/<PDB_ID> and https://files.rcsb.org/download/<PDB_ID>.cif (unauthenticated).
+  caveats: PDB 2VUM is eukaryotic Pol II with alpha-amanitin; UniProt human P27694/P05423/P24928 entry counts verified live via RCSB Search API v2 on 2026-12-31.
