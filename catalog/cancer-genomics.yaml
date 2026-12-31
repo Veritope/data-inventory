@@ -117223,3 +117223,189 @@
     why: 'Provides the exact curated Fetal/RSC and CBC signature definitions used in PMC12916511 for G31/G30 EP-003-HUMAN-MSS-CRC translational auditing and blinded human CRC replication.'
   agent_access: 'Direct open HTTP download of CC-BY-4.0 Springer Nature MOESM1 Excel workbook (63.7 KB); no login required.'
   caveats: 'Signature lists mix mouse and human orthologs; clinical translation to human MSS CRC is heavily confounded by 70.5% APC truncations vs 4.8% RNF43 truncations and 8.55x MSI-H enrichment of RNF43.'
+- id: pmc11494612-duplaquet-2024-pou2f3-mswisnf-sclc
+  name: mSWI/SNF Dependency in POU2F3-Positive SCLC (Duplaquet et al. Cancer Cell 2024 / PMC11494612)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: 'CC-BY-4.0 Cancer Cell 2024 primary study (PMC11494612, PMID:39029464) demonstrating mSWI/SNF (SMARCA4/SMARCA2) chromatin remodeling dependency of tuft-lineage POU2F3+ SCLC-P, providing the translational rationale for Phase 2 trial NCT07551635 (FHD-286 in POU2F3+ SCLC).'
+  scale: 'Primary SCLC cell-line, PDX, and chromatin accessibility study'
+  modalities:
+  - bulk-rna-seq
+  - clinical
+  formats:
+  - xml
+  - api
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11494612/
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11494612&retmode=xml
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Oser Lab (Dana-Farber Cancer Institute) / Cancer Cell
+    key_refs:
+    - '10.1016/j.ccell.2024.06.012'
+    - 'PMID:39029464'
+    - 'PMC11494612'
+  relevance:
+    programs:
+    - design
+    why: 'Establishes POU2F3+ SCLC-P mSWI/SNF vulnerability audited in G32 EP-001-HUMAN-SCLC (#259) against HPA v26 51-organ SMARCA4/2 toxicity and NCT07551635.'
+  agent_access: 'Open CC-BY-4.0 PMC full text via NCBI E-utilities and Europe PMC.'
+  caveats: 'POU2F3+ SCLC-P represents ~10-15% of human SCLC; systemic oral FHD-286 faces 51/51 normal-organ SMARCA4/2 expression.'
+- id: trial-nct07551635-fhd286-pou2f3-sclc
+  name: Phase 2 FHD-286 (SMARCA4/2 Inhibitor) in POU2F3-Positive SCLC (ClinicalTrials.gov NCT07551635)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Single-arm Phase 2 clinical trial (RECRUITING, target n=20) evaluating oral dual SMARCA4/2 ATPase inhibitor FHD-286 once daily in 21-day cycles in patients with platinum-pretreated POU2F3-expressing small cell lung cancer.'
+  scale: '20 planned human SCLC-P participants (Phase 2)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT07551635
+  api: https://clinicaltrials.gov/api/v2/studies/NCT07551635
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / NLM
+    key_refs:
+    - 'NCT07551635'
+  relevance:
+    programs:
+    - design
+    why: 'Live clinical testbed of dual SMARCA4/2 inhibition in EP-001-HUMAN-SCLC audited in #259.'
+  agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
+  caveats: 'Recruiting; no clinical efficacy or safety results posted yet; compare against terminated FHD-286 study NCT04879017.'
+- id: trial-nct06560645-prt7732-smarca2-terminated
+  name: Phase 1 PRT7732 Oral SMARCA2 Degrader in SMARCA4-Mutant Solid Tumors (ClinicalTrials.gov NCT06560645, Terminated)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'First-in-human Phase 1 study of oral SMARCA2-selective PROTAC degrader PRT7732 in advanced SMARCA4-mutated solid tumors (n=42), terminated by sponsor decision.'
+  scale: '42 enrolled human participants (Phase 1, TERMINATED)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT06560645
+  api: https://clinicaltrials.gov/api/v2/studies/NCT06560645
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Prelude Therapeutics
+    key_refs:
+    - 'NCT06560645'
+  relevance:
+    programs:
+    - design
+    why: 'Clinical graveyard benchmark for oral SMARCA2-selective degradation in G32 (#259).'
+  agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
+  caveats: 'Terminated for sponsor decision; summary results not yet posted on CT.gov.'
+- id: trial-nct06682806-prt3789-pembro-terminated
+  name: Phase 2 PRT3789 + Pembrolizumab in SMARCA4-Deficient NSCLC (ClinicalTrials.gov NCT06682806, Terminated)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Phase 2 study of IV SMARCA2-selective VHL PROTAC PRT3789 plus pembrolizumab in advanced SMARCA4-deficient tumors (n=6), terminated by sponsor decision.'
+  scale: '6 enrolled human participants (Phase 2, TERMINATED)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT06682806
+  api: https://clinicaltrials.gov/api/v2/studies/NCT06682806
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Prelude Therapeutics
+    key_refs:
+    - 'NCT06682806'
+  relevance:
+    programs:
+    - design
+    why: 'Clinical graveyard benchmark for PRT3789 combination therapy paired with PDB 9DTX/9DTY audit in #259.'
+  agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
+  caveats: 'Terminated early at n=6; no posted CT.gov results.'
+- id: trial-nct05639751-prt3789-smarca2-phase1
+  name: Phase 1 PRT3789 Monotherapy & Docetaxel Combo in SMARCA4-Mutant Cancers (ClinicalTrials.gov NCT05639751)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Completed Phase 1 dose-escalation and expansion trial (n=135) of IV SMARCA2-selective VHL degrader PRT3789 as monotherapy and with docetaxel in SMARCA4-mutated solid tumors.'
+  scale: '135 human participants (Phase 1, COMPLETED)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT05639751
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05639751
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Prelude Therapeutics
+    key_refs:
+    - 'NCT05639751'
+  relevance:
+    programs:
+    - design
+    why: 'Primary clinical benchmark for PRT3789 paired with PDB 9DTX/9DTY structural selectivity analysis in G32 (#259).'
+  agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
+  caveats: 'Completed; tabular results not yet posted on ClinicalTrials.gov.'
+- id: trial-nct04879017-fhd286-um-terminated
+  name: Phase 1 FHD-286 (Dual SMARCA4/2 Inhibitor) in Metastatic Uveal Melanoma (ClinicalTrials.gov NCT04879017, Terminated)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Phase 1 dose-escalation trial (n=76) of oral dual BRG1/BRM (SMARCA4/2) ATPase inhibitor FHD-286 in metastatic uveal melanoma, terminated by sponsor.'
+  scale: '76 enrolled human participants (Phase 1, TERMINATED)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT04879017
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04879017
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Foghorn Therapeutics
+    key_refs:
+    - 'NCT04879017'
+  relevance:
+    programs:
+    - design
+    why: 'Clinical graveyard benchmark for systemic oral dual SMARCA4/2 inhibition audited alongside NCT07551635 in #259.'
+  agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
+  caveats: 'Terminated for business reasons; no tabular CT.gov results posted.'
+- id: trial-nct06561685-ly4050784-smarca2-phase1
+  name: Phase 1 LY4050784 Oral SMARCA2-Selective ATPase Inhibitor in SMARCA4-Mutant Solid Tumors (ClinicalTrials.gov NCT06561685)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Active Phase 1 trial (n=340, ACTIVE_NOT_RECRUITING) evaluating oral SMARCA2-selective ATPase inhibitor LY4050784 in advanced SMARCA4-altered solid tumors.'
+  scale: '340 human participants (Phase 1, ACTIVE_NOT_RECRUITING)'
+  modalities:
+  - clinical
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT06561685
+  api: https://clinicaltrials.gov/api/v2/studies/NCT06561685
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Eli Lilly
+    key_refs:
+    - 'NCT06561685'
+  relevance:
+    programs:
+    - design
+    why: 'Active ATPase-selective SMARCA2 clinical comparator for G32 (#259), highlighting the SMARCA4-null NSCLC niche vs SMARCA4-intact SCLC.'
+  agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
+  caveats: 'No clinical results posted yet; restricted to SMARCA4-altered tumors (0% truncating prevalence in human SCLC Holdout B).'
