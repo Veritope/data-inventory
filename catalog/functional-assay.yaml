@@ -46866,10 +46866,18 @@
     why: EP-003 and G28 context for short ORF usage in colorectal models and for interpreting normal-source challenges.
   agent_access: Join each GEO sample to its SRA experiment and BioSample, then to the ENA run. Match GRCh38.p13
     short ORFs by ID. The annotation and GTF files have identical contents across all four subseries of GSE269376
-    (PRJNA1121277). The other three are GSE269370, GSE269371, GSE269372.
+    (PRJNA1121277). The other three are GSE269370, GSE269371, GSE269372. The 54 count columns 9–62 in file order
+    map to GSM8314050 through GSM8314103 in ascending order and SRR29323012 through SRR29322959 in descending
+    order. The two original SRA filenames per sample match the count label plus _1.fq.gz and _2.fq.gz. These
+    are distinct from ENA-generated FASTQ labels. SM4 columns 19–84 contain 33 directed log2FC and adjusted
+    p-value pairs. NA denotes Naive. Letters A–E in Abm (HCEC-1CT) and Caco2 correspond to Naive, LPS, IL-22,
+    TNFa and IFNg. In CCD these letters mean Naive, TNFa, IL-1b, OSM and TGFb. PBMC A–C mean Naive, anti-CD3/CD28
+    and LPS. Suffixes 1–3 identify the listed replicates.
   caveats: The treatment panels differ across sources. Resolve the letter codes in the count matrix before assigning
     exposures. The pooled ribosome libraries in GSE269371 cannot provide a per-treatment match. The annotation
     lists 24,201 models. Only 24,199 have exons and count rows. The count table Length field differs from the
     spliced exon length. The table includes 60,649 other features and fractional values. RNA expression cannot
     establish translation. The byte total refers to the FASTQ files in the ENA report. Commercial and redistribution
-    rights remain unverified.
+    rights remain unverified. Sorting by ascending SRR or BioSample misassigns all 54 groups. Sorting by SRS
+    retains groups but misassigns four replicates. Use original sample labels, preserve literal NA in condition
+    names and retain fractional counts. Replicate labels do not prove independent donors.
