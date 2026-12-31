@@ -14971,3 +14971,36 @@
   caveats: Check cell, library and culture labels before analysis. Run counts cannot establish the numbers of
     independent cells, clones or donors. The catalogue covers public metadata. RNA measurements alone cannot establish
     HLA presentation or normal tissue safety.
+
+- id: lucas-plus-2026-lung-snrna-atlas-pmc13893585
+  name: LuCaS+ 2.5M-Nucleus FFPE Lung Cancer Atlas & MOESM4 Clinical Survival Workbook (Nature Cancer 2026 / PMC13893585)
+  category: single-cell
+  species:
+  - human
+  description: 'Open-access Nature Cancer Nov 2026 single-nucleus RNA-seq atlas (LuCaS+) profiling 2.5M FFPE nuclei across 366 human NSCLC patients (230 LUAD, 136 LUSC; Berlin n=304 and Cologne n=60; 59.9% FFPE blocks >10 years old) with unread 41-sheet MOESM4 source workbook containing 5,000 scMP gene correlations (ED3A), cell-type marker expression (ED1B), center/block-age QC (ED2/ED8), Grade/Ki67/TTF1/scMP (ED5A), individual OS & relapse times across UICC I-IV (ED6A/ED6B), full vs clinical survival model predictions (ED7A, n=142 LUAD), and 165 TME cluster survival coefficients (F4E).'
+  scale: '366 human NSCLC patients; 2.5M FFPE nuclei; 41 MOESM4 source tables'
+  modalities:
+  - snrna-seq
+  - spatial-transcriptomics
+  - clinical
+  formats:
+  - xlsx
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13893585/
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-026-01260-w/MediaObjects/43018_2026_1260_MOESM4_ESM.xlsx
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13893585
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Charite Berlin / University of Cologne / Nature Cancer
+    key_refs:
+    - 10.1038/s43018-026-01260-w
+    - PMID:43020953
+    - PMC13893585
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Critical G29/G33/EP-001 benchmark: exposes squamous-basal vs AT2 lineage confounding in scMP, FFPE ambient-RNA bleed in F4E TME coefficients, and enables decontaminated 7-gene immune-permissive stratification for LS-SCLC.'
+  agent_access: 'Open CC-BY-4.0 PMC XML via NCBI E-utilities and Springer Nature ESM MOESM4 xlsx workbook.'
+  caveats: 'Contains 0 SCLC patients; 59.9% of FFPE blocks are >10 years old with cross-lineage ambient-RNA contamination in ED1B/F4E (e.g. TRAC/MS4A1/MARCO/JCHAIN in apCAFs); ED7A clinical_model_pred sets all 79 Stage I patients to constant 0.0 (C-index 0.6235 < raw UICC 0.6504).'
