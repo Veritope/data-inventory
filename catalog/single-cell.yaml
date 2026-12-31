@@ -4297,6 +4297,8 @@
   accessions:
   - GSE307398
   - PRJNA1320659
+  - SRP617767
+  - NCT03396926
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
@@ -4313,10 +4315,9 @@
     No duplicate feature and barcode coordinates were found. Matrix entries are unsorted.
   caveats: The samples are a subset of the trial. The titles denote pembrolizumab plus capecitabine, with the
     second sample before cycle two. Confirm timing of other agents separately. MSS or pMMR eligibility does
-    not establish a direct assay for each donor. Cell recovery varies widely, from 784 to 12,476 barcodes.
-    Confirm reuse conditions.
-
-
+    not establish a direct assay for each donor. Cell recovery varies widely, from 784 to 12,476 barcodes. Confirm
+    reuse conditions. NCT03396926 enrolled 44 and PMID 41826077 reports 40 evaluable. GEO has 12 records representing
+    six nominal liver pairs. Verify actual sampling time and clinical membership for each specimen.
 - id: geo-gse326101-mss-crc-maya-visium
   name: MAYA spatial profiles in metastatic MSS colorectal cancer (GEO GSE326101)
   category: single-cell
@@ -4338,6 +4339,8 @@
   accessions:
   - GSE326101
   - PRJNA1443349
+  - SRP686986
+  - NCT03832621
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
@@ -4349,11 +4352,13 @@
     - presentation
     - design
     why: EP-003 spatial and treatment context for metastatic biopsies with a defined trial setting.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
-  caveats: The mixed timepoint label requires block-level review before pairing. Spots are nested within
-    specimens. Dataset reuse terms unverified.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match
+    its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction. RAW.tar
+    is a GEO bundle and does not guarantee sequencing reads.
+  caveats: The mixed timepoint label requires block-level review before pairing. Spots are nested within specimens.
+    Dataset reuse terms unverified. MAYA (NCT03832621) enrolled 135. The eight GEO links refer to spatial measurements.
+    Neither that trial total nor the paired tissue and blood description in PMID 42034603 establishes the number
+    of assayed patients for each modality.
 - id: geo-gse316301-mss-crc-oligometastatic-blood
   name: Circulating cells in resectable oligometastatic MSS colorectal cancer (GEO GSE316301)
   category: single-cell
@@ -4374,29 +4379,36 @@
   accessions:
   - GSE316301
   - PRJNA1402258
+  - SRP661810
+  - NCT02837263
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - PMID:41671077
     - 10.1158/1078-0432.ccr-25-2780
-    verified_on: '2026-12-28'
+    - 10.1158/1078-0432.c.8542445
+    - 10.1158/1078-0432.32709659
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     - design
     why: EP-003 longitudinal circulating-cell context around treatment and resection.
-  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
-    match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
-  caveats: The primary tumor matrix and survival findings in the paper are separate measurements. Resolve
-    probe-based versus whole-transcriptome library preparation. Dataset reuse terms unverified.
+  agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match
+    its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction. RAW.tar
+    is a GEO bundle and does not guarantee sequencing reads.
+  caveats: The primary tumor matrix and survival findings in the paper are separate measurements. Resolve probe-based
+    versus whole-transcriptome library preparation. Dataset reuse terms unverified. GEO describes MSS. The registry
+    permitted low instability or a repair-status route. Supplement S2 reports 15 of 15 repair proficient with
+    no patient-level link to these 24 PBMC records. Preserve the 11 nominal blood pairs separately from the
+    trial and S5 groups.
 - id: geo-gse235917-crc-meditreme-single-cell
   name: MEDITREME tumor and serial blood single-cell companion (GEO GSE235917)
   category: single-cell
   species:
   - human
-  description: Six blood libraries cover three visits and two tumor libraries correspond to surgery. Files
-    include a 5-prime count matrix with 16,111 barcode columns and companion clonotype tables.
+  description: Six blood libraries cover three visits and two tumor libraries correspond to surgery. Files include
+    a 5-prime count matrix with 16,111 barcode columns and companion clonotype tables.
   scale: 8 GEO sample records
   modalities:
   - single-cell-rna-seq
@@ -4413,21 +4425,28 @@
   accessions:
   - GSE235917
   - PRJNA988035
+  - SRP446175
+  - GSE235920
+  - PRJNA988032
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - PMID:37563240
     - 10.1038/s41591-023-02497-z
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     - design
     why: EP-003 can compare compartments in the setting of GSE235919.
   agent_access: Read the public GEO SOFT record for design and platforms. The direct link selects 5prim_matrix.mtx.gz.
-    Use !Series_supplementary_file for all 7 file links.
+    Use !Series_supplementary_file for all 7 file links. Parent GSE235920 (PRJNA988032) groups 34 bulk and eight
+    single-cell GEO records from MEDITREME. Use SRP446175 to check the study link for this subseries. The parent
+    contributes no separate assay.
   caveats: The 34-person design text describes the wider RNA analysis. This deposit has eight sample records.
-    Confirm barcode origins, patient overlap and MSS status. Dataset reuse terms unverified.
+    Confirm barcode origins, patient overlap and MSS status. Dataset reuse terms unverified. NCT03202758 enrolled
+    57 participants. PMID 37563240 reports status for 51, including 48 MSS, and separately reports RNA sequencing
+    for 36 and exomes for 37. Assay membership and the link to the 34 bulk GEO records need explicit verification.
 - id: geo-gse236384-mss-crc-distant-colon
   name: MSS colorectal tumors and distant colon single-cell immune profiles (GEO GSE236384)
   category: single-cell
@@ -5499,7 +5518,11 @@
     maintainer: MD Anderson Cancer Center / NCBI GEO
     key_refs:
     - PMID:42167227
-    verified_on: '2026-12-28'
+    - 10.1016/j.ccell.2026.04.009
+    - PMID:40799551
+    - 10.1101/2025.08.05.668666
+    - PMC12340827
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - design
@@ -5509,9 +5532,10 @@
     individually. The field and phenotype key is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293124/suppl/GSE293124_README_sample_annotations.txt
     and the series-level summary is https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293124/suppl/GSE293124_expression_matrix_Alonso.csv.gz
   caveats: Some fields are unmapped. Slides 5 and 6 have unlabeled fluorescence channels in place of explicit
-    PanCK and CD45 names. Target sets differ. Tissue site changes occur in three of seven paired baseline
-    and resistant cases. Late and resistant are distinct. Confirm MSS status and reuse terms.
-
+    PanCK and CD45 names. Target sets differ. Tissue site changes occur in three of seven paired baseline and
+    resistant cases. Late and resistant are distinct. Confirm MSS status and reuse terms. PubMed links PMID
+    42167227 to PMID 40799551 as an update of that preprint. Count the two reports together. Their bibliographic
+    relationship does not resolve patient MSS status or repeated tissue sites.
 - id: geo-gse312260-crc-organoid-irinotecan
   name: Single-cell RNA profiles in colorectal organoids with different irinotecan response labels (GSE312260)
   category: single-cell
@@ -14809,3 +14833,141 @@
     the series directory and retain the sample mapping.
   caveats: Preserve donor and condition nesting. The linked islet peptide study cannot assign each ligand to
     one cell type. Dataset-specific redistribution and commercial reuse terms remain unverified.
+- id: human-erp108653-rna-context
+  name: Naive and primed human embryonic stem cells by single-cell RNA sequencing (ERP108653)
+  category: single-cell
+  species:
+  - human
+  description: Human RNA-seq study indexed in ENA as “Single-cell RNA-seq of naive and primed human embryonic
+    stem cells”. Historical control review flagged this series for specimen or experimental context.
+  scale: 2,687 public human RNA-seq run records
+  modalities:
+  - scrna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/ERP108653
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP108653&result=read_run&fields=study_accession,secondary_study_accession,tax_id,scientific_name,library_strategy,library_source,library_layout,read_count,base_count&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - ERP108653
+  - PRJEB26646
+  - E-MTAB-6819
+  provenance:
+    maintainer: European Nucleotide Archive via INSDC
+    key_refs:
+    - https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP108653&result=study&fields=study_accession,secondary_study_accession,study_title,study_alias,first_public&format=tsv&limit=0
+    - https://snaptron.cs.jhu.edu/data/srav3h/samples.tsv
+  relevance:
+    programs:
+    - presentation
+    why: Check study identity and sample context before using transcript evidence to assess antigen sources or
+      exclude normal expression.
+  agent_access: Read the public ENA run report and verify study_accession PRJEB26646 and secondary_study_accession
+    ERP108653. Only metadata were reviewed. Check specimen conditions and source rights before use.
+  caveats: The naive and primed states describe cultured human embryonic stem cells. Run totals can include repeated
+    specimens. These metadata cannot establish normal tissue safety, HLA presentation or clinical subtype.
+- id: human-erp109532-rna-context
+  name: Induced human neural border stem cells by single-cell RNA sequencing (ERP109532)
+  category: single-cell
+  species:
+  - human
+  description: Human RNA-seq study indexed in ENA as “Single cell RNA-sequencing of induced Neural Border Stem
+    Cells”. Historical control review flagged this series for specimen or experimental context.
+  scale: 336 public human RNA-seq run records
+  modalities:
+  - scrna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/ERP109532
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP109532&result=read_run&fields=study_accession,secondary_study_accession,tax_id,scientific_name,library_strategy,library_source,library_layout,read_count,base_count&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - ERP109532
+  - PRJEB27453
+  - E-MTAB-6911
+  provenance:
+    maintainer: European Nucleotide Archive via INSDC
+    key_refs:
+    - https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP109532&result=study&fields=study_accession,secondary_study_accession,study_title,study_alias,first_public&format=tsv&limit=0
+    - https://snaptron.cs.jhu.edu/data/srav3h/samples.tsv
+  relevance:
+    programs:
+    - presentation
+    why: Check study identity and sample context before using transcript evidence to assess antigen sources or
+      exclude normal expression.
+  agent_access: Read the public ENA run report and verify study_accession PRJEB27453 and secondary_study_accession
+    ERP109532. Only metadata were reviewed. Check specimen conditions and source rights before use.
+  caveats: Induced neural border cells provide a developmental model. Their expression cannot establish adult
+    tissue levels. Run totals can include repeated specimens. These metadata cannot establish normal tissue safety,
+    HLA presentation or clinical subtype.
+- id: human-erp111522-rna-context
+  name: Single-cell RNA sequencing of dopamine neurons in a Parkinson’s disease model (ERP111522)
+  category: single-cell
+  species:
+  - human
+  description: Human RNA-seq study indexed in ENA as “Exploiting cellular heterogeneity through single cell sequencing
+    reveals HDAC4 as a regulator of cellular phenotypes in Parkinson’s dopamine neurons”. Historical control review
+    flagged this series for specimen or experimental context.
+  scale: 568 public human RNA-seq run records including 567 linked historical SRAv3h runs
+  modalities:
+  - scrna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/ERP111522
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP111522&result=read_run&fields=study_accession,secondary_study_accession,tax_id,scientific_name,library_strategy,library_source,library_layout,read_count,base_count&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - ERP111522
+  - PRJEB29235
+  - E-MTAB-7303
+  provenance:
+    maintainer: European Nucleotide Archive via INSDC
+    key_refs:
+    - https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP111522&result=study&fields=study_accession,secondary_study_accession,study_title,study_alias,first_public&format=tsv&limit=0
+    - https://snaptron.cs.jhu.edu/data/srav3h/samples.tsv
+  relevance:
+    programs:
+    - presentation
+    why: Check study identity and sample context before using transcript evidence to assess antigen sources or
+      exclude normal expression.
+  agent_access: Read the public ENA run report and verify study_accession PRJEB29235 and secondary_study_accession
+    ERP111522. Only metadata were reviewed. Check specimen conditions and source rights before use.
+  caveats: A normal field in historical metadata occurs in a disease study. Check cell identity and donor grouping.
+    Run totals can include repeated specimens. These metadata cannot establish normal tissue safety, HLA presentation
+    or clinical subtype.
+- id: human-srp215251-transcript-context
+  name: Single-cell expression and DNMT3A/B loss in human embryonic stem cells (GSE134483)
+  category: single-cell
+  species:
+  - human
+  description: Public RNA sequencing records from a human embryonic stem cell study of methyltransferase loss
+    and cell-to-cell expression variability.
+  scale: 1,188 human-labelled ENA run records
+  modalities:
+  - scrna-seq
+  formats:
+  - tsv
+  landing_url: https://www.ebi.ac.uk/ena/browser/view/SRP215251
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP215251&result=read_run&fields=study_accession,secondary_study_accession,tax_id,scientific_name,library_strategy,library_source,library_layout,read_count,base_count&format=tsv&limit=0
+  access: open
+  license: unknown
+  accessions:
+  - GSE134483
+  - SRP215251
+  - PRJNA555321
+  provenance:
+    maintainer: European Nucleotide Archive via INSDC and NCBI GEO
+    key_refs:
+    - https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP215251&result=study&fields=all&format=tsv&limit=0
+  relevance:
+    programs:
+    - presentation
+    why: Check the source and context of transcripts before interpreting evidence for alternative antigen expression.
+  agent_access: Read the ENA metadata for PRJNA555321 and SRP215251. Filter tax_id to 9606 and review sample labels,
+    library strategy and usage rights before analysis.
+  caveats: Check cell, library and culture labels before analysis. Run counts cannot establish the numbers of
+    independent cells, clones or donors. The catalogue covers public metadata. RNA measurements alone cannot establish
+    HLA presentation or normal tissue safety.

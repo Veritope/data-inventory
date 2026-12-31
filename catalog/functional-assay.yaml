@@ -1894,10 +1894,11 @@
   category: functional-assay
   species:
   - human
-  description: The ribosome profiling subseries covers Caco-2, HCEC-1CT, CCD-18Co and PBMC preparations
-    following exposure to inflammatory or fibrotic stimuli. Processed short ORF coordinates, intersection
-    summaries and counts accompany eight public read libraries.
-  scale: 8 libraries, two pools per cell source, 796,017,849 deposited reads
+  description: The ribosome profiling subseries covers Caco-2, HCEC-1CT, CCD-18Co and PBMC preparations following
+    exposure to inflammatory or fibrotic stimuli. Processed short ORF coordinates, intersection summaries and
+    counts accompany eight public read libraries.
+  scale: 8 libraries, two pools per cell source, 796,017,849 deposited reads. The count table has 24,199 short
+    ORF rows.
   modalities:
   - ribosome-profiling
   - translation
@@ -1915,22 +1916,30 @@
   accessions:
   - GSE269371
   - PRJNA1121289
+  - SRP512529
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - PMID:39497054
     - 10.1186/s12864-024-10948-1
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - presentation
-    why: EP-003 G28 comparison of coding-frame signal and local splice-spanning footprints in transformed
-      and nonmalignant sources.
-  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Resolve runs via PRJNA1121289.
-    Use the GEO count table with the coordinate and intersection tables. Retain library-specific read
-    length and frame calibration for raw analyses.
-  caveats: A subseries of GSE269376. Stimuli were pooled, so these are not independent patient samples
-    or untreated mucosa. Overlapping ORFs require frame and mapping checks. Ribosome occupancy does not
-    establish HLA presentation. Dataset redistribution and commercial terms are unverified.
+    why: EP-003 G28 comparison of coding-frame signal and local splice-spanning footprints in transformed and
+      nonmalignant sources.
+  agent_access: GEO SOFT and HTTPS supplement endpoints checked 2026-12-27. Resolve runs via PRJNA1121289. Use
+    the GEO count table with the coordinate and intersection tables. Retain library-specific read length and
+    frame calibration for raw analyses. Join each GEO sample to its SRA experiment and BioSample, then to the
+    ENA run. ENA calls the ribosome profiling strategy OTHER. Match GRCh38.p13 short ORFs by ID. The annotation
+    and GTF files have identical contents across all four subseries of GSE269376 (PRJNA1121277). The other three
+    are GSE269370, GSE269372, GSE269374.
+  caveats: A subseries of GSE269376. Stimuli were pooled, so these are not independent patient samples or untreated
+    mucosa. The annotation lists 24,201 models. Only 24,199 have exons and count rows. The count table Length
+    field differs from the spliced exon length. Overlapping regions require position and frame checks. Counts
+    alone cannot confirm translation of a particular peptide. The byte total refers to the FASTQ files in the
+    ENA report. Commercial and redistribution rights remain unverified.
+  size_bytes: 16224279122
 - id: mitotic-arrest-ribosome-profiling-gse281253
   name: Mitotic arrest and upstream ORF translation (GSE281253)
   category: functional-assay
@@ -4320,11 +4329,11 @@
   category: functional-assay
   species:
   - human
-  description: The public trial appendix reports exposure by previous treatment and chemotherapy-free
-    interval, adverse events and response for the SCLC dose expansion. Article figures report paired pharmacodynamic
-    biopsy measurements and longitudinal circulating tumor DNA.
-  scale: 21 treated in the SCLC expansion, 20 with paired biopsies obtained and 12 pairs evaluable for
-    pharmacodynamic immunohistochemistry.
+  description: The public trial appendix reports exposure by previous treatment and chemotherapy-free interval,
+    adverse events and response for the SCLC dose expansion. Article figures report paired pharmacodynamic biopsy
+    measurements and longitudinal circulating tumor DNA.
+  scale: 21 treated in the SCLC expansion, 20 paired biopsies obtained, 12 pairs evaluable for CC3 and pHH3,
+    7 expression pairs meeting the tumor content threshold and 20 serial plasma contributors.
   modalities:
   - clinical
   - immunohistochemistry
@@ -4344,17 +4353,24 @@
     key_refs:
     - 10.1038/s41416-026-03414-0
     - PMID:41933194
-    verified_on: '2026-12-28'
+    - 10.1038/s41416-023-02185-2
+    - PMID:36871042
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - design
     why: G27 and G31. Compare evidence of pharmacodynamic changes against observed response and hematologic
       toxicity after platinum therapy.
-  agent_access: Read the six DOCX appendix tables, including chemotherapy-free interval, safety and response.
-    Biomarker measurements are illustrated in article figures. The trial record includes additional cohorts.
-  caveats: Single-arm, selected expansion. The tables provide aggregate data and lack joint biomarker-response
-    labels for full replay. The article uses CC BY 4.0. Verify supplemental reuse rights.
-
+  agent_access: Read the six DOCX tables for exposure, safety and response. See PMC13184323 sections 3, 7, 10,
+    11, 14 and 20 for assays and timing. Additional immunohistochemistry, in situ hybridization and expression
+    involve 38, 26 and 34 specimens, respectively, including archival material. The expression analysis required
+    at least 20% tumor content. The earlier dose escalation in PMC10147685 involved 51 people with advanced
+    solid tumors. NCT02579226 includes both phases.
+  caveats: Single-arm expansion with distinct assay subsets. Joint biomarker and response data are incomplete.
+    The text gives 3–7 days versus 72–120 hours for biopsy timing. Supplementary Table 3 lists a minimum of
+    one cycle despite 11 of 11 at two or more without prior immunotherapy. Table 4 prints 5.0% for 4 of 8 at
+    four or more cycles in the group with an interval below 90 days. The fraction is 50%. Preserve both source
+    values. Verify supplemental rights separately from article CC BY 4.0 and respect sponsor data access requirements.
 - id: crc-pdo-smabers-hub-optic
   name: HUB-Cancer and OPTIC metastatic CRC organoid clinical and assay QC data (Smabers 2024)
   category: functional-assay
@@ -29921,8 +29937,8 @@
   category: functional-assay
   species:
   - human
-  description: Serial biopsy measurements of MET, phosphorylated MET and epithelial or mesenchymal markers
-    alongside clinical response and cohort survival summaries.
+  description: Serial biopsy measurements of MET, phosphorylated MET and epithelial or mesenchymal markers alongside
+    clinical response and cohort survival summaries.
   scale: Table 1 describes 87 people. Table 6 reports five paired biopsy sets.
   modalities:
   - clinical
@@ -29944,7 +29960,9 @@
     key_refs:
     - 10.1158/1078-0432.CCR-13-1330
     - 10.1158/1078-0432.22448093.v1
-    verified_on: '2026-12-28'
+    - PMID:24284055
+    - 10.1158/1078-0432.22448096.v1
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - design
@@ -29952,10 +29970,12 @@
     why: G31. Direct prior and relapse tumor assessments in small cell lung cancer.
   agent_access: The public Figshare metadata record links to the licensed file. Read Tables 1–6, with Figure
     7 in a separate PDF. Table 6 uses asterisks for radiation exposure. Other records for this study include
-    https://api.figshare.com/v2/articles/22448096.
+    https://api.figshare.com/v2/articles/22448096. Version 1 metadata list one PDF per record. The 122,688-byte
+    supplement is 22448093 and the 41,020-byte figure is 22448096.
   caveats: The serial subset is small and selected. Some markers lack an assessment. Baseline survival analyses
     and serial response evidence have different denominators. The license applies to the listed Figshare records.
-    Check separate terms for the parent publication.
+    Check separate terms for the parent publication. PMID 24284055 also links to the H69M cell-line series GSE45120.
+    Keep cell-line arrays separate from the clinical biopsy counts.
 - id: aacr-sclc-bmn673-repair-proteins
   name: Small cell lung cancer DNA repair protein response plots
   category: functional-assay
@@ -38773,6 +38793,7 @@
   - survival
   formats:
   - xml
+  - doc
   landing_url: https://europepmc.org/articles/PMC5672930
   license: CC-BY-4.0
   license_url: https://creativecommons.org/licenses/by/4.0/
@@ -38780,6 +38801,7 @@
   accessions:
   - PMC5672930
   - 2007-006701-25
+  - NCT00972881
   provenance:
     maintainer: Gollins et al. via NLM PubMed Central
     key_refs:
@@ -38794,14 +38816,17 @@
     why: G31. Check whether an apparent association with resistance could arise from response-dependent availability
       of resection tissue.
   agent_access: Use clinical Results and Tables 3 to 6 in the article XML. Preserve assay and visit definitions.
-    Keep matched and unmatched counts separate.
+    Keep matched and unmatched counts separate. Follow CRUK-UCL-EXCITE to NCT00972881, which also reports 82
+    participants. The three PMC attachments bjc2017294x1.doc through bjc2017294x3.doc cover text, figures and
+    tables. Size includes the XML and these three files.
   caveats: No resection mutation status was available for the 24 excellent clinical or pathological responders.
     The two visits have different opportunities to detect mutations. Surgery after preoperative therapy differs
     from progression sampling. No MSS-specific inference. Article CC BY 4.0 subject to separate credits. No
-    independent license assumed for raw data or supplements.
+    independent license assumed for raw data or supplements. The reported RAS discrepancies in 24 of 52 matched
+    pairs are a separate count from 24 responders lacking a resection mutation result. Do not infer a molecular
+    change in those without both assessments.
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5672930.1/PMC5672930.1.xml
-  size_bytes: 120327
-
+  size_bytes: 319495
 - id: pmc7297950-msk-maspin-tables
   name: Colorectal maspin staining and survival tables at MSK (Tanaka et al. 2020)
   category: functional-assay
@@ -39875,6 +39900,12 @@
   accessions:
   - PXD047207
   - IPX0005221000
+  - IPX0005221001
+  - IPX0005221002
+  - IPX0005221003
+  - IPX0005221004
+  - IPX0005221005
+  - IPX0005221006
   license: Author terms for raw MS data, non-commercial purposes only under controlled access
   license_url: https://download.iprox.org/IPX0005221000/IPX0005221006/Data%20description.txt
   access: controlled-access
@@ -39892,11 +39923,12 @@
   agent_access: The iProX PROXI response and ProteomeXchange XML agree on all 955 file roles and locations after
     normalizing the protocol. Project IPX0005221006 includes a public five-sheet protein matrix and Data description.txt.
     The notice requires a request to the corresponding author for raw data on privacy grounds. No raw spectra
-    retrieved.
+    retrieved. Six child folders (IPX0005221001 through IPX0005221006) account for 540, 101, 107, 58, 115 and
+    27 raw references in that order. These identifiers partition the same study. The last folder also holds the
+    public matrix and access notice.
   caveats: The CC BY article license does not grant open reuse of restricted raw data. Check terms separately
     for supporting files. Count participants separately from timepoints and injections. These plasma profiles
     do not establish microsatellite status, tumor origin or HLA presentation.
-
 - id: pxd002449-breast-cell-line-proteomics
   name: Paired human breast cancer cell-line labels in PXD002449
   category: functional-assay
@@ -46520,3 +46552,481 @@
     or count the two repository copies as replication. Cumulative incidence at fixed days is distinct from
     all-follow-up event counts. The two tables have different coverage and do not identify individual transitions.
     Article and file carry CC BY 4.0. No underlying participant rights inferred.
+- id: pxd035748-goyal-silac-proteome
+  name: Goyal nascent protein SILAC data with H1299 perturbation channels (PXD035748)
+  category: functional-assay
+  species:
+  - human
+  description: Shotgun mass spectrometry and MaxQuant search outputs from the study of transcriptional responses
+    to epigenetic perturbation. The community sample sheet links 54 acquisitions to NCI-H1299, a human non-small
+    cell lung carcinoma line. Each has a light pre-existing protein pool, a medium vehicle channel and a heavy
+    combination channel.
+  scale: 111 RAW files, two search ZIP archives and one community SDRF. The 162 SDRF rows describe seven biological
+    replicate labels and 54 fractionated acquisitions.
+  size_bytes: 195781028375
+  modalities:
+  - proteomics
+  - mass-spectrometry
+  - SILAC
+  formats:
+  - Thermo RAW
+  - ZIP
+  - TSV
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD035748
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/09/PXD035748/
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD035748
+  access: open
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD035748
+  accessions:
+  - PXD035748
+  provenance:
+    maintainer: Goyal et al. via PRIDE
+    key_refs:
+    - 10.1038/s41467-023-42417-w
+    - PMID:37872136
+  last_updated: '2023-09-13'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: A protein-level comparison for evaluating translation evidence alongside the HLA data in PXD035750. Useful
+      for checking source expression and assay differences in human cancer models.
+  agent_access: Read the project API and paginate https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD035748/files?pageSize=100&page=0
+    through page 1. Match the three channels in PXD035748_community_annotated.sdrf.tsv by exact RAW filename.
+    The two pages cover 114 distinct file IDs. The API supplies checksums for 113, omitting the design sheet.
+  caveats: Partial submission. The community SDRF covers 54 of 111 RAW files. Leave the other 57 unassigned without
+    a separate mapping. Channel rows and fractions within a replicate do not add independent models. The medium
+    source names use DMSO while the treatment factor says untreated. The heavy channel records decitabine plus
+    pracinostat. Shared publication and H1299 context with PXD035750. This protein assay cannot establish HLA
+    display, independent prevalence, treatment response in patients or selectivity in SCLC or MSS colorectal cancer.
+
+- id: ht29-gse41364-demethylation-array
+  name: HT-29 colorectal expression arrays across demethylation conditions (GSE41364)
+  category: functional-assay
+  species:
+  - human
+  description: Affymetrix Human Genome U133 Plus 2.0 expression profiles for human HT-29 colorectal cells under
+    three exposure conditions. Each condition has three biological replicate labels.
+  scale: Nine array profiles and 54,675 probe sets in the series matrix
+  modalities:
+  - microarray
+  - gene-expression
+  - cell-lines
+  - perturbation
+  formats:
+  - txt
+  - gzip
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE41364&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41364/matrix/GSE41364_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE41364
+  - GPL570
+  - PRJNA176692
+  provenance:
+    maintainer: NCBI GEO
+    key_refs:
+    - PMID:23902433
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Check cross-platform host gene responses before attributing an RNA change to a particular translated
+      sequence.
+  agent_access: Use the GEO matrix for the processed probe values and GPL570 to audit mapping ambiguity. The
+    GEO supplement directory contains GSE41364_RAW.tar. Resolve the sequencing arm separately with GSE41586.
+  caveats: GSE41588 groups both platforms. All nine sample titles match those in GSE41586 under different accessions.
+    Do not count the two platforms as independent biological replication. Probe intensity cannot resolve a peptide
+    or establish its presentation. Verify reuse rights before redistribution.
+
+- id: gse116936-colon-organoid-inflammatory-rna
+  name: Human colon epithelial organoid RNA under inflammatory conditions (GSE116936)
+  category: functional-assay
+  species:
+  - human
+  description: Human colonic epithelial organoids profiled under control, TNF, PGE2 and combined conditions.
+    The sample records describe passage seven. The deposit provides individual gene count tables.
+  scale: Four conditions with three libraries each. All 12 tables contain 34,700 distinct labels including 92
+    ERCC controls and 28 ENSGR identifiers. ENA lists 12 paired runs, 24 FASTQs and 44,294,481,648 compressed
+    bytes.
+  size_bytes: 44294481648
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - tsv
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116936&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA480657&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116936/matrix/GSE116936_series_matrix.txt.gz
+  accessions:
+  - GSE116936
+  - PRJNA480657
+  - SRP153049
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:30190207
+    - 10.1016/j.ebiom.2018.08.040
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Assess host gene expression in an inflamed epithelial model alongside separate colon crypt and tumor
+      cohorts.
+  agent_access: GEO lists a sample matrix and a tar archive of 12 compressed tables. Each member maps to a GEO
+    sample. Series metadata describe RSEM abundance counts with GENCODE v19. Preserve the diagnostic rows and
+    historical gene names. GEO sample and platform tables agree with both ENA reports on experiment and BioSample
+    identifiers. ENA lists two FASTQ paths with sizes and MD5 values per run. No FASTQ reads were inspected.
+  caveats: Three source labels per condition do not establish independent donors. The organoids represent a model.
+    Transcript abundance cannot identify an alternative translated frame or an HLA ligand. Verify study terms
+    before reuse or redistribution.
+- id: gse115218-tf1-clones-lineage
+  name: TF1 cell model lineage and transcriptome controls from GSE115218
+  category: functional-assay
+  species:
+  - human
+  description: One arm of GSE115218 (PRJNA474183). Seven series cover the TF1 clone and barcoding arms. Five
+    had clone-level bulk or single-cell RNA, chromatin and mitochondrial measurements. Two additional series
+    cover related bulk ATAC and single-cell RNA from a barcoding experiment.
+  scale: The child series contain 468 RNA runs, 166 ATAC runs and 94 runs labeled OTHER in the single-cell mitochondrial
+    arm. Eight sample titles carry pos or neg tokens. ENA lists 728 paired runs, 1,456 FASTQs and 140,228,292,821
+    compressed bytes.
+  size_bytes: 140228292821
+  modalities:
+  - bulk-rna-seq
+  - single-cell-rna-seq
+  - atac-seq
+  formats:
+  - fastq
+  - tsv
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115218&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA474186&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE115nnn/GSE115208/matrix/GSE115208_series_matrix.txt.gz
+  accessions:
+  - GSE115208
+  - PRJNA474186
+  - SRP149534
+  - GSE115209
+  - PRJNA474188
+  - SRP149538
+  - GSE115210
+  - PRJNA474187
+  - SRP149535
+  - GSE115211
+  - PRJNA474191
+  - SRP149536
+  - GSE115212
+  - PRJNA474190
+  - SRP149537
+  - GSE118202
+  - PRJNA484872
+  - SRP156531
+  - GSE118203
+  - PRJNA484873
+  - SRP156532
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:30827679
+    - 10.1016/j.cell.2019.01.022
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Evaluate modality coverage and technical structure in a hematopoietic cell model. This is a comparator
+      for transcriptome analysis.
+  agent_access: Use GSE115208 through GSE115212 and GSE118202 through GSE118203 only. GEO labels GSE115212 as
+    the mitochondrial arm. Its ENA strategy is OTHER. GEO sample and platform tables agree with both ENA reports
+    on experiment and BioSample identifiers. ENA lists two FASTQ paths with sizes and MD5 values per run. No
+    FASTQ reads were inspected. Each accession triplet identifies one child series, BioProject and sequence study.
+    The API below covers the first child. Query other children separately.
+  caveats: The model does not provide independent tumor subjects. Do not add the sibling primary hematopoietic
+    or colorectal samples to this count. These data cannot establish peptide presentation. Verify study terms
+    before reuse or redistribution.
+
+- id: caco2-ribosome-profiling-gse269370
+  name: Caco-2 ribosome profiling across differentiation and micelle conditions (GSE269370)
+  category: functional-assay
+  species:
+  - human
+  description: Ribosome profiling of Caco-2 cultures in four states, with two libraries per state. These include
+    undifferentiated cells and three differentiated groups with control, lipid micelle or micelle without lipid
+    labels.
+  scale: 8 samples and 8 single-end runs on the Illumina HiSeq 4000. ENA lists 8 FASTQ files. The count table
+    contains 24,199 feature rows.
+  size_bytes: 10724853283
+  modalities:
+  - ribosome-profiling
+  - translation
+  - small-orfs
+  formats:
+  - fastq
+  - tsv
+  - gtf
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269370
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269370/suppl/GSE269370_RiboSeq.Caco2.smORFs_combined.countTable.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1121290&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - GSE269370
+  - PRJNA1121290
+  - SRP512518
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and ENA
+    verified_on: '2026-12-30'
+    key_refs: &id001
+    - PMID:39497054
+    - 10.1186/s12864-024-10948-1
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 context for short ORF usage in colorectal models and for interpreting normal-source challenges.
+  agent_access: Join each GEO sample to its SRA experiment and BioSample, then to the ENA run. ENA calls the
+    ribosome profiling strategy OTHER. Match GRCh38.p13 short ORFs by ID. The annotation and GTF files have identical
+    contents across all four subseries of GSE269376 (PRJNA1121277). The other three are GSE269371, GSE269372,
+    GSE269374.
+  caveats: These are cultures of a single cell line. The RNA companion GSE269372 has three libraries per condition.
+    The annotation lists 24,201 models. Only 24,199 have exons and count rows. The count table Length field differs
+    from the spliced exon length. Overlapping regions require position and frame checks. Counts alone cannot
+    confirm translation of a particular peptide. The byte total refers to the FASTQ files in the ENA report.
+    Commercial and redistribution rights remain unverified.
+- id: caco2-rna-micelles-gse269372
+  name: Caco-2 RNA and short ORF counts across differentiation and micelle conditions (GSE269372)
+  category: functional-assay
+  species:
+  - human
+  description: RNA sequencing of Caco-2 cells with three libraries per condition. The four groups are undifferentiated
+    cells and differentiated cells with control, lipid micelle or micelle without lipid labels. Processed counts
+    include GENCODE genes and the study short ORFs.
+  scale: 12 samples and 12 paired-end runs on the Illumina HiSeq 4000. ENA lists 24 FASTQ files. The count table
+    contains 84,848 feature rows.
+  size_bytes: 46339636546
+  modalities:
+  - bulk-rna-seq
+  - small-orfs
+  formats:
+  - fastq
+  - tsv
+  - gtf
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269372
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269372/suppl/GSE269372_RNAseq.Caco2.Gencode38Genes+RiboSeq_smORFs.countTable.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1121292&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - GSE269372
+  - PRJNA1121292
+  - SRP512463
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and ENA
+    verified_on: '2026-12-30'
+    key_refs: *id001
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 context for short ORF usage in colorectal models and for interpreting normal-source challenges.
+  agent_access: Join each GEO sample to its SRA experiment and BioSample, then to the ENA run. Match GRCh38.p13
+    short ORFs by ID. The annotation and GTF files have identical contents across all four subseries of GSE269376
+    (PRJNA1121277). The other three are GSE269370, GSE269371, GSE269374.
+  caveats: Compare conditions at group level. The companion GSE269370 has two ribosome profiling libraries per
+    condition. The annotation lists 24,201 models. Only 24,199 have exons and count rows. The count table Length
+    field differs from the spliced exon length. The table includes 60,649 other features and fractional values.
+    RNA expression cannot establish translation. The byte total refers to the FASTQ files in the ENA report.
+    Commercial and redistribution rights remain unverified.
+- id: colon-cell-stimuli-smorfs-gse269374
+  name: RNA and short ORF counts in colon models and blood cells under inflammatory stimuli (GSE269374)
+  category: functional-assay
+  species:
+  - human
+  description: RNA sequencing of HCEC-1CT, Caco-2 and CCD-18Co preparations with 15 samples each and PBMC preparations
+    with nine. The archive describes multiple exposures and a naive group within each source.
+  scale: 54 samples and 54 paired-end runs on the Illumina NovaSeq 6000. ENA lists 108 FASTQ files. The count
+    table contains 84,848 feature rows.
+  size_bytes: 343241155070
+  modalities:
+  - bulk-rna-seq
+  - small-orfs
+  formats:
+  - fastq
+  - tsv
+  - gtf
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269374
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269374/suppl/GSE269374_RNAseq.colonCellLines.Gencode38Genes+RiboSeq_smORFs.countTable.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1121291&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - GSE269374
+  - PRJNA1121291
+  - SRP512464
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and ENA
+    verified_on: '2026-12-30'
+    key_refs: *id001
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 context for short ORF usage in colorectal models and for interpreting normal-source challenges.
+  agent_access: Join each GEO sample to its SRA experiment and BioSample, then to the ENA run. Match GRCh38.p13
+    short ORFs by ID. The annotation and GTF files have identical contents across all four subseries of GSE269376
+    (PRJNA1121277). The other three are GSE269370, GSE269371, GSE269372. The 54 count columns 9–62 in file order
+    map to GSM8314050 through GSM8314103 in ascending order and SRR29323012 through SRR29322959 in descending
+    order. The two original SRA filenames per sample match the count label plus _1.fq.gz and _2.fq.gz. These
+    are distinct from ENA-generated FASTQ labels. SM4 columns 19–84 contain 33 directed log2FC and adjusted
+    p-value pairs. NA denotes Naive. Letters A–E in Abm (HCEC-1CT) and Caco2 correspond to Naive, LPS, IL-22,
+    TNFa and IFNg. In CCD these letters mean Naive, TNFa, IL-1b, OSM and TGFb. PBMC A–C mean Naive, anti-CD3/CD28
+    and LPS. Suffixes 1–3 identify the listed replicates.
+  caveats: The treatment panels differ across sources. Resolve the letter codes in the count matrix before assigning
+    exposures. The pooled ribosome libraries in GSE269371 cannot provide a per-treatment match. The annotation
+    lists 24,201 models. Only 24,199 have exons and count rows. The count table Length field differs from the
+    spliced exon length. The table includes 60,649 other features and fractional values. RNA expression cannot
+    establish translation. The byte total refers to the FASTQ files in the ENA report. Commercial and redistribution
+    rights remain unverified. Sorting by ascending SRR or BioSample misassigns all 54 groups. Sorting by SRS
+    retains groups but misassigns four replicates. Use original sample labels, preserve literal NA in condition
+    names and retain fractional counts. Replicate labels do not prove independent donors.
+
+- id: omix-omix009794
+  name: SCLC immune profiling expression record OMIX009794
+  category: functional-assay
+  species:
+  - human
+  description: Study-level expression record for first-line small cell lung cancer immune profiling in BioProject
+    PRJCA038426.
+  scale: One OMIX record, released 2025-06-23. Sample counts and overlap across records remain unresolved.
+  modalities:
+  - gene-expression
+  formats:
+  - html
+  landing_url: https://ngdc.cncb.ac.cn/omix/release/OMIX009794
+  accessions:
+  - OMIX009794
+  access: controlled-access
+  license: unknown
+  provenance:
+    maintainer: National Genomics Data Center, OMIX
+    verified_on: '2026-12-31'
+    key_refs:
+    - OMIX009794
+    - PMID:40404633
+    - 10.1038/s41392-025-02252-5
+  relevance:
+    programs:
+    - presentation
+    why: G28. Identify human study and assay overlap before assessing evidence for treatment-linked target expression.
+  agent_access: Review the public landing metadata. Follow the repository approval process before attempting
+    data access.
+  caveats: Display term in table cell only. The public page displays Controlled-access. File-level permissions,
+    file contents, exact assay and enrollment linkage were not checked. Count the four linked records as one
+    project family.
+- id: omix-omix009796
+  name: SCLC immune profiling protein record OMIX009796
+  category: functional-assay
+  species:
+  - human
+  description: Study-level protein record for first-line small cell lung cancer immune profiling in BioProject
+    PRJCA038426.
+  scale: One OMIX record, released 2025-06-23. Sample counts and overlap across records remain unresolved.
+  modalities:
+  - proteomics
+  formats:
+  - html
+  landing_url: https://ngdc.cncb.ac.cn/omix/release/OMIX009796
+  accessions:
+  - OMIX009796
+  access: controlled-access
+  license: unknown
+  provenance:
+    maintainer: National Genomics Data Center, OMIX
+    verified_on: '2026-12-31'
+    key_refs:
+    - OMIX009796
+    - PMID:40404633
+    - 10.1038/s41392-025-02252-5
+  relevance:
+    programs:
+    - presentation
+    why: G28. Identify human study and assay overlap before assessing evidence for treatment-linked target expression.
+  agent_access: Review the public landing metadata. Follow the repository approval process before attempting
+    data access.
+  caveats: Named Data Accessibility row. The public page displays Controlled-access. File-level permissions,
+    file contents, exact assay and enrollment linkage were not checked. Count the four linked records as one
+    project family.
+- id: omix-omix009797
+  name: SCLC immune profiling expression record OMIX009797
+  category: functional-assay
+  species:
+  - human
+  description: Study-level expression record for first-line small cell lung cancer immune profiling in BioProject
+    PRJCA038426.
+  scale: One OMIX record, released 2025-06-23. Sample counts and overlap across records remain unresolved.
+  modalities:
+  - gene-expression
+  formats:
+  - html
+  landing_url: https://ngdc.cncb.ac.cn/omix/release/OMIX009797
+  accessions:
+  - OMIX009797
+  access: controlled-access
+  license: unknown
+  provenance:
+    maintainer: National Genomics Data Center, OMIX
+    verified_on: '2026-12-31'
+    key_refs:
+    - OMIX009797
+    - PMID:40404633
+    - 10.1038/s41392-025-02252-5
+  relevance:
+    programs:
+    - presentation
+    why: G28. Identify human study and assay overlap before assessing evidence for treatment-linked target expression.
+  agent_access: Review the public landing metadata. Follow the repository approval process before attempting
+    data access.
+  caveats: Display term in table cell only. The public page displays Controlled-access. File-level permissions,
+    file contents, exact assay and enrollment linkage were not checked. Count the four linked records as one
+    project family.
+- id: omix-omix009798
+  name: SCLC immune profiling protein record OMIX009798
+  category: functional-assay
+  species:
+  - human
+  description: Study-level protein record for first-line small cell lung cancer immune profiling in BioProject
+    PRJCA038426.
+  scale: One OMIX record, released 2025-06-23. Sample counts and overlap across records remain unresolved.
+  modalities:
+  - proteomics
+  formats:
+  - html
+  landing_url: https://ngdc.cncb.ac.cn/omix/release/OMIX009798
+  accessions:
+  - OMIX009798
+  access: controlled-access
+  license: unknown
+  provenance:
+    maintainer: National Genomics Data Center, OMIX
+    verified_on: '2026-12-31'
+    key_refs:
+    - OMIX009798
+    - PMID:40404633
+    - 10.1038/s41392-025-02252-5
+  relevance:
+    programs:
+    - presentation
+    why: G28. Identify human study and assay overlap before assessing evidence for treatment-linked target expression.
+  agent_access: Review the public landing metadata. Follow the repository approval process before attempting
+    data access.
+  caveats: Named Data Accessibility row. The public page displays Controlled-access. File-level permissions,
+    file contents, exact assay and enrollment linkage were not checked. Count the four linked records as one
+    project family.

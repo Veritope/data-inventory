@@ -11243,3 +11243,99 @@
     why: 'G32 direct-residue covalent reactivity holdout across Cys, Lys, Tyr, Arg, Asp/Glu, Met, and His/Trp electrophiles for EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.'
   agent_access: 'Direct HTTPS download from PMC OA Open Data S3 (MOESM6_ESM.xlsx 3.5 MB; MOESM7_ESM.xlsx 24.6 MB). Filter strictly to HS-prefixed worksheets for human (NCBITaxon:9606); exclude SA (S. aureus) sheets.'
   caveats: 'Workbooks interleave S. aureus (SA) and human MDA-MB-231 (HS) sheets—always enforce strict HS-only species filtering. Broad reactive probe labeling does not establish drug-like functional inhibition without mutagenesis and kinetics.'
+
+- id: kras-switch2-resistance-whitley-2026-pmc13720030
+  name: KRAS Switch-II Pocket Resistance Structural & SPR/Biophysical Dataset (Whitley et al., Nat Commun 2026
+    / PMC13720030)
+  category: structure
+  species:
+  - human
+  description: Six novel high-resolution human KRAS-G12C Switch-II resistance mutant crystal structures (PDB:11ES
+    H95Q 1.35A, 11FB Y96C 1.50A, 11FL Y96D 1.50A, 11FT Q99L 1.16A, 11FU R68S 1.65A, 11GH Y96D+PI3Ka-RBD 2.50A)
+    paired with a 68.2 MB quantitative biophysical/SPR/kinetic source-data workbook (MOESM4_ESM.xlsx) profiling
+    Type I and Type II Switch-II pocket inhibitors across clinically observed resistance mutations.
+  scale: 6 novel RCSB PDB structures (1.16-2.50 A) + 68.2 MB MOESM4_ESM.xlsx biophysical source workbook
+  size_bytes: 68203702
+  modalities:
+  - x-ray-crystallography
+  - binding-assay
+  - resistance-profiling
+  formats:
+  - xlsx
+  - mmcif
+  - pdb
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13720030/
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-78133-4/MediaObjects/41467_2026_78133_MOESM4_ESM.xlsx
+  api: https://data.rcsb.org/rest/v1/core/entry/11ES
+  accessions:
+  - PMC13720030
+  - PMID:42957732
+  - PDB:11ES
+  - PDB:11FB
+  - PDB:11FL
+  - PDB:11FT
+  - PDB:11FU
+  - PDB:11GH
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  last_updated: '2026-10-07'
+  provenance:
+    maintainer: Nature Communications / RCSB PDB (Whitley et al., 2026)
+    key_refs:
+    - 10.1038/s41467-026-78133-4
+    - PMID:42957732
+    - PMC13720030
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - design
+    why: G32 and EP-003-HUMAN-MSS-CRC. Atomic coordinates across 12 clinical Switch-II PDBs vs HRAS (4Q21)
+      and NRAS (5UHV) prove 22/23 non-codon-12 union pocket residues are identical across RAS paralogs, making
+      His95 the sole paralog selectivity handle (H95Q mutates KRAS into HRAS) while Y96D sterically occludes
+      inhibitors yet retains PI3Ka RBD signaling.
+  agent_access: Direct HTTPS download for MOESM4_ESM.xlsx (68,203,702 bytes) and RCSB PDB REST/mmCIF endpoints
+    for 11ES, 11FB, 11FL, 11FT, 11FU, 11GH (CC0-1.0 coordinates). No auth required.
+  caveats: Cell signaling assays in the paper use transfected HEK293 cells rather than endogenous MSS CRC organoids;
+    clinical cross-checks require pairing with NCT05198934 (CodeBreaK 300) and terminated NCT05737706 (MRTX1133).
+- id: araf-mek-covalent-isoform-selectivity-pmc13693665
+  name: RAF Isoform Selectivity of MEK Inhibitors & Covalent ARAF-MEK Structural Dataset (Sci Adv 2026 / PMC13693665)
+  category: structure
+  species:
+  - human
+  description: Structural and biochemical profiling of RAF isoform selectivity (ARAF, BRAF, CRAF) across clinical
+    MEK inhibitors and rational design of a covalent ARAF-MEK complex inhibitor in human MAPK-driven tumors.
+  scale: Open-access structural & biochemical dataset (PMC13693665 / Sci Adv 2026)
+  modalities:
+  - structural-biology
+  - binding-assay
+  - kinase-selectivity
+  formats:
+  - xml
+  - json
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13693665/
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC13693665&resultType=core&format=json
+  accessions:
+  - PMC13693665
+  - PMID:42912982
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  last_updated: '2026-10-23'
+  provenance:
+    maintainer: Science Advances / PMC Open Access
+    key_refs:
+    - 10.1126/sciadv.aee5241
+    - PMID:42912982
+    - PMC13693665
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - design
+    why: G32 and EP-003-HUMAN-MSS-CRC. Benchmarks paralog-selective RAF-MEK covalent interface geometry and
+      on-target MAPK normal-tissue toxicity tradeoffs in CRC.
+  agent_access: Open-access article via PMC and EuropePMC REST API; linked PDB coordinate files retrievable
+    via RCSB PDB REST API.
+  caveats: Biochemical and cell-line selectivity measurements require independent human normal-organ (skin,
+    GI, retinal, cardiac) MAPK safety auditing before clinical extrapolation.

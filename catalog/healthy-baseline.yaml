@@ -823,20 +823,23 @@
     programs:
     - presentation
     - design
-    why: 'Raw benign-tissue reference for building a self-peptide subtraction baseline from spectra rather
-      than trusting the portal''s processed lists.
+    why: 'Raw benign-tissue reference for building a self-peptide subtraction baseline from spectra rather than
+      trusting the portal''s processed lists.
 
       '
   agent_access: 'PRIDE PXD019643 (+ MassIVE MSV000096271); companion glioblastoma set PXD020186. Bulk-downloadable,
     no auth.
 
     '
-  caveats: Same PRIDE deposit as hla-ligand-atlas-dda. CC0 was verified in its project API on 2026-12-27.
-    The companion glioblastoma study is separate (PXD020186). The benign W6-32 colon set has 24 mzML injections
+  caveats: Same PRIDE deposit as hla-ligand-atlas-dda. CC0 was verified in its project API on 2026-12-27. The
+    companion glioblastoma study is separate (PXD020186). The benign W6-32 colon set has 24 mzML injections
     from eight donor codes and the aorta set has 30 from ten. Count shared donors across tissues only once.
     These human data cannot establish a canine baseline. Recheck terms for other repositories and published
-    supplements. The HLA-I acquisition used a 400–650 m/z window. Check charge-specific precursor coverage
-    and donor HLA before interpreting non-detection.
+    supplements. The HLA-I acquisition used a 400–650 m/z window. Check charge-specific precursor coverage and
+    donor HLA before interpreting non-detection. The deposited skin W6-32 file 170609_AM_AUT01-DN06_Skin_W6-32_10_DDA_3_400-650mz_msms14_standard.mzML
+    matches its published SHA-1 but contains only 2,795 of 30,507 declared scans (2,214 MS2). A separate conversion
+    of the matching RAW found invalid values in scan 2796. Keep this acquisition incomplete and check actual
+    scan counts before interpreting missing measurements.
 - id: monaco-immune-rnaseq
   name: Monaco immune cell RNA-seq reference (29 PBMC cell types)
   category: healthy-baseline
@@ -1837,8 +1840,8 @@
   species:
   - human
   description: The retinal proteogenomic study deposits native Bruker timsTOF data, a hybrid search library
-    and reported identifications. Three sample labels have trypsin, chymotrypsin and sequential AspN/LysC
-    data. This is bulk protein mass spectrometry.
+    and reported identifications. Three sample labels have trypsin, chymotrypsin and sequential AspN/LysC data.
+    This is bulk protein mass spectrometry.
   scale: 9 raw acquisitions across 3 samples and 3 digestion conditions, 103,744 non-reverse library records
   modalities:
   - proteomics
@@ -1850,6 +1853,9 @@
   - mzidentml
   - fasta
   - json
+  - tsv
+  - pepxml
+  - params
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD045187
   api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD045187
   license: CC0 1.0
@@ -1861,17 +1867,20 @@
     key_refs:
     - 10.3389/fgene.2024.1451024
     - PMID:39371417
+    verified_on: '2026-12-30'
   relevance:
     programs:
     - presentation
-    why: EP-001 G28 normal-tissue protein check with complementary cleavage patterns and a verifiable
-      search-space denominator.
+    why: EP-001 G28 normal-tissue protein check with complementary cleavage patterns and a verifiable search-space
+      denominator.
   agent_access: PRIDE project and files API checked 2026-12-27. Append /files to the API path and paginate.
     Verify checksums, distinguish the three digests and inspect the actual FASTA before interpreting filtered
-    results.
-  caveats: Same retinal study as Zenodo 10371395. Repeated digests are technical conditions. Bulk peptide
-    evidence does not establish HLA presentation. Database omission prevents a negative inference. CC0
-    is the PRIDE project field. Other resources have their own terms.
+    results. The public file list contains the three digest-specific PSM tables aspnlysc_psm.tsv, chymotrypsin_psm.tsv
+    and trypsin_psm.tsv, one SDRF, nine pepXML files and three parameter files. This is a digested proteome.
+    A peptide missing from its FASTA cannot be excluded by checking reported PSMs.
+  caveats: Same retinal study as Zenodo 10371395. Repeated digests are technical conditions. Bulk peptide evidence
+    does not establish HLA presentation. Database omission prevents a negative inference. CC0 is the PRIDE project
+    field. Other resources have their own terms.
 - id: encode-aorta-long-read-gse175246
   name: Adult aorta long-read RNA and transcript assignments, ENCSR425HFS (GSE175246)
   category: healthy-baseline
@@ -2719,9 +2728,8 @@
   category: healthy-baseline
   species:
   - human
-  description: Hanley et al. measured RNA in laser-captured colonic crypts, aberrant crypt foci and primary
-    colorectal cancer. Five normal crypts have matching foci. Ten tumors and ten adjacent samples form a separate
-    group.
+  description: Hanley et al. measured RNA in laser-captured colonic crypts, aberrant crypt foci and primary colorectal
+    cancer. Five normal crypts have matching foci. Ten tumors and ten adjacent samples form a separate group.
   scale: 31 single-end Illumina HiSeq 2500 libraries from 30 samples. The six aberrant focus libraries represent
     five foci with a duplicate library preparation for one focus.
   modalities:
@@ -2746,6 +2754,9 @@
     key_refs:
     - 10.1038/onc.2017.130
     - PMID:28459462
+    - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95132&targ=gsm&form=text&view=full
+    - https://www.ncbi.nlm.nih.gov/sra/SRR5275306?report=FullXml&format=text
+    - https://www.ncbi.nlm.nih.gov/sra/SRR5275307?report=FullXml&format=text
     verified_on: '2026-12-30'
   last_updated: '2019-05-15'
   relevance:
@@ -2754,16 +2765,20 @@
     - design
     why: The five microdissected normal crypts allow a compartment-specific check for G28 and EP-003 when bulk
       colon data suggest little or no expression.
-  agent_access: The ENA report lists 31 single-end FASTQ files. All GEO samples match a BioSample and an SRA
-    experiment in https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95132/matrix/GSE95132_series_matrix.txt.gz.
-    Select the five normal colonic crypt libraries by tissue. Keep the ten adjacent samples separate. The five
-    crypt libraries contain 172,836,393 reads in total. All 31 runs occur in the 316,449-run srav3h snapshot.
+  agent_access: The ENA report lists 31 single-end FASTQ files. All GEO samples match a BioSample and an SRA experiment
+    in https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95132/matrix/GSE95132_series_matrix.txt.gz. Select
+    the five normal colonic crypt libraries by tissue. Keep the ten adjacent samples separate. The five crypt
+    libraries contain 172,836,393 reads in total. All 31 runs occur in the 316,449-run srav3h snapshot. Join columns
+    to !Sample_description by complete FASTQ filename. Group the two technical libraries for one focus. Use the
+    sample characteristics for tissue labels.
   caveats: No explicit dataset redistribution license was verified. GSE95132 is the RNA subseries of GSE95656.
-    Keep the RRBS arm separate. The 48 or 51 nt crypt reads have limited power to distinguish related genes.
-    The published hg19 table has 23,698 rows with 54 repeated gene symbols and is described as normalized by
-    edgeR. Only 29 of 31 filename labels match GEO case and tissue tokens. One normal crypt column and one
-    focus column are unresolved. Use the run identifiers for splicing. GSE150027 and GSE230067 provide separate
-    organoid controls.
+    Keep the RRBS arm separate. The 48 or 51 nt crypt reads have limited power to distinguish related genes. The
+    published hg19 table has 23,698 rows with 54 repeated gene symbols and is described as normalized by edgeR.
+    Only 29 of 31 filenames agree with the case numbers in GEO titles. The original FASTQ names in the full GSM
+    descriptions match all 31 matrix columns exactly. For GSM2496705 and GSM2496706 the SRA submission filenames
+    also confirm the match. Check historical symbols such as C11orf82 for DDIAS and avoid merging ambiguous rows.
+    Use the run identifiers for splicing. GSE150027 and GSE230067 provide separate organoid controls.
+
 - id: encode-mesenteric-fat-long-read-gse175039
   name: ENCODE long-read RNA from mesenteric fat pad, ENCSR648QZP (GSE175039)
   category: healthy-baseline
@@ -5269,25 +5284,27 @@
   - PRJNA573087
   provenance:
     maintainer: ENA, public SRA, recount3 and Snaptron
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
-  caveats: Postmortem tissues can have variable RNA integrity. Health status is unresolved and multiple
-    regions can share a donor. Presence of RNA does not establish peptide presentation. Dataset redistribution
-    and commercial terms have not been verified.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/33/SRP222833/sra.gene_sums.SRP222833.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/33/SRP222833/sra.exon_sums.SRP222833.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
+  caveats: Postmortem tissues can have variable RNA integrity. Health status is unresolved and multiple regions
+    can share a donor. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial
+    terms have not been verified.
 - id: human-srp158628-rna
   name: Healthy marrow CD34 progenitor RNA (SRP158628)
   category: healthy-baseline
   species:
   - human
-  description: The study measures bulk RNA from healthy adult or age-unspecified marrow samples enriched
-    for CD34 progenitors. Its splice readout supports direct normal-tissue screening.
+  description: The study measures bulk RNA from healthy adult or age-unspecified marrow samples enriched for
+    CD34 progenitors. Its splice readout supports direct normal-tissue screening.
   scale: 12 human RNA runs across 12 biosamples represented in recount3
   modalities:
   - bulk-rna-seq
@@ -5306,15 +5323,17 @@
   - GSE118944
   provenance:
     maintainer: ENA, public SRA, recount3 and Snaptron
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/28/SRP158628/sra.gene_sums.SRP158628.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/28/SRP158628/sra.exon_sums.SRP158628.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
   caveats: Bulk cells can obscure rare subpopulations. Presence of RNA does not establish peptide presentation.
     Dataset redistribution and commercial terms have not been verified.
 - id: human-srp050146-rna
@@ -5344,24 +5363,26 @@
     maintainer: ENA, public SRA, recount3 and Snaptron
     key_refs:
     - PMID:25428262
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
-  caveats: The disease group includes SF3B1 alterations and must be separated. Presence of RNA does not
-    establish peptide presentation. Dataset redistribution and commercial terms have not been verified.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/46/SRP050146/sra.gene_sums.SRP050146.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/46/SRP050146/sra.exon_sums.SRP050146.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
+  caveats: The disease group includes SF3B1 alterations and must be separated. Presence of RNA does not establish
+    peptide presentation. Dataset redistribution and commercial terms have not been verified.
 - id: human-srp149374-rna
   name: Marrow progenitor and lineage RNA in health and myelodysplasia (SRP149374)
   category: healthy-baseline
   species:
   - human
-  description: The study measures marrow CD34 progenitors and lineage precursors. Healthy control samples
-    are identified by cell type and disease status.
+  description: The study measures marrow CD34 progenitors and lineage precursors. Healthy control samples are
+    identified by cell type and disease status.
   scale: 786 human RNA runs across 131 biosamples represented in recount3
   modalities:
   - bulk-rna-seq
@@ -5383,18 +5404,25 @@
     key_refs:
     - PMID:29930011
     - PMID:36040792
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/74/SRP149374/sra.gene_sums.SRP149374.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/74/SRP149374/sra.exon_sums.SRP149374.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
   caveats: Separate disease and lineage groups. Six runs per biosample in the analyzed subset require aggregation.
-    Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms
-    have not been verified.
+    Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have
+    not been verified. The same G029 exon URL has served two distinct archives. The 598,768,353-byte version
+    has SHA-256 e14664362dc4ca2c22fdae1a15f0a078f64988b2adcb170421bc7d99cf5b6c64. The object dated 29 December
+    2026 has 506,831,802 bytes and SHA-256 f20ce257bbfc14f04df6c0647d6b58dfc523ddb1aca29390d3b97a4c6b53709f.
+    Record the version and verify the measurements used. With the original gene normalization and library IDs,
+    176,406 of 1,708,674 pooled measurements differed across the two exon versions in a check of 77,667 selected
+    intervals and 22 marrow biosamples. The cause remains unresolved. Keep version-specific results separate.
 - id: human-srp047126-rna
   name: Healthy marrow mononuclear cells (SRP047126)
   category: healthy-baseline
@@ -5423,17 +5451,21 @@
     key_refs:
     - PMID:25385641
     - PMID:26113877
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/26/SRP047126/sra.gene_sums.SRP047126.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/26/SRP047126/sra.exon_sums.SRP047126.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
   caveats: Mixed cell populations limit sensitivity to rare progenitors. Presence of RNA does not establish
-    peptide presentation. Dataset redistribution and commercial terms have not been verified.
+    peptide presentation. Dataset redistribution and commercial terms have not been verified. GSE58335 is a
+    companion peripheral blood study under PRJNA252189 and SRP043080. Only GSE61410 supplies the four marrow
+    records here.
 - id: human-srp098651-rna
   name: Leucegene normal marrow reference (SRP098651)
   category: healthy-baseline
@@ -5458,15 +5490,17 @@
   - GSE94339
   provenance:
     maintainer: ENA, public SRA, recount3 and Snaptron
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/51/SRP098651/sra.gene_sums.SRP098651.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/51/SRP098651/sra.exon_sums.SRP098651.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
   caveats: Aggregate runs before estimating prevalence. Presence of RNA does not establish peptide presentation.
     Dataset redistribution and commercial terms have not been verified.
 - id: human-srp161687-rna
@@ -5494,25 +5528,27 @@
   - GSE119916
   provenance:
     maintainer: ENA, public SRA, recount3 and Snaptron
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/87/SRP161687/sra.gene_sums.SRP161687.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/87/SRP161687/sra.exon_sums.SRP161687.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
   caveats: Stromal conditioning and treatment can alter the RNA profile. Do not use as an untreated baseline.
-    Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms
-    have not been verified.
+    Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have
+    not been verified.
 - id: human-erp111914-rna
   name: Normal medullary thymic epithelial cells and extrathymic comparators (ERP111914)
   category: healthy-baseline
   species:
   - human
-  description: AIRE-associated cells are profiled alongside antigen-presenting cells. Three samples are
-    normal thymic medullary epithelium.
+  description: AIRE-associated cells are profiled alongside antigen-presenting cells. Three samples are normal
+    thymic medullary epithelium.
   scale: 11 human RNA runs across 11 biosamples represented in recount3
   modalities:
   - bulk-rna-seq
@@ -5528,19 +5564,23 @@
   accessions:
   - ERP111914
   - PRJEB29599
+  - E-MTAB-7383
   provenance:
     maintainer: ENA, public SRA, recount3 and Snaptron
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
-  caveats: Separate normal thymus from tonsil populations and clinical contexts. Presence of RNA does not
-    establish peptide presentation. Dataset redistribution and commercial terms have not been verified.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. The ArrayExpress study E-MTAB-7383 maps
+    to this same project in ENA. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/14/ERP111914/sra.gene_sums.ERP111914.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/14/ERP111914/sra.exon_sums.ERP111914.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
+  caveats: Separate normal thymus from tonsil populations and clinical contexts. Presence of RNA does not establish
+    peptide presentation. Dataset redistribution and commercial terms have not been verified.
 - id: human-srp186903-rna
   name: Sorted primary human thymic epithelial subsets (SRP186903)
   category: healthy-baseline
@@ -5568,17 +5608,19 @@
     maintainer: ENA, public SRA, recount3 and Snaptron
     key_refs:
     - PMID:31063156
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
-  caveats: Sparse junction depth and age limit inference for adults. Presence of RNA does not establish
-    peptide presentation. Dataset redistribution and commercial terms have not been verified.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/03/SRP186903/sra.gene_sums.SRP186903.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/03/SRP186903/sra.exon_sums.SRP186903.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
+  caveats: Sparse junction depth and age limit inference for adults. Presence of RNA does not establish peptide
+    presentation. Dataset redistribution and commercial terms have not been verified.
 - id: human-srp125235-rna
   name: Primary human CD19 thymic B cells (SRP125235)
   category: healthy-baseline
@@ -5639,19 +5681,23 @@
   accessions:
   - ERP106487
   - PRJEB24645
+  - E-MTAB-5464
   provenance:
     maintainer: ENA, public SRA, recount3 and Snaptron
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
     why: Provides direct splice-junction measurements in a defined human compartment and its study-specific
       comparators.
-  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id.
-    Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The
-    project accession identifies the relevant subset of the cross-study API response.
-  caveats: Preserve segment and disease labels. Multiple segments may come from one donor. Presence of RNA
-    does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.
+  agent_access: Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate
+    technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession
+    identifies the relevant subset of the cross-study API response. The ArrayExpress study E-MTAB-5464 maps
+    to this same project in ENA. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/87/ERP106487/sra.gene_sums.ERP106487.G029.gz
+    for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/87/ERP106487/sra.exon_sums.ERP106487.G029.gz
+    for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.
+  caveats: Preserve segment and disease labels. Multiple segments may come from one donor. Presence of RNA does
+    not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.
 - id: human-srp075806-rna
   name: Cultured human skeletal myotube time course (SRP075806)
   category: healthy-baseline
@@ -10017,3 +10063,406 @@
   caveats: The article specifies CC BY 4.0. Separate workbook redistribution terms were not verified. Reanalysis
     of hla-ligand-atlas-dda (PXD019643). Do not count another cohort or treat predicted HLA as measured restriction.
     The T and B codes and all scores need their source definitions.
+
+- id: pbmc-gse58335-handling-rna
+  name: Peripheral blood RNA across sample handling conditions (GSE58335)
+  category: healthy-baseline
+  species:
+  - human
+  description: Human peripheral blood mononuclear cells from four healthy individuals were profiled under different
+    handling and storage conditions. The companion marrow study is GSE61410.
+  scale: 24 paired-end RNA runs from four participants, 48 listed FASTQ files
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - txt
+  - gzip
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE58335&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE58nnn/GSE58335/matrix/GSE58335_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE58335
+  - GPL16791
+  - PRJNA252189
+  - SRP043080
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:25385641
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Test whether apparent alternative transcripts depend on preanalytical handling of blood samples.
+  agent_access: Read the GEO matrix for sample metadata. Use the ENA API for FASTQ links and MD5 values. Join
+    the 24 run identifiers to recount3 SRP043080 for sample labels. Keep the handling groups and participant
+    codes.
+  caveats: The series matrix provides metadata. The design varies by participant. Avoid treating handling conditions
+    as independent people. SRP047126 is the separate marrow study. An RNA signal alone cannot establish HLA presentation.
+    Verify reuse rights before redistribution.
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA252189&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+- id: hesc-gse72712-trophoblast-rna
+  name: Stem cell and trophoblast-like RNA profiles across size fractions (GSE72712)
+  category: healthy-baseline
+  species:
+  - human
+  description: Human embryonic stem cells and three size fractions from a differentiation experiment. These model
+    profiles share a parent series with the GSE73016 primary culture profiles.
+  scale: Four GEO sample records and four ENA experiments, each with three single-end runs
+  modalities:
+  - bulk-rna-seq
+  - cell-lines
+  formats:
+  - txt
+  - gzip
+  - fastq
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72712&targ=self&form=text&view=full
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE72nnn/GSE72712/matrix/GSE72712_series_matrix.txt.gz
+  license: unknown
+  access: open
+  accessions:
+  - GSE72712
+  - GPL16791
+  - PRJNA294733
+  - SRP063333
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:27051068
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Distinguish a developmental expression context from primary adult tissue evidence when reviewing candidate
+      antigens.
+  agent_access: Resolve GSE72712 by PRJNA294733 and SRP063333. The series matrix identifies four groups. Join
+    ENA runs by experiment and sample accession. Review GEO supplementary workbook labels before combining fractions.
+  caveats: The parent GSE73017 groups this model and the separate GSE73016 culture study. Twelve runs do not
+    imply twelve donors. Keep treatment, size fraction and cell origin explicit. Model RNA cannot establish healthy
+    adult presentation. Verify reuse rights before redistribution.
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA294733&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+
+- id: gse115218-primary-hematopoietic-lineage
+  name: Primary hematopoietic colony and cell lineage profiles from GSE115218
+  category: healthy-baseline
+  species:
+  - human
+  description: One arm of GSE115218 (PRJNA474183). The primary hematopoietic arm covers colonies and expanded
+    cells across bulk ATAC, single-cell ATAC and single-cell RNA profiles. It shares a publication and parent
+    series with distinct TF1 and colorectal material.
+  scale: Five child series contain 1,496 RNA and 234 ATAC runs. The sample titles include ten pos and ten neg
+    tokens. ENA lists 1,730 paired runs, 3,460 FASTQs and 166,476,568,905 compressed bytes.
+  size_bytes: 166476568905
+  modalities:
+  - single-cell-rna-seq
+  - atac-seq
+  formats:
+  - fastq
+  - tsv
+  - txt
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115218&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA474189&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5,instrument_model&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE115nnn/GSE115213/matrix/GSE115213-GPL15520_series_matrix.txt.gz
+  accessions:
+  - GSE115213
+  - PRJNA474189
+  - SRP149539
+  - GSE115214
+  - PRJNA474198
+  - SRP149541
+  - GSE115215
+  - PRJNA474197
+  - SRP149540
+  - GSE115216
+  - PRJNA474196
+  - SRP149542
+  - GSE115217
+  - PRJNA474195
+  - SRP149545
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:30827679
+    - 10.1016/j.cell.2019.01.022
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Check lineage and processing context for expression in hematopoietic cells. Keep expanded descendants
+      separate from independent donor observations.
+  agent_access: Use GSE115213 through GSE115217 only. GSE115213 requires both platform matrices, GPL15520 and
+    GPL18573. Its unsuffixed matrix URL returned 404. GEO sample and platform tables agree with both ENA reports
+    on experiment and BioSample identifiers. ENA lists two FASTQ paths with sizes and MD5 values per run. No
+    FASTQ reads were inspected. Each accession triplet identifies one child series, BioProject and sequence study.
+    The API below covers the first child. Query other children separately.
+  caveats: The experiments include expansion and repeated measurements of related material. Donor counts and
+    matching to marrow require separate evidence. The other study arms have separate inventory entries. Verify
+    study terms before reuse or redistribution.
+
+- id: gse138691-human-blood-rna-reuse
+  category: healthy-baseline
+  species:
+  - human
+  name: Human blood RNA and comparator reuse in the MBNL1 study (GSE138691, GPL18573)
+  description: Human-only arm of a mixed-species RNA study. The GPL18573 matrix identifies nine peripheral blood
+    mononuclear cell and 18 whole blood libraries across affected and comparison groups. A separate species arm
+    supplies the thymus material.
+  scale: 27 human sample records and 27 paired RNA-seq runs. ENA lists 54 FASTQ files and 137,062,853,813 compressed
+    bytes. The parent also lists 49 reanalysis links, kept outside this file count.
+  size_bytes: 137062853813
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - fastq
+  - tsv
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE138691&targ=self&form=text&view=full
+  api: https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession%3D%22PRJNA577061%22%20AND%20tax_eq%289606%29&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,fastq_ftp,fastq_md5&format=tsv&limit=0
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE138nnn/GSE138691/matrix/GSE138691-GPL18573_series_matrix.txt.gz
+  accessions:
+  - GSE138691
+  - PRJNA577061
+  - SRP225192
+  - GPL18573
+  access: open
+  license: unknown
+  provenance:
+    maintainer: NCBI GEO and EMBL-EBI ENA
+    key_refs:
+    - PMID:32332745
+    - 10.1038/s41467-020-15962-x
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Use the source links to identify overlapping control libraries in blood splice studies. Keep affected
+      donors and unaffected controls separate.
+  agent_access: Use the taxon 9606 ENA request and GPL18573 sample matrix. All 27 run, experiment and BioSample
+    keys agree. The study links back to 12 of the 24 PBMC libraries in GSE58335 and all four GSE61410 marrow
+    samples.
+  caveats: The thymus tissue in this study is mouse. It supplies no human thymus measurements. Whole blood and
+    PBMCs differ in composition. Four reused sample identifiers also occur in GSE122515. Do not count these reanalyses
+    as additional normal donors. Verify terms for the human source data before reuse.
+
+- id: hpa-27-tissue-rnaseq-e-mtab-1733
+  name: Human Protein Atlas bulk RNA across 27 normal tissues (E-MTAB-1733)
+  category: healthy-baseline
+  species:
+  - human
+  description: Adult frozen tissues profiled by paired RNA sequencing. The original expression matrix links all
+    95 sample labels to the SDRF individual field. Bone marrow has four samples and eight runs, lung five samples
+    and eight runs, and colon five samples and six runs.
+  scale: 95 samples, 171 experiments, 171 paired runs and 342 FASTQ files. The published FPKM table has 20,050
+    distinct Ensembl gene rows and 95 sample columns.
+  size_bytes: 350047524542
+  modalities:
+  - bulk-rna-seq
+  - splicing
+  formats:
+  - tsv
+  - fastq.gz
+  - json
+  - txt
+  landing_url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-1733
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP003613&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  download_url: https://www.ebi.ac.uk/biostudies/files/E-MTAB-1733/E-MTAB-1733.sdrf.txt
+  accessions:
+  - E-MTAB-1733
+  - ERP003613
+  - PRJEB4337
+  license: unknown
+  access: open
+  provenance:
+    maintainer: EMBL-EBI ArrayExpress in BioStudies and ENA
+    verified_on: '2026-12-30'
+    key_refs:
+    - 10.1074/mcp.M113.035600
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: G28 normal-tissue comparison for EP-001 and EP-003. Retain the specific tissue source when tracing historical
+      RNA evidence.
+  agent_access: Match the two rows per run in the ArrayExpress SDRF to ENA by Comment[ENA_RUN] and Comment[ENA_EXPERIMENT].
+    Check both standardized FASTQ paths, byte lengths and MD5 values. The suffix following the period in each
+    processed FPKM column matches Characteristics[individual]. The processed table is at https://www.ebi.ac.uk/biostudies/files/E-MTAB-1733/FPKM_allsamples.txt.
+  caveats: Collapse repeated libraries before counting samples. This historical series overlaps the HPA resource.
+    It has no thymus samples. Bulk gene expression cannot resolve a specific junction, marrow lineage or peptide.
+    FASTQ byte totals refer to the ENA file report. Public access does not resolve commercial reuse rights.
+
+- id: pediatric-ibd-rectal-rna-gse117993
+  name: Rectal biopsy RNA in pediatric inflammatory bowel disease and controls (GSE117993)
+  category: healthy-baseline
+  species:
+  - human
+  description: The GEO sample labels identify 92 Crohn disease, 43 ulcerative colitis and 55 control rectal
+    biopsies obtained at diagnostic colonoscopy.
+  scale: 190 samples with one single-end run each on the Illumina HiSeq 2500. ENA lists 190 FASTQ files. Each
+    of 190 compressed TPM tables contains 58,524 data rows.
+  size_bytes: 178940561487
+  modalities:
+  - bulk-rna-seq
+  - inflammation
+  formats:
+  - tar
+  - gzip
+  - tsv
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117993
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE117nnn/GSE117993/suppl/GSE117993_RAW.tar
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA483949&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - GSE117993
+  - PRJNA483949
+  - SRP155976
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and ENA
+    verified_on: '2026-12-30'
+    key_refs:
+    - PMID:30604764
+    - PMID:34325702
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 challenge for inflammatory expression in colorectal tissue. The reanalysis in PMC11536906
+      reuses these data.
+  agent_access: Link the GEO sample to the SRA experiment and BioSample, then to the ENA run. The tar archive
+    holds exactly one gzipped table per GSM. Match the sample supplementary filename within the tar and check
+    the expression column label against its suffix. Use the published symbol labels and preserve duplicates.
+  caveats: The processing text names both GENCODE v24 for Kallisto and GENCODE v12 in Genome_build. The described
+    filter to 14,085 coding transcripts is distinct from the archived table length. Pediatric diagnostic controls
+    have limited relevance for normal adult tissue. Size covers the ENA FASTQ links. Confirm reuse terms separately.
+    Bulk RNA does not measure presentation. All 11,119,560 reported values across 190 rectal tables are positive.
+    Exactly 5,925,864 equal 0.01, including 1,715,297 of 3,218,820 values in controls. A threshold above zero
+    cannot distinguish expression. The origin of the observed minimum remains unverified.
+- id: ibd-intact-colon-wall-rna-gse227747
+  name: Intact surgical colon wall RNA from inflamed and non-inflamed regions (GSE227747)
+  category: healthy-baseline
+  species:
+  - human
+  description: An RNA study of resected bowel wall in inflammatory bowel disease. The released data contain
+    five samples labeled Crohn disease, five labeled ulcerative colitis and five labeled non-inflamed colon.
+  scale: 15 samples with one paired-end run each on the HiSeq X Ten. ENA lists 30 FASTQ files. The count and
+    FPKM matrices each contain 20,030 distinct gene identifiers and 15 matched sample columns.
+  size_bytes: 83636172659
+  modalities:
+  - bulk-rna-seq
+  - inflammation
+  formats:
+  - gzip
+  - tsv
+  - fastq
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227747
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227747/suppl/GSE227747_counts_allsamples.txt.gz
+  api: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA946747&result=read_run&fields=study_accession,secondary_study_accession,study_alias,study_title,run_accession,experiment_accession,sample_accession,library_strategy,library_layout,tax_id,read_count,fastq_bytes,instrument_model,fastq_ftp,fastq_md5&format=tsv&limit=0
+  license: unknown
+  access: open
+  accessions:
+  - GSE227747
+  - PRJNA946747
+  - SRP428280
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus and ENA
+    verified_on: '2026-12-30'
+    key_refs:
+    - PMID:37727374
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 challenge for inflammatory expression in colorectal tissue. The reanalysis in PMC11536906
+      reuses these data.
+  agent_access: Link the GEO sample to the SRA experiment and BioSample, then to the ENA run. Use the CD, UC
+    and CTR codes in the sample description to map both processed matrices. Match exact suffixes, including
+    CD5 and CD6. Obtain the FPKM table alongside the count file.
+  caveats: The design describes three groups of six. The GEO sample list, processed tables and ENA runs contain
+    three groups of five. Prepare comparisons using intact bowel wall, including the non-inflamed surgical group.
+    These controls cannot establish healthy expression in purified epithelium. Size covers the ENA FASTQ links.
+    Confirm reuse terms separately. Bulk RNA does not measure presentation. In each of the five non-inflamed
+    wall records, EPCAM, KRT8 and PTPRC all reach 1 FPKM with at least five counts. This co-occurrence is consistent
+    with a mixed tissue sample. It does not resolve cell proportions or define a healthy population.
+
+- id: recount3-gtex-gene-sums-g029
+  name: GTEx gene coverage by tissue in recount3 G029
+  category: healthy-baseline
+  species:
+  - human
+  description: Public GTEx gene-level base coverage resources grouped by tissue. One compressed matrix is listed
+    for each G029 tissue group.
+  scale: 32 tissue-group files covering 19,214 libraries in 56 tissue or cell categories.
+  size_bytes: 1946695184
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://rna.recount.bio/
+  api: https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/gtex/gene_sums/
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/gtex/gene_sums/ON/COLON/gtex.gene_sums.COLON.G029.gz
+  license: unknown
+  access: open
+  accessions: []
+  provenance:
+    maintainer: recount3 via AWS Open Data
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check tissue context for proposed tumor RNA sources using version-matched coverage and normal controls.
+  agent_access: Filter the object listing for .G029.gz in the gene_sums tree. The direct URL is the colon example.
+    Use the matching G029 gene definitions in recount3-human-feature-annotations-g026-g029-g050 and map library
+    IDs through the GTEx sample metadata. Keep donors grouped across tissues.
+  caveats: These are alternative measurements of GTEx specimens. Tissue labels can include cell lines. A low
+    bulk value cannot rule out expression in minority cell populations. Confirm study-specific and platform reuse
+    rights.
+- id: recount3-gtex-exon-sums-g029
+  name: GTEx exon coverage by tissue in recount3 G029 (file index)
+  category: healthy-baseline
+  species:
+  - human
+  description: Public GTEx exon-level base coverage resources grouped by tissue. One compressed matrix is listed
+    for each G029 tissue group.
+  scale: 32 tissue-group object records. The size sums the archived object lengths. The file contents were not
+    checked in this inventory review.
+  size_bytes: 23301504786
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - xml
+  - tsv
+  - gzip
+  landing_url: https://rna.recount.bio/
+  api: https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/gtex/exon_sums/
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/gtex/exon_sums/ON/COLON/gtex.exon_sums.COLON.G029.gz
+  license: unknown
+  access: open
+  accessions: []
+  provenance:
+    maintainer: recount3 via AWS Open Data
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check tissue context for proposed tumor RNA sources using version-matched coverage and normal controls.
+  agent_access: Filter the object listing for .G029.gz in the exon_sums tree. The direct URL is the colon example.
+    Use the matching G029 exon definitions in recount3-human-feature-annotations-g026-g029-g050 and map library
+    IDs through the GTEx sample metadata. Keep donors grouped across tissues.
+  caveats: These are alternative measurements of GTEx specimens. Tissue labels can include cell lines. A low
+    bulk value cannot rule out expression in minority cell populations. Confirm study-specific and platform reuse
+    rights.

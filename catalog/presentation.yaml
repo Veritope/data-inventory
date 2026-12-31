@@ -47,9 +47,9 @@
   category: presentation
   species:
   - human
-  description: 'The foundational mono-allelic HLA class I immunopeptidomics dataset: peptides eluted from
-    single-HLA-allele cell lines, which established mono-allelic profiling as the gold standard for clean
-    per-allele motifs and launched MS-trained predictors.
+  description: 'The foundational mono-allelic HLA class I immunopeptidomics dataset: peptides eluted from single-HLA-allele
+    cell lines, which established mono-allelic profiling as the gold standard for clean per-allele motifs and
+    launched MS-trained predictors.
 
     '
   scale: ~24,000 peptides across 16 HLA class I alleles
@@ -62,8 +62,8 @@
   - raw
   landing_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000080527
   download_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000080527
-  license: CC0 1.0
-  license_url: https://massive.ucsd.edu/
+  license: CC0-1.0
+  license_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000080527
   access: open
   provenance:
     maintainer: Broad Institute (Carr/Wu labs); deposited in MassIVE
@@ -73,19 +73,19 @@
   relevance:
     programs:
     - presentation
-    why: 'Clean mono-allelic positives for HLA-I presentation model training/benchmarking; the dataset
-      that showed MS-trained predictors beat affinity-trained ones.
+    why: 'Clean mono-allelic positives for HLA-I presentation model training/benchmarking; the dataset that
+      showed MS-trained predictors beat affinity-trained ones.
 
       '
-  agent_access: 'MassIVE FTP (MSV000080527) + GEO GSE93315; bulk-downloadable, no auth, CC0. Raw files
-    are large (Q Exactive). Use ppx/pridepy or direct FTP.
-
-    '
-  caveats: 'license: unknown (MassIVE open policy). Smaller/older than Sarkizova 2020; dedup allele overlap
-    if merging.
-
-    '
+  agent_access: Use the file browser linked from the MassIVE deposit for MSV000080527. The Q Exactive raw files
+    are large. Use the monoallelic-rna-gse93315 record separately for RNA data.
+  caveats: CC0 applies to the MassIVE deposit. The related RNA series GSE93315 has separate reuse terms. Check
+    allele and source overlap with Sarkizova 2020 before combining the studies. The 83 class I runs attributed
+    to this deposit in Human HLA PeptideAtlas 2023-11 Table S8 reuse these data. Count the study once.
   cross_listed: true
+  accessions:
+  - MSV000080527
+  api: https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000080527
 - id: abelin-2019-monoallelic-hla2
   name: Abelin 2019 mono-allelic HLA-II immunopeptidome
   category: presentation
@@ -221,12 +221,12 @@
   category: presentation
   species:
   - human
-  description: 'Deep multi-allelic HLA class I immunopeptidome across seven cell lines plus primary cells,
-    showing presentation tracks protein abundance and turnover. An early large-scale, widely-reused HLA-I
-    ligand set.
+  description: 'Deep multi-allelic HLA class I immunopeptidome across seven cell lines plus primary cells, showing
+    presentation tracks protein abundance and turnover. An early large-scale, widely-reused HLA-I ligand set.
 
     '
-  scale: 22,244 unique HLA-I peptides at 1% FDR; 7 cell lines + primary cells
+  scale: 22,244 unique HLA-I peptides at 1% FDR; 7 cell lines + primary cells. 47 archived files, including
+    41 classified as RAW by PRIDE. The file count includes related parts and does not establish a sample count.
   size_bytes: 105217940696
   modalities:
   - mhc-ligand-elution
@@ -237,37 +237,40 @@
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD000394
   download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/01/PXD000394/
   license: unknown
-  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD000394
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000394
   access: open
   provenance:
     maintainer: Max Planck Institute of Biochemistry (Mann lab); PRIDE (MSV000079539 mirror)
     key_refs:
     - 10.1074/mcp.M114.042812
+    verified_on: '2026-12-31'
   last_updated: '2015'
   relevance:
     programs:
     - presentation
-    why: 'Classic multi-allelic positive set; the abundance/turnover findings inform processing features
-      used in presentation models.
+    why: 'Classic multi-allelic positive set; the abundance/turnover findings inform processing features used
+      in presentation models.
 
       '
   agent_access: 'PRIDE PXD000394 (REST API + FTP) and MassIVE mirror MSV000079539; bulk-downloadable.
 
     '
-  caveats: 'Multi-allelic (needs deconvolution to assign alleles). Older acquisition.
-    PRIDE v3 specifies EBI terms of use. Verify reuse rights before redistribution.
-    The four HCT116 class I acquisitions recur in ImmunoVerse. Human only.
+  caveats: 'Multi-allelic (needs deconvolution to assign alleles). Older acquisition. PRIDE v3 specifies EBI
+    terms of use. Verify reuse rights before redistribution. The four HCT116 class I acquisitions recur in ImmunoVerse.
+    Human only.
 
     '
+  accessions:
+  - PXD000394
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000394
 - id: bassani-sternberg-2016-melanoma
   name: Bassani-Sternberg 2016 melanoma neoepitope immunopeptidome (PXD004894)
   category: presentation
   species:
   - human
-  description: 'Direct MS identification of HLA-presented peptides (incl. neoepitopes) from native human
-    melanoma tissue — one of the foundational tumor immunopeptidome datasets. Experimentally measured
-    eluted ligands across a melanoma cohort; frequently reused to train/benchmark presentation and neoepitope
-    prediction.
+  description: 'Direct MS identification of HLA-presented peptides (incl. neoepitopes) from native human melanoma
+    tissue — one of the foundational tumor immunopeptidome datasets. Experimentally measured eluted ligands
+    across a melanoma cohort; frequently reused to train/benchmark presentation and neoepitope prediction.
 
     '
   scale: Melanoma-associated immunopeptidome to ~95,500 peptides; tumor tissue from 25 melanoma patients
@@ -281,7 +284,7 @@
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD004894
   download_url: https://www.ebi.ac.uk/pride/archive/projects/PXD004894
   license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/license
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004894
   access: open
   provenance:
     maintainer: Bassani-Sternberg / Mann lab (MPI Biochemistry); PRIDE/ProteomeXchange
@@ -292,17 +295,19 @@
     programs:
     - presentation
     - design
-    why: 'Gold-standard tumor-tissue ligandome with directly-detected neoepitopes — direct presentation
-      evidence for melanoma neoantigens and a core training/benchmark set.
+    why: 'Gold-standard tumor-tissue ligandome with directly-detected neoepitopes — direct presentation evidence
+      for melanoma neoantigens and a core training/benchmark set.
 
       '
-  agent_access: 'PRIDE bulk download, no auth (~176 GB). Automatable.
-
-    '
-  caveats: 'license: unknown (ProteomeXchange open policy). MS presentation evidence; immunogenicity not
-    established here. Large raw volume; most reuse starts from the paper''s peptide tables, not raw.
-
-    '
+  agent_access: Use the PRIDE project API and paged file listings for PXD004894. The archive has 140 RAW files,
+    one annotated SDRF and Search.zip. The SDRF labels 88 class I and 52 class II acquisitions. The Human HLA
+    PeptideAtlas 2023-11 supplement lists 87 class I and 52 class II runs for this accession. Match by project
+    and run before comparing them.
+  caveats: PRIDE lists EBI terms of use for PXD004894. Confirm applicable reuse rights before redistribution
+    or commercial use. PXD004894 also appears in bassani-2016-melanoma-neoepitopes. Count this study once. Presentation
+    alone does not establish immunogenicity. Peptide tables and primary spectra have different roles.
+  accessions:
+  - PXD004894
 - id: caatlas
   name: caAtlas (immunopeptidome atlas of human cancer)
   category: presentation
@@ -475,9 +480,8 @@
   category: presentation
   species:
   - human
-  description: 'Proteogenomic immunopeptidomics of melanoma and lung cancer identifying non-canonical
-    (non-coding-derived) HLA-I peptides, with the NewAnce FDR pipeline. Includes matched sequencing under
-    controlled access.
+  description: 'Proteogenomic immunopeptidomics of melanoma and lung cancer identifying non-canonical (non-coding-derived)
+    HLA-I peptides, with the NewAnce FDR pipeline. Includes matched sequencing under controlled access.
 
     '
   scale: 7 melanoma cell lines + 2 lung tumor/normal pairs; canonical + non-canonical HLA-I peptides
@@ -502,17 +506,18 @@
   relevance:
     programs:
     - presentation
-    why: 'Non-canonical antigens are a frontier target class; NewAnce is a reusable noncanonical-HLAp
-      discovery pipeline.
+    why: 'Non-canonical antigens are a frontier target class; NewAnce is a reusable noncanonical-HLAp discovery
+      pipeline.
 
       '
-  agent_access: 'MS + NewAnce jar: PRIDE PXD013649 (open, bulk). Code: github.com/bassanilab/NewAnce.
-    Matched sequence data: EGA EGAS00001003723 / EGAS00001003724 - CONTROLLED (requires Data Access Committee
-    approval; not agent-fetchable without a DUA).
+  agent_access: 'MS + NewAnce jar: PRIDE PXD013649 (open, bulk). Code: github.com/bassanilab/NewAnce. Matched
+    sequence data: EGA EGAS00001003723 / EGAS00001003724 - CONTROLLED (requires Data Access Committee approval;
+    not agent-fetchable without a DUA).
 
     '
-  caveats: 'RED FLAG (access): the paired sequencing is EGA controlled-access (DUA, human subjects). The
-    immunopeptidomics (PXD013649) itself is open CC0. Human only.
+  caveats: 'RED FLAG (access): the paired sequencing is EGA controlled-access (DUA, human subjects). The immunopeptidomics
+    (PXD013649) itself is open CC0. Human only. In PXD013649 all 12 C3N-02671 filenames disagree with the original
+    sample table tissue column. See chong-2020-public-hla-psms before assigning lung compartment.
 
     '
 - id: compare-allergen-db
@@ -607,53 +612,60 @@
   category: presentation
   species:
   - human
-  description: 'Newly generated HLA-I immunopeptidomes from human meningioma samples used to study peptide
-    length distributions and multiple specificity, extending MixMHCp/MixMHCpred.
+  description: 'Newly generated HLA-I immunopeptidomes from human meningioma samples used to study peptide length
+    distributions and multiple specificity, extending MixMHCp/MixMHCpred.
 
     '
-  scale: 31,896 unique peptides across 84 HLA-I alleles (12 peptidomes)
+  scale: Publication analysis of 84 HLA-I alleles includes 12 newly generated meningioma peptidomes with 31,896
+    unique peptides. 32 archived files, including 30 classified as RAW by PRIDE. The file count includes related
+    parts and does not establish a sample count.
   modalities:
   - mhc-ligand-elution
   formats:
   - raw-ms
   - mzML
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD009925
-  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/
-  license: CC0 1.0 (PRIDE default; verify per-file)
-  license_url: https://www.ebi.ac.uk/pride/
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/07/PXD009925/
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009925
   access: open
   provenance:
-    maintainer: Ludwig Institute / CHUV Lausanne (Bassani-Sternberg/Gfeller); PRIDE
+    maintainer: EMBL-EBI PRIDE
     key_refs:
-    - 10.4049/jimmunol.1800504
+    - 10.4049/jimmunol.1800914
+    - PMID:30429286
+    verified_on: '2026-12-31'
   last_updated: '2018'
   relevance:
     programs:
     - presentation
-    why: 'Length-distribution modeling feeds MixMHCpred allele coverage; useful HLA-I positives from a
-      tissue type under-represented elsewhere.
+    why: 'Length-distribution modeling feeds MixMHCpred allele coverage; useful HLA-I positives from a tissue
+      type under-represented elsewhere.
 
       '
-  agent_access: 'PRIDE PXD009925 via API/FTP; bulk-downloadable.
-
-    '
-  caveats: 'Source-paper DOI (10.4049/jimmunol.1800504) inferred from search, not opened at catalog time
-    - verify. Human only.
-
-    '
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009925/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes
+    and available checksums.
+  caveats: The Gfeller report and archive agree on the topic and material. PRIDE provides no linked article
+    identifier and describes 85 alleles, while the published analysis reports 84. Verify run-level linkage before
+    combining them. PRIDE lists EBI terms of use. Dataset-specific redistribution and commercial rights require
+    review.
+  accessions:
+  - PXD009925
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009925
+  size_bytes: 29517581138
 - id: hla-ligand-atlas-dda
   name: HLA Ligand Atlas (DDA main deposition, PXD019643)
   category: presentation
   species:
   - human
-  description: 'Benign (non-tumor) human HLA class I and II immunopeptidome — a negative/self reference
-    for picking truly tumor-restricted targets. Data-dependent acquisition (DDA) LC-MS/MS of HLA-eluted
-    peptides from paired autopsy tissues. Experimentally MEASURED presented ligands (not predicted). Portal:
-    hla-ligand-atlas.org.
+  description: 'Benign (non-tumor) human HLA class I and II immunopeptidome — a negative/self reference for
+    picking truly tumor-restricted targets. Data-dependent acquisition (DDA) LC-MS/MS of HLA-eluted peptides
+    from paired autopsy tissues. Experimentally MEASURED presented ligands (not predicted). Portal: hla-ligand-atlas.org.
 
     '
-  scale: 227 benign tissue samples in the paper. 3,426 PRIDE files, including 1,470 raw, 1,471 peak
-    and 483 result files
+  scale: 227 benign tissue samples in the paper. 3,426 PRIDE files, including 1,470 raw, 1,471 peak and 483
+    result files
   size_bytes: 1393178404881
   modalities:
   - mhc-ligand-elution
@@ -680,18 +692,21 @@
     programs:
     - presentation
     - design
-    why: 'The key benign-tissue "what NOT to target" reference: subtracting self-ligands presented on
-      normal tissue is essential for safe tumor-antigen/neoantigen target selection and for calibrating
-      presentation models.
+    why: 'The key benign-tissue "what NOT to target" reference: subtracting self-ligands presented on normal
+      tissue is essential for safe tumor-antigen/neoantigen target selection and for calibrating presentation
+      models.
 
       '
-  agent_access: Page through /files?pageSize=100&page=0 and subsequent pages on the project API. Use
-    the direct HTTPS archive and compare checksums. The class I W6-32 and class II Tue39L243 files are
-    distinct. Match repeated acquisitions and merged search reports by sample code and tissue.
-  caveats: Same DDA deposit as marcu-2021-hla-ligand-atlas-raw and the MassIVE import MSV000096271.
-    The 2025 DIA extension reuses biological material. PXD020186 is a separate glioblastoma example.
-    The conventional search database may omit noncanonical sequences. A negative filtered search is
-    not evidence that a peptide is absent. CC0 verified for this PRIDE deposit on 2026-12-27.
+  agent_access: Page through /files?pageSize=100&page=0 and subsequent pages on the project API. Use the direct
+    HTTPS archive and compare checksums. The class I W6-32 and class II Tue39L243 files are distinct. Match
+    repeated acquisitions and merged search reports by sample code and tissue.
+  caveats: Same DDA deposit as marcu-2021-hla-ligand-atlas-raw and the MassIVE import MSV000096271. The 2025
+    DIA extension reuses biological material. PXD020186 is a separate glioblastoma example. The conventional
+    search database may omit noncanonical sequences. A negative filtered search is not evidence that a peptide
+    is absent. CC0 verified for this PRIDE deposit on 2026-12-27. The deposited skin W6-32 file 170609_AM_AUT01-DN06_Skin_W6-32_10_DDA_3_400-650mz_msms14_standard.mzML
+    matches its published SHA-1 but contains only 2,795 of 30,507 declared scans (2,214 MS2). A separate conversion
+    of the matching RAW found invalid values in scan 2796. Keep this acquisition incomplete and check actual
+    scan counts before interpreting missing measurements.
 - id: hla-ligand-atlas-dia
   name: HLA Ligand Atlas — DIA-SWATH benign immunopeptidome extension
   category: presentation
@@ -1201,25 +1216,27 @@
   category: presentation
   species:
   - human
-  description: 'HLA class II immunopeptidomes with motif deconvolution used to build MixMHC2pred, one
-    of the leading class II predictors.
+  description: 'HLA class II immunopeptidomes with motif deconvolution used to build MixMHC2pred, one of the
+    leading class II predictors.
 
     '
-  scale: 99,265 unique HLA-II ligands
+  scale: 99,265 unique HLA-II ligands. 134 archived files, including 131 classified as RAW by PRIDE. The file
+    count includes related parts and does not establish a sample count.
   modalities:
   - mhc-ligand-elution
   formats:
   - raw-ms
   - supplementary tables
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD012308
-  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/
-  license: CC0 1.0 (PRIDE default; verify per-file)
-  license_url: https://www.ebi.ac.uk/pride/
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD012308/
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012308
   access: open
   provenance:
     maintainer: Ludwig Institute / UNIL Lausanne (Gfeller/Bassani-Sternberg); PRIDE
     key_refs:
     - 10.1038/s41587-019-0289-6
+    verified_on: '2026-12-31'
   last_updated: '2019'
   relevance:
     programs:
@@ -1227,13 +1244,17 @@
     why: 'Class II positive set + deconvolved motifs; benchmark for HLA-II presentation.
 
       '
-  agent_access: 'PRIDE PXD012308 (API/FTP) + Supplementary Data peptide tables. Bulk-downloadable.
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012308/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes
+    and available checksums.
+  caveats: 'Associated MixMHC2pred tool carries the Gfeller for-profit-license restriction (see domain-1 mixmhcpred);
+    the deposited raw data itself is CC0 via PRIDE. Human only.
 
     '
-  caveats: 'Associated MixMHC2pred tool carries the Gfeller for-profit-license restriction (see domain-1
-    mixmhcpred); the deposited raw data itself is CC0 via PRIDE. Human only.
-
-    '
+  accessions:
+  - PXD012308
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012308
+  size_bytes: 121861075129
 - id: racle-2023-hla2-627k
   name: Racle 2023 pan-species MHC-II ligandome (627K)
   category: presentation
@@ -1338,11 +1359,12 @@
   category: presentation
   species:
   - human
-  description: 'HLA class I/II ligandome of epithelial ovarian carcinomas compared to benign tissue to
-    nominate tumor-associated antigens - a tumor-vs-normal presentation dataset.
+  description: 'HLA class I/II ligandome of epithelial ovarian carcinomas compared to benign tissue to nominate
+    tumor-associated antigens - a tumor-vs-normal presentation dataset.
 
     '
-  scale: Large-scale HLA ligandome across ovarian tumor and benign tissues
+  scale: PRIDE lists 551 files, including 275 RAW files. Human HLA PeptideAtlas 2023-11 Table S8 lists 274 runs
+    from this source, 183 class I and 91 class II.
   modalities:
   - mhc-ligand-elution
   formats:
@@ -1350,8 +1372,8 @@
   - mzML
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD007635
   download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/11/PXD007635/
-  license: CC0 1.0 (PRIDE default; verify per-file)
-  license_url: https://www.ebi.ac.uk/pride/
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD007635
   access: open
   provenance:
     maintainer: University of Tübingen (Rammensee/Stevanović); PRIDE
@@ -1362,16 +1384,18 @@
     programs:
     - presentation
     - design
-    why: 'Tumor-vs-benign comparison is the exact triage logic for target nomination; complements the
-      HLA Ligand Atlas benign reference.
+    why: 'Tumor-vs-benign comparison is the exact triage logic for target nomination; complements the HLA Ligand
+      Atlas benign reference.
 
       '
-  agent_access: 'PRIDE PXD007635 via API/FTP; bulk-downloadable.
-
-    '
-  caveats: 'Multi-allelic tissue data (deconvolution needed). Human only.
-
-    '
+  agent_access: Use the project API and paginated file listing. Track the RNA accession PRJNA398141 separately
+    and check specimen links before pairing the two assays.
+  caveats: PRIDE lists EBI terms of use for PXD007635. Confirm applicable reuse rights before redistribution
+    or commercial use. Multi-allelic tissue data (deconvolution needed). Human only.
+  accessions:
+  - PXD007635
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007635
+  size_bytes: 256401846948
 - id: sdap2
   name: SDAP 2.0 — Structural Database of Allergenic Proteins
   category: presentation
@@ -1801,31 +1825,36 @@
   category: presentation
   species:
   - human
-  description: 'Patient-matched HLA class I and class II Orbitrap Fusion LC-MS/MS immunopeptidomics across 24
-    human non-small cell lung cancer patients (15 lung adenocarcinoma, 9 squamous cell carcinoma) paired with
-    WES, RNA-seq, and donor PBMC functional ELISPOT validation (median 5,422 LUAD and 2,998 LUSC HLA-I ligands).
-
-    '
-  scale: 24 human NSCLC patients (15 LUAD, 9 LUSC; paired HLA-I/II MS + WES/RNA-seq)
+  description: Human NSCLC tumor immunopeptidomes from 15 adenocarcinomas and nine squamous tumors. The SDRF
+    links 96 W6/32 class I and 96 HB-145 class II files to these 24 specimens. The article reports companion
+    sequencing and functional assays.
+  scale: 24 NSCLC tumors, 192 SDRF-linked RAW files plus one unlinked digest RAW, 49 pepXML and 49 compressed
+    mzIdentML reports
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
   formats:
   - raw-ms
   - tsv
+  - mgf
+  - pepxml
+  - mzid.gz
+  - fasta
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD028990
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
   access: open
   accessions:
   - 'PRIDE: PXD028990'
   provenance:
-    maintainer: University of Southampton / Bailey & Elliott labs (PRIDE)
     key_refs:
-    - 10.1038/s41698-026-01362-x
+    - 10.1038/s41698-026-01539-2
     - PMID:42270771
-  last_updated: '2026-07'
+    - PMCID:PMC13601597
+    maintainer: University of Southampton / Bailey & Elliott labs (PRIDE)
+    verified_on: '2026-12-30'
+  last_updated: 2026-07
   relevance:
     programs:
     - presentation
@@ -1834,14 +1863,18 @@
       search (alt-ORFs and lung ERV/LTR chimeras) and cross-indication transfer auditing alongside EP-001-HUMAN-SCLC.
 
       '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD028990/
-    with no auth.
-
-    '
-  caveats: 'NSCLC (LUAD/LUSC), not SCLC — use as thoracic-oncology cross-indication benchmark or open-search
-    reference rather than an EP-001 SCLC primary cohort. PRIDE assigns no SPDX license (marked unknown). Human only.
-
-    '
+  agent_access: Open PRIDE HTTPS archive. Use the community SDRF class, fraction and technical replicate fields.
+    Join the tissue labels to Supplementary Data S1 for HLA typing and Data S4 for predicted allele loss. Search
+    result filenames use both M1 and MHC1 labels for class I. The only TSV in this deposit is the SDRF. Inspect
+    pepXML or compressed mzIdentML for peptide assignments. The 511-file inventory contains 193 MGF exports,
+    193 RAW files, 26 FASTA files, 49 pepXML files, 49 mzid.gz files and the SDRF. The class I subset has 96
+    MGF exports across 24 tumors. Keep source file, block ordinal, retention time and precursor together. Scan
+    start numbers can repeat within a file.
+  caveats: These are NSCLC tumors with four instrument files per specimen and class. There is no paired adjacent
+    tissue RAW label. The publication reports UniProt plus individual mutanome and contaminant searches. Missing
+    noncanonical peptides in those exports are inconclusive. Supplementary Data S3 lists missense variants.
+    CC0 describes PRIDE, and the article and supplement have their own terms. Class II and SCLC require separate
+    analyses. Fraction and technical replicates share the specimen.
 - id: torres-fernandez-2026-sclc-nmd-hla
   name: Human SCLC NCI-H1048 SMG1i/DMSO FAIMS-DIA & optiPRM HLA-I Immunopeptidome (PXD066995)
   category: presentation
@@ -1902,23 +1935,23 @@
   category: presentation
   species:
   - human
-  description: 'Label-free W6/32 HLA class I FTMS/HCD DDA immunopeptidomics across nine human non-small
-    cell lung cancer (NSCLC) cell lines (HCC1171, H1792, H2122, Calu6, HCC78, H1975 +/- IFN-gamma/HLA-A*02:01/FOXM1,
-    A549, H460, HCC15) acquired on Orbitrap Ascend and Orbitrap Exploris 480 instruments (18 Thermo .raw files
-    plus 15 FragPipe .psm.tsv search outputs and SDRF).
-
-    '
-  scale: 9 human NSCLC cell lines (18 Thermo .raw DDA files + 15 .psm.tsv)
+  description: Label-free W6/32 HLA-I DDA on Orbitrap Ascend and Exploris 480 instruments for immunopeptidomics
+    in an NSCLC model panel. Community SDRF labels nine cell lines. The author acquisition list maps 18 RAW
+    files to 15 search reports. Seven H1975 acquisitions include the earlier AJ815 screen and the six AJ1385–1390
+    series conditions.
+  scale: 18 RAW files, 15 FragPipe .psm.tsv search outputs and nine community cell-line labels
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
   formats:
   - raw-ms
   - tsv
+  - csv
+  - xlsx
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD073612
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
   access: open
   accessions:
   - 'PRIDE: PXD073612'
@@ -1927,25 +1960,27 @@
     key_refs:
     - 10.1158/2326-6066.cir-25-0605
     - PMID:41854516
-  last_updated: '2026-02'
+    verified_on: '2026-12-30'
+  last_updated: 2026-02
   relevance:
     programs:
     - presentation
     - recognition
-    why: 'High-resolution Orbitrap Ascend/Exploris 480 FTMS/HCD human lung cancer HLA-I DDA resource for
-      custom-FASTA dark-genome open search and cross-engine FragPipe vs Sage spectral-similarity benchmarking
-      in thoracic oncology alongside EP-001-HUMAN-SCLC.
+    why: 'High-resolution Orbitrap Ascend/Exploris 480 FTMS/HCD human lung cancer HLA-I DDA resource for custom-FASTA
+      dark-genome open search and cross-engine FragPipe vs Sage spectral-similarity benchmarking in thoracic
+      oncology alongside EP-001-HUMAN-SCLC.
 
       '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD073612/
-    with no auth; includes SDRF and AcquisitionList.xlsx.
-
-    '
-  caveats: 'PRIDE assigns no SPDX license (marked unknown). NSCLC cell lines (not primary SCLC tumors);
-    use as thoracic cross-indication / open-search benchmark rather than an EP-001 SCLC primary cohort.
-    H1975 runs include IFN-gamma and HLA-A*02:01/FOXM1 overexpression perturbations (filter via SDRF). Human only.
-
-    '
+  agent_access: Open PRIDE HTTPS archive. Read AcquisitionList.xlsx and the community SDRF together. The author
+    CSV puts RAW names in source name and search outputs in comment[data file]. PRIDE lists no RAW file checksums
+    in this snapshot. For H1975 the no-IFNg pair is AJ1389 with a FOXM1 label and AJ1387 without. With IFNg
+    the corresponding IDs are AJ1390 and AJ1388. All four have the introduced A*02:01 label. Keep AJ1385, AJ1386
+    and the earlier AJ815 screen distinct. These are model conditions and do not identify independent patients.
+  caveats: These are NSCLC cell lines. AJ1390 labels H1975 plus HLA-A*02:01, FOXM1 and IFN-gamma. AJ1388 shares
+    the HLA and IFN-gamma labels without added FOXM1. Basal H1975 lacks experiment-specific HLA typing. Pan-HLA
+    capture cannot establish restriction. For AJ827 the author list says H115 and the community SDRF says HCC15.
+    Resolve the discrepancy before line-specific inference. The archive provides a thoracic model comparison.
+    It supplies no primary SCLC samples.
 - id: kraemer-2023-nsclc-hla
   name: Human lung tumors and adjacent tissue, HLA class I and II immunopeptidomes (PXD034772)
   category: presentation
@@ -2153,20 +2188,17 @@
 
     '
 - id: dias-2024-crc-lb100-splicing-hla
-  name: Human MSS Colorectal Cancer (HT-29/SW-480) LB-100 Splicing-Modulated HLA-I Immunopeptidome & Matched RNA-seq (PXD043658 / GSE236625)
+  name: HT-29 HLA-I, SW-480 proteomics and colorectal RNA after LB-100 exposure (PXD043658 and GSE236625)
   category: presentation
   species:
   - human
-  description: 'Orbitrap Exploris 480 FTMS/HCD HLA class I immunoprecipitation (ImmunoIP) of verified
-    microsatellite-stable (MSS) human colorectal adenocarcinoma HT-29 cells treated for 24h with the
-    PP2A/PP5 phosphatase inhibitor LB-100 versus untreated control (n=3 biological replicates each; 6
-    compact Thermo .raw files totaling ~2.49 GB plus HT29_LB100_peptides.txt), paired with global
-    proteomics/phosphoproteomics in PXD043658 and matched splicing RNA-seq of LB-100-treated MSS CRC
-    lines SW-480 and HT-29 in GSE236625.
-
-    '
-  scale: 6 HT-29 HLA-I ImmunoIP .raw files (~2.49 GB) + 32 proteome/phospho .raw files (156.79 GB raw, 160.28 GB all 52 PRIDE files) + 8 RNA-seq samples (GSE236625)
-  size_bytes: 160276623568
+  description: HT-29 HLA class I measurements cover two conditions with three study-reported biological replicates
+    each. The proteome and phosphoproteome files cover SW-480. GEO has two RNA libraries per condition for
+    each of HT-29 and SW-480. The model and condition connect the assays. No one-to-one aliquot mapping is
+    established.
+  scale: 53 PRIDE files including 38 RAW files. Six HT-29 HLA files total 2,489,026,852 bytes. The other 32
+    RAW files total 154,302,547,520 bytes. GEO contains eight RNA libraries.
+  size_bytes: 160276628899
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2185,46 +2217,46 @@
   accessions:
   - 'PRIDE: PXD043658'
   - 'GEO: GSE236625'
+  - PRJNA991917
+  - SRP447719
   provenance:
     maintainer: Netherlands Cancer Institute (NKI) Proteomics Facility / Bernards & Agami labs (PRIDE / GEO)
     key_refs:
     - 10.1038/s44319-024-00128-3
     - PMID:38600345
-  last_updated: '2024-06'
+  last_updated: 2024-06
   relevance:
     programs:
     - presentation
     - design
-    why: 'Directly tests pharmacologic splicing-perturbation (LB-100 PP2A/PP5 inhibition) unmasking of
-      cryptic splice-junction HLA-I neopeptides in verified MSS human colorectal cancer (HT-29 / SW-480)
-      for EP-003-HUMAN-MSS-CRC G28 dark-target discovery.
+    why: 'Directly tests pharmacologic splicing-perturbation (LB-100 PP2A/PP5 inhibition) unmasking of cryptic
+      splice-junction HLA-I neopeptides in verified MSS human colorectal cancer (HT-29 / SW-480) for EP-003-HUMAN-MSS-CRC
+      G28 dark-target discovery.
 
       '
-  agent_access: Direct open HTTPS download from https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD043658/
-    (6 HT-29 HLA-I files named *ImmunoIP_HT29_{Ctrl,LB10024hrs}_0{1,2,3}.raw + HT29_LB100_peptides.txt);
-    matched RNA-seq at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236625. Filter collections/g28/splicing-runs.tsv
-    to GSE236625 for eight RNA libraries with BioSample, experiment, run, paired FASTQ URLs and MD5
-    values from ENA.
-  caveats: 'PRIDE v3 marks PXD043658 CC0. GEO reuse terms were not verified, so the joint entry
-    remains unknown. Size covers PRIDE only. HT29_Ctrl_03.raw is smaller
-    (53.3 MB vs 455-549 MB for replicates 01/02) — audit TIC/PSM depth per replicate before pooling.
-    HT-29 carries APC/TP53/BRAF-V600E (MSS); validate candidate splicing neopeptides across primary MSS
-    CRC and normal colon/vital organs (GTEx v8 / HPA v24 / Snaptron gtexv2 / PXD019643). Human only.
-
-    '
+  agent_access: Use the PRIDE directory to locate the six ImmunoIP_HT29 RAW files and HT29_LB100_peptides.txt.
+    Check replicate identities against PXD043658_community_annotated.sdrf.tsv, a 5,331-byte addition to the
+    original 52 files. For the RNA arm use the GSE236625 rows of collections/g28/splicing-runs.tsv or query
+    ENA for PRJNA991917 and SRP447719. Keep the two cell lines separate.
+  caveats: Size covers PRIDE only. PRIDE identifies its deposit as CC0. GEO reuse terms remain unverified,
+    so the combined license remains unknown. HT29_Ctrl_03.raw is substantially smaller than the other controls.
+    Compare depth before pooling. RNA timing differs between the paper methods (8 h) and the GEO treatment
+    field (12 h). The HLA comparison uses 24 h. Preserve this discrepancy and avoid assuming matched exposure
+    times. The time-course results separately cited by the paper are outside this entry. A repeated measurement
+    in one model cannot establish prevalence in primary tumors.
 - id: loffler-2019-mcrc-liver-met-hla
-  name: Primary Human Metastatic Colorectal Cancer Liver Metastases vs Autologous Normal Liver HLA-I & HLA-II Immunopeptidome (PXD015947)
+  name: Primary Human Metastatic Colorectal Cancer Liver Metastases vs Autologous Normal Liver HLA-I & HLA-II
+    Immunopeptidome (PXD015947)
   category: presentation
   species:
   - human
-  description: 'Matched HLA class I (W6/32) and HLA class II (Tue39/L243) LC-MS/MS immunopeptidomics of
-    primary human colorectal adenocarcinoma liver metastases (mCRC) paired with autologous non-malignant
-    liver tissue (NML) from patients in the prospective IRISS radiofrequency ablation clinical trial
-    (IRISS01-IRISS12; 47 Thermo .raw files on LTQ Orbitrap XL).
-
-    '
-  scale: 6 patients with paired mCRC liver metastases vs autologous normal liver (47 Thermo .raw files, 25.67 GB)
-  size_bytes: 25670000000
+  description: HLA class I and II mass spectrometry of colorectal liver metastases and non-malignant liver in
+    the IRISS trial. Six patient labels occur in the archive. File availability and reported peptide counts
+    differ.
+  scale: 153 files, including 76 RAW files (40,982,288,698 RAW bytes). Five of six labels have RAW files for
+    both tissues in both classes. Table 1 of PMID 31803175 gives numeric peptide counts for both tissues in
+    both classes for four labels.
+  size_bytes: 51670227329
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2242,27 +2274,25 @@
     key_refs:
     - 10.3389/fimmu.2019.02526
     - PMID:31803175
-  last_updated: '2019-12'
+  last_updated: 2019-12
   relevance:
     programs:
     - presentation
     - design
-    why: 'Unique primary human mCRC liver-metastasis cohort with paired autologous normal-liver (NML)
-      subtraction across BOTH HLA-I (W6/32) and HLA-II (Tue39/L243), directly testing hepatic-niche
-      antigen presentation and hepatocyte mimicry safety for EP-003-HUMAN-MSS-CRC.
+    why: 'Unique primary human mCRC liver-metastasis cohort with paired autologous normal-liver (NML) subtraction
+      across BOTH HLA-I (W6/32) and HLA-II (Tue39/L243), directly testing hepatic-niche antigen presentation
+      and hepatocyte mimicry safety for EP-003-HUMAN-MSS-CRC.
 
       '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2019/12/PXD015947/
-    with no auth; filenames encode patient ID (IRISS*), tissue (Tumor vs NMT), and antibody (W6-32 vs
-    Tue39L243).
-
-    '
-  caveats: 'PRIDE lists CC0 for the project. Check rights separately for article supplements. Acquired on LTQ Orbitrap XL (ITMS CID MS2 —
-    use wide ~0.5 Da fragment tolerance, not 20 ppm FTMS). Same Tuebingen group as PXD009602 — verify
-    donor disjointness (IRISS vs UPN IDs) for N_eff deduplication. Verify individual patient MSS/MSI
-    status in Table 1 of PMID:31803175. Human only.
-
-    '
+  agent_access: Use the PRIDE file API and group RAW files by patient prefix, Tumor or NMT, and HLA class before
+    counting replicates. There are 21 class I and 19 class II tumor files, with 17 class I and 19 class II NMT
+    files. Human HLA PeptideAtlas 2023-11 Table S8 reuses 75 runs from this project.
+  caveats: PRIDE lists CC0 for the project. Check rights separately for article supplements. Acquired on LTQ
+    Orbitrap XL (ITMS CID MS2 — use wide ~0.5 Da fragment tolerance, not 20 ppm FTMS). Same Tuebingen group
+    as PXD009602 — verify donor disjointness (IRISS vs UPN IDs) for N_eff deduplication. Verify individual patient
+    MSS/MSI status in Table 1 of PMID:31803175. Human only. Both tumor classes have files for one label where
+    Table 1 reports n.d. (not determined). Never treat n.d. as a zero. Do not assume six complete pairs.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015947
 - id: wu-2026-hervominer-crc-hla
   name: HERVOminer Paired Human Colorectal Cancer vs Normal Colon Immunopeptidome (PXD057687)
   category: presentation
@@ -2312,16 +2342,17 @@
   category: presentation
   species:
   - human
-  description: 'Orbitrap Fusion Lumos W6/32 HLA class I and Tue39/L243 HLA class II DDA immunopeptidomics
-    (76 Thermo .raw files, 47.38 GB) profiling treatment-induced novel polyadenylated transcripts (TINPATs)
-    initiated from LTR12C / ERV1 retroelements upon DNMTi (Decitabine/DAC) and HDACi (SB939) epigenetic
+  description: 'Orbitrap Fusion Lumos W6/32 HLA class I and Tue39/L243 HLA class II DDA immunopeptidomics (99
+    RAW files, 61,492,452,868 bytes including standards) profiling treatment-induced novel polyadenylated transcripts
+    (TINPATs) initiated from LTR12C / ERV1 retroelements upon DNMTi (Decitabine/DAC) and HDACi (SB939) epigenetic
     therapy in human lung carcinoma NCI-H1299 (DMSO vs 96h DAC+SB939, n=3) and ex vivo AML patient samples
-    (AML205, AML218; Pre vs 48h/96h DAC, both HLA-I and HLA-II), plus 100 fmol synthetic peptide MS2
-    validation standards.
+    (AML205, AML218; Pre vs 48h/96h DAC, both HLA-I and HLA-II), plus 100 fmol synthetic peptide MS2 validation
+    standards.
 
     '
-  scale: 76 Orbitrap Fusion Lumos .raw files (47.38 GB) + Proteome Discoverer .msf outputs + synthetic peptide standards
-  size_bytes: 47380000000
+  scale: 134 PRIDE file records totaling 100,517,920,963 bytes. The 99 RAW filenames cover 30 H1299, 60 AML
+    and nine synthetic standard measurements.
+  size_bytes: 100517920963
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2329,9 +2360,9 @@
   - raw-ms
   - msf
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD035750
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/08/PXD035750/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/08/PXD035750/
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD035750
   access: open
   accessions:
   - 'PRIDE: PXD035750'
@@ -2340,25 +2371,23 @@
     key_refs:
     - 10.1038/s41467-023-42417-w
     - PMID:37872136
-  last_updated: '2023-08'
+  last_updated: 2023-08
   relevance:
     programs:
     - presentation
     - design
-    why: 'Gold-standard perturbation dataset testing epigenetic unmasking (DNMTi+HDACi) of LTR12C/ERV
-      chimeric dark antigens across BOTH HLA-I and HLA-II with paired untreated controls and synthetic
-      peptide MS2 standards, breaking the steady-state unperturbed G28 null wall.
+    why: 'Gold-standard perturbation dataset testing epigenetic unmasking (DNMTi+HDACi) of LTR12C/ERV chimeric
+      dark antigens across BOTH HLA-I and HLA-II with paired untreated controls and synthetic peptide MS2 standards,
+      breaking the steady-state unperturbed G28 null wall.
 
       '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/08/PXD035750/
-    with no auth (prefer http:// to avoid port-443 drops); filenames clearly distinguish H1299 DMSO vs
-    DAC_SB, AML205/AML218 Pre vs 48h/96h DAC, W6-32 vs Tue39L243, and Synpep_100fmol standards.
-
-    '
-  caveats: 'PRIDE assigns no SPDX license (marked unknown). Companion whole-cell pulsed-SILAC AHA
-    proteomics is in PXD035748. Audit every LTR12C/TINPAT hit against GTEx v8, HPA v24, Snaptron gtexv2,
-    and benign PXD019643, and note NCI-H1299 is NSCLC (TP53-null, NRAS-Q61K) while AML205/218 are
-    hematologic. Human only.
+  agent_access: The public PRIDE directory includes assay files and a separate checksum.txt. Resolve the cell
+    model, condition, HLA class and measurement replicate from the source metadata before grouping spectra.
+    Exclude synthetic standards from biological counts.
+  caveats: 'PRIDE explicitly labels this deposit CC0. Linked publications and other deposits have separate
+    terms. Companion whole-cell pulsed-SILAC AHA proteomics is in PXD035748. Audit every LTR12C/TINPAT hit
+    against GTEx v8, HPA v24, Snaptron gtexv2, and benign PXD019643, and note NCI-H1299 is NSCLC (TP53-null,
+    NRAS-Q61K) while AML205/218 are hematologic. Human only.
 
     '
 - id: sumoi-2026-cancer-immunopeptidome
@@ -2410,11 +2439,10 @@
   category: presentation
   species:
   - human
-  description: 'Orbitrap Fusion Lumos W6/32 pan-HLA class I DDA immunopeptidomics (53 Thermo .raw/mzML
-    acquisitions totaling 32.51 GB plus community SDRF and mzid results) of 8 primary human neuroblastoma
-    tumors (NB1-NB8, 3 replicates each) and human neuroblastoma PDXs (COG-N-471x, NB-1691, NB-SD, etc.)
-    profiling non-mutated neuroendocrine core-regulatory-circuit (ASCL1/PHOX2B/MYCN) HLA-I targets for
-    peptide-centric CAR engineering.
+  description: 'Orbitrap Fusion Lumos W6/32 pan-HLA class I DDA immunopeptidomics (53 Thermo .raw/mzML acquisitions
+    totaling 32.51 GB plus community SDRF and mzid results) of 8 primary human neuroblastoma tumors (NB1-NB8,
+    3 replicates each) and human neuroblastoma PDXs (COG-N-471x, NB-1691, NB-SD, etc.) profiling non-mutated
+    neuroendocrine core-regulatory-circuit (ASCL1/PHOX2B/MYCN) HLA-I targets for peptide-centric CAR engineering.
 
     '
   scale: 8 primary human neuroblastoma tumors + PDXs (53 Orbitrap Fusion Lumos .raw/mzML files, 32.51 GB)
@@ -2429,8 +2457,8 @@
   - tsv
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD027182
   download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD027182/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD027182
   access: open
   accessions:
   - 'PRIDE: PXD027182'
@@ -2439,26 +2467,23 @@
     key_refs:
     - 10.1038/s41586-021-04061-6
     - PMID:34732890
-  last_updated: '2021-08'
+  last_updated: 2021-08
   relevance:
     programs:
     - presentation
     - design
-    why: 'High-depth primary human neuroendocrine (ASCL1/MYCN/PHOX2B) W6/32 HLA-I immunopeptidomics cohort
-      sharing core neuroendocrine transcriptional circuitry with SCLC-A/SCLC-N for EP-001-HUMAN-SCLC G28
-      dark-genome discovery and cross-HLA peptide-centric CAR benchmarking.
+    why: 'High-depth primary human neuroendocrine (ASCL1/MYCN/PHOX2B) W6/32 HLA-I immunopeptidomics cohort sharing
+      core neuroendocrine transcriptional circuitry with SCLC-A/SCLC-N for EP-001-HUMAN-SCLC G28 dark-genome
+      discovery and cross-HLA peptide-centric CAR benchmarking.
 
       '
   agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD027182/
     with no auth (~450-750 MB per .raw file; includes PXD027182_community_annotated.sdrf.tsv).
 
     '
-  caveats: 'PRIDE assigns no SPDX license (marked unknown). Neuroblastoma (sympathoadrenal neuroendocrine)
-    is a lineage-adjacent comparator, NOT primary lung SCLC — validate any candidate dark-ORF expression
-    directly in primary human SCLC RNA-seq/proteomes and strict CNS/pituitary/autonomic GTEx/HPA floors.
-    Human only.
-
-    '
+  caveats: PRIDE lists CC0 for the deposit. Check article and supplement terms separately. Verify primary human
+    and xenograft provenance for individual records. Neuroblastoma offers lineage context only. SCLC expression
+    and healthy neural, endocrine and autonomic tissue coverage require independent evidence.
 - id: ferreira-2024-circrna-hla
   name: Non-Canonical circRNA-Derived HLA-I Immunopeptidome (PXD043989)
   category: presentation
@@ -2564,20 +2589,23 @@
 
     '
 - id: bathini-2026-mhc1-tip-crc-pdo-astral-hla
-  name: MHC1-TIP Orbitrap Astral DIA Human MSI Colorectal Cancer Organoid (+/- IFN-gamma) & Ex-Vivo RCC Tumor-Fragment HLA-I Immunopeptidome + Proteome (PXD065279)
+  name: MHC1-TIP Orbitrap Astral DIA Human MSI Colorectal Cancer Organoid (+/- IFN-gamma) & Ex-Vivo RCC Tumor-Fragment
+    HLA-I Immunopeptidome + Proteome (PXD065279)
   category: presentation
   species:
   - human
   description: 'Next-generation Orbitrap Astral DIA and DDA multimodal mild-acid-elution immunopeptidomics
-    and matched whole-cell proteomics (`MHC1-TIP`, Bathini et al., Commun Biol 2026, PMC12923572; PRIDE
-    `PXD065279` announced 2025-12-19: 159 files comprising 142 Thermo `.raw` runs, 15 `.tsv` tables, and
-    2 DIA-NN `*_report.parquet` tables totaling 396.84 GB). Profiles 3 human microsatellite-instable (MSI)
-    colorectal cancer patient-derived organoid lines (`MB_49`, clinical study `NL48824.031.14`, +/- IFN-gamma),
+    and matched whole-cell proteomics (`MHC1-TIP`, Bathini et al., Commun Biol 2026, PMC12923572; PRIDE `PXD065279`
+    announced 2025-12-19: 159 files comprising 142 Thermo `.raw` runs, 15 `.tsv` tables, and 2 DIA-NN `*_report.parquet`
+    tables totaling 620,385,899,985 bytes across the 159 records). Profiles 3 human microsatellite-instable
+    (MSI) colorectal cancer patient-derived organoid lines (`MB_49`, clinical study `NL48824.031.14`, +/- IFN-gamma),
     15 ex-vivo cultured human renal cell carcinoma (RCC) patient-derived tumor fragments (`MB_46`, capturing
-    intratumoral antigen-presentation heterogeneity), and A375 WT vs B2M-knockout / TGF-beta / IFN-gamma
-    dose-response specificity controls (`MB_30`–`MB_45`).'
-  scale: '159 PRIDE files (142 Orbitrap Astral .raw + 15 .tsv + 2 DIA-NN .parquet; 396.84 GB) across 3 human MSI CRC PDOs (+/- IFN-gamma), 15 human RCC patient tumor fragments, and A375 WT/B2M-KO controls'
-  size_bytes: 396840000000
+    intratumoral antigen-presentation heterogeneity), and A375 WT vs B2M-knockout / TGF-beta / IFN-gamma dose-response
+    specificity controls (`MB_30`–`MB_45`).'
+  scale: 159 PRIDE file records totaling 620,385,899,985 bytes across 142 RAW files, 15 TSV files and two Parquet
+    files. The tissues include three MSI colorectal organoid models, 15 renal cell carcinoma fragments and
+    A375 controls.
+  size_bytes: 620385899985
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2587,15 +2615,16 @@
   - parquet
   - tsv
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD065279
-  download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD065279
   access: open
   accessions:
   - 'PRIDE: PXD065279'
   - 'PMCID: PMC12923572'
   provenance:
-    maintainer: Netherlands Cancer Institute (NKI; Lindeboom, Thommen, Dijkstra & Agami Labs) & University of Michigan (Nesvizhskii Lab) (PRIDE)
+    maintainer: Netherlands Cancer Institute (NKI; Lindeboom, Thommen, Dijkstra & Agami Labs) & University
+      of Michigan (Nesvizhskii Lab) (PRIDE)
     key_refs:
     - 10.1038/s42003-026-09570-6
     - PMID:41571884
@@ -2605,23 +2634,21 @@
     programs:
     - presentation
     - design
-    why: 'High-sensitivity Orbitrap Astral DIA paired HLA-I ligandome + proteome benchmark with built-in
-      A375 B2M-knockout negative controls (`MB_30`), IFN-gamma induction dynamics across 3 MSI CRC PDOs
-      (`MB_49`), and 15 ex-vivo human RCC tumor fragments (`MB_46`) for mechanistic antigen-processing
-      and mild-acid-elution background calibration (G28/G32; use `courcelles-2026-crc-mss-msi-hla` /
-      `PXD071022` for primary MSS-stratified human CRC tumor HLA-I discovery).'
-  agent_access: 'Direct unauthenticated HTTP/FTP access at `http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD065279/`
-    (verified HTTP 200; prefer `http://` over `https://` on PRIDE FTP; 142 `.raw` + 15 `.tsv` + 2 compact
-    DIA-NN `*_report.parquet` files). NOTE: never confuse with `PXD068173` (unrelated iProX mouse RA
-    acupuncture study) or broken `MSV000099104`.'
-  caveats: 'PRIDE assigns no per-dataset SPDX license (marked unknown conservatively; article PMC12923572
-    is CC BY 4.0). CRITICAL SUBTYPE & TISSUE HYGIENE: (1) the 3 CRC patient-derived organoids in `MB_49`
-    (`NL48824.031.14`) are **MSI CRC**, NOT MSS CRC — NEVER use `MB_49` as primary MSS CRC discovery or
-    holdout for EP-003-HUMAN-MSS-CRC (use `courcelles-2026-crc-mss-msi-hla` / `PXD071022` for MSS-stratified
-    primary human CRC W6/32 HLA-I MS); (2) the 15 ex-vivo patient-derived tumor fragments in `MB_46` are
-    **renal cell carcinoma (RCC)**, NOT colorectal cancer; (3) `MHC1-TIP` uses mild acid elution rather
-    than W6/32 pan-HLA IP — always subtract `MB_30` B2M-KO and `MB_45` post-MAE IP controls and enforce
-    NetMHCpan/HLAthena motif deconvolution. Human only.'
+    why: High-sensitivity Orbitrap Astral DIA paired HLA-I ligandome + proteome benchmark with built-in A375
+      B2M-knockout negative controls (`MB_30`), IFN-gamma induction dynamics across 3 MSI CRC PDOs (`MB_49`),
+      and 15 ex-vivo human RCC tumor fragments (`MB_46`) for mechanistic antigen-processing and mild-acid-elution
+      background calibration (G28/G32; use `courcelles-2026-crc-mss-msi-hla` / `PXD071022` for primary MSS-stratified
+      human CRC tumor HLA-I discovery).
+  agent_access: Use the PRIDE archive directory and project file API. Keep the RAW spectra, tabular reports
+    and two DIA-NN report files separate. Resolve the exact PXD065279 deposit before selecting samples. The
+    links to PXD068173 and MSV000099104 cannot substitute for this project.
+  caveats: 'PRIDE explicitly labels this deposit CC0. Article PMC12923572 has a separate CC BY 4.0 license.
+    CRITICAL SUBTYPE & TISSUE HYGIENE: (1) the 3 CRC patient-derived organoids in `MB_49` (`NL48824.031.14`)
+    are **MSI CRC**, NOT MSS CRC — NEVER use `MB_49` as primary MSS CRC discovery or holdout for EP-003-HUMAN-MSS-CRC
+    (use `courcelles-2026-crc-mss-msi-hla` / `PXD071022` for MSS-stratified primary human CRC W6/32 HLA-I MS);
+    (2) the 15 ex-vivo patient-derived tumor fragments in `MB_46` are **renal cell carcinoma (RCC)**, NOT colorectal
+    cancer; (3) `MHC1-TIP` uses mild acid elution rather than W6/32 pan-HLA IP — always subtract `MB_30` B2M-KO
+    and `MB_45` post-MAE IP controls and enforce NetMHCpan/HLAthena motif deconvolution. Human only.'
 - id: mitotic-arrest-hla-pxd057839
   name: HLA-I peptides in mitotically arrested human cancer cells (PXD057839)
   category: presentation
@@ -3178,29 +3205,52 @@
 - id: chong-2020-public-hla-psms
   name: Public human melanoma and matched lung HLA peptide identifications from NewAnce (Chong et al., 2020)
   category: presentation
-  species: [human]
-  description: >-
-    Supplementary Data 1 includes sample HLA-I typing and file names. Supplementary Data 3 records noncanonical PSMs with scan, charge and search scores. The public PRIDE archive supplies additional NewAnce target and decoy PSM tables, including paired normal and tumor lung searches.
-  scale: Seven melanoma cell lines and two lung cancer pairs in the study
-  modalities: [immunopeptidomics, peptide-spectrum-matches, hla-typing]
-  formats: [xlsx, tsv, zip]
+  species:
+  - human
+  description: Supplementary Data 1 includes sample HLA-I typing and file names. Supplementary Data 3 records
+    noncanonical PSMs with scan, charge and search scores. The public PRIDE archive supplies additional NewAnce
+    target and decoy PSM tables, including paired normal and tumor lung searches.
+  scale: Seven melanoma cell lines and two lung tumor and normal pairs. The original sample table links all
+    85 RAW filenames, 64 for melanoma lines and 21 for lung. Ten lung files are HLA-I and eleven are HLA-II.
+    The nine search archives include 28 NewAncePSMs tables.
+  modalities:
+  - immunopeptidomics
+  - peptide-spectrum-matches
+  - hla-typing
+  formats:
+  - xlsx
+  - tsv
+  - zip
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD013649
   download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7064602.1/41467_2020_14968_MOESM5_ESM.xlsx
   api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013649/files?pageSize=100&page=0
   license: unknown
   access: open
-  accessions: [PXD013649, PMC7064602]
+  accessions:
+  - PXD013649
+  - PMC7064602
   provenance:
     maintainer: Chong et al., PRIDE and PubMed Central
-    key_refs: ['10.1038/s41467-020-14968-9', 'PMID:32157095']
+    key_refs:
+    - 10.1038/s41467-020-14968-9
+    - PMID:32157095
   relevance:
-    programs: [presentation]
-    why: >-
-      Provides prior uORF identifications and a matched lung comparator for G28 human cancer searches.
-  agent_access: >-
-    Use the linked public spreadsheet and replace MOESM5 with MOESM3 for Supplementary Data 1. In PXD013649 use the SDRF for lung and the NewAncePSMs text members of the search ZIP archives. The PRIDE files API returns project file metadata. Use the spreadsheet for scan-level searches.
-  caveats: >-
-    Same cohort as chong-2020-noncanonical. Restrict this record to public immunopeptidomic metadata and search results. Matched sequencing data remain controlled at EGA. PRIDE identifies the deposit as CC0 and the article states CC BY 4.0, with third-party exceptions. Verify applicable terms for combined redistribution. Cross-reference filenames to the SDRF before assigning lung compartment. Repeated injections and alternate analyses do not add donors.
+    programs:
+    - presentation
+    why: Provides prior uORF identifications and a matched lung comparator for G28 human cancer searches.
+  agent_access: Use the linked public spreadsheet and replace MOESM5 with MOESM3 for Supplementary Data 1. In
+    PXD013649 use the SDRF for lung and the NewAncePSMs text members of the search ZIP archives. The PRIDE files
+    API returns project file metadata. Use the spreadsheet for scan-level searches. Match the 85 stems to Supplementary
+    Data 1 column Q, including the 21 files with community SDRF entries. Resolve the class separately. The PRIDE
+    API lists README.txt at 3,339 bytes. The retrieved README at that path was a 16,242-byte generated listing.
+    Use the individual archive file hashes.
+  caveats: Same cohort as chong-2020-noncanonical. Restrict this record to public immunopeptidomic metadata
+    and search results. Matched sequencing data remain controlled at EGA. PRIDE identifies the deposit as CC0
+    and the article states CC BY 4.0, with third-party exceptions. Verify applicable terms for combined redistribution.
+    For C3N-02671 the twelve lung filenames agree with the SDRF and conflict with the tissue labels in Supplementary
+    Data 1. B76:B81 says lung tumor for normC3N02671 files. B82:B87 says lung normal for tumC3N02671 files.
+    Treat the direction as unresolved pending independent specimen evidence. The nine C3N-02289 labels agree.
+    Repeated injections and alternate analyses do not add donors.
 - id: de-beijer-2022-hepatocyte-hla
   name: Human primary hepatocyte HLA-I ligandome with six non-tumor controls (de Beijer et al., 2022)
   category: presentation
@@ -4578,9 +4628,9 @@
   category: presentation
   species:
   - human
-  description: HLA immunopeptidomics of pleural fluids and effusion-isolated cells from nine cancer and five noncancer
-    cases. The article provides HLA class I types, clinical groups, and linked supplement tables. The noncancer
-    group includes a typed A*68:01 heart failure control.
+  description: HLA immunopeptidomics of pleural fluids and effusion-isolated cells from nine cancer and five
+    noncancer cases. The article provides HLA class I types, clinical groups, and linked supplement tables. The
+    noncancer group includes a typed A*68:01 heart failure control.
   scale: Fourteen patients. The deposit has 114 files including 60 raw acquisitions. The 400 ml fluid and cell
     peptide supplements have 17,898 entries at 1% FDR and 39,669 at 5% before additional filters.
   modalities:
@@ -4595,7 +4645,7 @@
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD027766
   download_url: https://ftp.ebi.ac.uk/pride-archive/2022/05/PXD027766/Samples_raw_files_and_description.txt
   api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD027766/files?pageSize=100
-  license: unknown
+  license: CC0-1.0
   access: open
   accessions:
   - PXD027766
@@ -4614,22 +4664,24 @@
     why: Supports HLA-matched tests against a noncancer fluid and its cells. The published supplements omit some
       spectra suitable for independent competition.
   agent_access: Use zero-based page numbers 0 and 1 with pageSize=100 to retrieve both archive pages. Match sample
-    descriptions to experiment labels and the article Table 1. In P1_1_.zip use the combined MaxQuant tables and
-    Seq58754_QE3 and Seq60245_QE3 HCD.FTMS.sil0.apl members. Read the ZIP central directory by HTTP range then
-    check the individual CRC32 values. Table S2 is jitc-2021-003733supp003.xlsx and S5 is jitc-2021-003733supp006.xlsx
+    descriptions to experiment labels and the article Table 1. In P1_1_.zip use the combined MaxQuant tables
+    and Seq58754_QE3 and Seq60245_QE3 HCD.FTMS.sil0.apl members. Read the ZIP central directory by HTTP range
+    then check the individual CRC32 values. Table S2 is jitc-2021-003733supp003.xlsx and S5 is jitc-2021-003733supp006.xlsx
     in PMC9114951.1.
   caveats: Noncancer effusions are from medically ill patients. Paired fluid and cells represent one donor. Legacy
-    msmsScans suggestions can be rejected. Preserve identification flags and distinguish them from validated peptide
-    lists. Article CC BY-NC 4.0, archive license unverified.
+    msmsScans suggestions can be rejected. Preserve identification flags and distinguish them from validated
+    peptide lists. PRIDE states CC0 for the deposit. The article has CC BY-NC 4.0 terms. Check rights for external
+    tables separately.
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD027766
 - id: rozanov-breast-cell-hla-pxd006406
   name: HLA class I ligands from human breast cancer cell models (Rozanov et al., PXD006406)
   category: presentation
   species:
   - human
-  description: Human breast cancer model HLA-I immunopeptidomes. PRIDE includes processed MS2 peaks, peptide and
-    protein reports, raw data, a sample key and a file listing.
-  scale: 30 archive objects including 22 RAW files, five ZIPs, two Excel workbooks and one TSV. The PEAK ZIP has
-    22 MS2 files.
+  description: Human breast cancer model HLA-I immunopeptidomes. PRIDE includes processed MS2 peaks, peptide
+    and protein reports, raw data, a sample key and a file listing.
+  scale: 30 archive objects including 22 RAW files, five ZIPs, two Excel workbooks and one TSV. The PEAK ZIP
+    has 22 MS2 files.
   modalities:
   - immunopeptidomics
   - mass-spec
@@ -4657,14 +4709,16 @@
   relevance:
     programs:
     - presentation
-    why: Cross-indication peptide prior evidence and raw spectral comparisons, including noncanonical search assignments.
+    why: Cross-indication peptide prior evidence and raw spectral comparisons, including noncanonical search
+      assignments.
   agent_access: Check SHA-1 against PRIDE. Link the Sample_key sheet by project code and RAW base name. For example,
     SPE1195 corresponds to HCC1806. Resolve the PEAK.zip MS2 archive separately from peptide_reports_all.zip.
     Preserve scan numbers, charge assignments and acquisition type.
   caveats: Raw files can be technical replicates or controls. The article reports alternative-frame results in
     Supporting Table S4. The standard peptide reports need not contain those results. The article, PRIDE deposit
     and external supplements have separate terms. Cell line data do not establish normal tissue specificity.
-
+    PRIDE states EBI terms of use. A file-specific license was not established.
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD006406
 - id: venafra-2026-cml-multiomic-tables
   name: Venafra 2026 CML model HLA peptidome and cellular measurement tables
   category: presentation
@@ -5541,11 +5595,12 @@
   category: presentation
   species:
   - human
-  description: Orbitrap Fusion Lumos and Q Exactive HLA class I immunopeptidomics paired with matched
-    global proteomics (Demmers, Heck et al., Nat Commun 2020, PMID:33087703) across single-cell-derived
-    clonal human colorectal cancer tumor organoids (OR16-1/3/4/5, L1-1/3/4/5) and matched autologous
-    normal colon organoids (N14), dissecting intra-tumoral clonal heterogeneity in HLA-I presentation.
-  scale: 8 clonal CRC tumor organoids + 2 matched normal colon organoids (Ligandome_Raw.7z, Proteome_Raw.7z, SDRF)
+  description: Orbitrap Fusion Lumos and Q Exactive HLA class I immunopeptidomics paired with matched global
+    proteomics (Demmers, Heck et al., Nat Commun 2020, PMID:33087703) across single-cell-derived clonal human
+    colorectal cancer tumor organoids (OR16-1/3/4/5, L1-1/3/4/5) and matched autologous normal colon organoids
+    (N14), dissecting intra-tumoral clonal heterogeneity in HLA-I presentation.
+  scale: 8 clonal CRC tumor organoids + 2 matched normal colon organoids (Ligandome_Raw.7z, Proteome_Raw.7z,
+    SDRF)
   modalities:
   - immunopeptidomics
   - mhc-ligand-elution
@@ -5555,8 +5610,8 @@
   - tsv
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD016582
   download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/10/PXD016582/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD016582
   access: open
   accessions:
   - 'PRIDE: PXD016582'
@@ -5565,21 +5620,21 @@
     key_refs:
     - PMID:33087703
     verified_on: '2026-12-28'
-  last_updated: '2020-10'
+  last_updated: 2020-10
   relevance:
     programs:
     - presentation
     - design
-    why: Clonal human CRC organoid vs autologous normal colon organoid HLA-I + proteome cohort enabling
-      G28 tumor-vs-normal dark-antigen subtraction and clonal presentation heterogeneity testing in
-      EP-003-HUMAN-MSS-CRC.
-  agent_access: Direct open HTTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/10/PXD016582/
-    (prefer http:// over port-443; includes PXD016582_community_annotated.sdrf.tsv, Ligandome_Raw.7z,
-    and Proteome_Raw.7z; no auth required).
-  caveats: PRIDE assigns no SPDX license (marked unknown). Raw spectra are packaged in .7z archives
-    (requires 7z extraction; verify disk budget before unpacking). Confirm patient MSS/MSI status from
-    PMID:33087703 before EP-003 pooling. Human only.
-
+    why: Clonal human CRC organoid vs autologous normal colon organoid HLA-I + proteome cohort enabling G28
+      tumor-vs-normal dark-antigen subtraction and clonal presentation heterogeneity testing in EP-003-HUMAN-MSS-CRC.
+  agent_access: The PRIDE file listing contains two RAW archives (Ligandome_Raw.7z and Proteome_Raw.7z), two
+    search files and an SDRF. The RAW archives group acquisitions. Human HLA PeptideAtlas 2023-11 Table S8 reuses
+    30 class I runs.
+  caveats: PRIDE project API versions 2 and 3 list CC0. Check terms for article supplements separately. The
+    two archives contain different assays. Confirm donor relationships and MSS/MSI status from PMID 33087703
+    before pooling. Distinguish clones from individuals.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD016582
+  size_bytes: 136463045895
 - id: iedb-sarkizova-single-allele-31844290
   name: IEDB human single-allele class I ligand measurements from Sarkizova et al. (PMID 31844290)
   category: presentation
@@ -7381,18 +7436,19 @@
       protein and restriction evidence before pooling.
   agent_access: 'Use the public IEDB Query API. The link verifies one record. Remove select and limit, retain
     both human filters, the reference and the two assay filters, then page by assay_id in ascending order. Use
-    Prefer: count=exact for the row total.'
+    Prefer: count=exact for the row total. For the source MS deposit, see https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007935.'
   caveats: Paired isolation methods can reuse the same material. Do not count technical replicates as independent
     donors. Attribute IEDB and the source study. The IEDB data license does not cover third-party articles or
-    raw archives.
+    raw archives. The license here covers the IEDB record. PRIDE lists EBI terms of use for the archive. Both
+    records describe evidence associated with the same publication. Count each underlying experiment once.
 - id: isobaric-peptide-labels-iedb-1037880
   name: Isobaric peptide labeling in immunopeptidomics (PMID 32502341)
   category: presentation
   species:
   - human
   description: The authors examined the impact of isobaric labeling on the observed ligand repertoire. The records
-    support checking whether labels or processing choices affect detection. IEDB curates the reported human ligand
-    measurements.
+    support checking whether labels or processing choices affect detection. IEDB curates the reported human
+    ligand measurements.
   scale: 21,547 mass spectrometry ligand presentation assay rows in IEDB reference 1037880, restricted to human
     source and host. Rows can share sequences, specimens and experiments.
   modalities:
@@ -7418,9 +7474,11 @@
       protein and restriction evidence before pooling.
   agent_access: 'Use the public IEDB Query API. The link verifies one record. Remove select and limit, retain
     both human filters, the reference and the two assay filters, then page by assay_id in ascending order. Use
-    Prefer: count=exact for the row total.'
-  caveats: Raw mass comparisons require the correct labeling chemistry. A curated sequence may omit channel information.
-    Attribute IEDB and the source study. The IEDB data license does not cover third-party articles or raw archives.
+    Prefer: count=exact for the row total. For the source MS deposit, see https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017918.'
+  caveats: Raw mass comparisons require the correct labeling chemistry. A curated sequence may omit channel
+    information. Attribute IEDB and the source study. The IEDB data license does not cover third-party articles
+    or raw archives. The license here covers the IEDB record. PRIDE marks the archive CC0. Both records describe
+    evidence associated with the same publication. Count each underlying experiment once.
 - id: hla-cw4-repertoire-iedb-315400
   name: HLA-Cw4 ligand survey (PMID 12750860)
   category: presentation
@@ -8946,3 +9004,2112 @@
     from hla-ligand-atlas-usecase (PXD020186) with hla-ligand-atlas-dda (PXD019643). All listed sequence rows
     have zero benign samples by selection. This cannot estimate sensitivity or establish safety. The tumor example
     is glioblastoma.
+- access: open
+  accessions:
+  - PMC10760525.1:Supplemental_Tables.xlsx
+  - PMID:38065624
+  agent_access: Read the named worksheets supple.table7 and supple.table8 with data beginning on row 4. Retain
+    worksheet row numbers and separate measured fields, predictions and transcript models. Verify workbook SHA256
+    03b8c4aaa9274d6e5f812684abb7ec46fcb8158f605999c821ab0d7dbdcb1a85.
+  category: presentation
+  caveats: Same publication as PRJNA936447 and PXD040265. Do not count these as independent replication. Reported
+    transcript and ligand records alone cannot establish the originating isoform or treatment causation. No SCLC
+    or MSS colorectal inference. Article XML states CC BY 4.0, but independent terms for the workbook were not
+    verified. The article license link applies to the article. Confirm underlying permissions before redistributing
+    the workbook.
+  description: The article workbook reports long-read transcript models, start-site analyses and peptide evidence.
+    H1299 is a human non-small cell lung cancer model. The transcript and HLA tables provide processed comparisons
+    beyond the separate sequencing and proteomics deposits.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10760525.1/Supplemental_Tables.xlsx
+  formats:
+  - xlsx
+  id: maeng-h1299-lrcage-supplementary-tables
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10760525/
+  license: unknown
+  modalities:
+  - long-read-rna-seq
+  - CAGE
+  - immunopeptidomics
+  name: Maeng 2023 long-read CAGE transcript and HLA tables
+  provenance:
+    key_refs:
+    - https://doi.org/10.1101/gr.277061.122
+    - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10760525/fullTextXML
+    maintainer: Maeng et al. via PubMed Central
+  relevance:
+    programs:
+    - presentation
+    why: Check reported alternative-promoter products and measured HLA ligands against the study-specific transcript
+      coordinates and candidate assignments.
+  scale: Nine numbered tables and one worksheet marked unused. Table 7 has 48,153 populated transcript rows and
+    Table 8 has 20 reported peptide rows.
+  size_bytes: 15463042
+  species:
+  - human
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10760525/
+- access: open
+  accessions:
+  - PMC10593957.1:SupplementaryData1-14
+  - PMC10593957.1:SourceData
+  - PMID:37872136
+  agent_access: The direct link is Supplementary Data 2. The other object URLs are in provenance. In PMC10593957.1,
+    MOESM4 through MOESM17 correspond to Supplementary Data 1 through 14. MOESM19 contains Source Data.
+  category: presentation
+  caveats: Related to GSE209772, GSE209776, PXD035748 and PXD035750. All assays come from the same publication.
+    Avoid counting them as independent replication. Verify cell type and condition at the worksheet level. Treatment
+    labels alone cannot resolve the merged coverage track discrepancy. Article XML states CC BY 4.0. Verify individual
+    supplement reuse terms.
+  description: The study reports epigenetic regulation of previously unannotated transcripts and peptide sources
+    in human cancer systems. This collection covers the numbered supplementary data files and source data workbook.
+    Supplementary Data 2 includes separate worksheets for individual and combined exposure comparisons against
+    vehicle.
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM5_ESM.xlsx
+  formats:
+  - xlsx
+  - zip
+  - txt
+  id: goyal-2023-h1299-processed-study-tables
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10593957/
+  license: unknown
+  modalities:
+  - transcriptomics
+  - proteomics
+  - immunopeptidomics
+  name: Goyal 2023 epigenetic perturbation supplementary and source data
+  provenance:
+    key_refs:
+    - https://doi.org/10.1038/s41467-023-42417-w
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM4_ESM.zip
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM5_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM6_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM7_ESM.txt
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM8_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM9_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM10_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM11_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM12_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM13_ESM.zip
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM14_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM15_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM16_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM17_ESM.xlsx
+    - https://pmc-oa-opendata.s3.amazonaws.com/PMC10593957.1/41467_2023_42417_MOESM19_ESM.xlsx
+    maintainer: Goyal et al. via PubMed Central
+  relevance:
+    programs:
+    - presentation
+    why: Verify expression and translated source labels against published result tables independently of deposit
+      file naming.
+  scale: Fourteen Supplementary Data objects and one Source Data workbook. The main comparison workbook has three
+    worksheets.
+  size_bytes: 489865999
+  species:
+  - human
+  license_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10593957/
+
+- id: mhcquant-pxd011628-pbmc-jy
+  name: MHCquant human PBMC and JY HLA-I benchmark (PXD011628)
+  category: presentation
+  species:
+  - human
+  description: Bichmann and colleagues benchmarked HLA-I search workflows in peripheral blood mononuclear cells
+    and JY extracts. The study describes 66 isotope-labeled peptide standards at four concentrations in JY.
+    Search reports allow comparison of identification methods on shared material.
+  scale: 121 PRIDE records totaling 21,318,376,356 bytes. The 38 RAW filenames comprise 26 files under nine
+    PBMC labels and 12 JY files. Also listed are 66 mzTab and 13 CSV search reports, three synthetic mzML files
+    and a community SDRF. There are 36 distinct RAW byte streams by file length and comparison of the two equal-length
+    pairs.
+  size_bytes: 21318376356
+  modalities:
+  - immunopeptidomics
+  formats:
+  - raw
+  - mztab
+  - csv
+  - mzml
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD011628
+  api: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD011628
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD011628/
+  accessions:
+  - PXD011628
+  access: open
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD011628
+  provenance:
+    maintainer: PRIDE and the study investigators
+    key_refs:
+    - PMID:31589052
+    - 10.1021/acs.jproteome.9b00313
+    verified_on: '2026-12-30'
+  relevance:
+    programs:
+    - presentation
+    why: Compare search coverage on blood controls and a spike-in series. Multiple engines or refinements of
+      one spectrum do not increase the biological sample count.
+  agent_access: The PRIDE API and directory agree on 121 objects. The directory also has README.txt, whose 120
+    mappings match after 12 hash signs and 13 plus signs are removed from filenames. Use the current filenames.
+    The SDRF describes only the three synthetic mzML files. In PBMC008 the complete files PBMC008_msms21.raw
+    and PBMC008_msms25.raw both yield SHA-256 628a2724c2f3c6f04d56296a6cf6c186350c67a036877f686bc07abb2765e286.
+    PBMC008_msms22.raw and PBMC008_msms24.raw both yield 049be24879d84314a1b826cd05f125865207602f4a32d8b2d96587e4ce2ad4e7.
+    These digests were computed from downloaded bytes. PBMC008 PEAKS fractions 19, 20, 21, 22 and 23 align respectively
+    with the byte streams for msms23, msms22/24, msms21/25, msms22/24 and msms21/25. This source check uses
+    the native MS2 scan, retention within 0.020 min and precursor m/z within 5 ppm. Among 56,723 rows, 55,614
+    match one stream, 156 match multiple and 953 are unmatched. Two unique matches disagree with the dominant
+    stream.
+  caveats: PRIDE mentions ten volunteers. The RAW names identify only PBMC001 through PBMC009. For PBMC004 the
+    MS-GF report maps to file indices 6 and 7 while five other reports also map to 8. Resolve coverage before
+    comparing engines. The melanoma reanalysis links PXD004894 and EGAS00001002050 and cannot serve as independent
+    melanoma replication. CC0 applies to the PRIDE deposit. Collapse duplicate RAW content before counting spectra
+    or replicates. The five PBMC008 names supply only three distinct byte streams. Confirm report-to-file mappings
+    by native scan and time before assigning fractions. PEAKS fraction 21 lists PBMC008_msms22.raw but the scan
+    evidence supports the msms21/25 stream. Fraction 22 lists QPBMC008_msms24.raw and matches msms22/24. Counts
+    are row-level and include repeats. Preserve reported names, ambiguous individual rows and charge or isotope
+    conflicts. This fraction mapping does not establish peptide identity.
+- id: pmc11536906-iec-proteomics
+  name: Intestinal short ORF models, Caco-2 proteomics and pooled HLA reanalysis (PMC11536906)
+  category: presentation
+  species:
+  - human
+  description: Published short ORF tables from intestinal models and mass spectrometry results for Caco-2 proteins
+    and a secondary search of public human HLA data from PXD013649.
+  scale: Six supplementary files include 24,199 RibORF models, 28 Caco-2 peptide rows and 586 pooled HLA peptide
+    rows with 4,607 reported count units.
+  size_bytes: 85805087
+  modalities:
+  - proteomics
+  - immunopeptidomics
+  - ribosome-profiling
+  formats:
+  - xlsx
+  - docx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11536906/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC11536906.1/12864_2024_10948_MOESM6_ESM.xlsx
+  license: unknown
+  access: open
+  accessions:
+  - PMC11536906
+  provenance:
+    maintainer: BMC Genomics via PubMed Central
+    verified_on: '2026-12-30'
+    key_refs:
+    - PMID:39497054
+    - 10.1186/s12864-024-10948-1
+  relevance:
+    programs:
+    - presentation
+    why: EP-003 and G28 context for short ORF source ambiguity and reported HLA ligands.
+  agent_access: Download MOESM6 for Table S5. Replace MOESM6 with MOESM5 for Caco-2 and MOESM2 for the caller
+    tables. Keep forward and reverse labels separate in all alternate protein columns. Related RNA and ribosome
+    profiling series belong to GSE269376. Use chong-2020-public-hla-psms for original scan-level evidence.
+  caveats: HLA Table S5 lacks raw scan, tissue and sample identifiers and per-peptide q-values. The stated count
+    of 70 microproteins with unique peptides cannot be recovered directly from the supplied fields. The later
+    methods refer to HB95 and HB145 as sample sources. The original study (PMC7064602) identifies them as sources
+    of antibody supernatants. Avoid cell, tissue or donor attribution from this table. The reanalysis adds no
+    independent donor to PXD013649. Size is for all six supplements. The article states CC BY 4.0 with third-party
+    exceptions. Check rights for individual files.
+
+- id: ms-rescue-jurkat-pxd011723
+  name: MS-rescue analysis of Jurkat HLA ligands (PXD011723)
+  category: presentation
+  species:
+  - human
+  description: The study evaluates a computational workflow for improving peptide assignment in class I immunopeptidomics.
+    The archive includes Jurkat data and mass lists.
+  scale: 67 archived files, including 32 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 45272302193
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - mgf
+  - gzip
+  - tsv
+  accessions:
+  - PXD011723
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD011723
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011723
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011723
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011723/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:30578603
+    - 10.1002/pmic.201800357
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: A method comparator for weak class I spectrum assignments.
+  caveats: Rescoring does not create a new acquisition. Confirm the scan and fraction in the deposited data before
+    using a published spectrum identifier.
+- id: glioblastoma-decitabine-hla-pxd003790
+  name: Glioblastoma HLA ligands under decitabine exposure (PXD003790)
+  category: presentation
+  species:
+  - human
+  description: The glioblastoma cell line study examines changes in HLA peptides with decitabine. Its publication
+    also links the RNA data in GSE80137.
+  scale: 66 archived files, including 60 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 172542613487
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - gzip
+  - rar
+  - tsv
+  accessions:
+  - PXD003790
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD003790
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003790
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003790
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003790/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:27412690
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Connects the RNA and presentation arms of a human perturbation study.
+  caveats: One publication links the two assays. Verify cell line and condition in each arm before pairing. This
+    is a glioblastoma model. PRIDE lists EBI terms of use. Verify dataset-specific rights before redistribution
+    or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/07/PXD003790/
+- id: erap1-b27-comparison-pxd008500
+  name: ERAP1 variation and the HLA-B27 ligand repertoire (PXD008500)
+  category: presentation
+  species:
+  - human
+  description: An HLA-B27 cell line comparison examines the association of ERAP1 polymorphisms with the presented
+    peptide repertoire.
+  scale: 18 archived files, including 15 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 28875549862
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - zip
+  - tsv
+  accessions:
+  - PXD008500
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD008500
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008500
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008500
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008500/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:29632046
+    - 10.1074/mcp.ra117.000565
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides allele-specific processing context for comparisons of class I ligands.
+  caveats: Compare like HLA-B27 subtypes and ERAP1 backgrounds. These are disease-association models outside
+    the target cancer cohorts. PRIDE lists EBI terms of use. Verify dataset-specific rights before redistribution
+    or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/04/PXD008500/
+- id: b-cell-temperature-pxd022930
+  name: B-cell HLA ligands across temperature conditions (PXD022930)
+  category: presentation
+  species:
+  - human
+  description: This B-cell study examines changes in class I and class II ligands and the proteome across temperature
+    conditions.
+  scale: 47 archived files, including 36 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 64416890252
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - msf
+  - zip
+  - gzip
+  - mzml
+  - fasta
+  - tsv
+  accessions:
+  - PXD022930
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD022930
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022930
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022930
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022930/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:33933681
+    - 10.1016/j.mcpro.2021.100089
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Offers a technical and cellular context for interpreting condition-dependent detection.
+  caveats: Separate the proteome from each immunoprecipitation class and distinguish conditions from biological
+    replicates.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/05/PXD022930/
+- id: lymphoma-treatment-hla-pxd020750
+  name: Lymphoma cell line treatment and HLA presentation (PXD020750)
+  category: presentation
+  species:
+  - human
+  description: Genomic, proteomic and HLA ligand measurements in a lymphoma model assess treatment-associated
+    differences in antigen presentation. The study includes GRANTA-519.
+  scale: 86 archived files, including 63 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 10284304895
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - csv
+  - fasta
+  - tsv
+  accessions:
+  - PXD020750
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD020750
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020750
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020750
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020750/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:33936100
+    - 10.3389/fimmu.2021.662443
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Useful for comparing assay coverage and differential presentation in a human cell model.
+  caveats: Keep condition, assay class and source material separate. A change in ligand detection need not reflect
+    a new mutation.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD020750/
+- id: class-i-fractionation-pxd011257
+  name: Fractionation bias in class I ligand detection (PXD011257)
+  category: presentation
+  species:
+  - human
+  description: The study compares high-pH reversed-phase and strong cation exchange fractionation for mass spectrometry
+    of HLA class I ligands.
+  scale: 61 archived files, including 48 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 107289719006
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - msf
+  - fasta
+  - tsv
+  accessions:
+  - PXD011257
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD011257
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011257
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011257
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011257/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:30784271
+    - 10.1021/acs.jproteome.8b00821
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Helps assess technical losses by peptide properties and HLA type.
+  caveats: Fractions are analytical subdivisions. Selection by fractionation can change the observed repertoire.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/02/PXD011257/
+- id: hla-c-721221-pxd006455
+  name: HLA-C*05:01 and HLA-C*07:02 in 721.221 cells (PXD006455)
+  category: presentation
+  species:
+  - human
+  description: The study compares the ligand repertoires associated with two HLA-C allotypes in a shared cellular
+    background.
+  scale: 99 archived files, including 48 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 46586575018
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - mgf
+  - xml
+  - tsv
+  accessions:
+  - PXD006455
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD006455
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006455
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006455
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006455/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:28649982
+    - 10.1038/ncomms15924
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: An allele-resolved reference for checking peptide motifs and length distributions.
+  caveats: The allotype comparison depends on the cell model. It cannot supply individual patient typing. PRIDE
+    lists EBI terms of use. Verify dataset-specific rights before redistribution or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/07/PXD006455/
+- id: b5101-unconventional-pxd013064
+  name: Unconventional HLA-B*51:01 ligand groups (PXD013064)
+  category: presentation
+  species:
+  - human
+  description: This study examines peptide subsets bound to HLA-B*51:01 in the context of Behçet disease and
+    aminopeptidase variation.
+  scale: 38 archived files, including 11 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 17598899505
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - gzip
+  - mgf
+  - raw-ms
+  - tsv
+  accessions:
+  - PXD013064
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD013064
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013064
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013064
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013064/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:32161166
+    - 10.1074/mcp.ra119.001617
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides a check on motif assumptions for unconventional class I ligands.
+  caveats: An atypical binding motif alone cannot establish translation from an unannotated reading frame.
+- id: ovarian-ct45-proteomics-pxd010372
+  name: Ovarian cancer CT45 proteomics and HLA evidence (PXD010372)
+  category: presentation
+  species:
+  - human
+  description: The project examines CT45 in ovarian cancer using multiple proteomic measurements. A subset of
+    the mass spectrometry runs was used in a class I ligand analysis.
+  scale: 184 archived files, including 173 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 330648484883
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - zip
+  - rar
+  - tsv
+  accessions:
+  - PXD010372
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD010372
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD010372
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD010372
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD010372/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:30241606
+    - 10.1016/j.cell.2018.08.065
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Allows separation of tumor protein abundance from peptide presentation evidence.
+  caveats: Only a subset of the archive is used for class I ligands. Verify the assay for each acquisition before
+    interpreting a mass match.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/04/PXD010372/
+- id: c1r-class-ii-ligands-pxd025877
+  name: HLA-DR, DQ and DP ligands in C1R cells (PXD025877)
+  category: presentation
+  species:
+  - human
+  description: The study profiles HLA class II ligands isolated from transfected C1R cells with separate antibodies
+    for DR, DQ and DP.
+  scale: 553 archived files, including 356 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 117346323546
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - mgf
+  - wiff.scan
+  - wiff
+  - raw-ms
+  - gzip
+  - tsv
+  accessions:
+  - PXD025877
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD025877
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025877
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025877
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025877/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:34357683
+    - 10.1002/pmic.202000160
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides locus-specific class II controls for assignment and cross-class checks.
+  caveats: WIFF companion files and individual fractions belong to their parent acquisitions. Keep locus and
+    antibody information intact.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD025877/
+- id: proteasome-inhibition-hla-pxd000171
+  name: Proteasome inhibition and the HLA peptidome (PXD000171)
+  category: presentation
+  species:
+  - human
+  description: The study examines how proteasome inhibition affects the HLA ligand repertoire and peptide presentation
+    dynamics.
+  scale: 127 archived files, including 75 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 80254343106
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - msf
+  - xlsx
+  - zip
+  - tsv
+  accessions:
+  - PXD000171
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD000171
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000171
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000171
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000171/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:23538226
+    - 10.1074/mcp.m112.026013
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides human perturbation context for evaluating changes in ligand processing.
+  caveats: Exposure timing and assay identity are required to interpret direction of change. Overall protein
+    turnover is a separate endpoint.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/11/PXD000171/
+- id: dendritic-hla-dr-pxd002951
+  name: Dendritic cell proteome and HLA-DR sampling (PXD002951)
+  category: presentation
+  species:
+  - human
+  description: The study compares the proteome and HLA-DR ligandome in human monocyte-derived dendritic cells,
+    including technical approaches to increase sampling depth.
+  scale: 72 archived files, including 53 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 17623551215
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - msf
+  - wiff
+  - wiff.scan
+  - fasta
+  - tsv
+  accessions:
+  - PXD002951
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD002951
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002951
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002951
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002951/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:26764012
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Supports assessment of class II detection limits across analytical methods.
+  caveats: Keep whole-proteome measurements, ligand measurements and paired instrument files distinct. PRIDE
+    lists EBI terms of use. Verify dataset-specific rights before redistribution or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/01/PXD002951/
+- id: arthritis-synovial-dr-pxd003051
+  name: HLA-DR self-peptides in inflammatory joint disease (PXD003051)
+  category: presentation
+  species:
+  - human
+  description: Self-peptide measurements include synovial tissue, joint fluid and peripheral blood from patients
+    with inflammatory arthritis.
+  scale: 146 archived files, including 66 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 43507850744
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - xml
+  - csv
+  - bin
+  - fasta
+  - tsv
+  accessions:
+  - PXD003051
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD003051
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003051
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003051
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003051/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:27726376
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides tissue-specific human class II reference evidence for interpreting self-peptide overlap.
+  caveats: Inflamed tissue and blood represent different compartments. Neither establishes a normal-organ baseline
+    for cancer. PRIDE lists EBI terms of use. Verify dataset-specific rights before redistribution or commercial
+    use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/10/PXD003051/
+- id: erap1-hap10-b51-pxd006215
+  name: ERAP1 Hap10 and HLA-B*51 ligands (PXD006215)
+  category: presentation
+  species:
+  - human
+  description: The study examines the effect of the ERAP1 Hap10 variant on the HLA-B*51 repertoire in a Behçet
+    disease model.
+  scale: 6 archived files, including 3 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 5391126677
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - zip
+  - tsv
+  accessions:
+  - PXD006215
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD006215
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006215
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006215
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006215/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:28446606
+    - 10.1074/jbc.m117.789180
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Context for changes in peptide processing within an HLA-B*51 background.
+  caveats: The small archive and specific cell background limit inference about interpatient variability. PRIDE
+    lists EBI terms of use. Verify dataset-specific rights before redistribution or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD006215/
+- id: dr15-peptidomes-pxd006534
+  name: DRB1*15:01 and DRB5*01:01 peptidomes (PXD006534)
+  category: presentation
+  species:
+  - human
+  description: The study compares HLA-DR ligands associated with two beta chains of the DR15 haplotype.
+  scale: 11 archived files, including 4 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 5144542878
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - dat
+  - mgf
+  - wiff
+  - wiff.scan
+  - tsv
+  accessions:
+  - PXD006534
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD006534
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006534
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006534
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006534/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:28871256
+    - 10.3389/fimmu.2017.00984
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Useful for tracing class II haplotype and binding-register ambiguity.
+  caveats: Count instrument file pairs once. Verify the presenting beta chain before combining motifs. PRIDE
+    lists EBI terms of use. Verify dataset-specific rights before redistribution or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/10/PXD006534/
+- id: hla-availability-mcf7-pxd007596
+  name: HLA availability and peptide supply in MCF-7 (PXD007596)
+  category: presentation
+  species:
+  - human
+  description: The study evaluates peptide supply and availability of class I molecules using interferon-exposed
+    MCF-7 cells and mass spectrometry.
+  scale: 50 archived files, including 43 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 123315462996
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - zip
+  - tsv
+  accessions:
+  - PXD007596
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD007596
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007596
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007596
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007596/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:29707912
+    - 10.1002/pmic.201700248
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Helps distinguish changes in source peptides from changes in total presentation capacity.
+  caveats: Assay-level HLA abundance does not quantify the copy number of a particular ligand. PRIDE lists EBI
+    terms of use. Verify dataset-specific rights before redistribution or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD007596/
+- id: hla-dm-dr3-pxd008775
+  name: HLA-DM expression and the HLA-DR3 repertoire (PXD008775)
+  category: presentation
+  species:
+  - human
+  description: Human T2 cells expressing HLA-DR3 at different HLA-DM levels were compared by class II immunopeptidomics.
+  scale: 27 archived files, including 24 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 22505819807
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - fasta
+  - zip
+  - tsv
+  accessions:
+  - PXD008775
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD008775
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008775
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008775
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008775/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:29774024
+    - 10.3389/fimmu.2018.00872
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Processing context for evaluating changes in class II ligand selection.
+  caveats: Preserve HLA-DM strata. These engineered cells cannot establish tissue presentation. PRIDE lists EBI
+    terms of use. Verify dataset-specific rights before redistribution or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/04/PXD008775/
+- id: melanoma-cd74-hla-pxd008937
+  name: H1 melanoma HLA repertoire with CD74 knockdown (PXD008937)
+  category: presentation
+  species:
+  - human
+  description: Class I and class II ligand measurements examine the effect of CD74 knockdown in the H1 melanoma
+    model.
+  scale: 41 archived files, including 20 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 21700280005
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  - mhc-class-ii
+  formats:
+  - msf
+  - raw-ms
+  - tsv
+  accessions:
+  - PXD008937
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD008937
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008937
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008937
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008937/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:29490700
+    - 10.1186/s40478-018-0521-5
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Supports a cross-class comparison of ligand detection under one perturbation.
+  caveats: Match antibody class and condition within the cell line. The class I and II assays may share a biological
+    source. PRIDE lists EBI terms of use. Verify dataset-specific rights before redistribution or commercial
+    use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/03/PXD008937/
+- id: ribosome-products-hla-pxd009801
+  name: Defective ribosomal products and the HLA peptidome (PXD009801)
+  category: presentation
+  species:
+  - human
+  description: Dynamic labeling and HLA peptide measurements address how protein synthesis and turnover contribute
+    to the class I peptidome.
+  scale: 40 archived files, including 32 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 51396973127
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - zip
+  - xlsx
+  - tsv
+  accessions:
+  - PXD009801
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD009801
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009801
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009801
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009801/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:24715725
+    - 10.1073/pnas.1321902111
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Reference for alternative explanations of transient peptide detection.
+  caveats: Keep quantitative labels and time points distinct. The associated assay database record may index
+    the same experiments. PRIDE lists EBI terms of use. Verify dataset-specific rights before redistribution
+    or commercial use.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD009801/
+- id: myeloid-leukemia-ligands-pxd010450
+  name: Chronic myeloid leukemia class I and II ligands (PXD010450)
+  category: presentation
+  species:
+  - human
+  description: The study profiles HLA ligands in chronic myeloid leukemia using mass spectrometry across both
+    presentation classes.
+  scale: 305 archived files, including 152 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 121487913212
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  - mhc-class-ii
+  formats:
+  - msf
+  - raw-ms
+  - tsv
+  accessions:
+  - PXD010450
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD010450
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD010450
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD010450
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD010450/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:30530751
+    - 10.1182/blood-2018-07-866830
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Hematologic disease context for checking whether a presumed tumor-specific signal is more widely observed.
+  caveats: Leukemia material cannot serve as a healthy bone marrow denominator. Check source and class before
+    comparison.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/12/PXD010450/
+- id: erap1-erap2-b51-pxd012348
+  name: ERAP1 and ERAP2 contributions to HLA-B*51 ligands (PXD012348)
+  category: presentation
+  species:
+  - human
+  description: The study examines overlapping and distinct associations between ERAP1, ERAP2 and the HLA-B*51
+    peptidome.
+  scale: 25 archived files, including 21 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 25390932095
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - zip
+  - txt
+  - tsv
+  accessions:
+  - PXD012348
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD012348
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012348
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012348
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012348/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:31092671
+    - 10.1074/mcp.ra119.001515
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Helps separate processing context from binding-motif assumptions.
+  caveats: Different aminopeptidase backgrounds and HLA contexts limit transfer to other models.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/05/PXD012348/
+- id: liver-hcc-hla-pxd013057
+  name: Hepatocellular carcinoma and adjacent liver HLA-I ligands (PXD013057)
+  category: presentation
+  species:
+  - human
+  description: The project includes class I ligands from hepatocellular carcinoma and corresponding adjacent
+    liver, alongside other proteomic measurements.
+  scale: 246 archived files, including 194 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 109882597083
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - mztab
+  - zip
+  - xlsx
+  - tsv
+  accessions:
+  - PXD013057
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD013057
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013057
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013057
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013057/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:31039795
+    - 10.1186/s13073-019-0636-8
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides a tissue comparator for examining tumor and adjacent-organ signals across assays.
+  caveats: Adjacent liver comes from the disease setting. Verify sample linkage before using a paired analysis,
+    and keep other proteomic runs separate.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/05/PXD013057/
+- id: melanoma-linear-spliced-pxd014397
+  name: Linear and spliced melanoma cell line HLA ligands (PXD014397)
+  category: presentation
+  species:
+  - human
+  description: The project reports class I ligands in three melanoma lines with and without interferon gamma,
+    including linear and proposed spliced peptides.
+  scale: 345 archived files, including 108 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 118367162998
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - gzip
+  - mgf
+  - raw-ms
+  - tsv
+  accessions:
+  - PXD014397
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD014397
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014397
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014397
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014397/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:32938616
+    - 10.1158/2326-6066.cir-19-0894
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Supports direct comparison of competing sequence explanations under matched assay conditions.
+  caveats: A proposed spliced assignment requires comparison with linear, modified and alternative sequence explanations.
+    Check overlap with the corresponding curated assays.
+- id: erap2-b4002-pxd014804
+  name: ERAP2 effects on HLA-B*40:02 ligands (PXD014804)
+  category: presentation
+  species:
+  - human
+  description: The archive provides class I measurements for a study of ERAP2 and HLA-B*40:02 in the context
+    of ankylosing spondylitis.
+  scale: 17 archived files, including 15 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 66441759937
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - zip
+  - tsv
+  accessions:
+  - PXD014804
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD014804
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014804
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014804
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014804/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:31530632
+    - 10.1074/mcp.ra119.001710
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: An allele-specific reference for processing and motif interpretation.
+  caveats: The linked curated assay set and the raw study can refer to the same evidence. Preserve ERAP2 background
+    and allele.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/09/PXD014804/
+- id: abacavir-b5701-pxd015398
+  name: Abacavir-related shifts in HLA-B*57:01 ligands (PXD015398)
+  category: presentation
+  species:
+  - human
+  description: The study compares HLA-B*57:01 peptide presentation with abacavir and related compounds.
+  scale: 264 archived files, including 252 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 72414866890
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - wiff
+  - wiff.scan
+  - group
+  - tsv
+  accessions:
+  - PXD015398
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD015398
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015398
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015398
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015398/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:31549414
+    - 10.1111/all.14057
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides human class I evidence about ligand selection in different small-molecule contexts.
+  caveats: A compound-associated repertoire cannot be treated as basal presentation. Count WIFF file pairs once.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD015398/
+- id: melanoma-immunoproteasome-pxd015957
+  name: Immunoproteasome expression and melanoma HLA peptides (PXD015957)
+  category: presentation
+  species:
+  - human
+  description: The study examines the relationship between immunoproteasome expression and antigen presentation
+    in melanoma, alongside clinical associations in the publication.
+  scale: 37 archived files, including 30 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 25019334012
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - zip
+  - tsv
+  accessions:
+  - PXD015957
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD015957
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015957
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015957
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015957/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:32060274
+    - 10.1038/s41467-020-14639-9
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Relevant to interpreting changes in ligand detection across cellular states.
+  caveats: Do not transfer clinical endpoints from the publication to every instrument file. Verify the experimental
+    arm separately.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD015957/
+- id: renal-cell-ligandomics-pxd017149
+  name: Clear cell renal cell carcinoma proteomics and HLA ligands (PXD017149)
+  category: presentation
+  species:
+  - human
+  description: Integrated measurements of localized and metastatic clear cell renal cell carcinoma include class
+    I and class II HLA ligand analyses.
+  scale: 2,037 archived files, including 1,018 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 798843028434
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  - mhc-class-ii
+  formats:
+  - msf
+  - raw-ms
+  - tsv
+  accessions:
+  - PXD017149
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD017149
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017149
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017149
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017149/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:32228647
+    - 10.1186/s13073-020-00731-8
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: An external tumor and tissue comparison for separating assay coverage from biological selectivity.
+  caveats: Separate tumor sites, assays and analytical fractions. Many archive files can correspond to a single
+    specimen.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/04/PXD017149/
+- id: blcl-9022-9087-dr-pxd017682
+  name: HLA-DR ligands in B-cell lines 9022 and 9087 (PXD017682)
+  category: presentation
+  species:
+  - human
+  description: The archive describes HLA-DR-bound peptides from two B-lymphoblastoid cell lines.
+  scale: 92 archived files, including 87 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 10676899523
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - wiff
+  - wiff.scan
+  - mtd
+  - group
+  - mgf
+  - tsv
+  accessions:
+  - PXD017682
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD017682
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017682
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017682
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017682/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PXD017682
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Additional class II cell-line context for peptide overlap and sample identity checks.
+  caveats: The project metadata supplies no linked article identifier. Use the archive accession and check the
+    source cell line and paired instrument files.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/03/PXD017682/
+- id: melanoma-aberrant-peptides-pxd020224
+  name: Melanoma presentation of aberrant translation products (PXD020224)
+  category: presentation
+  species:
+  - human
+  description: The project examines changes in translation and HLA peptide presentation under prolonged interferon
+    gamma exposure in melanoma.
+  scale: 204 archived files, including 148 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 299485625356
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - txt
+  - msf
+  - pdf
+  - xlsx
+  - csv
+  - fa
+  - fasta
+  - tsv
+  accessions:
+  - PXD020224
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD020224
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020224
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020224
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020224/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:33328638
+    - 10.1038/s41586-020-03054-1
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides a human comparator for noncanonical peptide assignments under cellular stress.
+  caveats: Verify the exact source sequence, treatment state and conventional peptide alternatives before attributing
+    an aberrant translation event.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/12/PXD020224/
+- id: vesicle-class-i-pxd021177
+  name: Extracellular vesicle HLA class I ligands (PXD021177)
+  category: presentation
+  species:
+  - human
+  description: The study compares HLA class I ligands from extracellular vesicles and whole-cell material.
+  scale: 33 archived files, including 12 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 21610631372
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - msf
+  - raw-ms
+  - txt
+  - tsv
+  accessions:
+  - PXD021177
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD021177
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021177
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021177
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021177/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1038/s42003-021-02364-y
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Checks how the sampled compartment affects peptide representation.
+  caveats: A vesicle-derived ligand cannot directly establish cell-surface copy number. Preserve the source compartment.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/07/PXD021177/
+- id: cancer-lines-eight-hla-pxd022020
+  name: HLA class I peptidomes in eight human cancer lines (PXD022020)
+  category: presentation
+  species:
+  - human
+  description: This archive describes a comparative class I peptide survey in eight human cancer cell lines.
+  scale: 11 archived files, including 8 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 9443759298
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - csv
+  - tsv
+  accessions:
+  - PXD022020
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD022020
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022020
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022020
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022020/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:33284140
+    - 10.1097/cji.0000000000000348
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Cell-line reference for cross-model detection and sequence-level overlap.
+  caveats: An acquisition count matching the number of lines does not establish a one-to-one map. Verify the
+    file manifest and HLA types.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD022020/
+- id: microfluidic-hla-pxd022194
+  name: Microfluidic purification in immunopeptidomics (PXD022194)
+  category: presentation
+  species:
+  - human
+  description: The study assesses microfluidic immunoaffinity purification for mass spectrometry of HLA ligands.
+  scale: 31 archived files, including 15 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 4951993448
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - zip
+  - tsv
+  accessions:
+  - PXD022194
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD022194
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022194
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022194
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022194/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:34605646
+    - 10.1021/acsnano.1c04371
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Method comparison for detection depth and material requirements.
+  caveats: The project archive lists ZIP and table files. Inspect containers and assay labels before counting
+    underlying acquisitions.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD022194/
+- id: pbmc-dr-input-pxd023032
+  name: HLA-DR detection depth in peripheral blood cells (PXD023032)
+  category: presentation
+  species:
+  - human
+  description: The study examines how the starting number of peripheral blood mononuclear cells relates to detection
+    of HLA-DR ligands.
+  scale: 13 archived files, including 4 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 4535065102
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - gzip
+  - mzml
+  - raw-ms
+  - tsv
+  accessions:
+  - PXD023032
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD023032
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD023032
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD023032
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD023032/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:34404349
+    - 10.1186/s12859-021-04315-0
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Technical context for sensitivity and negative observations in class II data.
+  caveats: Differences in starting material can affect peptide coverage. File counts do not give the number of
+    donors.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/08/PXD023032/
+- id: breast-cdk46-hla-pxd024965
+  name: CDK4/6 inhibition and HLA ligands in breast cancer lines (PXD024965)
+  category: presentation
+  species:
+  - human
+  description: The project studies class I ligand presentation in breast cancer cell lines following CDK4/6 inhibitor
+    exposure.
+  scale: 14 archived files, including 12 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 14717472504
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - xlsx
+  - tsv
+  accessions:
+  - PXD024965
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD024965
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024965
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024965
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024965/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:34104540
+    - 10.1080/2162402x.2021.1916243
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Human perturbation comparator for pathway-associated changes in ligand detection.
+  caveats: This is a cell-line comparison outside the target disease cohorts. Verify condition and source material
+    for each acquisition.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD024965/
+- id: spi-art-cis-splicing-pxd025346
+  name: SPI-ART analysis of candidate cis-spliced HLA ligands (PXD025346)
+  category: presentation
+  species:
+  - human
+  description: The study evaluates proposed cis-spliced sequences in human HLA class I immunopeptidomes, including
+    K562 material.
+  scale: 178 archived files, including 85 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 65182423735
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - mzml
+  - raw-ms
+  - xlsx
+  - csv
+  - tsv
+  accessions:
+  - PXD025346
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD025346
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025346
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025346
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025346/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:35847273
+    - 10.1021/acsomega.2c02425
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Computational comparator for distinguishing spliced and conventional assignments.
+  caveats: A search label alone cannot establish a splicing mechanism. Inspect sequence alternatives and spectrum-level
+    support.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/08/PXD025346/
+- id: class-ii-9033-pxd029648
+  name: Class II immunopeptidome of 9033 cells (PXD029648)
+  category: presentation
+  species:
+  - human
+  description: The study compares the class II repertoire of 9033 cells under mock and hydroxychloroquine conditions.
+  scale: 27 archived files, including 12 classified as RAW by PRIDE. The file count includes related parts and
+    does not establish a sample count.
+  size_bytes: 22015684453
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - mgf
+  - zip
+  - gzip
+  - tsv
+  accessions:
+  - PXD029648
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD029648
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD029648
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD029648
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD029648/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:34934928
+    - 10.1016/j.isci.2021.103509
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Provides condition-specific class II analytical context.
+  caveats: Retain the condition labels. Pharmacological exposure limits generalization to untreated cells.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD029648/
+- id: myeloma-hla-landscape-pxd035324
+  name: Multiple myeloma HLA ligand landscape (PXD035324)
+  category: presentation
+  species:
+  - human
+  description: Mass spectrometry of class I and class II ligands in multiple myeloma is reported alongside a
+    comparison with nonmalignant cells.
+  scale: 205 archived files, including 177 classified as RAW by PRIDE. The file count includes related parts
+    and does not establish a sample count.
+  size_bytes: 147610524302
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - msf
+  - xlsx
+  - tsv
+  accessions:
+  - PXD035324
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD035324
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD035324
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD035324
+  access: open
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD035324/files?pageSize=100&page=0
+    using the total_records header. Group files by acquisition, assay and sample before checking file sizes and
+    available checksums.
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - PMID:26138685
+    - 10.1182/blood-2015-04-640532
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Disease comparator for interpreting hematopoietic peptide overlaps and coverage.
+  caveats: Keep malignant plasma cells distinct from comparator material. The study cannot establish normal marrow
+    safety for a particular peptide.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD035324/
+
+- id: nanaware-lg2-class-ii-msv000082570
+  name: Human LG2 HLA-DR1 self-peptidome in the HLA-DO comparison
+  category: presentation
+  species:
+  - human
+  description: Mass spectrometry of HLA-DR1-bound peptides from human LG2 cells. The human subset covers wild-type
+    cells and two HLA-DO knockout clones. It provides a class II reference for changes in peptide presentation.
+  scale: The deposit describes comparisons with five and three biological replicates, each with three technical
+    replicates. PeptideAtlas 2023-11 Table S8 includes 26 class II runs from this project.
+  modalities:
+  - mhc-ligand-elution
+  - immunopeptidomics
+  formats:
+  - raw-ms
+  - json
+  accessions:
+  - MSV000082570
+  - PXD010301
+  landing_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082570
+  api: https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000082570
+  license: CC0-1.0
+  license_url: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082570
+  access: open
+  provenance:
+    maintainer: MassIVE, University of California San Diego
+    key_refs:
+    - 10.1074/mcp.RA118.000956
+    - PMID:30573663
+    - PMC6398211
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    why: Human class II reference for checking assay specificity and recognizing reused source data in cross-study
+      HLA evidence.
+  agent_access: Resolve MSV000082570 or PXD010301 at MassIVE PROXI. Use the MassIVE file browser and verify LG2
+    and HLA-DR1 sample metadata individually. Keep the biological and technical replicates distinct.
+  caveats: Only the human LG2 subset is catalogued here. PROXI lists human taxonomy alone, while the deposit
+    description also includes mouse material. Exclude those files and any ambiguous species assignments. The
+    26 S8 rows reuse this accession and are a partial sample. No class I or clinical tumor inference follows.
+    CC0 applies to the MassIVE deposit.
+
+- id: b-lymphoblast-isolation-methods-raw-pxd007935
+  name: Human B lymphoblast MHC class I isolation comparison (PXD007935)
+  category: presentation
+  species:
+  - human
+  description: The publication compares two isolation methods for MHC class I ligands in human B lymphoblasts.
+    This is the MS archive for PMID 29508533. The Human HLA PeptideAtlas 2023-11 supplement lists 48 class I
+    acquisitions from this source.
+  scale: PRIDE lists 149 files including 48 RAW entries. 148 files have archive SHA-1 values.
+  size_bytes: 37705218033
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - gzip
+  - mgf
+  - tsv
+  accessions:
+  - PXD007935
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD007935
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007935
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007935
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1002/pmic.201700251
+    - PMID:29508533
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Allows comparison of reported ligand coverage across methods and tracing of reused class I spectra.
+  agent_access: Read the project and file metadata at https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007935/files?pageSize=100&page=0
+    and follow the total_records header to the final page. Check the public locations and available checksums
+    before using spectra.
+  caveats: PRIDE lists EBI terms of use. Confirm rights before redistribution. Keep this archive separate from
+    the tumor study PMID 30518613. The related IEDB record b-cell-isolation-methods-iedb-1033402 curates evidence
+    from this publication. Do not count it as an independent study.
+- id: isobaric-label-immunopeptidomics-raw-pxd017918
+  name: Isobaric labeling in human MHC class I immunopeptidomics (PXD017918)
+  category: presentation
+  species:
+  - human
+  description: Pfammatter and colleagues studied isobaric labeling in the human class I immunopeptidome. The
+    PRIDE references link this project to PMID 32502341. Its processing description cites an earlier tumor RNA
+    project, PRJNA454807.
+  scale: PRIDE lists 262 files including 39 RAW entries. 261 files have archive SHA-1 values.
+  size_bytes: 43077982513
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - gzip
+  - mgf
+  - tsv
+  accessions:
+  - PXD017918
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD017918
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017918
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017918
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1021/acs.analchem.0c01545
+    - PMID:32502341
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports checks of labeling and search-dependent coverage when interpreting apparent missing ligands.
+  agent_access: Read the project and file metadata at https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017918/files?pageSize=100&page=0
+    and follow the total_records header to the final page. Check the public locations and available checksums
+    before using spectra.
+  caveats: PRIDE marks the deposit CC0. Verify labeling chemistry and source material for each file. A reference
+    to prior RNA data does not establish a new independent tumor cohort. The related IEDB record isobaric-peptide-labels-iedb-1037880
+    curates evidence from this publication. Do not count it as an independent study.
+
+- id: ghosh-validation-hla-ms-pxd012797
+  name: HLA ligand identification assay validation (PXD012797)
+  category: presentation
+  species:
+  - human
+  description: Ghosh and colleagues evaluated analytical performance for mass spectrometry identification of
+    presented HLA ligands. The project includes reference measurements used in the validation.
+  scale: PRIDE lists 60 files including 30 RAW entries. Human HLA PeptideAtlas 2023-11 Table S8 lists 9 runs
+    from this project (9 class I, 0 class II).
+  size_bytes: 19395884496
+  modalities:
+  - immunopeptidomics
+  - mass-spectrometry
+  formats:
+  - msf
+  - raw-ms
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD012797
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012797
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012797
+  access: open
+  accessions:
+  - PXD012797
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1074/mcp.c119.001652
+    - PMID:31937595
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: A methodological reference for detection limits, precision and repeatability in human ligand studies.
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD012797/files?pageSize=100&page=0
+    using the total_records header. Match run names and HLA class to the source metadata. Check file sizes and
+    available hashes before using the data.
+  caveats: The validation series measures assay performance. Keep reference and biological specimens separate.
+    Do not infer endogenous abundance from a labeled standard. The atlas reuses these acquisitions. Count each
+    source run once and check article and file terms separately.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/01/PXD012797/
+- id: bailey-keratinocyte-hla-i-pxd021373
+  name: HaCaT keratinocyte HLA class I peptidome (PXD021373)
+  category: presentation
+  species:
+  - human
+  description: Bailey and colleagues measured class I presentation in a human keratinocyte cell model, including
+    chemically modified peptides after exposure.
+  scale: PRIDE lists 127 files including 44 RAW entries. Human HLA PeptideAtlas 2023-11 Table S8 lists 40 runs
+    from this project (40 class I, 0 class II).
+  size_bytes: 94475725073
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - mgf
+  - gzip
+  - xml
+  - fasta
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD021373
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021373
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021373
+  access: open
+  accessions:
+  - PXD021373
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1093/toxsci/kfaa184
+    - PMID:33372950
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports checks of modified forms and condition-specific coverage in a human skin model.
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021373/files?pageSize=100&page=0
+    using the total_records header. Match run names and HLA class to the source metadata. Check file sizes and
+    available hashes before using the data.
+  caveats: A cultured, exposed skin model cannot establish healthy whole-skin prevalence. Keep exposure conditions
+    separate. The atlas reuses these acquisitions. Count each source run once and check article and file terms
+    separately.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021373/
+- id: nicholas-oac-hla-pxd031108
+  name: Oesophageal adenocarcinoma HLA class I and II ligands (PXD031108)
+  category: presentation
+  species:
+  - human
+  description: The study examined the mutational and immunopeptidomic landscape of human tumors from seven patients
+    with oesophageal adenocarcinoma. The PRIDE project and the article link through DOI 10.1111/imm.13578.
+  scale: PRIDE lists 150 files including 56 RAW entries. Human HLA PeptideAtlas 2023-11 Table S8 lists 56 runs
+    from this project (28 class I, 28 class II).
+  size_bytes: 75532579099
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - mgf
+  - gzip
+  - pepxml
+  - fasta
+  - csv
+  - md
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD031108
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD031108
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD031108
+  access: open
+  accessions:
+  - PXD031108
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1111/imm.13578
+    - PMID:36111495
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports evaluation of HLA evidence in an independent upper gastrointestinal tumor setting.
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD031108/files?pageSize=100&page=0
+    using the total_records header. Match run names and HLA class to the source metadata. Check file sizes and
+    available hashes before using the data.
+  caveats: Run counts include repeated measurements. The associated sequence analysis does not establish access
+    to individual exomes. Keep the histology distinct from colorectal cancer. The atlas reuses these acquisitions.
+    Count each source run once and check article and file terms separately.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD031108/
+- id: cassotta-natalizumab-class-ii-pxd013599
+  name: Human HLA class II presentation in a natalizumab immunogenicity study (PXD013599)
+  category: presentation
+  species:
+  - human
+  description: Cassotta and colleagues examined human immune recognition of a therapeutic antibody. This is the
+    MS archive associated with the anti-drug antibody study.
+  scale: PRIDE lists 6 files including 4 RAW entries. Human HLA PeptideAtlas 2023-11 Table S8 lists 4 runs from
+    this project (0 class I, 4 class II).
+  size_bytes: 3853533050
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - zip
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD013599
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013599
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013599
+  access: open
+  accessions:
+  - PXD013599
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1038/s41591-019-0568-2
+    - PMID:31501610
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides a class II presentation comparator with a known non-tumor antigen source.
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013599/files?pageSize=100&page=0
+    using the total_records header. Match run names and HLA class to the source metadata. Check file sizes and
+    available hashes before using the data.
+  caveats: The archive contains a specific treatment context. Do not assume the observed ligands reflect untreated
+    tissue or endogenous tumor presentation. The atlas reuses these acquisitions. Count each source run once
+    and check article and file terms separately.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD013599/
+- id: heyder-bal-hla-dr-pxd002439
+  name: Human bronchoalveolar lavage and B cell HLA-DR ligands (PXD002439)
+  category: presentation
+  species:
+  - human
+  description: The project compares human HLA-DR ligand measurements in bronchoalveolar lavage material and B
+    cell models. PRIDE lists PMID 27452731. Europe PMC links the DOI to the same publication.
+  scale: PRIDE lists 148 files including 49 RAW entries. Human HLA PeptideAtlas 2023-11 Table S8 lists 43 runs
+    from this project (0 class I, 43 class II).
+  size_bytes: 61440596176
+  modalities:
+  - immunopeptidomics
+  - mhc-class-ii
+  formats:
+  - raw-ms
+  - mgf
+  - csv
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD002439
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002439
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002439
+  access: open
+  accessions:
+  - PXD002439
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1074/mcp.m116.060764
+    - PMID:27452731
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports compartment and cell model checks for lung HLA class II reference data.
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002439/files?pageSize=100&page=0
+    using the total_records header. Match run names and HLA class to the source metadata. Check file sizes and
+    available hashes before using the data.
+  caveats: Lavage and cultured B cell data have different sources. Neither establishes normal lung parenchymal
+    presentation. PRIDE lists EBI terms. Confirm redistribution rights. The atlas reuses these acquisitions.
+    Count each source run once and check article and file terms separately.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/08/PXD002439/
+- id: muhlenbruch-opscc-hla-pxd033383
+  name: Human oropharyngeal squamous cell carcinoma HLA ligands (PXD033383)
+  category: presentation
+  species:
+  - human
+  description: The study examined class I and class II presentation in oropharyngeal squamous cell carcinoma.
+    The paper reports 40 tumor tissue samples for the class I analysis.
+  scale: PRIDE lists 565 files including 282 RAW entries. Human HLA PeptideAtlas 2023-11 Table S8 lists 282 runs
+    from this project (141 class I, 141 class II).
+  size_bytes: 184073904864
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  - mhc-class-ii
+  formats:
+  - msf
+  - raw-ms
+  - tsv
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD033383
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD033383
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD033383
+  access: open
+  accessions:
+  - PXD033383
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1038/s41416-023-02197-y
+    - PMID:36823366
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Provides a head and neck tumor comparison and a source check for repeat use of HLA runs.
+  agent_access: Page through https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD033383/files?pageSize=100&page=0
+    using the total_records header. Match run names and HLA class to the source metadata. Check file sizes and
+    available hashes before using the data.
+  caveats: Check tissue and class membership separately. The paper reports exome information for 38 of 40 patients.
+    This MS listing alone cannot establish access to exomes or an independent benign cohort. The atlas reuses
+    these acquisitions. Count each source run once and check article and file terms separately.
+  download_url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/02/PXD033383/
