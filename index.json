@@ -1229,9 +1229,11 @@
       "maintainer": "Baca SC et al. via PubMed Central",
       "key_refs": [
         "PMID:37865722",
-        "10.1038/s41591-023-02605-z"
+        "10.1038/s41591-023-02605-z",
+        "PMID:38049623",
+        "10.1038/s41591-023-02735-4"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -1240,7 +1242,7 @@
       "why": "G31. Audit tumor fraction, tissue representation and assay reuse before comparing plasma studies."
     },
     "agent_access": "Read the two workbook sheets as data, disabling links and active content. Distinguish study, specimen, assay and individual. Review the separate GEO metadata before any join.",
-    "caveats": "Shared cohort with GSE243474. Row counts differ by release and coverage definition. The second table is a selected feature set rather than a complete independent cohort. Raw sequences have additional use restrictions. Verify supplement and third-party reuse terms separately. Use public aggregate information only. Do not redistribute individual records.",
+    "caveats": "Shared cohort with GSE243474. Row counts differ by release and coverage definition. The second table is a selected feature set rather than a complete independent cohort. Raw sequences have additional use restrictions. Verify supplement and third-party reuse terms separately. Use public aggregate information only. Do not redistribute individual records. PMID 38049623 concerns attribution and rights. Refer to the correction when verifying permitted use. The 1,539 GEO identifiers and the workbook assay counts have different units.",
     "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10695830.1/41591_2023_2605_MOESM2_ESM.xlsx",
     "size_bytes": 414146,
     "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37865722+AND+SRC%3AMED&format=json&resultType=core&pageSize=1",
@@ -96926,13 +96928,13 @@
   },
   {
     "id": "gse243474-plasma-cfepigenome-sclc",
-    "name": "GSE243474 — Plasma Cell-Free Epigenomic Profiling for Clinical Cancer & SCLC Subtyping (Baca et al. 2023)",
+    "name": "Plasma cell-free epigenomic profiling across cancers with an SCLC subset (GSE243474)",
     "category": "cancer-genomics",
     "species": [
       "human"
     ],
-    "description": "Large-scale plasma cell-free DNA epigenomic profiling (cfChIP-seq / cfMeDIP-seq) cohort across 1,539 human plasma samples for non-invasive clinical cancer and neuroendocrine/SCLC transcriptional subtyping (Baca et al., Nat Med 2023; follow-up NPJ Precis Oncol 2025). Enables blood-based liquid biopsy subtyping and longitudinal lineage-plasticity tracking when repeat tissue biopsies are unavailable.",
-    "scale": "1,539 plasma epigenomic samples (NCBI GEO GSE243474 / PRJNA1018575)",
+    "description": "Plasma cell-free DNA profiling across cancers. The linked Baca publication discusses small cell lung cancer. The GEO study title, summary and overall design do not separately define an SCLC cohort.",
+    "scale": "1,539 distinct GSM identifiers. The companion Table S1 has 1,540 assay rows under 433 sample identifiers.",
     "modalities": [
       "cfdna-epigenomics",
       "cfchip-seq",
@@ -96954,23 +96956,26 @@
         "10.1038/s41591-023-02605-z",
         "PMID:37865722",
         "10.1038/s41698-025-01031-3",
-        "PMID:40634667"
-      ]
+        "PMID:40634667",
+        "PMID:41509217",
+        "10.64898/2025.12.30.694452"
+      ],
+      "verified_on": "2026-12-31"
     },
     "accessions": [
       "GSE243474",
       "PRJNA1018575"
     ],
-    "last_updated": "2025-12-30",
+    "last_updated": "2026-02-10",
     "relevance": {
       "programs": [
         "presentation",
         "design"
       ],
-      "why": "Closes the EP-001-HUMAN-SCLC liquid-biopsy/ctDNA subtyping gap (G10/G18/G25) by providing a large-scale plasma cfDNA epigenomic reference for non-invasive SCLC lineage-state tracking."
+      "why": "EP-001 can use this series to compare plasma epigenomic measurements across neuroendocrine cancers after checking the individual cohort and assay definitions."
     },
-    "agent_access": "Processed matrices and supplementary tracks downloadable via NCBI GEO HTTPS/FTP without authentication; raw reads via SRA PRJNA1018575 (check controlled-access flags per sample).",
-    "caveats": "No explicit dataset-level SPDX license stated on NCBI GEO (marked unknown; verify redistribution terms before commercial training). Multi-cancer cohort; filter sample metadata strictly to SCLC and lung neuroendocrine subsets before computing SCLC N_eff.",
+    "agent_access": "Use the GEO study header and supplementary links. Confirm access terms per archive, assay and file before retrieving individual-level data.",
+    "caveats": "No explicit dataset-level reuse license verified. Multiple assays can share one sample. Check disease, sample and visit mappings before any SCLC or longitudinal comparison. See baca-2023-plasma-epigenome-sample-tables. GEO also cites PMID 41509217. A publication link cannot establish another cohort.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -145375,7 +145380,7 @@
       "human"
     ],
     "description": "Trial summary and supplementary plots of circulating DNA dynamics and clonal profiles during treatment in SCLC with liver metastases.",
-    "scale": "29 participants in the clinical efficacy and safety analysis. Biomarker availability varies by assay and time point.",
+    "scale": "29 participants in the clinical efficacy and safety analysis, 27 with some molecular profiling and 22 with baseline cell-free DNA.",
     "modalities": [
       "clinical",
       "ctdna",
@@ -145413,7 +145418,7 @@
       "why": "EP-001-HUMAN-SCLC G31. Evaluate the competing influence of liver involvement, systemic inflammation and changing sample availability on longitudinal circulating DNA measurements."
     },
     "agent_access": "Read Figure S7 in the linked supplementary PDF for plasma timing and reported patterns. Use article PMCID PMC13478802 to check the clinical and assay denominators.",
-    "caveats": "Small single-arm study restricted to people with liver metastases. The supplementary figure cannot substitute for a complete donor-by-visit data table. Inferred leukocyte composition and circulating tumor measures are distinct endpoints. CC BY applies to the article. Check file-specific and third-party rights. Use only aggregate public research summaries and protect source records.",
+    "caveats": "Small single-arm study restricted to people with liver metastases. The supplementary figure cannot substitute for a complete donor-by-visit data table. Inferred leukocyte composition and circulating tumor measures are distinct endpoints. CC BY applies to the article. Check file-specific and third-party rights. Use only aggregate public research summaries and protect source records. See trial-chictr2400092388. WHO lists registration after the reported enrollment period. Baseline tissue and later blood represent different specimen types. The paper cites HRA019967. Independent archive identity, access and release terms remain unverified.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -145775,9 +145780,11 @@
       "maintainer": "Yang Y et al. / Signal transduction and targeted therapy",
       "key_refs": [
         "PMID:41093826",
-        "10.1038/s41392-025-02445-y"
+        "10.1038/s41392-025-02445-y",
+        "PMID:41554704",
+        "10.1038/s41392-025-02526-y"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -145786,7 +145793,7 @@
       "why": "EP-001-HUMAN-SCLC G31. Characterize which serial plasma measurements can distinguish molecular persistence, recurrence and incomplete follow-up."
     },
     "agent_access": "Read the linked supplementary materials together with the article at PMCID PMC12528726. Retain the study-specific timing of each collection.",
-    "caveats": "Reported figures and panel metadata do not supply a complete longitudinal call matrix. Repeated samples are correlated. Treatment subgroups and sampling availability require separate denominators. CC BY applies to the article. Check file-specific and third-party rights. Use only aggregate public research summaries and protect source records. The article combines 100 CCRT-only participants from NCT02688036 with 44 consolidation ICI participants from NCT05443646. At t2, 194 specimens span two windows, 114 post-TRT and 80 post-PCI. Supplementary Figure 1 shows 74 paired observations (16 + 58 and 57 + 17). Either window could establish positivity. The paper reports 41 specimens at progression and 75 people with progression. Table 1 lists 137 men and 40 women overall (177 vs 144), and 29 men and 23 women in the ICI group (52 vs 44). These discrepancies remain unresolved.",
+    "caveats": "Reported figures and panel metadata do not supply a complete longitudinal call matrix. Repeated samples are correlated. Treatment subgroups and sampling availability require separate denominators. CC BY applies to the article. Check file-specific and third-party rights. Use only aggregate public research summaries and protect source records. The article combines 100 CCRT-only participants from NCT02688036 with 44 consolidation ICI participants from NCT05443646. At t2, 194 specimens span two windows, 114 post-TRT and 80 post-PCI. Supplementary Figure 1 shows 74 paired observations (16 + 58 and 57 + 17). Either window could establish positivity. The paper reports 41 specimens at progression and 75 people with progression. Table 1 lists 137 men and 40 women overall (177 vs 144), and 29 men and 23 women in the ICI group (52 vs 44). These discrepancies remain unresolved. The 194 post-radiation draws pool 114 after thoracic therapy and 80 after cranial irradiation. A positive at either visit counts. The 28-person serial analysis cannot require all three consolidation visits with 39, 29 and 26 draws. The paper cites HRA012744. Independent archive identity and access remain unverified. PMID 41554704 corrects funding information.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -273669,6 +273676,53 @@
       0
     ],
     "ingest_endpoint": "https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2100046768",
+    "commercial_use": null
+  },
+  {
+    "id": "trial-chictr2400092388",
+    "name": "First-line phase II SCLC study with liver metastases in China (ChiCTR2400092388)",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "WHO ICTRP lists a single-arm phase II study of envafolimab and platinum chemotherapy for extensive-stage small cell lung cancer with liver metastases. Tang et al. cite this identifier in the ethics section of their biomarker report.",
+    "scale": "The registry lists a target of 30. The report describes 29 enrolled participants, 27 with molecular profiling and 22 with baseline cell-free DNA.",
+    "modalities": [
+      "clinical",
+      "trial-registry"
+    ],
+    "formats": [
+      "html"
+    ],
+    "landing_url": "https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2400092388",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "ChiCTR2400092388"
+    ],
+    "provenance": {
+      "maintainer": "WHO ICTRP and Chinese Clinical Trial Registry",
+      "key_refs": [
+        "ChiCTR:ChiCTR2400092388",
+        "PMID:42609700",
+        "10.1002/mco2.70925"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "EP-001 can check registration timing and distinguish planned enrollment from serial biomarker availability."
+    },
+    "agent_access": "Read public registry metadata only. The indexed recruitment status is Completed. Review provider terms before reuse.",
+    "caveats": "The registration date of 15 November 2024 follows the reported accrual period of December 2022 to February 2024. The article describes a prospective study. The registry date cannot substantiate advance registration. Count the study once with sclc-tang-2026-liver-metastasis-serial-cfdna. The target field gives no individual assay data.",
+    "agent_automatable": false,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2400092388",
     "commercial_use": null
   },
   {
