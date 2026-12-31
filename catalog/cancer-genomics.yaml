@@ -117889,3 +117889,209 @@
     why: 'Direct clinical EZH2i comparator in CRC audited in G31 (#262) alongside GSE270765 GSK126 iatrogenic metastasis & efflux-induction findings.'
   agent_access: 'Open ClinicalTrials.gov v2 JSON REST API.'
   caveats: 'Completed without CRC approval; tabular results not posted on ClinicalTrials.gov.'
+
+- id: sclc-savchuk-2025-neuron-synapse-moesm
+  name: Functional Synapses Between Neurons and Small Cell Lung Cancer Raw MOESM Source Tables (Savchuk et al. Nature 2025)
+  category: cancer-genomics
+  species:
+  - human
+  - mouse
+  description: 'Open-access CC-BY-4.0 raw supplementary data (MOESM1 and MOESM4-MOESM17, 15 Excel workbooks) from Savchuk et al. Nature 2025 (PMC12571904, PMID:40931078) covering murine RP piggyBac insertional mutagenesis (504 inserted genes), human SCLC mutation and expression comparisons vs TCGA/GTEx (Tables 5, 8, 10), sPSC electrophysiology under CNQX/D-AP5/bicuculline/riluzole (MOESM6/MOESM14), and autochthonous CMV-Cre and CGRP-Cre RP mouse MRI best-response and survival curves for DCPG, riluzole, and etoposide+cisplatin combinations (MOESM7/MOESM16/MOESM17).'
+  scale: '15 MOESM workbooks; 102+ murine RP tumors / 57 CMV-Cre & 66 CGRP-Cre mice; 17,155 human SCLC vs TCGA/GTEx genes'
+  modalities: [bulk-rna-seq, mutation-calls, electrophysiology, preclinical-in-vivo, clinical]
+  formats: [xlsx, xml]
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12571904/
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-025-09434-9/MediaObjects/41586_2025_9434_MOESM1_ESM.xlsx
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12571904&retmode=xml
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Springer Nature / PMC (Savchuk et al. 2025)
+    key_refs: ['10.1038/s41586-025-09434-9', 'PMID:40931078', 'PMC12571904']
+  relevance:
+    programs: [design, comparative]
+    why: 'Primary raw-supplement source for EP-001-HUMAN-SCLC neuron-SCLC synaptic signaling, enabling mouse-level intracluster re-analysis (4,100x-73,077x pseudoreplication audit), unbound PK scaling, and synaptic-receptor safety triage under G29/G31.'
+  agent_access: 'Direct open HTTP download of PMC XML and 15 Springer Nature CC-BY-4.0 MOESM Excel workbooks (MOESM1 and MOESM4-17).'
+  caveats: 'Contains both murine RP GEMM preclinical data (mouse_only; tumor-level figures treat 3-5 lung tumors/mouse as independent, inflating p-values up to 73,077x; 3/13 EP+riluzole early deaths Days 8-13 omitted from follow-up MRI) and aggregated human SCLC vs TCGA/GTEx summaries. Keep murine efficacy strictly quarantined from NCBITaxon:9606 human clinical benchmarks.'
+
+- id: ctgov-nct01018836-riluzole-wbrt-brain-mets
+  name: Riluzole Plus Whole-Brain Radiation Therapy in Patients With Brain Metastases (NCT01018836)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Phase 1 clinical trial (NCT01018836) evaluating oral riluzole combined with whole-brain radiation therapy (WBRT) in human patients with brain metastases. Terminated early with n=9 enrolled patients.'
+  scale: '9 patients (TERMINATED)'
+  modalities: [clinical]
+  formats: [json, api]
+  landing_url: https://clinicaltrials.gov/study/NCT01018836
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT01018836
+  api: https://clinicaltrials.gov/api/v2/studies/NCT01018836
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov (NLM / NIH)
+    key_refs: ['NCT01018836']
+  relevance:
+    programs: [design]
+    why: 'Clinical graveyard benchmark for oral riluzole oncology repurposing in human CNS metastases, grounding EP-001-HUMAN-SCLC G29/G31 translation audits.'
+  agent_access: 'Direct open JSON fetch via ClinicalTrials.gov REST API v2.'
+  caveats: 'Terminated early at n=9; registry metadata only without individual patient-level outcomes.'
+
+- id: ctgov-nct00667901-riluzole-melanoma
+  name: Phase II Trial of Oral Riluzole in Stage III/IV Melanoma (NCT00667901)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Phase 2 clinical trial (NCT00667901) evaluating oral riluzole monotherapy in human patients with advanced melanoma targeting glutamate receptor signaling. Terminated early with n=15 enrolled patients.'
+  scale: '15 patients (TERMINATED)'
+  modalities: [clinical]
+  formats: [json, api]
+  landing_url: https://clinicaltrials.gov/study/NCT00667901
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT00667901
+  api: https://clinicaltrials.gov/api/v2/studies/NCT00667901
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov (NLM / NIH)
+    key_refs: ['NCT00667901']
+  relevance:
+    programs: [design]
+    why: 'Human oncology clinical graveyard precedent demonstrating failure of oral riluzole monotherapy at FDA-tolerated systemic doses (G29/G31).'
+  agent_access: 'Direct open JSON fetch via ClinicalTrials.gov REST API v2.'
+  caveats: 'Terminated early at n=15; melanoma cohort used strictly as human riluzole PK/tolerability and repurposing clinical benchmark.'
+
+- id: ctgov-nct04761614-riluzole-folfox-crc
+  name: Riluzole Plus mFOLFOX6 and Bevacizumab in Metastatic Colorectal Cancer (NCT04761614)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Early-phase clinical trial (NCT04761614) testing oral riluzole combined with mFOLFOX6 and bevacizumab in n=13 patients with metastatic colorectal cancer.'
+  scale: '13 patients'
+  modalities: [clinical]
+  formats: [json, api]
+  landing_url: https://clinicaltrials.gov/study/NCT04761614
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT04761614
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04761614
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov (NLM / NIH)
+    key_refs: ['NCT04761614']
+  relevance:
+    programs: [design]
+    why: 'Human chemo-combination clinical benchmark for oral riluzole safety and lack of registration-stage progression relevant to EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.'
+  agent_access: 'Direct open JSON fetch via ClinicalTrials.gov REST API v2.'
+  caveats: 'Small pilot cohort (n=13); colorectal cancer indication.'
+
+- id: ctgov-nct02363933-perampanel-glioma
+  name: Perampanel in Patients With Brain Tumor-Related Epilepsy and Glioma (NCT02363933)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Clinical trial (NCT02363933) evaluating the non-competitive AMPA receptor antagonist perampanel in n=9 human glioma patients.'
+  scale: '9 patients'
+  modalities: [clinical]
+  formats: [json, api]
+  landing_url: https://clinicaltrials.gov/study/NCT02363933
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT02363933
+  api: https://clinicaltrials.gov/api/v2/studies/NCT02363933
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov (NLM / NIH)
+    key_refs: ['NCT02363933']
+  relevance:
+    programs: [design]
+    why: 'Human CNS-penetrant AMPA-R antagonist clinical benchmark for neuron-tumor synaptic blockade feasibility and somnolence ceiling in EP-001-HUMAN-SCLC brain metastases.'
+  agent_access: 'Direct open JSON fetch via ClinicalTrials.gov REST API v2.'
+  caveats: 'Small cohort (n=9) in primary glioma rather than SCLC.'
+
+- id: ctgov-nct04497142-perampanel-glioma-results
+  name: Perampanel for Seizure Control and Synaptic Blockade in High-Grade Glioma With Posted Results (NCT04497142)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Clinical trial (NCT04497142) of oral perampanel in n=12 human glioma patients with posted ClinicalTrials.gov summary results documenting CNS tolerability and dosing.'
+  scale: '12 patients (hasResults=true)'
+  modalities: [clinical]
+  formats: [json, api]
+  landing_url: https://clinicaltrials.gov/study/NCT04497142
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT04497142
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04497142
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov (NLM / NIH)
+    key_refs: ['NCT04497142']
+  relevance:
+    programs: [design]
+    why: 'Human AMPA-R blocker clinical benchmark with posted adverse-event results informing pulsed neuro-niche adjunct feasibility for EP-001-HUMAN-SCLC.'
+  agent_access: 'Direct open JSON fetch via ClinicalTrials.gov REST API v2 including resultsSection.'
+  caveats: 'Small cohort (n=12) in primary glioma; CNS somnolence and dizziness constrain dose escalation.'
+
+- id: ctgov-nct07130786-prophylactic-asm-brain-mets
+  name: Prophylactic Anti-Seizure Medication Trial in Patients With Brain Metastases (NCT07130786)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Prospective clinical trial (NCT07130786, target n=150) evaluating prophylactic anti-seizure / synaptic-modulating therapy in human patients with brain metastases.'
+  scale: '150 patients (planned)'
+  modalities: [clinical]
+  formats: [json, api]
+  landing_url: https://clinicaltrials.gov/study/NCT07130786
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT07130786
+  api: https://clinicaltrials.gov/api/v2/studies/NCT07130786
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov (NLM / NIH)
+    key_refs: ['NCT07130786']
+  relevance:
+    programs: [design]
+    why: 'Active clinical landscape comparator for synaptic/anti-seizure prophylaxis in human CNS metastases supporting EP-001-HUMAN-SCLC competitive TPP deltas.'
+  agent_access: 'Direct open JSON fetch via ClinicalTrials.gov REST API v2.'
+  caveats: 'Ongoing trial without posted efficacy outcomes.'
+
+- id: geo-gse18842-nsclc-paired-normal-gpl570
+  name: Paired Human Non-Small Cell Lung Cancer and Normal Lung Microarray Cohort (GSE18842, Sanchez-Palencia 2011)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Affymetrix HG-U133 Plus 2.0 (GPL570) gene expression profiles of 91 human lung samples (46 primary NSCLC tumors and 45 paired matched non-tumoral control lung tissues) from Sanchez-Palencia et al.'
+  scale: '91 samples (46 NSCLC tumors, 45 paired normal lung)'
+  modalities: [microarray]
+  formats: [tsv]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE18842
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE18nnn/GSE18842/matrix/GSE18842_series_matrix.txt.gz
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: NCBI GEO (Sanchez-Palencia et al. 2011)
+    key_refs: ['GSE18842', 'GPL570']
+  relevance:
+    programs: [design, presentation]
+    why: 'Paired human NSCLC vs normal lung specificity control cohort for EP-001-HUMAN-SCLC neuro-synaptic vs pan-lung differential expression holdouts.'
+  agent_access: 'Direct anonymous HTTPS download of gzipped GEO series matrix and GPL570 annotation from NCBI FTP.'
+  caveats: 'Microarray platform (GPL570) covering NSCLC rather than SCLC; intended as specificity comparator for SCLC neuroendocrine programs.'
+
+- id: geo-gse42127-nsclc-os-adjuvant-chemo
+  name: Human NSCLC Overall Survival and Adjuvant Chemotherapy Expression Cohort (GSE42127, Tang et al. 2013)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Illumina HumanWG-6 v3.0 (GPL6884) expression profiles of 176 surgically resected human NSCLC tumors (133 adenocarcinoma, 43 squamous) with overall survival months, vital status, stage, and adjuvant chemotherapy annotations.'
+  scale: '176 patients (64 OS events)'
+  modalities: [microarray, clinical]
+  formats: [tsv]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42127
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42127/matrix/GSE42127_series_matrix.txt.gz
+  license: CC0-1.0
+  access: open
+  provenance:
+    maintainer: NCBI GEO (MD Anderson / UT Southwestern, Tang et al. 2013)
+    key_refs: ['GSE42127', 'GPL6884']
+  relevance:
+    programs: [design]
+    why: 'Independent human lung cancer survival and adjuvant chemotherapy cohort for blinded prognostic validation of neuro-synaptic and resistance signatures (G29/G31).'
+  agent_access: 'Direct anonymous HTTPS download of gzipped GEO series matrix and GPL6884 annotation from NCBI FTP.'
+  caveats: 'NSCLC surgical cohort on Illumina GPL6884; use alongside SCLC cohorts when testing neuroendocrine vs non-NE lung cancer prognostic transferability.'
