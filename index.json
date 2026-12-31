@@ -35067,6 +35067,61 @@
     "commercial_use": false
   },
   {
+    "id": "crc-wong-2025-oxaliplatin-resist-m-pmc12264272",
+    "name": "Oxaliplatin Resistance RESIST-M SERPINE1-Cholesterol Study in CRC (Wong et al. Cell Death Dis 2025)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Open-access CC-BY-4.0 study (PMC12264272, PMID:40664638, DOI:10.1038/s41419-025-07855-y) modeling acquired oxaliplatin resistance (0, 0.5, 5, and 80 uM x 10 cycles) in MSI-H HCT116 and MSS SW480 human colorectal cancer cells, defining the 9-gene RESIST-M signature (SERPINE1, SMARCD3 vs SC5D, FDPS, MVD, HMGCS1, HMGCR, CYP51A1, ACAT2) and testing tiplaxtinin (20 mg/kg) and simvastatin (10 mg/kg) in HCT116 xenografts. Companion multi-omic datasets include GSE299428 (existing ID geo-gse299428-crc-oxaliplatin-resistant-cells, containing both 12 HCT116 RHH* and 12 SW480 SHS* raw RNA-seq count columns), GSE299427 (scRNA-seq), and GSE298524 (ATAC-seq).",
+    "scale": "24 bulk RNA-seq samples (HCT116 + SW480), 4 scRNA-seq states (HCT116), 8 ATAC-seq samples (HCT116)",
+    "modalities": [
+      "bulk-rna-seq",
+      "scrna-seq",
+      "atac-seq",
+      "drug-response",
+      "preclinical-in-vivo"
+    ],
+    "formats": [
+      "xml",
+      "xlsx",
+      "tar"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12264272/",
+    "download_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12264272/fullTextXML",
+    "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12264272/fullTextXML",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Springer Nature / EuropePMC (Wong et al. 2025)",
+      "key_refs": [
+        "10.1038/s41419-025-07855-y",
+        "PMID:40664638",
+        "PMC12264272",
+        "GSE299428",
+        "GSE299427",
+        "GSE298524"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Primary raw-count discovery substrate for EP-003-HUMAN-MSS-CRC G31 acquired oxaliplatin resistance audits, exposing MSI-H (HCT116) vs MSS (SW480) genome-wide sign inversion (rho=-0.045), acquired SW480 SLFN11 silencing (-1.78 log2), and 0/6 clinical RESIST-M collapse."
+    },
+    "agent_access": "Direct open HTTPS download of CC-BY-4.0 fullTextXML from EuropePMC and companion GEO FTP matrices (GSE299428/GSE299427/GSE298524).",
+    "caveats": "Overlaps GSE299428 (reuse ID geo-gse299428-crc-oxaliplatin-resistant-cells for bulk RNA-seq counts). All scRNA-seq, ATAC-seq, and unblinded mouse xenografts used MSI-H HCT116 only, and HD exposure (80 uM) is 16x clinical oxaliplatin Cmax.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12264272/fullTextXML",
+    "commercial_use": true
+  },
+  {
     "id": "crc-xia-2025-tissue-kras-after-treatment",
     "name": "Colorectal tumor tissue after chemotherapy with or without cetuximab (Xia et al. 2025)",
     "category": "cancer-genomics",
@@ -35469,6 +35524,51 @@
     "commercial_use": true
   },
   {
+    "id": "ctgov-nct01238094-simvastatin-xeliri-folfiri-mcrc",
+    "name": "Randomized Phase III Trial of XELIRI or FOLFIRI Plus Simvastatin in Metastatic Colorectal Cancer (NCT01238094)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Randomized, double-blind, placebo-controlled Phase III clinical trial (NCT01238094, n=258/269, Lim et al. J Clin Oncol 2015) adding oral simvastatin (40 mg/day) to XELIRI/FOLFIRI in human metastatic colorectal cancer. Primary endpoint NEGATIVE (mPFS 5.9 vs 7.0 months, p=0.90).",
+    "scale": "258 patients (Phase III, NEGATIVE)",
+    "modalities": [
+      "clinical"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT01238094",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT01238094",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT01238094",
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov (NLM / NIH)",
+      "key_refs": [
+        "NCT01238094"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Definitive Phase III clinical graveyard benchmark falsifying oral simvastatin repurposing in human metastatic colorectal cancer (EP-003-HUMAN-MSS-CRC, G31)."
+    },
+    "agent_access": "Direct open JSON fetch via ClinicalTrials.gov REST API v2.",
+    "caveats": "Registry status listed as UNKNOWN on CT.gov; published Phase III negative outcomes reported in Lim et al. JCO 2015.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT01238094",
+    "commercial_use": true
+  },
+  {
     "id": "ctgov-nct02363933-perampanel-glioma",
     "name": "Perampanel in Patients With Brain Tumor-Related Epilepsy and Glioma (NCT02363933)",
     "category": "cancer-genomics",
@@ -35559,6 +35659,96 @@
     "commercial_use": true
   },
   {
+    "id": "ctgov-nct04634799-tm5614-pai1-terminated",
+    "name": "Clinical Trial of Oral PAI-1 (SERPINE1) Inhibitor TM5614 (NCT04634799, Terminated)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Clinical trial (NCT04634799, n=9, TERMINATED, posted summary results) evaluating the oral small-molecule PAI-1 (SERPINE1) inhibitor TM5614 in human subjects.",
+    "scale": "9 patients (TERMINATED, hasResults=true)",
+    "modalities": [
+      "clinical"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT04634799",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT04634799",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT04634799",
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov (NLM / NIH)",
+      "key_refs": [
+        "NCT04634799"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Human clinical precedent illustrating lack of oncology translation and early trial termination for systemic oral PAI-1 (SERPINE1) inhibitors (G31)."
+    },
+    "agent_access": "Direct open JSON fetch via ClinicalTrials.gov REST API v2 including resultsSection.",
+    "caveats": "Non-oncology (COVID-19) indication; cited strictly for clinical development status and safety/termination context of oral PAI-1 antagonists.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04634799",
+    "commercial_use": true
+  },
+  {
+    "id": "ctgov-nct04744688-crc-coagulation-serpine1",
+    "name": "Changes in Coagulation and PAI-1 (SERPINE1) in Colorectal Cancer Surgical Patients (NCT04744688)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed clinical observational study (NCT04744688, n=90) measuring coagulation, fibrinolysis, and PAI-1 (SERPINE1) dynamics in human colorectal cancer patients undergoing surgical resection.",
+    "scale": "90 CRC patients (COMPLETED)",
+    "modalities": [
+      "clinical"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT04744688",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT04744688",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT04744688",
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov (NLM / NIH)",
+      "key_refs": [
+        "NCT04744688"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Documents physiological hemostasis/coagulation role of SERPINE1/PAI-1 in human CRC surgical patients, informing safety constraints on systemic PAI-1 inhibition."
+    },
+    "agent_access": "Direct open JSON fetch via ClinicalTrials.gov REST API v2.",
+    "caveats": "Registry metadata only; observational coagulation biomarker study without interventional oncology drug outcomes.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT04744688",
+    "commercial_use": true
+  },
+  {
     "id": "ctgov-nct04761614-riluzole-folfox-crc",
     "name": "Riluzole Plus mFOLFOX6 and Bevacizumab in Metastatic Colorectal Cancer (NCT04761614)",
     "category": "cancer-genomics",
@@ -35604,6 +35794,51 @@
     "commercial_use": true
   },
   {
+    "id": "ctgov-nct06453824-mdi2517-pai1-sad",
+    "name": "Phase 1 Single Ascending Dose Study of PAI-1 Inhibitor MDI-2517 in Healthy Volunteers (NCT06453824)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed Phase 1 single ascending dose (SAD) clinical study (NCT06453824, n=48) evaluating safety, tolerability, PK, and PD of the PAI-1 (SERPINE1) inhibitor MDI-2517 in healthy human participants.",
+    "scale": "48 healthy participants (COMPLETED)",
+    "modalities": [
+      "clinical"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT06453824",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT06453824",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT06453824",
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov (NLM / NIH)",
+      "key_refs": [
+        "NCT06453824"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Competitive clinical landscape record confirming next-generation PAI-1 inhibitors remain in non-oncology healthy-volunteer Phase 1 without CRC clinical validation."
+    },
+    "agent_access": "Direct open JSON fetch via ClinicalTrials.gov REST API v2.",
+    "caveats": "Healthy volunteer PK/PD study; zero oncology efficacy data.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT06453824",
+    "commercial_use": true
+  },
+  {
     "id": "ctgov-nct07130786-prophylactic-asm-brain-mets",
     "name": "Prophylactic Anti-Seizure Medication Trial in Patients With Brain Metastases (NCT07130786)",
     "category": "cancer-genomics",
@@ -35646,6 +35881,51 @@
       3
     ],
     "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT07130786",
+    "commercial_use": true
+  },
+  {
+    "id": "ctgov-nct07220889-mdi2517-pai1-sad-mad",
+    "name": "Phase 1 SAD/MAD Safety and PK/PD Study of PAI-1 Inhibitor MDI-2517 (NCT07220889)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Completed Phase 1 SAD/MAD clinical trial (NCT07220889, n=32) assessing safety, tolerability, PK, and PD of PAI-1 inhibitor MDI-2517 in human participants.",
+    "scale": "32 participants (COMPLETED)",
+    "modalities": [
+      "clinical"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT07220889",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT07220889",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT07220889",
+    "license": "CC0-1.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov (NLM / NIH)",
+      "key_refs": [
+        "NCT07220889"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Documents contemporary Phase 1 clinical landscape for PAI-1/SERPINE1 inhibitors in competitive TPP delta assessments for EP-003-HUMAN-MSS-CRC."
+    },
+    "agent_access": "Direct open JSON fetch via ClinicalTrials.gov REST API v2.",
+    "caveats": "Early-phase PK/safety study without oncology endpoints.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT07220889",
     "commercial_use": true
   },
   {
@@ -75463,6 +75743,54 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse298524-crc-hct116-oxaliplatin-atac",
+    "name": "ATAC-seq Chromatin Accessibility of Oxaliplatin-Resistant HCT116 CRC Cells (GSE298524)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "ATAC-seq chromatin accessibility profiles (GSE298524, 8 samples: duplicate Control, LD 0.5 uM, MD 5 uM, and HD 80 uM oxaliplatin) in MSI-H HCT116 human colorectal cancer cells from Wong et al. Cell Death Dis 2025 (PMC12264272; companion to geo-gse299428-crc-oxaliplatin-resistant-cells).",
+    "scale": "8 ATAC-seq samples (4 oxaliplatin doses x 2 replicates)",
+    "modalities": [
+      "atac-seq",
+      "cell-line",
+      "drug-response"
+    ],
+    "formats": [
+      "tar",
+      "bed"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE298524",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE298nnn/GSE298524/suppl/GSE298524_RAW.tar",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI GEO (Wong et al. 2025)",
+      "key_refs": [
+        "GSE298524",
+        "PMID:40664638",
+        "PMC12264272"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Companion epigenetic chromatin-remodeling dataset for G31 oxaliplatin-resistance audits in colorectal cancer."
+    },
+    "agent_access": "Direct anonymous HTTPS download of GSE298524_RAW.tar and series matrix from NCBI GEO FTP.",
+    "caveats": "MSI-H HCT116 cell line only; not representative of MSS CRC (EP-003-HUMAN-MSS-CRC) chromatin adaptation without MSS replication.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE298nnn/GSE298524/suppl/GSE298524_RAW.tar",
+    "commercial_use": null
+  },
+  {
     "id": "geo-gse298590-human",
     "name": "Wilms tumor cell line transcriptomes (GSE298590)",
     "category": "cancer-genomics",
@@ -75821,6 +76149,54 @@
       3
     ],
     "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299247/matrix/GSE299247_series_matrix.txt.gz",
+    "commercial_use": null
+  },
+  {
+    "id": "geo-gse299427-crc-hct116-oxaliplatin-scrna",
+    "name": "Single-Cell RNA-seq of Oxaliplatin-Resistant HCT116 Colorectal Cancer Cells (GSE299427)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Single-cell RNA-seq (GSE299427) of parental (0 uM), low-dose (0.5 uM), mid-dose (5 uM), and high-dose (80 uM) 10-cycle oxaliplatin-adapted MSI-H HCT116 human colorectal cancer cells from Wong et al. Cell Death Dis 2025 (PMC12264272; companion to geo-gse299428-crc-oxaliplatin-resistant-cells).",
+    "scale": "4 scRNA-seq cell-line states (PAR, LD, MD, HD)",
+    "modalities": [
+      "scrna-seq",
+      "cell-line",
+      "drug-response"
+    ],
+    "formats": [
+      "tar",
+      "tsv"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299427",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299427/suppl/GSE299427_RAW.tar",
+    "license": "unknown",
+    "access": "open",
+    "provenance": {
+      "maintainer": "NCBI GEO (Wong et al. 2025)",
+      "key_refs": [
+        "GSE299427",
+        "PMID:40664638",
+        "PMC12264272"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design"
+      ],
+      "why": "Companion single-cell plasticity dataset for G31 oxaliplatin-adaptation audits in colorectal cancer (linked to crc-wong-2025-oxaliplatin-resist-m-pmc12264272)."
+    },
+    "agent_access": "Direct anonymous HTTPS download of GSE299427_RAW.tar and series matrix from NCBI GEO FTP.",
+    "caveats": "MSI-H HCT116 cell line only (constitutively SLFN11-null, TP53-WT); does not capture MSS CRC (SW480) divergence.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299427/suppl/GSE299427_RAW.tar",
     "commercial_use": null
   },
   {
