@@ -28726,6 +28726,61 @@
     "commercial_use": null
   },
   {
+    "id": "corcoran-braf-crc-triplet-perk",
+    "name": "BRAF V600E colorectal combination study, day 15 tumor H-scores (PMC5882509)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The clinical paper describes BRAF, EGFR and MEK pathway combinations. ClinicalTrials.gov reports pERK and pS6 H-scores by treatment and dose group. PMC8194012 is a related transcriptional analysis of this trial.",
+    "scale": "142 patients at the publication cutoff and 166 across the registry. Outcome 32 of 37 contains six classes for 11 groups. For each marker the class counts total 65 at baseline, 61 at day 15 and 58 for change.",
+    "size_bytes": 899747,
+    "modalities": [
+      "clinical",
+      "drug-response",
+      "immunohistochemistry"
+    ],
+    "formats": [
+      "xml",
+      "json",
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5882509/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5882509.1/PMC5882509.1.xml",
+    "license": "unknown",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT01750918?format=json&fields=NCTId%2COrgStudyId%2CBriefTitle%2COfficialTitle%2CEnrollmentInfo%2CResultsFirstPostDate%2CLastUpdatePostDate%2CReferencesModule%2COutcomeMeasuresModule",
+    "access": "open",
+    "accessions": [
+      "PMC5882509",
+      "NCT01750918"
+    ],
+    "provenance": {
+      "maintainer": "Corcoran et al. via PubMed Central",
+      "verified_on": "2026-12-31",
+      "key_refs": [
+        "10.1158/2159-8290.CD-17-1226",
+        "PMID:29431699"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28. Separate the available colorectal treatment endpoints and sample counts from dark-genome presentation evidence."
+    },
+    "agent_access": "Read the paper and Figure 3. AACR Figshare 22532668.v1 holds the separately licensed CC BY 4.0 supplement including Figure S4. In the linked results API use the class-level counts from outcome 32. Keep the published day 15 window and the registry days 13 to 18 distinct.",
+    "caveats": "The clinical triplet subgroup of 67 MSS or pMMR and 11 MSI-high or dMMR cases cannot be assigned to the biopsy results. The change calculation has its own denominator. The article file does not carry the component reuse grant. Size counts the checked article XML and any unique supporting file described here. Verify component reuse terms separately. Registry results accessed 2026-12-31. Review ClinicalTrials.gov terms separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT01750918?format=json&fields=NCTId%2COrgStudyId%2CBriefTitle%2COfficialTitle%2CEnrollmentInfo%2CResultsFirstPostDate%2CLastUpdatePostDate%2CReferencesModule%2COutcomeMeasuresModule",
+    "commercial_use": null
+  },
+  {
     "id": "cptac-pathology-imaging",
     "name": "CPTAC pathology & radiology imaging (TCIA collections)",
     "category": "cancer-genomics",
@@ -29416,8 +29471,8 @@
       ],
       "why": "EP-003-HUMAN-MSS-CRC / G31. A small tissue series links treatment history with within-patient changes during acquired cetuximab resistance."
     },
-    "agent_access": "Direct NLM open-access article attachment. A single unauthenticated GET was verified. Use the article for supplementary file descriptions.",
-    "caveats": "Only six paired cases. Treatment partners vary. Categorical calls cannot reconstruct mutant read fractions. The study cites separate sequence archive PRJEB34338. The landing page is the NLM full article XML. The article is CC BY 4.0. Standalone data redistribution terms were not independently stated.",
+    "agent_access": "Direct NLM open-access article attachment. A single unauthenticated GET was verified. Use the article for supplementary file descriptions. In SM2, use S1 clinical labels alongside S6 protein terms. The 32 tumor exome profiles resolve to 25 case roots. Thirteen S columns represent 12 initially sensitive cases. Six have one acquired-resistance rebiopsy each. One S-only case has T1 and T2 labels.",
+    "caveats": "Only six paired cases. Treatment partners vary. Categorical calls cannot reconstruct mutant read fractions. The study cites separate sequence archive PRJEB34338. The landing page is the NLM full article XML. The article is CC BY 4.0. Standalone data redistribution terms were not independently stated. The T1 and T2 labels alone do not establish a treatment sequence. The published MSS classification is cohort level. Absence from a positive variant listing does not establish a wild-type tumor or quantify expression.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -32157,8 +32212,8 @@
       ],
       "why": "EP-003-HUMAN-MSS-CRC / G31. Within-patient comparisons distinguish prolonged benefit from primary progression and permit audits of tumor fraction and allele-specific normalization."
     },
-    "agent_access": "Direct NLM open-access article attachment. A single unauthenticated GET was verified. Use the article for supplementary file descriptions.",
-    "caveats": "Shared PROSPECT-C participants across publications. One MSI case in the broader cohort, mixed ascertainment methods. Column positions vary by patient in S2. In S5, Reads denotes reference reads at baseline and total reads at progression as checked against the supplied VAFs for detected variants. Sequencing archive EGAS00001003367 is separate. The article is CC BY 4.0. Standalone data redistribution terms were not independently stated.",
+    "agent_access": "Direct NLM open-access article attachment. A single unauthenticated GET was verified. Use the article for supplementary file descriptions. Match the clinical labels in mmc2.xlsx S1 to depth headers in mmc3.xlsx S2. Of 35 matching keys, 10 have baseline only, 24 have BL and PD, and one has BL, PD1 and PD2. The registry lists 47 enrolled.",
+    "caveats": "Shared PROSPECT-C participants across publications. One MSI case in the broader cohort, mixed ascertainment methods. Column positions vary by patient in S2. In S5, Reads denotes reference reads at baseline and total reads at progression as checked against the supplied VAFs for detected variants. Sequencing archive EGAS00001003367 is separate. The article is CC BY 4.0. Standalone data redistribution terms were not independently stated. The 25 multi-timepoint column layouts do not establish 25 evaluable pairs. Keep the multi-progression case together. The clinical sheet lacks explicit MSS grouping. Baseline mismatch repair immunohistochemistry is available for only 18.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -34362,6 +34417,59 @@
       3
     ],
     "ingest_endpoint": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98588&targ=self&form=text&view=full",
+    "commercial_use": null
+  },
+  {
+    "id": "do-crc-akt-mek-biopsy",
+    "name": "Advanced colorectal cancer, matched pERK and pAKT biopsy study (PMC7709950)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Public clinical report and posted tumor biopsy summaries for MK-2206 with selumetinib. The paper examines KRAS status. The two posted treatment cohorts are not interchangeable with KRAS strata.",
+    "scale": "21 enrolled and 16 matched biopsy comparisons, with five unevaluable. Eleven of the 21 had KRAS mutations. Outcome 1 of 2 has eight marker and timing classes across two groups.",
+    "size_bytes": 86664,
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "xml",
+      "json"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7709950/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7709950.1/PMC7709950.1.xml",
+    "license": "unknown",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT01333475?format=json&fields=NCTId%2COrgStudyId%2CBriefTitle%2COfficialTitle%2CEnrollmentInfo%2CResultsFirstPostDate%2CLastUpdatePostDate%2CReferencesModule%2COutcomeMeasuresModule",
+    "access": "open",
+    "accessions": [
+      "PMC7709950",
+      "NCT01333475"
+    ],
+    "provenance": {
+      "maintainer": "Do et al. via PubMed Central",
+      "verified_on": "2026-12-31",
+      "key_refs": [
+        "10.1007/s10637-015-0212-z",
+        "PMID:25637165"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28. Separate the available colorectal treatment endpoints and sample counts from dark-genome presentation evidence."
+    },
+    "agent_access": "Review Figure 5 and the reported timing. Use the results API for NCT01333475. The cited NCT01021748 belongs to earlier work. Preserve the C1D1 and C1D22 labels and the posted mean and full range.",
+    "caveats": "The parent denominator of 16 does not establish 16 measurements for every class. Individual timepoint counts and a direct MSS subgroup were unavailable in the reviewed results. Size counts the checked article XML and any unique supporting file described here. Verify component reuse terms separately. Registry results accessed 2026-12-31. Review ClinicalTrials.gov terms separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT01333475?format=json&fields=NCTId%2COrgStudyId%2CBriefTitle%2COfficialTitle%2CEnrollmentInfo%2CResultsFirstPostDate%2CLastUpdatePostDate%2CReferencesModule%2COutcomeMeasuresModule",
     "commercial_use": null
   },
   {
@@ -37847,6 +37955,59 @@
     ],
     "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8368010.1/41467_2021_25202_MOESM3_ESM.xlsx",
     "commercial_use": true
+  },
+  {
+    "id": "evict-2023-crc-progression-plasma",
+    "name": "EVICT, BRAF-mutant cancers and progression plasma measurements (PMC10011885)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Vemurafenib plus erlotinib in patients with BRAF V600E cancers. The public report includes progression plasma compared with baseline and clinical response information.",
+    "scale": "32 colorectal and 7 other cancers. Progression plasma comparisons in 16 and 2 respectively. One unique supplement of 124 pages.",
+    "size_bytes": 2042473,
+    "modalities": [
+      "clinical",
+      "drug-response",
+      "mutation-calls"
+    ],
+    "formats": [
+      "xml",
+      "pdf"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10011885/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10011885.1/PMC10011885.1.xml",
+    "license": "CC BY-NC-ND 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC10011885"
+    ],
+    "provenance": {
+      "maintainer": "EVICT investigators via PubMed Central",
+      "verified_on": "2026-12-31",
+      "key_refs": [
+        "10.1158/1078-0432.CCR-22-3094",
+        "PMID:36638198"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28. Separate the available colorectal treatment endpoints and sample counts from dark-genome presentation evidence."
+    },
+    "agent_access": "Read the results and Figure 4. PMC and AACR Figshare records 22490194 and 30707564 deliver the same DS1 PDF by SHA-256. Both Figshare listings label that component CC BY 4.0. Tables S1 and S2 cover gene panel content and response criteria.",
+    "caveats": "One MSS case description cannot establish cohort status. Baseline MSI ascertainment was unavailable across the colorectal group. A pERK mention in the appended protocol does not supply observed tissue H-scores. Plasma is a separate compartment. Size counts the checked article XML and any unique supporting file described here. Verify component reuse terms separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10011885.1/PMC10011885.1.xml",
+    "commercial_use": false
   },
   {
     "id": "feline-oscc-wes-2023",
@@ -72805,8 +72966,8 @@
       ],
       "why": "EP-003 paired blood marker assessment against the tumor subset in GSE302922."
     },
-    "agent_access": "All 50 coding count headers match the GEO titles exactly. Use https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302921&targ=gsm&form=text&view=brief to pair by subject and draw. For the 12 baseline tissues in GSE302922, match tissue count headers to that series’ Sample_description Library name first, then join through subject. All shared response labels agree.",
-    "caveats": "Pre- and on-treatment blood in an MSS BRAF V600E trial. The paper reports 24 radiographically evaluable participants out of 26 treated, while GEO labels 25. Use PR and nonPR as deposited categories. Later draws do not establish progression. The EVs have multiple cellular sources and public counts precede the paper’s CIBERSORTx processing. Keep all 12 cross-assay links within shared evaluation splits. Check study reuse terms.",
+    "agent_access": "All 50 coding count headers match the GEO titles exactly. Use https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302921&targ=gsm&form=text&view=brief to pair by subject and draw. For the 12 baseline tissues in GSE302922, match tissue count headers to that series’ Sample_description Library name first, then join through subject. All shared response labels agree. See PMC12431688 for 26 treated participants. The 38 in NCT04017650 is an enrollment estimate. Check the assay-specific participant counts in each GEO subseries.",
+    "caveats": "Pre- and on-treatment blood in an MSS BRAF V600E trial. The paper reports 24 radiographically evaluable participants out of 26 treated, while GEO labels 25. Use PR and nonPR as deposited categories. Later draws do not establish progression. The EVs have multiple cellular sources and public counts precede the paper’s CIBERSORTx processing. Keep all 12 cross-assay links within shared evaluation splits. Check study reuse terms. The separate 23-pair single-cell reanalysis cites PMC9941044. Keep those reused specimens separate from the extracellular vesicle and bulk tissue cohorts.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -72861,8 +73022,8 @@
       ],
       "why": "EP-003 molecularly defined baseline comparison with paired blood RNA in GSE302921."
     },
-    "agent_access": "All 12 tissue count headers match the Library name values in GEO Sample_description exactly and uniquely. None matches a GEO title directly. Join to subject, response and draw fields via https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302922&targ=gsm&form=text&view=brief. All 12 subject labels map to one pre- and one on-treatment EV profile in GSE302921, with concordant response fields.",
-    "caveats": "Selected baseline subset with six PR and six nonPR profiles. Use exact field matches and a shared subject split across assays. Biopsy location and individual liver-metastasis status are not supplied by these GEO characteristics. Do not assign columns by order. Check study reuse terms.",
+    "agent_access": "All 12 tissue count headers match the Library name values in GEO Sample_description exactly and uniquely. None matches a GEO title directly. Join to subject, response and draw fields via https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302922&targ=gsm&form=text&view=brief. All 12 subject labels map to one pre- and one on-treatment EV profile in GSE302921, with concordant response fields. See PMC12431688 for 26 treated participants. The 38 in NCT04017650 is an enrollment estimate. Check the assay-specific participant counts in each GEO subseries.",
+    "caveats": "Selected baseline subset with six PR and six nonPR profiles. Use exact field matches and a shared subject split across assays. Biopsy location and individual liver-metastasis status are not supplied by these GEO characteristics. Do not assign columns by order. Check study reuse terms. The separate 23-pair single-cell reanalysis cites PMC9941044. Keep those reused specimens separate from the extracellular vesicle and bulk tissue cohorts.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -107913,6 +108074,58 @@
     "commercial_use": null
   },
   {
+    "id": "nct01072175-braf-crc-pairs",
+    "name": "Part B paired colorectal tumor p-ERK and p-AKT H-scores (NCT01072175)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "ClinicalTrials.gov outcome 42 describes tumor H-scores in participants with BRAF-mutant colorectal cancer given dabrafenib and trametinib. Other outcomes include different cancers.",
+    "scale": "430 enrolled in the full trial. Outcome 42 of 57 names 10 paired participants. The 40 slots cover two markers and two timepoint labels per participant.",
+    "size_bytes": 292661,
+    "modalities": [
+      "clinical",
+      "drug-response",
+      "immunohistochemistry"
+    ],
+    "formats": [
+      "json"
+    ],
+    "landing_url": "https://clinicaltrials.gov/study/NCT01072175?tab=results",
+    "download_url": "https://clinicaltrials.gov/api/v2/studies/NCT01072175?format=json&fields=NCTId%2COrgStudyId%2CBriefTitle%2COfficialTitle%2CEnrollmentInfo%2CResultsFirstPostDate%2CLastUpdatePostDate%2CReferencesModule%2COutcomeMeasuresModule",
+    "access": "open",
+    "license": "unknown",
+    "license_url": "https://clinicaltrials.gov/about-site/terms-conditions",
+    "accessions": [
+      "NCT01072175"
+    ],
+    "provenance": {
+      "maintainer": "ClinicalTrials.gov record 113220",
+      "verified_on": "2026-12-31",
+      "key_refs": [
+        "10.1200/jco.2015.63.2471",
+        "PMID:26392102"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28. Distinguish paired change in measured tumor proteins from inferred RNA or peptide expression."
+    },
+    "agent_access": "Within outcomeMeasuresModule select the Part B pre- and post-dose H-score table. Match by marker and the printed participant number. Preserve both comma and colon delimiters and the numeric zero. Count 10 participants per marker. The measured scale is 0 to 300.",
+    "caveats": "The registry time frame states screening and disease progression, while the class labels state pre- and post-dose. The linked Corcoran 2015 abstract reports nine evaluable on-treatment biopsies. The DERIVED citation does not map the participants or dates. No linked MSS subgroup. Size covers the selected public API fields on 2026-12-31. Apply registry terms and check revisions.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://clinicaltrials.gov/api/v2/studies/NCT01072175?format=json&fields=NCTId%2COrgStudyId%2CBriefTitle%2COfficialTitle%2CEnrollmentInfo%2CResultsFirstPostDate%2CLastUpdatePostDate%2CReferencesModule%2COutcomeMeasuresModule",
+    "commercial_use": null
+  },
+  {
     "id": "nct02713373-crc-results",
     "name": "Cetuximab plus pembrolizumab in advanced colorectal cancer (NCT02713373)",
     "category": "cancer-genomics",
@@ -123507,8 +123720,8 @@
       ],
       "why": "EP-003-HUMAN-MSS-CRC / G31. External benchmark for organ sampling and metastatic expression under BRAF-directed therapy."
     },
-    "agent_access": "Read the two table-wrap elements in the article XML and the Results text. Both tables and cohort counts checked.",
-    "caveats": "Aggregate tables only. Individual clinical data access is separate and subject to independent review. Day 15 is an on-treatment measurement. Confirm study terms and microsatellite eligibility before further reuse.",
+    "agent_access": "Read the two table-wrap elements in the article XML and the Results text. Both tables and cohort counts checked. Link to the clinical report PMC5882509 and ClinicalTrials.gov NCT01750918, outcome 32, for deposited pERK and pS6 summaries.",
+    "caveats": "Aggregate tables only. Individual clinical data access is separate and subject to independent review. Day 15 is an on-treatment measurement. Confirm study terms and microsatellite eligibility before further reuse. These are overlapping trial analyses. The public subtype comparison cannot assign the registry H-scores to an MSS subgroup.",
     "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8194012.1/PMC8194012.1.xml",
     "size_bytes": 119933,
     "agent_automatable": true,
@@ -125274,8 +125487,8 @@
       ],
       "why": "EP-003 compare on-treatment and pretreatment readouts with documented molecular selection."
     },
-    "agent_access": "Direct link to 41591_2022_2181_MOESM3_ESM.xlsx. Resolve companion xlink:href values relative to the PMC XML in the same versioned directory. Read as data with external links and active content disabled.",
-    "caveats": "Restrict to the relevant MSI and BRAF strata. Keep the comparator trial signature separate from the primary trial. The article is CC BY 4.0. Verify supplement and third-party rights separately.",
+    "agent_access": "Direct link to 41591_2022_2181_MOESM3_ESM.xlsx. Resolve companion xlink:href values relative to the PMC XML in the same versioned directory. Read as data with external links and active content disabled. The paper reports 37 treated participants. NCT03668431 lists an enrollment estimate of 25. Check the figure-specific analysis denominator before comparison with SCP2079 or phs003178.",
+    "caveats": "Restrict to the relevant MSI and BRAF strata. Keep the comparator trial signature separate from the primary trial. The article is CC BY 4.0. Verify supplement and third-party rights separately. PMC12431688 reuses the 23-pair single-cell analysis. It supplies no additional independent single-cell cohort.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -143575,6 +143788,59 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP303779&result=read_run&fields=study_accession,run_accession,sample_accession,experiment_title,sample_title,library_strategy,library_source,library_selection,instrument_platform,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes&format=tsv",
     "commercial_use": null
+  },
+  {
+    "id": "tabernero-wnt974-braf-crc",
+    "name": "WNT974, encorafenib and cetuximab in BRAF-mutant colorectal cancer (PMC10020809)",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Early-phase metastatic BRAF V600E, KRAS wild-type colorectal trial with clinical and pharmacokinetic summaries.",
+    "scale": "20 enrolled in NCT02278133. The reported cohort is phase Ib. The supporting DOCX contains one XML table with 25 physical rows and 55 cells including headers and merges.",
+    "size_bytes": 151669,
+    "modalities": [
+      "clinical",
+      "drug-response"
+    ],
+    "formats": [
+      "xml",
+      "docx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020809/",
+    "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10020809.1/PMC10020809.1.xml",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "access": "open",
+    "accessions": [
+      "PMC10020809",
+      "NCT02278133"
+    ],
+    "provenance": {
+      "maintainer": "Tabernero et al. via PubMed Central",
+      "verified_on": "2026-12-31",
+      "key_refs": [
+        "10.1093/oncolo/oyad007",
+        "PMID:36811382"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "presentation"
+      ],
+      "why": "G28. Separate the available colorectal treatment endpoints and sample counts from dark-genome presentation evidence."
+    },
+    "agent_access": "Use Tables 4 and 5 with the phase Ib results. Resolve oyad007_suppl_supplementary_material.docx next to the XML. The study title also mentions phase II.",
+    "caveats": "Pharmacokinetic measurements do not establish a tumor molecular change or an MSS subgroup. The table dimensions are physical layout counts. Size counts the checked article XML and any unique supporting file described here. Verify component reuse terms separately.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10020809.1/PMC10020809.1.xml",
+    "commercial_use": true
   },
   {
     "id": "takahashi-2025-sclc-paired-cfdna-tissue",
