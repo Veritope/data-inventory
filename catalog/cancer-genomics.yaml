@@ -115073,3 +115073,155 @@
     why: 'Clinical UPR-pathway benchmark spanning SCLC (EP-001-HUMAN-SCLC) and GI solid tumors cited alongside ORIN1001 in PMC13731655.'
   agent_access: 'Direct open JSON via ClinicalTrials.gov REST API v2 (https://clinicaltrials.gov/api/v2/studies/NCT04834778); no auth.'
   caveats: 'Completed Dec 2023 with hasResults=false (no ClinicalTrials.gov summary results posted).'
+- id: isg15-parpi-resistance-multiomics-2026-natcommun-pmc13899526
+  name: ISG15 & BRCA1-/- PARP Inhibitor Resistance Multi-Omics Atlas (Nat Commun 2026 / PMC13899526)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Open-access Nature Communications 2026 study (PMC13899526, PMID:43234813, doi:10.1038/s41467-026-78554-1; 101.8 MB MOESM3-MOESM13) comprising RNA-seq of talazoparib-resistant RPE1 BRCA1-/- mass culture and clones C1-C3 (MOESM3; GSE308090), genome-wide methylation (MOESM4; GSE308092), RPE1 TR and PDX230 CNAs (MOESM5/MOESM6; PRJNA1335649), PDX377 olaparib-resistant vs naive RNA-seq (MOESM8, 13,340 genes), and 8-contrast ISG15 interactome mass-spectrometry proteomics (MOESM9, 3,740 proteins; PXD069001).'
+  scale: '5 RPE1 RNA-seq contrasts (~9,200 genes) + 13,340-gene PDX377 RNA-seq + 8x3,740-protein PXD069001 proteomics'
+  modalities:
+  - bulk-rna-seq
+  - proteomics
+  - methylation
+  - copy-number
+  formats:
+  - xlsx
+  - xml
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13899526/
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-78554-1/MediaObjects/41467_2026_78554_MOESM9_ESM.xlsx
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13899526/fullTextXML
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: Nature Communications / PRIDE PXD069001 / GEO GSE308090-GSE308092
+    key_refs:
+    - 10.1038/s41467-026-78554-1
+    - PMID:43234813
+    - PMC13899526
+    - PXD069001
+    - GSE308090
+    - GSE308092
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'High-value G31 acquired-resistance and cross-resistance dataset for EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC exposing unmentioned ABCB1/ABCG2 efflux, AKR1C1-3 induction, universal TOP1 downregulation, and chr15 TP53BP1+B2M co-deletion under PARPi resistance.'
+  agent_access: 'Direct open HTTPS downloads via EuropePMC fullTextXML API and Springer Nature static MediaObjects CDN (MOESM3-MOESM13 XLSX); zero auth.'
+  caveats: 'Forensic audit found ISG15 is absent/ns in RPE1 TR clones C1/C2 and downregulated in C3 (-0.54) and PDX377 OR (-0.177, n=1v1 zero replicates), while unmentioned ABCB1 (+8.06), ABCG2 (+2.38), AKR1C1 (+4.75 proteomics), TOP1 loss (-0.78), and chr15 TP53BP1+B2M deletion dominate; PXD069001 proteomics has keratin contamination (KRT31/KRT34/KRT2) and 0/3,740 BH-q<0.05 in WT 5Gy vs 0Gy; 54.5 MB MOESM13 omits Supp Fig 6a/b TCGA curves.'
+
+- id: nct06560632-rp3467-polq-olaparib-phase1-terminated
+  name: RP-3467 POLQ ATPase Inhibitor Alone and With Olaparib Phase 1 Terminated Trial (NCT06560632)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Terminated Phase 1 study (NCT06560632, sponsor Repare Therapeutics) evaluating the POLQ ATPase inhibitor RP-3467 alone (160-640 mg QD) and combined with olaparib (40-80 mg QD + 200-300 mg BID) in 26 participants with advanced solid tumors; includes posted clinical DLT and adverse event results.'
+  scale: '26 patients (actual enrollment; terminated with posted results)'
+  modalities:
+  - clinical
+  - trial-protocol
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT06560632
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT06560632
+  api: https://clinicaltrials.gov/api/v2/studies/NCT06560632
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Repare Therapeutics
+    key_refs:
+    - NCT06560632
+  relevance:
+    programs:
+    - design
+    why: 'Critical G31/G27 clinical graveyard benchmark for EP-001-HUMAN-SCLC and G25 post-PARPi synthetic lethality documenting real human DLT/SAE limits of systemic POLQi+PARPi co-dosing.'
+  agent_access: 'Direct open JSON via ClinicalTrials.gov REST API v2 (https://clinicaltrials.gov/api/v2/studies/NCT06560632); no auth.'
+  caveats: 'Terminated early by sponsor; posted ClinicalTrials.gov results show 6/26 (23.1%) serious adverse events, 1 DLT on 40mg RP-3467 + 300mg BID olaparib, and 1 death in the 80mg RP-3467 + 300mg BID olaparib cohort.'
+
+- id: nct05240898-ro7623066-ksq4279-usp1-phase1
+  name: RO7623066 (KSQ-4279) USP1 Inhibitor Phase 1 Solid Tumors Trial (NCT05240898)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Completed Phase 1 first-in-human study (NCT05240898, sponsor Hoffmann-La Roche) evaluating the USP1 deubiquitinase inhibitor RO7623066 (KSQ-4279) alone and in combination in 116 patients with advanced solid tumors.'
+  scale: '116 patients (actual enrollment)'
+  modalities:
+  - clinical
+  - trial-protocol
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT05240898
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT05240898
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05240898
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Hoffmann-La Roche
+    key_refs:
+    - NCT05240898
+  relevance:
+    programs:
+    - design
+    why: 'Clinical DDR landscape comparator for G31/G25 and EP-001-HUMAN-SCLC evaluating USP1 inhibition in PARPi-resistant solid tumors (noting HPA v26 USP1 marrow 50.2 nTPM & 45/51 organ ubiquity).'
+  agent_access: 'Direct open JSON via ClinicalTrials.gov REST API v2 (https://clinicaltrials.gov/api/v2/studies/NCT05240898); no auth.'
+  caveats: 'Completed with hasResults=false on ClinicalTrials.gov.'
+
+- id: nct04991480-art4215-polq-inhibitor-phase1
+  name: ART4215 POLQ Polymerase-Domain Inhibitor Phase 1/2a Solid Tumors Trial (NCT04991480)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Completed Phase 1/2a study (NCT04991480, sponsor Artios Pharma Ltd) evaluating the oral POLQ polymerase-domain inhibitor ART4215 alone and with talazoparib or niraparib in 93 patients with advanced or metastatic solid tumors.'
+  scale: '93 patients (actual enrollment)'
+  modalities:
+  - clinical
+  - trial-protocol
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT04991480
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT04991480
+  api: https://clinicaltrials.gov/api/v2/studies/NCT04991480
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Artios Pharma Ltd
+    key_refs:
+    - NCT04991480
+  relevance:
+    programs:
+    - design
+    why: 'Clinical POLQ polymerase-domain benchmark for G31/G25 and EP-001-HUMAN-SCLC contrasted with terminated ATPase-domain RP-3467 (NCT06560632).'
+  agent_access: 'Direct open JSON via ClinicalTrials.gov REST API v2 (https://clinicaltrials.gov/api/v2/studies/NCT04991480); no auth.'
+  caveats: 'Completed with hasResults=false on ClinicalTrials.gov.'
+
+- id: nct05932862-xl309-ism3091-usp1-phase1
+  name: XL309 (ISM3091) USP1 Inhibitor Phase 1 Solid Tumors Trial (NCT05932862)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Active non-recruiting Phase 1 study (NCT05932862, sponsor Exelixis) evaluating the USP1 inhibitor XL309 (ISM3091) alone and in combination in participants with advanced solid tumors (estimated enrollment 429).'
+  scale: '429 participants (estimated enrollment)'
+  modalities:
+  - clinical
+  - trial-protocol
+  formats:
+  - json
+  - api
+  landing_url: https://clinicaltrials.gov/study/NCT05932862
+  download_url: https://clinicaltrials.gov/api/v2/studies/NCT05932862
+  api: https://clinicaltrials.gov/api/v2/studies/NCT05932862
+  license: unknown
+  access: open
+  provenance:
+    maintainer: ClinicalTrials.gov / Exelixis
+    key_refs:
+    - NCT05932862
+  relevance:
+    programs:
+    - design
+    why: 'Active USP1 clinical landscape comparator for G31/G25 and EP-001-HUMAN-SCLC alongside RO7623066 (NCT05240898).'
+  agent_access: 'Direct open JSON via ClinicalTrials.gov REST API v2 (https://clinicaltrials.gov/api/v2/studies/NCT05932862); no auth.'
+  caveats: 'ACTIVE_NOT_RECRUITING with hasResults=false; HPA v26 USP1 bone marrow expression is 50.2 nTPM across 45/51 normal tissues.'
