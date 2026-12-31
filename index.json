@@ -77345,6 +77345,55 @@
     "commercial_use": null
   },
   {
+    "id": "geo-gse307773-white-2025-mapk-plasticity-crc",
+    "name": "MAPK-Driven Epithelial Plasticity Murine CRC & Small-Intestine RNA-seq (White et al. 2025 / GSE307773)",
+    "category": "cancer-genomics",
+    "species": [
+      "mouse"
+    ],
+    "description": "Bulk RNA-seq raw count matrices (175 murine intestinal tumors across 2 GEO files: 144 batch-corrected counts plus 31 BPRNF Rnf43-null counts) from White et al. Nature Nov 2025 (PMC12916511, PMID:41286180) profiling APC, AKG12D, BP, BPN, BPNA, BP-Bcl9/9l, and BPRNF tumors treated with dabrafenib, erlotinib, dabrafenib+erlotinib, LGK974, or vehicle. Companion supplement: pmc12916511-white-2025-mapk-plasticity-moesm1.",
+    "scale": "175 murine tumor bulk RNA-seq samples (95 small intestine, 80 colon) across 2 count matrices",
+    "modalities": [
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "csv",
+      "txt"
+    ],
+    "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE307773",
+    "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE307nnn/GSE307773/suppl/GSE307773_MAPK_paper_GS_counts_batch_corrected_raw_counts.csv.gz",
+    "api": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE307nnn/GSE307773/matrix/GSE307773_series_matrix.txt.gz",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Sansom Lab (CRUK Scotland Institute) / NCBI GEO",
+      "key_refs": [
+        "10.1038/s41586-025-09916-w",
+        "PMID:41286180",
+        "PMC12916511",
+        "GSE307773"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "comparative",
+        "design"
+      ],
+      "why": "Primary raw-count dataset underpinning G31/G30 EP-003-HUMAN-MSS-CRC translational audit (#258): enables direct re-analysis of MAPK-blockade RSC/CBC plasticity claims, TACSTD2/CLU surge (+3.13/+2.40 log2), and state-invariant surface anchors (CDH17/CEACAM5/MUC13) vs human MSS CRC holdouts."
+    },
+    "agent_access": "Open NCBI GEO FTP gzipped CSV count matrices (File 1: 144 samples joined via Sample_description Library name; File 2: GSE307773_MMR18241111_annotated_counts.csv.gz, 31 BPRNF samples) plus series matrix metadata.",
+    "caveats": "Murine (Mus musculus) only — never conflate with human NCBITaxon:9606. 54.3% (95/175) of samples are small intestine (100% of BPRNF, BP, BPN, BP-Bcl9/9l), not colon; multiple tumors per mouse create pseudoreplication (e.g., BPNA colon vehicle 16 tumors from 14 mice); BPNA colon Dab+Erl has n=3 where Anxa1 is flat (+0.05 log2, p=0.930) and all 5 CBC markers fail Welch p<0.05; BPRNF SI has 0/15 significant shifts on Dab+Erl or LGK974.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE307nnn/GSE307773/matrix/GSE307773_series_matrix.txt.gz",
+    "commercial_use": true
+  },
+  {
     "id": "geo-gse307896-hnscc-cetuximab-resistant-xenograft",
     "name": "Acquired cetuximab resistance in a head and neck xenograft (GSE307896)",
     "category": "cancer-genomics",
@@ -134736,6 +134785,55 @@
       3
     ],
     "ingest_endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12905138&retmode=xml",
+    "commercial_use": true
+  },
+  {
+    "id": "pmc12916511-white-2025-mapk-plasticity-moesm1",
+    "name": "MAPK-Driven CRC Plasticity Gene Signatures & Supplementary Data (White et al. Nature 2025 / PMC12916511 MOESM1)",
+    "category": "cancer-genomics",
+    "species": [
+      "human",
+      "mouse"
+    ],
+    "description": "Open-access CC-BY-4.0 supplementary Excel workbook (11 sheets, 41586_2025_9916_MOESM1_ESM.xlsx) from White et al. Nature Nov 2025 (PMC12916511, PMID:41286180) containing curated Fetal/RSC (including TACSTD2/TROP2, ANXA1, CLU), CBC/LGR5, MAPK, and WNT gene signatures used to score murine and human CRC plasticity. Linked to raw murine RNA-seq geo-gse307773-white-2025-mapk-plasticity-crc.",
+    "scale": "11 curated gene-signature and source-data spreadsheets",
+    "modalities": [
+      "clinical",
+      "bulk-rna-seq"
+    ],
+    "formats": [
+      "xlsx"
+    ],
+    "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12916511/",
+    "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-025-09916-w/MediaObjects/41586_2025_9916_MOESM1_ESM.xlsx",
+    "api": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12916511/",
+    "license": "CC-BY-4.0",
+    "access": "open",
+    "provenance": {
+      "maintainer": "Nature / Sansom Lab (CRUK Scotland Institute)",
+      "key_refs": [
+        "10.1038/s41586-025-09916-w",
+        "PMID:41286180",
+        "PMC12916511"
+      ]
+    },
+    "relevance": {
+      "programs": [
+        "design",
+        "comparative"
+      ],
+      "why": "Provides the exact curated Fetal/RSC and CBC signature definitions used in PMC12916511 for G31/G30 EP-003-HUMAN-MSS-CRC translational auditing and blinded human CRC replication."
+    },
+    "agent_access": "Direct open HTTP download of CC-BY-4.0 Springer Nature MOESM1 Excel workbook (63.7 KB); no login required.",
+    "caveats": "Signature lists mix mouse and human orthologs; clinical translation to human MSS CRC is heavily confounded by 70.5% APC truncations vs 4.8% RNF43 truncations and 8.55x MSI-H enrichment of RNF43.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12916511/",
     "commercial_use": true
   },
   {
