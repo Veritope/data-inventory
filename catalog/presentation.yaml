@@ -1361,7 +1361,8 @@
     tumor-associated antigens - a tumor-vs-normal presentation dataset.
 
     '
-  scale: Large-scale HLA ligandome across ovarian tumor and benign tissues
+  scale: PRIDE lists 551 files, including 275 RAW files. Human HLA PeptideAtlas 2023-11 Table S8 lists 274 runs
+    from this source, 183 class I and 91 class II.
   modalities:
   - mhc-ligand-elution
   formats:
@@ -1385,11 +1386,14 @@
       Atlas benign reference.
 
       '
-  agent_access: 'PRIDE PXD007635 via API/FTP; bulk-downloadable.
-
-    '
+  agent_access: Use the project API and paginated file listing. Track the RNA accession PRJNA398141 separately
+    and check specimen links before pairing the two assays.
   caveats: PRIDE lists EBI terms of use for PXD007635. Confirm applicable reuse rights before redistribution
     or commercial use. Multi-allelic tissue data (deconvolution needed). Human only.
+  accessions:
+  - PXD007635
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007635
+  size_bytes: 256401846948
 - id: sdap2
   name: SDAP 2.0 — Structural Database of Allergenic Proteins
   category: presentation
@@ -2239,18 +2243,18 @@
     times. The time-course results separately cited by the paper are outside this entry. A repeated measurement
     in one model cannot establish prevalence in primary tumors.
 - id: loffler-2019-mcrc-liver-met-hla
-  name: Primary Human Metastatic Colorectal Cancer Liver Metastases vs Autologous Normal Liver HLA-I & HLA-II Immunopeptidome (PXD015947)
+  name: Primary Human Metastatic Colorectal Cancer Liver Metastases vs Autologous Normal Liver HLA-I & HLA-II
+    Immunopeptidome (PXD015947)
   category: presentation
   species:
   - human
-  description: 'Matched HLA class I (W6/32) and HLA class II (Tue39/L243) LC-MS/MS immunopeptidomics of
-    primary human colorectal adenocarcinoma liver metastases (mCRC) paired with autologous non-malignant
-    liver tissue (NML) from patients in the prospective IRISS radiofrequency ablation clinical trial
-    (IRISS01-IRISS12; 47 Thermo .raw files on LTQ Orbitrap XL).
-
-    '
-  scale: 6 patients with paired mCRC liver metastases vs autologous normal liver (47 Thermo .raw files, 25.67 GB)
-  size_bytes: 25670000000
+  description: HLA class I and II mass spectrometry of colorectal liver metastases and non-malignant liver in
+    the IRISS trial. Six patient labels occur in the archive. File availability and reported peptide counts
+    differ.
+  scale: 153 files, including 76 RAW files (40,982,288,698 RAW bytes). Five of six labels have RAW files for
+    both tissues in both classes. Table 1 of PMID 31803175 gives numeric peptide counts for both tissues in
+    both classes for four labels.
+  size_bytes: 51670227329
   modalities:
   - mhc-ligand-elution
   - immunopeptidomics
@@ -2268,27 +2272,25 @@
     key_refs:
     - 10.3389/fimmu.2019.02526
     - PMID:31803175
-  last_updated: '2019-12'
+  last_updated: 2019-12
   relevance:
     programs:
     - presentation
     - design
-    why: 'Unique primary human mCRC liver-metastasis cohort with paired autologous normal-liver (NML)
-      subtraction across BOTH HLA-I (W6/32) and HLA-II (Tue39/L243), directly testing hepatic-niche
-      antigen presentation and hepatocyte mimicry safety for EP-003-HUMAN-MSS-CRC.
+    why: 'Unique primary human mCRC liver-metastasis cohort with paired autologous normal-liver (NML) subtraction
+      across BOTH HLA-I (W6/32) and HLA-II (Tue39/L243), directly testing hepatic-niche antigen presentation
+      and hepatocyte mimicry safety for EP-003-HUMAN-MSS-CRC.
 
       '
-  agent_access: 'Direct open HTTP/FTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2019/12/PXD015947/
-    with no auth; filenames encode patient ID (IRISS*), tissue (Tumor vs NMT), and antibody (W6-32 vs
-    Tue39L243).
-
-    '
-  caveats: 'PRIDE lists CC0 for the project. Check rights separately for article supplements. Acquired on LTQ Orbitrap XL (ITMS CID MS2 —
-    use wide ~0.5 Da fragment tolerance, not 20 ppm FTMS). Same Tuebingen group as PXD009602 — verify
-    donor disjointness (IRISS vs UPN IDs) for N_eff deduplication. Verify individual patient MSS/MSI
-    status in Table 1 of PMID:31803175. Human only.
-
-    '
+  agent_access: Use the PRIDE file API and group RAW files by patient prefix, Tumor or NMT, and HLA class before
+    counting replicates. There are 21 class I and 19 class II tumor files, with 17 class I and 19 class II NMT
+    files. Human HLA PeptideAtlas 2023-11 Table S8 reuses 75 runs from this project.
+  caveats: PRIDE lists CC0 for the project. Check rights separately for article supplements. Acquired on LTQ
+    Orbitrap XL (ITMS CID MS2 — use wide ~0.5 Da fragment tolerance, not 20 ppm FTMS). Same Tuebingen group
+    as PXD009602 — verify donor disjointness (IRISS vs UPN IDs) for N_eff deduplication. Verify individual patient
+    MSS/MSI status in Table 1 of PMID:31803175. Human only. Both tumor classes have files for one label where
+    Table 1 reports n.d. (not determined). Never treat n.d. as a zero. Do not assume six complete pairs.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD015947
 - id: wu-2026-hervominer-crc-hla
   name: HERVOminer Paired Human Colorectal Cancer vs Normal Colon Immunopeptidome (PXD057687)
   category: presentation
@@ -5591,11 +5593,12 @@
   category: presentation
   species:
   - human
-  description: Orbitrap Fusion Lumos and Q Exactive HLA class I immunopeptidomics paired with matched
-    global proteomics (Demmers, Heck et al., Nat Commun 2020, PMID:33087703) across single-cell-derived
-    clonal human colorectal cancer tumor organoids (OR16-1/3/4/5, L1-1/3/4/5) and matched autologous
-    normal colon organoids (N14), dissecting intra-tumoral clonal heterogeneity in HLA-I presentation.
-  scale: 8 clonal CRC tumor organoids + 2 matched normal colon organoids (Ligandome_Raw.7z, Proteome_Raw.7z, SDRF)
+  description: Orbitrap Fusion Lumos and Q Exactive HLA class I immunopeptidomics paired with matched global
+    proteomics (Demmers, Heck et al., Nat Commun 2020, PMID:33087703) across single-cell-derived clonal human
+    colorectal cancer tumor organoids (OR16-1/3/4/5, L1-1/3/4/5) and matched autologous normal colon organoids
+    (N14), dissecting intra-tumoral clonal heterogeneity in HLA-I presentation.
+  scale: 8 clonal CRC tumor organoids + 2 matched normal colon organoids (Ligandome_Raw.7z, Proteome_Raw.7z,
+    SDRF)
   modalities:
   - immunopeptidomics
   - mhc-ligand-elution
@@ -5605,8 +5608,8 @@
   - tsv
   landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD016582
   download_url: http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/10/PXD016582/
-  license: unknown
-  license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD016582
   access: open
   accessions:
   - 'PRIDE: PXD016582'
@@ -5615,21 +5618,21 @@
     key_refs:
     - PMID:33087703
     verified_on: '2026-12-28'
-  last_updated: '2020-10'
+  last_updated: 2020-10
   relevance:
     programs:
     - presentation
     - design
-    why: Clonal human CRC organoid vs autologous normal colon organoid HLA-I + proteome cohort enabling
-      G28 tumor-vs-normal dark-antigen subtraction and clonal presentation heterogeneity testing in
-      EP-003-HUMAN-MSS-CRC.
-  agent_access: Direct open HTTP download from http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/10/PXD016582/
-    (prefer http:// over port-443; includes PXD016582_community_annotated.sdrf.tsv, Ligandome_Raw.7z,
-    and Proteome_Raw.7z; no auth required).
-  caveats: PRIDE assigns no SPDX license (marked unknown). Raw spectra are packaged in .7z archives
-    (requires 7z extraction; verify disk budget before unpacking). Confirm patient MSS/MSI status from
-    PMID:33087703 before EP-003 pooling. Human only.
-
+    why: Clonal human CRC organoid vs autologous normal colon organoid HLA-I + proteome cohort enabling G28
+      tumor-vs-normal dark-antigen subtraction and clonal presentation heterogeneity testing in EP-003-HUMAN-MSS-CRC.
+  agent_access: The PRIDE file listing contains two RAW archives (Ligandome_Raw.7z and Proteome_Raw.7z), two
+    search files and an SDRF. The RAW archives group acquisitions. Human HLA PeptideAtlas 2023-11 Table S8 reuses
+    30 class I runs.
+  caveats: PRIDE project API versions 2 and 3 list CC0. Check terms for article supplements separately. The
+    two archives contain different assays. Confirm donor relationships and MSS/MSI status from PMID 33087703
+    before pooling. Distinguish clones from individuals.
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD016582
+  size_bytes: 136463045895
 - id: iedb-sarkizova-single-allele-31844290
   name: IEDB human single-allele class I ligand measurements from Sarkizova et al. (PMID 31844290)
   category: presentation
@@ -7431,18 +7434,19 @@
       protein and restriction evidence before pooling.
   agent_access: 'Use the public IEDB Query API. The link verifies one record. Remove select and limit, retain
     both human filters, the reference and the two assay filters, then page by assay_id in ascending order. Use
-    Prefer: count=exact for the row total.'
+    Prefer: count=exact for the row total. For the source MS deposit, see https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007935.'
   caveats: Paired isolation methods can reuse the same material. Do not count technical replicates as independent
     donors. Attribute IEDB and the source study. The IEDB data license does not cover third-party articles or
-    raw archives.
+    raw archives. The license here covers the IEDB record. PRIDE lists EBI terms of use for the archive. Both
+    records describe evidence associated with the same publication. Count each underlying experiment once.
 - id: isobaric-peptide-labels-iedb-1037880
   name: Isobaric peptide labeling in immunopeptidomics (PMID 32502341)
   category: presentation
   species:
   - human
   description: The authors examined the impact of isobaric labeling on the observed ligand repertoire. The records
-    support checking whether labels or processing choices affect detection. IEDB curates the reported human ligand
-    measurements.
+    support checking whether labels or processing choices affect detection. IEDB curates the reported human
+    ligand measurements.
   scale: 21,547 mass spectrometry ligand presentation assay rows in IEDB reference 1037880, restricted to human
     source and host. Rows can share sequences, specimens and experiments.
   modalities:
@@ -7468,9 +7472,11 @@
       protein and restriction evidence before pooling.
   agent_access: 'Use the public IEDB Query API. The link verifies one record. Remove select and limit, retain
     both human filters, the reference and the two assay filters, then page by assay_id in ascending order. Use
-    Prefer: count=exact for the row total.'
-  caveats: Raw mass comparisons require the correct labeling chemistry. A curated sequence may omit channel information.
-    Attribute IEDB and the source study. The IEDB data license does not cover third-party articles or raw archives.
+    Prefer: count=exact for the row total. For the source MS deposit, see https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017918.'
+  caveats: Raw mass comparisons require the correct labeling chemistry. A curated sequence may omit channel
+    information. Attribute IEDB and the source study. The IEDB data license does not cover third-party articles
+    or raw archives. The license here covers the IEDB record. PRIDE marks the archive CC0. Both records describe
+    evidence associated with the same publication. Count each underlying experiment once.
 - id: hla-cw4-repertoire-iedb-315400
   name: HLA-Cw4 ligand survey (PMID 12750860)
   category: presentation
@@ -10757,3 +10763,88 @@
     description also includes mouse material. Exclude those files and any ambiguous species assignments. The
     26 S8 rows reuse this accession and are a partial sample. No class I or clinical tumor inference follows.
     CC0 applies to the MassIVE deposit.
+
+- id: b-lymphoblast-isolation-methods-raw-pxd007935
+  name: Human B lymphoblast MHC class I isolation comparison (PXD007935)
+  category: presentation
+  species:
+  - human
+  description: The publication compares two isolation methods for MHC class I ligands in human B lymphoblasts.
+    This is the MS archive for PMID 29508533. The Human HLA PeptideAtlas 2023-11 supplement lists 48 class I
+    acquisitions from this source.
+  scale: PRIDE lists 149 files including 48 RAW entries. 148 files have archive SHA-1 values.
+  size_bytes: 37705218033
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - gzip
+  - mgf
+  - tsv
+  accessions:
+  - PXD007935
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD007935
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007935
+  license: unknown
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007935
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1002/pmic.201700251
+    - PMID:29508533
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Allows comparison of reported ligand coverage across methods and tracing of reused class I spectra.
+  agent_access: Read the project and file metadata at https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007935/files?pageSize=100&page=0
+    and follow the total_records header to the final page. Check the public locations and available checksums
+    before using spectra.
+  caveats: PRIDE lists EBI terms of use. Confirm rights before redistribution. Keep this archive separate from
+    the tumor study PMID 30518613. The related IEDB record b-cell-isolation-methods-iedb-1033402 curates evidence
+    from this publication. Do not count it as an independent study.
+- id: isobaric-label-immunopeptidomics-raw-pxd017918
+  name: Isobaric labeling in human MHC class I immunopeptidomics (PXD017918)
+  category: presentation
+  species:
+  - human
+  description: Pfammatter and colleagues studied isobaric labeling in the human class I immunopeptidome. The
+    PRIDE references link this project to PMID 32502341. Its processing description cites an earlier tumor RNA
+    project, PRJNA454807.
+  scale: PRIDE lists 262 files including 39 RAW entries. 261 files have archive SHA-1 values.
+  size_bytes: 43077982513
+  modalities:
+  - immunopeptidomics
+  - mhc-class-i
+  formats:
+  - raw-ms
+  - gzip
+  - mgf
+  - tsv
+  accessions:
+  - PXD017918
+  landing_url: https://www.ebi.ac.uk/pride/archive/projects/PXD017918
+  api: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017918
+  license: CC0-1.0
+  license_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017918
+  access: open
+  provenance:
+    maintainer: EMBL-EBI PRIDE
+    key_refs:
+    - 10.1021/acs.analchem.0c01545
+    - PMID:32502341
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports checks of labeling and search-dependent coverage when interpreting apparent missing ligands.
+  agent_access: Read the project and file metadata at https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017918/files?pageSize=100&page=0
+    and follow the total_records header to the final page. Check the public locations and available checksums
+    before using spectra.
+  caveats: PRIDE marks the deposit CC0. Verify labeling chemistry and source material for each file. A reference
+    to prior RNA data does not establish a new independent tumor cohort. The related IEDB record isobaric-peptide-labels-iedb-1037880
+    curates evidence from this publication. Do not count it as an independent study.

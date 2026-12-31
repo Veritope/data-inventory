@@ -546,15 +546,11 @@
   species:
   - human
   - mouse
-  description: 'Proteogenomic datasets underpinning the finding that non-coding/aberrantly-expressed genomic
-    regions (endogenous retroelements, non-coding RNAs, intergenic/UTR regions) are the main source of
-    targetable tumor-specific antigens (aeTSAs). The study built tumor-specific protein databases by subtracting
-    the mature medullary thymic epithelial cell (mTEC) transcriptome, then validated MHC-I-eluted peptides
-    by MS across murine lines (CT26, EL4) and human B-ALL and lung tumor samples. Multiple PRIDE/ProteomeXchange
-    immunopeptidome deposits.
-
-    '
-  scale: Multiple MHC-I elution datasets across mouse lines + human tumors
+  description: Laumont and colleagues compared noncoding and aberrantly expressed sources of MHC class I ligands
+    in human B-ALL and lung tumors and in mouse tumor models. PRIDE links seven human and two mouse projects
+    directly to the publication.
+  scale: Seven human PRIDE projects with 19 RAW files in total, plus two mouse projects. Human HLA PeptideAtlas
+    2023-11 Table S8 includes two class I runs each for PXD009752, PXD009754 and PXD009755.
   modalities:
   - mhc-ligand-elution
   - rna-seq
@@ -569,47 +565,49 @@
   license_url: https://www.ebi.ac.uk/pride/markdownpage/aboutpride
   access: open
   accessions:
-  - 'PRIDE: PXD009753'
-  - 'PRIDE: PXD009064'
-  - 'PRIDE: PXD009750'
-  - 'PRIDE: PXD009751'
-  - 'PRIDE: PXD007935'
+  - PXD009749
+  - PXD009750
+  - PXD009751
+  - PXD009752
+  - PXD009753
+  - PXD009754
+  - PXD009755
+  - PXD009064
+  - PXD009065
   provenance:
-    maintainer: Institute for Research in Immunology and Cancer (IRIC), Universite de Montreal (Perreault
-      & Thibault labs)
+    maintainer: Institute for Research in Immunology and Cancer (IRIC), Universite de Montreal (Perreault &
+      Thibault labs)
     key_refs:
     - 10.1126/scitranslmed.aau5516
+    - PMID:30518613
+    verified_on: '2026-12-31'
   last_updated: 2018-10
   relevance:
     programs:
     - presentation
     - recognition
-    why: 'Primary evidence and data for the "dark matter" / non-coding source of shared tumor antigens.
-      Mouse + human elution data are reusable for training/benchmarking non-canonical ligand detection
-      and for the know/believe/prove separation on aeTSAs.
+    why: 'Primary evidence and data for the "dark matter" / non-coding source of shared tumor antigens. Mouse
+      + human elution data are reusable for training/benchmarking non-canonical ligand detection and for the
+      know/believe/prove separation on aeTSAs.
 
       '
-  agent_access: 'PRIDE bulk FTP/Aspera download, no auth; related accessions cross-linked within each
-    project.
-
-    '
-  caveats: 'No explicit dataset reuse license beyond PRIDE/EBI terms — confirm before redistribution.
-    Species metadata on individual PRIDE records can mislabel mixed mouse/human submissions.
-
-    '
+  agent_access: Read the PRIDE project references and organism fields before retrieving files. PXD009749, PXD009750,
+    PXD009751 and PXD009753 use human hematologic sample labels. PXD009752, PXD009754 and PXD009755 use human
+    lung labels. PXD009064 and PXD009065 are mouse. GSE113992 is the RNA SuperSeries, with human data in GSE113972
+    and mouse data in GSE111092.
+  caveats: PRIDE lists EBI terms of use. Confirm redistribution terms. Deduplicate the mouse data against laumont-2018-mouse-tsa
+    and the human RNA data against laumont-gse113972-human-tumor-rna. PXD007935 is a separate B-cell method
+    study linked to PMID 29508533. Verify individual sample links before pairing reports and reads.
 - id: laumont-2018-mouse-tsa
   name: Noncoding-derived tumour-specific antigens in mouse models (Laumont 2018; GSE111092 / PXD009064)
   category: neoantigen
   species:
   - mouse
-  - human
-  description: 'Proteogenomic discovery of tumour-specific antigens (TSAs) in two murine lines (CT26 BALB/c
-    colon carcinoma; EL4 C57BL/6 lymphoma) plus 7 human primary tumours, showing ~90% of TSAs arise from
-    allegedly noncoding regions. Pairs RNA-seq / exome (GEO GSE111092, mouse + human sub-series) with
-    MHC-I immunopeptidomics MS (PRIDE, EL4/CT26 ligandomes).
-
-    '
-  scale: 21 mouse + 30 human TSAs; CT26 & EL4 lines; RNA-seq + immunopeptidome MS
+  description: Mouse arm of the Laumont study of noncoding sources of tumor antigens. GSE111092 is the mouse
+    RNA subseries of GSE113992. The two mouse MS projects directly linked to the publication are PXD009064 (EL4)
+    and PXD009065 (CT26).
+  scale: One mouse RNA subseries and two mouse immunopeptidome projects. See the human subseries GSE113972 for
+    human tumors.
   modalities:
   - rna-seq
   - mhc-ligand-elution
@@ -629,27 +627,25 @@
     maintainer: Laumont/Perreault lab (IRIC, U. Montréal); GEO + PRIDE
     key_refs:
     - 10.1126/scitranslmed.aau5516
-    accessions:
-    - GSE111092
-    - PXD009064
-    - PXD009750
+    - PMID:30518613
+    verified_on: '2026-12-31'
   last_updated: 2018-12
   relevance:
     programs:
     - presentation
     - design
-    why: 'Key evidence that noncoding/aberrant translation drives the mouse (and human) TSA repertoire;
-      immunopeptidome + RNA pairing is a direct proteogenomics training set for non-canonical antigen
-      discovery, with matched syngeneic models (CT26/EL4).
-
-      '
-  agent_access: 'GSE111092 open on GEO (anonymous HTTP); PXD009064 raw MS via anonymous PRIDE FTP.
-
-    '
-  caveats: 'No explicit SPDX license on either GEO or PRIDE. PXD009750 linkage to this study is inferred
-    from co-deposition dates — verify in the paper''s data-availability text.
-
-    '
+    why: Tracks the provenance of the mouse study described alongside the human ligand data. Human evidence
+      must be assessed independently.
+  agent_access: Check the GEO Series relations for the RNA hierarchy and the PRIDE project pages for the publication
+    and taxonomy. The human arm and these two projects share a publication with laumont-2018-aetsa.
+  caveats: The RNA and MS archives have separate terms. Verify redistribution rights. PXD009750 has human taxonomy.
+    Keep the two species separate and count the mouse projects once.
+  accessions:
+  - GSE111092
+  - PRJNA435886
+  - SRP133448
+  - PXD009064
+  - PXD009065
 - id: merlotti-2023-te-splicejunction
   name: Exon–transposable element splice junctions in human NSCLC lines H1395 and H1650 (Merlotti et al.,
     PXD034820)
