@@ -118624,3 +118624,63 @@
     why: Historical clinical prior art for polysialic acid glyco-epitope immunization in EP-001-HUMAN-SCLC.
   agent_access: Open REST JSON GET from ClinicalTrials.gov v2 API.
   caveats: Legacy Phase 1 study without posted tabular ClinicalTrials.gov results section.
+- id: geo-gse72968-cosival-mcrc-chemo-response
+  name: COSIVAL Metastatic Colorectal Cancer Chemotherapy & Targeted Therapy Response Cohort (Del Rio 2017 / GEO GSE72968)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Affymetrix HG-U133 Plus 2.0 (GPL570) microarray profiles of 68 primary tumors from metastatic colorectal cancer patients in the French 6-center COSIVAL retrospective cohort treated with FOLFOX, FOLFIRI, or targeted regimens, annotated with RECIST response status (37 responders vs 31 non-responders), PFS, and OS.'
+  scale: 68 human mCRC primary tumor samples (GPL570)
+  modalities:
+  - microarray
+  - clinical
+  formats:
+  - tsv
+  - soft
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72968
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE72nnn/GSE72968/matrix/GSE72968_series_matrix.txt.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO / Del Rio et al. (IRCM Montpellier, COSIVAL)
+    key_refs:
+    - GSE72968
+    - PMID:28284171
+    - 10.1016/j.ejca.2017.02.003
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Independent Stage IV metastatic CRC cohort with FOLFOX/FOLFIRI response, PFS, and OS annotations for EP-003-HUMAN-MSS-CRC target-retention and chemoresistance cross-resistance auditing (G29/G31).
+  agent_access: Direct HTTPS GET of GSE72968_series_matrix.txt.gz and GPL570.annot.gz from NCBI GEO FTP (open, no auth).
+  caveats: Microarray probe-level RMA/log2 matrix (part 1 of COSIVAL; check companion GSE72969 for part 2 if combining to avoid overlap); license not explicitly declared in GEO record (marked unknown).
+- id: geo-gse271719-crc-paired-ffpe-x3p
+  name: Paired FFPE Sporadic Colorectal Cancer and Matched Normal Tissue Transcriptomes (Belder 2025 / GEO GSE271719)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Affymetrix Human X3P (GPL1352) microarray expression profiles of 49 paired sporadic colorectal cancer FFPE tumors and matched adjacent normal colorectal tissues (98 samples total) used to identify prognostic ECM-receptor interaction signatures.'
+  scale: 98 human samples (49 paired CRC tumors and matched normals, GPL1352)
+  modalities:
+  - microarray
+  - clinical
+  formats:
+  - tsv
+  - soft
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271719
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE271nnn/GSE271719/matrix/GSE271719_series_matrix.txt.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO / Belder et al. (Ankara University)
+    key_refs:
+    - GSE271719
+    - PMID:40860666
+    - 10.7717/peerj.19852
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Paired tumor-vs-matched-normal sporadic CRC FFPE transcriptome cohort for EP-003-HUMAN-MSS-CRC differential expression and stromal/ECM validation (G29/G32).
+  agent_access: Direct HTTPS GET of GSE271719_series_matrix.txt.gz from NCBI GEO FTP (open, no auth).
+  caveats: Uses 3-prime-biased FFPE Affymetrix HGU133-X3P (GPL1352) probes; check gene-level annotation carefully when comparing against GPL570 or RNA-seq; GEO dataset license not explicitly declared (marked unknown).
