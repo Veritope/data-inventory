@@ -5976,16 +5976,16 @@
     terms before commercial training). Multi-cancer cohort; filter sample metadata strictly to SCLC and
     lung neuroendocrine subsets before computing SCLC N_eff.
 - id: prjna1260986-cats-sclc-longitudinal-cfdna
-  name: PRJNA1260986 — CATS/ML43257 Prospective ES-SCLC Longitudinal Plasma cfDNA Under 1L Atezolizumab
-    + Chemotherapy
+  name: PRJNA1260986 — CATS/ML43257 Prospective ES-SCLC Longitudinal Plasma cfDNA Under 1L Atezolizumab + Chemotherapy
   category: cancer-genomics
   species:
   - human
   description: Single-center prospective exploratory translational cohort (CATS/ML43257) profiling baseline
-    and longitudinal plasma cfDNA tumor fraction and somatic mutation dynamics across 232 SRA sequencing
-    runs in treatment-naive extensive-stage human SCLC patients receiving first-line atezolizumab plus
-    platinum-etoposide chemotherapy.
-  scale: 232 SRA sequencing runs (prospective longitudinal ES-SCLC plasma cfDNA)
+    and longitudinal plasma cfDNA tumor fraction and somatic mutation dynamics across 232 SRA sequencing runs
+    in treatment-naive extensive-stage human SCLC patients receiving first-line atezolizumab plus platinum-etoposide
+    chemotherapy.
+  scale: 232 runs and 232 experiment accessions under 32 sample tags. The ENA headers list 117 WGS runs and
+    115 targeted capture runs.
   modalities:
   - ctdna-seq
   - liquid-biopsy
@@ -6001,20 +6001,25 @@
   provenance:
     maintainer: NCBI BioProject / CATS (ML43257) Study Investigators
     key_refs:
-    - PRJNA1260986
+    - PMID:40537796
+    - 10.1186/s13046-025-03434-3
+    verified_on: '2026-12-31'
   accessions:
   - PRJNA1260986
+  - SRP584180
   last_updated: '2025-05-09'
   relevance:
     programs:
     - presentation
     - design
-    why: Directly serves EP-001-HUMAN-SCLC (G18/G24/G25) monitoring and resistance slots by capturing
-      prospective longitudinal cfDNA tumor-fraction and mutation dynamics under first-line chemo-immunotherapy.
-  agent_access: Open NCBI SRA metadata via E-utilities API and FASTQ downloads via SRA Run Selector / prefetch without authentication.
-  caveats: No explicit dataset-level SPDX license on NCBI BioProject/SRA (marked unknown). Plasma-only
-    ctDNA (no paired CSF samples); verify linked publication and patient-level clinical metadata before
-    survival modeling.
+    why: Directly serves EP-001-HUMAN-SCLC (G18/G24/G25) monitoring and resistance slots by capturing prospective
+      longitudinal cfDNA tumor-fraction and mutation dynamics under first-line chemo-immunotherapy.
+  agent_access: The data availability statement of PMID 40537796 identifies PRJNA1260986. ENA links SRP584180.
+    Check metadata and permissions separately for any primary files.
+  caveats: All 32 tags have both strategy labels and 31 have equal counts. At most 115 pairs are possible if
+    each requires one run of each strategy. The paper reports 116 plasma collections. Header counts cannot establish
+    missing assays or a visit map. This series overlaps the Pasello 2025 article. Do not add the article as
+    another cohort. Primary data redistribution rights are unverified.
 - id: prjna1081963-sclc-ctdna-subtyping
   name: PRJNA1081963 — Detecting and Subtyping SCLC via Circulating Tumor DNA Fragmentomic/Expression
     Profiling
@@ -48342,10 +48347,11 @@
   species:
   - human
   description: Published CATS/ML43257 plasma tumor-fraction table at baseline, cycles one and two, and progression.
-    Article Table 3 distinguishes progression-only from previously detectable pathogenic entries by boldface and
-    lists allele fractions.
-  scale: 32 people. Measurements in 32, 32, 31 and 21 people by visit. Of the 21 progression samples, 19 have listed
-    pathogenic calls and eight have entries classified as emerging.
+    Article Table 3 distinguishes progression-only from previously detectable pathogenic entries by boldface
+    and lists allele fractions.
+  scale: This single-center series included 33 people and analyzed 32. Tumor fraction measurements were available
+    for 32 at baseline, 32 after cycle one, 31 after cycle two and 21 at progression. Table 3 lists numeric
+    progression allele fractions for 19, including eight with both emerging and previously detected entries.
   modalities:
   - clinical
   - ctdna
@@ -48365,24 +48371,28 @@
   accessions:
   - doi:10.1186/s13046-025-03434-3
   - PMC12178010
+  - PRJNA1260986
+  - SRP584180
   provenance:
     maintainer: Pasello G et al. / Journal of experimental & clinical cancer research
     key_refs:
     - PMID:40537796
     - 10.1186/s13046-025-03434-3
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - design
     why: EP-001-HUMAN-SCLC G31. Distinguish missing from below-limit measurements when interpreting disappearance
       of a molecular signal. Compare emerging and retained fractions in the same progression sample.
-  agent_access: Use Supplementary Table 1 in the linked PDF and the formatted article Table 3 in PMCID PMC12178010.
-    The numeral following CATS is padded in the supplement. Protect all underlying clinical records.
-  caveats: The reported 3% limit refers to inferred tumor fraction. It is distinct from the allele fractions in
-    Table 3. A measured zero does not establish eradication. One baseline-positive person has no cycle-two value.
-    Nineteen have measured cycle-two zeros and 20 have a zero at either earlier on-treatment visit. The published
-    progression entries are selected. CC BY applies to the article. Check file-specific and third-party rights.
-    Use only aggregate public research summaries and protect source records.
+  agent_access: Use Supplementary Table 1 and the formatted Table 3 in PMC12178010. The former pads the numeral
+    after CATS. Section 9 reports earlier tissue profiling in 15 of 32 and cites PMID 38955418. The archive
+    is PRJNA1260986 (SRP584180). These sources share observations.
+  caveats: A displayed zero does not establish eradication. Of 27 people positive at baseline, 19 of 26 measured
+    after cycle two had zeros, and 20 of 27 had an observed zero after either cycle. Requiring both visits gives
+    19 of 26. Across all participants those three counts are 24 of 31, 25 of 32 and 24 of 31. The 3% threshold
+    refers to tumor fraction. Keep it distinct from the selected variant allele fractions in Table 3. CC BY
+    covers the article. Confirm separate terms for files and third-party material. Use only aggregate public
+    summaries and protect underlying records.
 - id: sclc-sztankovics-2024-mtor-paired-clinical
   name: Sztankovics et al. 2024 SCLC primary and brain metastasis mTOR study supplement
   category: cancer-genomics
@@ -111746,8 +111756,8 @@
   category: cancer-genomics
   species:
   - human
-  description: Prospective cohort report on tumor tissue from patients receiving first-line atezolizumab with
-    carboplatin and etoposide. The pretreatment material provides a baseline for assay coverage.
+  description: The prospective multicenter CATS study (ML43257) evaluated pretreatment tumor tissue in people
+    with extensive-stage SCLC receiving first-line atezolizumab, carboplatin and etoposide.
   scale: 42 patients included. Sufficient tissue was reported for 39 cases. The number completing every assay
     remains unverified.
   modalities:
@@ -111771,12 +111781,12 @@
     - presentation
     why: G28. Identify clinical sampling and study overlap before making a longitudinal inference in human small
       cell lung cancer.
-  agent_access: Read the public study metadata and check visit-specific sampling, material and access separately
-    before combining counts.
-  caveats: No assayed later visit or common driver-linked repeat verified in reviewed labels. Article and supplement
-    inclusion statement for relevant study data. Files, visit linkage and individual availability not examined.
-    https://creativecommons.org/licenses/by-nc/4.0 applies to article only. No dataset rights inferred.
-
+  agent_access: PMID 38955418 describes enrollment and tissue sufficiency. Section 9 of PMID 40537796 reports
+    prior tissue expression profiling for 15 of 32 participants in its plasma series and cites the tissue paper.
+  caveats: The 39 people with sufficient tissue do not necessarily have results for every assay. The exact overlap
+    of those 39 with the 15 previously profiled participants is unresolved. Count the two reports as potentially
+    overlapping. No serial tissue driver event was verified. The article is CC BY-NC 4.0. Confirm separate terms
+    for data and supplements.
 - id: laumont-gse113972-human-tumor-rna
   name: Laumont human primary tumor RNA sequencing (GSE113972)
   category: cancer-genomics
