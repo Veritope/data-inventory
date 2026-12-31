@@ -75266,7 +75266,10 @@
     "access": "open",
     "accessions": [
       "GSE302921",
-      "PRJNA1292835"
+      "PRJNA1292835",
+      "SRP601591",
+      "GSE302923",
+      "PRJNA1292822"
     ],
     "provenance": {
       "maintainer": "NCBI Gene Expression Omnibus",
@@ -75277,7 +75280,7 @@
         "10.1016/j.ccell.2025.08.002",
         "NCT04017650"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -75286,7 +75289,7 @@
       ],
       "why": "EP-003 paired blood marker assessment against the tumor subset in GSE302922."
     },
-    "agent_access": "All 50 coding count headers match the GEO titles exactly. Use https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302921&targ=gsm&form=text&view=brief to pair by subject and draw. For the 12 baseline tissues in GSE302922, match tissue count headers to that series’ Sample_description Library name first, then join through subject. All shared response labels agree. See PMC12431688 for 26 treated participants. The 38 in NCT04017650 is an enrollment estimate. Check the assay-specific participant counts in each GEO subseries.",
+    "agent_access": "All 50 coding count headers match the GEO titles exactly. Use https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302921&targ=gsm&form=text&view=brief to pair by subject and draw. For the 12 baseline tissues in GSE302922, match tissue count headers to that series’ Sample_description Library name first, then join through subject. All shared response labels agree. See PMC12431688 for 26 treated participants. The 38 in NCT04017650 is an enrollment estimate. Check the assay-specific participant counts in each GEO subseries. The parent GSE302923 (PRJNA1292822) connects 50 extracellular vesicle and 12 tissue assay records from this trial. It has no separate supplement. All 19,944 submitted rows are marked protein coding. Of 12 gene IDs assigned a long noncoding label by GENCODE v49, nine were coding in v19 and three were unmatched. The table cannot support a stable two-version noncoding comparison.",
     "caveats": "Pre- and on-treatment blood in an MSS BRAF V600E trial. The paper reports 24 radiographically evaluable participants out of 26 treated, while GEO labels 25. Use PR and nonPR as deposited categories. Later draws do not establish progression. The EVs have multiple cellular sources and public counts precede the paper’s CIBERSORTx processing. Keep all 12 cross-assay links within shared evaluation splits. Check study reuse terms. The separate 23-pair single-cell reanalysis cites PMC9941044. Keep those reused specimens separate from the extracellular vesicle and bulk tissue cohorts.",
     "agent_automatable": true,
     "open_access": true,
@@ -75322,7 +75325,10 @@
     "access": "open",
     "accessions": [
       "GSE302922",
-      "PRJNA1292834"
+      "PRJNA1292834",
+      "SRP601646",
+      "GSE302923",
+      "PRJNA1292822"
     ],
     "provenance": {
       "maintainer": "NCBI Gene Expression Omnibus",
@@ -75333,7 +75339,7 @@
         "10.1016/j.ccell.2025.08.002",
         "NCT04017650"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -75342,7 +75348,7 @@
       ],
       "why": "EP-003 molecularly defined baseline comparison with paired blood RNA in GSE302921."
     },
-    "agent_access": "All 12 tissue count headers match the Library name values in GEO Sample_description exactly and uniquely. None matches a GEO title directly. Join to subject, response and draw fields via https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302922&targ=gsm&form=text&view=brief. All 12 subject labels map to one pre- and one on-treatment EV profile in GSE302921, with concordant response fields. See PMC12431688 for 26 treated participants. The 38 in NCT04017650 is an enrollment estimate. Check the assay-specific participant counts in each GEO subseries.",
+    "agent_access": "All 12 tissue count headers match the Library name values in GEO Sample_description exactly and uniquely. None matches a GEO title directly. Join to subject, response and draw fields via https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302922&targ=gsm&form=text&view=brief. All 12 subject labels map to one pre- and one on-treatment EV profile in GSE302921, with concordant response fields. See PMC12431688 for 26 treated participants. The 38 in NCT04017650 is an enrollment estimate. Check the assay-specific participant counts in each GEO subseries. The parent GSE302923 (PRJNA1292822) connects 50 extracellular vesicle and 12 tissue assay records from this trial. It has no separate supplement.",
     "caveats": "Selected baseline subset with six PR and six nonPR profiles. Use exact field matches and a shared subject split across assays. Biopsy location and individual liver-metastasis status are not supplied by these GEO characteristics. Do not assign columns by order. Check study reuse terms. The separate 23-pair single-cell reanalysis cites PMC9941044. Keep those reused specimens separate from the extracellular vesicle and bulk tissue cohorts.",
     "agent_automatable": true,
     "open_access": true,
@@ -142118,6 +142124,165 @@
     ],
     "ingest_endpoint": "https://api.datacite.org/dois/10.7910/DVN/RDIPUV",
     "commercial_use": true
+  },
+  {
+    "id": "recount3-erp112217-sclc-coverage",
+    "name": "recount3 RNA coverage, junctions and metadata for COR-L303 and NCI-H69",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Processed human small-cell lung cancer cell-line RNA from E-MTAB-7410. Gene matrices cover G026, G029 and G050. Exon matrices cover G029 and G050.",
+    "scale": "Two libraries. Five coverage matrices, three ALL junction files and five metadata tables.",
+    "size_bytes": 29829239,
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression",
+      "rna-splicing",
+      "cell-lines"
+    ],
+    "formats": [
+      "tsv",
+      "gzip",
+      "matrix-market"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "api": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/sra/gene_sums/17/ERP112217/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/17/ERP112217/sra.gene_sums.ERP112217.G029.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [
+      "ERP112217",
+      "E-MTAB-7410"
+    ],
+    "provenance": {
+      "maintainer": "recount3 via AWS Open Data",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check annotation sensitivity and technical coverage when interpreting expression in SCLC models."
+    },
+    "agent_access": "Start with the gene_sums listing. Replace gene_sums in that listing prefix with exon_sums, junctions or metadata to retrieve the companion file lists. Use ALL.MM, ALL.RR and ALL.ID together. Match ERR2920409 to COR-L303 and ERR2920410 to NCI-H69 by run accession. Reference metadata are in sclc-h69-cor-l303-e-mtab-7410.",
+    "caveats": "Each line contributes one run. All coverage editions and junction files share the same sources. They provide no independent patient observations. Confirm study-specific and platform reuse rights.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/sra/gene_sums/17/ERP112217/",
+    "commercial_use": null
+  },
+  {
+    "id": "recount3-tcga-coad-exon-sums-g029",
+    "name": "TCGA colon adenocarcinoma exon coverage in recount3 G029",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Base coverage summed by exon for TCGA-COAD RNA sequencing libraries, indexed by G029 features.",
+    "scale": "1,377,601 feature rows and 546 library columns. The size covers the compressed coverage matrix.",
+    "size_bytes": 605897526,
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "api": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/exon_sums/AD/COAD/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/exon_sums/AD/COAD/tcga.exon_sums.COAD.G029.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [],
+    "provenance": {
+      "maintainer": "recount3 via AWS Open Data",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check local transcription and RNA coverage in the same libraries used for colorectal junction measurements."
+    },
+    "agent_access": "Read tcga.exon_sums.COAD.G029.gz with the feature annotation at https://recount-opendata.s3.amazonaws.com/recount3/release/human/annotations/exon_sums/human.exon_sums.G029.gtf.gz. Use external_id from the TCGA sample metadata to join the coverage header to the junction rail_id. All 546 identifiers match but only one column occupies the same position in the junction file. Gene and exon coverage use the same column order.",
+    "caveats": "Use the measured RNA coverage as a locus check. Neither microsatellite status nor sequence-specific protein production follows from these values. The same exon interval can appear repeatedly. Check coordinate identity and values before combining. Confirm study-specific and platform reuse rights.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/exon_sums/AD/COAD/",
+    "commercial_use": null
+  },
+  {
+    "id": "recount3-tcga-coad-gene-sums-g029",
+    "name": "TCGA colon adenocarcinoma gene coverage in recount3 G029",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "Base coverage summed by gene for TCGA-COAD RNA sequencing libraries, indexed by G029 features.",
+    "scale": "64,837 feature rows and 546 library columns. The size covers the compressed coverage matrix.",
+    "size_bytes": 53195387,
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "api": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/gene_sums/AD/COAD/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/gene_sums/AD/COAD/tcga.gene_sums.COAD.G029.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [],
+    "provenance": {
+      "maintainer": "recount3 via AWS Open Data",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check local transcription and RNA coverage in the same libraries used for colorectal junction measurements."
+    },
+    "agent_access": "Read tcga.gene_sums.COAD.G029.gz with the feature annotation at https://recount-opendata.s3.amazonaws.com/recount3/release/human/annotations/gene_sums/human.gene_sums.G029.gtf.gz. Use external_id from the TCGA sample metadata to join the coverage header to the junction rail_id. All 546 identifiers match but only one column occupies the same position in the junction file. Gene and exon coverage use the same column order.",
+    "caveats": "Use the measured RNA coverage as a locus check. Neither microsatellite status nor sequence-specific protein production follows from these values. Confirm study-specific and platform reuse rights.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/gene_sums/AD/COAD/",
+    "commercial_use": null
   },
   {
     "id": "recount3-tcga-crc-all-junctions",
@@ -228134,7 +228299,7 @@
     ],
     "provenance": {
       "maintainer": "ENA, public SRA, recount3 and Snaptron",
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -228142,7 +228307,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. The ArrayExpress study E-MTAB-5464 maps to this same project in ENA.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. The ArrayExpress study E-MTAB-5464 maps to this same project in ENA. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/87/ERP106487/sra.gene_sums.ERP106487.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/87/ERP106487/sra.exon_sums.ERP106487.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "Preserve segment and disease labels. Multiple segments may come from one donor. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
     "agent_automatable": true,
     "open_access": true,
@@ -228182,7 +228347,7 @@
     ],
     "provenance": {
       "maintainer": "ENA, public SRA, recount3 and Snaptron",
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -228190,7 +228355,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. The ArrayExpress study E-MTAB-7383 maps to this same project in ENA.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. The ArrayExpress study E-MTAB-7383 maps to this same project in ENA. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/14/ERP111914/sra.gene_sums.ERP111914.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/14/ERP111914/sra.exon_sums.ERP111914.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "Separate normal thymus from tonsil populations and clinical contexts. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
     "agent_automatable": true,
     "open_access": true,
@@ -228594,7 +228759,7 @@
         "PMID:25385641",
         "PMID:26113877"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -228602,7 +228767,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/26/SRP047126/sra.gene_sums.SRP047126.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/26/SRP047126/sra.exon_sums.SRP047126.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "Mixed cell populations limit sensitivity to rare progenitors. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified. GSE58335 is a companion peripheral blood study under PRJNA252189 and SRP043080. Only GSE61410 supplies the four marrow records here.",
     "agent_automatable": true,
     "open_access": true,
@@ -228696,7 +228861,7 @@
       "key_refs": [
         "PMID:25428262"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -228704,7 +228869,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/46/SRP050146/sra.gene_sums.SRP050146.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/46/SRP050146/sra.exon_sums.SRP050146.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "The disease group includes SF3B1 alterations and must be separated. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
     "agent_automatable": true,
     "open_access": true,
@@ -228846,7 +229011,7 @@
     ],
     "provenance": {
       "maintainer": "ENA, public SRA, recount3 and Snaptron",
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -228854,7 +229019,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/51/SRP098651/sra.gene_sums.SRP098651.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/51/SRP098651/sra.exon_sums.SRP098651.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "Aggregate runs before estimating prevalence. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
     "agent_automatable": true,
     "open_access": true,
@@ -229097,7 +229262,7 @@
         "PMID:29930011",
         "PMID:36040792"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -229105,8 +229270,8 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response.",
-    "caveats": "Separate disease and lineage groups. Six runs per biosample in the analyzed subset require aggregation. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/74/SRP149374/sra.gene_sums.SRP149374.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/74/SRP149374/sra.exon_sums.SRP149374.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
+    "caveats": "Separate disease and lineage groups. Six runs per biosample in the analyzed subset require aggregation. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified. The same G029 exon URL has served two distinct archives. The 598,768,353-byte version has SHA-256 e14664362dc4ca2c22fdae1a15f0a078f64988b2adcb170421bc7d99cf5b6c64. The object dated 29 December 2026 has 506,831,802 bytes and SHA-256 f20ce257bbfc14f04df6c0647d6b58dfc523ddb1aca29390d3b97a4c6b53709f. Record the version and verify the measurements used. With the original gene normalization and library IDs, 176,406 of 1,708,674 pooled measurements differed across the two exon versions in a check of 77,667 selected intervals and 22 marrow biosamples. The cause remains unresolved. Keep version-specific results separate.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -229145,7 +229310,7 @@
     ],
     "provenance": {
       "maintainer": "ENA, public SRA, recount3 and Snaptron",
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -229153,7 +229318,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/28/SRP158628/sra.gene_sums.SRP158628.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/28/SRP158628/sra.exon_sums.SRP158628.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "Bulk cells can obscure rare subpopulations. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
     "agent_automatable": true,
     "open_access": true,
@@ -229193,7 +229358,7 @@
     ],
     "provenance": {
       "maintainer": "ENA, public SRA, recount3 and Snaptron",
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -229201,7 +229366,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/87/SRP161687/sra.gene_sums.SRP161687.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/87/SRP161687/sra.exon_sums.SRP161687.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "Stromal conditioning and treatment can alter the RNA profile. Do not use as an untreated baseline. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
     "agent_automatable": true,
     "open_access": true,
@@ -229244,7 +229409,7 @@
       "key_refs": [
         "PMID:31063156"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -229252,7 +229417,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/03/SRP186903/sra.gene_sums.SRP186903.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/03/SRP186903/sra.exon_sums.SRP186903.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "Sparse junction depth and age limit inference for adults. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
     "agent_automatable": true,
     "open_access": true,
@@ -229291,7 +229456,7 @@
     ],
     "provenance": {
       "maintainer": "ENA, public SRA, recount3 and Snaptron",
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -229299,7 +229464,7 @@
       ],
       "why": "Provides direct splice-junction measurements in a defined human compartment and its study-specific comparators."
     },
-    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response.",
+    "agent_access": "Join the compressed recount3 sample metadata to the SRAv3h junction response by rail_id. Aggregate technical lanes by sample_acc, then check donor and tissue labels in the original study. The project accession identifies the relevant subset of the cross-study API response. For G029 base sums use https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/33/SRP222833/sra.gene_sums.SRP222833.G029.gz for genes and https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/exon_sums/33/SRP222833/sra.exon_sums.SRP222833.G029.gz for exons. Match library identifiers explicitly and use the corresponding feature definitions in recount3-human-feature-annotations-g026-g029-g050.",
     "caveats": "Postmortem tissues can have variable RNA integrity. Health status is unresolved and multiple regions can share a donor. Presence of RNA does not establish peptide presentation. Dataset redistribution and commercial terms have not been verified.",
     "agent_automatable": true,
     "open_access": true,
@@ -231483,6 +231648,107 @@
     ],
     "ingest_endpoint": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD071681",
     "commercial_use": true
+  },
+  {
+    "id": "recount3-gtex-exon-sums-g029",
+    "name": "GTEx exon coverage by tissue in recount3 G029 (file index)",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Public GTEx exon-level base coverage resources grouped by tissue. One compressed matrix is listed for each G029 tissue group.",
+    "scale": "32 tissue-group object records. The size sums the archived object lengths. The file contents were not checked in this inventory review.",
+    "size_bytes": 23301504786,
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression"
+    ],
+    "formats": [
+      "xml",
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "api": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/gtex/exon_sums/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/gtex/exon_sums/ON/COLON/gtex.exon_sums.COLON.G029.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [],
+    "provenance": {
+      "maintainer": "recount3 via AWS Open Data",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check tissue context for proposed tumor RNA sources using version-matched coverage and normal controls."
+    },
+    "agent_access": "Filter the object listing for .G029.gz in the exon_sums tree. The direct URL is the colon example. Use the matching G029 exon definitions in recount3-human-feature-annotations-g026-g029-g050 and map library IDs through the GTEx sample metadata. Keep donors grouped across tissues.",
+    "caveats": "These are alternative measurements of GTEx specimens. Tissue labels can include cell lines. A low bulk value cannot rule out expression in minority cell populations. Confirm study-specific and platform reuse rights.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/gtex/exon_sums/",
+    "commercial_use": null
+  },
+  {
+    "id": "recount3-gtex-gene-sums-g029",
+    "name": "GTEx gene coverage by tissue in recount3 G029",
+    "category": "healthy-baseline",
+    "species": [
+      "human"
+    ],
+    "description": "Public GTEx gene-level base coverage resources grouped by tissue. One compressed matrix is listed for each G029 tissue group.",
+    "scale": "32 tissue-group files covering 19,214 libraries in 56 tissue or cell categories.",
+    "size_bytes": 1946695184,
+    "modalities": [
+      "bulk-rna-seq",
+      "gene-expression"
+    ],
+    "formats": [
+      "tsv",
+      "gzip"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "api": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/gtex/gene_sums/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/gtex/gene_sums/ON/COLON/gtex.gene_sums.COLON.G029.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [],
+    "provenance": {
+      "maintainer": "recount3 via AWS Open Data",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check tissue context for proposed tumor RNA sources using version-matched coverage and normal controls."
+    },
+    "agent_access": "Filter the object listing for .G029.gz in the gene_sums tree. The direct URL is the colon example. Use the matching G029 gene definitions in recount3-human-feature-annotations-g026-g029-g050 and map library IDs through the GTEx sample metadata. Keep donors grouped across tissues.",
+    "caveats": "These are alternative measurements of GTEx specimens. Tissue labels can include cell lines. A low bulk value cannot rule out expression in minority cell populations. Confirm study-specific and platform reuse rights.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/gtex/gene_sums/",
+    "commercial_use": null
   },
   {
     "id": "retina-organoid-prom1-rna-gse262977",
@@ -273571,6 +273837,55 @@
     ],
     "ingest_endpoint": "https://reactome.org/ContentService/",
     "commercial_use": true
+  },
+  {
+    "id": "recount3-human-feature-annotations-g026-g029-g050",
+    "name": "recount3 human gene and exon definitions for coverage matrices",
+    "category": "reference",
+    "species": [
+      "human"
+    ],
+    "description": "Versioned feature coordinates and identifiers used in the human recount3 data release. The set includes gene definitions for G026, G029 and G050 and exon definitions for G029.",
+    "scale": "Four GTF archives. The G029 files correspond to 64,837 gene and 1,377,601 exon records.",
+    "size_bytes": 51611763,
+    "modalities": [
+      "genome-annotation",
+      "gene-expression"
+    ],
+    "formats": [
+      "gtf",
+      "gzip"
+    ],
+    "landing_url": "https://rna.recount.bio/",
+    "api": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/annotations/",
+    "download_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/annotations/gene_sums/human.gene_sums.G029.gtf.gz",
+    "license": "unknown",
+    "access": "open",
+    "accessions": [],
+    "provenance": {
+      "maintainer": "recount3 via AWS Open Data",
+      "key_refs": [
+        "10.1186/s13059-021-02533-6",
+        "PMID:34844637"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Resolve which features a human RNA coverage matrix actually measured before linking them to proposed coding or noncoding sources."
+    },
+    "agent_access": "From the annotation listing select human.gene_sums.G026.gtf.gz, human.gene_sums.G029.gtf.gz, human.gene_sums.G050.gtf.gz and human.exon_sums.G029.gtf.gz. Match the feature and edition in each matrix filename. Keep the complete versioned identifier.",
+    "caveats": "Annotation changes can move a gene between feature classes. Exon coordinates can recur across records. Verify row identity before collapsing intervals. Confirm study-specific and platform reuse rights.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0
+    ],
+    "ingest_endpoint": "https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/annotations/",
+    "commercial_use": null
   },
   {
     "id": "recount3-sra-human-base-sums-all-bigwig",

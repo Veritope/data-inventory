@@ -35865,3 +35865,42 @@
   caveats: Do not treat 382 as an SCLC or assay denominator or add it to NCT02763579. The number of shared participants
     is unresolved. The public record supplies no explicit data license. Publication and attachment rights need
     a separate review.
+
+- id: recount3-human-feature-annotations-g026-g029-g050
+  name: recount3 human gene and exon definitions for coverage matrices
+  category: reference
+  species:
+  - human
+  description: Versioned feature coordinates and identifiers used in the human recount3 data release. The set
+    includes gene definitions for G026, G029 and G050 and exon definitions for G029.
+  scale: Four GTF archives. The G029 files correspond to 64,837 gene and 1,377,601 exon records.
+  size_bytes: 51611763
+  modalities:
+  - genome-annotation
+  - gene-expression
+  formats:
+  - gtf
+  - gzip
+  landing_url: https://rna.recount.bio/
+  api: https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/annotations/
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/annotations/gene_sums/human.gene_sums.G029.gtf.gz
+  license: unknown
+  access: open
+  accessions: []
+  provenance:
+    maintainer: recount3 via AWS Open Data
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Resolve which features a human RNA coverage matrix actually measured before linking them to proposed
+      coding or noncoding sources.
+  agent_access: From the annotation listing select human.gene_sums.G026.gtf.gz, human.gene_sums.G029.gtf.gz,
+    human.gene_sums.G050.gtf.gz and human.exon_sums.G029.gtf.gz. Match the feature and edition in each matrix
+    filename. Keep the complete versioned identifier.
+  caveats: Annotation changes can move a gene between feature classes. Exon coordinates can recur across records.
+    Verify row identity before collapsing intervals. Confirm study-specific and platform reuse rights.

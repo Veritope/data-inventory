@@ -11545,6 +11545,9 @@
   accessions:
   - GSE302922
   - PRJNA1292834
+  - SRP601646
+  - GSE302923
+  - PRJNA1292822
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
@@ -11553,7 +11556,7 @@
     - PMC12431688
     - 10.1016/j.ccell.2025.08.002
     - NCT04017650
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
@@ -11563,7 +11566,8 @@
     and uniquely. None matches a GEO title directly. Join to subject, response and draw fields via https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302922&targ=gsm&form=text&view=brief.
     All 12 subject labels map to one pre- and one on-treatment EV profile in GSE302921, with concordant response
     fields. See PMC12431688 for 26 treated participants. The 38 in NCT04017650 is an enrollment estimate. Check
-    the assay-specific participant counts in each GEO subseries.
+    the assay-specific participant counts in each GEO subseries. The parent GSE302923 (PRJNA1292822) connects
+    50 extracellular vesicle and 12 tissue assay records from this trial. It has no separate supplement.
   caveats: Selected baseline subset with six PR and six nonPR profiles. Use exact field matches and a shared
     subject split across assays. Biopsy location and individual liver-metastasis status are not supplied by
     these GEO characteristics. Do not assign columns by order. Check study reuse terms. The separate 23-pair
@@ -11592,6 +11596,9 @@
   accessions:
   - GSE302921
   - PRJNA1292835
+  - SRP601591
+  - GSE302923
+  - PRJNA1292822
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
@@ -11600,7 +11607,7 @@
     - PMC12431688
     - 10.1016/j.ccell.2025.08.002
     - NCT04017650
-    verified_on: '2026-12-28'
+    verified_on: '2026-12-31'
   relevance:
     programs:
     - presentation
@@ -11610,7 +11617,11 @@
     to pair by subject and draw. For the 12 baseline tissues in GSE302922, match tissue count headers to that
     series’ Sample_description Library name first, then join through subject. All shared response labels agree.
     See PMC12431688 for 26 treated participants. The 38 in NCT04017650 is an enrollment estimate. Check the
-    assay-specific participant counts in each GEO subseries.
+    assay-specific participant counts in each GEO subseries. The parent GSE302923 (PRJNA1292822) connects 50
+    extracellular vesicle and 12 tissue assay records from this trial. It has no separate supplement. All 19,944
+    submitted rows are marked protein coding. Of 12 gene IDs assigned a long noncoding label by GENCODE v49,
+    nine were coding in v19 and three were unmatched. The table cannot support a stable two-version noncoding
+    comparison.
   caveats: Pre- and on-treatment blood in an MSS BRAF V600E trial. The paper reports 24 radiographically evaluable
     participants out of 26 treated, while GEO labels 25. Use PR and nonPR as deposited categories. Later draws
     do not establish progression. The EVs have multiple cellular sources and public counts precede the paper’s
@@ -113175,3 +113186,121 @@
     in the checked statement. The two public abstract copies differ in a separate Results statement. Its numbers
     are excluded. NLM identifies CC BY-NC-ND. The version and scope of those terms require confirmation before
     reuse. No participant data or file-level rights are inferred from this record.
+
+- id: recount3-tcga-coad-gene-sums-g029
+  name: TCGA colon adenocarcinoma gene coverage in recount3 G029
+  category: cancer-genomics
+  species:
+  - human
+  description: Base coverage summed by gene for TCGA-COAD RNA sequencing libraries, indexed by G029 features.
+  scale: 64,837 feature rows and 546 library columns. The size covers the compressed coverage matrix.
+  size_bytes: 53195387
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://rna.recount.bio/
+  api: https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/gene_sums/AD/COAD/
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/gene_sums/AD/COAD/tcga.gene_sums.COAD.G029.gz
+  license: unknown
+  access: open
+  accessions: []
+  provenance:
+    maintainer: recount3 via AWS Open Data
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check local transcription and RNA coverage in the same libraries used for colorectal junction measurements.
+  agent_access: Read tcga.gene_sums.COAD.G029.gz with the feature annotation at https://recount-opendata.s3.amazonaws.com/recount3/release/human/annotations/gene_sums/human.gene_sums.G029.gtf.gz.
+    Use external_id from the TCGA sample metadata to join the coverage header to the junction rail_id. All 546
+    identifiers match but only one column occupies the same position in the junction file. Gene and exon coverage
+    use the same column order.
+  caveats: Use the measured RNA coverage as a locus check. Neither microsatellite status nor sequence-specific
+    protein production follows from these values. Confirm study-specific and platform reuse rights.
+- id: recount3-tcga-coad-exon-sums-g029
+  name: TCGA colon adenocarcinoma exon coverage in recount3 G029
+  category: cancer-genomics
+  species:
+  - human
+  description: Base coverage summed by exon for TCGA-COAD RNA sequencing libraries, indexed by G029 features.
+  scale: 1,377,601 feature rows and 546 library columns. The size covers the compressed coverage matrix.
+  size_bytes: 605897526
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://rna.recount.bio/
+  api: https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/tcga/exon_sums/AD/COAD/
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/exon_sums/AD/COAD/tcga.exon_sums.COAD.G029.gz
+  license: unknown
+  access: open
+  accessions: []
+  provenance:
+    maintainer: recount3 via AWS Open Data
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check local transcription and RNA coverage in the same libraries used for colorectal junction measurements.
+  agent_access: Read tcga.exon_sums.COAD.G029.gz with the feature annotation at https://recount-opendata.s3.amazonaws.com/recount3/release/human/annotations/exon_sums/human.exon_sums.G029.gtf.gz.
+    Use external_id from the TCGA sample metadata to join the coverage header to the junction rail_id. All 546
+    identifiers match but only one column occupies the same position in the junction file. Gene and exon coverage
+    use the same column order.
+  caveats: Use the measured RNA coverage as a locus check. Neither microsatellite status nor sequence-specific
+    protein production follows from these values. The same exon interval can appear repeatedly. Check coordinate
+    identity and values before combining. Confirm study-specific and platform reuse rights.
+- id: recount3-erp112217-sclc-coverage
+  name: recount3 RNA coverage, junctions and metadata for COR-L303 and NCI-H69
+  category: cancer-genomics
+  species:
+  - human
+  description: Processed human small-cell lung cancer cell-line RNA from E-MTAB-7410. Gene matrices cover G026,
+    G029 and G050. Exon matrices cover G029 and G050.
+  scale: Two libraries. Five coverage matrices, three ALL junction files and five metadata tables.
+  size_bytes: 29829239
+  modalities:
+  - bulk-rna-seq
+  - gene-expression
+  - rna-splicing
+  - cell-lines
+  formats:
+  - tsv
+  - gzip
+  - matrix-market
+  landing_url: https://rna.recount.bio/
+  api: https://recount-opendata.s3.amazonaws.com/?list-type=2&prefix=recount3/release/human/data_sources/sra/gene_sums/17/ERP112217/
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/17/ERP112217/sra.gene_sums.ERP112217.G029.gz
+  license: unknown
+  access: open
+  accessions:
+  - ERP112217
+  - E-MTAB-7410
+  provenance:
+    maintainer: recount3 via AWS Open Data
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - PMID:34844637
+    verified_on: '2026-12-31'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Check annotation sensitivity and technical coverage when interpreting expression in SCLC models.
+  agent_access: Start with the gene_sums listing. Replace gene_sums in that listing prefix with exon_sums, junctions
+    or metadata to retrieve the companion file lists. Use ALL.MM, ALL.RR and ALL.ID together. Match ERR2920409
+    to COR-L303 and ERR2920410 to NCI-H69 by run accession. Reference metadata are in sclc-h69-cor-l303-e-mtab-7410.
+  caveats: Each line contributes one run. All coverage editions and junction files share the same sources. They
+    provide no independent patient observations. Confirm study-specific and platform reuse rights.
