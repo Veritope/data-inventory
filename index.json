@@ -56440,7 +56440,7 @@
       "human"
     ],
     "description": "The 54 metastatic tumor RNA records split into 32 MSS colorectal and 22 pancreatic. Colorectal records include 13 pretreatment, 13 pre-radiation and six post-radiation libraries. Raw and normalized counts are separate.",
-    "scale": "54 records across MSS colorectal cancer and pancreatic cancer. The raw-count matrix has 76,827 rows, ten annotation fields and 54 profile columns.",
+    "scale": "54 tumor RNA libraries. Of 32 MSS CRC records, 31 match both count headers by the technical naming convention and 30 also pass the ambiguous-stem check.",
     "modalities": [
       "bulk-rna-seq",
       "longitudinal"
@@ -56455,7 +56455,8 @@
     "access": "open",
     "accessions": [
       "GSE179351",
-      "PRJNA743327"
+      "PRJNA743327",
+      "SRP326688"
     ],
     "provenance": {
       "maintainer": "NCBI Gene Expression Omnibus",
@@ -56463,7 +56464,7 @@
         "PMID:35122060",
         "10.1038/s43018-021-00269-7"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -56472,8 +56473,8 @@
       ],
       "why": "EP-003 within-disease treatment-window comparison for advanced CRC."
     },
-    "agent_access": "Join matrix columns to GEO titles after the recorded R-style leading X and punctuation normalization. This matches 53 of 54 columns. Six unambiguous MSS CRC source labels have pretreatment, pre-radiation and post-radiation profiles.",
-    "caveats": "One pre-radiation MSS CRC title does not match the raw-count headers. One numerical title stem occurs across both cancer types. Exclude unresolved records from paired analyses. Never join by row order or numerical stem alone. Check sequencing run and visit. Confirm reuse terms.",
+    "agent_access": "Use the exact MSS CRC cancer type. Both raw and normalized matrices have 54 profile columns. The R-style title encoding uses an initial X and changes hyphens to periods. Verify unique matches in both. Excluding the distinct unmatched pre-radiation title and the cross-diagnosis stem collision leaves 12 pretreatment, 12 pre-radiation and 6 post-radiation records.",
+    "caveats": "Only four of the 31 resolved colorectal titles would align by position. The two exclusions leave 11 paired pretreatment and pre-radiation labels, with six complete three-phase technical labels. Keep the two early visits separate. Check biospecimen identity before a paired analysis. Verify file reuse terms.",
     "size_bytes": 4732526,
     "agent_automatable": true,
     "open_access": true,
@@ -72147,8 +72148,8 @@
     "species": [
       "human"
     ],
-    "description": "The study includes 58 CD4 and 57 CD8 sorted blood-cell profiles. Twenty-one patient labels occur at baseline and four weeks. Seventeen also have eight-week data. Patient-level best responses comprise five PR, eight SD and eight PD.",
-    "scale": "21 patient labels, 115 sorted bulk RNA profiles",
+    "description": "Sorted blood-cell RNA in the regorafenib, ipilimumab and nivolumab study. GEO has 58 CD4 and 57 CD8 labels. Its raw counts table has nine annotation columns and 110 matched sample fields, 56 CD4 and 54 CD8.",
+    "scale": "115 archive libraries and 21 participant labels. The matched columns cover both fractions for 16 labels at baseline and week 4, and 11 across baseline and weeks 4 and 8.",
     "modalities": [
       "bulk-rna-seq",
       "longitudinal",
@@ -72165,7 +72166,8 @@
     "access": "open",
     "accessions": [
       "GSE289582",
-      "PRJNA1223464"
+      "PRJNA1223464",
+      "SRP563862"
     ],
     "provenance": {
       "maintainer": "NCBI Gene Expression Omnibus",
@@ -72173,7 +72175,7 @@
         "PMID:41719220",
         "10.1158/2326-6066.cir-25-0243"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -72182,8 +72184,8 @@
       ],
       "why": "EP-003 can compare liver involvement and treatment-associated blood changes against the biopsy arm GSE289583."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match its columns or member names to GEO sample metadata.",
-    "caveats": "Two cell fractions and serial visits recur within people. Group labels include clinical outcome information and could leak the endpoint into prediction. Dataset reuse terms unverified.",
+    "agent_access": "Use the library token within Sample_description to match count fields. Each of the 110 sample fields maps once. A position-only comparison aligns 21 of 110. Check visit and fraction explicitly. Paired baseline and week 4 coverage is 19 labels for CD4, 18 for CD8 and 16 requiring both fractions.",
+    "caveats": "Five technical records lack matched count fields. No cause was established. Repeated fractions and visits are dependent. Keep clinical outcomes separate from prediction inputs. The tumor series is GSE289583. File reuse terms are unverified.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
@@ -72202,7 +72204,7 @@
       "human"
     ],
     "description": "Regorafenib, ipilimumab and nivolumab study biopsies have eight baseline and six four-week bulk RNA records. Six patient labels span both visits. Metadata include best response and progression-free survival.",
-    "scale": "8 patient labels, 14 tumor RNA records",
+    "scale": "14 tumor RNA libraries and 14 matched count fields. Six of eight labels span both biopsy visits.",
     "modalities": [
       "bulk-rna-seq",
       "longitudinal",
@@ -72219,7 +72221,8 @@
     "access": "open",
     "accessions": [
       "GSE289583",
-      "PRJNA1223462"
+      "PRJNA1223462",
+      "SRP563860"
     ],
     "provenance": {
       "maintainer": "NCBI Gene Expression Omnibus",
@@ -72227,7 +72230,7 @@
         "PMID:41719220",
         "10.1158/2326-6066.cir-25-0243"
       ],
-      "verified_on": "2026-12-28"
+      "verified_on": "2026-12-31"
     },
     "relevance": {
       "programs": [
@@ -72236,8 +72239,8 @@
       ],
       "why": "EP-003 matched treatment changes with a complementary blood series GSE289582."
     },
-    "agent_access": "Read the public GEO SOFT record for design and platforms. Fetch the series supplement and match its columns or member names to GEO sample metadata.",
-    "caveats": "Only five tumor patient labels occur verbatim in the blood data. Confirm source keys and time windows before cross-compartment comparison. The trial population is larger than this subset. Dataset reuse terms unverified.",
+    "agent_access": "Use the two GEO Sample_description vectors. The library tokens and the explicit raw count column names both identify the 14 sample fields exactly. Separate the ten annotation fields. Use the study design to distinguish the blood and biopsy series.",
+    "caveats": "Five tumor labels recur verbatim in GSE289582. Requiring both blood fractions and tumor fields at baseline and week 4 leaves three common tokens. Verify source identity before treating a token as a contributor. The supplementary tables belong to Figshare collection 8398361. Dataset reuse terms are unverified.",
     "agent_automatable": true,
     "open_access": true,
     "feeds_stages": [
