@@ -118860,3 +118860,69 @@
     why: 'G30 mouse-to-human translation failure forensics supporting EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC: multi-model murine syngeneic baseline/anti-PD-1 benchmark for auditing model-level TME, myeloid, protease, and metabolic divergence vs human solid tumors.'
   agent_access: 'Direct HTTPS download of GSE168846_muDX400_fpkm.txt.gz from NCBI GEO FTP/HTTPS and metadata via NCBI E-utilities.'
   caveats: 'Murine (Mus musculus) syngeneic graft models only; collapse repeated tumors to 1 vector per distinct model for N_eff independence and note non-colorectal model composition when comparing to human MSS CRC.'
+
+- id: geo-gse309199-mouse-sclc-rpm-hdaci-rnaseq
+  name: Mouse Myc-Driven RPM SCLC GEMM Untreated and Entinostat HDACi Tumor RNA-seq (GEO GSE309199)
+  category: cancer-genomics
+  species:
+  - mouse
+  description: 'Bulk RNA-seq raw counts matrix (GSE309199_Mouse_Azam.TPMcalculator.raw_counts.tsv.gz, 12 tumor samples) from autochthonous Myc-driven RPM (Rb1/Trp53/Myc) murine small cell lung cancer GEMMs profiled at untreated baseline (RPM_Ctrl) and under class I HDAC inhibition (entinostat) to study lineage plasticity and anti-tumor immunogenicity (PMID:42068133).'
+  scale: '12 murine SCLC GEMM tumor samples'
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE309199
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309199/suppl/GSE309199_Mouse_Azam.TPMcalculator.raw_counts.tsv.gz
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200309199&retmode=json
+  accessions:
+  - GSE309199
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO / Azam et al.
+    key_refs:
+    - GEO:GSE309199
+    - PMID:42068133
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: 'G30 mouse-to-human translation failure forensics supporting EP-001-HUMAN-SCLC: untreated in vivo mouse RPM SCLC GEMM benchmark for BH3 (Pmaip1/Bbc3) and Mgmt/Parp1 species-inversion audits.'
+  agent_access: 'Direct HTTPS download of GSE309199_Mouse_Azam.TPMcalculator.raw_counts.tsv.gz from NCBI GEO.'
+  caveats: 'Murine (Mus musculus) Myc-driven RPM SCLC GEMM only; use strictly untreated RPM_Ctrl arms for baseline mouse-vs-human SCLC translation comparisons.'
+
+- id: geo-gse290957-mouse-lung-k-kp-luad-rnaseq
+  name: Mouse Normal Lung, Kras (K), and Kras/Trp53 (KP) Autochthonous LUAD GEMM RNA-seq (GEO GSE290957)
+  category: cancer-genomics
+  species:
+  - mouse
+  description: 'Bulk RNA-seq raw count matrix (GSE290957_count_matrix_raw_N_K_KP.txt.gz, 9 samples) profiling adult normal mouse lung (N, n=3), Kras-driven lung adenocarcinoma (K, n=3), and Kras/Trp53-mutant autochthonous LUAD GEMM tumors (KP, n=3) from the ST6GalNAc-I lung adenocarcinoma immunosuppression study (PMID:40371640).'
+  scale: '9 samples (3 normal mouse lung, 3 Kras K, 3 Kras/Trp53 KP LUAD)'
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - gz
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE290957
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE290nnn/GSE290957/suppl/GSE290957_count_matrix_raw_N_K_KP.txt.gz
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200290957&retmode=json
+  accessions:
+  - GSE290957
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO / study investigators
+    key_refs:
+    - GEO:GSE290957
+    - PMID:40371640
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - comparative
+    - design
+    why: 'G30 mouse-to-human translation failure forensics supporting EP-001-HUMAN-SCLC: adult normal mouse lung and autochthonous K/KP LUAD specificity control proving tumor-acquired murine Trem2/Msr1 vs Cd163 and SCLC-specific Pmaip1/Bbc3 flips.'
+  agent_access: 'Direct HTTPS download of GSE290957_count_matrix_raw_N_K_KP.txt.gz from NCBI GEO.'
+  caveats: 'Murine (Mus musculus) normal lung and Kras/Trp53 LUAD GEMM (n=3 per group); small sample size, normalize raw counts by canonical Ensembl exon lengths to TPM before cross-species comparison.'
