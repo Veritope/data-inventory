@@ -118964,3 +118964,73 @@
     why: 'Essential EP-003-HUMAN-MSS-CRC and G29 benchmark quantifying active liver-metastatic vs liver-met-free complete response rates, BRAF-MSI Simpson confounding (OR=17.4), ECOG performance cliffs, and post-baseline cycle-count immortal-time bias under intensive first-line chemo-immunotherapy.'
   agent_access: 'Direct open HTTPS download of 41467_2026_70620_MOESM5_ESM.xlsx from Springer Nature static-content and EuropePMC REST metadata endpoint.'
   caveats: 'Single-arm Phase II cohort (n=73 total, n=63 MSS); MOESM5 reports PFS duration in days without an explicit censoring indicator column, and N_cycles is a post-baseline variable subject to immortal-time bias.'
+
+- id: geo-gse273409-sclc-dnapkcs-rnaseq
+  name: Human SCLC Cell Line RNA-seq Under DNA-PKcs Inhibition NU7441 (GEO GSE273409)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Bulk RNA-seq expression dataset (GPL20301, n=36 samples) profiling six human small cell lung cancer cell lines (DMS114, H146, H196, H446, H720, H1341) treated with DMSO control versus the DNA-PKcs inhibitor NU7441, accompanied by normalized Salmon gene counts (GSE273409_salmon_gene_counts_normalized.csv.gz).'
+  scale: '36 RNA-seq samples across 6 human SCLC cell lines'
+  modalities:
+  - bulk-rna-seq
+  - perturbation
+  formats:
+  - csv
+  - soft
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE273409
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE273nnn/GSE273409/
+  accessions:
+  - GSE273409
+  - GPL20301
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Icahn School of Medicine at Mount Sinai (NCBI GEO)
+    key_refs:
+    - PMID:41667501
+  last_updated: '2026-04-16'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Human SCLC cell-line transcriptomic perturbation cohort used as a holdout and negative-result comparator for EP-001-HUMAN-SCLC and G32 surface-target durability audits.'
+  agent_access: 'Direct open HTTPS download of GEO series matrix and GSE273409_salmon_gene_counts_normalized.csv.gz from NCBI GEO FTP mirror.'
+  caveats: '2D immortalized SCLC cell lines only (6 distinct lines, technical/treatment replicates; deduplicate by cell line before cohort inference); GEO record does not declare an explicit data reuse license.'
+
+- id: geo-gse49710-seqc-neuroblastoma-498
+  name: SEQC Neuroblastoma 498-Patient Primary Tumor Microarray Cohort (GEO GSE49710)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'SEQC Consortium primary human neuroblastoma microarray cohort (GPL16876, n=498 primary tumors) with curated patient-level clinical covariates including MYCN amplification status, INSS stage (1-4, 4S), high-risk classification, age at diagnosis, sex, progression, death from disease, and training/validation split assignments.'
+  scale: '498 primary human neuroblastoma tumor samples'
+  modalities:
+  - microarray
+  - clinical
+  formats:
+  - txt
+  - soft
+  - tar
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE49710
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE49nnn/GSE49710/
+  accessions:
+  - GSE49710
+  - GPL16876
+  license: unknown
+  access: open
+  provenance:
+    maintainer: SEQC Consortium / Fudan University (NCBI GEO)
+    key_refs:
+    - PMID:25150839
+    - PMID:25150838
+    - PMID:25254650
+    - PMID:25633159
+  last_updated: '2015-10-15'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'Large MYCN-annotated neuroendocrine/neural-crest tumor benchmark used for cross-lineage MYCN/NE target specificity and negative-result holdout audits in EP-001-HUMAN-SCLC and G32.'
+  agent_access: 'Direct open HTTPS download of GEO series matrix and supplementary raw archive from NCBI GEO FTP mirror.'
+  caveats: 'Pediatric neuroblastoma (not SCLC) microarray platform; shares the exact same 498-patient cohort with SEQC RNA-seq series GSE49711/GSE62564 (do not double-count N_eff); GEO record does not declare an explicit data reuse license.'
