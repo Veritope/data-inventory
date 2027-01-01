@@ -2841,3 +2841,73 @@
   caveats: This is a mouse comparator cited in later breast-cancer analyses. It cannot establish a human phenotype.
     A study-specific reuse license was not located.
   api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124821&targ=self&form=text&view=brief
+
+- id: geo-gse241212-mouse-syngeneic-panel
+  name: Murine Syngeneic Tumor Bulk & Single-Cell RNA-seq Panel (Seagen / GEO GSE241212)
+  category: comparative-oncology
+  species:
+  - mouse
+  description: 'Bulk RNA-seq gene-level TPM matrix (GSE241212_tpm.all.final.txt.gz, 44 bulk tumor samples across 8 murine syngeneic tumor models: 4T1, A20, CT26, E0771, EMT-6, LLC, MC38, and Renca) plus companion 10x single-cell counts from an anti-TIGIT nonfucosylation innate-activation study (PMID:38022590).'
+  scale: '47 GEO sample records (44 bulk tumor RNA-seq columns across 8 syngeneic models plus 3 scRNA-seq samples)'
+  size_bytes: 5758447
+  modalities:
+  - bulk-rna-seq
+  - scrna-seq
+  formats:
+  - tsv
+  - mtx
+  - soft
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241212
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE241nnn/GSE241212/suppl/GSE241212_tpm.all.final.txt.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241212&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE241212
+  provenance:
+    maintainer: Seagen Inc. / NCBI GEO
+    key_refs:
+    - PMID:38022590
+    - GSE241212
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: 'Baseline murine syngeneic tumor comparator for G30 mouse-to-human translation failure forensics serving EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.'
+  agent_access: 'Fetch GSE241212_tpm.all.final.txt.gz directly over HTTPS from NCBI GEO supplementary FTP and collapse biological replicates to 1 vector per distinct syngeneic tumor model.'
+  caveats: 'Murine syngeneic comparator only (Mus musculus; includes A20 B-cell lymphoma alongside 7 solid-tumor models). Study-specific reuse license not explicitly stated in GEO; treat license as unknown and never conflate murine expression with human tumors.'
+
+- id: geo-gse281579-mouse-syngeneic-lenvatinib-panel
+  name: Twelve-Model Murine Syngeneic Tumor RNA-seq Panel Across Baseline & Lenvatinib Arms (Eisai / GEO GSE281579)
+  category: comparative-oncology
+  species:
+  - mouse
+  description: 'Gene-level TPM matrix (GSE281579_processed_data_TPM.tsv.gz) across 107 resected tumor samples spanning 12 murine syngeneic solid-tumor models (4T1, B16-F10, BNL 1ME A.7R.1, CT26.WT, EMT6, Hepa 1-6, KLN205, LL/2, MBT2, MC38, RAG, and Renca) across 6 host mouse strains in untreated baseline/control (NT, n=71) and oral lenvatinib (10 mg/kg QD, n=36) groups (PMID:39835481).'
+  scale: '107 tumor RNA-seq samples across 12 murine syngeneic models (71 untreated NT + 36 lenvatinib-treated)'
+  size_bytes: 5738456
+  modalities:
+  - bulk-rna-seq
+  formats:
+  - tsv
+  - soft
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281579
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE281nnn/GSE281579/suppl/GSE281579_processed_data_TPM.tsv.gz
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281579&targ=self&form=text&view=brief
+  license: unknown
+  access: open
+  accessions:
+  - GSE281579
+  provenance:
+    maintainer: Eisai Co., Ltd. / NCBI GEO
+    key_refs:
+    - PMID:39835481
+    - GSE281579
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - design
+    - comparative
+    why: 'Multi-strain 12-model murine syngeneic holdout comparator for G30 mouse-to-human translation failure forensics serving EP-001-HUMAN-SCLC and EP-003-HUMAN-MSS-CRC.'
+  agent_access: 'Fetch GSE281579_processed_data_TPM.tsv.gz and GSE281579_series_matrix.txt.gz over HTTPS from NCBI GEO; filter treatment==NT for untreated baseline tumor profiling and collapse replicates to 1 vector per distinct cell line.'
+  caveats: 'Murine syngeneic comparator only (Mus musculus). Shares 5 model lineages (4T1, CT26, EMT6, LL/2, MC38, Renca) conceptually with GSE241212 while adding 6 distinct models (B16-F10, BNL 1ME A.7R.1, Hepa 1-6, KLN205, MBT2, RAG); GEO record carries no explicit SPDX license (unknown).'
