@@ -47338,3 +47338,42 @@
     why: 'Clinical landscape comparator for CLDN6 targeting in G30 and EP-001-HUMAN-SCLC documenting early Phase 1 termination of a CLDN6 BiTE.'
   agent_access: 'Direct open HTTP GET to ClinicalTrials.gov v2 REST JSON API.'
   caveats: 'Terminated Phase 1 study without posted clinical efficacy results as of 2027-01-01.'
+- id: pubchem-aid-758212-758213-human-mapk14-mapk11-selectivity-sar
+  name: Matched Human p38alpha (MAPK14) vs p38beta (MAPK11) Isoform Selectivity SAR Panel (PubChem AID 758213 / 758212, Wrobleski et al. 2013)
+  category: functional-assay
+  species:
+  - human
+  description: 'Matched biochemical IC50 panel (MBP substrate, 10 min preincubation, microbeta scintillation) measuring 29 neutral small-molecule kinase inhibitors head-to-head against recombinant human p38alpha (MAPK14, AID 758213 / CHEMBL2405979) and human p38beta (MAPK11, AID 758212 / CHEMBL2405978), spanning 0.5x to 909.2x MAPK14-over-MAPK11 selectivity (top selective CID 59761513: 3.8 nM vs 3,455 nM; CID 24985915: 0.2 nM vs 81.0 nM) and capturing a 21x single-atom CH->N thiophene-to-thiazole selectivity cliff (CID 24985573 55.2x vs CID 49326850 2.6x).'
+  scale: '29 matched compounds across 2 human paralog biochemical IC50 assays (58 measurements)'
+  modalities:
+  - biochemical-assay
+  - kinase-selectivity
+  formats:
+  - csv
+  - json
+  - api
+  landing_url: https://pubchem.ncbi.nlm.nih.gov/bioassay/758213
+  download_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/758213/CSV
+  api: https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/758213/summary/JSON
+  accessions:
+  - AID:758213
+  - AID:758212
+  - CHEMBL2405979
+  - CHEMBL2405978
+  - UniProt:Q16539
+  - UniProt:Q15759
+  license: CC BY-SA 3.0
+  license_url: https://chembl.gitbook.io/chembl-interface-documentation/about
+  access: open
+  provenance:
+    maintainer: NCBI PubChem BioAssay (ingested from EMBL-EBI ChEMBL; Wrobleski et al. 2013)
+    key_refs:
+    - 10.1016/j.bmcl.2013.05.047
+    - PMID:23746475
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - design
+    why: 'High-precision matched human MAPK14 vs MAPK11 experimental IC50 selectivity benchmark for calibrating G32/G29 OpenMM RBFE free-energy perturbation models and diagnosing paralog selectivity cliffs in EP-003-HUMAN-MSS-CRC.'
+  agent_access: 'Unauthenticated HTTPS CSV/JSON download via PubChem PUG-REST for both AID 758213 (MAPK14) and AID 758212 (MAPK11).'
+  caveats: 'ChEMBL-sourced PubChem BioAssay under CC BY-SA 3.0 (share-alike applies to redistributed derived tables); biochemical recombinant E. coli MBP-substrate IC50s rather than cellular NanoBRET (pair with cellular NanoBRET AID 1792156/1792157 when translating to intracellular ATP concentrations).'
