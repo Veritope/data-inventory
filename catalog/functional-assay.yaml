@@ -47377,3 +47377,82 @@
     why: 'High-precision matched human MAPK14 vs MAPK11 experimental IC50 selectivity benchmark for calibrating G32/G29 OpenMM RBFE free-energy perturbation models and diagnosing paralog selectivity cliffs in EP-003-HUMAN-MSS-CRC.'
   agent_access: 'Unauthenticated HTTPS CSV/JSON download via PubChem PUG-REST for both AID 758213 (MAPK14) and AID 758212 (MAPK11).'
   caveats: 'ChEMBL-sourced PubChem BioAssay under CC BY-SA 3.0 (share-alike applies to redistributed derived tables); biochemical recombinant E. coli MBP-substrate IC50s rather than cellular NanoBRET (pair with cellular NanoBRET AID 1792156/1792157 when translating to intracellular ATP concentrations).'
+- id: pubchem-aid-1792156-1792157-human-mapk14-mapk11-nanobret
+  name: Live-Cell Human MAPK14 vs MAPK11 NanoBRET Target Engagement Panel (PubChem AID 1792156 / 1792157)
+  category: functional-assay
+  species:
+  - human
+  description: 'Matched live-cell NanoBRET intracellular target engagement IC50 panel across 5 chemical probes (including Skepinone-L CID 45279963: 13.6 nM MAPK14 vs 40.2 nM MAPK11 = 2.96x; SR-318 CID 139030333: 3.7 vs 10.0 nM = 2.70x; FS-694 CID 71545859: 14.9 vs 16.9 nM = 1.13x; plus 2 inactive negative controls 11-16 uM) in human MAPK14 (AID 1792156 / CHEMBL4883789) and MAPK11 (AID 1792157 / CHEMBL4883790).'
+  scale: '5 matched chemical probes across 2 human live-cell NanoBRET assays (10 IC50 measurements)'
+  modalities:
+  - cellular-assay
+  - nanobret
+  - kinase-selectivity
+  formats:
+  - csv
+  - json
+  - api
+  landing_url: https://pubchem.ncbi.nlm.nih.gov/bioassay/1792156
+  download_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1792156/CSV
+  api: https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1792156/summary/JSON
+  accessions:
+  - AID:1792156
+  - AID:1792157
+  - CHEMBL4883789
+  - CHEMBL4883790
+  - UniProt:Q16539
+  - UniProt:Q15759
+  license: CC BY-SA 3.0
+  license_url: https://chembl.gitbook.io/chembl-interface-documentation/about
+  access: open
+  provenance:
+    maintainer: NCBI PubChem BioAssay (ingested from EMBL-EBI ChEMBL / Chemical Probes Portal)
+    key_refs:
+    - CHEMBL4883789
+    - CHEMBL4883790
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - design
+    why: 'Ground-truth G33/G32 intracellular ATP-competitive selectivity anchor proving that canonical Gly110-flip Skepinone-L achieves only 2.96x cellular MAPK14-over-MAPK11 selectivity, complementing biochemical SAR panel pubchem-aid-758212-758213-human-mapk14-mapk11-selectivity-sar.'
+  agent_access: 'Unauthenticated HTTPS CSV/JSON download via PubChem PUG-REST for both AID 1792156 (MAPK14) and AID 1792157 (MAPK11).'
+  caveats: 'Small 5-probe reference panel under CC BY-SA 3.0; intracellular HEK293 NanoBRET format rather than primary human CRC organoids.'
+- id: pubchem-aid-476300-476301-human-mapk14-mapk11-clinical-kd
+  name: Clinical p38alpha Inhibitors Matched MAPK14 vs MAPK11 Binding Affinity Panel (PubChem AID 476300 / 476301, Goldstein et al. 2010)
+  category: functional-assay
+  species:
+  - human
+  description: 'Matched equilibrium binding affinity (Kd/Ki) panel for clinically evaluated p38alpha inhibitors against human MAPK14 (AID 476300 / CHEMBL1111805, n=5) and MAPK11 (AID 476301 / CHEMBL1111806, n=4), including Pamapimod (RO4402257, 1.3 vs 120 nM = 92.3x), Talmapimod (SCIO-469, 0.48 vs 15 nM = 31.3x), and VX-702 (3.7 vs 17 nM = 4.6x).'
+  scale: '5 clinical p38alpha inhibitors across 2 human paralog binding affinity assays (9 Kd/Ki measurements)'
+  modalities:
+  - binding-affinity
+  - kinase-selectivity
+  formats:
+  - csv
+  - json
+  - api
+  landing_url: https://pubchem.ncbi.nlm.nih.gov/bioassay/476300
+  download_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/476300/CSV
+  api: https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/476300/summary/JSON
+  accessions:
+  - AID:476300
+  - AID:476301
+  - CHEMBL1111805
+  - CHEMBL1111806
+  - UniProt:Q16539
+  - UniProt:Q15759
+  license: CC BY-SA 3.0
+  license_url: https://chembl.gitbook.io/chembl-interface-documentation/about
+  access: open
+  provenance:
+    maintainer: NCBI PubChem BioAssay (ingested from EMBL-EBI ChEMBL; Goldstein et al. 2010)
+    key_refs:
+    - 10.1021/jm9012906
+    - PMID:19950901
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - design
+    why: 'Clinical MAPK14-over-MAPK11 selectivity benchmark (Pamapimod 92.3x, Talmapimod 31.3x, VX-702 4.6x) linking directly to crystal structure rcsb-pdb-3fln-human-mapk14-r1487-pamapimod-series for G32/G29 TPP benchmarking and RBFE validation.'
+  agent_access: 'Unauthenticated HTTPS CSV/JSON download via PubChem PUG-REST for both AID 476300 (MAPK14) and AID 476301 (MAPK11).'
+  caveats: 'ChEMBL-sourced compilation under CC BY-SA 3.0 combining Kd and Ki measurements across 5 clinical benchmarks (AID 476301 reports 4 of the 5 compounds).'
