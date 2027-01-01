@@ -12641,3 +12641,86 @@
     why: 'Smooth-TF PPI paralog-selectivity reference panel for EP-001-HUMAN-SCLC (SCLC-P) and G32: proves 17/17 (100%) direct <=4.5 A POU2F3 coactivator-groove contacts are identical to POU2F1/POU2F2 (0.961 A RMSD vs 1CQT) while uncovering hyper-exposed paralog-unique Cys341 (5.53-7.69 A to OCA-T2 V7 in 9PFO/9PFN; truncated out of 9PFP at N340; Pro439 in POU2F1, kink-shifted Pro356 in POU2F2) and Lys193 (5.87 A; Gln290/Gln205 in OCT-1/2).'
   agent_access: 'Direct open HTTP GET to RCSB PDB REST JSON API and mmCIF downloads (https://files.rcsb.org/download/<PDBID>.cif).'
   caveats: '9PFP stops modeling POU2F3 at Asn340 (omitting Cys341); use 9PFO (2.10 A, 4 NCS copies) and 9PFN (2.79 A, 2 NCS copies) to inspect Cys341 coordinates. In 9PFO/9PFN, OCA-T2 chains map to UniProt A8K830 (isoform of POU2AF3/COLCA2).'
+
+- id: rcsb-pdb-human-cdk12-cdk13-ddb1-panel
+  name: Human CDK12/CDK13-CCNK Covalent & DDB1 Molecular-Glue Structural Panel (RCSB PDB 5ACB/7NXJ/9JK1/8BU1/8P81)
+  category: structure
+  species:
+  - human
+  description: 'Five experimental X-ray and cryo-EM atomic structures of human CDK12 (UniProt Q9NYV4) and CDK13 (UniProt Q14004) kinase-CTD domains bound to Cyclin K (CCNK), covalent Cys1039/Cys1017 inhibitors (5ACB CDK12+THZ531 2.70 A; 7NXJ CDK13+THZ531 2.36 A; 9JK1 CDK12+YJZ5118 2.72 A), non-covalent glue SR-4835 (8P81 2.68 A), and the DDB1 molecular-glue ternary complex (8BU1 2.98 A). Resolves the 799.9 A^3 ATP-exit cavity, Val787 vs CDK13 Ile765 back-pocket steric divergence, His1035 vs CDK13 Leu1013 + Pro1003/Pro1007 C-terminal loop handles, and 53 hard <2.5 A DDB1 steric clashes blocking CCNK degradation.'
+  scale: '5 structures (2.36-2.98 A resolution; CDK12/CDK13 + CCNK +/- DDB1)'
+  modalities:
+  - x-ray-crystallography
+  - cryo-em
+  - structural-coordinates
+  formats:
+  - mmcif
+  - pdb
+  - api
+  landing_url: https://www.rcsb.org/structure/5ACB
+  download_url: https://files.rcsb.org/download/5ACB.cif
+  api: https://data.rcsb.org/rest/v1/core/entry/5ACB
+  license: CC0-1.0
+  license_url: https://www.rcsb.org/pages/usage-policy
+  access: open
+  accessions:
+  - 5ACB
+  - 7NXJ
+  - 9JK1
+  - 8BU1
+  - 8P81
+  provenance:
+    maintainer: RCSB Protein Data Bank (Zhang 2016; Kozicka 2024)
+    key_refs:
+    - PDB:5ACB
+    - PDB:7NXJ
+    - PDB:9JK1
+    - PDB:8BU1
+    - PDB:8P81
+    - PMID:27571479
+    - PMID:37679459
+    - PMID:31668947
+  last_updated: '2027-01-01'
+  relevance:
+    programs:
+    - design
+    why: 'Primary experimental 3D structural panel for G32 and EP-003-HUMAN-MSS-CRC CDK12-selective, CDK13- and CCNK-sparing Cys1039/His1035/Val787 DDB1-clashing covalent inhibitor design and OpenMM RBFE parameterization.'
+  agent_access: 'Direct open HTTP GET to RCSB PDB REST JSON API and mmCIF coordinate downloads (https://files.rcsb.org/download/<PDB_ID>.cif for all 5 accessions).'
+  caveats: 'In 7NXJ (CDK13+THZ531), asymmetric-unit chains A and C show conformational flexibility of Cys1017 (10.89 A vs 2.45 A offset relative to 5ACB Cys1039), so paralog selectivity must anchor on sequence-invariant Val787/Ile765 and His1035/Leu1013 + Pro1003/Pro1007 rather than static crystal-packing loop displacement alone.'
+
+- id: rcsb-pdb-human-lsd1-rcor-panel
+  name: Human KDM1A/LSD1 Apo & CoREST (RCOR1) Tower Complex Structural Panel (RCSB PDB 2IW5/2H94)
+  category: structure
+  species:
+  - human
+  description: 'Two experimental human X-ray crystal structures of KDM1A/LSD1 (UniProt O60341) in apo form (2H94, 2.90 A) and bound to the RCOR1/CoREST linker-SANT2 domain across the 106-aa Tower coiled-coil (2IW5, 2.57 A). Used with AFDB v6 RCOR2 (Q8IZ40) superposition (Kabsch CA RMSD 0.769 A) to audit solvent-accessible surface area of Tower residue C491 SG (34.42 A^2 in apo 2H94 vs 2.90 A^2 in 2IW5 LSD1-RCOR1 and 0.00 A^2 in modeled LSD1-RCOR2).'
+  scale: '2 crystal structures (2.57-2.90 A resolution; human KDM1A +/- RCOR1)'
+  modalities:
+  - x-ray-crystallography
+  - structural-coordinates
+  formats:
+  - mmcif
+  - pdb
+  - api
+  landing_url: https://www.rcsb.org/structure/2IW5
+  download_url: https://files.rcsb.org/download/2IW5.cif
+  api: https://data.rcsb.org/rest/v1/core/entry/2IW5
+  license: CC0-1.0
+  license_url: https://www.rcsb.org/pages/usage-policy
+  access: open
+  accessions:
+  - 2IW5
+  - 2H94
+  provenance:
+    maintainer: RCSB Protein Data Bank (Yang 2006; Chen 2006)
+    key_refs:
+    - PDB:2IW5
+    - PDB:2H94
+    - PMID:16885027
+  last_updated: '2027-01-01'
+  relevance:
+    programs:
+    - design
+    why: 'Experimental structural reference for G32 and EP-001-HUMAN-SCLC KDM1A/LSD1 Tower domain SASA and covalent C491 accessibility gating (negative-result SASA burial proof against apo-only C491 covalent warheads).'
+  agent_access: 'Direct open HTTP GET to RCSB PDB REST JSON API and mmCIF/PDB downloads (https://files.rcsb.org/download/2IW5.cif and 2H94.cif).'
+  caveats: '2IW5 chain B (RCOR1) exhibits a 3-residue numbering offset relative to canonical UniProt Q9UKL0 (2IW5 B:Y370 = UniProt Y373). No experimental human LSD1-RCOR2 co-crystal currently exists in RCSB PDB.'
