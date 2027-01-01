@@ -118926,3 +118926,41 @@
     why: 'G30 mouse-to-human translation failure forensics supporting EP-001-HUMAN-SCLC: adult normal mouse lung and autochthonous K/KP LUAD specificity control proving tumor-acquired murine Trem2/Msr1 vs Cd163 and SCLC-specific Pmaip1/Bbc3 flips.'
   agent_access: 'Direct HTTPS download of GSE290957_count_matrix_raw_N_K_KP.txt.gz from NCBI GEO.'
   caveats: 'Murine (Mus musculus) normal lung and Kras/Trp53 LUAD GEMM (n=3 per group); small sample size, normalize raw counts by canonical Ensembl exon lengths to TPM before cross-species comparison.'
+
+- id: pmc-13187018-nivacor-ras-braf-mcrc
+  name: NIVACOR Phase II First-Line Nivolumab + FOLFOXIRI/Bevacizumab in RAS/BRAF-Mutated mCRC Patient Supplement (PMC13187018 / NCT04072198)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Patient-level clinical and molecular supplementary dataset (41467_2026_70620_MOESM5_ESM.xlsx, n=73 patients: 63 MSS and 10 MSI; 62 RAS-mutated and 11 BRAF-mutated) from the Phase II NIVACOR trial (NCT04072198, Nature Communications 2026, PMID:41876503) evaluating first-line nivolumab plus FOLFOXIRI and bevacizumab in advanced colorectal cancer, reporting age range, sex, RAS/BRAF and MSI status, ECOG, primary tumor site, metastatic organ involvement (liver, lung, peritoneum, lymph nodes), treatment cycles, best response, and PFS days.'
+  scale: '73 patients (63 MSS, 10 MSI)'
+  size_bytes: 15687
+  modalities:
+  - clinical
+  - mutation-calls
+  formats:
+  - xlsx
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13187018/
+  download_url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70620-y/MediaObjects/41467_2026_70620_MOESM5_ESM.xlsx
+  api: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC13187018&resultType=core&format=json
+  accessions:
+  - PMC13187018
+  - NCT04072198
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: GOIRC / Damato et al. (Nature Communications 2026)
+    key_refs:
+    - 10.1038/s41467-026-70620-y
+    - PMID:41876503
+    - PMC13187018
+    - NCT04072198
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - recognition
+    - design
+    why: 'Essential EP-003-HUMAN-MSS-CRC and G29 benchmark quantifying active liver-metastatic vs liver-met-free complete response rates, BRAF-MSI Simpson confounding (OR=17.4), ECOG performance cliffs, and post-baseline cycle-count immortal-time bias under intensive first-line chemo-immunotherapy.'
+  agent_access: 'Direct open HTTPS download of 41467_2026_70620_MOESM5_ESM.xlsx from Springer Nature static-content and EuropePMC REST metadata endpoint.'
+  caveats: 'Single-arm Phase II cohort (n=73 total, n=63 MSS); MOESM5 reports PFS duration in days without an explicit censoring indicator column, and N_cycles is a post-baseline variable subject to immortal-time bias.'
