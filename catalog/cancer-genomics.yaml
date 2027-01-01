@@ -119034,3 +119034,43 @@
     why: 'Large MYCN-annotated neuroendocrine/neural-crest tumor benchmark used for cross-lineage MYCN/NE target specificity and negative-result holdout audits in EP-001-HUMAN-SCLC and G32.'
   agent_access: 'Direct open HTTPS download of GEO series matrix and supplementary raw archive from NCBI GEO FTP mirror.'
   caveats: 'Pediatric neuroblastoma (not SCLC) microarray platform; shares the exact same 498-patient cohort with SEQC RNA-seq series GSE49711/GSE62564 (do not double-count N_eff); GEO record does not declare an explicit data reuse license.'
+
+- id: geo-gse241101-pmc11109119-crc-multiregion
+  name: Oslo Multiregional Primary Colorectal Cancer Transcriptomics & ITH Tables (Eide et al. 2024, GEO GSE241101 / PMC11109119)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Multiregional primary human colorectal cancer gene expression matrix (GSE241101, 286 spatially separated biopsies from 98 primary tumors in 96 patients on Affymetrix HTA 2.0 Brainarray Ensembl v24, 39,263 Ensembl genes, with patient_id, sample_id, synchronous_tumors_analyzed, and analysis_batch annotations) paired with Nature Communications 2024 CC BY 4.0 supplementary workbooks (41467_2024_48706_MOESM5_ESM.xlsx containing Supplementary Data 1-14 including 18,826-gene ITH-scores in SD9 and CMS-heterogeneity DEGs in SD4, plus 41467_2024_48706_MOESM6_ESM.xlsx Source Data).'
+  scale: '286 multiregional tumor biopsies from 98 primary CRCs (96 unique patients; 2-4 regions per tumor) x 39,263 Ensembl genes'
+  modalities:
+  - gene-expression
+  - clinical
+  formats:
+  - tsv
+  - gz
+  - xlsx
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241101
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE241nnn/GSE241101/matrix/GSE241101_series_matrix.txt.gz
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200241101&retmode=json
+  accessions:
+  - GSE241101
+  - GPL33696
+  - PMC11109119
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  access: open
+  provenance:
+    maintainer: Institute for Cancer Research, Oslo University Hospital / NCBI GEO
+    key_refs:
+    - '10.1038/s41467-024-48706-2'
+    - PMID:38773143
+    - PMC11109119
+    - GEO:GSE241101
+    verified_on: '2027-01-01'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: 'G29 supplement-orphan & EP-003-HUMAN-MSS-CRC intratumor heterogeneity benchmark: enables within-tumor centered analysis holding donor genetics constant to audit bulk SLFN11 stromal/myeloid/endothelial confounding, FAP/MMP2 vs CDH17 spatial decoupling, and LGR5 purity-independent mosaicism.'
+  agent_access: 'Direct HTTPS download of GSE241101_series_matrix.txt.gz (60.9 MB) from NCBI GEO FTP and Springer Nature CC BY 4.0 MOESM5/MOESM6 Excel supplements.'
+  caveats: 'Two patients have two synchronous tumors (deduplicate to 96 unique donors / 280 biopsies for strict 1-tumor-per-donor inference); two tumors span analysis_batch 1 and 2. Same Oslo institution as CRLM cohort GSE159216 — verify zero donor-ID overlap before cross-cohort validation.'
