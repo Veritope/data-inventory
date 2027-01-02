@@ -119677,3 +119677,26 @@
     why: 'Negative-result Holdout B human CRC splice-junction and epigenetic ERV/SETDB1 perturbation cohort for EP-003-HUMAN-MSS-CRC G28/G32 audits.'
   agent_access: 'Direct open HTTPS GET from AWS Open Data S3 (sra.junctions.SRP217545.ALL.MM.gz, .RR.gz, .ID.gz, .MD.gz) with no authentication.'
   caveats: 'Cell-line perturbation cohort; collapse biological replicates per cell line/condition before donor-level testing.'
+
+- id: geo-gse120562-ncih82-rb1-restoration-sclc
+  name: NCI-H82 SCLC Dox-On pRB1 Restoration and AZD2811 RNA-Seq (Oser & Kaelin 2018 / GSE120562 / SRP162735)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'RNA-seq profiling of human RB1-null SCLC cell line NCI-H82 engineered with a doxycycline-inducible pTripZ-RB1 construct grown with (pRB+) or without (pRB-) doxycycline and treated with vehicle or Aurora B inhibitor AZD2811 across two biological replicates (8 paired libraries, GPL11154 / SRA SRP162735 / BioProject PRJNA493571). Provides a direct causal genetic perturbation control for testing whether SCLC surface or dark-genome targets are causally repressed by pRB1 restoration.'
+  scale: '8 human SCLC RNA-seq samples (NCI-H82, 4 conditions x 2 biological replicates)'
+  modalities: [bulk-rna-seq, perturbation]
+  formats: [xlsx, tsv, api]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120562
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120562/suppl/GSE120562_NCI-H82_pRB-_vs._pRB%2B_RNA_Seq_Data_cufflinks.xlsx
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/35/SRP162735/sra.gene_sums.SRP162735.G029.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Dana-Farber Cancer Institute (Oser / Kaelin Lab) / NCBI GEO / recount3
+    key_refs: ['PMID:30373918', 'GEO:GSE120562', 'SRA:SRP162735', 'BioProject:PRJNA493571']
+  relevance:
+    programs: [presentation, design]
+    why: 'Direct causal pRB1 re-expression perturbation in human RB1-null SCLC (EP-001-HUMAN-SCLC, G28/G32), enabling causal vs correlative gating (validate_causal_predicate) for candidate RB1-loss-trapped SCLC targets.'
+  agent_access: 'Direct open HTTPS download of recount3 G029 gene_sums and metadata from recount-opendata.s3.amazonaws.com (SRP162735) or Cufflinks XLSX from NCBI GEO FTP (GSE120562); no auth required.'
+  caveats: 'Single human SCLC cell line (NCI-H82, NEUROD1+/MYC-amplified) with n=2 biological replicates per condition (4 pRB- vs 4 pRB+ pooled across vehicle/AZD2811); verify AZD2811 interaction before pooling replicates.'
