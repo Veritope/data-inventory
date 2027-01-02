@@ -44465,6 +44465,60 @@
     "commercial_use": null
   },
   {
+    "id": "gdc-tcga-annotations-crc-lung",
+    "name": "GDC redaction and do-not-use annotations for four TCGA projects",
+    "category": "cancer-genomics",
+    "species": [
+      "human"
+    ],
+    "description": "The public GDC annotations endpoint distinguishes case, sample material and file notices. This query selects Redaction classifications and Item flagged DNU categories for TCGA-COAD, TCGA-READ, TCGA-LUAD and TCGA-LUSC. It requests classification, project and scope metadata only.",
+    "scale": "895 notices at verification, including 739 redactions and 156 do-not-use notifications. Counts refer to notices and may change.",
+    "modalities": [
+      "clinical",
+      "metadata"
+    ],
+    "formats": [
+      "json",
+      "api"
+    ],
+    "landing_url": "https://docs.gdc.cancer.gov/API/Users_Guide/Search_and_Retrieval/",
+    "api": "https://api.gdc.cancer.gov/annotations?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-COAD%22%2C%22TCGA-READ%22%2C%22TCGA-LUAD%22%2C%22TCGA-LUSC%22%5D%7D%7D%2C%7B%22op%22%3A%22or%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22classification%22%2C%22value%22%3A%5B%22Redaction%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22category%22%2C%22value%22%3A%5B%22Item+flagged+DNU%22%5D%7D%7D%5D%7D%5D%7D&fields=entity_type%2Cproject.project_id%2Cclassification%2Ccategory%2Cstatus%2Cstate&size=1000",
+    "license": "custom",
+    "license_url": "https://gdc.cancer.gov/access-data/data-access-policies",
+    "access": "open",
+    "accessions": [
+      "TCGA-COAD",
+      "TCGA-READ",
+      "TCGA-LUAD",
+      "TCGA-LUSC"
+    ],
+    "provenance": {
+      "maintainer": "NCI Genomic Data Commons",
+      "key_refs": [
+        "https://api.gdc.cancer.gov/annotations/_mapping"
+      ],
+      "verified_on": "2027-01-02"
+    },
+    "relevance": {
+      "programs": [
+        "presentation",
+        "design"
+      ],
+      "why": "Check current sample and file exclusions alongside tcga-pancan-atlas-quality-public before using archival clinical and molecular profiles."
+    },
+    "agent_access": "Fetch the JSON query without authentication. Confirm warnings are empty and paginate through data.pagination.total. The linked query returns no patient identifiers. For local joins use the documented case and entity fields, retain the annotation date and check other relevant notification categories separately.",
+    "caveats": "A notice can refer to a case, a portion, one aliquot or one file. Multiple notices can share a case. A file-scoped redaction does not automatically apply to all assays. Respect the affected scope and check the current GDC record. LUAD and LUSC are separate lung histologies. These records do not describe an independent clinical cohort.",
+    "agent_automatable": true,
+    "open_access": true,
+    "feeds_stages": [
+      0,
+      2,
+      3
+    ],
+    "ingest_endpoint": "https://api.gdc.cancer.gov/annotations?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-COAD%22%2C%22TCGA-READ%22%2C%22TCGA-LUAD%22%2C%22TCGA-LUSC%22%5D%7D%7D%2C%7B%22op%22%3A%22or%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22classification%22%2C%22value%22%3A%5B%22Redaction%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22category%22%2C%22value%22%3A%5B%22Item+flagged+DNU%22%5D%7D%7D%5D%7D%5D%7D&fields=entity_type%2Cproject.project_id%2Cclassification%2Ccategory%2Cstatus%2Cstate&size=1000",
+    "commercial_use": null
+  },
+  {
     "id": "gdc-tcga-blca-public-index",
     "name": "Bladder Urothelial Carcinoma (TCGA-BLCA, GDC public index)",
     "category": "cancer-genomics",
