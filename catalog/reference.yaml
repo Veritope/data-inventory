@@ -40316,3 +40316,64 @@
     why: Live next-generation mutant-selective PI3Kalpha allosteric or RBD-breaker clinical landscape comparator for EP-003-HUMAN-MSS-CRC G32 competitive TPP auditing.
   agent_access: Direct ClinicalTrials.gov v2 REST API JSON fetch at https://clinicaltrials.gov/api/v2/studies/NCT06239467 without authentication.
   caveats: Registry protocol metadata only; verify cohort-level MSS CRC inclusion and PIK3CA helical/ABD vs H1047R eligibility criteria directly in protocol.
+- id: nci-thesaurus-evs
+  name: NCI Thesaurus (NCIt) Enterprise Vocabulary Services REST API
+  category: reference
+  species:
+  - human
+  description: 'National Cancer Institute controlled oncology ontology covering drugs, antibody-drug conjugates, monoclonal antibodies, molecular targets, diseases, and hierarchical concept parents (version 26.12b verified live via EVS REST API).'
+  scale: '77 terminology sources; NCI Thesaurus 26.12b weekly release'
+  modalities:
+  - ontology
+  - clinical
+  - drug-annotation
+  formats:
+  - json
+  - api
+  landing_url: https://ncithesaurus.nci.nih.gov/ncitbrowser/
+  api: https://api-evsrest.nci.nih.gov/api/v1/concept/ncit/search
+  license: CC-BY-4.0
+  license_url: https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/ThesaurusTermsofUse.htm
+  access: open
+  provenance:
+    maintainer: National Cancer Institute Center for Biomedical Informatics and Information Technology (EVS)
+    key_refs:
+    - 'https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/ThesaurusTermsofUse.htm'
+    verified_on: '2027-01-02'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Provides CC-BY-4.0 programmatic ontology parent mappings resolving antibody-drug conjugate and monoclonal antibody surface target antigens for Phase XII (v20.0) Boltz-2 complex modeling and active human eradication programs.
+  agent_access: Unauthenticated HTTP GET against https://api-evsrest.nci.nih.gov/api/v1/concept/ncit/search returning JSON with optional include=minimal,parents,definitions parameters.
+  caveats: The name NCI Thesaurus is trademarked by NCI; verify exact concept name matches to avoid fixed-dose combination regimens bleeding into single-agent parent queries.
+- id: fda-ncats-gsrs
+  name: FDA/NIH NCATS Global Substance Registration System (GSRS)
+  category: reference
+  species:
+  - human
+  description: 'Public FDA and NIH NCATS substance registry providing Unique Ingredient Identifiers (UNIIs), synonyms, and amino-acid subunit sequences for registered clinical biologics, monoclonal antibodies, antibody-drug conjugates, and small-molecule drugs (177,120 substance records verified via live REST API).'
+  scale: '177,120 substance records'
+  modalities:
+  - sequence
+  - drug-annotation
+  - chemical-structure
+  formats:
+  - json
+  - api
+  landing_url: https://gsrs.ncats.nih.gov/
+  api: https://gsrs.ncats.nih.gov/api/v1/substances/search
+  license: unknown
+  access: open
+  provenance:
+    maintainer: U.S. Food and Drug Administration (FDA) and NIH NCATS
+    key_refs:
+    - 'https://gsrs.ncats.nih.gov/'
+    verified_on: '2027-01-02'
+  relevance:
+    programs:
+    - design
+    - recognition
+    why: Primary public sequence source for clinical biologic heavy/light chain variable domains (VH/VL/VHH) used in Veritope Boltz-2 3D paratope and paratope-antigen complex banks.
+  agent_access: Unauthenticated HTTP GET against https://gsrs.ncats.nih.gov/api/v1/substances/search and /api/v1/substances/{unii}?view=full returning JSON substance records with protein subunits.
+  caveats: Web portal is an Angular SPA without an inline SPDX license header on the landing HTML; verify U.S. Government public-domain (17 U.S.C. 105) status and any third-party contributor notes per substance record before commercial redistribution.
