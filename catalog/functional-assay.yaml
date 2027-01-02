@@ -49472,3 +49472,92 @@
     why: 'Large-scale live human HepG2 nuclear-receptor (hPXR/NR1I2) CYP3A4/ABCB1 auto-induction and hepatic metabolic stress benchmark for G12, G34, EP-001-HUMAN-SCLC, and EP-003-HUMAN-MSS-CRC.'
   agent_access: 'Open PubChem PUG-REST CSV/JSON endpoint (no auth required); rate limit <= 5 req/s.'
   caveats: 'U.S. Government work (17 U.S.C. 105 / CC0-1.0). Matched library with Tox21 hERG AID 2284432 and CYP3A4 AID 2284096.'
+- id: marks-2021-clinical-mab-immunogenicity
+  name: 'Clinical-Stage Therapeutic Antibody Human Immunogenicity (%ADA) Dataset (Marks 2021 / FLAb)'
+  category: functional-assay
+  species:
+  - human
+  description: '217 clinical-stage human, humanized, and chimeric monoclonal antibody VH/VL variable-domain sequences paired with measured human clinical anti-drug antibody (%ADA) immunogenicity rates from Marks et al. Bioinformatics 2021 (Hu-mAb; redistributed under CC-BY-4.0 via Graylab/FLAb).'
+  scale: '217 clinical-stage antibodies with human clinical %ADA rates'
+  modalities: [functional-assay, clinical, pk-pd]
+  formats: [csv, fasta]
+  landing_url: https://github.com/Graylab/FLAb/blob/main/data/immunogenicity/marks2021humanization_immunogenicity.csv
+  download_url: https://raw.githubusercontent.com/Graylab/FLAb/main/data/immunogenicity/marks2021humanization_immunogenicity.csv
+  api: https://raw.githubusercontent.com/Graylab/FLAb/main/data/immunogenicity/marks2021humanization_immunogenicity.csv
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: 'Oxford Protein Informatics Group (OPIG) / Graylab FLAb'
+    key_refs: ['10.1093/bioinformatics/btab434', 'PMID:34110413']
+  relevance:
+    programs: [design, recognition]
+    why: 'Permissive CC-BY-4.0 human clinical %ADA immunogenicity benchmark for calibrating sequence-based antibody humanness and clinical immunogenicity gates across G12, G34, EP-001-HUMAN-SCLC, and EP-003-HUMAN-MSS-CRC.'
+  agent_access: 'Direct open HTTPS raw CSV fetch (no auth required).'
+  caveats: 'Sub-dataset of umbrella catalog record flab (distinct immunogenicity table). %ADA rates depend on clinical dosing, patient immunosuppression, and assay sensitivity.'
+- id: tresanco-2023-nbthermo-nanobody-tm
+  name: 'NbThermo Nanobody (VHH) Thermostability (Tm) Database (Valdes-Tresanco 2023 / FLAb)'
+  category: functional-assay
+  species:
+  - camelid
+  - human
+  description: '672 curated single-domain antibody (nanobody / VHH) heavy-chain variable sequences paired with experimental thermal unfolding melting temperatures (Tm, C), assay types (DSF/CD/DSC), and species/origin annotations from NbThermo (Valdes-Tresanco et al. Database 2023; CC-BY-4.0 via Graylab/FLAb).'
+  scale: '672 nanobody / VHH sequences with experimental Tm (C)'
+  modalities: [functional-assay, structural]
+  formats: [csv, fasta]
+  landing_url: https://github.com/Graylab/FLAb/blob/main/data/thermostability/tresanco2023nbthermo_tm.csv
+  download_url: https://raw.githubusercontent.com/Graylab/FLAb/main/data/thermostability/tresanco2023nbthermo_tm.csv
+  api: https://raw.githubusercontent.com/Graylab/FLAb/main/data/thermostability/tresanco2023nbthermo_tm.csv
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: 'Valdes-Tresanco et al. / Graylab FLAb'
+    key_refs: ['10.1093/database/baad021', 'PMID:37042467']
+  relevance:
+    programs: [design]
+    why: 'Permissive CC-BY-4.0 nanobody/VHH thermostability benchmark directly governing Veritope VHH/CisLatch TCE and sdAb CMC developability gates (G12, G32, G34).'
+  agent_access: 'Direct open HTTPS raw CSV fetch (no auth required).'
+  caveats: 'Sub-dataset of umbrella catalog record flab (distinct VHH thermostability table). Includes alpaca, llama, camel, and humanized VHH sequences across CD, DSF, and DSC protocols.'
+- id: boughter-2020-elife-human-antibody-polyreactivity
+  name: 'Boughter Human Influenza Antibody Polyreactivity CDR Dataset (eLife 2020 / AIMS)'
+  category: functional-assay
+  species:
+  - human
+  description: '358 human influenza-specific monoclonal antibodies (173 experimentally confirmed polyreactive vs 185 monoreactive) with all 6 IMGT CDR sequences (L1, L2, L3, H1, H2, H3) from Boughter et al. eLife 2020 (CC-BY-4.0 / MIT via ctboughter/AIMS).'
+  scale: '358 human antibodies (173 polyreactive, 185 monoreactive; 6 CDR loops each)'
+  modalities: [functional-assay, immunopeptidomics]
+  formats: [csv]
+  landing_url: https://github.com/ctboughter/AIMS/tree/master/aims_immune/app_data/test_data/abs
+  download_url: https://raw.githubusercontent.com/ctboughter/AIMS/master/aims_immune/app_data/test_data/abs/flu_poly.csv
+  api: https://raw.githubusercontent.com/ctboughter/AIMS/master/aims_immune/app_data/test_data/abs/flu_poly.csv
+  license: MIT
+  access: open
+  provenance:
+    maintainer: 'Christopher T. Boughter (AIMS / eLife 2020)'
+    key_refs: ['10.7554/eLife.61393', 'PMID:33169668']
+  relevance:
+    programs: [design, recognition]
+    why: 'Permissive MIT/CC-BY-4.0 human antibody polyreactivity benchmark isolating CDR charge, arginine/aromatic patchiness, and loop-length drivers of non-specific binding and rapid in vivo clearance.'
+  agent_access: 'Direct open HTTPS raw CSV fetch (flu_poly.csv + flu_mono.csv, no auth required).'
+  caveats: 'Human influenza B-cell repertoire subset from Boughter et al. eLife 2020; provides IMGT CDR1-3 sequences for both heavy and light chains.'
+- id: makowski-2022-natcomm-antibody-pi
+  name: 'Makowski Therapeutic Antibody Isoelectric Point (pI) & Co-Optimization Dataset (Nat Commun 2022 / FLAb)'
+  category: functional-assay
+  species:
+  - human
+  description: '126 engineered human therapeutic antibody (emibetuzumab) VH/VL sequences with experimental isoelectric point (pI) measurements governing FcRn pinocytosis clearance from Makowski et al. Nature Communications 2022 (CC-BY-4.0 via Graylab/FLAb).'
+  scale: '126 human antibody VH/VL variants with pI measurements'
+  modalities: [functional-assay, pk-pd]
+  formats: [csv]
+  landing_url: https://github.com/Graylab/FLAb/blob/main/data/pharmacokinetics/makowski2022cooptimization_pI.csv
+  download_url: https://raw.githubusercontent.com/Graylab/FLAb/main/data/pharmacokinetics/makowski2022cooptimization_pI.csv
+  api: https://raw.githubusercontent.com/Graylab/FLAb/main/data/pharmacokinetics/makowski2022cooptimization_pI.csv
+  license: CC-BY-4.0
+  access: open
+  provenance:
+    maintainer: 'Tessier Lab (University of Michigan) / Graylab FLAb'
+    key_refs: ['10.1038/s41467-022-31457-3', 'PMID:35778381']
+  relevance:
+    programs: [design]
+    why: 'Permissive CC-BY-4.0 human antibody Fv isoelectric point benchmark for validating zero-parameter Henderson-Hasselbalch charge/pI calculations governing FcRn pinocytosis clearance.'
+  agent_access: 'Direct open HTTPS raw CSV fetch (no auth required).'
+  caveats: 'Sub-dataset of umbrella catalog record flab (distinct emibetuzumab pI panel). Single parent scaffold mutational series; use strictly for pI calibration/verification rather than cross-clonotype generalization.'
