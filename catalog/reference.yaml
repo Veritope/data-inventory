@@ -39002,12 +39002,16 @@
   caveats: 'ClinicalTrials.gov record has hasResults=False at verification; clinical outcomes are reported in Nature Medicine (PMID:43126926). Check ClinicalTrials.gov terms before redistribution.'
 
 - id: trial-nct06358430
-  name: MD Anderson Phase I TROP2 CAR IL-15 Cord-Blood NK Cells in Advanced Solid Tumors (NCT06358430)
+  name: MD Anderson phase 1 trial of TROP2 CAR IL-15 cord blood NK cells with cetuximab for colorectal
+    cancer with minimal residual disease (NCT06358430)
   category: reference
   species:
   - human
-  description: 'Public ClinicalTrials.gov v2 registration record for NCT06358430 (M.D. Anderson Cancer Center, Phase 1 dose escalation and expansion, ACTUAL enrollment 10 participants, status ACTIVE_NOT_RECRUITING), evaluating TROP2 CAR-engineered IL-15-transduced cord-blood-derived NK cells in advanced solid tumors.'
-  scale: '10 participants (ACTUAL enrollment); status ACTIVE_NOT_RECRUITING; no registry summary results posted on ClinicalTrials.gov at verification.'
+  description: ClinicalTrials.gov registration for a dose escalation and expansion study of TROP2 CAR-engineered,
+    IL-15-transduced cord blood NK cells with cetuximab in people with colorectal cancer and minimal residual
+    disease.
+  scale: 10 enrolled participants (actual). Active, no longer recruiting as of the 2026-11-03 update.
+    No registry summary results posted at verification.
   modalities:
   - clinical
   - trial-registration
@@ -39022,17 +39026,20 @@
   accessions:
   - NCT06358430
   provenance:
-    maintainer: 'ClinicalTrials.gov, U.S. National Library of Medicine; Sponsor: M.D. Anderson Cancer Center'
+    maintainer: 'ClinicalTrials.gov, U.S. National Library of Medicine; Sponsor: M.D. Anderson Cancer
+      Center'
     key_refs:
     - ClinicalTrials.gov:NCT06358430
-    verified_on: '2027-01-01'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - presentation
     - design
-    why: 'G29, G31, EP-003-HUMAN-MSS-CRC. Clinical comparator for engineered IL-15-armored cord-blood CAR-NK persistence in epithelial solid tumors.'
-  agent_access: 'Query the public ClinicalTrials.gov v2 JSON API by NCT06358430.'
-  caveats: 'ClinicalTrials.gov record has hasResults=False at verification. Check ClinicalTrials.gov terms before redistribution.'
+    why: Describes the population and combination in a colorectal cancer minimal residual disease trial.
+      Registry status and enrollment do not establish outcomes.
+  agent_access: Query the public ClinicalTrials.gov v2 JSON API by NCT06358430.
+  caveats: ClinicalTrials.gov record has hasResults=False at verification. Check ClinicalTrials.gov terms
+    before redistribution.
 
 - id: trial-nct05595460
   name: Study of RYZ101 in Combination With SoC in Subjects With SSTR+ ES-SCLC (NCT05595460)
@@ -40577,3 +40584,41 @@
     end position. The compressed SHA-256 is 0b85f9c5b59bd0d66d32bc945ef62158a0af30da74822c96953a6d4447587efd.
   caveats: Transcripts can have multiple placements. Resolve historical symbols and retain the assembly for
     every interval. Check upstream reuse terms.
+- id: geo-platform-gpl571
+  name: '[HG-U133A_2] Affymetrix Human Genome U133A 2.0 Array (GPL571)'
+  category: reference
+  species:
+  - human
+  description: Human probe-set identifiers, accessions and historical gene annotations from the GEO platform
+    record. The platform table contains 22,277 distinct feature identifiers and no sample measurements.
+  scale: 22,277 feature rows
+  modalities:
+  - microarray-annotation
+  - reference-annotation
+  formats:
+  - soft
+  - tsv
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL571/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GEO:GPL571
+    verified_on: '2027-01-02'
+  accessions:
+  - GPL571
+  last_updated: '2018-12-06'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Supports probe-level interpretation of the metastatic colorectal biopsy series GSE5851 (geo-gse5851-cetuximab-crc).
+      All 22,277 series matrix feature identifiers match the platform table.
+  agent_access: Parse the tab-delimited block between !platform_table_begin and !platform_table_end in
+    the full GEO SOFT response. Join ID to series matrix ID_REF. Full response SHA-256 is 75b60ffbe6b582a8eff0e1cbc630028f4b79b3b59baf9dfa8da2b92c15fa2e2d.
+  caveats: Some probe sets map to more than one symbol. For example, 207457_s_at is annotated to both
+    LY6G6D and LY6G6F. Confirm mapping specificity and the annotation version before gene-specific interpretation.
+    The GEO record does not identify a separate commercial reuse or redistribution license.
+  download_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL571&targ=self&form=text&view=full
+  size_bytes: 46242055
