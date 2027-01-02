@@ -119405,3 +119405,108 @@
     why: 'Directly measures secreted extracellular human MSS CRC proteins (including NOTUM at 150x-292x vs matched healthy colon PDOs) that drop out of bulk tumor lysate MS (CPTAC-2), directly serving EP-003-HUMAN-MSS-CRC G32 and G33.'
   agent_access: 'Direct open HTTP/HTTPS fetch of P762_DIANN_pgmatrix_abundances.xlsx (1.38 MB), P998_DIANN_pgmatrix_abundances.xlsx (683 KB), PXD078528_community_annotated.sdrf.tsv, and raw files from PRIDE archive HTTP mirror without authentication.'
   caveats: 'PRIDE submission carries CC0-1.0 public domain license (check iScience article terms separately). Organoid cultures lack stromal and immune compartments; verify donor IDs (ITO-008 through ITO-179) before pooling P762 and P998 matrices.'
+
+- id: recount3-sclc-srp133128-junctions
+  name: recount3 GRCh38 Splice-Junction Matrix of MGH Human SCLC CDX/PDX Models (SRP133128 / GSE110853)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'recount3 uniformly aligned GRCh38 raw exon-exon splice-junction MatrixMarket counts and metadata for 19 human SCLC circulating tumor cell-derived xenograft (CDX/PDX) RNA-seq runs across 12 unique MGH patients (SRP133128 / GSE110853).'
+  scale: '19 human SCLC CDX/PDX RNA-seq runs (12 unique patient donors)'
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  formats:
+  - mtx
+  - tsv
+  landing_url: https://rna.recount.bio/docs/index.html
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/28/SRP133128/sra.junctions.SRP133128.ALL.MM.gz
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/28/SRP133128/sra.sra.SRP133128.MD.gz
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - SRP133128
+  - GSE110853
+  provenance:
+    maintainer: recount3 / Wilks et al. Genome Biology 2021 (source study Drapkin et al. Cancer Discov 2018)
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - GSE110853
+    - SRP133128
+  last_updated: '2026-12-01'
+  relevance:
+    programs:
+    - design
+    why: 'Uniform GRCh38 splice-junction Holdout B cohort for EP-001-HUMAN-SCLC G28/G32 ectodomain splice neo-epitope replication (replicates NRXN3 SS1-Delta in 5/12 unique patients). Related to gse110853; distinct recount3 S3 junction-level resource.'
+  agent_access: 'Direct open HTTPS GET from AWS Open Data S3 (sra.junctions.SRP133128.ALL.MM.gz, .RR.gz, .ID.gz, .MD.gz) with no authentication.'
+  caveats: 'Contains multiple longitudinal/clonal CDX models from the same patient (e.g., MGH1512-1A/1B, MGH1514-1/2A/2B, MGH1518-1B/1C/3, MGH1534-1/2/3); collapse to 12 unique patient donors for N_eff statistical testing. Overlaps source cohort gse110853.'
+
+- id: recount3-sclc-srp149371-junctions
+  name: recount3 GRCh38 Splice-Junction Matrix of Human SCLC Subtype & Tuft-Lineage Lines (SRP149371 / GSE115122)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'recount3 uniformly aligned GRCh38 raw exon-exon splice-junction MatrixMarket counts and metadata for 26 human SCLC RNA-seq runs across 14 unique cell lines including parental and POU2F3-CRISPR perturbations (SRP149371 / GSE115122).'
+  scale: '26 human SCLC RNA-seq runs (14 unique cell lines)'
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  formats:
+  - mtx
+  - tsv
+  landing_url: https://rna.recount.bio/docs/index.html
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/71/SRP149371/sra.junctions.SRP149371.ALL.MM.gz
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/71/SRP149371/sra.sra.SRP149371.MD.gz
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - SRP149371
+  - GSE115122
+  provenance:
+    maintainer: recount3 / Wilks et al. Genome Biology 2021 (source study Huang et al. Genes Dev 2018)
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - GSE115122
+    - SRP149371
+  last_updated: '2026-12-01'
+  relevance:
+    programs:
+    - design
+    why: 'Uniform GRCh38 splice-junction Holdout B cohort for EP-001-HUMAN-SCLC G28/G32 ectodomain splice neo-epitope replication (identifies DMS79 and NCI-H69 as NRXN3 SS1-Delta-positive benchmark lines). Related to geo-gse115122-sclc-tuft-lineage; distinct recount3 S3 junction-level resource.'
+  agent_access: 'Direct open HTTPS GET from AWS Open Data S3 (sra.junctions.SRP149371.ALL.MM.gz, .RR.gz, .ID.gz, .MD.gz) with no authentication.'
+  caveats: 'Contains CRISPR perturbation replicates of COR-L311, NCI-H211, NCI-H526, and NCI-H1048; collapse to 14 unique SCLC cell lines for N_eff statistical testing. Overlaps source cohort geo-gse115122-sclc-tuft-lineage.'
+
+- id: recount3-sclc-srp116256-junctions
+  name: recount3 GRCh38 Splice-Junction Matrix of Human SCLC PDX Ex Vivo LSD1i Cohort (SRP116256 / GSE103095)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'recount3 uniformly aligned GRCh38 raw exon-exon splice-junction MatrixMarket counts and metadata for 14 ex vivo human SCLC PDX RNA-seq runs across 7 unique PDX models +/- RG6016 LSD1 inhibitor (SRP116256 / GSE103095).'
+  scale: '14 human SCLC PDX RNA-seq runs (7 unique PDX donors)'
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  formats:
+  - mtx
+  - tsv
+  landing_url: https://rna.recount.bio/docs/index.html
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/56/SRP116256/sra.junctions.SRP116256.ALL.MM.gz
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/56/SRP116256/sra.sra.SRP116256.MD.gz
+  license: CC-BY-4.0
+  access: open
+  accessions:
+  - SRP116256
+  - GSE103095
+  provenance:
+    maintainer: recount3 / Wilks et al. Genome Biology 2021 (source study Augert et al. Sci Signal 2019)
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - GSE103095
+    - SRP116256
+  last_updated: '2026-12-01'
+  relevance:
+    programs:
+    - design
+    why: 'Uniform GRCh38 splice-junction Holdout B sub-cohort (negative sub-cohort: 0/7 PDXs positive for NRXN3 SS1-Delta) supporting honest EP-001-HUMAN-SCLC G28/G32 replication.'
+  agent_access: 'Direct open HTTPS GET from AWS Open Data S3 (sra.junctions.SRP116256.ALL.MM.gz, .RR.gz, .ID.gz, .MD.gz) with no authentication.'
+  caveats: 'Contains paired vehicle vs RG6016-treated runs for each of 7 PDX models; collapse to 7 unique donors for N_eff testing.'
