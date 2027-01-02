@@ -7140,7 +7140,9 @@
   - human
   description: Retrospective expression microarray cohort of primary formalin-fixed paraffin-embedded
     colorectal tumors from patients with metastatic disease. The series includes consensus molecular subtype
-    and chemotherapy metadata with incomplete response and regimen coverage.
+    and chemotherapy metadata with incomplete response and regimen coverage. First-line FOLFOX, SOX or
+    XELOX appear in 120 records, including combinations with bevacizumab. Among these, 113 have evaluable
+    responses. The remaining seven are marked not evaluated.
   scale: 193 primary tumor profiles from 193 patients. No paired grafts.
   modalities:
   - gene-expression-microarray
@@ -7158,8 +7160,10 @@
     key_refs:
     - 10.18632/oncotarget.24617
     - PMID:29721154
+    verified_on: '2027-01-02'
   accessions:
   - GSE104645
+  - GPL6480
   - PRJNA413394
   relevance:
     programs:
@@ -7899,7 +7903,9 @@
     token in sample characteristics separately from the optional BV annotation. Source checked 2026-12-27.
   caveats: The BV annotations belong to the same samples. The two labels alone do not establish the treatment
     sequence. No matched xenografts. GEO lists no primary PMID for this series. Verify GEO submitter and
-    commercial reuse terms.
+    commercial reuse terms. GEO lists MAS 5.0 alone on 11 arrays and MAS 5.0 with PerChip/PerGene normalization
+    on 29. The latter include signed values. Preserve the processing field and check the scale before pooling.
+    Only the 29 with additional normalization list supplementary CEL files.
 - id: depmap-ccle-aws-rna-alignments
   name: DepMap CCLE public RNA alignments and sample inventory on AWS
   category: cancer-genomics
@@ -14958,6 +14964,8 @@
   - survival
   formats:
   - tar
+  - tsv
+  - gzip
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63490&targ=self&form=text&view=full
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63490/suppl/GSE63490_RAW.tar
   size_bytes: 4370094080
@@ -14966,12 +14974,13 @@
   accessions:
   - GSE63490
   - PRJNA268028
+  - GPL6801
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - PMID:27472274
     - 10.1371/journal.pgen.1006225
-    verified_on: '2026-12-28'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - presentation
@@ -14979,10 +14988,12 @@
     why: EP-003 DNA evidence for between-lesion heterogeneity and outcome sensitivity.
   agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
     match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+    The processed matrix has 1,851,567 marker rows of log R ratios. All row IDs match GPL6801. https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63490/matrix/GSE63490_series_matrix.txt.gz
   caveats: Event annotations recur across lesions. Collapse to one clinical outcome per patient after checking
-    the time origin. Confirm MSS at specimen level before using a restricted cohort. Probe-level signal
-    has limited isoform resolution. Dataset reuse terms unverified.
+    the time origin. Confirm MSS at specimen level before using a restricted cohort. PMID 27472274 reports
+    one MSI case after testing one deposit per patient. The paper uses hg18. The current GPL6801 map uses
+    hg19. Match by probe ID and keep the coordinate system explicit. Use array signals as relative measurements.
+    Absolute copy calls require additional modeling. Dataset reuse terms unverified.
 - id: geo-gse53799-crc-liver-cytoscan-triads
   name: CytoScan colorectal normal, primary and liver triplets (GEO GSE53799)
   category: cancer-genomics
@@ -15034,6 +15045,8 @@
   - copy-number
   formats:
   - tar
+  - tsv
+  - gzip
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE38479&targ=self&form=text&view=full
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE38nnn/GSE38479/suppl/GSE38479_RAW.tar
   size_bytes: 2545049600
@@ -15042,6 +15055,7 @@
   accessions:
   - GSE38479
   - PRJNA168197
+  - GPL8687
   provenance:
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
@@ -15049,7 +15063,7 @@
     - 10.1371/journal.pone.0086833
     - PMID:31618260
     - 10.1371/journal.pone.0223827
-    verified_on: '2026-12-28'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - presentation
@@ -15057,11 +15071,13 @@
     why: EP-003 provides less common organ comparisons within an explicitly linked cohort.
   agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
     match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
+    The processed matrix has 173,309 marker rows of normalized and tumor-cell-percentage corrected log2
+    tumor-to-normal ratios. All row IDs match GPL8687. https://ftp.ncbi.nlm.nih.gov/geo/series/GSE38nnn/GSE38479/matrix/GSE38479_series_matrix.txt.gz
   caveats: GEO marks third-party reanalysis. The design discusses normal controls outside the 130 records.
     Tissue and site counts differ for omentum. Resolve overlap before adding cohorts. Confirm MSS at specimen
-    level before using a restricted cohort. Probe-level signal has limited isoform resolution. Dataset reuse
-    terms unverified.
+    level before using a restricted cohort. PMID 24505270 reports two MSI patients in the 62-person cohort.
+    Use array signals as relative measurements. Absolute copy calls require additional modeling. Dataset
+    reuse terms unverified.
 - id: geo-gse14297-crc-liver-matched-expression
   name: Matched colorectal and liver expression with organ controls (GEO GSE14297)
   category: cancer-genomics
@@ -24900,13 +24916,14 @@
   accessions:
   - GSE131418
   - PRJNA543504
+  - GPL15048
   provenance:
     maintainer: H. Lee Moffitt Cancer Center / NCBI GEO
     key_refs:
     - PMID:31239274
     - PMID:33763292
     - PMID:40111849
-    verified_on: '2026-12-28'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - design
@@ -24916,11 +24933,15 @@
     The three further links supply the GEO sample matrix, Entrez probe mapping and Consortium matrix. https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131418/matrix/GSE131418_series_matrix.txt.gz
     https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131418/suppl/GSE131418_cleaned_probes_merck_annotation_Entrez_IDs.csv.gz
     https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131418/suppl/GSE131418_Consortium_prim_met_GE_probe_level.txt.gz
-  caveats: MCC samples span 502 distinct donor labels. Check technical concordance before use. Under the supplied
-    probe labels, correlation across MCC samples between distinct probes mapped to the same gene was weak for
-    the processed matrix. Validate feature identities independently. Keep publication exclusions and cohort grouping.
-    Check original consent, specimen attribution, microsatellite status and data reuse terms. No independent redistribution
-    license was verified.
+  caveats: MCC samples span 502 distinct donor labels. Check technical concordance before use. Under the
+    supplied probe labels, correlation across MCC samples between distinct probes mapped to the same gene
+    was weak for the processed matrix. In GPL15048 CDF probe-set order, the first columns of the MCC primary
+    and metastasis blocks show 1 and 0 descending text comparisons across 60,606 adjacent pairs. Both Consortium
+    blocks show 0. Each of the other 1,131 columns has at least 30,067. This pattern in the deposited tables
+    is consistent with block-specific row misalignment. Verify probe identities against raw CEL files or
+    a validated export before interpreting gene-level contrasts. Keep publication exclusions and cohort
+    grouping. Check original consent, specimen attribution, microsatellite status and data reuse terms.
+    No independent redistribution license was verified.
 - id: geo-gse6988-crc-matched-liver
   name: CRC liver metastases and matched normal tissues (GSE6988)
   category: cancer-genomics
@@ -29588,8 +29609,9 @@
   agent_access: Read the NLM article XML and its linked mmc4.xlsx attachment. Both URL retrieval and headers
     verified.
   caveats: Same specimens as PXD055821. Count this as a processed supplement, never a further cohort. Multiple
-    resections can carry different treatment labels, and most MMR values are unavailable. The article is CC
-    BY 4.0. Verify separate table reuse terms and microsatellite status.
+    resections can carry different treatment labels. Supplementary Table 1 records proficient mismatch repair for 25 specimens
+    from 20 people. The other 127 specimens lack a result. Keep this annotation separate from direct microsatellite
+    testing. The article is CC BY 4.0. Verify separate table reuse terms.
 - id: crc-crlm-bohm-lfq-s3
   name: Label-free protein area and histological response summaries (Böhm 2026)
   category: cancer-genomics
@@ -34050,7 +34072,9 @@
   species:
   - human
   description: Laser-dissected cancer and normal epithelial samples from a first-line oxaliplatin study. The
-    series includes 26 adenocarcinoma profiles with response annotations.
+    series includes 26 adenocarcinoma profiles and 10 adjacent normal samples. PMID 27526785 reports
+    26 microsatellite stable primary tumors from patients with metastatic colorectal cancer in Denmark.
+    Nine had stable or progressive disease and 17 had partial or complete response.
   scale: 36 GEO sample records
   modalities:
   - expression-array
@@ -34070,13 +34094,14 @@
     maintainer: NCBI Gene Expression Omnibus
     key_refs:
     - PMID:27526785
-    verified_on: '2026-12-28'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - design
     why: G31. Can challenge response markers in tumor-enriched biopsies.
   agent_access: Read the public gzipped GEO series matrix by sample accession.
-  caveats: Normal records are separate from the response analysis. First-line association cannot establish
+  caveats: Keep normal records separate even when they have outcome labels. All 28,869 series feature IDs
+    match GPL6244, though the processing text refers to HuEx files. First-line association cannot establish
     acquired resistance. Dataset reuse terms unverified.
 - id: geo-gse95109-crc-center-front-node
   name: Colorectal cancer center, invasive front and lymph node (GSE95109)
@@ -47187,13 +47212,15 @@
   species:
   - human
   description: Thirty expression profiles include 13 responder and 17 noresponder labels. The series describes
-    assessment after four cycles and refers to RECIST.
+    assessment after four cycles and refers to RECIST. All 30 sample descriptions report post-chemotherapy
+    tissue, consistent with the Methods in PMID 26515599.
   scale: 30 GEO sample records
   modalities:
   - expression-array
   - clinical
   formats:
   - tar
+  - txt.gz
   landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE69657
   download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69657/suppl/GSE69657_RAW.tar
   size_bytes: 76707840
@@ -47209,7 +47236,7 @@
     - 10.2217/fon.13.25
     - PMID:26515599
     - 10.18632/oncotarget.5649
-    verified_on: '2026-12-28'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - presentation
@@ -47217,8 +47244,9 @@
     why: EP-003 can compare available response labels with other colorectal cohorts at a common time point.
   agent_access: Read the public GEO SOFT record for design and platforms. Fetch the series supplement and
     match its columns or member names to GEO sample metadata. Inspect the TAR member list before extraction.
-    RAW.tar is a GEO bundle and does not guarantee sequencing reads.
-  caveats: Verify the response rule, treatment history and MSI group before comparison. The small treated
+    The study reports CEL files for only 16 of 30 profiles. The full processed matrix and sample annotations
+    are at https://ftp.ncbi.nlm.nih.gov/geo/series/GSE69nnn/GSE69657/matrix/GSE69657_series_matrix.txt.gz
+  caveats: Exclude these profiles from pretreatment predictors. Verify response and MSI groups. The small treated
     series has no untreated counterfactual. Probe-level signal has limited isoform resolution. Dataset reuse
     terms unverified.
   api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE69657&targ=self&form=text&view=full
@@ -92202,15 +92230,16 @@
     maintainer: ProCan and Sanger via Figshare
     key_refs:
     - 10.6084/m9.figshare.19345397.v1
-    verified_on: '2026-12-28'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - design
     why: Maps independent proteomic assays to shared cancer model identifiers.
   agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers
     before joining tables.
-  caveats: Figshare version 1 returns a null license. Confirm use and redistribution rights separately. The
-    two feature sets share models and acquisitions.
+  caveats: The version-specific DOI record at https://api.datacite.org/dois/10.6084/m9.figshare.19345397.v1
+    lists CC BY 4.0, while the Figshare JSON license fields are null. Verify file-level terms before redistribution.
+    The two feature sets share models and acquisitions.
 - id: procan-averaged-8498
   name: ProCan-DepMapSanger averaged protein matrix (8498 features)
   category: cancer-genomics
@@ -92236,15 +92265,16 @@
     maintainer: ProCan and Sanger via Figshare
     key_refs:
     - 10.6084/m9.figshare.19345397.v1
-    verified_on: '2026-12-28'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - design
     why: Maps independent proteomic assays to shared cancer model identifiers.
   agent_access: Use the public download and pin a dated checksum. Check the release header and identifiers
     before joining tables.
-  caveats: Figshare version 1 returns a null license. Confirm use and redistribution rights separately. The
-    two feature sets share models and acquisitions.
+  caveats: The version-specific DOI record at https://api.datacite.org/dois/10.6084/m9.figshare.19345397.v1
+    lists CC BY 4.0, while the Figshare JSON license fields are null. Verify file-level terms before redistribution.
+    The two feature sets share models and acquisitions.
 - id: tcga-pancan-atlas-cdr-public
   name: TCGA Pan-Cancer Atlas clinical data resource Table S1
   category: cancer-genomics
@@ -120235,3 +120265,46 @@
     why: Independent human SCLC vs NSCLC expression comparator used in Planet X G32/G25 lineage-selectivity and falsification audits for EP-001-HUMAN-SCLC.
   agent_access: Direct open HTTPS download of GSE4824-GPL96_series_matrix.txt.gz from NCBI GEO FTP mirror.
   caveats: "Cell-line heavy multi-platform series \u2014 audit cell-line overlap against CCLE/DepMap/GDSC before combining sample counts; GEO record does not declare an explicit data reuse license."
+- id: recount3-sclc-srp045225-junctions
+  name: recount3 human lung splice-junction counts for SRP045225 (GSE60052)
+  category: cancer-genomics
+  species:
+  - human
+  description: GRCh38 exon junction count matrix with aligned row ranges, run IDs and sample annotations from
+    the Jiang small-cell lung cancer cohort.
+  scale: 2,012,120 rows by 86 runs, 8,609,063 nonzero entries. Metadata identify 79 tumors and 7 normal specimens.
+  modalities:
+  - bulk-rna-seq
+  - splice-junctions
+  formats:
+  - mtx
+  - tsv
+  - gzip
+  landing_url: https://rna.recount.bio/docs/index.html
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/25/SRP045225/sra.junctions.SRP045225.ALL.MM.gz
+  api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/25/SRP045225/sra.sra.SRP045225.MD.gz
+  size_bytes: 33513840
+  license: unknown
+  access: open
+  accessions:
+  - SRP045225
+  - GSE60052
+  - PRJNA257389
+  provenance:
+    maintainer: recount3 / Jiang et al.
+    key_refs:
+    - 10.1186/s13059-021-02533-6
+    - 10.1371/journal.pgen.1005895
+    - PMID:27093186
+    verified_on: '2027-01-02'
+  relevance:
+    programs:
+    - design
+    - presentation
+    why: Provides junction-level RNA measurements on the source specimens represented in the separate gene
+      expression table gse60052-jiang-sclc.
+  agent_access: Fetch companion ALL.RR.gz and ALL.ID.gz files from the same prefix. Use one-based Matrix Market
+    indices and join rail_id to the MD.gz metadata. Compressed matrix SHA-256 is 42e99fc794b29a9c13c63b49b572b82fed932387cefe456160645a373d221cbe.
+  caveats: The count and expression matrices share samples. Do not count them as independent studies. Resolve
+    tissue by metadata and verify donor links separately. Low local coverage limits negative calls. Check
+    original study and file reuse terms.

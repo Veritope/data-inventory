@@ -40423,3 +40423,157 @@
     why: Enables raw CEL probe-level quality control in human colorectal tissue studies including GSE131418 (geo-gse131418-crc-mcc-consortium).
   agent_access: Decompress the text chip definition. Read each probe set and its cell blocks, checking array dimensions and the probe set IDs against the applicable study metadata.
   caveats: Alternate definition of a custom-commercial platform. Confirm chip version and coordinate order before joining raw arrays. The physical probe layout is distinct from gene annotation. No separate reuse license was identified.
+- id: geo-platform-gpl6244
+  name: Affymetrix Human Gene 1.0 ST transcript array annotation (GPL6244)
+  category: reference
+  species: [human]
+  description: NCBI GEO annotation of human array features with gene symbols and Entrez Gene identifiers where available. The downloaded table is dated 2016-08-09.
+  scale: 33,297 distinct feature IDs
+  modalities: [microarray-annotation, reference-annotation]
+  formats: [tsv, gzip]
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/GPL6244.annot.gz
+  size_bytes: 7193437
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs: ['GEO:GPL6244']
+    verified_on: '2027-01-02'
+  accessions: [GPL6244]
+  relevance:
+    programs: [comparative, presentation]
+    why: Provides the feature crosswalk for all 28,869 expression rows in the human colorectal cancer study GSE83129.
+  agent_access: Read the gzipped TSV between the platform table markers. Join ID to ID_REF and check gene symbol ambiguity. Compressed SHA-256 is 99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc.
+  caveats: Processing metadata in GSE83129 mention HuEx files. Check the array definition before interpreting raw data. Verify legacy symbols and separate reuse terms.
+- id: geo-platform-gpl6480
+  name: Agilent 014850 Whole Human Genome 4x44K probe-name annotation (GPL6480)
+  category: reference
+  species: [human]
+  description: NCBI GEO annotation of human array features with gene symbols and Entrez Gene identifiers where available. The downloaded table is dated 2016-08-09.
+  scale: 41,108 distinct feature IDs
+  modalities: [microarray-annotation, reference-annotation]
+  formats: [tsv, gzip]
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6480/annot/
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6480/annot/GPL6480.annot.gz
+  size_bytes: 7380104
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs: ['GEO:GPL6480']
+    verified_on: '2027-01-02'
+  accessions: [GPL6480]
+  relevance:
+    programs: [comparative, presentation]
+    why: Provides the feature crosswalk for all 41,093 expression rows in the human colorectal cancer study GSE104645.
+  agent_access: Read the gzipped TSV between the platform table markers. Join ID to ID_REF and check gene symbol ambiguity. Compressed SHA-256 is aacec81b2d95f183f0827b43e769388a92917811b81920c13ecc8fe148c5a3ab.
+  caveats: Use the probe-name version of the platform. The annotation contains more IDs than the GSE104645 matrix. Verify legacy symbols and separate reuse terms.
+- id: geo-platform-gpl8687
+  name: Agilent SurePrint G3 CGH 4×180K CCA VUMC array design 022522 annotation (GPL8687)
+  category: reference
+  species:
+  - human
+  description: The SOFT record identifies the hg18 build. Use CHROMOSOMAL_LOCATION for the interval and exclude
+    positive and negative controls.
+  scale: 180,880 distinct platform IDs, including 164,455 autosomal markers with interpretable positions after
+    removing controls
+  modalities:
+  - microarray-annotation
+  - reference-annotation
+  formats:
+  - soft
+  - tsv
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL8nnn/GPL8687/
+  download_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL8687&targ=self&form=text&view=full
+  size_bytes: 32103430
+  license: unknown
+  access: open
+  accessions:
+  - GPL8687
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GEO:GPL8687
+    verified_on: '2027-01-02'
+  relevance:
+    programs:
+    - comparative
+    - presentation
+    why: Maps the exact ID_REF probe keys in the processed colorectal copy number series GSE38479.
+  agent_access: Read the tab-separated block between the platform table markers. Match ID to ID_REF before
+    selecting regions. Full SOFT SHA-256 is afbaad40a51d25d798dd0e248ceccd6193999b0938c466c8f565cb70634d9a72.
+  caveats: Exclude ambiguous locations and validate the assembly against the platform record before comparing
+    studies. Verify separate reuse terms.
+- id: geo-platform-gpl6801
+  name: Affymetrix Genome-Wide Human SNP Array 6.0 annotation (GPL6801)
+  category: reference
+  species:
+  - human
+  description: The August 2012 NetAffx build 32 table uses hg19. SNP markers have a physical position and
+    copy number probes can have a start and stop instead.
+  scale: 1,880,794 distinct platform IDs, including 1,781,782 autosomal markers with interpretable positions
+    after removing controls
+  modalities:
+  - microarray-annotation
+  - reference-annotation
+  formats:
+  - soft
+  - tsv
+  landing_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6801/
+  download_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6801&targ=self&form=text&view=full
+  size_bytes: 95096268
+  license: unknown
+  access: open
+  accessions:
+  - GPL6801
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs:
+    - GEO:GPL6801
+    verified_on: '2027-01-02'
+  relevance:
+    programs:
+    - comparative
+    - presentation
+    why: Maps the exact ID_REF probe keys in the processed colorectal copy number series GSE63490.
+  agent_access: Read the tab-separated block between the platform table markers. Match ID to ID_REF before
+    selecting regions. Full SOFT SHA-256 is 7d795adc88ec4d1ecb2097b37952e77a602b82374e8ac418acabb42daba5a4ee.
+  caveats: Exclude ambiguous locations and validate the assembly against the platform record before comparing
+    studies. Verify separate reuse terms.
+- id: ucsc-hg18-refgene-transcripts
+  name: UCSC RefSeq transcript coordinates on the human hg18 assembly
+  category: reference
+  species:
+  - human
+  description: Legacy refGene transcript model dump for NCBI Build 36 with exon and coding intervals, strand
+    and gene symbols.
+  scale: 79,204 transcript placement rows including 74,393 on chromosomes 1 through 22
+  modalities:
+  - reference-annotation
+  - transcript-annotation
+  formats:
+  - tsv
+  - gzip
+  landing_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg18/database/
+  download_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg18/database/refGene.txt.gz
+  size_bytes: 7930256
+  license: unknown
+  access: open
+  accessions:
+  - hg18.refGene
+  provenance:
+    maintainer: UCSC Genome Browser / NCBI RefSeq
+    key_refs:
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg18/database/refGene.sql
+    verified_on: '2027-01-02'
+  relevance:
+    programs:
+    - comparative
+    - presentation
+    why: Supplies legacy coordinates for human copy number arrays such as GPL8687. Use ucsc-hg19-refgene-transcripts
+      for the later assembly.
+  agent_access: Read a headerless 16-column table using refGene.sql. Intervals start at zero and exclude the
+    end position. The compressed SHA-256 is 0b85f9c5b59bd0d66d32bc945ef62158a0af30da74822c96953a6d4447587efd.
+  caveats: Transcripts can have multiple placements. Resolve historical symbols and retain the assembly for
+    every interval. Check upstream reuse terms.
