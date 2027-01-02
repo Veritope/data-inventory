@@ -120118,3 +120118,26 @@
     why: 'Clinical selective WEE1 inhibitor comparator (azenosertib/ZN-c3) benchmarking WEE1/PLK1 selectivity and systemic myelosuppression ceiling for EP-001-HUMAN-SCLC NRXN3-SS1del-WEE1-DAC.'
   agent_access: 'Fetch JSON directly via ClinicalTrials.gov REST API v2 GET https://clinicaltrials.gov/api/v2/studies/NCT04158336.'
   caveats: 'Protocol metadata from ClinicalTrials.gov v2; clinical efficacy/safety readouts come from conference/journal publications.'
+- id: ac-icam-source-data-mantis-2023
+  name: AC-ICAM colon cancer MANTIS classifications, sample crosswalk and matched molecular source tables (Roelands et al. 2023)
+  category: cancer-genomics
+  species: [human]
+  description: The 33-sheet Supplementary Source Data workbook links 348 primary colon cancer specimens to patients. Sheet 11_MANTIS supplies paired tumor-normal exome MANTIS scores and calls for 281 cases, including 224 MSS and 57 MSI-high. Sheets 8 and 3 provide gene-level copy-number calls and normalized RNA data.
+  scale: 348 linked primary tumors, 281 unique MANTIS calls
+  size_bytes: 203457539
+  modalities: [clinical, microsatellite-instability, copy-number, bulk-rna-seq]
+  formats: [xlsx]
+  landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10202816/
+  download_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10202816.1/41591_2023_2324_MOESM4_ESM.xlsx
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Roelands et al. / Nature Medicine / PubMed Central
+    key_refs: ['10.1038/s41591-023-02324-5', 'PMID:37202560', 'PMC10202816']
+    verified_on: '2027-01-02'
+  accessions: [PMC10202816, 41591_2023_2324_MOESM4_ESM.xlsx]
+  relevance:
+    programs: [presentation, recognition]
+    why: Supplies measured microsatellite status for the AC-ICAM primary colon cancers in coad-silu-2022. Supports MSI-stratified comparison of molecular profiles and cohort coverage checks.
+  agent_access: Use a streaming XLSX reader. Read row 2 as the header on 11_MANTIS and 1_Sample_to_patient_association. Join Patient_ID exactly, then confirm sample and assay coverage. The study assigns MSI-H above 0.4 and MSS at or below 0.4. File SHA-256 is 5480ef1514519b8adb48577d51567a42c6e4bbe9155dabf54756340c2d3b393e.
+  caveats: Same cohort as coad-silu-2022. Missing MSI labels and CMS subtypes cannot establish MSS. The article is CC BY 4.0. Separate terms for the workbook have not been verified. Raw human exome and RNA alignments require controlled access.

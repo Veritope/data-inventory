@@ -40377,3 +40377,49 @@
     why: Primary public sequence source for clinical biologic heavy/light chain variable domains (VH/VL/VHH) used in Veritope Boltz-2 3D paratope and paratope-antigen complex banks.
   agent_access: Unauthenticated HTTP GET against https://gsrs.ncats.nih.gov/api/v1/substances/search and /api/v1/substances/{unii}?view=full returning JSON substance records with protein subunits.
   caveats: Web portal is an Angular SPA without an inline SPDX license header on the landing HTML; verify U.S. Government public-domain (17 U.S.C. 105) status and any third-party contributor notes per substance record before commercial redistribution.
+- id: geo-platform-gpl6370
+  name: Illumina human-6 v2.0 expression beadchip (extended) (GPL6370)
+  category: reference
+  species: [human]
+  description: Human oligonucleotide bead array reference mapping feature IDs to NuIDs, extended DKFZ gene symbols and probe sequences. The GEO platform table includes 50,173 distinct feature IDs. This is an alternative annotation to GPL6102.
+  scale: 50,173 feature rows
+  modalities: [microarray-annotation, reference-annotation]
+  formats: [soft, tsv]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6370&targ=self&form=text&view=brief
+  api: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6370&targ=self&form=text&view=full
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI Gene Expression Omnibus
+    key_refs: ['GEO:GPL6370']
+    verified_on: '2027-01-02'
+  accessions: [GPL6370]
+  last_updated: '2009-02-10'
+  relevance:
+    programs: [presentation, design]
+    why: Supports probe-level verification of primary versus liver metastasis expression in the matched colorectal cohort GSE14297 (geo-gse14297-crc-liver-matched-expression).
+  agent_access: Parse the tab-delimited block between !platform_table_begin and !platform_table_end in the full GEO SOFT response. Join the ID column to series matrix ID_REF values.
+  caveats: SPOT_ID contains historical extended DKFZ gene symbols which can encode multiple mappings. Confirm current annotations before interpretation. The public GEO record does not specify a separate redistribution or commercial reuse license.
+- id: geo-platform-gpl15048
+  name: Rosetta/Merck Human RSTA Custom Affymetrix 2.0 microarray (GPL15048)
+  category: reference
+  species: [human]
+  description: Human custom Affymetrix platform with the HuRSTA_2a520709 chip definition. The tab-delimited chip definition maps 60,607 probe sets to array coordinates, atom indices and probe and target bases. The GEO record also links the original GC3.0 chip definition and a sequence table.
+  scale: 60,607 probe sets and 673,329 unique perfect-match cell coordinates in the text chip definition
+  modalities: [microarray-annotation, reference-annotation]
+  formats: [soft, tsv, gzip, cdf]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL15048&targ=self&form=text&view=brief
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL15nnn/GPL15048/suppl/GPL15048_HuRSTA_2a520709.CDF.txt.gz
+  license: unknown
+  access: open
+  provenance:
+    maintainer: Moffitt Cancer Center / NCBI Gene Expression Omnibus
+    key_refs: ['GEO:GPL15048']
+    verified_on: '2027-01-02'
+  accessions: [GPL15048]
+  last_updated: '2018-05-07'
+  relevance:
+    programs: [presentation, design]
+    why: Enables raw CEL probe-level quality control in human colorectal tissue studies including GSE131418 (geo-gse131418-crc-mcc-consortium).
+  agent_access: Decompress the text chip definition. Read each probe set and its cell blocks, checking array dimensions and the probe set IDs against the applicable study metadata.
+  caveats: Alternate definition of a custom-commercial platform. Confirm chip version and coordinate order before joining raw arrays. The physical probe layout is distinct from gene annotation. No separate reuse license was identified.
