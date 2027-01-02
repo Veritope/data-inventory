@@ -120141,3 +120141,26 @@
     why: Supplies measured microsatellite status for the AC-ICAM primary colon cancers in coad-silu-2022. Supports MSI-stratified comparison of molecular profiles and cohort coverage checks.
   agent_access: Use a streaming XLSX reader. Read row 2 as the header on 11_MANTIS and 1_Sample_to_patient_association. Join Patient_ID exactly, then confirm sample and assay coverage. The study assigns MSI-H above 0.4 and MSS at or below 0.4. File SHA-256 is 5480ef1514519b8adb48577d51567a42c6e4bbe9155dabf54756340c2d3b393e.
   caveats: Same cohort as coad-silu-2022. Missing MSI labels and CMS subtypes cannot establish MSS. The article is CC BY 4.0. Separate terms for the workbook have not been verified. Raw human exome and RNA alignments require controlled access.
+
+- id: geo-gse306909-crc-pan-krasi-mevalonate-resistance
+  name: Pan-KRAS Inhibitor (BI-2865) Resistant Human Colorectal Cancer RNA-Seq & Enhancer Remodeling (Guo 2026 / GEO GSE306909)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Bulk RNA-seq TPM and raw count matrices plus ChIP-seq/ATAC-seq from human KRAS-mutant colorectal cancer models (LS174T KRAS-G12D parental vs BI-2865 pan-KRASi resistant clones and DLD1 KRAS-G13D treated with DMSO, BI-2865, THZ1, or combination; n=19 GEO samples), characterizing enhancer-remodeling mevalonate pathway activation during acquired KRAS inhibitor resistance.'
+  scale: '19 samples across LS174T and DLD1 human CRC lines'
+  modalities: [bulk-rna-seq, chip-seq]
+  formats: [xlsx, csv-gz, tar]
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE306909
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE306nnn/GSE306909/suppl/GSE306909_RNAseq_TPM_exp.xlsx
+  api: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE306nnn/GSE306909/suppl/
+  license: unknown
+  access: open
+  provenance:
+    maintainer: NCBI GEO / Guo et al. 2026
+    key_refs: ['10.1038/s41467-026-73805-7', 'PMID:42230588', 'GSE306909']
+  relevance:
+    programs: [design, recognition]
+    why: 'Directly profiles acquired resistance to pan-KRAS inhibition (BI-2865) in human colorectal cancer for EP-003-HUMAN-MSS-CRC / G31 surfaceome retention, efflux (ABCB1), SLFN11, and mevalonate bypass audits.'
+  agent_access: 'Direct anonymous HTTPS download from NCBI GEO FTP (GSE306909_RNAseq_TPM_exp.xlsx, GSE306909_RNAseq_count.xlsx, GSE306909_DLD1_RNAseq_counts.csv.gz).'
+  caveats: 'Associated Nat Commun article (PMID:42230588, PMC13392262) is CC BY-NC-ND 4.0 while GEO deposit carries no explicit dataset-level license (marked unknown; analytical reference/audit only, do not use for commercial model training).'
