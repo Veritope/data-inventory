@@ -37393,13 +37393,15 @@
     models recur in depmap-24q4-model-rna and depmap-24q4-model-copy. These are cell-line estimates, with no
     patient outcome data.
 - id: depmap-24q4-screen-gene-effect
-  name: Broad DepMap 24Q4 screen-level gene effects, model crosswalk and quality report
+  name: Broad DepMap 24Q4 screen-level gene effects, naive scores and quality metadata
   category: functional-assay
   species:
   - human
   description: Post-Chronos screen-level estimates and a map to 1,178 models. Of these, 962 have one mapped
     screen, 209 have two and seven have three. The quality report has a broader set of screen IDs.
-  scale: 1,401 screens by 18,435 gene columns, a 1,401-row crosswalk and 1,475 screen quality rows
+    Naive scores use the mean across sequences and median across guides. These scores and the processed
+    matrix have the same screen IDs and full gene column names.
+  scale: Two matrices of 1,401 screens by 18,435 genes, 1,401 crosswalk rows, 1,475 screen quality rows and 3,241 sequence map rows
   modalities:
   - crispr-screen
   - gene-dependency
@@ -37410,11 +37412,13 @@
   landing_url: https://api.figshare.com/v2/articles/27993248/versions/1
   download_url: https://ndownloader.figshare.com/files/51065804
   api: https://api.figshare.com/v2/articles/27993248/files/51065804
-  size_bytes: 507508110
+  size_bytes: 1011349137
   accessions:
   - Figshare file:51065804
   - Figshare file:51065159
   - Figshare file:51063569
+  - Figshare file:51065810
+  - Figshare file:51065828
   access: open
   license: CC-BY-4.0
   license_url: https://creativecommons.org/licenses/by/4.0/
@@ -37422,7 +37426,7 @@
     maintainer: Broad Institute DepMap via Figshare+
     key_refs:
     - 10.25452/figshare.plus.27993248.v1
-    verified_on: '2026-12-29'
+    verified_on: '2027-01-02'
   relevance:
     programs:
     - presentation
@@ -37431,7 +37435,8 @@
       screens in human tumor cell lines.
   agent_access: The direct file is ScreenGeneEffect.csv. Join the untitled ScreenID column through CRISPRScreenMap.csv
     (51065159). Check AchillesScreenQCReport.csv (51063569) by ScreenID and preserve the source library. Use
-    the version 1 file list for companion IDs and publisher MD5 checks. Size includes all listed files. Credit
+    ScreenNaiveGeneScore.csv (51065810) for the companion gene scores and ScreenSequenceMap.csv (51065828)
+    for replicate flags. Verify all five files against the version 1 publisher MD5 checks. Size sums all files. Credit
     Broad DepMap.
   caveats: Group repeated screens together by model. The screen matrix contains all 17,916 model-level gene
     labels and 519 additional labels. Join depmap-24q4-model-gene-effect on full labels, never by column position.
