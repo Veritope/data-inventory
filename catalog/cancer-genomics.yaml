@@ -119510,3 +119510,37 @@
     why: 'Uniform GRCh38 splice-junction Holdout B sub-cohort (negative sub-cohort: 0/7 PDXs positive for NRXN3 SS1-Delta) supporting honest EP-001-HUMAN-SCLC G28/G32 replication.'
   agent_access: 'Direct open HTTPS GET from AWS Open Data S3 (sra.junctions.SRP116256.ALL.MM.gz, .RR.gz, .ID.gz, .MD.gz) with no authentication.'
   caveats: 'Contains paired vehicle vs RG6016-treated runs for each of 7 PDX models; collapse to 7 unique donors for N_eff testing.'
+
+- id: geo-gse305904-multisite-net-clariom
+  name: Multi-Site Human G1-G3 Neuroendocrine Tumor Clariom S Transcriptome Cohort (GEO GSE305904)
+  category: cancer-genomics
+  species:
+  - human
+  description: 'Affymetrix Clariom S Human microarray (GPL23159) transcriptomic profiles of 194 FFPE human G1-G3 neuroendocrine tumor (NET) patient samples spanning gastrointestinal-pancreatic (pancreatic, small-intestine, gastric, colorectal) and bronchopulmonary lung primary sites (GSE305904 / PRJNA1308353, released 2026-10-26).'
+  scale: '194 human G1-G3 neuroendocrine tumor samples (44 lung, 150 GEP-NETs)'
+  modalities:
+  - microarray
+  - bulk-transcriptomics
+  formats:
+  - tsv
+  - cel
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305904
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305904/matrix/GSE305904_series_matrix.txt.gz
+  api: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200305904&retmode=json
+  license: unknown
+  access: open
+  accessions:
+  - GSE305904
+  - PRJNA1308353
+  provenance:
+    maintainer: NCBI GEO / GSE305904 Depositors
+    key_refs:
+    - GSE305904
+    - PRJNA1308353
+  last_updated: '2026-10-26'
+  relevance:
+    programs:
+    - design
+    why: 'Comparative human G1-G3 neuroendocrine tumor cohort audited in G32 review (#718); distinguishes well-differentiated GEP/bronchial carcinoid NET transcriptomics from RB1/TP53-null human SCLC (EP-001-HUMAN-SCLC).'
+  agent_access: 'Direct open HTTPS download from NCBI GEO FTP (matrix/GSE305904_series_matrix.txt.gz) and NCBI E-utilities GDS JSON API.'
+  caveats: 'NCBI GEO deposit carries no explicit SPDX dataset license (marked unknown); represents well-differentiated G1-G3 carcinoid/GEP-NETs (150/194 extrapulmonary) and must never be conflated with primary human SCLC.'
