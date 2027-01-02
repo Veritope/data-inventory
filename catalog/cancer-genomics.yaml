@@ -119452,12 +119452,14 @@
   landing_url: https://rna.recount.bio/docs/index.html
   download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/28/SRP133128/sra.junctions.SRP133128.ALL.MM.gz
   api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/28/SRP133128/sra.sra.SRP133128.MD.gz
-  license: CC-BY-4.0
+  license: Public Domain
+  license_url: https://registry.opendata.aws/recount/
   access: open
   accessions:
   - SRP133128
   - GSE110853
   provenance:
+    verified_on: '2027-01-02'
     maintainer: recount3 / Wilks et al. Genome Biology 2021 (source study Drapkin et al. Cancer Discov 2018)
     key_refs:
     - 10.1186/s13059-021-02533-6
@@ -119469,7 +119471,9 @@
     - design
     why: 'Uniform GRCh38 splice-junction Holdout B cohort for EP-001-HUMAN-SCLC G28/G32 ectodomain splice neo-epitope replication (replicates NRXN3 SS1-Delta in 5/12 unique patients). Related to gse110853; distinct recount3 S3 junction-level resource.'
   agent_access: 'Direct open HTTPS GET from AWS Open Data S3 (sra.junctions.SRP133128.ALL.MM.gz, .RR.gz, .ID.gz, .MD.gz) with no authentication.'
-  caveats: 'Contains multiple longitudinal/clonal CDX models from the same patient (e.g., MGH1512-1A/1B, MGH1514-1/2A/2B, MGH1518-1B/1C/3, MGH1534-1/2/3); collapse to 12 unique patient donors for N_eff statistical testing. Overlaps source cohort gse110853.'
+  caveats: The 19 runs include longitudinal or clonal models from 12 patients. Group by patient. Overlaps source
+    cohort gse110853. The AWS registry lists the derived recount3 data as public domain. Original study files
+    and clinical annotations may have different terms.
 
 - id: recount3-sclc-srp149371-junctions
   name: recount3 GRCh38 Splice-Junction Matrix of Human SCLC Subtype & Tuft-Lineage Lines (SRP149371 / GSE115122)
@@ -119487,12 +119491,14 @@
   landing_url: https://rna.recount.bio/docs/index.html
   download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/71/SRP149371/sra.junctions.SRP149371.ALL.MM.gz
   api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/71/SRP149371/sra.sra.SRP149371.MD.gz
-  license: CC-BY-4.0
+  license: Public Domain
+  license_url: https://registry.opendata.aws/recount/
   access: open
   accessions:
   - SRP149371
   - GSE115122
   provenance:
+    verified_on: '2027-01-02'
     maintainer: recount3 / Wilks et al. Genome Biology 2021 (source study Huang et al. Genes Dev 2018)
     key_refs:
     - 10.1186/s13059-021-02533-6
@@ -119504,7 +119510,10 @@
     - design
     why: 'Uniform GRCh38 splice-junction Holdout B cohort for EP-001-HUMAN-SCLC G28/G32 ectodomain splice neo-epitope replication (identifies DMS79 and NCI-H69 as NRXN3 SS1-Delta-positive benchmark lines). Related to geo-gse115122-sclc-tuft-lineage; distinct recount3 S3 junction-level resource.'
   agent_access: 'Direct open HTTPS GET from AWS Open Data S3 (sra.junctions.SRP149371.ALL.MM.gz, .RR.gz, .ID.gz, .MD.gz) with no authentication.'
-  caveats: 'Contains CRISPR perturbation replicates of COR-L311, NCI-H211, NCI-H526, and NCI-H1048; collapse to 14 unique SCLC cell lines for N_eff statistical testing. Overlaps source cohort geo-gse115122-sclc-tuft-lineage.'
+  caveats: The 26 runs include perturbation replicates of four lines. Group by the 14 distinct SCLC lines and
+    use parental samples for baseline comparisons. Overlaps source cohort geo-gse115122-sclc-tuft-lineage.
+    The AWS registry lists the derived recount3 data as public domain. Original study files and clinical annotations
+    may have different terms.
 
 - id: recount3-sclc-srp116256-junctions
   name: recount3 GRCh38 Splice-Junction Matrix of Human SCLC PDX Ex Vivo LSD1i Cohort (SRP116256 / GSE103095)
@@ -119522,12 +119531,14 @@
   landing_url: https://rna.recount.bio/docs/index.html
   download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/56/SRP116256/sra.junctions.SRP116256.ALL.MM.gz
   api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/56/SRP116256/sra.sra.SRP116256.MD.gz
-  license: CC-BY-4.0
+  license: Public Domain
+  license_url: https://registry.opendata.aws/recount/
   access: open
   accessions:
   - SRP116256
   - GSE103095
   provenance:
+    verified_on: '2027-01-02'
     maintainer: recount3 / Wilks et al. Genome Biology 2021 (source study Augert et al. Sci Signal 2019)
     key_refs:
     - 10.1186/s13059-021-02533-6
@@ -119539,7 +119550,9 @@
     - design
     why: 'Uniform GRCh38 splice-junction Holdout B sub-cohort (negative sub-cohort: 0/7 PDXs positive for NRXN3 SS1-Delta) supporting honest EP-001-HUMAN-SCLC G28/G32 replication.'
   agent_access: 'Direct open HTTPS GET from AWS Open Data S3 (sra.junctions.SRP116256.ALL.MM.gz, .RR.gz, .ID.gz, .MD.gz) with no authentication.'
-  caveats: 'Contains paired vehicle vs RG6016-treated runs for each of 7 PDX models; collapse to 7 unique donors for N_eff testing.'
+  caveats: The 14 runs form seven treated and control pairs. Group by xenograft model and verify donor identity
+    before pooling with other studies. The AWS registry lists the derived recount3 data as public domain. Original
+    study files and clinical annotations may have different terms.
 
 - id: geo-gse305904-multisite-net-clariom
   name: Multi-Site Human G1-G3 Neuroendocrine Tumor Clariom S Transcriptome Cohort (GEO GSE305904)
@@ -120284,7 +120297,8 @@
   download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/25/SRP045225/sra.junctions.SRP045225.ALL.MM.gz
   api: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/25/SRP045225/sra.sra.SRP045225.MD.gz
   size_bytes: 33513840
-  license: unknown
+  license: Public Domain
+  license_url: https://registry.opendata.aws/recount/
   access: open
   accessions:
   - SRP045225
@@ -120306,8 +120320,9 @@
   agent_access: Fetch companion ALL.RR.gz and ALL.ID.gz files from the same prefix. Use one-based Matrix Market
     indices and join rail_id to the MD.gz metadata. Compressed matrix SHA-256 is 42e99fc794b29a9c13c63b49b572b82fed932387cefe456160645a373d221cbe.
   caveats: The count and expression matrices share samples. Do not count them as independent studies. Resolve
-    tissue by metadata and verify donor links separately. Low local coverage limits negative calls. Check
-    original study and file reuse terms.
+    tissue by metadata and verify donor links separately. Low local coverage limits negative calls. The AWS
+    registry lists the derived recount3 data as public domain. Original study files and clinical annotations
+    may have different terms.
 
 - id: sra-srp107025-alvarez-gep-net-bulk-rnaseq
   name: 'SRP107025 (GSE98894): Expression profile of Gastro-Entero-Pancreatic Neuroendocrine Tumors (GEP-NET)'
@@ -120423,3 +120438,94 @@
     effects. No keyed splice-junction count matrix is listed in the GEO record. No shared run accessions
     were found with SRP045225, but patient overlap across studies remains unverified. File-specific reuse
     and redistribution rights require review.
+
+- id: recount3-sclc-srp133789-junctions
+  name: recount3 splice-junction counts for the GSE111320 multi-tumor fusion assay study
+  category: cancer-genomics
+  species:
+  - human
+  description: Public recount3 junction counts for 108 RNA sequencing runs from 54 BioSamples in a human
+    tumor fusion assay study. One GEO specimen has lung as its source and small cell lung cancer as its
+    histology. Its two run columns trace to one experiment and one BioSample.
+  scale: 2,152,377 junction rows and 108 run columns. One SCLC-labeled specimen contributes two runs.
+  size_bytes: 125057343
+  modalities:
+  - bulk-rna-seq
+  - splice-junction-counts
+  formats:
+  - matrix-market
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111320&targ=self&form=text&view=full
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/89/SRP133789/sra.junctions.SRP133789.ALL.MM.gz
+  license: Public Domain
+  license_url: https://registry.opendata.aws/recount/
+  access: open
+  provenance:
+    maintainer: Johns Hopkins University, recount3
+    key_refs:
+    - 10.1016/j.jmoldx.2018.03.007
+    - 10.1186/s13059-021-02533-6
+    verified_on: '2027-01-02'
+  relevance:
+    programs:
+    - presentation
+    why: Supports exploratory checks of RNA splice-junction measurements in one SCLC-labeled lung specimen.
+      It cannot establish disease prevalence, patient replication or antigen presentation.
+  agent_access: Verified 2027-01-02 via HTTPS. Replace MM.gz with ID.gz and RR.gz for the column and row
+    maps. Join rail_id to https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/89/SRP133789/sra.sra.SRP133789.MD.gz.
+    Size includes all four files. All four were retrieved and the matrix dimensions and keys were verified.
+  accessions:
+  - GSE111320
+  - PRJNA436593
+  - SRP133789
+  caveats: Two runs represent one specimen. Primary site status, donor identity and between-study independence
+    remain unverified. No run accessions overlap SRP045225. AWS lists the recount3 release as public domain.
+    Original GEO and clinical materials require separate rights review.
+
+- id: recount3-sclc-srp169582-junctions
+  name: recount3 splice-junction counts for the GSE122688 targeted lung biopsy RNA study
+  category: cancer-genomics
+  species:
+  - human
+  description: Public recount3 junction counts for 66 of 70 RNA sequencing runs in a targeted lung biopsy
+    and cell line study. One lung biopsy with SCLC diagnosis and one with mixed LUSC/SCLC diagnosis each
+    map to one column. Another mixed-diagnosis biopsy in GEO has no matching column in this release.
+  scale: 280,167 junction rows and 66 run columns. One SCLC and one mixed LUSC/SCLC biopsy are mapped.
+  size_bytes: 12081882
+  modalities:
+  - targeted-rna-seq
+  - splice-junction-counts
+  formats:
+  - matrix-market
+  - tsv
+  - gzip
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122688&targ=self&form=text&view=full
+  download_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/junctions/82/SRP169582/sra.junctions.SRP169582.ALL.MM.gz
+  license: Public Domain
+  license_url: https://registry.opendata.aws/recount/
+  access: open
+  provenance:
+    maintainer: Johns Hopkins University, recount3
+    key_refs:
+    - 10.1073/pnas.1819788116
+    - 10.1186/s13059-021-02533-6
+    verified_on: '2027-01-02'
+  relevance:
+    programs:
+    - presentation
+    why: Provides a small technical comparison of RNA splice-junction measurements in lung biopsies with
+      known diagnostic labels. Coverage depends on the targeted assay. No negative inference from an unobserved
+      junction is warranted.
+  agent_access: Verified 2027-01-02 via HTTPS. Replace MM.gz with ID.gz and RR.gz for the column and row
+    maps. Join rail_id to https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/metadata/82/SRP169582/sra.sra.SRP169582.MD.gz.
+    Size includes all four files. All four were retrieved and the matrix dimensions and keys were verified.
+  accessions:
+  - GSE122688
+  - PRJNA506022
+  - SRP169582
+  - GSE122690
+  caveats: GSE122688 is a subseries of GSE122690. Keep mixed histology separate. Diagnosis and lung biopsy
+    labels alone do not prove primary tumor content or independent donors. No run accessions overlap SRP045225.
+    AWS lists the recount3 release as public domain. Original GEO and clinical materials require separate
+    rights review.
