@@ -120164,3 +120164,74 @@
     why: 'Directly profiles acquired resistance to pan-KRAS inhibition (BI-2865) in human colorectal cancer for EP-003-HUMAN-MSS-CRC / G31 surfaceome retention, efflux (ABCB1), SLFN11, and mevalonate bypass audits.'
   agent_access: 'Direct anonymous HTTPS download from NCBI GEO FTP (GSE306909_RNAseq_TPM_exp.xlsx, GSE306909_RNAseq_count.xlsx, GSE306909_DLD1_RNAseq_counts.csv.gz).'
   caveats: 'Associated Nat Commun article (PMID:42230588, PMC13392262) is CC BY-NC-ND 4.0 while GEO deposit carries no explicit dataset-level license (marked unknown; analytical reference/audit only, do not use for commercial model training).'
+
+- id: geo-gse20842-gaedcke-rectal-paired-microarray
+  name: Donor-Paired Human Rectal Adenocarcinoma and Matched Normal Mucosa Transcriptome Cohort (Gaedcke et al. 2010 / GEO GSE20842)
+  category: cancer-genomics
+  species:
+  - human
+  description: Agilent Whole Human Genome Microarray 4x44K G4112F (GPL4133) gene expression cohort of 65 pretreatment human rectal adenocarcinoma biopsies and 65 matched normal rectal mucosa biopsies (130 total samples; Gaedcke et al., Clinical Cancer Research 2010, PMID:20725992).
+  scale: '65 donor-paired human rectal cancer patients (130 samples: 65 tumor, 65 matched normal mucosa)'
+  size_bytes: 27985587
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  - soft
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20842
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20842/matrix/GSE20842_series_matrix.txt.gz
+  accessions:
+  - GSE20842
+  - GPL4133
+  license: unknown
+  access: open
+  provenance:
+    maintainer: University Medical Center Goettingen / NCI (Gaedcke et al., Clin Cancer Res 2010, NCBI GEO)
+    key_refs:
+    - PMID:20725992
+    - 10.1158/1078-0432.CCR-10-0611
+  last_updated: '2014-05-15'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Large donor-paired distal/rectal human colorectal carcinoma vs normal mucosa cohort for independent target overexpression and therapeutic-index holdout replication in EP-003-HUMAN-MSS-CRC.
+  agent_access: Direct open HTTPS download of GSE20842_series_matrix.txt.gz from NCBI GEO FTP mirror.
+  caveats: Paired tumor and normal biopsies from 65 rectal patients (analyze with paired statistics by donor rather than 130 independent samples); GEO record does not declare an explicit data reuse license.
+- id: geo-gse4824-lockwood-sclc-nsclc-array
+  name: Human SCLC and NSCLC Gene Expression and CGH Profiling Series (Lockwood et al. 2008 / GEO GSE4824)
+  category: cancer-genomics
+  species:
+  - human
+  description: Multi-platform human lung cancer profiling series (162 total GEO sample records across GPL96, GPL97, GPL570, including Affymetrix HG-U133A GPL96 expression profiles comparing human SCLC and NSCLC models; Lockwood et al., PLoS ONE 2008, PMID:18391978).
+  scale: 162 human lung cancer sample records (SCLC and NSCLC across GPL96, GPL97, GPL570)
+  size_bytes: 3658382
+  modalities:
+  - expression-array
+  formats:
+  - tsv
+  - gzip
+  - soft
+  landing_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4824
+  download_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE4nnn/GSE4824/matrix/GSE4824-GPL96_series_matrix.txt.gz
+  accessions:
+  - GSE4824
+  - GPL96
+  - GPL97
+  - GPL570
+  license: unknown
+  access: open
+  provenance:
+    maintainer: British Columbia Cancer Research Centre (Lockwood et al., PLoS ONE 2008, NCBI GEO)
+    key_refs:
+    - PMID:18391978
+    - 10.1371/journal.pone.0001859
+  last_updated: '2018-08-10'
+  relevance:
+    programs:
+    - presentation
+    - design
+    why: Independent human SCLC vs NSCLC expression comparator used in Planet X G32/G25 lineage-selectivity and falsification audits for EP-001-HUMAN-SCLC.
+  agent_access: Direct open HTTPS download of GSE4824-GPL96_series_matrix.txt.gz from NCBI GEO FTP mirror.
+  caveats: "Cell-line heavy multi-platform series \u2014 audit cell-line overlap against CCLE/DepMap/GDSC before combining sample counts; GEO record does not declare an explicit data reuse license."
